@@ -2,9 +2,11 @@
 
 Périmètre : l'identité visuelle de **tout** le site (direction artistique « Poste de l'Atlas »,
 thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au clic sur un pays, et
-l'habillage de chaque écran. Aucune migration de base de données. Règles et jetons : `docs/DESIGN.md`.
+l'habillage de chaque écran. Une seule migration : `design_v1` (infos clés des pays). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Infos clés de 141 pays écrites en base** (migration `design_v1`, sourcée) : monnaie 140, fête nationale 127, langues 91. Quand les sources ne concordent pas, la ligne reste vide (liste dans `docs/sources/design.md`). Saisies de Martin intactes.
+  Prochaine étape : trancher avec Martin les lignes non écrites.
 - 2026-12-26 — **Bouton Retour du navigateur** : revient à l'état précédent de la carte (ferme dossier, catégorie, arbre, frise, panneau…), 36 scénarios automatisés réussis. Non testé : vrais gestes mobiles, Safari, Firefox.
   Prochaine étape : infos clés de tous les pays.
 - 2026-12-26 — **Carte du pays refaite** : tout ouvert d'emblée, polices de la charte partout, infos clés en lignes illustrées, choix des chiffres en planche de catégories. Contrôlée en Jour, Nuit et mobile.
