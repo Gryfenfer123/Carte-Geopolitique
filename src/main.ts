@@ -814,6 +814,7 @@ const groupsSystem = initGroupsSystem({
   geoPath: (f) => geoPath(f),
   getFeatureByIsoA3: () => isoA3ToFeature,
   openGroupDossier: (id, name, color) => ficheDossier.openGroupDossier(id, name, color),
+  fitToCountries: (isos) => fitToCountries(isos),
   setMapAddCursor: (active) => document.querySelector(".map-wrap")!.classList.toggle("group-add-cursor", active),
   onBeforeMapAddMode: () => linksSystem?.exitLinkMode(),
   resolveGroupClickForLink: (id, name) => linksSystem?.handleGroupClick(id, name) ?? false,
@@ -1941,6 +1942,21 @@ document.getElementById("toggle-rivers-lakes")!.addEventListener("change", (e) =
 function flyToLonLat(lonlat: [number, number], zoom: number) {
   const z = Math.max(map.getMinZoom(), Math.min(zoom, map.getMaxZoom()));
   map.setView([lonlat[1], lonlat[0]], z, { animate: true });
+}
+
+// Cadre la carte sur un ensemble de pays (fiche d'une organisation) : boîte autour des centres des pays,
+// en laissant la place du panneau de droite. Les « centres » évitent qu'un archipel lointain n'élargisse tout.
+function fitToCountries(isos: string[]) {
+  const pts: [number, number][] = [];
+  isos.forEach((iso) => {
+    const f = isoA3ToFeature.get(iso);
+    if (f) pts.push(d3.geoCentroid(f as unknown as d3.GeoPermissibleObjects));
+  });
+  if (!pts.length) return;
+  const lons = pts.map((p) => p[0]);
+  const lats = pts.map((p) => p[1]);
+  const bounds = L.latLngBounds([Math.min(...lats) - 4, Math.min(...lons) - 6], [Math.max(...lats) + 4, Math.max(...lons) + 6]);
+  map.fitBounds(bounds, { paddingTopLeft: [130, 70], paddingBottomRight: [470, 50], maxZoom: 5, animate: true });
 }
 
 function buildStaticSearchEntries(): StaticSearchEntry[] {

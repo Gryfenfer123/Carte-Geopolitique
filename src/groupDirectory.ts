@@ -18,6 +18,7 @@ export type DirectoryApi = {
   country(iso3: string): CountryInfo | null;
   isHighlighted(id: string): boolean;
   setHighlighted(id: string, on: boolean): void;
+  focusOrg(id: string): void;
   clearHighlights(): void;
   highlightedCount(): number;
   openDossier(id: string): void;
@@ -262,7 +263,10 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
 
   function select(id: string | null) {
     selectedId = id;
-    if (id) api.setHighlighted(id, true);
+    if (id) {
+      api.setHighlighted(id, true);
+      api.focusOrg(id);
+    }
     render();
     host.scrollTop = 0;
     host.parentElement?.scrollTo?.({ top: 0 });

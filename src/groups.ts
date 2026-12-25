@@ -83,6 +83,8 @@ export function initGroupsSystem(deps: {
   geoPath: (f: GeoJSON.GeoJSON) => string | null;
   getFeatureByIsoA3: () => Map<string, GeoJSON.Feature>;
   openGroupDossier: (id: string, name: string, color: string) => void;
+  // Cadre la carte sur des pays (à l'ouverture de la fiche d'une organisation).
+  fitToCountries?: (isos: string[]) => void;
   onVisibleGroupsChanged?: () => void;
   // Bascule la classe CSS de curseur sur la carte pendant le mode "cliquer
   // un pays sur la carte pour l'ajouter" — porté de
@@ -590,6 +592,12 @@ export function initGroupsSystem(deps: {
     country: countryInfo,
     isHighlighted: (id) => visibleGroups.has(id),
     setHighlighted,
+    focusOrg: (id) => {
+      const gr = groupDocs.get(id);
+      if (!gr) return;
+      const core = Array.from(gr.members).filter((iso) => (gr.status.get(iso)?.rank ?? 0) === 0);
+      deps.fitToCountries?.(core.length ? core : Array.from(gr.members));
+    },
     clearHighlights: () => {
       visibleGroups.clear();
       renderGroupHighlights();
