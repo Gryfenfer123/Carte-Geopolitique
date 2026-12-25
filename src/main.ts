@@ -23,6 +23,7 @@ import { initFriseAutoPlace } from "./friseAutoPlace";
 import { initTheme, initShell } from "./design";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
+import { creerChoixDesChiffres } from "./design/cardIndicators";
 
 // ---------------------------------------------------------------------------
 // App shell
@@ -600,7 +601,11 @@ async function showCountry(props: CountryProps) {
   // La partie synchrone d'openFiche (titre, région) s'exécute tout de suite : la carte timbre se met à jour ensuite.
   const ouverture = ficheDossier.openFiche(countryPropsToRef(props, iso2));
   countryCard?.show({ isoA3: props.iso_a3, continent: props.continent });
-  await ouverture;
+  try {
+    await ouverture;
+  } finally {
+    countryCard?.settled(); // la carte range ses rubriques une fois la fiche remplie (ou si l'ouverture a échoué)
+  }
 }
 
 function getComputedCssVar(name: string): string {
@@ -710,7 +715,13 @@ indicatorsRedraw = indicatorsSystem.redrawOnMapChange;
 // de groupe mentionné devient un lien), voir dossier.ts/linkIndex.ts.
 ficheDeps.getGroups = () => groupsSystem.getGroupsList().map((g) => ({ id: g.id, name: g.name }));
 ficheDeps.onOwnerOpened = (type, id) => groupsSystem.onOwnerOpened(type, id);
-ficheDeps.renderFicheIndicator = (container, country) => indicatorsSystem.renderFicheIndicator(container, country);
+// Choix des chiffres de la carte du pays : planche de catégories (src/design/cardIndicators.ts), même état que le panneau Indicateurs.
+const choixDesChiffres = creerChoixDesChiffres({
+  getSelected: () => indicatorsSystem.getSelected(),
+  selectIndicator: (cat, ind) => indicatorsSystem.selectIndicator(cat, ind),
+  onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
+});
+ficheDeps.renderFicheIndicator = (container, country) => void choixDesChiffres.render(container, country);
 ficheDeps.renderFicheGroups = (container, country) => groupsSystem.renderFicheGroups(container, country);
 ficheDeps.renderFicheLinks = (container, country) => linksSystem?.renderFicheLinksWidget(container, "country", country.isoA3, frenchCountryName(country.name));
 ficheDeps.renderFichePoi = (container, country) => poiSystem.renderFichePoiWidget(container, country);

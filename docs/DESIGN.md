@@ -47,7 +47,7 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 - Pas d'entrée « Droits » tant que le chantier `acces` n'a pas livré l'écran.
 
 ## Motifs
-- **Timbre** : bord dentelé fait par masque CSS (`countryCard.css`). L'ombre est portée par le parent (le masque la couperait).
+- **Timbre** : bord dentelé fait par masque CSS (utilitaire `.d-perfo` dans `base.css`, utilisé par la carte du pays et les onglets de catégories). L'ombre est portée par le parent (le masque la couperait).
 - **Silhouette en strates** : `src/design/stamp.ts` (`silhouetteSvg`), dérivée des tracés `SOV.json` déjà dans le site
   (territoire principal + îles proches ≤ 14°, hors zones polaires). Couleur = continent.
 - **Tampon de source** : `postmarkSvg` — tout chiffre affiché indique sa source et son année.
@@ -64,10 +64,20 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 | `theme.ts` | Jour/Nuit (mémorisation, événement de changement) |
 | `fonts.ts` | polices auto-hébergées (Fontsource, licence OFL) |
 | `mapHighlight.ts` / `map.css` | survol et sélection des pays |
-| `countryCard.ts` / `.css`, `stamp.ts` | petite carte timbre |
+| `countryCard.ts` / `.css`, `cardSections.css`, `stamp.ts` | carte du pays (voir « Carte du pays ») |
+| `cardIndicators.ts` / `.css`, `indicatorStats.ts`, `owid.ts`, `cardIcons.ts` | choix des chiffres de la carte du pays ; calculs purs (rang, barre) ; chargement unique des données OWID ; icônes |
+| `keyInfo.ts` | lecture du texte des « Infos clés » (fonction pure, sans page) |
+| `navStack.ts` / `navHistory.ts` | bouton Retour du navigateur (voir « Bouton Retour ») |
 | `dossier.css` | page dossier : bandeau ondulé en deux strates, drapeau en timbre, cartes de catégories, entrées |
 | `frise.css` | frises : barre de papier, bandes de périodes, étiquettes d'événements, panneau latéral (complète `friseTheme.css` & co) |
 | `tree.css` | arbres généalogiques (plan de travail bleu, fiches en papier) et cartes d'ouverture d'arbre/frise dans les dossiers |
+
+## Carte du pays (clic sur un pays)
+- **Toujours complète** : plus de « Fiche rapide » à déplier. En-tête fixe (silhouette, nom, continent, population et PIB par habitant avec tampon OWID, bouton « Ouvrir le dossier »), puis corps défilant.
+- Rubriques du corps : Infos clés, Dirigeants, Groupes, Chiffres, Liens, Lieux d'intérêt, Notes. Une rubrique vide est **masquée** pour un lecteur (visible pour qui peut éditer).
+- **Infos clés** : texte de `countries.key_info`, une ligne `Libellé : valeur`. Les trois libellés reconnus (icône et couleur propres) sont `Monnaie`, `Fête nationale`, `Langue(s) parlée(s)` ; une autre ligne s'affiche telle quelle. Une ligne absente n'est pas affichée (jamais de « — »).
+- **Chiffres** : une planche de 9 catégories (onglets dentelés) ; la catégorie ouverte liste ses indicateurs (valeur, unité, année, barre, rang « 22e/216 »). Cliquer un chiffre colorie la carte du monde (même état que le panneau Indicateurs).
+- **Échelle typographique de la carte** : titres de rubrique Bodoni 700 18 px ; noms et chiffres Bodoni 700 17–19 px ; libellés Bricolage 600 12 px ; valeurs 14–15 px ; texte courant 13,5–14 px. Seules les deux polices de la charte sont autorisées (contrôle automatisé en test : liste des polices hors charte = vide).
 
 ## Couleur d'une catégorie
 Une catégorie de dossier prend toujours la même teinte (`--d-cat-1` … `--d-cat-6`) : `categoryBannerGradient()` (dans `dossier.ts`)

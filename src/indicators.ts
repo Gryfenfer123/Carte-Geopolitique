@@ -90,7 +90,7 @@ function countryIso3(props: { name?: string; iso_a3?: string; ISO_A3?: unknown }
 // habituel (avec les décimales propres à l'indicateur) : un indice (0-1),
 // un pourcentage ou un ratio par habitant n'atteint jamais ce seuil et n'est
 // donc jamais raccourci.
-function formatOwidNumber(v: number, decimals: number): string {
+export function formatOwidNumber(v: number, decimals: number): string {
   const abs = Math.abs(v);
   if (abs >= 1e9) {
     return (v / 1e9).toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " Md";
@@ -440,7 +440,10 @@ export function initIndicatorsSystem(deps: {
     });
     applyIndicatorToMap();
     updateFicheIndicatorValues(currentFicheIso3);
+    selectionListeners.forEach((cb) => cb());
   }
+  // Auditeurs du choix d'indicateur (le choix des chiffres de la petite carte du pays, src/design/cardIndicators.ts).
+  const selectionListeners: (() => void)[] = [];
 
   indicatorCategorySelect.addEventListener("change", () => {
     populateIndicatorSelect(indicatorSelect, indicatorCategorySelect.value);
@@ -551,6 +554,10 @@ export function initIndicatorsSystem(deps: {
     closeAppearancePanel: () => $("appearance-panel").classList.remove("open"),
     redrawOnMapChange: () => applyIndicatorToMap(),
     renderFicheIndicator: renderFicheIndicatorWidget,
+    // Pilotage du choix d'indicateur par un autre module (même état que le panneau Indicateurs : la carte se colore pareil).
+    getSelected: () => ({ cat: selected.cat, ind: selected.ind }),
+    selectIndicator: (catId: string | null, indId: string | null) => setSelectedIndicator(catId, indId),
+    onSelectionChange: (cb: () => void) => void selectionListeners.push(cb),
     onFicheClose: () => {
       currentFicheIso3 = null;
     },

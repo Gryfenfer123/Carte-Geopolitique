@@ -1,31 +1,28 @@
-// Petite carte « timbre » du pays cliqué (remplace l'énorme fiche latérale).
+// Carte « timbre » du pays cliqué : toute la fiche, rangée en rubriques lisibles (plus de volet « Fiche rapide »).
 //
 // POURQUOI on réarrange la fiche existante au lieu de la reconstruire :
-// dossier.ts remplit #fiche-title, #fiche-keyinfo, #fiche-notes, les dirigeants, groupes, liens… par leurs identifiants.
-// On range donc ces éléments dans un volet « Fiche rapide » (tout reste utilisable) et on ajoute au-dessus
-// une en-tête courte : silhouette, nom, région, deux chiffres clés, tampon de source, bouton « Ouvrir le dossier ».
-import { continentInfo, formaterEntier, formaterPopulation, postmarkSvg, silhouetteSvg } from "./stamp";
+// dossier.ts remplit #fiche-title, #fiche-keyinfo, #fiche-notes, la liste des dirigeants, les groupes, les liens… par leurs
+// identifiants, et gère l'édition et l'enregistrement. On garde donc TOUS ces éléments (mêmes identifiants, mêmes écouteurs) :
+// on les range dans des rubriques à titre commun, et on ajoute en tête une présentation courte (silhouette, nom, deux chiffres,
+// tampon de source, bouton « Ouvrir le dossier »). Les infos clés sont AFFICHÉES en lignes lisibles ; le texte d'origine
+// (une ligne « Libellé : valeur ») reste le champ de saisie de l'administrateur, derrière le bouton « Modifier ».
+import { ICONE_FAIT } from "./cardIcons";
+import { lireInfosCles, type Fait } from "./keyInfo";
+import { owidData } from "./owid";
+import { formatOwidNumber } from "../indicators";
+import { continentInfo, postmarkSvg, silhouetteSvg } from "./stamp";
 
 type Feature = GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>;
-type OwidEntry = { v: number; y: number };
-type OwidData = Record<string, Record<string, OwidEntry>>;
 
 export interface CountryCardDeps {
   getFeature: (isoA3: string) => Feature | undefined;
 }
 
 export interface CountryCard {
-  /** À appeler juste après l'ouverture de la fiche : met à jour silhouette, région et chiffres. */
+  /** À appeler dès l'ouverture de la fiche : met à jour silhouette, région et chiffres, et vide les rubriques. */
   show(p: { isoA3: string; continent?: string }): void;
-}
-
-let owid: Promise<OwidData | null> | null = null;
-function chargerOwid(): Promise<OwidData | null> {
-  // Même fichier que le panneau Indicateurs (déjà en cache du navigateur) : aucune donnée nouvelle.
-  owid ??= fetch(import.meta.env.BASE_URL + "data/raw/OWID_DATA.json")
-    .then((r) => (r.ok ? (r.json() as Promise<OwidData>) : null))
-    .catch(() => null);
-  return owid;
+  /** À appeler quand l'ouverture est terminée : affiche les rubriques qui ont du contenu et masque les vides. */
+  settled(): void;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, html = ""): HTMLElementTagNameMap[K] {
@@ -35,19 +32,44 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, html = "
   return e;
 }
 
+// Une rubrique = un titre (avec une zone d'actions à droite) et un corps.
+function rubrique(id: string, titre: string) {
+  const racine = el("section", "card-sec");
+  racine.dataset.sec = id;
+  const t = el("h3", "card-sec-titre");
+  const nom = el("span", "card-sec-nom");
+  nom.textContent = titre;
+  const actions = el("span", "card-sec-actions");
+  t.append(nom, actions);
+  const corps = el("div", "card-sec-corps");
+  racine.append(t, corps);
+  return { racine, actions, corps };
+}
+
 export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
-  const panel = document.getElementById("fiche-panel");
-  const ouvrir = document.getElementById("fiche-open-dossier");
-  const titre = document.getElementById("fiche-title");
-  const sousTitre = document.getElementById("fiche-subtitle");
-  const fermer = document.getElementById("fiche-close");
-  if (!panel || !ouvrir || !titre || !sousTitre || !fermer || panel.querySelector(".card-stamp")) return null;
+  const $ = (id: string) => document.getElementById(id);
+  const panel = $("fiche-panel");
+  const ouvrir = $("fiche-open-dossier");
+  const titre = $("fiche-title");
+  const sousTitre = $("fiche-subtitle");
+  const fermer = $("fiche-close");
+  const listeDirigeants = $("fiche-leaders-list");
+  const ajoutDirigeant = $("fiche-leaders-add");
+  const poi = $("fiche-extra-poi");
+  const infos = $("fiche-keyinfo") as HTMLTextAreaElement | null;
+  const chiffresConteneur = $("fiche-extra-indicator");
+  const groupes = $("fiche-extra-groups");
+  const notes = $("fiche-notes") as HTMLTextAreaElement | null;
+  const statut = $("fiche-save-status");
+  const liens = $("fiche-extra-links");
+  if (!panel || !ouvrir || !titre || !sousTitre || !fermer || !listeDirigeants || !ajoutDirigeant || !poi || !infos || !chiffresConteneur || !groupes || !notes || !statut || !liens) return null;
+  if (panel.querySelector(".card-stamp")) return null;
 
-  // Tout ce qui suit le bouton « Ouvrir le dossier » (dirigeants, infos clés, indicateurs, groupes, notes, liens…)
-  const reste: ChildNode[] = [];
-  for (let n = ouvrir.nextSibling; n; n = n.nextSibling) reste.push(n);
+  // Les anciens intitulés « Dirigeants / Infos clés / Notes » : chaque rubrique a maintenant son propre titre.
+  panel.querySelectorAll(":scope > label.field-label").forEach((l) => l.remove());
 
-  const timbre = el("div", "card-stamp");
+  // --- en-tête ------------------------------------------------------------------------------------------------
+  const timbre = el("div", "card-stamp d-perfo");
   const tuile = el("div", "card-tile");
   const titres = el("div", "card-titles");
   titres.append(titre, sousTitre);
@@ -61,25 +83,163 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   ouvrir.innerHTML = `Ouvrir le dossier<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
   ouvrir.removeAttribute("style");
 
-  const volet = document.createElement("details");
-  volet.className = "card-quick";
-  const resume = document.createElement("summary");
-  resume.textContent = "Fiche rapide";
-  const corps = el("div", "card-quick-body");
-  for (const n of reste) corps.appendChild(n);
-  volet.append(resume, corps);
+  const haut = el("div", "card-top");
+  haut.append(tete, chiffres, ouvrir);
 
-  timbre.append(fermer, tete, chiffres, ouvrir, volet);
+  // --- rubriques ----------------------------------------------------------------------------------------------
+  const sInfos = rubrique("infos", "Infos clés");
+  const faitsVue = el("div", "card-facts");
+  const vide = el("p", "card-vide");
+  vide.textContent = "Rien n'est encore renseigné pour ce pays.";
+  const zoneEdition = el("div", "card-edit");
+  const aideEdition = el("p", "card-aide");
+  aideEdition.textContent = "Une information par ligne, sous la forme « Libellé : valeur ».";
+  infos.placeholder = "Monnaie : …\nFête nationale : …\nLangue(s) parlée(s) : …";
+  infos.rows = 4;
+  zoneEdition.append(aideEdition, infos);
+  const modifier = el("button", "card-act edit-control");
+  modifier.type = "button";
+  modifier.textContent = "Modifier";
+  sInfos.actions.appendChild(modifier);
+  sInfos.corps.append(faitsVue, vide, zoneEdition);
+
+  const sDirigeants = rubrique("dirigeants", "Dirigeants");
+  sDirigeants.corps.append(listeDirigeants, ajoutDirigeant);
+
+  const sGroupes = rubrique("groupes", "Groupes");
+  sGroupes.corps.appendChild(groupes);
+
+  const sChiffres = rubrique("chiffres", "Chiffres");
+  sChiffres.corps.appendChild(chiffresConteneur);
+
+  const sLiens = rubrique("liens", "Liens");
+  sLiens.corps.appendChild(liens);
+
+  const sPoi = rubrique("poi", "Points d'intérêt");
+  sPoi.corps.appendChild(poi);
+
+  const sNotes = rubrique("notes", "Notes");
+  const notesVue = el("p", "card-notes-vue");
+  sNotes.corps.append(notesVue, notes);
+
+  const corps = el("div", "card-body");
+  corps.append(sInfos.racine, sDirigeants.racine, sGroupes.racine, sChiffres.racine, sLiens.racine, sPoi.racine, sNotes.racine, statut);
+  timbre.append(fermer, haut, corps);
   panel.appendChild(timbre);
 
+  // --- états -------------------------------------------------------------------------------------------------
+  // Peut-on modifier ? Même règle que dossier.ts : administrateur ET pas en mode lecture (les champs sont alors en lecture seule).
+  const peutModifier = () => !document.body.classList.contains("read-only-mode") && !infos.readOnly;
+  let edition = false;
+  let faits: Fait[] = [];
+
+  function ligneFait(f: Fait): HTMLElement {
+    const r = el("div", "card-fact");
+    r.dataset.genre = f.genre;
+    const ico = el("span", "card-fact-ico d-perfo", ICONE_FAIT[f.genre]);
+    const txt = el("span", "card-fact-txt");
+    if (f.libelle) {
+      const l = el("span", "card-fact-libelle");
+      l.textContent = f.libelle;
+      txt.appendChild(l);
+    }
+    const v = el("span", "card-fact-valeur");
+    v.textContent = f.valeur;
+    txt.appendChild(v);
+    r.append(ico, txt);
+    return r;
+  }
+
+  // Dirigeants (lecture seule) : « Statut — Nom » devient deux lignes, le statut en petit et le nom en titre.
+  function habillerDirigeants() {
+    listeDirigeants!.querySelectorAll<HTMLElement>(".fiche-leader-readonly:not([data-habille])").forEach((r) => {
+      const t = r.textContent ?? "";
+      const i = t.indexOf(" — ");
+      r.dataset.habille = "1";
+      r.replaceChildren();
+      if (i > 0) {
+        const role = el("span", "ld-role");
+        role.textContent = t.slice(0, i);
+        r.appendChild(role);
+      }
+      const nom = el("span", "ld-nom");
+      nom.textContent = i > 0 ? t.slice(i + 3) : t;
+      r.appendChild(nom);
+    });
+  }
+
+  const masquer = (s: { racine: HTMLElement }, cache: boolean) => {
+    s.racine.hidden = cache;
+  };
+
+  function majInfos() {
+    const peut = peutModifier();
+    if (!peut) edition = false;
+    faits = lireInfosCles(infos!.value);
+    faitsVue.replaceChildren(...faits.map(ligneFait));
+    faitsVue.hidden = edition || !faits.length;
+    vide.hidden = edition || !!faits.length || !peut;
+    zoneEdition.hidden = !edition;
+    modifier.hidden = !peut;
+    modifier.textContent = edition ? "Terminer" : "Modifier";
+    modifier.setAttribute("aria-expanded", String(edition));
+  }
+
+  function refresh() {
+    const peut = peutModifier();
+    habillerDirigeants();
+    majInfos();
+    masquer(sInfos, !peut && !faits.length);
+    masquer(sDirigeants, !peut && !listeDirigeants!.querySelector(".fiche-leader-row"));
+    masquer(sGroupes, !peut && !groupes!.querySelector(".member-chip"));
+    masquer(sPoi, !peut && !poi!.querySelector(".fiche-poi-row"));
+    const texte = notes!.value.trim();
+    notesVue.textContent = texte;
+    notesVue.hidden = peut || !texte;
+    notes!.hidden = !peut;
+    masquer(sNotes, !peut && !texte);
+  }
+
+  modifier.addEventListener("click", () => {
+    edition = !edition;
+    majInfos();
+    if (edition) infos.focus();
+  });
+  // Pendant la saisie, les lignes affichées suivent (l'enregistrement, lui, est fait par dossier.ts).
+  infos.addEventListener("input", () => {
+    faits = lireInfosCles(infos.value);
+  });
+  notes.addEventListener("input", () => {
+    notesVue.textContent = notes.value.trim();
+  });
+  // Passage en mode lecture (ou retour) pendant que la carte est ouverte.
+  new MutationObserver(() => {
+    if (panel.classList.contains("open")) refresh();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  // --- ouverture d'un pays -------------------------------------------------------------------------------------
   let seq = 0; // une réponse tardive d'un pays précédent ne doit pas écraser le pays courant
+  let garde: number | null = null;
+  const finir = () => {
+    if (garde) {
+      window.clearTimeout(garde);
+      garde = null;
+    }
+    delete corps.dataset.etat;
+    refresh();
+  };
   return {
     show({ isoA3, continent }) {
       const ma = ++seq;
       const info = continentInfo(continent);
       sousTitre.textContent = info.fr;
       panel.dataset.teinte = info.teinte;
-      volet.open = false;
+      edition = false;
+      // Le contenu du pays précédent ne doit pas rester visible pendant le chargement du nouveau.
+      corps.dataset.etat = "chargement";
+      corps.scrollTop = 0;
+      if (garde) window.clearTimeout(garde);
+      garde = window.setTimeout(finir, 5000); // filet : si l'ouverture n'aboutit pas, on affiche ce qu'on a
 
       const f = deps.getFeature(isoA3);
       tuile.innerHTML = f ? silhouetteSvg(f, { largeur: 96, hauteur: 84 }) : "";
@@ -87,7 +247,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
 
       chiffres.hidden = true;
       chiffres.innerHTML = "";
-      void chargerOwid().then((data) => {
+      void owidData().then((data) => {
         if (ma !== seq || !data) return;
         const d = data[isoA3];
         const pop = d?.population;
@@ -96,11 +256,11 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
         const cases: string[] = [];
         const annees: number[] = [];
         if (pop) {
-          cases.push(`<div class="card-stat"><span class="v">${formaterPopulation(pop.v)}</span><span class="l">habitants · ${pop.y}</span></div>`);
+          cases.push(`<div class="card-stat"><span class="v">${formatOwidNumber(pop.v, 0)}</span><span class="l">habitants · ${pop.y}</span></div>`);
           annees.push(pop.y);
         }
         if (pib) {
-          cases.push(`<div class="card-stat"><span class="v">${formaterEntier(pib.v)}\u202f$</span><span class="l">PIB par habitant<br>($ int.) · ${pib.y}</span></div>`);
+          cases.push(`<div class="card-stat"><span class="v">${formatOwidNumber(pib.v, 0)}\u202f$</span><span class="l">PIB par habitant<br>($ int.) · ${pib.y}</span></div>`);
           annees.push(pib.y);
         }
         const min = Math.min(...annees);
@@ -111,5 +271,6 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
         chiffres.hidden = false;
       });
     },
+    settled: finir,
   };
 }

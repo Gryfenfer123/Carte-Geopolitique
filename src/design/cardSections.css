@@ -1,0 +1,115 @@
+/* ===========================================================================
+   Rubriques de la carte du pays (src/design/countryCard.ts) : infos clés, dirigeants, groupes, liens, points d'intérêt, notes.
+   Échelle typographique de la carte (une seule, partout) :
+     titre de rubrique  Bodoni 700 18   ·   nom propre / chiffre  Bodoni 700 17-19
+     libellé            Bricolage 600 12 ·  texte et valeur        Bricolage 500-600 14-15
+   Les couleurs qui sont des DONNÉES (points de groupe, points de catégorie de lien) restent celles de la base.
+   =========================================================================== */
+
+/* Chargement : on ne montre pas les rubriques du pays précédent pendant que le nouveau se remplit. */
+.card-body[data-etat="chargement"] > * { display: none; }
+.card-body[data-etat="chargement"]::before {
+  content: "Chargement du dossier…"; display: block; padding: 22px 0; font: 600 13px var(--font-ui); color: var(--d-ink-2);
+}
+
+.card-sec { padding: 18px 0 2px; }
+.card-sec-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 700 18px/1.1 var(--font-display); color: var(--d-ink); }
+.card-sec-nom { order: 0; }
+.card-sec-titre::after { content: ""; order: 1; flex: 1; border-top: 1.5px dashed var(--d-line); }
+.card-sec-actions { order: 2; display: flex; gap: 6px; }
+.card-sec-actions:empty { display: none; }
+.card-act {
+  appearance: none; background: transparent; color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill);
+  padding: 4px 11px; font: 600 12px/1.2 var(--font-ui); cursor: pointer;
+}
+.card-act:hover { background: var(--d-paper-2); }
+.card-vide { margin: 0; font: 500 13px/1.4 var(--font-ui); color: var(--d-ink-2); }
+.card-aide { margin: 0 0 6px; font: 500 12px/1.4 var(--font-ui); color: var(--d-ink-2); }
+
+/* Les anciens intitulés posés par les modules (« Groupes », « Points d'intérêt »…) : la rubrique a déjà son titre. */
+.card-sec .field-label { display: none; }
+.card-sec .muted { font: 500 13px/1.4 var(--font-ui); color: var(--d-ink-2); }
+
+/* ---------- Infos clés : une ligne par information, avec son petit timbre ---------- */
+.card-facts { display: flex; flex-direction: column; }
+.card-fact { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; column-gap: 13px; padding: 9px 0; border-bottom: 1px dashed var(--d-line-2); }
+.card-fact:last-child { border-bottom: 0; }
+.card-fact-ico { --r: 1.7px; --s: 7px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--d-cat-4); color: var(--d-on-cat); }
+.card-fact[data-genre="monnaie"] .card-fact-ico { background: var(--d-cat-3); }
+.card-fact[data-genre="fete"] .card-fact-ico { background: var(--d-cat-6); }
+.card-fact[data-genre="langues"] .card-fact-ico { background: var(--d-cat-1); }
+.card-fact-ico svg { width: 20px; height: 20px; }
+.card-fact-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.card-fact-libelle { font: 600 12px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.card-fact-valeur { font: 600 15px/1.3 var(--font-ui); color: var(--d-ink); overflow-wrap: anywhere; }
+
+/* Zone de saisie (administrateur) : même peau que tous les champs du site, même police que le reste. */
+.card-edit textarea, .card-sec[data-sec="notes"] textarea {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  font: 500 14px/1.5 var(--font-ui); color: var(--d-ink); background: var(--d-well);
+  border: 1.5px solid var(--d-line); border-radius: var(--d-r-m); padding: 9px 11px;
+}
+.card-sec[data-sec="notes"] textarea { min-height: 96px; font-weight: 400; }
+.card-notes-vue { margin: 0; font: 400 14px/1.6 var(--font-ui); color: var(--d-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Dirigeants : le statut en petit, le nom en titre ---------- */
+#fiche-leaders-list .fiche-leader-readonly { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-bottom: 1px dashed var(--d-line-2); }
+#fiche-leaders-list .fiche-leader-readonly:last-child { border-bottom: 0; }
+.ld-role { font: 600 12px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.ld-nom { font: 700 17px/1.25 var(--font-display); color: var(--d-ink); overflow-wrap: anywhere; }
+/* Édition : mêmes champs que partout (la base), seulement alignés. */
+#fiche-leaders-list .fiche-leader-row:not(.fiche-leader-readonly) { align-items: center; margin-bottom: 8px; }
+#fiche-leaders-add, #fiche-extra-poi > .btn-small, #fiche-extra-links .fiche-links-header .btn-small { margin-top: 4px; }
+
+/* ---------- Groupes : des pastilles de papier, le point de couleur est celui du groupe (donnée) ---------- */
+.card-sec .fiche-groups { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
+.card-sec .member-chip {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 6px 12px 6px 10px;
+  background: var(--d-paper-2); color: var(--d-ink); border: 1.5px solid var(--d-line-2); border-radius: 14px;
+  font: 600 12.5px/1.25 var(--font-ui); text-align: left;
+}
+.card-sec .member-chip-clickable:hover { border-color: var(--d-ink); background: var(--d-hover); }
+.card-sec .member-chip .group-dot { width: 10px; height: 10px; box-shadow: 0 0 0 1.5px var(--d-paper); }
+.card-sec .member-chip button { color: var(--d-ink-2); font: 700 14px/1 var(--font-ui); padding: 0 2px; }
+.card-sec .member-chip button:hover { color: var(--d-danger); }
+.card-sec .fiche-groups-select { max-width: none; margin-top: 10px; font: 500 13px var(--font-ui); }
+
+/* ---------- Points d'intérêt ---------- */
+.card-sec .fiche-poi-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.card-sec .fiche-poi-name {
+  background: var(--d-paper-2); color: var(--d-ink); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-pill);
+  padding: 7px 13px; font: 600 13px/1.2 var(--font-ui);
+}
+.card-sec .fiche-poi-name:hover { border-color: var(--d-ink); color: var(--d-ink); background: var(--d-hover); }
+
+/* ---------- Liens ---------- */
+.card-sec .links-section { margin-top: 0; }
+/* Le titre « Liens » est déjà celui de la rubrique : on ne garde que le bouton d'ajout (administrateur). */
+.card-sec .fiche-links-header { justify-content: flex-end; }
+.card-sec .fiche-links-header > span { display: none; }
+.card-sec .fiche-links-visibility { margin: 4px 0; font: 500 13px/1.35 var(--font-ui); color: var(--d-ink); }
+.card-sec .fiche-subdivisions-type { font: 500 12.5px var(--font-ui); background: var(--d-well); border: 1.5px solid var(--d-line); color: var(--d-ink); border-radius: var(--d-r-s); padding: 3px 7px; }
+/* Le curseur de période est celui du reste du site (shell.css) ; on lui laisse seulement la place de ses étiquettes d'années, qui dépassent de la piste. */
+.card-sec .fiche-timeline { margin: 12px 0 4px; }
+.card-sec .fiche-timeline .rs-track { margin: 24px 20px 8px; }
+.card-sec .timeline-top { font: 600 12px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.card-sec input[type="checkbox"] { accent-color: var(--d-ink); }
+.card-sec .fiche-links-list { gap: 0; margin-top: 8px; }
+.card-sec .link-row {
+  --lc: var(--link-autre, #c9bfa9);
+  gap: 10px; padding: 9px 4px; border-radius: 0; background: transparent; color: var(--d-ink);
+  border-bottom: 1px dashed var(--d-line-2); font: 500 13.5px/1.3 var(--font-ui);
+}
+.card-sec .link-row:last-child { border-bottom: 0; }
+.card-sec .link-row:hover { background: var(--d-paper-2); }
+.card-sec .link-row.link-diplomatie { --lc: var(--link-diplomatie, #5cb37e); color: var(--d-ink); }
+.card-sec .link-row.link-conflit { --lc: var(--link-conflit, #e35c50); color: var(--d-ink); }
+.card-sec .link-row.link-economie { --lc: var(--link-economie, #5b9fe0); color: var(--d-ink); }
+.card-sec .link-row.link-culture { --lc: var(--link-culture, #c07de0); color: var(--d-ink); }
+.card-sec .link-row.link-autre { --lc: var(--link-autre, #c9bfa9); color: var(--d-ink); }
+.card-sec .link-cat-dot { width: 10px; height: 10px; background: var(--lc); box-shadow: 0 0 0 1.5px var(--d-paper), 0 0 0 2.5px var(--d-line-2); }
+.card-sec .link-row strong { font: 700 15px/1.25 var(--font-display); color: var(--d-ink); }
+.card-sec .link-row .muted { font: 500 12px var(--font-ui); }
+
+/* ---------- Mention d'enregistrement ---------- */
+#fiche-save-status { margin-top: 12px; min-height: 16px; font: 600 12px/1.3 var(--font-ui); color: var(--d-ink-2); }

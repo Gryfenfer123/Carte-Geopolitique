@@ -7,6 +7,8 @@ import "./base.css";
 import "./shell.css";
 import "./map.css";
 import "./countryCard.css";
+import "./cardSections.css";
+import "./cardIndicators.css";
 import "./dossier.css";
 import "./frise.css";
 import "./tree.css";
