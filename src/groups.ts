@@ -22,7 +22,9 @@ import { fetchAll } from "./fetchAll";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
-import { TRASH_ICON_SVG } from "./dossier";
+import { createGroupDirectory } from "./groupDirectory";
+import { createGroupHero } from "./groupHero";
+import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
 export type CountryLite = {
   isoA3: string;
@@ -33,7 +35,16 @@ export type CountryLite = {
 };
 
 type GroupCategory = { id: string; name: string };
-type Group = { id: string; name: string; color: string; category_id: string | null; created_by: string | null; members: Set<string> };
+type Group = {
+  id: string;
+  name: string;
+  color: string;
+  category_id: string | null;
+  created_by: string | null;
+  members: Set<string>;
+  // Statut de chaque pays membre dans l'organisation (groupes_v5) : « Membre », « Pays candidat »…
+  status: Map<string, MemberStatus>;
+};
 
 const GROUP_CATEGORY_DEFAULTS: { id: string; name: string }[] = [
   { id: "gcat-institutions", name: "Institutions politiques" },
@@ -101,16 +112,16 @@ export function initGroupsSystem(deps: {
   root.innerHTML = `
     <div id="groups-panel" class="panel side-panel">
       <button class="close-x" id="groups-close" aria-label="Fermer">&times;</button>
-      <h2>Groupes de pays</h2>
-      <p class="muted">Cochez un groupe pour surligner ses pays membres sur la carte. Cliquez la flèche pour modifier son nom, sa couleur, sa catégorie et ses membres ; cliquez son nom pour ouvrir son dossier.</p>
+      <h2>Organisations</h2>
       <div id="groups-list"></div>
-      <div class="groups-new edit-control">
-        <input type="text" id="group-new-name" placeholder="Nom du groupe (ex. UE, OPEP...)">
-        <input type="color" id="group-new-color" value="#e8b34a" title="Couleur du groupe">
-        <select id="group-new-category"><option value="">— aucune catégorie —</option></select>
+      <details class="groups-new edit-control gd-new">
+        <summary>Ajouter une organisation</summary>
+        <input type="text" id="group-new-name" placeholder="Nom (ex. UE, OPEP...)">
+        <input type="color" id="group-new-color" value="#e8b34a" title="Couleur de l'organisation">
+        <select id="group-new-category"><option value="">— aucune famille —</option></select>
         <button id="group-new-add" class="btn-small">&#43; Ajouter</button>
-      </div>
-      <div id="group-new-status" class="muted" style="min-height:14px;margin-top:4px;"></div>
+        <div id="group-new-status" class="muted" style="min-height:14px;margin-top:4px;"></div>
+      </details>
     </div>
   `;
   while (root.firstChild) document.body.appendChild(root.firstChild);
@@ -129,6 +140,8 @@ export function initGroupsSystem(deps: {
   const groupDocs = new Map<string, Group>();
   const visibleGroups = new Set<string>();
   let expandedGroupId: string | null = null;
+  // Statut donné aux pays que l'on ajoute à une organisation (choisi dans l'éditeur ; par défaut le premier statut).
+  const newMemberStatus = new Map<string, MemberStatus>();
 
   // -------------------------------------------------------------------------
   // Mode "Ajouter pays sur la carte" (édition d'un groupe) — porté de
@@ -202,11 +215,13 @@ export function initGroupsSystem(deps: {
   }
   async function loadGroups() {
     const [{ data: groupRows }, { data: memberRows }] = await Promise.all([
-      supabase.from("groups").select("id, name, color, category_id, created_by"),
-      fetchAll<{ group_id: string; country_id: string }>((a, b) => supabase.from("group_members").select("group_id, country_id").order("group_id").order("country_id").range(a, b)),
+      supabase.from("groups").select("id, name, color, category_id, created_by, kind"),
+      fetchAll<{ group_id: string; country_id: string; status: string | null; status_rank: number | null }>((a, b) => supabase.from("group_members").select("group_id, country_id, status, status_rank").order("group_id").order("country_id").range(a, b)),
     ]);
     groupDocs.clear();
     (groupRows || []).forEach((row) => {
+      // Seules les organisations s'affichent : les listes thématiques et les anciens sous-groupes fondus sont mis de côté (groupes_v5).
+      if (row.kind && row.kind !== "organisation") return;
       groupDocs.set(row.id, {
         id: row.id,
         name: row.name,
@@ -214,11 +229,15 @@ export function initGroupsSystem(deps: {
         category_id: row.category_id,
         created_by: row.created_by,
         members: new Set(),
+        status: new Map(),
       });
     });
     (memberRows || []).forEach((row) => {
       const g = groupDocs.get(row.group_id);
-      if (g) g.members.add(row.country_id);
+      const rank = row.status_rank ?? 0;
+      if (!g || rank >= HIDDEN_RANK) return;
+      g.members.add(row.country_id);
+      g.status.set(row.country_id, { label: row.status || "Membre", rank });
     });
   }
 
@@ -401,7 +420,7 @@ export function initGroupsSystem(deps: {
     nameLabel.textContent = "Couleur & nom";
     const catLabel = document.createElement("label");
     catLabel.className = "field-label";
-    catLabel.textContent = "Catégorie";
+    catLabel.textContent = "Famille";
     metaRow.appendChild(nameLabel);
     const colorNameRow = document.createElement("div");
     colorNameRow.style.display = "flex";
@@ -431,6 +450,7 @@ export function initGroupsSystem(deps: {
       const c = deps.getAllCountries().find((x) => x.isoA3 === iso3);
       const chip = document.createElement("span");
       chip.className = "member-chip";
+      chip.title = gr.status.get(iso3)?.label || "Membre";
       if (c) {
         const flagNode = flagSvgSpan(c.slug, c.iso2);
         if (flagNode) chip.appendChild(flagNode);
@@ -456,6 +476,27 @@ export function initGroupsSystem(deps: {
     // tout — un visiteur non-admin pouvait ajouter des pays à un groupe.
     // Rendu uniquement si `editable` (calculé plus haut à partir de
     // canModify(gr)).
+    // Statut donné aux pays ajoutés (Membre, Pays candidat…) — les statuts déjà utilisés dans cette organisation.
+    if (editable) {
+      const stLabel = document.createElement("label");
+      stLabel.className = "field-label";
+      stLabel.textContent = "Statut des pays que vous ajoutez";
+      const stSel = document.createElement("select");
+      stSel.className = "edit-control";
+      const opts = usedStatuses(gr.status);
+      opts.forEach((o) => {
+        const opt = document.createElement("option");
+        opt.value = o.label;
+        opt.textContent = o.label;
+        stSel.appendChild(opt);
+      });
+      const cur = newMemberStatus.get(groupId);
+      stSel.value = cur && opts.some((o) => o.label === cur.label) ? cur.label : opts[0].label;
+      newMemberStatus.set(groupId, opts.find((o) => o.label === stSel.value) || opts[0]);
+      stSel.addEventListener("change", () => newMemberStatus.set(groupId, opts.find((o) => o.label === stSel.value) || opts[0]));
+      container.appendChild(stLabel);
+      container.appendChild(stSel);
+    }
     const mapAddBtn = document.createElement("button");
     mapAddBtn.type = "button";
     mapAddBtn.className = "btn-small edit-control" + (mapAddModeGroupId === groupId ? " active-mode" : "");
@@ -509,110 +550,72 @@ export function initGroupsSystem(deps: {
     deps.renderGroupLinks?.(linksHost, groupId, gr.name || groupId);
   }
 
-  function buildGroupRow(id: string, gr: Group): HTMLElement {
-    const wrap = document.createElement("div");
-    wrap.className = "group-row-wrap";
-    const row = document.createElement("div");
-    row.className = "group-row";
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.checked = visibleGroups.has(id);
-    cb.addEventListener("change", (e) => {
-      e.stopPropagation();
-      if (cb.checked) visibleGroups.add(id);
-      else visibleGroups.delete(id);
+  // Panneau en annuaire (src/groupDirectory.ts) : ce fichier ne fournit que les données et les actions.
+  const FAMILY_ORDER = ["gcat-securite", "gcat-institutions", "gcat-economie", "gcat-puissances"];
+  function orgViews(): OrgView[] {
+    return Array.from(groupDocs.values()).map((gr) => ({
+      id: gr.id,
+      name: gr.name,
+      color: gr.color,
+      familyId: gr.category_id,
+      members: gr.status,
+    }));
+  }
+  function countryInfo(iso3: string) {
+    const c = deps.getAllCountries().find((x) => x.isoA3 === iso3);
+    return c ? { name: frenchCountryName(c.name), slug: c.slug, iso2: c.iso2 } : null;
+  }
+  function setHighlighted(id: string, on: boolean) {
+    if (on) visibleGroups.add(id);
+    else visibleGroups.delete(id);
+    renderGroupHighlights();
+    deps.onVisibleGroupsChanged?.();
+  }
+  function toggleEditor(id: string) {
+    if (expandedGroupId === id) {
+      expandedGroupId = null;
+      if (mapAddModeGroupId === id) exitMapAddMode();
+      deps.onEditorClosed?.(id);
+    } else {
+      if (mapAddModeGroupId && mapAddModeGroupId !== id) exitMapAddMode();
+      expandedGroupId = id;
+    }
+    renderGroupsPanel();
+  }
+  const directory = createGroupDirectory($("groups-list"), {
+    getOrgs: orgViews,
+    familyName: groupCategoryName,
+    familyOrder: FAMILY_ORDER,
+    country: countryInfo,
+    isHighlighted: (id) => visibleGroups.has(id),
+    setHighlighted,
+    clearHighlights: () => {
+      visibleGroups.clear();
       renderGroupHighlights();
       deps.onVisibleGroupsChanged?.();
-    });
-    const dot = document.createElement("span");
-    dot.className = "group-dot";
-    dot.style.background = gr.color || "#999";
-    const name = document.createElement("span");
-    name.className = "group-name";
-    name.style.cursor = "pointer";
-    name.textContent = (gr.name || id) + " (" + gr.members.size + ")";
-    name.title = "Ouvrir le dossier de ce groupe";
-    name.addEventListener("click", (e) => {
-      e.stopPropagation();
+    },
+    highlightedCount: () => visibleGroups.size,
+    openDossier: (id) => {
+      const gr = groupDocs.get(id);
+      if (!gr) return;
       if (deps.resolveGroupClickForLink?.(id, gr.name || id)) return;
       deps.openGroupDossier(id, gr.name || id, gr.color);
-    });
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "group-members-toggle";
-    toggle.title = "Modifier (nom, couleur, catégorie, membres)";
-    toggle.textContent = expandedGroupId === id ? "▴" : "▾";
-    toggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (expandedGroupId === id) {
-        expandedGroupId = null;
-        if (mapAddModeGroupId === id) exitMapAddMode();
-        deps.onEditorClosed?.(id);
-      } else {
-        if (mapAddModeGroupId && mapAddModeGroupId !== id) exitMapAddMode();
-        expandedGroupId = id;
-      }
-      renderGroupsPanel();
-    });
-    row.appendChild(cb);
-    row.appendChild(dot);
-    row.appendChild(name);
-    row.appendChild(toggle);
-    if (canModify(gr)) {
-      const del = document.createElement("button");
-      del.className = "group-del entry-del";
-      del.style.cssText = "position:static;opacity:1;";
-      del.innerHTML = TRASH_ICON_SVG;
-      del.title = "Supprimer ce groupe";
-      del.addEventListener("click", (e) => {
-        e.stopPropagation();
-        deleteGroup(id);
-      });
-      row.appendChild(del);
-    }
-    wrap.appendChild(row);
-    if (expandedGroupId === id) {
-      const editor = document.createElement("div");
-      editor.className = "group-members-editor";
-      renderGroupEditor(editor, id);
-      wrap.appendChild(editor);
-    }
-    return wrap;
-  }
+    },
+    canEdit: () => isAdmin(),
+    editingId: () => expandedGroupId,
+    toggleEditor,
+    renderEditor: renderGroupEditor,
+    deleteOrg: (id) => deleteGroup(id),
+  });
+  const hero = createGroupHero({
+    getOrg: (id) => orgViews().find((o) => o.id === id) || null,
+    familyName: groupCategoryName,
+    country: countryInfo,
+    setHighlighted,
+  });
 
   function renderGroupsPanel() {
-    const list = $("groups-list");
-    list.innerHTML = "";
-    if (!groupDocs.size) {
-      list.innerHTML = '<p class="muted">Aucun groupe. Créez-en un ci-dessous (ex. UE, OTAN, OPEP...).</p>';
-      return;
-    }
-    const byCategory = new Map<string | null, [string, Group][]>();
-    groupDocs.forEach((gr, id) => {
-      const catId = gr.category_id && groupCategoryDocs.has(gr.category_id) ? gr.category_id : null;
-      if (!byCategory.has(catId)) byCategory.set(catId, []);
-      byCategory.get(catId)!.push([id, gr]);
-    });
-    const catIds = Array.from(byCategory.keys())
-      .filter((c): c is string => c !== null)
-      .sort((a, b) => (groupCategoryName(a) || "").localeCompare(groupCategoryName(b) || "", "fr"));
-    const hasCategories = catIds.length > 0;
-    catIds.forEach((catId) => {
-      const header = document.createElement("div");
-      header.className = "groups-cat-header";
-      header.textContent = groupCategoryName(catId) || "";
-      list.appendChild(header);
-      byCategory.get(catId)!.forEach(([id, gr]) => list.appendChild(buildGroupRow(id, gr)));
-    });
-    if (byCategory.has(null)) {
-      if (hasCategories) {
-        const header = document.createElement("div");
-        header.className = "groups-cat-header";
-        header.textContent = "Sans catégorie";
-        list.appendChild(header);
-      }
-      byCategory.get(null)!.forEach(([id, gr]) => list.appendChild(buildGroupRow(id, gr)));
-    }
+    directory.render();
   }
 
   function newGroupId(): string {
@@ -637,14 +640,20 @@ export function initGroupsSystem(deps: {
   async function toggleMember(groupId: string, iso3: string, add: boolean) {
     const gr = groupDocs.get(groupId);
     if (!gr || !canModify(gr)) return;
-    if (add) gr.members.add(iso3);
-    else gr.members.delete(iso3);
+    const st = newMemberStatus.get(groupId) || usedStatuses(gr.status)[0];
+    if (add) {
+      gr.members.add(iso3);
+      gr.status.set(iso3, st);
+    } else {
+      gr.members.delete(iso3);
+      gr.status.delete(iso3);
+    }
     renderGroupsPanel();
     renderGroupHighlights();
     try {
       if (add) {
         await ensureCountryRow(iso3);
-        await supabase.from("group_members").insert({ group_id: groupId, country_id: iso3 });
+        await supabase.from("group_members").insert({ group_id: groupId, country_id: iso3, status: st.label, status_rank: st.rank });
       } else {
         await supabase.from("group_members").delete().eq("group_id", groupId).eq("country_id", iso3);
       }
@@ -689,7 +698,7 @@ export function initGroupsSystem(deps: {
     const color = colorInput.value || "#e8b34a";
     const categoryId = catSelect.value || null;
     const id = newGroupId();
-    groupDocs.set(id, { id, name, color, category_id: categoryId, created_by: session.user.id, members: new Set() });
+    groupDocs.set(id, { id, name, color, category_id: categoryId, created_by: session.user.id, members: new Set(), status: new Map() });
     visibleGroups.add(id);
     nameInput.value = "";
     renderGroupsPanel();
@@ -706,21 +715,21 @@ export function initGroupsSystem(deps: {
   // Calque carte — porté de renderGroupHighlights()/gGroups (~8941-8957).
   // -------------------------------------------------------------------------
   function renderGroupHighlights() {
-    type Item = { id: string; color: string; feature: GeoJSON.Feature };
+    type Item = { id: string; color: string; near: boolean; feature: GeoJSON.Feature };
     const byIso = deps.getFeatureByIsoA3();
     const items: Item[] = [];
     groupDocs.forEach((gr, id) => {
       if (!visibleGroups.has(id)) return;
       gr.members.forEach((iso3) => {
         const f = byIso.get(iso3);
-        if (f) items.push({ id: id + "__" + iso3, color: gr.color || "#e8b34a", feature: f });
+        if (f) items.push({ id: id + "__" + iso3, color: gr.color || "#e8b34a", near: (gr.status.get(iso3)?.rank ?? 0) > 0, feature: f });
       });
     });
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
       .data(items, (d) => d.id)
       .join("path")
-      .attr("class", "group-highlight")
+      .attr("class", (d) => "group-highlight" + (d.near ? " group-highlight-near" : ""))
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
       .style("fill", (d) => d.color)
       .style("stroke", (d) => d.color);
@@ -850,6 +859,8 @@ export function initGroupsSystem(deps: {
     refreshForReadOnlyChange: () => {
       if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
     },
+    // En-tête de la page d'une organisation (appelé par dossier.ts à chaque ouverture de dossier).
+    onOwnerOpened: (type: string, id: string) => hero.onOwnerOpened(type, id),
     redrawHighlights: renderGroupHighlights,
     renderFicheGroups: renderFicheGroupsWidget,
     // Pour la recherche unifiée (src/search.ts) — porté de

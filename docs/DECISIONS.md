@@ -80,3 +80,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Arbres : le plan de travail reste bleu sombre en Jour comme en Nuit (les couleurs de légende sont des données choisies pour un fond sombre).
 
 - 2026-12-25 (optimisation) — `leaflet.vectorgrid` retiré (inutilisé). Toute liste qui peut dépasser 1 000 lignes se lit avec `fetchAll.ts`. Au glisser de la carte, on ne recalcule pas les tracés (seulement au zoom).
+
+- 2026-12-25 (groupes) — **Un groupe est une organisation**, avec un **statut par pays** (membre, candidat, partenaire…) ; plus de groupes éclatés pour une même organisation. Les listes thématiques (armes, GNL, minerais, nucléaire, routes de la soie) ne sont pas des groupes : mises de côté, destinées à devenir des calques de la carte. Le panneau « Groupes » devient un annuaire (recherche, familles, fiche) ; les 7 catégories communes des dossiers restent. Schengen et zone euro restent des organisations à part (Schengen inclut des États hors UE).

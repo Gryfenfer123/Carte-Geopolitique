@@ -834,6 +834,7 @@ indicatorsRedraw = indicatorsSystem.redrawOnMapChange;
 // cette affectation après coup suffit — sert à l'auto-lien de texte (un nom
 // de groupe mentionné devient un lien), voir dossier.ts/linkIndex.ts.
 ficheDeps.getGroups = () => groupsSystem.getGroupsList().map((g) => ({ id: g.id, name: g.name }));
+ficheDeps.onOwnerOpened = (type, id) => groupsSystem.onOwnerOpened(type, id);
 ficheDeps.renderFicheIndicator = (container, country) => indicatorsSystem.renderFicheIndicator(container, country);
 ficheDeps.renderFicheGroups = (container, country) => groupsSystem.renderFicheGroups(container, country);
 ficheDeps.renderFicheLinks = (container, country) => linksSystem?.renderFicheLinksWidget(container, "country", country.isoA3, frenchCountryName(country.name));

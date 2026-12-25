@@ -1,0 +1,81 @@
+// ---------------------------------------------------------------------------
+// En-tête de la page d'une organisation (en haut du sommaire de son dossier) :
+// chiffres par statut, bouton « Voir sur la carte », membres rangés par statut.
+// Branché par un seul appel depuis dossier.ts (deps.onOwnerOpened). Styles : src/design/groups.css.
+// ---------------------------------------------------------------------------
+
+import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
+import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
+
+export type HeroApi = {
+  getOrg(id: string): OrgView | null;
+  familyName(id: string): string | null;
+  country(iso3: string): CountryInfo | null;
+  setHighlighted(id: string, on: boolean): void;
+};
+
+export function createGroupHero(api: HeroApi) {
+  function host(): HTMLElement | null {
+    const summary = document.getElementById("dossier-summary");
+    if (!summary) return null;
+    let h = document.getElementById("group-hero");
+    if (!h) {
+      h = document.createElement("section");
+      h.id = "group-hero";
+      summary.insertBefore(h, summary.firstChild);
+    }
+    return h;
+  }
+
+  function onOwnerOpened(type: string, id: string) {
+    const h = host();
+    if (!h) return;
+    h.innerHTML = "";
+    const org = type === "group" ? api.getOrg(id) : null;
+    h.hidden = !org;
+    if (!org) return;
+
+    const fam = org.familyId ? api.familyName(org.familyId) : null;
+    if (fam) {
+      const k = document.createElement("div");
+      k.className = "gh-kicker";
+      k.textContent = fam;
+      h.appendChild(k);
+    }
+
+    const buckets = statusBuckets(org.members);
+    const stats = document.createElement("div");
+    stats.className = "gh-stats";
+    const total = document.createElement("div");
+    total.className = "gh-stat main";
+    total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">pays au total</span>';
+    (total.querySelector(".gh-num") as HTMLElement).textContent = String(visibleMemberCount(org.members));
+    stats.appendChild(total);
+    buckets.forEach((b) => {
+      const s = document.createElement("div");
+      s.className = "gh-stat";
+      s.innerHTML = '<span class="gh-num"></span><span class="gh-lab"></span>';
+      (s.querySelector(".gh-num") as HTMLElement).textContent = String(b.isos.length);
+      (s.querySelector(".gh-lab") as HTMLElement).textContent = b.label;
+      stats.appendChild(s);
+    });
+    h.appendChild(stats);
+
+    const map = document.createElement("button");
+    map.type = "button";
+    map.className = "gh-map";
+    map.textContent = "Voir sur la carte";
+    map.addEventListener("click", () => {
+      api.setHighlighted(org.id, true);
+      document.getElementById("dossier-view")?.classList.remove("open");
+    });
+    h.appendChild(map);
+
+    const members = document.createElement("div");
+    members.className = "gh-members";
+    renderMemberBuckets(members, buckets, org.color || "#999", api.country);
+    h.appendChild(members);
+  }
+
+  return { onOwnerOpened };
+}

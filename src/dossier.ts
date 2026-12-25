@@ -670,6 +670,8 @@ export function initFicheDossierSystem(deps: {
   // principe que renderFicheLinks ci-dessus.
   renderFichePoi?: (container: HTMLElement, country: CountryRef) => void;
   onFicheClose?: () => void;
+  // Chantier groupes : appelé à chaque ouverture d'un dossier (page d'une organisation, src/groupHero.ts).
+  onOwnerOpened?: (type: string, id: string) => void;
   // Point d'extension pour src/genealogy.ts — appelé au clic sur une
   // carte d'entrée de type "genealogy" (voir buildEntryEl) : dossier.ts
   // ignore tout de genealogy.ts, il se contente de relayer l'entrée
@@ -4161,6 +4163,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-theme-view").classList.remove("reading-mode");
     ($("dossier-reading-toggle") as HTMLButtonElement).textContent = "Mode lecture";
     $("dossier-view").classList.add("open");
+    deps.onOwnerOpened?.(owner.type, owner.id);
     // Rafraîchit l'index de liens (pays/groupes/sous-catégories/fiches/
     // membres d'arbres) en parallèle du reste — demande de Martin,
     // 2026-10-03 : liens auto rétroactifs dans les textes + rattachement

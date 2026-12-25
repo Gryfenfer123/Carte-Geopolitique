@@ -160,3 +160,9 @@ Chaque entrée de la base porte aussi ses sources (champ `sources`) ; le même t
 ## Données du groupe à vérifier dans l'atlas (hors dossier)
 - Le groupe « UE — États membres (27) » contient 28 pays en base : un pays de trop ou un titre périmé.
 - Le groupe « OTAN — Partenariat pour la paix » compte 15 pays en base, alors que l'OTAN indique 16 pays dans le PfP.
+
+## Réorganisation en organisations à statuts (groupes_v5, 2026-12-25)
+Aucune donnée nouvelle : les statuts (Membre, Pays candidat, Partenaire pour la paix, Partenaire dans le monde, Membre permanent, Membre élu 2026) reprennent **uniquement** les appartenances déjà présentes en base dans les anciens groupes. Rien n'a été ajouté ni corrigé à partir de la mémoire.
+- Ligne « -99 » dans l'UE : code technique qui n'est pas un pays ; masquée (statut « Hors liste »), non supprimée.
+- À vérifier avec sources (non touché) : Partenariat pour la paix = 15 pays (écart avec le décompte de l'OTAN noté plus haut) ; liste des 9 pays candidats à l'UE ; liste des membres élus du Conseil de sécurité 2026 ; Schengen (29), zone euro (21). Chaque liste devra être recoupée (≥ 1 source universitaire) avant d'être donnée comme sûre.
+
