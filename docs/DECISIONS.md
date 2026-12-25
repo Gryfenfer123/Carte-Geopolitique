@@ -82,3 +82,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - 2026-12-25 (optimisation) — `leaflet.vectorgrid` retiré (inutilisé). Toute liste qui peut dépasser 1 000 lignes se lit avec `fetchAll.ts`. Au glisser de la carte, on ne recalcule pas les tracés (seulement au zoom).
 
 - 2026-12-25 (groupes) — **Un groupe est une organisation**, avec un **statut par pays** (membre, candidat, partenaire…) ; plus de groupes éclatés pour une même organisation. Les listes thématiques (armes, GNL, minerais, nucléaire, routes de la soie) ne sont pas des groupes : mises de côté, destinées à devenir des calques de la carte. Le panneau « Groupes » devient un annuaire (recherche, familles, fiche) ; les 7 catégories communes des dossiers restent. Schengen et zone euro restent des organisations à part (Schengen inclut des États hors UE).
+
+- 2026-12-26 (design) — Le menu de gauche (`shell.ts`) n'observe plus que les panneaux qu'il range et le bouton du mode historique, et l'adoption tardive ne regarde que les enfants directs de la page (avant : toute la page, à chaque changement de classe).

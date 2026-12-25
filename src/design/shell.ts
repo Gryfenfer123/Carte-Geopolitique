@@ -45,7 +45,7 @@ type Entree = { cle: string; id?: string; libelle: string; icone: string; titre:
 
 // Panneaux qui se partagent le côté droit : un seul ouvert à la fois (la logique historique ne couvrait
 // ni Sources ni Favoris). `cle` = valeur de data-rail du bouton qui les ouvre.
-const PANNEAUX: { id: string; rail: string }[] = [
+export const PANNEAUX: { id: string; rail: string }[] = [
   { id: "indicators-panel", rail: "indicateurs" },
   { id: "groups-panel", rail: "groupes" },
   { id: "compare-panel", rail: "comparer" },
@@ -146,7 +146,9 @@ export function initShell(): void {
       }
       if (!enAttente.length) obs.disconnect();
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    // Pas de `subtree` : le module historique ajoute son bloc directement au <body> ; écouter tout l'arbre coûterait à chaque
+    // tuile ou tracé ajouté à la carte (zoom, déplacement).
+    obs.observe(document.body, { childList: true });
   }
 
   // --- bas gauche : légende des calques, fond de carte, Jour/Nuit ------------------------------------
@@ -240,7 +242,25 @@ export function initShell(): void {
       synchroniser();
     });
   };
-  new MutationObserver(planifier).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true });
+  // On n'écoute QUE les panneaux et le bouton Historique (et non les classes de toute la page) : la carte change des milliers
+  // de classes à chaque zoom ou survol, et ce surveillant se réveillait pour chacune — un des coûts de fluidité de la 1re version.
+  const obsClasses = new MutationObserver(planifier);
+  const surveilles = new Set<Element>();
+  const surveillerPanneaux = () => {
+    const cibles = [...PANNEAUX.map((p) => document.getElementById(p.id)), document.getElementById("historical-toggle-btn")];
+    for (const c of cibles) {
+      if (c && !surveilles.has(c)) {
+        surveilles.add(c);
+        obsClasses.observe(c, { attributes: true, attributeFilter: ["class"] });
+      }
+    }
+  };
+  surveillerPanneaux();
+  // Certains panneaux sont créés après nous (la fiche pays par exemple) : on les prend quand ils arrivent au <body>.
+  new MutationObserver(() => {
+    surveillerPanneaux();
+    planifier();
+  }).observe(document.body, { childList: true });
   synchroniser();
 
   // « Carte » : referme tout ce qui est ouvert à droite et quitte la vue historique.
