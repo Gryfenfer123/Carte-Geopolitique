@@ -49,7 +49,7 @@ export function renderMemberBuckets(container: HTMLElement, buckets: StatusBucke
   container.innerHTML = "";
   buckets.forEach((b) => {
     const sec = el("details", "gd-bucket");
-    if (b.isos.length <= 24) sec.open = true;
+    if (b.isos.length <= 40) sec.open = true;
     const sum = el("summary", "gd-bucket-title");
     sum.appendChild(toneSwatch(color, b.rank));
     sum.appendChild(el("span", "gd-bucket-label", b.label));
