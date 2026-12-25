@@ -96,3 +96,11 @@
 .card-quick[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .card-quick > summary:hover { color: var(--d-ink); }
 .card-quick-body { margin-top: 6px; padding-top: 12px; border-top: 1.5px dashed var(--d-line); }
+
+/* Petits écrans : la carte passe par-dessus le menu et prend toute la largeur
+   (ce bloc est ici, après la règle de base, sinon celle-ci l'emporterait). */
+@media (max-width: 640px) {
+  #fiche-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
+  #fiche-panel .card-stamp { max-height: calc(100vh - 100px); }
+}
+

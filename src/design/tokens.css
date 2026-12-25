@@ -74,6 +74,7 @@
   --d-sil-land: #fffbf2;                   /* couleur du pays dans les silhouettes en strates */
   --map-hover-stroke: rgba(255, 255, 255, 0.92);
   --map-poi: #ffe29a;
+  --map-poi-edge: #1b2447;
   --map-glass: rgba(15, 39, 71, 0.78);   /* pastille sombre posée sur la carte (crédits, indications) */
   --map-glass-ink: #f3ebdd;
 }
