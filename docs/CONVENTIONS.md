@@ -76,6 +76,11 @@ visuel sans navigateur.
   avec sa date quand elle explique un choix. Pas de commentaires qui répètent le code.
 - Chemins de données : `import.meta.env.BASE_URL + "data/…"`, jamais `/data/…`.
 
+### Habillage (design)
+- **Aucune couleur écrite en dur** dans un composant : utiliser les jetons de `src/design/tokens.css` (`--d-*`). Détail et exceptions : `docs/DESIGN.md`.
+- Une nouvelle feuille de style d'écran va dans `src/design/` et s'importe dans `src/design/index.ts` ; on ne grossit pas `style.css`.
+- Tout écran se vérifie en **Jour et en Nuit**.
+
 ## 5. Base de données
 
 Tout est dans `docs/BASE_DE_DONNEES.md` ; l'essentiel :

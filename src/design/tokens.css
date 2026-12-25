@@ -1,0 +1,152 @@
+/* ===========================================================================
+   Jetons de design — direction artistique « Poste de l'Atlas » (validée par Martin, 2026-12-25).
+   Une seule source pour les couleurs, les polices, les ombres et les arrondis de TOUT le site.
+   Règle : aucun fichier de style n'écrit une couleur en dur ; il utilise ces variables (voir docs/DESIGN.md).
+
+   Deux thèmes : Jour (papier clair, pastels) et Nuit (bleu nuit, papier plus clair en hauteur, liseré crème).
+   Le thème est posé par src/design/theme.ts sur <html data-theme="jour|nuit">.
+   =========================================================================== */
+
+:root {
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", "Didot", Georgia, serif;
+  --font-ui: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --d-r-s: 4px;
+  --d-r-m: 8px;
+  --d-r-l: 14px;
+  --d-r-pill: 999px;
+
+  /* Plus d'en-tête dans le flux : les panneaux se placent par rapport au bord de la fenêtre. */
+  --header-h: 0px;
+}
+
+/* ---------- JOUR (défaut) ---------- */
+:root,
+:root[data-theme="jour"] {
+  color-scheme: light;
+  --d-ink: #1b2447;          /* texte et traits forts */
+  --d-ink-2: #44507a;        /* texte secondaire (contraste ≥ 7 sur le papier) */
+  --d-paper: #fffbf2;        /* surface des cartes et panneaux */
+  --d-paper-2: #f3ecdd;      /* surface en retrait ou survolée */
+  --d-well: #efe7d6;         /* fond des champs de saisie */
+  --d-line: rgba(27, 36, 71, 0.22);
+  --d-line-2: rgba(27, 36, 71, 0.12);
+  --d-sh: 24, 32, 66;        /* teinte des ombres (R, V, B) */
+  --d-rim: rgba(255, 255, 255, 0.65);
+  --d-hover: #f3ecdd;
+  --d-focus: #1b2447;
+
+  /* pastels décoratifs (aplats, strates) */
+  --d-sky: #a9d3f5;
+  --d-lilac: #cdb9e6;
+  --d-sage: #b9d3a0;
+  --d-butter: #ffe29a;
+  --d-coral: #ff9e86;
+  --d-pink: #f5a9c6;
+
+  /* couleurs de catégories (le texte posé dessus est --d-on-cat) */
+  --d-cat-1: #a9d3f5;
+  --d-cat-2: #cdb9e6;
+  --d-cat-3: #ffe29a;
+  --d-cat-4: #b9d3a0;
+  --d-cat-5: #f5a9c6;
+  --d-cat-6: #ff9e86;
+  --d-on-cat: #1b2447;
+
+  /* action principale, accent, état sélectionné */
+  --d-accent: #1b2447;
+  --d-on-accent: #fffbf2;
+  --d-btn-bg: #1b2447;
+  --d-btn-fg: #fffbf2;
+  --d-sel: #a9d3f5;          /* fond d'un élément actif (menu, onglet, case cochée) */
+  --d-on-sel: #1b2447;
+
+  /* états */
+  --d-danger: #b3402a;
+  --d-danger-bg: #fbe3dc;
+  --d-ok: #2f6f4a;
+
+  /* carte : surbrillance des pays (la carte elle-même ne change pas) */
+  --map-select-stroke: #ffffff;
+  --map-select-fill: rgba(255, 255, 255, 0.14);
+  --d-sil-land: #fffbf2;                   /* couleur du pays dans les silhouettes en strates */
+  --map-hover-stroke: rgba(255, 255, 255, 0.92);
+  --map-poi: #ffe29a;
+  --map-glass: rgba(15, 39, 71, 0.78);   /* pastille sombre posée sur la carte (crédits, indications) */
+  --map-glass-ink: #f3ebdd;
+}
+
+/* ---------- NUIT ---------- */
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --d-ink: #f3ebdd;
+  --d-ink-2: #b7c5de;
+  --d-paper: #1b3c69;
+  --d-paper-2: #16325a;
+  --d-well: #0f2747;
+  --d-line: rgba(243, 235, 221, 0.26);
+  --d-line-2: rgba(243, 235, 221, 0.14);
+  --d-sh: 3, 8, 24;
+  --d-rim: rgba(255, 255, 255, 0.16);
+  --d-hover: #23497d;
+  --d-focus: #f6d27a;
+
+  --d-sky: #6fa8dc;
+  --d-lilac: #a894db;
+  --d-sage: #8fc194;
+  --d-butter: #f6d27a;
+  --d-coral: #f0907c;
+  --d-pink: #e48db3;
+
+  --d-cat-1: #245f8a;
+  --d-cat-2: #5a4e96;
+  --d-cat-3: #80651a;
+  --d-cat-4: #2f6f4a;
+  --d-cat-5: #9b4f73;
+  --d-cat-6: #9a4a38;
+  --d-on-cat: #f3ebdd;
+
+  --d-accent: #f6d27a;
+  --d-on-accent: #0f2747;
+  --d-btn-bg: #f6d27a;
+  --d-btn-fg: #0f2747;
+  --d-sel: #245f8a;
+  --d-on-sel: #f3ebdd;
+
+  --d-danger: #f0907c;
+  --d-danger-bg: #4a2630;
+  --d-ok: #8fc194;
+
+  --map-select-stroke: #f6d27a;
+  --map-select-fill: rgba(246, 210, 122, 0.14);
+  --d-sil-land: #f3ebdd;
+  --map-hover-stroke: rgba(246, 210, 122, 0.9);
+}
+
+/* ---------- Élévation « papier » : une seule lumière, en haut à gauche ----------
+   Les ombres tombent vers le bas à droite. En Nuit, l'ombre noire disparaît : on ajoute un liseré crème. */
+:root {
+  --d-elev-1: 0 0 0 0.5px rgba(var(--d-sh), 0.28), 1px 2px 3px rgba(var(--d-sh), 0.3);
+  --d-elev-2: 0 0 0 0.5px rgba(var(--d-sh), 0.3), 1px 2px 3px rgba(var(--d-sh), 0.28),
+    5px 9px 16px rgba(var(--d-sh), 0.3), 12px 22px 34px rgba(var(--d-sh), 0.2);
+  --d-elev-3: 0 0 0 0.5px rgba(var(--d-sh), 0.3), 2px 4px 5px rgba(var(--d-sh), 0.26),
+    9px 16px 26px rgba(var(--d-sh), 0.34), 22px 38px 60px rgba(var(--d-sh), 0.26);
+}
+:root[data-theme="nuit"] {
+  --d-elev-1: 0 0 0 1px var(--d-line-2), 1px 2px 3px rgba(var(--d-sh), 0.5);
+  --d-elev-2: 0 0 0 1px var(--d-line-2), 5px 9px 16px rgba(var(--d-sh), 0.5), 12px 22px 34px rgba(var(--d-sh), 0.35);
+  --d-elev-3: 0 0 0 1px var(--d-line), 9px 16px 26px rgba(var(--d-sh), 0.55), 22px 38px 60px rgba(var(--d-sh), 0.4);
+}
+
+/* ---------- Pont avec les anciennes variables ----------
+   Tout le CSS historique (style.css, frise*.css, historique.css…) lit ces noms : en les faisant pointer
+   vers les jetons, chaque écran prend le nouveau style sans être réécrit. */
+:root {
+  --ink: #14304f;                    /* fond derrière la carte (mer profonde, identique en Jour et en Nuit) */
+  --surface: var(--d-paper);
+  --surface-border: var(--d-line);
+  --border: var(--d-line);
+  --accent: var(--d-accent);
+  --text: var(--d-ink);
+  --text-dim: var(--d-ink-2);
+}

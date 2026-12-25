@@ -1,0 +1,194 @@
+/* ===========================================================================
+   Composants de base de la direction artistique « Poste de l'Atlas ».
+   Chargé APRÈS style.css et les feuilles de chaque module : à sélecteur égal, c'est lui qui gagne.
+   Il ne contient que du générique (texte, panneaux, boutons, champs, puces, fenêtres) ; ce qui est propre à
+   un écran vit dans le fichier de cet écran (shell.css, countryCard.css, dossier.css…).
+   Couleurs et polices : uniquement via les variables de tokens.css.
+   =========================================================================== */
+
+/* ---------- Texte ---------- */
+html,
+body {
+  background: var(--ink);
+  color: var(--d-ink);
+  font: 14px/1.45 var(--font-ui);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--font-display); font-optical-sizing: auto; color: var(--d-ink); }
+a { color: var(--d-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--d-sel); color: var(--d-on-sel); }
+.muted { color: var(--d-ink-2); font-size: 12px; }
+.field-label {
+  font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0;
+  color: var(--d-ink-2); margin: 14px 0 5px;
+}
+
+/* ---------- Focus visible : toujours un anneau net, jamais supprimé sans remplaçant ---------- */
+:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+button:focus-visible, [role="button"]:focus-visible, select:focus-visible, summary:focus-visible { outline-offset: 2px; }
+
+/* ---------- Barres de défilement fines ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--d-line) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--d-line); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--d-ink-2); background-clip: content-box; border: 3px solid transparent; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Surfaces papier ---------- */
+.panel {
+  background: var(--d-paper); color: var(--d-ink); border: 0;
+  border-radius: var(--d-r-m);
+  box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim);
+  font-size: 13px;
+}
+.panel.side-panel {
+  top: 68px; right: 16px; bottom: 16px; width: min(440px, calc(100vw - 32px));
+  background: var(--d-paper); border: 0; border-radius: var(--d-r-m);
+  padding: 20px 20px 22px; backdrop-filter: none;
+  box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
+}
+.panel.side-panel h2,
+#fiche-panel h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.15;
+  margin: 0 34px 6px 0; color: var(--d-ink);
+}
+.close-x {
+  top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%;
+  color: var(--d-ink); font-size: 17px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.close-x:hover { background: var(--d-paper-2); }
+
+/* ---------- Boutons ---------- */
+.btn-small {
+  background: transparent; color: var(--d-ink); font: 600 12.5px/1 var(--font-ui);
+  border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); padding: 7px 11px;
+  transition: background 0.12s, transform 0.08s;
+}
+.btn-small:hover { background: var(--d-paper-2); }
+.btn-small:active { transform: translateY(1px); }
+.btn-small.active-mode,
+.btn-small.active { background: var(--d-sel); color: var(--d-on-sel); border-color: var(--d-ink); }
+.btn-primary,
+.auth-submit {
+  background: var(--d-btn-bg); color: var(--d-btn-fg); font: 600 13px/1 var(--font-ui);
+  border: 0; border-radius: var(--d-r-m); padding: 11px 16px;
+  box-shadow: var(--d-elev-1);
+  transition: transform 0.08s, box-shadow 0.12s;
+}
+.btn-primary:hover, .auth-submit:hover { filter: none; opacity: 1; box-shadow: var(--d-elev-2); }
+.btn-primary:active, .auth-submit:active { transform: translateY(1px); box-shadow: var(--d-elev-1); }
+.btn-primary:disabled, .auth-submit:disabled, .btn-small:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
+/* Suppression : toujours reconnaissable, jamais confondue avec une action neutre. */
+.btn-danger, .btn-small.btn-danger { color: var(--d-danger); border-color: var(--d-danger); }
+
+/* ---------- Champs ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+select,
+textarea {
+  font: 13px/1.35 var(--font-ui); color: var(--d-ink);
+  background: var(--d-well); border: 1.5px solid var(--d-line); border-radius: var(--d-r-m);
+  padding: 8px 10px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+input::placeholder, textarea::placeholder { color: var(--d-ink-2); opacity: 0.85; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+select:focus, textarea:focus {
+  outline: none; border-color: var(--d-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--d-focus) 28%, transparent);
+}
+select { cursor: pointer; }
+select option { background: var(--d-paper); color: var(--d-ink); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--d-ink); }
+input[type="range"] { accent-color: var(--d-ink); }
+/* Les champs « incrustés » des panneaux gardent leur largeur pleine, mais prennent la même peau. */
+.panel.side-panel input[type="text"], .panel.side-panel textarea, .panel.side-panel select,
+#fiche-panel input[type="text"], #fiche-panel textarea, #fiche-panel select {
+  background: var(--d-well); border: 1.5px solid var(--d-line); border-radius: var(--d-r-m);
+  color: var(--d-ink); font: 13px/1.35 var(--font-ui);
+}
+.panel.side-panel input:focus, .panel.side-panel textarea:focus, .panel.side-panel select:focus,
+#fiche-panel input:focus, #fiche-panel textarea:focus, #fiche-panel select:focus { border-color: var(--d-ink); }
+.auth-form label, .entry-form label {
+  text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--d-ink-2);
+}
+.auth-form input, .entry-form input, .entry-form textarea { background: var(--d-well); border: 1.5px solid var(--d-line); border-radius: var(--d-r-m); color: var(--d-ink); font: 13px var(--font-ui); }
+
+/* ---------- Puces et étiquettes ---------- */
+.chip {
+  background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); color: var(--d-ink);
+  border-radius: var(--d-r-pill); padding: 6px 12px; font-size: 12.5px; font-weight: 500;
+}
+.chip.chip-static { background: transparent; border-color: transparent; }
+.chip.chip-toggle:hover { border-color: var(--d-ink); color: var(--d-ink); }
+.chip.chip-toggle.active { background: var(--d-sel); border-color: var(--d-ink); color: var(--d-on-sel); font-weight: 600; }
+.chip.chip-toggle.active .swatch.disputed { border-color: var(--d-on-sel); }
+.chip.chip-toggle.active .line-swatch { border-top-color: var(--d-on-sel); }
+.chip.chip-toggle:focus-within { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+.chip .dot.city { background: var(--d-ink); border-color: var(--d-paper); }
+.role-tag {
+  text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 600; color: var(--d-ink);
+  background: var(--d-sel); border: 0; border-radius: var(--d-r-pill); padding: 2px 9px;
+}
+
+/* ---------- Informations posées sur la carte (survol, crédits, bandeau) ---------- */
+#tooltip {
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-pill);
+  padding: 6px 13px; font: 600 12.5px var(--font-ui); box-shadow: var(--d-elev-2);
+}
+#scale-hint { background: var(--map-glass); color: var(--map-glass-ink); border-radius: var(--d-r-pill); }
+#link-banner {
+  background: var(--d-btn-bg); color: var(--d-btn-fg); border-radius: var(--d-r-pill);
+  padding: 9px 18px; font: 600 13px var(--font-ui); box-shadow: var(--d-elev-3);
+}
+.leaflet-container { font-family: var(--font-ui); }
+.leaflet-control-attribution {
+  background: var(--map-glass) !important; color: var(--map-glass-ink) !important;
+  border-radius: var(--d-r-s) 0 0 0; font-size: 10.5px;
+}
+.leaflet-control-attribution a { color: var(--map-glass-ink) !important; }
+.leaflet-popup-content-wrapper { background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); }
+.leaflet-popup-tip { background: var(--d-paper); border: 0; }
+.country-popup .name { font-family: var(--font-display); color: var(--d-ink); }
+#source {
+  background: var(--map-glass); color: var(--map-glass-ink); border-radius: var(--d-r-s);
+  padding: 3px 9px; font-size: 10.5px; line-height: 1.4;
+}
+.tile-fallback-note { background: var(--d-paper); color: var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); }
+
+/* ---------- Fenêtres de dialogue ---------- */
+#custom-dialog-overlay, #dossier-entity-picker, #dossier-history-modal, .poi-overlay { background: rgba(var(--d-sh), 0.55); }
+#custom-dialog-box, #dossier-entity-picker-box, #dossier-history-box {
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m);
+  box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
+}
+#custom-dialog-box { width: 380px; padding: 24px 26px; }
+#custom-dialog-message { font-size: 14px; line-height: 1.5; }
+#custom-dialog-input {
+  background: var(--d-well); border: 1.5px solid var(--d-line); color: var(--d-ink); border-radius: var(--d-r-m);
+  font: 14px var(--font-ui);
+}
+#custom-dialog-box h2, #dossier-history-box h2 { font-family: var(--font-display); font-size: 20px; }
+.dhr-when { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+
+/* ---------- Connexion (fenêtre flottante) ---------- */
+.auth-panel {
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m);
+  box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); backdrop-filter: none; padding: 20px;
+  width: 300px;
+}
+.auth-panel h3 { font-family: var(--font-display); font-size: 19px; color: var(--d-ink); margin-bottom: 12px; }
+.auth-close { color: var(--d-ink); top: 10px; right: 12px; font-size: 20px; }
+.auth-close:hover { color: var(--d-ink); background: var(--d-paper-2); border-radius: 50%; }
+.auth-switch { color: var(--d-ink-2); }
+.auth-switch:hover { color: var(--d-ink); }
+.auth-error { color: var(--d-danger); font-weight: 600; }
+.auth-user { font-weight: 600; }
+
+/* ---------- Mouvement : réduit à l'essentiel pour qui le demande ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

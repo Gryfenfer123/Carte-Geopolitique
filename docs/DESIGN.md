@@ -1,0 +1,74 @@
+# Design — « Poste de l'Atlas »
+
+Direction artistique de tout le site (validée par Martin le 2026-12-25). Chantier : `design`
+(journal : `docs/chantiers/design.md`, sources : `docs/sources/design.md`).
+
+## L'idée en une phrase
+Un atlas fait de **papier découpé et de timbres-poste** : chaque pays est un timbre dentelé, les surfaces sont
+des feuilles superposées éclairées d'en haut à gauche, et chaque donnée chiffrée porte un **tampon de poste** qui
+dit d'où elle vient.
+
+## Deux thèmes : Jour et Nuit
+- Jour = thème par défaut (papier crème, encre bleu nuit). Nuit = bleu profond, encre crème, accent or.
+- Choix mémorisé dans `localStorage` (clé `atlas-theme`) ; **pas** de détection automatique du système
+  (décision de Martin : Jour par défaut). Le bouton lune/soleil est en bas à gauche.
+- Un petit script dans `index.html` applique le thème avant le premier affichage (pas d'éclair).
+
+## Règle d'or : aucune couleur écrite en dur
+Toute couleur vient d'une variable de `src/design/tokens.css`. Si une couleur manque, on **ajoute un jeton**
+(avec ses deux valeurs, Jour et Nuit) — on n'écrit jamais `#abc123` dans un composant.
+Exceptions admises : couleurs qui sont des **données** (statuts d'arbres, couleurs de groupes, de catégories de
+frises, légende venue de la base), et les ombres noires (`rgba(var(--d-sh), …)`).
+
+| Famille | Jetons | Usage |
+|---|---|---|
+| Encre | `--d-ink`, `--d-ink-2` | texte principal, texte secondaire |
+| Papier | `--d-paper`, `--d-paper-2`, `--d-well` | surface, surface en retrait, champs de saisie |
+| Traits | `--d-line`, `--d-line-2` | bordures, séparateurs en pointillé |
+| Pastels | `--d-sky`, `--d-lilac`, `--d-sage`, `--d-butter`, `--d-coral`, `--d-pink` | décor, silhouettes, onglets |
+| Catégories | `--d-cat-1` … `--d-cat-6`, `--d-on-cat` | **même couleur pour la même catégorie partout** |
+| Actions | `--d-btn-bg/fg`, `--d-accent`, `--d-on-accent`, `--d-sel`, `--d-on-sel`, `--d-danger`, `--d-ok` | boutons, sélection |
+| Carte | `--map-select-stroke/fill`, `--map-hover-stroke`, `--map-poi`, `--map-glass` | surbrillance des pays, points |
+| Relief | `--d-elev-1/2/3`, `--d-sh`, `--d-rim` | ombres (Jour) / liseré clair (Nuit) |
+| Polices | `--font-display` (Bodoni Moda : titres, chiffres), `--font-ui` (Bricolage Grotesque : interface) | |
+
+**Pont avec l'ancien CSS** : les anciennes variables (`--surface`, `--ink`, `--accent`, `--text`, `--text-dim`,
+`--surface-border`, `--border`) sont **redéfinies** dans `tokens.css` à partir des nouveaux jetons. Le vieux code
+suit donc le thème sans être réécrit ; en retouchant un écran, préférer les jetons `--d-*`.
+
+## Navigation : une seule porte d'entrée par fonction
+- **Menu de gauche** (`src/design/shell.ts`) : Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris ;
+  puis les outils Exporter et Sources. Les boutons existants sont **déplacés** (mêmes identifiants, mêmes écouteurs).
+- **Bas gauche** : zoom, pastille « Légende » (calques + « Couleurs de la carte »), Satellite/Vectoriel, Jour/Nuit.
+- **Haut** : marque + recherche à gauche ; Mode lecture + compte à droite.
+- **Frises et arbres ne sont PAS dans le menu** : ce sont des entrées d'un dossier de pays (Pays › Histoire › Dynastie…).
+  Une chose = un seul endroit.
+- Un seul panneau à droite à la fois (le menu suit : l'entrée active est celle du panneau ouvert).
+- Pas d'entrée « Droits » tant que le chantier `acces` n'a pas livré l'écran.
+
+## Motifs
+- **Timbre** : bord dentelé fait par masque CSS (`countryCard.css`). L'ombre est portée par le parent (le masque la couperait).
+- **Silhouette en strates** : `src/design/stamp.ts` (`silhouetteSvg`), dérivée des tracés `SOV.json` déjà dans le site
+  (territoire principal + îles proches ≤ 14°, hors zones polaires). Couleur = continent.
+- **Tampon de source** : `postmarkSvg` — tout chiffre affiché indique sa source et son année.
+- **Découpe soulevée** : le pays cliqué sur la carte (`mapHighlight.ts`) est cerné de blanc (Jour) ou d'or (Nuit) avec ombre.
+- Un seul éclairage : en haut à gauche. Ombres vers le bas-droite.
+
+## Fichiers
+| Fichier | Rôle |
+|---|---|
+| `src/design/index.ts` | point d'entrée, **importé en dernier** par `main.ts` (ses feuilles passent après les anciennes) |
+| `tokens.css` | tous les jetons + pont avec l'ancien CSS |
+| `base.css` | composants génériques : boutons, champs, puces, panneaux, boîtes de dialogue |
+| `shell.ts` / `shell.css` | menu, marque, recherche, dock, légende |
+| `theme.ts` | Jour/Nuit (mémorisation, événement de changement) |
+| `fonts.ts` | polices auto-hébergées (Fontsource, licence OFL) |
+| `mapHighlight.ts` / `map.css` | survol et sélection des pays |
+| `countryCard.ts` / `.css`, `stamp.ts` | petite carte timbre |
+
+## Ajouter ou retoucher un écran
+1. Ne pas toucher aux gros fichiers (`dossier.ts`, `frise.ts`, `genealogy.ts`, `style.css`) : écrire une feuille `src/design/<écran>.css`
+   et l'importer dans `src/design/index.ts`.
+2. N'utiliser que des jetons. Tester en **Jour et en Nuit**.
+3. Texte en minuscules avec majuscule initiale (pas de petites capitales partout) ; titres et chiffres en `--font-display`.
+4. Contraste : texte ≥ 4,5:1, éléments d'interface ≥ 3:1 (WCAG 2.2, critères 1.4.3 et 1.4.11).

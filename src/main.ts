@@ -19,11 +19,15 @@ import { initGenealogySystem } from "./genealogy";
 import { initTimelineSystem } from "./frise";
 import { initFriseAutoPlace } from "./friseAutoPlace";
 import { initHistoricalMapSystem } from "./historicalMap";
+import { initTheme, initShell } from "./design";
+import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
+import { initCountryCard } from "./design/countryCard";
 
 // ---------------------------------------------------------------------------
 // App shell
 // ---------------------------------------------------------------------------
 
+initTheme(); // thème Jour/Nuit enregistré (src/design/theme.ts)
 const app = document.querySelector<HTMLDivElement>("#app")!;
 // ---------------------------------------------------------------------------
 // Coquille HTML — reconstruite pour reprendre, ID pour ID et classe pour
@@ -172,6 +176,7 @@ app.innerHTML = `
     </div>
   </main>
 `;
+initShell(); // menu de gauche, recherche, légende… (src/design/shell.ts) — range les éléments ci-dessus sans changer leurs identifiants
 
 // #fiche-panel et les autres panneaux latéraux (.panel.side-panel) sont
 // injectés directement dans document.body par dossier.ts/groups.ts/
@@ -703,12 +708,20 @@ const ficheDeps: Parameters<typeof initFicheDossierSystem>[0] = {
   getAllCountries: getAllCountryRefs,
 };
 const ficheDossier = initFicheDossierSystem(ficheDeps);
+// Petite carte « timbre » du pays cliqué : range la fiche existante dans un volet « Fiche rapide » (src/design/countryCard.ts).
+const countryCard = initCountryCard({
+  getFeature: (iso) => isoA3ToFeature.get(iso) as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined,
+});
 
 async function showCountry(props: CountryProps) {
   selectedCountry = props;
+  selectionLayer.select((isoA3ToFeature.get(props.iso_a3) as unknown as Parameters<typeof selectionLayer.select>[0]) ?? null);
   closeOtherSidePanels("fiche-panel");
   const iso2 = ((props as unknown as Record<string, unknown>).ISO_A2 as string) || null;
-  await ficheDossier.openFiche(countryPropsToRef(props, iso2));
+  // La partie synchrone d'openFiche (titre, région) s'exécute tout de suite : la carte timbre se met à jour ensuite.
+  const ouverture = ficheDossier.openFiche(countryPropsToRef(props, iso2));
+  countryCard?.show({ isoA3: props.iso_a3, continent: props.continent });
+  await ouverture;
 }
 
 function getComputedCssVar(name: string): string {
@@ -718,7 +731,7 @@ function getComputedCssVar(name: string): string {
 const LAND_FILL = getComputedCssVar("--land-fill") || "#aebcd4";
 const LAND_FILL_HOVER = getComputedCssVar("--land-fill-hover") || "#8fa1c2";
 const LAND_BORDER = getComputedCssVar("--land-border") || "#1a1714";
-const ACCENT = getComputedCssVar("--accent") || "#e8b34a";
+// Le contour de survol suit le thème Jour/Nuit : voir hoverStroke() dans src/design/mapHighlight.ts.
 
 // ---------------------------------------------------------------------------
 // Frontières — pont D3/Leaflet (voir geobridge.ts)
@@ -750,6 +763,8 @@ const gLand = overlayG.append("g").attr("id", "land-layer");
 // Contours des pays membres des groupes géopolitiques visibles — au-dessus
 // de gLand, comme gGroups dans l'artifact.
 const gGroupsLayer = overlayG.append("g").attr("id", "group-highlights").style("pointer-events", "none");
+// Pays sélectionné : « découpe de papier » soulevée, au-dessus des contours de groupes (src/design/mapHighlight.ts).
+const selectionLayer = createSelectionLayer(overlayG, (f) => geoPath(f));
 
 // Callbacks de redessin pour les modules groupes/indicateurs (branchés
 // juste en dessous, une fois ces modules créés) : une variable mutable
@@ -898,7 +913,7 @@ function redrawBorders() {
       d3.select(this)
         .attr("fill", LAND_FILL_HOVER)
         .attr("fill-opacity", Math.max(0.35, currentLandFillOpacity() + 0.35))
-        .attr("stroke", ACCENT)
+        .attr("stroke", hoverStroke())
         .attr("stroke-width", 1.4);
     })
     .on("mousemove", (event, d) => showEntityTip(event, frenchCountryName(d.properties.name)))
@@ -934,6 +949,7 @@ function redrawBorders() {
       const c = getAllCountryRefs().find((x) => x.isoA3 === d.properties.iso_a3);
       if (c) void ficheDossier.openDossier(c);
     });
+  selectionLayer.redraw();
 }
 
 // Repositionne le SVG de superposition pour qu'il couvre le viewport courant
@@ -1165,6 +1181,7 @@ function hideEntityTip() {
 // latéral que les pays, un résumé minimal de l'entité cliquée.
 function showInfraEntity(kindLabel: string, name: string, lines: [string, string][]) {
   selectedCountry = null;
+  selectionLayer.select(null);
   closeOtherSidePanels("infra-panel");
   document.getElementById("infra-panel")!.classList.add("open");
   panelTitle.textContent = name;

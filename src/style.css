@@ -1,13 +1,8 @@
 @import "leaflet/dist/leaflet.css";
 
 :root {
-  --ink: #050810;
-  --surface: #0a0e18;
-  --surface-border: #1e2436;
-  --border: #1a1714;
-  --accent: #e8b34a;
-  --text: #f4f1e8;
-  --text-dim: #9aa0b4;
+  /* Les couleurs de l'interface (--ink, --surface, --surface-border, --border, --accent, --text, --text-dim)
+     ne sont plus définies ici : voir src/design/tokens.css (thèmes Jour/Nuit). */
   --land-fill: #aebcd4;
   --land-fill-hover: #8fa1c2;
   --land-stroke: #0c1220;
@@ -61,7 +56,7 @@ body {
   height: 100%;
   background: var(--ink);
   color: var(--text);
-  font: 14px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 14px var(--font-ui);
 }
 
 #app {
@@ -91,7 +86,7 @@ header.app-header {
 }
 
 .brand .mark {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 20px;
   color: var(--accent);
@@ -206,7 +201,7 @@ main.map-wrap {
 /* Leaflet dark-theme adjustments */
 .leaflet-container {
   background: var(--ink);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-ui);
 }
 
 .leaflet-control-zoom a {
@@ -270,7 +265,7 @@ main.map-wrap {
 }
 
 .country-popup .name {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 16px;
   color: var(--accent);
@@ -299,7 +294,7 @@ main.map-wrap {
   right: 16px;
   width: 260px;
   max-width: calc(100vw - 32px);
-  background: rgba(10, 14, 24, 0.96);
+  background: var(--surface);
   border: 1px solid var(--surface-border);
   border-radius: 10px;
   padding: 16px;
@@ -313,7 +308,7 @@ main.map-wrap {
 }
 
 .auth-panel h3 {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 15px;
   margin: 0 0 10px;
@@ -358,7 +353,7 @@ main.map-wrap {
 .auth-form input,
 .entry-form input,
 .entry-form textarea {
-  font: 13px "IBM Plex Sans", sans-serif;
+  font: 13px var(--font-ui);
   text-transform: none;
   letter-spacing: normal;
   background: var(--surface);
@@ -385,7 +380,7 @@ main.map-wrap {
   font-size: 13px;
   font-weight: 600;
   background: var(--accent);
-  color: #0a0e18;
+  color: var(--d-on-accent);
   border: none;
   border-radius: 6px;
   padding: 8px 12px;
@@ -419,7 +414,7 @@ main.map-wrap {
 
 .auth-error {
   font-size: 11.5px;
-  color: #e8734a;
+  color: var(--d-danger);
   line-height: 1.4;
 }
 
@@ -447,7 +442,7 @@ main.map-wrap {
 }
 
 .entries-section h3 {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 14px;
   margin: 0 0 8px;
@@ -499,7 +494,7 @@ main.map-wrap {
 }
 
 .entry-form h3 {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 14px;
   margin: 0 0 4px;
@@ -657,7 +652,7 @@ main.map-wrap {
 }
 .city-label {
   fill: var(--text);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
   paint-order: stroke;
@@ -739,9 +734,9 @@ main.map-wrap {
 .chip.chip-toggle:hover { border-color: var(--accent); color: var(--text); }
 .chip.chip-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .chip.chip-toggle:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.chip.chip-toggle.active { background: var(--accent); border-color: var(--accent); color: #241c00; font-weight: 600; }
-.chip.chip-toggle.active .swatch.disputed { border-color: #241c00; }
-.chip.chip-toggle.active .line-swatch { border-top-color: #241c00; }
+.chip.chip-toggle.active { background: var(--accent); border-color: var(--accent); color: var(--d-on-accent); font-weight: 600; }
+.chip.chip-toggle.active .swatch.disputed { border-color: var(--d-on-accent); }
+.chip.chip-toggle.active .line-swatch { border-top-color: var(--d-on-accent); }
 .chip .swatch { width: 13px; height: 13px; border-radius: 3px; flex: none; }
 .chip .swatch.land { background: transparent; border: 1.5px solid var(--land-border); }
 .chip .swatch.disputed { background: transparent; border: 1.5px solid var(--disputed-line); }
@@ -828,7 +823,7 @@ main.map-wrap {
   padding: 7px 11px; border-radius: 7px; font-family: inherit; font-size: 12px; color: var(--text);
   cursor: pointer; white-space: nowrap;
 }
-#style-switch button.active { background: var(--accent); color: #241c00; font-weight: 600; }
+#style-switch button.active { background: var(--accent); color: var(--d-on-accent); font-weight: 600; }
 #style-switch button:not(.active):hover { background: var(--surface-border); }
 
 /* --- Carte historique "à la GeAcron" (src/historicalMap.ts, demande de
@@ -848,12 +843,12 @@ main.map-wrap {
   font-size: 15px; color: var(--text); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
-#historical-toggle-btn.active { background: var(--accent); color: #241c00; }
+#historical-toggle-btn.active { background: var(--accent); color: var(--d-on-accent); }
 #historical-toggle-btn:not(.active):hover { background: var(--surface-border); }
 
 #historical-view {
   display: none; position: fixed; inset: 0; z-index: 10500;
-  background: var(--surface); color: var(--text); font-family: "IBM Plex Sans", sans-serif;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
   flex-direction: column;
 }
 #historical-view.open { display: flex; }
@@ -862,10 +857,10 @@ main.map-wrap {
   padding: 14px 20px; border-bottom: 1px solid var(--surface-border); background: var(--surface);
   position: relative; z-index: 1;
 }
-#historical-title { font-family: "Fraunces", serif; font-size: 18px; color: var(--accent); margin: 0; flex: 0 0 auto; }
+#historical-title { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin: 0; flex: 0 0 auto; }
 #historical-toolbar { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 220px; }
 #historical-slider { flex: 1 1 auto; }
-#historical-slider-year { font-family: "Fraunces", serif; font-size: 14px; color: var(--accent); min-width: 72px; text-align: right; }
+#historical-slider-year { font-family: var(--font-display); font-size: 14px; color: var(--accent); min-width: 72px; text-align: right; }
 /* Chargement du GeoJSON de l'année sélectionnée (voir historicalMap.ts::
    renderYear/showLoading) — petit indicateur textuel discret plutôt qu'un
    spinner séparé, le temps du fetch (~1 Mo par année, voir le commentaire
@@ -881,7 +876,7 @@ main.map-wrap {
    avec le reste de l'app plutôt que le style Leaflet par défaut. */
 .historical-tooltip {
   background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
-  border-radius: 5px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; padding: 3px 8px;
+  border-radius: 5px; font-family: var(--font-ui); font-size: 12px; padding: 3px 8px;
 }
 .historical-tooltip::before { display: none; }
 
@@ -948,7 +943,7 @@ main.map-wrap {
   display: none;
   position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
   padding: 8px 16px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
-  background: rgba(232, 179, 74, 0.95); color: #241c00;
+  background: rgba(232, 179, 74, 0.95); color: var(--d-on-accent);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); z-index: 20; max-width: min(480px, calc(100vw - 32px)); text-align: center;
 }
 #link-banner.open { display: block; }
@@ -972,7 +967,7 @@ main.map-wrap {
   padding: 16px 18px;
 }
 #sources-panel.open { display: block; }
-#sources-panel h2 { font-family: "Fraunces", serif; font-size: 15px; margin: 0 0 10px; color: var(--text); }
+#sources-panel h2 { font-family: var(--font-display); font-size: 15px; margin: 0 0 10px; color: var(--text); }
 #sources-panel p { font-size: 12px; line-height: 1.5; color: var(--text-dim); margin: 0; }
 #sources-manual-list, #sources-entries-list { margin: 4px 0 2px; }
 .source-row-item {
@@ -1032,7 +1027,7 @@ main.map-wrap {
 }
 .btn-primary {
   appearance: none; border: none; border-radius: 7px;
-  background: var(--accent); color: #241c00; font-weight: 600;
+  background: var(--accent); color: var(--d-on-accent); font-weight: 600;
   font-family: inherit; font-size: 12.5px; padding: 8px 14px; margin-top: 12px; cursor: pointer;
 }
 .btn-primary:hover { filter: brightness(1.06); }
@@ -1042,7 +1037,7 @@ main.map-wrap {
   padding: 4px 9px; cursor: pointer;
 }
 .btn-small:hover { background: var(--surface-border); }
-.btn-small.active-mode { background: var(--accent); color: #241c00; font-weight: 600; border-color: var(--accent); }
+.btn-small.active-mode { background: var(--accent); color: var(--d-on-accent); font-weight: 600; border-color: var(--accent); }
 .close-x {
   position: absolute; top: 12px; right: 12px;
   appearance: none; border: none; background: transparent; cursor: pointer;
@@ -1068,7 +1063,7 @@ main.map-wrap {
      chevaucher le bandeau du haut (demande de Martin, 2026-10-03). */
   position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
   width: min(420px, calc(100vw - 32px));
-  background: rgba(10, 14, 24, 0.94); border: 1px solid var(--surface-border);
+  background: var(--surface); border: 1px solid var(--surface-border);
   border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
   backdrop-filter: blur(6px); display: none;
 }
@@ -1083,12 +1078,12 @@ main.map-wrap {
 .panel.side-panel {
   position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
   width: min(420px, calc(100vw - 32px));
-  background: rgba(10, 14, 24, 0.94); border: 1px solid var(--surface-border);
+  background: var(--surface); border: 1px solid var(--surface-border);
   border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
   backdrop-filter: blur(6px); display: none;
 }
 .panel.side-panel.open { display: block; }
-.panel.side-panel h2 { font-family: "Fraunces", serif; font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
+.panel.side-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
 /* Page Favoris (#favorites-panel, src/search.ts) — demande de Martin,
    2026-10-14 : "un endroit où retrouver les favoris qu'on a ajouté". Chaque
    favori est un bouton pleine largeur (titre + "type · dans <dossier>"),
@@ -1104,7 +1099,7 @@ main.map-wrap {
 .favorite-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.06); }
 .favorite-item-title { font-size: 13px; font-weight: 600; }
 .favorite-item-sub { font-size: 11px; color: var(--text-dim); }
-#fiche-panel h2 { font-family: "Fraunces", serif; font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
+#fiche-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
 .fiche-subtitle { margin: -2px 0 12px; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.04em; }
 /* Étendu de "#fiche-panel input/textarea" à TOUT .panel.side-panel (demande
    de Martin, 2026-10-03 : "Dans les arbres généalogiques, sur la fiche des
@@ -1115,7 +1110,7 @@ main.map-wrap {
    pour les mêmes raisons. */
 .panel.side-panel input[type="text"], .panel.side-panel textarea, .panel.side-panel select,
 #fiche-panel input[type="text"], #fiche-panel textarea, #fiche-panel select {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif;
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui);
   color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
   border-radius: 7px; padding: 7px 9px; resize: vertical;
 }
@@ -1140,7 +1135,7 @@ main.map-wrap {
    règle, même quand l'élément est encore dans le DOM pendant la bascule.
    --------------------------------------------------------------------- */
 .read-only-mode .edit-control { display: none !important; }
-#readonly-toggle-btn.active { background: var(--accent); color: #1a1714; }
+#readonly-toggle-btn.active { background: var(--accent); color: var(--d-on-accent); }
 #readonly-toggle-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 /* Points d'intérêt rattachés au pays (point 5, fiche pays) — même esprit
    que .fiche-leader-row : une ligne par POI, nom cliquable + suppression
@@ -1149,7 +1144,7 @@ main.map-wrap {
 .fiche-poi-row { display: flex; align-items: center; gap: 4px; }
 .fiche-poi-name {
   flex: 1; text-align: left; appearance: none; border: 1px solid var(--surface-border); border-radius: 7px;
-  background: var(--surface); color: var(--text); font: 12.5px "IBM Plex Sans", sans-serif; padding: 6px 9px; cursor: pointer;
+  background: var(--surface); color: var(--text); font: 12.5px var(--font-ui); padding: 6px 9px; cursor: pointer;
 }
 .fiche-poi-name:hover { border-color: var(--accent); color: var(--accent); }
 .flag-ico { display: inline-block; width: 1.1em; height: 0.825em; vertical-align: -0.08em; overflow: hidden; border-radius: 2px; }
@@ -1178,12 +1173,12 @@ main.map-wrap {
 #custom-dialog-box {
   background: var(--surface); color: var(--text); border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); padding: 20px 22px;
-  width: 340px; max-width: 90vw; font-family: "IBM Plex Sans", sans-serif;
+  width: 340px; max-width: 90vw; font-family: var(--font-ui);
   border: 1px solid var(--surface-border);
 }
 #custom-dialog-message { font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; white-space: pre-line; }
 #custom-dialog-input {
-  width: 100%; box-sizing: border-box; font: 13.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 13.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
   padding: 8px 10px; margin-bottom: 14px;
 }
@@ -1193,7 +1188,7 @@ main.map-wrap {
 #dossier-view {
   display: none; position: fixed; inset: 0; z-index: 9999;
   background: var(--surface); color: var(--text); overflow-y: auto;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-ui);
 }
 #dossier-view.open { display: block; }
 /* Flèches "thème précédent/suivant" (demande de Martin, 2026-10-12) :
@@ -1244,7 +1239,7 @@ main.map-wrap {
 #dossier-inner.dossier-inner-wide { max-width: 1280px; }
 #dossier-inner.dossier-inner-text-editing { max-width: min(1100px, 92vw); }
 #dossier-back { margin-bottom: 18px; }
-#dossier-title { font-family: "Fraunces", serif; font-weight: 600; font-size: 30px; margin: 0 0 4px; color: var(--accent); }
+#dossier-title { font-family: var(--font-display); font-weight: 600; font-size: 30px; margin: 0 0 4px; color: var(--accent); }
 #dossier-subtitle { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 22px; color: var(--text-dim); }
 
 #dossier-summary-stats { font-size: 12.5px; margin-bottom: 16px; }
@@ -1301,7 +1296,7 @@ main.map-wrap {
    date de modif) n'est plus généré par dossier.ts mais la règle reste au
    cas où une ancienne carte mise en cache l'utilise encore. */
 .dsc-body { padding: 16px 18px 18px; text-align: center; }
-.dsc-name { font-family: "Fraunces", serif; font-weight: 600; font-size: 17px; margin-bottom: 4px; }
+.dsc-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin-bottom: 4px; }
 .dsc-meta { font-size: 12.5px; color: var(--text-dim); }
 .dsc-date { font-style: italic; font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
 .dsc-preview { font-size: 13px; color: var(--text-dim); margin-top: 7px; line-height: 1.45; }
@@ -1352,7 +1347,7 @@ main.map-wrap {
 .dossier-rt-findbar { display: none; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
 .dossier-rt-findbar.open { display: flex; }
 .dossier-rt-findbar input {
-  font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text); background: var(--surface);
+  font: 12.5px var(--font-ui); color: var(--text); background: var(--surface);
   border: 1px solid var(--surface-border); border-radius: 6px; padding: 5px 8px;
 }
 
@@ -1367,8 +1362,8 @@ main.map-wrap {
 }
 .dossier-rt-editor:empty:before { content: attr(data-placeholder); color: #8a8577; }
 .dossier-rt-editor:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.dossier-rt-editor h2, .dossier-entry.text .entry-body h2, #dossier-read-body h2 { font-family: "Fraunces", serif; font-size: 19px; margin: 10px 0 6px; }
-.dossier-rt-editor h3, .dossier-entry.text .entry-body h3, #dossier-read-body h3 { font-family: "Fraunces", serif; font-size: 16px; margin: 8px 0 5px; }
+.dossier-rt-editor h2, .dossier-entry.text .entry-body h2, #dossier-read-body h2 { font-family: var(--font-display); font-size: 19px; margin: 10px 0 6px; }
+.dossier-rt-editor h3, .dossier-entry.text .entry-body h3, #dossier-read-body h3 { font-family: var(--font-display); font-size: 16px; margin: 8px 0 5px; }
 .dossier-rt-editor p, .dossier-entry.text .entry-body p, #dossier-read-body p { margin: 0 0 8px; }
 .dossier-rt-editor ul, .dossier-rt-editor ol, .dossier-entry.text .entry-body ul, .dossier-entry.text .entry-body ol,
 #dossier-read-body ul, #dossier-read-body ol { margin: 0 0 8px; padding-left: 22px; }
@@ -1394,7 +1389,7 @@ li.rt-check:before {
 li.rt-check[data-checked="true"]:before { background: var(--accent); border-color: var(--accent); }
 li.rt-check[data-checked="true"]:after {
   content: ""; position: absolute; left: 4px; top: 5px; width: 8px; height: 4px;
-  border-left: 2px solid #241c00; border-bottom: 2px solid #241c00; transform: rotate(-45deg);
+  border-left: 2px solid var(--d-on-accent); border-bottom: 2px solid var(--d-on-accent); transform: rotate(-45deg);
 }
 .dossier-rt-wordcount { font-size: 11px; color: var(--text-dim); text-align: right; }
 
@@ -1408,7 +1403,7 @@ li.rt-check[data-checked="true"]:after {
 .dossier-tag-chip-edit button { appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer; }
 .dossier-tag-chip-edit button:hover { color: var(--accent); }
 #dossier-text-tags-input, .dossier-source-row input {
-  width: 100%; box-sizing: border-box; font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px; margin-top: 4px;
 }
 .dossier-source-row { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -1462,7 +1457,7 @@ li.rt-check[data-checked="true"]:after {
 .dossier-section-banner { height: 130px; position: relative; }
 .dossier-section-group.level-3 .dossier-section-banner { height: 90px; }
 .dossier-section-row { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; }
-.dossier-section-row .sec-name { font-family: "Fraunces", serif; font-weight: 600; font-size: 15.5px; flex: 1; }
+.dossier-section-row .sec-name { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; flex: 1; }
 .dossier-section-group.level-3 .sec-name { font-family: inherit; font-size: 13px; font-weight: 600; }
 .dossier-section-row .sec-count { font-size: 12px; color: var(--text-dim); }
 .dossier-section-row .sec-caret { font-size: 10px; color: var(--text-dim); transition: transform 120ms ease; }
@@ -1543,7 +1538,7 @@ li.rt-check[data-checked="true"]:after {
 }
 .gen-tree-open-icon svg, .hemicycle-open-icon svg { width: 18px; height: 18px; }
 .gen-tree-open-label {
-  font-family: "Fraunces", serif; font-weight: 600; font-size: 16px; color: var(--text);
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
   letter-spacing: 0.2px;
 }
 .gen-tree-open-dash { color: var(--text-dim); font-weight: 500; }
@@ -1579,7 +1574,7 @@ li.rt-check[data-checked="true"]:after {
   box-shadow: 9px 4px 0 var(--surface), 9px -4px 0 var(--surface);
 }
 .frise-open-label {
-  font-family: "Fraunces", serif; font-weight: 600; font-size: 16px; color: var(--text);
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
   letter-spacing: 0.2px;
 }
 .frise-open-dash { color: var(--text-dim); font-weight: 500; }
@@ -1604,7 +1599,7 @@ li.rt-check[data-checked="true"]:after {
   border-color: var(--accent);
 }
 .hemicycle-open-label {
-  font-family: "Fraunces", serif; font-weight: 600; font-size: 16px; color: var(--text);
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
   letter-spacing: 0.2px;
 }
 .hemicycle-open-dash { color: var(--text-dim); font-weight: 500; }
@@ -1739,7 +1734,7 @@ li.rt-check[data-checked="true"]:after {
 #dossier-entry-read-view { display: none; }
 .dossier-read-topbar { display: flex; justify-content: space-between; margin-bottom: 18px; }
 #dossier-read-card { border: none !important; box-shadow: none !important; padding: 0 !important; cursor: default; }
-#dossier-read-title { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; margin: 6px 0 14px; color: var(--text); }
+#dossier-read-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 6px 0 14px; color: var(--text); }
 #dossier-read-meta { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
 #dossier-read-wordcount { font-size: 11.5px; color: var(--text-dim); margin-top: 18px; }
 
@@ -1755,7 +1750,7 @@ li.rt-check[data-checked="true"]:after {
 }
 #dossier-entity-picker-label { font-size: 12.5px; color: var(--text-dim); margin: 0 26px 10px 0; }
 #dossier-entity-picker-input {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 8px 10px;
 }
 #dossier-entity-picker-results { max-height: 220px; overflow-y: auto; margin-top: 8px; display: flex; flex-direction: column; }
@@ -1764,7 +1759,7 @@ li.rt-check[data-checked="true"]:after {
   padding: 7px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;
 }
 #dossier-entity-picker-results button:hover { background: var(--surface-border); }
-#dossier-history-box h2 { font-family: "Fraunces", serif; font-size: 16px; margin: 0 26px 12px 0; }
+#dossier-history-box h2 { font-family: var(--font-display); font-size: 16px; margin: 0 26px 12px 0; }
 .dossier-history-row { border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
 .dhr-when { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
 .dhr-title { font-weight: 600; font-size: 13px; margin-top: 3px; }
@@ -1852,7 +1847,7 @@ li.rt-check[data-checked="true"]:after {
 .group-members-editor { padding: 6px 4px 10px 30px; display: flex; flex-direction: column; gap: 6px; }
 .group-editor-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
 .group-editor-meta input[type="text"] {
-  flex: 1; box-sizing: border-box; font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  flex: 1; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
 }
 .group-editor-meta input[type="color"] { width: 30px; height: 30px; padding: 0; border: none; border-radius: 6px; cursor: pointer; flex: none; }
@@ -1861,7 +1856,7 @@ li.rt-check[data-checked="true"]:after {
   border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 8px;
 }
 .group-members-editor input[type="text"] {
-  width: 100%; box-sizing: border-box; font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
 }
 .group-members-editor > div button {
@@ -1891,7 +1886,7 @@ li.rt-check[data-checked="true"]:after {
 .member-chip button:hover { color: #c0433a; }
 .groups-new { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
 .groups-new input[type="text"] {
-  flex: 1; min-width: 120px; box-sizing: border-box; font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  flex: 1; min-width: 120px; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px;
 }
 .groups-new input[type="color"] { width: 30px; height: 30px; padding: 0; border: none; border-radius: 6px; cursor: pointer; flex: none; }
@@ -1929,7 +1924,7 @@ path.no-data { fill: rgba(255, 255, 255, 0.04) !important; }
    ========================================================================= */
 .appearance-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 12.5px; color: var(--text); }
 .appearance-row input[type="color"] { width: 24px; height: 24px; padding: 0; border: none; border-radius: 5px; cursor: pointer; background: transparent; }
-.appearance-section-title { font-family: "Fraunces", serif; font-size: 13px; margin: 18px 0 2px; color: var(--text); }
+.appearance-section-title { font-family: var(--font-display); font-size: 13px; margin: 18px 0 2px; color: var(--text); }
 .appearance-section-title:first-of-type { margin-top: 4px; }
 .appearance-hint { font-size: 11px; color: var(--text-dim); margin: 0 0 4px; }
 
@@ -2014,7 +2009,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 /* --- Éditeur de lien (#link-editor) — porté de #link-editor (~717-720). */
 #link-editor { width: min(320px, calc(100vw - 32px)); }
 #link-editor input[type="text"], #link-editor textarea, #link-editor select {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px; resize: vertical;
 }
 #link-editor select { background-color: var(--surface); font-family: inherit; }
@@ -2043,12 +2038,12 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 .poi-overlay-box {
   background: var(--surface); color: var(--text); border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); padding: 20px 22px;
-  width: 320px; max-width: 90vw; font-family: "IBM Plex Sans", sans-serif;
+  width: 320px; max-width: 90vw; font-family: var(--font-ui);
   border: 1px solid var(--surface-border);
 }
-.poi-overlay-box h3 { font-family: "Fraunces", serif; font-size: 16px; margin: 0 0 10px; color: var(--accent); }
+.poi-overlay-box h3 { font-family: var(--font-display); font-size: 16px; margin: 0 0 10px; color: var(--accent); }
 .poi-overlay-box input[type="text"], .poi-overlay-box textarea {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
   border-radius: 7px; padding: 7px 9px; resize: vertical;
 }
@@ -2068,7 +2063,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 .compare-pickers { display: flex; gap: 10px; margin: 10px 0 6px; }
 .compare-picker { position: relative; flex: 1; }
 .compare-picker input[type="text"] {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px;
 }
 .compare-picker input:focus { outline: none; border-color: var(--accent); }
@@ -2101,7 +2096,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
    ========================================================================= */
 #genealogy-view {
   display: none; position: fixed; inset: 0; z-index: 10500;
-  background: var(--surface); color: var(--text); font-family: "IBM Plex Sans", sans-serif;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
 }
 #genealogy-view.open { display: flex; flex-direction: column; }
 #genealogy-topbar {
@@ -2109,7 +2104,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   padding: 14px 20px; border-bottom: 1px solid var(--surface-border); background: var(--surface);
   position: relative; z-index: 1;
 }
-#genealogy-title { font-family: "Fraunces", serif; font-size: 18px; color: var(--accent); margin: 0; flex: 1 1 auto; min-width: 160px; }
+#genealogy-title { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin: 0; flex: 1 1 auto; min-width: 160px; }
 #genealogy-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #genealogy-link-hint { font-size: 11.5px; }
 #genealogy-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim); width: 100%; margin-top: 2px; }
@@ -2208,7 +2203,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 }
 .gen-m-status-chip button:hover { color: var(--accent); }
 #gen-m-status-add {
-  width: 100%; box-sizing: border-box; font: 12.5px "IBM Plex Sans", sans-serif; color: var(--text);
+  width: 100%; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
   background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
   margin: 2px 0 10px;
 }
@@ -2223,7 +2218,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   background: var(--surface-border); color: var(--accent); font-size: 12.5px; font-weight: 600;
   border-radius: 7px; padding: 8px 10px; margin: 0 0 12px; cursor: pointer; text-align: left;
 }
-#gen-m-foreign-banner:hover { background: var(--accent); color: var(--ink); }
+#gen-m-foreign-banner:hover { background: var(--accent); color: var(--d-on-accent); }
 #gen-m-foreign-banner::before { content: "↪"; font-size: 14px; }
 /* Bandeau générique de rattachement bidirectionnel membre d'arbre ↔ fiche/
    sous-catégorie du même nom (demande de Martin, 2026-10-03) — réutilisé
@@ -2236,7 +2231,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   border: none; background: var(--surface-border); color: var(--accent); font-size: 12.5px; font-weight: 600;
   border-radius: 7px; padding: 8px 10px; margin: 6px 0 12px; cursor: pointer; text-align: left;
 }
-.genealogy-link-banner:hover { background: var(--accent); color: var(--ink); }
+.genealogy-link-banner:hover { background: var(--accent); color: var(--d-on-accent); }
 /* Cartes/photos agrandies (demande de Martin, 2026-10-03, ×2 : "faire
    tout plus grand..." puis "agrandit tout le monde, tout doit être plus
    grand dans les arbres, c'est trop petit là") — hauteur alignée sur la
@@ -2247,12 +2242,12 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   display: flex; align-items: center; justify-content: center; margin-bottom: 9px;
 }
 .gen-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
-.gen-card-initials { font-family: "Fraunces", serif; font-size: 40px; color: var(--text-dim); }
+.gen-card-initials { font-family: var(--font-display); font-size: 40px; color: var(--text-dim); }
 .gen-card-flag {
   display: block; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em;
   margin-bottom: 4px;
 }
-.gen-card-name { font-family: "Fraunces", serif; font-weight: 600; font-size: 23px; line-height: 1.25; }
+.gen-card-name { font-family: var(--font-display); font-weight: 600; font-size: 23px; line-height: 1.25; }
 .gen-card-title-field { font-size: 18px; color: var(--text-dim); margin-top: 3px; }
 .gen-card-dates { font-size: 18px; color: var(--text-dim); margin-top: 4px; }
 .gen-card.gen-link-selected { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -2275,7 +2270,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
    tapé difficile à lire selon le thème système. Même habillage que les
    autres champs texte de l'app (.panel.side-panel input, voir plus haut). */
 #gen-legend-add-row input[type="text"] {
-  flex: 1; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif;
+  flex: 1; box-sizing: border-box; font: 13px var(--font-ui);
   color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
   border-radius: 7px; padding: 7px 9px;
 }
@@ -2298,7 +2293,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
    au milieu d'une boîte de dialogue sombre. Même habillage que les
    autres <select> de l'app. */
 #gen-custom-link-modal select {
-  width: 100%; box-sizing: border-box; font: 13px "IBM Plex Sans", sans-serif;
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui);
   color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
   border-radius: 7px; padding: 7px 9px;
 }
@@ -2397,7 +2392,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
    ========================================================================= */
 #timeline-view {
   display: none; position: fixed; inset: 0; z-index: 10500;
-  background: var(--surface); color: var(--text); font-family: "IBM Plex Sans", sans-serif;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
 }
 #timeline-view.open { display: flex; flex-direction: column; }
 #timeline-topbar {
@@ -2405,7 +2400,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   padding: 10px 18px; border-bottom: 1px solid var(--surface-border);
 }
 #timeline-breadcrumb { display: flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; flex-wrap: wrap; }
-#timeline-title { margin: 0; font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; }
+#timeline-title { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
 .tl-crumb {
   background: none; border: none; padding: 0; cursor: pointer; font: inherit;
   color: var(--accent); font-size: 14px;
@@ -2428,7 +2423,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 .tl-stem { position: absolute; width: 2.5px; border-radius: 1px; pointer-events: none !important; }
 .tl-dot { position: absolute; width: calc(10px * var(--tl-s, 1)); height: calc(10px * var(--tl-s, 1)); border-radius: 50%; border: 2px solid var(--surface); box-sizing: border-box; transform: translate(-50%, -50%); pointer-events: none !important; }
 .tl-point {
-  position: absolute; z-index: 2; transform: translateY(-50%); padding: 3px 10px; font: 600 calc(13px * var(--tl-s, 1)) "IBM Plex Sans", sans-serif;
+  position: absolute; z-index: 2; transform: translateY(-50%); padding: 3px 10px; font: 600 calc(13px * var(--tl-s, 1)) var(--font-ui);
   background: var(--surface); color: var(--text); border: 1.5px solid; border-radius: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
@@ -2446,8 +2441,8 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 .tl-period:first-child { border-left: none; }
 .tl-period.colored { background: color-mix(in srgb, var(--tl-color) 30%, transparent); }
 .tl-cell:hover, .tl-cell:focus-visible { outline: none; box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--accent) 10%, transparent); }
-.tl-cell-name { font-family: "Fraunces", serif; font-size: calc(18px * var(--tl-s, 1)); font-weight: 600; line-height: 1.15; }
-.tl-gap .tl-cell-name { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-weight: 400; font-style: italic; color: var(--text-dim); }
+.tl-cell-name { font-family: var(--font-display); font-size: calc(18px * var(--tl-s, 1)); font-weight: 600; line-height: 1.15; }
+.tl-gap .tl-cell-name { font-family: var(--font-ui); font-size: 12.5px; font-weight: 400; font-style: italic; color: var(--text-dim); }
 .tl-date-start, .tl-date-end { position: absolute; bottom: 4px; font-size: calc(10.5px * var(--tl-s, 1)); color: var(--text-dim); white-space: nowrap; }
 .tl-date-start { left: 6px; }
 .tl-date-end { right: 6px; font-style: italic; }
@@ -2484,9 +2479,9 @@ body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-poin
 #tl-period-box, #tl-point-box {
   width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box;
   background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
-  border-radius: 10px; padding: 18px 20px; font-family: "IBM Plex Sans", sans-serif;
+  border-radius: 10px; padding: 18px 20px; font-family: var(--font-ui);
 }
-#tl-period-box h3, #tl-point-box h3 { margin: 0 0 12px; font-family: "Fraunces", serif; font-size: 19px; }
+#tl-period-box h3, #tl-point-box h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; }
 .tl-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; margin-bottom: 12px; }
 .tl-field input[type="text"], .tl-field select, .tl-date input[type="text"] {
   font: inherit; font-size: 13.5px; padding: 6px 8px; box-sizing: border-box;
@@ -2510,7 +2505,7 @@ body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-poin
 .tl-error { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; color: #b3402a; }
 .tl-actions { display: flex; align-items: center; gap: 8px; }
 .tl-spacer { flex: 1; }
-.tl-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tl-primary { background: var(--accent); color: var(--d-on-accent); border-color: var(--accent); }
 #timeline-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* Le nom d'une période s'adapte à la largeur de sa case : plus petit et sur 2 lignes si elle est étroite. */
@@ -2536,10 +2531,10 @@ body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-poin
 }
 .dossier-frise-block { margin-bottom: 8px; }
 .dossier-frise-block .dossier-entry.frise { width: 100%; }
-.frise-open-label { display: flex; flex-direction: column; gap: 1px; font-family: "Fraunces", serif; font-size: 17px; font-weight: 600; }
-.frise-open-sub { font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
+.frise-open-label { display: flex; flex-direction: column; gap: 1px; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.frise-open-sub { font-family: var(--font-ui); font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
 .dossier-unsectioned .dossier-entry { min-height: 96px; justify-content: center; }
-.dossier-unsectioned .dossier-entry.text .entry-title { font-family: "Fraunces", serif; font-size: 16px; }
+.dossier-unsectioned .dossier-entry.text .entry-title { font-family: var(--font-display); font-size: 16px; }
 
 /* Titres centrés dans les pages de dossier */
 .dossier-cat-section-title { text-align: center; }
@@ -2575,8 +2570,8 @@ body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-poin
 @keyframes tl-flash { 50% { box-shadow: 0 0 0 4px var(--accent); } }
 #tl-cat-overlay, #tl-fiches-overlay { display: none; position: fixed; inset: 0; z-index: 10600; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; padding: 16px; }
 #tl-cat-overlay.open, #tl-fiches-overlay.open { display: flex; }
-#tl-cat-box, #tl-fiches-box { width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px 20px; font-family: "IBM Plex Sans", sans-serif; }
-#tl-cat-box h3, #tl-fiches-box h3 { margin: 0 0 12px; font-family: "Fraunces", serif; font-size: 19px; }
+#tl-cat-box, #tl-fiches-box { width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px 20px; font-family: var(--font-ui); }
+#tl-cat-box h3, #tl-fiches-box h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; }
 .tl-cat-row, .tl-fiche-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .tl-cat-row input[type="text"] { flex: 1; font: inherit; font-size: 13.5px; padding: 6px 8px; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); color: var(--text); }
 .tl-fiche-row span { flex: 1; font-size: 13.5px; }

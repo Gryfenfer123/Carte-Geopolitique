@@ -2,19 +2,20 @@
    Papier clair, encre bleu nuit, rouge vermillon pour l'accent ; titres en EB Garamond, repères en Archivo Narrow ;
    angles droits, filets fins, double cadre. Ne s'applique qu'aux frises (variables redéfinies localement) :
    le reste du site garde son style tant que l'identité du site entier n'est pas refaite. */
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo+Narrow:wght@400;500;600;700&display=swap");
 
 #timeline-view, #tl-hover-card, #tl-multi-overlay, #tl-fiches-box {
-  --tl-ground: #d3d4cc;
-  --surface: #e4e5dd;
-  --surface-border: #b9bfc0;
-  --ink: #1b2530;
-  --text: #1b2530;
-  --text-dim: #5a6670;
-  --accent: #d6402b;
-  --tl-paper-deep: #c9d3d5;
-  --tl-serif: "EB Garamond", Georgia, serif;
-  --tl-label: "Archivo Narrow", "Arial Narrow", sans-serif;
+  /* Variables locales de la frise : elles pointent maintenant vers les jetons du design (src/design/tokens.css),
+     donc la frise suit Jour/Nuit comme le reste du site. */
+  --tl-ground: var(--d-paper-2);
+  --surface: var(--d-paper);
+  --surface-border: var(--d-line);
+  --ink: var(--d-ink);
+  --text: var(--d-ink);
+  --text-dim: var(--d-ink-2);
+  --accent: var(--d-accent);
+  --tl-paper-deep: var(--d-well);
+  --tl-serif: var(--font-display);
+  --tl-label: var(--font-ui);
 }
 #timeline-view {
   font-family: var(--tl-serif); font-size: 17px; background-color: var(--tl-ground);
@@ -31,7 +32,7 @@
 }
 #timeline-view input[type="search"] { text-transform: none; letter-spacing: 0.02em; font-weight: 500; }
 #timeline-view .btn-small:hover { background: var(--ink); color: var(--surface); }
-#timeline-view .btn-small.active, #timeline-toggle-reigns.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+#timeline-view .btn-small.active, #timeline-toggle-reigns.active { background: var(--accent); border-color: var(--accent); color: var(--d-on-accent); }
 .tl-tgroup { border-left: 1px solid var(--ink); }
 .tl-tgroup-label { font-family: var(--tl-label); font-weight: 600; color: var(--accent); }
 .tl-crumb { font-family: var(--tl-label); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }

@@ -68,3 +68,11 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Un État et ses successeurs reconnus par les manuels partagent une teinte (convention « enseignée », 1 source universitaire + 1 référence par famille, voir docs/sources/historique_familles.md). Affichage : « regroupement de couleurs (convention) ». Cas contestés exclus.
 - Seules 2 familles sont actives (Rome→Byzance, empire mongol) ; les autres sont à sourcer (scripts/historique/familles/familles.json).
 - Fond de carte : Esri World_Shaded_Relief (réversible en changeant une URL dans src/historiqueFonds.ts).
+
+## 2026-12-25 — Direction artistique « Poste de l'Atlas » (chantier design)
+- Martin a validé la DA (papier découpé + timbre-poste) et demande de l'appliquer à TOUT le site, avec cohérence de navigation et de catégories. Remplace la note du 2026-10-23 « refonte de la DA à faire plus tard ». Détail : `docs/DESIGN.md`.
+- **Thème Jour par défaut**, Nuit au choix (mémorisé dans le navigateur) ; pas de détection automatique du système.
+- **Polices auto-hébergées** (plus de Google Fonts : pas de requête externe, pas de fuite d'adresse IP) : dépendances `@fontsource-variable/bodoni-moda` et `@fontsource-variable/bricolage-grotesque` (licence OFL-1.1, utilisables et redistribuables).
+- **Navigation** : frises et arbres restent DANS les dossiers (pas d'entrée de menu en double) ; « Apparence » passe dans le panneau « Légende » ; pas d'entrée « Droits » avant le chantier `acces`.
+- **Couleur d'accent de la carte retirée des réglages « Apparence »** (`MAP_COLOR_META.json`) : l'accent n'est plus une couleur libre, il suit le thème (sinon la valeur enregistrée `#eac643` écrasait le thème). La valeur enregistrée en base n'est pas touchée.
+- Sauvegarde d'avant le chantier : branche GitHub `avant-design` (le dépôt refuse les tags depuis l'environnement de travail).

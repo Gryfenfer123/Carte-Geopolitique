@@ -29,7 +29,7 @@
   padding: 10px 34px 10px 14px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0,0,0,.35);
 }
 #historical-info[hidden] { display: none; }
-#historical-info h3 { font-family: "Fraunces", serif; font-size: 15px; color: var(--accent); margin: 0 0 4px; }
+#historical-info h3 { font-family: var(--font-display); font-size: 15px; color: var(--accent); margin: 0 0 4px; }
 #historical-info p { margin: 2px 0; }
 #historical-info a { color: var(--accent); margin-right: 8px; }
 #historical-info .close-x { position: absolute; top: 4px; right: 6px; }
@@ -39,7 +39,7 @@
 .historical-label { background: transparent; border: 0; pointer-events: none; }
 .historical-label span {
   position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
-  font: 600 11px/1.1 "IBM Plex Sans", sans-serif; color: #1a1a1a;
+  font: 600 11px/1.1 var(--font-ui); color: #1a1a1a;
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
 }
 

@@ -1,0 +1,11 @@
+/* Surbrillance des pays (src/design/mapHighlight.ts) : le pays cliqué est une découpe de papier soulevée. */
+#country-selection {
+  filter: drop-shadow(0 3px 4px rgba(6, 14, 36, 0.55)) drop-shadow(0 0 1px rgba(6, 14, 36, 0.7));
+}
+#country-selection .country-lift {
+  fill: var(--map-select-fill);
+  stroke: var(--map-select-stroke);
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}

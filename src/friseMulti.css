@@ -9,9 +9,9 @@
 #tl-multi-box {
   width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box;
   background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
-  border-radius: 10px; padding: 18px 20px; font-family: "IBM Plex Sans", sans-serif;
+  border-radius: 10px; padding: 18px 20px; font-family: var(--font-ui);
 }
-#tl-multi-box h3 { margin: 0 0 6px; font-family: "Fraunces", serif; font-size: 19px; }
+#tl-multi-box h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 19px; }
 #tl-multi-box .tl-results { display: flex; flex-direction: column; }
 #tl-multi-box .tl-field input[type="text"] {
   font: inherit; font-size: 13.5px; padding: 6px 8px; box-sizing: border-box;

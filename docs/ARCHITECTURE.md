@@ -55,6 +55,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 |---|---|---|
 | `main.ts` | Point d'entrée : construit l'interface, crée la carte Leaflet, branche tous les modules ci-dessous, gère connexion, mode lecture, favoris | 2 164 |
 | `style.css` | Tout l'habillage visuel | 2 573 |
+| `design/` | **Identité visuelle** (chantier design) : jetons Jour/Nuit, polices, menu de gauche, surbrillance des pays, petite carte timbre. Importé en dernier par `main.ts` ; règles dans `docs/DESIGN.md` | — |
 | `geobridge.ts` | Pont D3 ⇄ Leaflet (projection des coordonnées) | 36 |
 | `supabase.ts` | Création du client Supabase à partir des variables `VITE_…` | 20 |
 | `dossier.ts` | **Cœur** : fiche pays, dossiers (catégories → sous-catégories → entrées texte / photo / lien / hémicycle / généalogie / frise), recadrage d'images, permissions (`isAdmin`) | 4 487 |
