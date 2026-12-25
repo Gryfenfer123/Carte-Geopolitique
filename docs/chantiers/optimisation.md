@@ -17,3 +17,20 @@
 - `public/data/countries.geojson` (3,7 Mo) n'est lu par aucun code : à supprimer avec l'accord de Martin.
 - Base de données : petite (quelques Mo), les conseils Supabase (index, règles) n'auraient pas d'effet sensible aujourd'hui ; les règles d'accès ne sont pas touchées.
 - Arbres très gros : l'adresse des demandes atteint ≈ 22 000 caractères (Wittelsbach, fonctionne aujourd'hui) ; à découper si un arbre grandit beaucoup.
+
+## 2026-12-25 — Étape 2 : chargement à la demande
+
+Sauvegardes sur GitHub avant d'avancer : `sauvegarde-avant-optimisation` (82221a3, avant tout) et
+`sauvegarde-optimisation-etape1` (bb9333d).
+
+- Arbres, frises et carte historique : leur code n'est exécuté qu'à la première ouverture
+  (`src/chargementDiffere.ts`), et téléchargé en tâche de fond 3 s après l'affichage du site.
+  Code principal au démarrage : 416 Ko → 251 Ko.
+- Des ancres dans la page gardent le même ordre d'empilement qu'avant.
+- `src/stylesDifferes.ts` garde leurs feuilles de style au démarrage, dans le même ordre : le CSS
+  construit est identique à l'octet près. **Toute nouvelle feuille de style d'un écran différé doit y être ajoutée.**
+- `friseOfFiche` déplacée dans `friseEvents.ts` (le bouton « voir sur la frise » ne charge pas la frise).
+- Vérifié (navigateur de test, données fictives) : accueil, carte historique, arbre, frise et fermetures
+  identiques au pixel près à la version précédente, sans erreur.
+- Code mort repéré, laissé en place (chantier frises) : `friseProView.ts`, `friseProView.css`, `friseProLayout.ts`.
+

@@ -286,7 +286,7 @@ export function initGenealogySystem(deps: {
   // pour une section/entrée/pays/groupe), voir resolveLinkTarget/
   // openLinkTarget dans src/dossier.ts.
   openLinkedFiche: (target: LinkTarget) => Promise<void>;
-}) {
+}, ancre?: ChildNode) {
   const { supabase } = deps;
   // Point 4a (2026-10-03) : seul un compte admin peut modifier un arbre
   // généalogique (voir supabase/schema_v13.sql pour le pendant RLS). Pas de
@@ -503,7 +503,7 @@ export function initGenealogySystem(deps: {
       </div>
     </div>
   `;
-  document.body.appendChild(root);
+  document.body.insertBefore(root, ancre ?? null); // à sa place d'origine dans la page
 
   // --- État ----------------------------------------------------------------
   let currentOwner: DossierOwnerRef | null = null;

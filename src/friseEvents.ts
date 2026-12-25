@@ -230,3 +230,13 @@ export async function createEventForFiche(
   }
   return { ok: true, eventId };
 }
+
+/** Frise (la première) sur laquelle une fiche est placée, avec l'événement correspondant. */
+export async function friseOfFiche(supabase: SupabaseClient, entryId: string): Promise<{ friseId: string; eventId: string } | null> {
+  const { data: link } = await supabase.from("timeline_event_fiches").select("event_id").eq("entry_id", entryId).maybeSingle();
+  const eventId = (link as { event_id: string } | null)?.event_id;
+  if (!eventId) return null;
+  const { data: pls } = await supabase.from("timeline_placements").select("frise_entry_id").eq("event_id", eventId);
+  const friseId = ((pls as { frise_entry_id: string }[] | null) ?? [])[0]?.frise_entry_id;
+  return friseId ? { friseId, eventId } : null;
+}

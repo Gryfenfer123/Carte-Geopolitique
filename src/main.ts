@@ -15,10 +15,12 @@ import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./sea
 import { frenchCountryName, loadCountryNames } from "./countryNames";
 import { initPoiSystem } from "./poi";
 import { initCompareSystem, exportWorldAsPng } from "./compareExport";
-import { initGenealogySystem } from "./genealogy";
-import { initTimelineSystem } from "./frise";
+import "./stylesDifferes";
+import { uneSeuleFois } from "./chargementDiffere";
+import { friseOfFiche } from "./friseEvents";
+import type { initGenealogySystem } from "./genealogy";
+import type { initTimelineSystem } from "./frise";
 import { initFriseAutoPlace } from "./friseAutoPlace";
-import { initHistoricalMapSystem } from "./historicalMap";
 import { initTheme, initShell } from "./design";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
@@ -1374,8 +1376,32 @@ poiRedraw = poiSystem.redraw;
 // sur une date dans une fiche/frise pour y atterrir) est une étape
 // suivante : pour l'instant seul le bouton "Vue historique" + le curseur
 // sont en place.
-const historicalMapSystem = initHistoricalMapSystem();
-void historicalMapSystem;
+// Chargement à la demande (src/chargementDiffere.ts) : seul le bouton existe au démarrage. L'ancre garde
+// la place de l'écran dans la page, pour que l'ordre d'empilement reste celui d'avant.
+const ancreHistorique = document.body.appendChild(document.createComment("vue historique"));
+const boutonHistorique = document.body.appendChild(document.createElement("div"));
+boutonHistorique.id = "historical-toggle";
+boutonHistorique.className = "panel";
+boutonHistorique.innerHTML = `<button id="historical-toggle-btn" title="Vue historique" aria-label="Vue historique"><svg class="icon-svg" style="width:17px;height:17px;" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>`;
+const chargerHistorique = uneSeuleFois(() => import("./historicalMap"), signalerEchecChargement);
+const premierBoutonHistorique = document.getElementById("historical-toggle-btn")!;
+let ouvertureHistorique = false;
+async function premiereOuvertureHistorique() {
+  if (ouvertureHistorique) return;
+  ouvertureHistorique = true;
+  try {
+    const module = await chargerHistorique();
+    premierBoutonHistorique.removeEventListener("click", premiereOuvertureHistorique);
+    module.initHistoricalMapSystem(ancreHistorique).ouvrir();
+  } catch {
+    ouvertureHistorique = false;
+  }
+}
+premierBoutonHistorique.addEventListener("click", premiereOuvertureHistorique);
+
+function signalerEchecChargement() {
+  showTransientBanner("Chargement impossible : vérifie ta connexion puis recharge la page.");
+}
 
 map.on("click", (e) => {
   poiSystem.handleMapClick(e.latlng);
@@ -2098,7 +2124,8 @@ async function openOwnerTree(ownerType: string, ownerId: string, focusMemberId?:
   // au lieu de laisser l'arbre sur sa vue par défaut (milieu de l'arbre).
   if (focusMemberId) genealogySystem.focusMember(focusMemberId);
 }
-const genealogySystem = initGenealogySystem({
+const ancreGenealogie = document.body.appendChild(document.createComment("arbres"));
+const depsGenealogie: Parameters<typeof initGenealogySystem>[0] = {
   supabase,
   getSession: () => currentSession,
   getProfile: () => currentProfile,
@@ -2107,7 +2134,25 @@ const genealogySystem = initGenealogySystem({
   getOwnerLabel,
   openOwnerTree,
   openLinkedFiche: (target) => ficheDossier.openLinkTarget(target),
-});
+};
+let genealogieChargee: ReturnType<typeof initGenealogySystem> | null = null;
+let demandeArbre = 0; // une fermeture pendant le chargement annule l'ouverture en attente
+const chargerGenealogie = uneSeuleFois(async () => {
+  const module = await import("./genealogy");
+  return (genealogieChargee = module.initGenealogySystem(depsGenealogie, ancreGenealogie));
+}, signalerEchecChargement);
+const genealogySystem = {
+  openForOwner: async (owner: Parameters<ReturnType<typeof initGenealogySystem>["openForOwner"]>[0]) => {
+    const demande = ++demandeArbre;
+    const systeme = await chargerGenealogie();
+    if (demande === demandeArbre) await systeme.openForOwner(owner);
+  },
+  focusMember: (id: string) => genealogieChargee?.focusMember(id),
+  closeView: () => {
+    demandeArbre++;
+    genealogieChargee?.closeView();
+  },
+};
 // Rattachement bidirectionnel membre d'arbre ↔ fiche/sous-catégorie du même
 // nom (demande de Martin, 2026-10-03) : ouvre l'arbre propriétaire du
 // membre (même logique que openOwnerTree ci-dessus) puis sélectionne sa
@@ -2133,7 +2178,8 @@ ficheDeps.onOpenGenealogyEntry = (entry) => {
 
 // Frises chronologiques (src/frise.ts) : une frise est une entrée de dossier
 // de type "frise" ; ses périodes sont des sous-catégories du dossier.
-const friseSystem = initTimelineSystem({
+const ancreFrise = document.body.appendChild(document.createComment("frises"));
+const depsFrise: Parameters<typeof initTimelineSystem>[0] = {
   supabase,
   getSession: () => currentSession,
   getProfile: () => currentProfile,
@@ -2147,8 +2193,14 @@ const friseSystem = initTimelineSystem({
   getOwnerLabel,
   openGenealogyMember: (o, i, m) => ficheDeps.openGenealogyMember?.(o, i, m),
   getCountryChoices: () => getAllCountryRefs().map((c) => ({ id: c.isoA3, label: frenchCountryName(c.name) })).sort((a, b) => a.label.localeCompare(b.label, "fr")),
-});
-ficheDeps.friseLinkForFiche = (id) => friseSystem.isFicheOnFrise(id);
+};
+const chargerFrise = uneSeuleFois(async () => (await import("./frise")).initTimelineSystem(depsFrise, ancreFrise), signalerEchecChargement);
+const friseSystem = {
+  openForEntry: async (id: string) => (await chargerFrise()).openForEntry(id),
+  openForFiche: async (id: string) => (await chargerFrise()).openForFiche(id),
+  placeFiche: async (id: string, titre: Parameters<ReturnType<typeof initTimelineSystem>["placeFiche"]>[1]) => (await chargerFrise()).placeFiche(id, titre),
+};
+ficheDeps.friseLinkForFiche = async (id) => (await friseOfFiche(supabase, id)) !== null;
 ficheDeps.onShowFicheOnFrise = (id) => void friseSystem.openForFiche(id);
 ficheDeps.placeFicheOnFrise = (id, title) => void friseSystem.placeFiche(id, title);
 // Fiche créée à la main dans une période de frise : champ date + placement automatique (src/friseAutoPlace.ts).
@@ -2245,3 +2297,10 @@ document.getElementById("export-png-btn")!.addEventListener("click", () => {
   });
 });
 
+// Une fois le site affiché et au calme, on télécharge le code des grands écrans pour que leur
+// première ouverture reste immédiate (rien n'est exécuté ni affiché avant le clic).
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    for (const precharger of [() => import("./genealogy"), () => import("./frise"), () => import("./historicalMap")]) void precharger().catch(() => {});
+  }, 3000);
+});

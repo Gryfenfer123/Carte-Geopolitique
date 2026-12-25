@@ -23,7 +23,7 @@
 
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import { customConfirm } from "./dossier";
-import { fetchPlacements } from "./friseEvents";
+import { fetchPlacements, friseOfFiche } from "./friseEvents";
 import "./friseLayout.css";
 import { buildAtlas, buildSidebar } from "./friseAtlas";
 import { fetchExcerpt } from "./friseDetail";
@@ -155,7 +155,7 @@ export function initTimelineSystem(deps: {
   getCountryChoices: () => { id: string; label: string }[];
   // Ouvre l'arbre généalogique d'un membre (main.ts) — utilisé par les règnes.
   openGenealogyMember: (ownerType: string, ownerId: string, memberId: string) => Promise<void> | void;
-}) {
+}, ancre?: ChildNode) {
   const { supabase } = deps;
 
   function isAdmin(): boolean {
@@ -382,7 +382,7 @@ export function initTimelineSystem(deps: {
       </div>
     </div>
   `;
-  while (root.firstChild) document.body.appendChild(root.firstChild);
+  while (root.firstChild) document.body.insertBefore(root.firstChild, ancre ?? null);
 
   // --- Pastilles de couleur --------------------------------------------------------
   function buildSwatches(containerId: string, allowNone: boolean, get: () => string | null, set: (c: string | null) => void) {
@@ -2693,16 +2693,8 @@ export function initTimelineSystem(deps: {
   });
 
   // Lien fiche -> frise : frise (et point) où apparaît une fiche, s'il y en a une.
-  async function friseOfFiche(entryId: string): Promise<{ friseId: string; eventId: string } | null> {
-    const { data: link } = await supabase.from("timeline_event_fiches").select("event_id").eq("entry_id", entryId).maybeSingle();
-    const eventId = (link as { event_id: string } | null)?.event_id;
-    if (!eventId) return null;
-    const { data: pls } = await supabase.from("timeline_placements").select("frise_entry_id").eq("event_id", eventId);
-    const friseId = ((pls as { frise_entry_id: string }[] | null) ?? [])[0]?.frise_entry_id;
-    return friseId ? { friseId, eventId } : null;
-  }
   async function openForFiche(entryId: string) {
-    const target = await friseOfFiche(entryId);
+    const target = await friseOfFiche(supabase, entryId);
     if (!target) return;
     // Point placé sur plusieurs frises : on laisse choisir laquelle ouvrir.
     if ((await fetchPlacements(supabase, target.eventId)).length > 1) {
@@ -2753,7 +2745,7 @@ export function initTimelineSystem(deps: {
     openForFiche,
     // « Placer sur une frise » depuis une fiche (dossier.ts) : placements multiples.
     placeFiche: (entryId: string, title: string | null) => multi.openForFiche({ entryId, title }),
-    isFicheOnFrise: async (entryId: string) => (await friseOfFiche(entryId)) !== null,
+    isFicheOnFrise: async (entryId: string) => (await friseOfFiche(supabase, entryId)) !== null,
     closeView,
   };
 }
