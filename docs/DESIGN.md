@@ -65,6 +65,15 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 | `fonts.ts` | polices auto-hébergées (Fontsource, licence OFL) |
 | `mapHighlight.ts` / `map.css` | survol et sélection des pays |
 | `countryCard.ts` / `.css`, `stamp.ts` | petite carte timbre |
+| `dossier.css` | page dossier : bandeau ondulé en deux strates, drapeau en timbre, cartes de catégories, entrées |
+| `frise.css` | frises : barre de papier, bandes de périodes, étiquettes d'événements, panneau latéral (complète `friseTheme.css` & co) |
+| `tree.css` | arbres généalogiques (plan de travail bleu, fiches en papier) et cartes d'ouverture d'arbre/frise dans les dossiers |
+
+## Couleur d'une catégorie
+Une catégorie de dossier prend toujours la même teinte (`--d-cat-1` … `--d-cat-6`) : `categoryBannerGradient()` (dans `dossier.ts`)
+la choisit à partir de l'**identifiant** de la catégorie. C'est la seule modification faite dans `dossier.ts` par le chantier design
+(les 6 couleurs écrites en dur sont remplacées par les jetons). Les couleurs de **période** (frises), de **statut** (arbres), de **groupe**
+et de **légende** restent des données de la base : on ne les remplace jamais.
 
 ## Ajouter ou retoucher un écran
 1. Ne pas toucher aux gros fichiers (`dossier.ts`, `frise.ts`, `genealogy.ts`, `style.css`) : écrire une feuille `src/design/<écran>.css`

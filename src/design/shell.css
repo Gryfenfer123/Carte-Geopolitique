@@ -175,7 +175,9 @@ header.app-header,
   padding: 20px; border-radius: var(--d-r-m); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); z-index: 22;
 }
 #sources-panel h2 { font: 700 21px/1.15 var(--font-display); color: var(--d-ink); margin: 0 34px 10px 0; }
-.source-row-item { border-bottom: 1px dashed var(--d-line); color: var(--d-ink-2); }
+.source-row-item { min-width: 0; border-bottom: 1px dashed var(--d-line); color: var(--d-ink-2); }
+/* `.source-row-item button` (style.css) imposait flex:none : le titre long ne se coupait pas et dépassait du panneau. */
+.source-row-item .source-row-entry-btn { flex: 1 1 0; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
 .source-row-item a, .source-row-item button:hover, .source-row-entry-btn:hover { color: var(--d-ink); }
 .auth-panel { top: 68px; right: 16px; }
 

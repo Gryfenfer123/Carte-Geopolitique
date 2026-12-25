@@ -74,6 +74,8 @@ function adopter(bouton: HTMLElement | null, e: Entree): HTMLElement | null {
   bouton.setAttribute("aria-label", e.titre);
   bouton.title = e.titre;
   bouton.innerHTML = `${e.icone}<span class="rail-label">${e.libelle}</span>`;
+  // Le petit panneau de connexion se referme quand on change d'endroit (il se masque par l'attribut `hidden`).
+  bouton.addEventListener("click", () => document.getElementById("auth-panel")?.setAttribute("hidden", ""));
   return bouton;
 }
 

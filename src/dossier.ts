@@ -292,13 +292,15 @@ function dossierEntryDate(ts: string | null | undefined): string {
     return "";
   }
 }
+// Teintes de la direction artistique (src/design/tokens.css, jetons --d-cat-N) : elles suivent le thème Jour/Nuit.
+// Aplat (deux fois la même teinte) : le relief vient du motif de .dsc-banner-pattern, pas d'un dégradé.
 const CATEGORY_BANNER_PALETTE: [string, string][] = [
-  ["#e8697f", "#c94a63"],
-  ["#7d6fd9", "#5b4bc4"],
-  ["#f2a63c", "#d4831c"],
-  ["#3fbf8f", "#249469"],
-  ["#4fa7e8", "#2f7fc0"],
-  ["#c283e0", "#9a54c4"],
+  ["var(--d-cat-1)", "var(--d-cat-1)"],
+  ["var(--d-cat-2)", "var(--d-cat-2)"],
+  ["var(--d-cat-3)", "var(--d-cat-3)"],
+  ["var(--d-cat-4)", "var(--d-cat-4)"],
+  ["var(--d-cat-5)", "var(--d-cat-5)"],
+  ["var(--d-cat-6)", "var(--d-cat-6)"],
 ];
 function categoryBannerGradient(id: string): string {
   let h = 0;

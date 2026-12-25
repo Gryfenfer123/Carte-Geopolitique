@@ -1,0 +1,86 @@
+/* ===========================================================================
+   Frises chronologiques : même identité que le reste du site.
+   Période = bande de papier colorée (strate), événement = étiquette de papier, panneau latéral = feuille.
+   Les couleurs de période et de catégorie d'événement restent des DONNÉES (venues de la base).
+   Complète friseTheme.css / friseAtlas.css / friseLayout.css (chargées avant, donc ces règles l'emportent).
+   =========================================================================== */
+#timeline-view { background-image: none; background-color: var(--d-paper-2); }
+
+/* Barre du haut : une feuille posée sur la planche, avec une seconde strate dessous */
+#timeline-chrome {
+  position: relative; background: var(--d-paper); border-bottom: 0;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--d-butter) 70%, var(--d-paper-2)), var(--d-elev-2);
+  z-index: 3;
+}
+#timeline-title { font: 700 30px/1.1 var(--font-display); letter-spacing: 0; }
+#timeline-subtitle { font: 500 14px var(--font-ui); font-style: normal; color: var(--d-ink-2); }
+.tl-crumb { font: 600 13px var(--font-ui); letter-spacing: 0; text-transform: none; }
+#timeline-view .btn-small, #timeline-view select, #timeline-view input[type="search"] {
+  font: 600 12.5px var(--font-ui); letter-spacing: 0; text-transform: none;
+  border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); padding: 7px 13px; background: transparent;
+}
+#timeline-view input[type="search"] { font-weight: 500; background: var(--d-well); border-color: var(--d-line); }
+#timeline-view .btn-small:hover { background: var(--d-paper-2); color: var(--d-ink); }
+#timeline-view .btn-small.active, #timeline-toggle-reigns.active { background: var(--d-sel); border-color: var(--d-ink); color: var(--d-on-sel); }
+.tl-tgroup { border-left: 1.5px dashed var(--d-line); }
+.tl-tgroup-label { color: var(--d-ink-2); }
+
+/* Légende des catégories d'événements : pastilles de papier */
+.tl-legend-chip {
+  font: 600 13px var(--font-ui); letter-spacing: 0; text-transform: none; border: 0; border-radius: var(--d-r-pill);
+  background: var(--d-paper-2); color: var(--d-ink); padding: 5px 13px; box-shadow: inset 0 0 0 1.5px var(--d-line-2);
+}
+.tl-legend-chip:hover { box-shadow: inset 0 0 0 1.5px var(--d-ink); }
+
+/* Planche : plus de double cadre */
+#timeline-main { border-bottom: 0; }
+#timeline-main::after { display: none; }
+
+/* Bandes de périodes : strates empilées */
+.tl-band { border: 0; border-radius: 8px; overflow: hidden; box-shadow: var(--d-elev-1); }
+.tl-period { border-left: 2px solid var(--d-paper); }
+.tl-period:first-child { border-left: 0; }
+.tl-period.colored { background: color-mix(in srgb, var(--tl-color) 38%, var(--d-paper)); }
+.tl-cell-name, .tl-atlas-band .tl-cell-name {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--d-ink);
+}
+.tl-atlas-band .tl-cell-name { font-size: calc(16px * var(--tl-k, 1)); }
+.tl-date-start, .tl-date-end { font-family: var(--font-ui); font-weight: 600; color: var(--d-ink-2); }
+.tl-atlas-ruler { border-bottom: 1.5px solid var(--d-line); }
+.tl-tick { background: var(--d-line); }
+.tl-tick-label, .tl-atlas-ruler .tl-tick-label { font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; color: var(--d-ink-2); }
+
+/* Événements : étiquettes de papier à liseré de catégorie */
+.tl-point, .tl-acard {
+  border-radius: 4px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 5px;
+  background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim);
+}
+.tl-point:hover, .tl-acard:hover { background: var(--d-paper-2); }
+.tl-point.selected, .tl-acard.selected, .tl-adot.selected { box-shadow: 0 0 0 2px var(--d-focus), var(--d-elev-2); }
+.tl-acard-date, .tl-card-date { font-family: var(--font-ui); font-weight: 700; letter-spacing: 0; color: var(--d-ink-2); }
+.tl-acard-title { font-family: var(--font-display); font-weight: 700; color: var(--d-ink); }
+.tl-card-img { border-radius: 3px; filter: none; }
+.tl-stem, .tl-aline { background: var(--d-line); }
+
+/* Panneau latéral et fiche d'événement : feuilles */
+#timeline-main.atlas > #tl-side { background: var(--d-paper); border-left: 0; box-shadow: -10px 0 18px -14px rgba(var(--d-sh), 0.5); }
+.tl-side-title { font: 700 30px/1.05 var(--font-display); }
+.tl-side-sub { font: italic 500 16px var(--font-display); }
+.tl-side-rule { height: 4px; border-radius: 2px; background: var(--d-butter); }
+.tl-side-help, .tl-side-count { font-family: var(--font-ui); color: var(--d-ink-2); }
+.tl-side-item { border-bottom: 1.5px dashed var(--d-line); border-radius: 0; }
+.tl-side-item:hover { background: var(--d-paper-2); }
+.tl-side-name { font: 700 17px var(--font-display); }
+.tl-side-dates { font-family: var(--font-ui); color: var(--d-ink-2); }
+#timeline-main #tl-point-card, #tl-point-card, #tl-hover-card {
+  border: 0; border-radius: 8px; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
+  font-family: var(--font-ui);
+}
+#timeline-main #tl-point-card { border-left: 0; border-radius: 0; box-shadow: -10px 0 18px -14px rgba(var(--d-sh), 0.5); }
+.tl-panel-head { border-bottom: 1.5px dashed var(--d-line); }
+.tl-panel-kicker { font-family: var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--d-ink-2); }
+.tl-panel-body h3 { font: 700 30px/1.1 var(--font-display); }
+
+/* Boîtes de dialogue des frises */
+#tl-multi-box, #tl-fiches-box { border: 0; border-radius: 10px; background: var(--d-paper); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); font-family: var(--font-ui); }
+#tl-multi-box h3 { font: 700 24px var(--font-display); }

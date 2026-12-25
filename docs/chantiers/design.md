@@ -5,6 +5,8 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Aucune migration de base de données. Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-25 — **Dossiers, frises, arbres et panneaux dans la DA**, Jour et Nuit (contrastes calculés : tous les textes ≥ 4,5:1). Couleur de catégorie stable. Corrigé : panneau Sources qui débordait.
+  Prochaine étape : revue visuelle écran par écran avec Martin (placements, éléments en trop ou en moins), puis mobile.
 - 2026-12-25 — **Fondations + menu + carte timbre livrés** : jetons Jour/Nuit et polices locales (tout le site change de peau), menu de gauche, légende en pastille, surbrillance « découpe de papier » du pays cliqué, petite carte timbre (silhouette, chiffres OWID avec tampon). Pas encore refaits : dossiers, frises, arbres, panneaux.
   Prochaine étape : dossiers et catégories (couleur stable par catégorie), puis frises et arbres.
 - 2026-12-25 — **Ouverture du chantier.** Direction artistique validée par Martin (planches Jour/Nuit : papier découpé + timbre-poste). Sauvegarde de l'état d'avant : tag local `avant-design` et **branche `avant-design`** sur GitHub (les tags sont refusés par GitHub depuis l'environnement de travail : erreur 403).

@@ -7,6 +7,9 @@ import "./base.css";
 import "./shell.css";
 import "./map.css";
 import "./countryCard.css";
+import "./dossier.css";
+import "./frise.css";
+import "./tree.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";
 export { initShell } from "./shell";

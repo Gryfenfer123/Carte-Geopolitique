@@ -1,0 +1,93 @@
+/* ===========================================================================
+   Dossier d'un pays / groupe / encyclopédie : page plein écran.
+   Bandeau de papier ondulé en haut (deux strates), titre sur le bandeau, cartes de catégories en papier.
+   Les couleurs de catégorie viennent de --d-cat-1..6 : une catégorie a la même couleur partout
+   (choisie par son identifiant, voir categoryBannerGradient dans dossier.ts).
+   =========================================================================== */
+#dossier-view {
+  --band: var(--d-band);
+  background: var(--d-paper-2); color: var(--d-ink);
+}
+/* Bandeau en deux strates, bord ondulé (masque SVG étiré sur toute la largeur) */
+#dossier-view::before, #dossier-view::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'><path d='M0 0H1200V206C1100 240 1000 180 900 206C800 232 700 176 600 204C500 232 400 180 300 206C200 230 100 184 0 208Z'/></svg>") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'><path d='M0 0H1200V206C1100 240 1000 180 900 206C800 232 700 176 600 204C500 232 400 180 300 206C200 230 100 184 0 208Z'/></svg>") 0 0 / 100% 100% no-repeat;
+}
+#dossier-view::before { height: 316px; background: color-mix(in srgb, var(--band) 45%, var(--d-paper-2)); }
+#dossier-view::after  { height: 290px; background: var(--band); }
+#dossier-inner { position: relative; z-index: 1; padding-top: 22px; }
+
+#dossier-back {
+  margin: 0 0 14px; padding: 9px 16px; border: 0; border-radius: var(--d-r-pill);
+  background: var(--d-paper); color: var(--d-ink); font: 600 13px var(--font-ui);
+  box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim);
+}
+#dossier-back:hover { background: var(--d-paper-2); }
+#dossier-title {
+  display: flex; align-items: center; gap: 14px; margin: 6px 0 2px;
+  font: 700 clamp(34px, 5vw, 50px)/1.05 var(--font-display); color: var(--d-ink);
+}
+/* Le drapeau devient un timbre : bord dentelé, ombre portée par l'enveloppe */
+#dossier-title-flag { margin: 0 !important; display: inline-flex; filter: drop-shadow(0 2px 2px rgba(var(--d-sh), 0.35)); }
+#dossier-title-flag > * {
+  display: block; height: 40px; width: auto; padding: 0; border-radius: 0; background: var(--d-paper);
+  --r: 2.4px; --s: 9px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 0 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 100% 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px));
+  mask-image: radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 0 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)), radial-gradient(circle at 100% 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px));
+  -webkit-mask-size: var(--s) 100%, var(--s) 100%, 100% var(--s), 100% var(--s);
+  mask-size: var(--s) 100%, var(--s) 100%, 100% var(--s), 100% var(--s);
+  -webkit-mask-position: 0 0, 0 100%, 0 0, 100% 0; mask-position: 0 0, 0 100%, 0 0, 100% 0;
+  -webkit-mask-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+  mask-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  box-sizing: content-box; border: 3px solid var(--d-paper);
+}
+#dossier-subtitle { margin: 0 0 30px; font: 600 13px var(--font-ui); text-transform: none; letter-spacing: 0; color: var(--d-ink); opacity: 0.8; }
+#dossier-summary-stats { margin: 0 0 20px; font: 500 13px var(--font-ui); color: var(--d-ink); }
+
+/* Fil d'Ariane et retour */
+#dossier-theme-view { padding-top: 4px; }
+#dossier-summary-back, #dossier-reading-toggle {
+  border: 0; border-radius: var(--d-r-pill); padding: 8px 15px; background: var(--d-paper); color: var(--d-ink);
+  box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim);
+}
+#dossier-theme-heading { margin: 18px 0 20px; font: 700 clamp(26px, 3.4vw, 34px)/1.1 var(--font-display); color: var(--d-ink); }
+
+/* Titres de blocs (« Frise chronologique », « Sous-catégories »…) : phrase normale, filet pointillé */
+.dossier-cat-section-title {
+  display: flex; align-items: center; gap: 12px; margin: 26px 0 14px;
+  font: 700 18px var(--font-display); text-transform: none; letter-spacing: 0; color: var(--d-ink);
+}
+.dossier-cat-section-title::after { content: ""; flex: 1; border-top: 1.5px dashed var(--d-line); }
+
+/* Cartes de catégories : feuille de papier, bandeau coloré posé dessus */
+#dossier-summary-themes, .dossier-sections-grid { gap: 20px; }
+.dossier-summary-card, .dsc-new-card {
+  padding: 9px 9px 0; border: 0; border-radius: 4px; background: var(--d-paper); color: var(--d-ink);
+  box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.dossier-summary-card:hover, .dsc-new-card:hover { border: 0; transform: translateY(-3px); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); }
+.dossier-summary-card:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 3px; }
+.dossier-summary-card.empty { opacity: 1; }
+.dossier-summary-card.empty .dsc-name { color: var(--d-ink-2); }
+.dossier-summary-card.empty .dsc-banner:not(.has-image) { filter: saturate(0.55); opacity: 0.8; }
+.dsc-new-card { border: 1.5px dashed var(--d-line); box-shadow: none; padding: 9px; color: var(--d-ink-2); }
+.dsc-banner { height: 150px; border-radius: 2px; overflow: hidden; }
+.dsc-banner:not(.has-image) .dsc-banner-pattern {
+  background:
+    radial-gradient(120% 70% at 14% 114%, rgba(255, 255, 255, 0.34) 0 60%, transparent 60.6%),
+    radial-gradient(110% 64% at 90% 120%, rgba(var(--d-sh), 0.13) 0 60%, transparent 60.6%),
+    radial-gradient(rgba(255, 255, 255, 0.3) 1.4px, transparent 1.9px) 0 0 / 16px 16px;
+}
+.dsc-banner.has-image .dsc-banner-pattern { display: none; }
+.dsc-body { padding: 14px 12px 16px; }
+.dsc-name { font: 700 19px/1.15 var(--font-display); color: var(--d-ink); margin: 0; }
+
+/* Entrées (texte, photo, lien, arbre, frise…) */
+.dossier-entry { border-radius: 4px; border: 0; background: var(--d-paper); box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim); }
+.entry-title, .dossier-entry h3 { font-family: var(--font-display); color: var(--d-ink); }
+
+/* Flèches thème précédent / suivant */
+.dossier-theme-nav-btn { border: 0; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim); }
