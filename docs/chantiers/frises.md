@@ -3,6 +3,18 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-25 — **Frise de l'Allemagne complète (premier jet)** : Époque moderne (10 événements, `frises_v8.sql`) et Époque contemporaine (22 événements, `frises_v9.sql`), **exécutés par Claude via Supabase** ; au total 8 + 19 + 10 + 22 = 59 événements sourcés (fiches sans texte). Vérifié : contrôles internes des scripts + relecture en base (10 et 22 placements, dates et catégories). Non vérifié : affichage à l'écran ; sourcing strictement universitaire pour certains événements (voir `docs/sources/frises.md`).
+  **Points à reprendre avec Martin** :
+  1. Catégories des 3 points de l'Antiquité (16, ≈85, ≈98).
+  2. Fiches sans texte : à rédiger ensemble.
+  3. Sections vides de la 2e « Chronologie » de l'Allemagne (Division et Réunification, Essor de la Prusse, L'Unité et l'Empire, Saint-Empire médiéval, Princes et Réforme, Weimar et IIIe Reich, Antiquité et Haut Moyen Âge) : supprimer ou garder ?
+  4. Peuples (Saxons, Thuringiens, Alamans, Bavarois) : non traités (seul 531 Thuringiens avait été sourcé).
+  5. Niveau 3 (dynasties, régimes) et ruban des règnes : à faire.
+  6. Frises parallèles RFA/RDA : demande pour l'outil (autre conversation) ; 1949-1990 reste une seule période.
+  7. Périodes peu fournies : « Âge confessionnel » 1555-1618 (aucun événement propre), 1990→ (2 événements).
+  8. Non écrits faute de sources suffisantes : 1495 (Diète de Worms), 1525 (guerre des Paysans), baptême de Clovis (496/498/505 débattu), Tolbiac, Verden 782, mort de Boniface 754, peste 1348, Wannsee 1942, putsch de 1923, Zollverein 1834, Rheinbund 1806, euro 1999/2002, tout après 1992.
+  9. Événements à sourcing plus faible que le barème (liste dans `docs/sources/frises.md`).
+  10. Conventions à confirmer : 18 janv. 1871 ; 8 mai 1945 ; Canossa 1077 ; Interrègne 1250-1273 ; constitution de 1849 (année seule) ; Paulskirche 18 mai 1848 ; événement sur une borne = période qui commence.
 - 2026-12-25 — **Allemagne par période : Moyen Âge** — 19 événements sourcés (719, 800, 842, 843, 919, 936, 955, 962, 1046, 1077, 1122, 1152, 1155, 1190, 1250-1273, 1273, 1348, 1356, 1414-1418) : `supabase/frises/frises_v7.sql`, **exécuté par Claude via Supabase** ; sources dans `docs/sources/frises.md`. Fiches sans texte. Vérifié : contrôles internes du script. Non vérifié : affichage à l'écran. Prochaine période : Époque moderne (1495→1806).
 - 2026-12-25 — **Antiquité de l'Allemagne exécutée** : `frises_v6.sql` (noms de catégories corrigés : « Conflit » n'existe pas) **exécuté par Claude** ; relecture en base : 8 événements, bonnes dates et catégories. Non vérifié : affichage. À décider par Martin : catégories des 3 points (16, ≈85, ≈98).
 - 2026-11-12 — **Test de l'Allemagne supprimé** sur demande de Martin (`supabase/frises/frises_v5.sql`, exécuté par Claude via Supabase) : 4 frises de test, leurs périodes et fiches. Vérifié dans la base : il ne reste que les 4 frises de frises_v4. Les sections vides de la 2e « Chronologie » de l'Allemagne (Division et Réunification, Essor de la Prusse…) n'ont pas été touchées : à supprimer si Martin le confirme. Prochaine étape : niveau 3 (régimes/dynasties) puis événements, avec sources.

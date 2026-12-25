@@ -203,3 +203,14 @@ Règle : ≥ 2 sources dont ≥ 1 universitaire (U). Années seules (jour/mois s
 | **1356** Bulle d'or | U : Sarre ; U : Tübingen ; U : Brno https://is.muni.cz/el/phil/jaro2017/NJI_08/um/47322939/Spatmittelalter_Habsburger_Wittelsbacher_Luxemburger.pdf?lang=en ; U : E. Schlotheuber (Düsseldorf) https://www.geschichte.hhu.de/fileadmin/redaktion/Oeffentliche_Medien/Fakultaeten/Philosophische_Fakultaet/Geschichtswissenschaften/Mittelalterliche_Geschichte/Dateien/Schlotheuber_Goldene_Bulle_2023.Einleitung.pdf |
 | **1414–1418** Concile de Constance | U : Sarre ; U : Tübingen |
 Non retenus (une seule source ou dates divergentes) : baptême de Clovis (496/498/505 débattu), Tolbiac 496, Saxons/Verden 782, mort de Boniface 754, Pest 1348.
+
+## Allemagne — époque moderne (frises_v8) et contemporaine (frises_v9), 2026-12-25
+
+Les URL exactes de chaque événement sont dans les fiches (champ sources) et dans `supabase/frises/frises_v8.sql` / `frises_v9.sql`. Convention : un événement sur une borne de période est rangé dans la période qui commence à cette date.
+
+**Époque moderne (10 événements)** : 1517 (95 thèses, 31 oct.), 1521 (diète de Worms), 1530 (Confession d'Augsbourg), 1555 (paix d'Augsbourg), 1618 (défenestration de Prague, 23 mai), 1648 (paix de Westphalie), 1683 (délivrance de Vienne, 12 sept.), 1740 (Silésie, 16 déc.), 1763 (Hubertusburg, 15 fév.), 1803 (Recès d'Empire, 25 fév.). Sources : bpb (A. Gotthard, Univ. Erlangen ; H. Duchhardt, Univ. Mayence), Univ. d'Oregon, Univ. d'Innsbruck, Univ. Masaryk (Brno), Univ. Marie Curie-Skłodowska (Lublin), DHM/LeMO, Wien Geschichte Wiki, M. Füssel (Univ. Göttingen), B. Kremer, J. Haller.
+
+**Époque contemporaine (22 événements)** : 1806 (abdication, 6 août), 1813, 1815, 1848 (Paulskirche, 18 mai), 1849 (constitution, année seule), 1866 (3 juil.), 1871 (18 janv.), 1914, 1918, 1923 (11 janv.), 1929, 1933 (30 janv.), 1939 (1er sept.), 1945 (8 mai), 1948-1949 (blocus), 1949 (23 mai RFA ; 7 oct. RDA), 1961 (13 août), 1989 (9 nov.), 1990 (12 sept. ; 3 oct.), 1992 (7 fév.). Sources : DHM/LeMO, bpb, Bundestag, Univ. Charles (Prague), Univ. de Leipzig, Univ. du Michigan, Univ. de Trieste, Univ. de Heidelberg, Univ. Berkeley, FES, USHMM, M. Wildt (Humboldt).
+
+**Réserve de sourcing (barème non tenu à la lettre)** : plusieurs événements n'ont pas de source strictement universitaire indépendante (institutions publiques de référence : bpb, DHM, Bundestag). Concernés : 1530, 1555 (deux textes du même auteur), 1683, 1740, 1763, 1803, 1933, 1948-1949, 1949, 1961, 1989, 1990, 1992. À consolider avec Martin.
+
