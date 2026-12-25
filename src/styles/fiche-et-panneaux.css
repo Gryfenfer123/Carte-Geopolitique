@@ -1,0 +1,138 @@
+/* --- Fiche pays (panneau latéral) ----------------------------------------- */
+/* bottom:110px (au lieu de 16px) dégage la rangée d'icônes bas-droite
+   (#poi-toggle/#export-toggle/#compare-toggle etc., right:16-432px,
+   bottom:56px, boutons de 34px de haut donc jusqu'à ~bottom:90px) avec
+   une marge confortable — ces panneaux couvraient toute la hauteur
+   (bottom:16) et jusqu'à right:336px (width:320px+16px), chevauchant
+   directement cette rangée (demande de Martin, 2026-10-03). width relevé
+   à min(420px, calc(100vw - 32px)) pour plus de place côté fiche pays.
+   overflow-y:auto conservé : le panneau reste défilable si son contenu
+   dépasse la hauteur désormais un peu réduite. */
+#fiche-panel {
+  /* position:absolute ici se positionne par rapport au viewport (#fiche-panel
+     est déplacé dans document.body, pas dans .map-wrap — voir
+     syncHeaderHeightVar dans main.ts) : top doit donc tenir compte de la
+     hauteur réelle du header (--header-h) pour ne pas passer dessous/
+     chevaucher le bandeau du haut (demande de Martin, 2026-10-03). */
+  position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
+  width: min(420px, calc(100vw - 32px));
+  background: var(--surface); border: 1px solid var(--surface-border);
+  border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
+  backdrop-filter: blur(6px); display: none;
+}
+#fiche-panel.open { display: block; }
+
+/* --- Autres panneaux latéraux (groupes, indicateurs, apparence...) : même
+   habillage que #fiche-panel — règle partagée manquante jusqu'ici, ce qui
+   laissait ces panneaux sans position ni repli par défaut. Même ajustement
+   bottom/width que #fiche-panel ci-dessus, pour rester cohérent entre tous
+   les panneaux latéraux (aucun de ces panneaux n'a besoin de toute la
+   hauteur de l'écran : ce sont tous des formulaires/listes défilables). */
+.panel.side-panel {
+  position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
+  width: min(420px, calc(100vw - 32px));
+  background: var(--surface); border: 1px solid var(--surface-border);
+  border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
+  backdrop-filter: blur(6px); display: none;
+}
+.panel.side-panel.open { display: block; }
+.panel.side-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
+/* Page Favoris (#favorites-panel, src/search.ts) — demande de Martin,
+   2026-10-14 : "un endroit où retrouver les favoris qu'on a ajouté". Chaque
+   favori est un bouton pleine largeur (titre + "type · dans <dossier>"),
+   regroupés sous le nom du dossier d'origine (.dossier-cat-section-title,
+   déjà utilisé ailleurs dans le dossier pour les mêmes titres de groupe). */
+#favorites-list { margin-top: 10px; }
+.favorite-item {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
+  appearance: none; border: 1px solid var(--surface-border); background: rgba(255,255,255,0.03);
+  color: var(--text); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer;
+  font-family: inherit;
+}
+.favorite-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.06); }
+.favorite-item-title { font-size: 13px; font-weight: 600; }
+.favorite-item-sub { font-size: 11px; color: var(--text-dim); }
+#fiche-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
+.fiche-subtitle { margin: -2px 0 12px; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.04em; }
+/* Étendu de "#fiche-panel input/textarea" à TOUT .panel.side-panel (demande
+   de Martin, 2026-10-03 : "Dans les arbres généalogiques, sur la fiche des
+   personnes, les zones d'écritures sont en blanc" — #gen-member-panel est
+   un .panel.side-panel comme #fiche-panel mais n'avait jamais hérité de cet
+   habillage "incrusté", resté scoped à #fiche-panel seul ; ses champs
+   gardaient donc le blanc par défaut du navigateur). Couvre aussi select,
+   pour les mêmes raisons. */
+.panel.side-panel input[type="text"], .panel.side-panel textarea, .panel.side-panel select,
+#fiche-panel input[type="text"], #fiche-panel textarea, #fiche-panel select {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui);
+  color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
+  border-radius: 7px; padding: 7px 9px; resize: vertical;
+}
+.panel.side-panel input:focus, .panel.side-panel textarea:focus, .panel.side-panel select:focus,
+#fiche-panel input:focus, #fiche-panel textarea:focus, #fiche-panel select:focus { outline: none; border-color: var(--accent); }
+#fiche-save-status { font-size: 11.5px; color: var(--text-dim); margin-top: 6px; min-height: 14px; }
+/* Dirigeants multiples (point 8, 2026-10-03) — une ligne statut+nom par
+   dirigeant, même habillage que .dossier-source-row/.hemicycle-party-row. */
+.fiche-leader-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.fiche-leader-row input[type="text"] { flex: 1; min-width: 0; }
+.fiche-leader-readonly { font-size: 12.5px; color: var(--text); padding: 2px 0; }
+
+/* ---------------------------------------------------------------------
+   Mode lecture GLOBAL (point 4b, 2026-10-03) — toute la carte, pas
+   seulement l'intérieur d'un dossier. document.body.classList
+   "read-only-mode" (posée par main.ts, voir applyReadOnlyState) masque
+   partout tout élément marqué `.edit-control` : boutons d'ajout/
+   suppression/renommage/déplacement/changement d'image, barres d'ajout de
+   formulaire, poignées de glisser-déposer. Convention du projet : tout
+   nouveau contrôle d'édition ajouté à l'app doit porter cette classe (en
+   plus d'être déjà gaté côté JS par isAdmin()) pour être couvert par cette
+   règle, même quand l'élément est encore dans le DOM pendant la bascule.
+   --------------------------------------------------------------------- */
+.read-only-mode .edit-control { display: none !important; }
+#readonly-toggle-btn.active { background: var(--accent); color: var(--d-on-accent); }
+#readonly-toggle-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Points d'intérêt rattachés au pays (point 5, fiche pays) — même esprit
+   que .fiche-leader-row : une ligne par POI, nom cliquable + suppression
+   discrète (.entry-del) au survol. */
+.fiche-poi-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.fiche-poi-row { display: flex; align-items: center; gap: 4px; }
+.fiche-poi-name {
+  flex: 1; text-align: left; appearance: none; border: 1px solid var(--surface-border); border-radius: 7px;
+  background: var(--surface); color: var(--text); font: 12.5px var(--font-ui); padding: 6px 9px; cursor: pointer;
+}
+.fiche-poi-name:hover { border-color: var(--accent); color: var(--accent); }
+.flag-ico { display: inline-block; width: 1.1em; height: 0.825em; vertical-align: -0.08em; overflow: hidden; border-radius: 2px; }
+.flag-ico svg { width: 100%; height: 100%; display: block; }
+
+/* --- Boîte de dialogue maison (remplace confirm/prompt/alert) ------------- */
+/* BUG signalé par Martin, 2026-10-06 : "quand on en supprime un, attention,
+   le message de confirmation apparaît derrière" (ex. suppression d'une
+   entrée de légende depuis #gen-legend-modal). customConfirm() est
+   générique et peut être invoqué PAR-DESSUS n'importe quel autre modal de
+   l'app (.poi-overlay, utilisé par #gen-legend-modal/#gen-custom-link-modal/
+   etc.) — or ce modal partageait EXACTEMENT le même z-index (20000) que
+   .poi-overlay, donc lequel des deux apparaissait au-dessus ne dépendait
+   que de l'ordre d'insertion dans le DOM (le module initialisé en dernier
+   "gagnait"), pas de la logique d'affichage voulue : la boîte de
+   confirmation, censée toujours bloquer par-dessus tout le reste, pouvait
+   donc se retrouver invisible derrière le modal qui l'a déclenchée. Un
+   z-index strictement supérieur à .poi-overlay (et à tout autre overlay de
+   l'app) garantit qu'elle reste toujours au-dessus, quel que soit l'ordre
+   d'initialisation des modules. */
+#custom-dialog-overlay {
+  display: none; position: fixed; inset: 0; z-index: 20100;
+  background: rgba(2, 4, 8, 0.6); align-items: center; justify-content: center;
+}
+#custom-dialog-overlay.open { display: flex; }
+#custom-dialog-box {
+  background: var(--surface); color: var(--text); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); padding: 20px 22px;
+  width: 340px; max-width: 90vw; font-family: var(--font-ui);
+  border: 1px solid var(--surface-border);
+}
+#custom-dialog-message { font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; white-space: pre-line; }
+#custom-dialog-input {
+  width: 100%; box-sizing: border-box; font: 13.5px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
+  padding: 8px 10px; margin-bottom: 14px;
+}
+#custom-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }

@@ -34,3 +34,15 @@ Sauvegardes sur GitHub avant d'avancer : `sauvegarde-avant-optimisation` (82221a
   identiques au pixel près à la version précédente, sans erreur.
 - Code mort repéré, laissé en place (chantier frises) : `friseProView.ts`, `friseProView.css`, `friseProLayout.ts`.
 
+## 2026-12-26 — Étape 3 : découpage des gros fichiers (déplacements seulement)
+
+- Mesures sur le vrai site : zoom d'un arbre (297 cartes) 16 ms, zoom d'une frise 5 ms, aucune tâche
+  longue au glissement — pas d'autre optimisation de fluidité nécessaire sur ces écrans.
+- `style.css` découpé en 8 zones dans `src/styles/` (importées dans l'ordre par `style.css`) :
+  CSS construit identique à l'octet près. **Toute nouvelle règle va dans le fichier de sa zone.**
+- Structures HTML fixes sorties dans `dossierGabarit.ts`, `genealogyGabarit.ts`, `friseGabarit.ts`,
+  `mainGabarit.ts` ; branchement des écrans différés dans `ecransDifferes.ts`.
+- Vérifié : mêmes éléments de page et mêmes images qu'avant (accueil, historique, arbre, frise, dossier).
+- Non fait, volontairement : découper la logique de `dossier.ts`, `frise.ts`, `genealogy.ts`, `main.ts`.
+  Les gestes d'administrateur n'ont pas de test automatique, le risque dépasse le gain (aucun pour l'utilisateur).
+

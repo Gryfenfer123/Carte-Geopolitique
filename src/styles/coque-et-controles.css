@@ -1,0 +1,382 @@
+/* ===========================================================================
+   Coquille principale (en-tête, panneau légende+frise, contrôles de zoom,
+   bascule de fond de carte, rangée d'icônes bas-droite, infobulle, puces de
+   légende) — reconstruite ID pour ID / classe pour classe sur celle de
+   l'artifact source (Project Hailperry, #stage/header/#bottom-panel/
+   #controls/#style-switch/#search/#tooltip/#source/#scale-hint/.chip),
+   remplaçant l'ancienne coquille ad-hoc (.map-legend/.legend-chip/
+   .entity-tooltip/aside.side-panel...) de ce portage. Toutes les positions
+   `absolute` ci-dessous sont relatives à .map-wrap (voir plus haut) : dans
+   l'artifact, #stage couvre tout le viewport et <header> est lui-même
+   absolute par-dessus la carte ; ici <header> reste un élément de flux
+   normal au-dessus de .map-wrap (l'authentification Supabase n'existe pas
+   dans l'artifact), donc les décalages verticaux sont plus petits que dans
+   l'artifact (pas besoin de compenser la hauteur du header, puisqu'il ne
+   chevauche pas la carte) — tous les décalages HORIZONTAUX (notamment la
+   rangée d'icônes bas-droite) restent identiques à l'artifact.
+   ========================================================================= */
+.panel {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 12.5px;
+}
+
+#scale-hint {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  padding: 5px 11px; border-radius: 6px; font-size: 11.5px; color: var(--text-dim);
+  background: rgba(5, 8, 16, 0.55); opacity: 0; transition: opacity 260ms ease; pointer-events: none; z-index: 17;
+}
+
+#bottom-panel {
+  left: 16px; bottom: 16px;
+  width: min(560px, calc(100% - 32px));
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+#legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; }
+#legend-collapse-btn {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px; background: transparent;
+  color: var(--text-dim); font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer;
+  width: 24px; height: 24px; flex: none; display: flex; align-items: center; justify-content: center;
+  margin-left: auto;
+}
+#legend-collapse-btn:hover { background: var(--surface-border); color: var(--text); }
+#bottom-panel.legend-collapsed { display: none; }
+#legend-expand-btn {
+  display: none;
+  left: 16px; bottom: 16px;
+  width: 34px; height: 34px;
+  align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--text); cursor: pointer;
+  appearance: none; border: 1px solid var(--surface-border);
+}
+#legend-expand-btn.visible { display: flex; }
+#legend-expand-btn:hover { background: var(--surface-border); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 12px; color: var(--text-dim);
+  white-space: nowrap; line-height: 1.1;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chip.chip-static { background: transparent; border-color: transparent; padding-left: 4px; padding-right: 8px; }
+.chip.chip-toggle { cursor: pointer; user-select: none; position: relative; }
+.chip.chip-toggle:hover { border-color: var(--accent); color: var(--text); }
+.chip.chip-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.chip.chip-toggle:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip.chip-toggle.active { background: var(--accent); border-color: var(--accent); color: var(--d-on-accent); font-weight: 600; }
+.chip.chip-toggle.active .swatch.disputed { border-color: var(--d-on-accent); }
+.chip.chip-toggle.active .line-swatch { border-top-color: var(--d-on-accent); }
+.chip .swatch { width: 13px; height: 13px; border-radius: 3px; flex: none; }
+.chip .swatch.land { background: transparent; border: 1.5px solid var(--land-border); }
+.chip .swatch.disputed { background: transparent; border: 1.5px solid var(--disputed-line); }
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--port); border: 1px solid var(--port-ring); flex: none; }
+.chip .dot.city { width: 6px; height: 6px; background: var(--text); border: 1px solid #000; }
+.chip .diamond { width: 9px; height: 9px; background: var(--strait); border: 1px solid var(--strait-ring); clip-path: polygon(0% 0%, 100% 0%, 0% 100%, 100% 100%); flex: none; }
+.chip .line-swatch { width: 15px; height: 0; border-top: 2px solid var(--pipeline-oil); flex: none; opacity: 0.8; }
+.chip .line-swatch.accent { border-top-color: var(--accent); }
+
+/* ===========================================================================
+   Recherche unifiée (barre du haut-gauche) — porté de #search/#search-input/
+   #search-results. Panneau toujours visible avec menu déroulant de
+   résultats — cherche sur tout (pays, groupes, sections/sous-catégories,
+   liens, contenu des dossiers). L'ancienne loupe "Recherche dans les
+   dossiers" (#dossier-search-view), une modale séparée, a été retirée
+   (demande de Martin, 2026-10-02) : cette barre couvre maintenant tout ce
+   qu'elle cherchait.
+   ========================================================================= */
+#search {
+  left: 16px; top: 16px;
+  width: 220px; padding: 0; overflow: hidden;
+}
+#search-input {
+  width: 100%; box-sizing: border-box; border: none; outline: none; background: transparent;
+  padding: 10px 12px; font-family: inherit; font-size: 13px; color: var(--text);
+}
+#search-input::placeholder { color: var(--text-dim); }
+#search-results { display: none; flex-direction: column; border-top: 1px solid var(--surface-border); max-height: 260px; overflow-y: auto; }
+#search-results.open { display: flex; }
+#search-results button {
+  appearance: none; border: none; background: transparent; text-align: left;
+  padding: 8px 12px; font-family: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; display: block;
+}
+#search-results button:hover { background: var(--surface-border); }
+#search-results .search-sub { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 1px; }
+
+/* --- Boutons de zoom (haut-droite) ------------------------------------------ */
+#controls {
+  right: 16px; top: 16px;
+  display: flex; flex-direction: column; gap: 6px; padding: 6px;
+}
+#controls button {
+  appearance: none; border: none; background: transparent;
+  width: 34px; height: 34px; border-radius: 7px;
+  font-size: 17px; line-height: 1; color: var(--text);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+#controls button:hover { background: var(--surface-border); }
+
+/* --- Infobulle au survol (ports, détroits, pipelines, bases, câbles,
+   fleuves/lacs, capitales ET pays — voir redrawBorders() dans main.ts) --- */
+#tooltip {
+  position: absolute; pointer-events: none;
+  padding: 6px 10px; border-radius: 7px; font-size: 12.5px; max-width: 240px;
+  opacity: 0; transform: translate(-50%, -100%); transition: opacity 90ms ease; white-space: nowrap;
+  z-index: 30;
+}
+#tooltip.visible { opacity: 1; }
+
+/* --- Bascule de fond de carte Auto/Satellite/Vectoriel (bas-droite) ------- */
+#style-switch { right: 16px; bottom: 16px; display: flex; gap: 2px; padding: 3px; }
+/* Mode lecture GLOBAL (point 4b, 2026-10-03 ; repositionné 2026-10-03
+   suivant, retour de Martin) — l'ancien bouton flottant (position:absolute,
+   z-index:10700 pour rester cliquable par-dessus les overlays plein écran
+   #dossier-view/#genealogy-view/.auth-panel) "se retrouve à passer devant
+   des éléments trop souvent" : déplacé dans le flux normal du <header>,
+   juste à côté du badge "Preview" (voir main.ts, .header-right) — demande
+   explicite de Martin. Conséquence assumée : comme le reste de la barre
+   d'en-tête, ce bouton n'est plus accessible pendant qu'une vue plein
+   écran (dossier complet, arbre généalogique) est ouverte — exactement le
+   même comportement que la recherche ou les boutons de zoom dans ce
+   cas-là, donc cohérent avec le reste de l'interface plutôt qu'un cas
+   particulier. Plus besoin de z-index dédié : le bouton suit simplement
+   le flux de .header-right, habillage repris de .auth-trigger. */
+#readonly-toggle { display: inline-flex; }
+#readonly-toggle-btn {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px;
+  background: transparent; color: var(--text); font-family: inherit; font-size: 12.5px;
+  font-weight: 600; padding: 6px 12px; cursor: pointer; transition: border-color 0.15s, color 0.15s;
+}
+#readonly-toggle-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+#style-switch button {
+  appearance: none; border: none; background: transparent;
+  padding: 7px 11px; border-radius: 7px; font-family: inherit; font-size: 12px; color: var(--text);
+  cursor: pointer; white-space: nowrap;
+}
+#style-switch button.active { background: var(--accent); color: var(--d-on-accent); font-weight: 600; }
+#style-switch button:not(.active):hover { background: var(--surface-border); }
+
+/* --- Carte historique "à la GeAcron" (src/historicalMap.ts, demande de
+   Martin, 2026-10-06) — rejoint la rangée d'icônes bas-droite existante
+   (même règle `right`/`bottom:56px` que #notions-toggle et consorts, voir
+   plus bas).
+   REFONTE (2026-10-06, retour de Martin : la 1ère version ajoutait la
+   couche OHM directement sur la carte principale — ça entrait en conflit
+   avec l'interactivité existante des pays/POI et a fini par planter sous
+   le poids des centaines de features non filtrées, voir le bug ci-
+   dessous) : passe en page plein écran séparée, même famille que
+   #timeline-view (frises) — carte Leaflet indépendante, dédiée, qui ne
+   touche plus jamais à la carte principale. */
+#historical-toggle-btn {
+  appearance: none; border: none; background: transparent;
+  width: 34px; height: 34px; border-radius: 7px;
+  font-size: 15px; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+#historical-toggle-btn.active { background: var(--accent); color: var(--d-on-accent); }
+#historical-toggle-btn:not(.active):hover { background: var(--surface-border); }
+
+#historical-view {
+  display: none; position: fixed; inset: 0; z-index: 10500;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
+  flex-direction: column;
+}
+#historical-view.open { display: flex; }
+#historical-topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 20px; border-bottom: 1px solid var(--surface-border); background: var(--surface);
+  position: relative; z-index: 1;
+}
+#historical-title { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin: 0; flex: 0 0 auto; }
+#historical-toolbar { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 220px; }
+#historical-slider { flex: 1 1 auto; }
+#historical-slider-year { font-family: var(--font-display); font-size: 14px; color: var(--accent); min-width: 72px; text-align: right; }
+/* Chargement du GeoJSON de l'année sélectionnée (voir historicalMap.ts::
+   renderYear/showLoading) — petit indicateur textuel discret plutôt qu'un
+   spinner séparé, le temps du fetch (~1 Mo par année, voir le commentaire
+   d'en-tête du fichier). */
+#historical-slider-year.loading { opacity: 0.55; }
+#historical-slider-year.loading::after { content: " ⋯"; }
+#historical-map-container { flex: 1; position: relative; }
+#historical-slider-hint { font-size: 10.5px; padding: 6px 20px; border-top: 1px solid var(--surface-border); margin: 0; }
+#historical-slider-hint a { color: var(--accent); }
+#historical-slider-hint-error { color: #e35c50; margin-bottom: 4px; }
+/* Tooltip de survol d'un territoire (nom seul, pas de clic → fiche pour
+   l'instant, voir l'en-tête de historicalMap.ts) — habillage cohérent
+   avec le reste de l'app plutôt que le style Leaflet par défaut. */
+.historical-tooltip {
+  background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
+  border-radius: 5px; font-family: var(--font-ui); font-size: 12px; padding: 3px 8px;
+}
+.historical-tooltip::before { display: none; }
+
+#source {
+  /* BUG (2026-10-03, re-signalé par Martin : "les menus chevauchent le
+     texte de la carte... World image...") : ce bloc partageait la MÊME
+     ligne (bottom:56px) que la rangée d'icônes bas-droite ci-dessous —
+     pointer-events:none évitait de bloquer les clics, mais visuellement
+     le texte d'attribution (jusqu'à 260px de large) passait bel et bien
+     SOUS les boutons ronds de cette rangée, les coupant en plein milieu
+     de mots par endroits. Remonté sur sa propre ligne, au-dessus de la
+     rangée d'icônes (qui culmine à bottom:56+34=90px), avec une marge de
+     respiration. */
+  position: absolute; right: 16px; bottom: 96px;
+  font-size: 11px; color: var(--text-dim); text-align: right; max-width: 260px; z-index: 14;
+  pointer-events: none;
+}
+
+/* --- Rangée d'icônes bas-droite (groupes/indicateurs/apparence/poi/
+   export/comparateur/recherche-dossiers/notions/export-tout), empilée
+   au-dessus de #style-switch, mêmes décalages `right` que l'artifact. ---- */
+#info-toggle, #groups-toggle, #indicators-toggle,
+#appearance-toggle, #export-toggle,
+#compare-toggle, #notions-toggle, #historical-toggle {
+  /* z-index explicite : sans lui, ces conteneurs (empilement "auto") se
+     retrouvaient sous #bottom-panel (la légende, qui peut s'étendre sur
+     2 lignes avec beaucoup de puces) dans une fenêtre étroite, rendant
+     ces boutons incliquables bien qu'ils restent visibles au survol —
+     constaté en vérifiant le site en production, 2026-10-02. */
+  z-index: 23;
+}
+#info-toggle button, #groups-toggle button, #indicators-toggle button,
+#appearance-toggle button, #export-toggle button,
+#compare-toggle button, #notions-toggle button {
+  appearance: none; border: none; background: transparent;
+  width: 34px; height: 34px; border-radius: 7px;
+  font-size: 15px; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+#info-toggle button:hover, #groups-toggle button:hover, #indicators-toggle button:hover,
+#appearance-toggle button:hover, #export-toggle button:hover,
+#compare-toggle button:hover, #notions-toggle button:hover { background: var(--surface-border); }
+
+/* BUG (2026-10-03, re-signalé par Martin : "réordonne bien les menus en
+   bas à droite, ils sont tous décalés") : ces décalages `right` avaient
+   deux trous de 92px (right:156→248 et right:294→386) au lieu du pas
+   régulier de 46px (34px de bouton + 12px d'écart) partout ailleurs —
+   restes d'anciens boutons retirés (poi-toggle, recherche-dossiers...)
+   jamais recalés derrière eux, d'où des espacements irréguliers qui
+   donnaient l'impression que toute la rangée était "décalée". Repris à
+   plat avec un pas de 46px constant, dans le même ordre qu'avant. */
+#info-toggle { right: 16px; bottom: 56px; }
+#groups-toggle { right: 62px; bottom: 56px; }
+#indicators-toggle { right: 108px; bottom: 56px; }
+#appearance-toggle { right: 154px; bottom: 56px; }
+#export-toggle { right: 200px; bottom: 56px; }
+#compare-toggle { right: 246px; bottom: 56px; }
+#notions-toggle { right: 292px; bottom: 56px; }
+#historical-toggle { right: 338px; bottom: 56px; }
+
+/* --- Bandeau central (mode "ajouter sur la carte", placeholders de
+   fonctionnalités non portées) — porté de #link-banner. ------------------ */
+#link-banner {
+  display: none;
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  padding: 8px 16px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+  background: rgba(232, 179, 74, 0.95); color: var(--d-on-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); z-index: 20; max-width: min(480px, calc(100vw - 32px)); text-align: center;
+}
+#link-banner.open { display: block; }
+.map-wrap.group-add-cursor #map { cursor: crosshair; }
+
+/* --- Page Sources (bouton #info-btn, rangée d'icônes bas-droite) ----------
+   Demande de Martin, 2026-10-14 : "Ajouter un page pour pouvoir mettre nos
+   sources (a mettre avec les éléments en bas à droite)", confirmée "les
+   deux" (agrégation auto + sources générales ajoutables à la main) — ce
+   panneau remplace le texte statique de crédits cartographiques qui
+   occupait #sources-panel jusqu'ici (migré en données, schema_v25.sql) par
+   deux listes dynamiques, voir renderSourcesPanel()/src/search.ts : les
+   sources générales (public.site_sources, éditables par un admin) et
+   l'agrégation automatique des sources citées entrée par entrée
+   (dossier_entries.sources) dans tous les dossiers. */
+#sources-panel {
+  display: none;
+  position: absolute; right: 16px; bottom: 104px;
+  width: min(380px, calc(100% - 32px));
+  max-height: min(70vh, 560px); overflow-y: auto;
+  padding: 16px 18px;
+}
+#sources-panel.open { display: block; }
+#sources-panel h2 { font-family: var(--font-display); font-size: 15px; margin: 0 0 10px; color: var(--text); }
+#sources-panel p { font-size: 12px; line-height: 1.5; color: var(--text-dim); margin: 0; }
+#sources-manual-list, #sources-entries-list { margin: 4px 0 2px; }
+.source-row-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+  font-size: 12px; line-height: 1.5; color: var(--text-dim); padding: 4px 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+.source-row-item:last-child { border-bottom: none; }
+.source-row-item a { color: var(--accent); text-decoration: none; }
+.source-row-item a:hover { text-decoration: underline; }
+.source-row-item .source-row-sub { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 1px; }
+.source-row-item button {
+  appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer;
+  font-size: 13px; line-height: 1; flex: none; padding: 0 2px;
+}
+.source-row-item button:hover { color: var(--accent); }
+.source-row-entry-btn {
+  appearance: none; border: none; background: transparent; color: var(--text); text-align: left;
+  cursor: pointer; font: inherit; padding: 0; flex: 1;
+}
+.source-row-entry-btn:hover { color: var(--accent); }
+#sources-manual-add { display: flex; gap: 6px; margin: 6px 0 2px; flex-wrap: wrap; }
+#sources-manual-add input { flex: 1; min-width: 110px; }
+#sources-manual-add .btn-small { flex: none; }
+
+.tile-fallback-note {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  font-size: 11.5px;
+  color: #e8b34a;
+  background: rgba(20, 12, 2, 0.9);
+  border: 1px solid #4a3512;
+  border-radius: 6px;
+  padding: 6px 12px;
+  max-width: 420px;
+  line-height: 1.4;
+  display: none;
+  text-align: center;
+}
+
+/* ===========================================================================
+   Fiche pays + dossier complet — porté de l'artifact source
+   (realistic_final.html). Réutilise les variables CSS déjà en place
+   ci-dessus (--surface, --surface-border, --accent, --text, --text-dim)
+   plutôt que les couleurs en dur de l'artifact (qui était en thème clair) :
+   ce portage garde le thème sombre déjà établi pour le reste du site.
+   ========================================================================= */
+
+.panel { box-sizing: border-box; }
+.muted { color: var(--text-dim); font-size: 12px; }
+.field-label {
+  display: block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--text-dim); margin: 12px 0 4px;
+}
+.btn-primary {
+  appearance: none; border: none; border-radius: 7px;
+  background: var(--accent); color: var(--d-on-accent); font-weight: 600;
+  font-family: inherit; font-size: 12.5px; padding: 8px 14px; margin-top: 12px; cursor: pointer;
+}
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-small {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px;
+  background: transparent; color: var(--text); font-family: inherit; font-size: 11.5px;
+  padding: 4px 9px; cursor: pointer;
+}
+.btn-small:hover { background: var(--surface-border); }
+.btn-small.active-mode { background: var(--accent); color: var(--d-on-accent); font-weight: 600; border-color: var(--accent); }
+.close-x {
+  position: absolute; top: 12px; right: 12px;
+  appearance: none; border: none; background: transparent; cursor: pointer;
+  font-size: 16px; color: var(--text-dim); width: 26px; height: 26px; border-radius: 6px;
+}
+.close-x:hover { background: var(--surface-border); }

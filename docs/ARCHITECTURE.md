@@ -80,7 +80,8 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `dbGuard.ts` / `dbGuardModel.ts` | **Garde-fou des échanges avec la base** (audit 2026-10-30) : branché dans `supabase.ts` comme `fetch` du client, il observe TOUTES les requêtes ; erreur, réseau coupé ou « 0 ligne touchée » (règle de sécurité qui refuse sans erreur) → message rouge en bas de l'écran. Logique pure testée : `npm run test:dbguard` | 110 / 70 |
 | `fetchAll.ts` | Lecture complète d'une table par pages (Supabase coupe à 1 000 lignes sans prévenir) — **à utiliser pour toute liste qui peut grandir** | 33 |
 | `autoLinkMatcher.ts` | Repérage des noms à transformer en liens (logique pure) | 67 |
-| `src/chargementDiffere.ts`, `src/stylesDifferes.ts` | Arbres, frises et carte historique chargés à la première ouverture ; leurs styles restent chargés au démarrage, dans l'ordre | |
+| `ecransDifferes.ts`, `chargementDiffere.ts`, `stylesDifferes.ts` | Arbres, frises et carte historique chargés à la première ouverture ; leurs styles restent chargés au démarrage, dans l'ordre | |
+| `src/styles/*.css` (importées par `style.css`), `*Gabarit.ts` | Feuille de style découpée par zones ; structures HTML fixes des grands écrans | |
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
 | `compareExport.ts` | Comparateur de pays, export PNG de la carte, export JSON complet | 466 |

@@ -1,0 +1,810 @@
+/* ===========================================================================
+   Hémicycle (entrées de dossier) — porté de l'artifact source
+   (realistic_final.html, ~830-882).
+   ========================================================================= */
+.hemicycle-order-hint { font-size: 11px; color: var(--text-dim); margin: 2px 0 8px; line-height: 1.4; }
+#dossier-hemicycle-parties { display: flex; flex-direction: column; gap: 6px; }
+.hemicycle-party-row { display: flex; align-items: center; gap: 6px; }
+.hemicycle-party-row .hp-move {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px; background: transparent;
+  color: var(--text-dim); cursor: pointer; width: 24px; height: 26px; flex: none; font-size: 11px; line-height: 1;
+}
+.hemicycle-party-row .hp-move:hover:not(:disabled) { background: var(--surface-border); color: var(--accent); }
+.hemicycle-party-row .hp-move:disabled { opacity: 0.3; cursor: default; }
+.hemicycle-party-row input.hp-name {
+  flex: 1; box-sizing: border-box; font-family: inherit; font-size: 12.5px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 6px; padding: 6px 8px;
+}
+.hemicycle-party-row .hp-color { width: 28px; height: 28px; padding: 0; border: none; border-radius: 6px; cursor: pointer; background: transparent; flex: none; }
+.hemicycle-party-row input.hp-seats {
+  width: 78px; box-sizing: border-box; font-family: inherit; font-size: 12.5px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 6px; padding: 6px 8px; flex: none;
+}
+.hemicycle-party-row .hp-remove {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px; background: transparent;
+  color: var(--text-dim); cursor: pointer; width: 26px; height: 26px; flex: none; font-size: 14px; line-height: 1;
+}
+.hemicycle-party-row .hp-remove:hover { background: var(--surface-border); color: #c0433a; }
+.dossier-hemicycle-row-fields { display: flex; gap: 8px; }
+.dossier-hemicycle-row-fields input { flex: 1; }
+.hemicycle-widget { display: flex; flex-direction: column; gap: 8px; }
+.hemicycle-svg-wrap { position: relative; width: 100%; }
+.hemicycle-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hemicycle-seat { cursor: pointer; stroke: rgba(0, 0, 0, 0.18); stroke-width: 0.4; transition: opacity 90ms ease; }
+.hemicycle-seat:hover { opacity: 0.75; }
+.hemicycle-seat.vacant { opacity: 0.55; }
+.hemicycle-tooltip {
+  position: absolute; pointer-events: none; left: 0; top: 0;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 6px;
+  padding: 4px 9px; font-size: 11.5px; color: var(--text); white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); opacity: 0; transition: opacity 90ms ease; z-index: 10;
+  transform: translate(-50%, -100%);
+}
+.hemicycle-tooltip.open { opacity: 1; }
+.hemicycle-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.hemicycle-legend-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); }
+.hemicycle-legend-row .hl-swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.hemicycle-legend-row .hl-count { color: var(--text-dim); }
+.hemicycle-legend.compact { gap: 3px 10px; }
+.hemicycle-legend.compact .hemicycle-legend-row { font-size: 11px; }
+.hemicycle-empty-hint { font-size: 12px; color: var(--text-dim); }
+/* Entrée hémicycle : occupe toute la largeur de la grille (comme une
+   bannière de sous-section) plutôt qu'une carte standard — demande de
+   Martin ("trop petit"). Le SVG est en width:100%/viewBox (voir
+   .hemicycle-svg ci-dessus), donc l'élargissement de la carte agrandit
+   directement l'hémicycle sans toucher à computeHemicycleRows(). */
+.dossier-entry.hemicycle { cursor: pointer; grid-column: 1 / -1; max-width: 640px; margin: 0 auto; }
+.dossier-entry.hemicycle .hemicycle-widget { margin-bottom: 6px; }
+.dossier-entry.hemicycle .entry-title { font-weight: 600; font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
+
+/* ===========================================================================
+   Groupes géopolitiques — panneau + surlignage carte + widget fiche pays.
+   ========================================================================= */
+#groups-panel { max-height: calc(100vh - 32px); overflow-y: auto; }
+#groups-list { margin: 10px 0; display: flex; flex-direction: column; gap: 2px; }
+.groups-cat-header { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin: 12px 0 4px; }
+.groups-cat-header:first-child { margin-top: 0; }
+.group-row-wrap { border-radius: 8px; }
+.group-row { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 8px; }
+.group-row:hover { background: rgba(255, 255, 255, 0.03); }
+.group-row input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+.group-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-block; }
+.group-name { flex: 1; font-size: 12.5px; color: var(--text); }
+.group-members-toggle, .group-del {
+  appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer;
+  font-size: 13px; width: 22px; height: 22px; border-radius: 6px; flex: none;
+}
+.group-members-toggle:hover, .group-del:hover { background: var(--surface-border); color: var(--accent); }
+.group-del:hover { color: #c0433a; }
+.group-members-editor { padding: 6px 4px 10px 30px; display: flex; flex-direction: column; gap: 6px; }
+.group-editor-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+.group-editor-meta input[type="text"] {
+  flex: 1; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
+}
+.group-editor-meta input[type="color"] { width: 30px; height: 30px; padding: 0; border: none; border-radius: 6px; cursor: pointer; flex: none; }
+.group-editor-meta select {
+  font-family: inherit; font-size: 12px; color: var(--text); background-color: var(--surface);
+  border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 8px;
+}
+.group-members-editor input[type="text"] {
+  width: 100%; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
+}
+.group-members-editor > div button {
+  appearance: none; border: none; background: transparent; color: var(--text); text-align: left;
+  padding: 6px; border-radius: 6px; cursor: pointer; font-size: 12.5px; display: flex; align-items: center; gap: 6px; width: 100%;
+}
+.group-members-editor > div button:hover { background: var(--surface-border); }
+.group-members-list, .fiche-groups { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+/* Select "— ajouter à un groupe —" (src/groups.ts, renderFicheGroupsWidget)
+   : même traitement que .dossier-cat-select (thème sombre cohérent, au
+   lieu du <select> au chrome natif qui jurait dans la fiche pays). */
+.fiche-groups-select {
+  width: 100%; max-width: 260px; font-size: 12.5px; padding: 7px 9px; font-family: inherit;
+  color: var(--text); background-color: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
+  margin-top: 2px;
+}
+.fiche-groups-select option { background-color: var(--surface); color: var(--text); }
+.member-chip {
+  display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--surface-border); border-radius: 10px; padding: 3px 5px 3px 9px; font-size: 11.5px; color: var(--text);
+}
+.member-chip button { appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer; }
+/* Chip "Groupes" de la fiche pays rendu cliquable (bug signalé par Martin,
+   2026-10-16) — voir renderFicheGroupsWidget/groups.ts. */
+.member-chip-clickable { cursor: pointer; }
+.member-chip-clickable:hover { border-color: var(--accent); }
+.member-chip button:hover { color: #c0433a; }
+.groups-new { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.groups-new input[type="text"] {
+  flex: 1; min-width: 120px; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px;
+}
+.groups-new input[type="color"] { width: 30px; height: 30px; padding: 0; border: none; border-radius: 6px; cursor: pointer; flex: none; }
+.groups-new select {
+  font-family: inherit; font-size: 12px; color: var(--text); background-color: var(--surface);
+  border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 8px; flex: none;
+}
+path.group-highlight { fill-opacity: 0.28; stroke-width: 1.6px; pointer-events: none; }
+
+/* Mode "ajouter pays sur la carte" (fiche groupe) : réutilise #link-banner,
+   voir sa règle plus haut (coquille principale) et .group-add-cursor
+   ci-dessous pour le curseur de la carte pendant ce mode. */
+.map-wrap.group-add-cursor #map { cursor: crosshair; }
+
+/* ===========================================================================
+   Indicateurs OWID — panneau + légende + widget fiche pays.
+   ========================================================================= */
+#indicators-panel select {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: 12.5px; color: var(--text);
+  background-color: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px;
+}
+.owid-picker { display: flex; flex-direction: column; gap: 6px; }
+.owid-picker select {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: 12px; color: var(--text);
+  background-color: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 8px;
+}
+.fiche-indicator-value { font-size: 12.5px; color: var(--text); margin: 6px 0 2px; min-height: 14px; }
+.fiche-indicator-value .val { font-weight: 600; color: var(--accent); font-size: 15px; }
+.fiche-indicator-value .unit { color: var(--text-dim); font-size: 11px; }
+.fiche-indicator-value .year { color: var(--text-dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+path.no-data { fill: rgba(255, 255, 255, 0.04) !important; }
+
+/* ===========================================================================
+   Panneau "Apparence" — porté à l'identique de l'artifact (~432-437).
+   ========================================================================= */
+.appearance-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 12.5px; color: var(--text); }
+.appearance-row input[type="color"] { width: 24px; height: 24px; padding: 0; border: none; border-radius: 5px; cursor: pointer; background: transparent; }
+.appearance-section-title { font-family: var(--font-display); font-size: 13px; margin: 18px 0 2px; color: var(--text); }
+.appearance-section-title:first-of-type { margin-top: 4px; }
+.appearance-hint { font-size: 11px; color: var(--text-dim); margin: 0 0 4px; }
+
+/* Flash bref sur l'entrée de dossier ciblée par la recherche — porté du
+   comportement de selectSearchEntry()/renderDossierSearchResults() dans
+   l'artifact (classe ajoutée puis retirée après ~1.8s). */
+.dossier-entry.search-flash { box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(0, 0, 0, 0.3); }
+
+/* ===========================================================================
+   Liens entre pays/groupes (src/links.ts) — porté de .links-section,
+   .link-row, #link-editor, #chronologie-panel et la frise chronologique
+   double curseur (~558-618, 717-778 dans l'artifact source).
+   ========================================================================= */
+.btn-danger {
+  appearance: none; border: none; border-radius: 7px; background: transparent; color: #c0433a;
+  font-weight: 600; font-family: inherit; font-size: 12.5px; padding: 8px 14px; margin-top: 12px; cursor: pointer;
+}
+.btn-danger:hover { text-decoration: underline; }
+
+.links-section { margin-top: 16px; }
+.fiche-links-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text); }
+.fiche-links-visibility { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-dim); margin: 8px 0 2px; cursor: pointer; }
+.fiche-links-visibility input { accent-color: var(--accent); flex: none; }
+/* Bascule "Afficher les subdivisions administratives" (demande de Martin,
+   2026-10-16, voir renderFicheLinksWidget/src/links.ts). */
+.fiche-subdivisions-toggle { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 6px; }
+.fiche-subdivisions-toggle .fiche-links-visibility { margin: 0; }
+.fiche-subdivisions-type {
+  font-size: 12px; padding: 2px 6px; border-radius: 6px;
+  border: 1px solid var(--surface-border); background: var(--surface); color: var(--text);
+}
+.fiche-subdivisions-type:disabled { opacity: 0.5; }
+.fiche-links-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.link-row {
+  display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text); cursor: pointer;
+  padding: 6px 8px; border-radius: 7px; background: rgba(255, 255, 255, 0.03);
+}
+.link-row:hover { background: var(--surface-border); }
+.link-cat-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: currentColor; }
+.link-row.link-diplomatie { color: var(--link-diplomatie, #5cb37e); }
+.link-row.link-conflit { color: var(--link-conflit, #e35c50); }
+.link-row.link-economie { color: var(--link-economie, #5b9fe0); }
+.link-row.link-culture { color: var(--link-culture, #c07de0); }
+.link-row.link-autre { color: var(--link-autre, #c9bfa9); }
+
+/* --- Frise chronologique (widget par fiche/éditeur + frise globale du bas,
+   #timeline-bar) — porté de initRangeSlider()/.rs-track (~742-778). ------ */
+.fiche-timeline { margin-top: 10px; }
+.fiche-timeline .timeline-top { font-size: 10px; }
+.fiche-timeline .rs-track { margin-top: 14px; }
+#timeline-bar {
+  padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--surface-border);
+  display: none; flex-direction: column; gap: 1px;
+}
+#timeline-bar.open { display: flex; }
+.timeline-top { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--text-dim); }
+.rs-track { position: relative; height: 18px; margin-top: 15px; cursor: pointer; }
+.rs-track::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 3px; transform: translateY(-50%); background: var(--surface-border); border-radius: 2px; }
+.rs-fill { position: absolute; top: 50%; height: 3px; transform: translateY(-50%); background: var(--accent); border-radius: 2px; pointer-events: none; }
+.rs-handle {
+  position: absolute; top: 50%; width: 14px; height: 14px; margin-left: -7px; transform: translateY(-50%);
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: grab; touch-action: none;
+}
+.rs-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%); }
+.rs-handle:active { cursor: grabbing; }
+.rs-handle:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rs-label {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 600;
+  color: var(--text); background: var(--surface); padding: 0 4px; border-radius: 3px; border: 1px solid var(--surface-border);
+  white-space: nowrap; pointer-events: none;
+}
+
+/* --- Tracés de liens sur la carte — porté de .link-line (~735-740). ---- */
+path.link-line { fill: none; stroke-width: 2px; cursor: pointer; vector-effect: non-scaling-stroke; opacity: 0.92; stroke-linecap: round; }
+path.link-diplomatie { stroke: var(--link-diplomatie, #5cb37e); }
+path.link-conflit { stroke: var(--link-conflit, #e35c50); }
+path.link-economie { stroke: var(--link-economie, #5b9fe0); }
+path.link-culture { stroke: var(--link-culture, #c07de0); }
+path.link-autre { stroke: var(--link-autre, #c9bfa9); }
+
+/* --- Éditeur de lien (#link-editor) — porté de #link-editor (~717-720). */
+#link-editor { width: min(320px, calc(100vw - 32px)); }
+#link-editor input[type="text"], #link-editor textarea, #link-editor select {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px; resize: vertical;
+}
+#link-editor select { background-color: var(--surface); font-family: inherit; }
+#link-editor input:focus, #link-editor textarea:focus, #link-editor select:focus { outline: none; border-color: var(--accent); }
+.link-dates { display: flex; gap: 10px; margin-top: 12px; }
+.link-dates > div { flex: 1; }
+.link-editor-actions { display: flex; align-items: center; }
+#link-save-status { font-size: 11.5px; color: var(--text-dim); margin-top: 6px; min-height: 14px; }
+
+
+/* ===========================================================================
+   Points d'intérêt (POI) — src/poi.ts (session du 2026-10-02). Curseur en
+   croix pendant le mode placement (même principe que .group-add-cursor),
+   état "actif" du bouton #poi-add-btn pendant ce mode, boîte de création
+   (nom + note, même habillage que #custom-dialog-overlay/#custom-dialog-box
+   mais propre à ce module pour garder le composant générique de
+   src/dossier.ts indépendant), et style du marqueur sur la carte.
+   ========================================================================= */
+.map-wrap.poi-add-cursor #map { cursor: crosshair; }
+
+.poi-overlay {
+  display: none; position: fixed; inset: 0; z-index: 20000;
+  background: rgba(2, 4, 8, 0.6); align-items: center; justify-content: center;
+}
+.poi-overlay.open { display: flex; }
+.poi-overlay-box {
+  background: var(--surface); color: var(--text); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); padding: 20px 22px;
+  width: 320px; max-width: 90vw; font-family: var(--font-ui);
+  border: 1px solid var(--surface-border);
+}
+.poi-overlay-box h3 { font-family: var(--font-display); font-size: 16px; margin: 0 0 10px; color: var(--accent); }
+.poi-overlay-box input[type="text"], .poi-overlay-box textarea {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
+  border-radius: 7px; padding: 7px 9px; resize: vertical;
+}
+.poi-overlay-box input:focus, .poi-overlay-box textarea:focus { outline: none; border-color: var(--accent); }
+.poi-overlay-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+.poi-marker { cursor: pointer; }
+.poi-pin { fill: var(--accent); stroke: #241c00; stroke-width: 1px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
+.poi-pin-dot { fill: #241c00; }
+
+/* ===========================================================================
+   Comparateur de pays — src/compareExport.ts (session du 2026-10-02).
+   Panneau plus large que les autres panneaux latéraux (deux colonnes de
+   valeurs + les noms de pays ont besoin de place).
+   ========================================================================= */
+#compare-panel { width: min(520px, calc(100vw - 32px)); }
+.compare-pickers { display: flex; gap: 10px; margin: 10px 0 6px; }
+.compare-picker { position: relative; flex: 1; }
+.compare-picker input[type="text"] {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border); border-radius: 7px; padding: 7px 9px;
+}
+.compare-picker input:focus { outline: none; border-color: var(--accent); }
+.compare-results {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
+  max-height: 220px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.compare-results.open { display: block; }
+.compare-results button {
+  display: flex; align-items: center; gap: 6px; width: 100%; appearance: none; border: none; background: transparent;
+  text-align: left; padding: 7px 10px; font-family: inherit; font-size: 12.5px; color: var(--text); cursor: pointer;
+}
+.compare-results button:hover { background: var(--surface-border); }
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+.compare-table th, .compare-table td { padding: 5px 6px; border-bottom: 1px solid var(--surface-border); text-align: left; vertical-align: top; }
+.compare-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-dim); }
+.compare-table th:nth-child(2), .compare-table th:nth-child(3),
+.compare-table td:nth-child(2), .compare-table td:nth-child(3) { text-align: right; white-space: nowrap; }
+.compare-cat-row td { padding-top: 12px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); border-bottom: none; }
+.compare-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); margin-top: 3px; }
+.compare-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+
+/* ===========================================================================
+   Arbres généalogiques (src/genealogy.ts, schema_v11.sql) — overlay plein
+   écran ouvert depuis une entrée de dossier de type "genealogy" (point 2,
+   2026-10-03 ; #dossier-add-genealogy-btn), au-dessus
+   de #dossier-view (z-index supérieur à son 9999) mais sous les boîtes de
+   dialogue partagées (.poi-overlay/.custom-dialog, z-index 20000-30000).
+   ========================================================================= */
+#genealogy-view {
+  display: none; position: fixed; inset: 0; z-index: 10500;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
+}
+#genealogy-view.open { display: flex; flex-direction: column; }
+#genealogy-topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 20px; border-bottom: 1px solid var(--surface-border); background: var(--surface);
+  position: relative; z-index: 1;
+}
+#genealogy-title { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin: 0; flex: 1 1 auto; min-width: 160px; }
+#genealogy-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#genealogy-link-hint { font-size: 11.5px; }
+#genealogy-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim); width: 100%; margin-top: 2px; }
+.gen-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.gen-legend-line { display: inline-block; width: 26px; height: 0; border-top: 3px solid var(--accent); }
+.gen-legend-line.gen-legend-parent { border-top-color: var(--gen-parent-line); }
+.gen-legend-line.gen-legend-spouse { border-top: 2px dashed var(--cable-line); }
+/* Troisième type de lien "Famille" (demande de Martin, 2026-10-03) — voir
+   RelationType dans genealogy.ts et --family-line (:root, début du
+   fichier). Pointillés serrés pour le distinguer du tiret plus large de
+   gen-legend-spouse. */
+.gen-legend-line.gen-legend-family { border-top: 2px dotted var(--family-line); }
+.gen-legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+/* BUG signalé par Martin, 2026-10-06 ("il y a un chevauchement des textes
+   concernant les liens créés dans la légende") : #genealogy-legend-custom
+   (bande des entrées de légende PERSONNALISÉES de l'arbre, voir
+   renderCustomLegendStrip) est un <span> inséré tel quel dans la légende
+   fixe — ses .gen-legend-item successifs n'héritaient d'AUCUN espacement
+   propre (le gap:14px de #genealogy-legend ne s'applique qu'à SES propres
+   enfants directs, dont ce <span> ne compte que pour UN seul), d'où des
+   libellés collés/chevauchés les uns aux autres dès qu'il y en avait
+   plusieurs (ex. "Crush", "Petit fils", "Voisin"). En le rendant lui-même
+   flex avec le même gap, chaque entrée retrouve son espacement, qu'il y en
+   ait une ou dix. */
+#genealogy-legend-custom { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+#genealogy-canvas-wrap { position: relative; flex: 1; overflow: hidden; cursor: grab; background:
+  radial-gradient(circle at 50% 50%, rgba(255,255,255,0.035) 0, transparent 70%), var(--ink); }
+#genealogy-canvas-wrap:active { cursor: grabbing; }
+#genealogy-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 1px; height: 1px; }
+/* overflow:visible : les lignes (coordonnées = pos_x/pos_y des membres,
+   voir renderLinks() dans genealogy.ts) ne sont pas bornées à un viewBox —
+   le <svg> sert juste d'ancre au même repère (0,0) que #genealogy-nodes,
+   des coordonnées négatives (membre glissé au-dessus/à gauche de l'origine)
+   restent donc visibles. */
+#genealogy-links-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+#genealogy-nodes { position: absolute; left: 0; top: 0; }
+#genealogy-empty-hint { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); pointer-events: none; }
+
+.gen-card {
+  position: absolute; box-sizing: border-box; background: var(--surface);
+  border: 1px solid var(--surface-border); border-radius: 13px; padding: 11px 12px 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35); cursor: pointer; user-select: none; text-align: center;
+}
+.gen-card:hover { border-color: var(--accent); }
+/* Demande de Martin, 2026-10-03 : "je ne souhaite pas que la personne qui
+   vient d'un autre arbre soit en surbrillance, entourée en jaune, mais
+   simplement un reliement qui est distinct des autres" — on retire la
+   bordure/opacité spécifique .gen-card-foreign : la carte d'un membre
+   étranger a maintenant exactement le même style que les autres (le
+   badge .gen-card-flag suffit à l'identifier), et c'est désormais le
+   TRAIT qui le relie à l'arbre courant qui porte un style distinct, voir
+   .gen-link-foreign plus bas (renderLinks, genealogy.ts). */
+/* Anneaux CUMULÉS (demande de Martin, 2026-10-12 : "il faut que les
+   statuts se cumulent autour du personnage [...] si il a un statut qui
+   l'entoure en vert [...] puis 'a gouverné le pays', il doit être
+   entouré en vert et autour en rouge") — remplace les deux règles fixes
+   .gen-card-leader/.gen-card-ringed d'avant cette demande (une seule
+   couleur chacune, jamais combinées) : border-color/box-shadow sont
+   maintenant posés ENTIÈREMENT en inline par renderNodes/ringsBoxShadow
+   (genealogy.ts), un cercle concentrique par statut (+ "A dirigé le
+   pays" en rouge, toujours le plus extérieur) — .gen-card-ringed ne sert
+   plus qu'à documenter/cibler ces cartes au besoin, sans valeur propre. */
+.gen-card-ringed { /* border-color/box-shadow : voir le style inline posé par renderNodes */ }
+.gen-card-ring-chip {
+  display: inline-block; font-size: 11px; font-weight: 600; color: #fff; padding: 2px 8px;
+  border-radius: 10px; margin-bottom: 4px;
+}
+.gen-m-leader-check {
+  display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text);
+  margin: 10px 0 2px; cursor: pointer;
+}
+/* Statuts cumulés d'un membre (demande de Martin, 2026-10-12) : liste de
+   chips sous forme de puces supprimables + un <select> pour en ajouter un
+   nouveau — même visuel que .dossier-tags-chips-edit/.dossier-tag-chip-edit
+   (mots-clés d'une entrée de dossier), avec un rond de couleur
+   (.gen-legend-dot) réutilisé comme pastille devant le libellé pour montrer
+   d'un coup d'œil la couleur de l'anneau correspondant. L'ordre d'affichage
+   des chips suit l'ordre d'ajout (position croissante), identique à
+   l'ordre des anneaux dessinés par renderNodes/ringsBoxShadow — sauf "A
+   dirigé le pays" qui n'apparaît pas ici (case à part, voir
+   .gen-m-leader-check juste au-dessus) puisqu'il est toujours l'anneau le
+   plus extérieur quel que soit son rang d'ajout. */
+#gen-m-statuses-chips {
+  display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0;
+}
+.gen-m-status-chip {
+  display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--surface-border); border-radius: 10px; padding: 3px 4px 3px 8px; font-size: 11.5px;
+  color: var(--text);
+}
+.gen-m-status-chip .gen-legend-dot { flex: none; }
+.gen-m-status-chip button {
+  appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer;
+  font-size: 13px; line-height: 1; padding: 0 2px;
+}
+.gen-m-status-chip button:hover { color: var(--accent); }
+#gen-m-status-add {
+  width: 100%; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 6px 9px;
+  margin: 2px 0 10px;
+}
+/* Bandeau "voir dans <arbre d'origine>" en tête de #gen-member-panel
+   quand on consulte un membre d'un autre arbre (demande de Martin,
+   2026-10-03 : "il faut que quand on clique dessus il y ait le menu
+   déroulant à droite... en haut de ce menu apparaît le nom de son arbre
+   d'origine, et si on clique dessus on y est amené" — voir
+   openForeignMemberPanel, genealogy.ts). */
+#gen-m-foreign-banner {
+  display: flex; align-items: center; gap: 6px; width: 100%; appearance: none; border: none;
+  background: var(--surface-border); color: var(--accent); font-size: 12.5px; font-weight: 600;
+  border-radius: 7px; padding: 8px 10px; margin: 0 0 12px; cursor: pointer; text-align: left;
+}
+#gen-m-foreign-banner:hover { background: var(--accent); color: var(--d-on-accent); }
+#gen-m-foreign-banner::before { content: "↪"; font-size: 14px; }
+/* Bandeau générique de rattachement bidirectionnel membre d'arbre ↔ fiche/
+   sous-catégorie du même nom (demande de Martin, 2026-10-03) — réutilisé
+   tel quel sur #gen-m-fiche-link-banner (genealogy.ts, fiche d'un membre)
+   ET sur #dossier-genealogy-link-banner/#dossier-read-genealogy-link-
+   banner (dossier.ts, page d'une section / vue de lecture d'une entrée).
+   Même habillage que #gen-m-foreign-banner pour rester cohérent. */
+.genealogy-link-banner {
+  display: flex; align-items: center; gap: 6px; width: 100%; max-width: max-content; appearance: none;
+  border: none; background: var(--surface-border); color: var(--accent); font-size: 12.5px; font-weight: 600;
+  border-radius: 7px; padding: 8px 10px; margin: 6px 0 12px; cursor: pointer; text-align: left;
+}
+.genealogy-link-banner:hover { background: var(--accent); color: var(--d-on-accent); }
+/* Cartes/photos agrandies (demande de Martin, 2026-10-03, ×2 : "faire
+   tout plus grand..." puis "agrandit tout le monde, tout doit être plus
+   grand dans les arbres, c'est trop petit là") — hauteur alignée sur la
+   constante CARD_PHOTO_H de genealogy.ts (160px, deuxième passage après
+   82px puis 118px). */
+.gen-card-photo {
+  width: 100%; height: 160px; border-radius: 9px; overflow: hidden; background: var(--surface-border);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 9px;
+}
+.gen-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.gen-card-initials { font-family: var(--font-display); font-size: 40px; color: var(--text-dim); }
+.gen-card-flag {
+  display: block; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.gen-card-name { font-family: var(--font-display); font-weight: 600; font-size: 23px; line-height: 1.25; }
+.gen-card-title-field { font-size: 18px; color: var(--text-dim); margin-top: 3px; }
+.gen-card-dates { font-size: 18px; color: var(--text-dim); margin-top: 4px; }
+.gen-card.gen-link-selected { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Lien touchant un membre d'un autre arbre (demande de Martin ci-dessus) —
+   pointillés fins + légère transparence, distincts des traits "parent"/
+   "mariage"/"famille" classiques (voir renderLinks, genealogy.ts), sans
+   rien changer à la carte elle-même. Les attributs stroke/stroke-dasharray
+   posés en JS (presentation attributes SVG) ont une priorité plus basse
+   que cette règle CSS, qui s'applique donc bien par-dessus. */
+/* Liens vers un membre d'un autre arbre : même style que les autres (demande de Martin, 2026-10-22). */
+
+/* Légende de l'arbre — gestionnaire (#gen-legend-modal) et liste des
+   entrées (demande de Martin, 2026-10-06). Réutilise .gen-relation-row
+   (déjà défini pour #gen-m-relations-list) pour chaque entrée. */
+#gen-legend-add-row input[type="color"] { width: 30px; height: 30px; padding: 0; border: none; border-radius: 6px; cursor: pointer; flex: none; }
+/* BUG signalé par Martin, 2026-10-06 ("le nom ne va pas") : ce champ
+   n'avait JAMAIS reçu de couleur de texte/fond (seul "flex:1" était posé)
+   — il retombait donc sur le blanc/noir par défaut du navigateur,
+   détonnant dans la boîte de dialogue sombre et pouvant rendre le texte
+   tapé difficile à lire selon le thème système. Même habillage que les
+   autres champs texte de l'app (.panel.side-panel input, voir plus haut). */
+#gen-legend-add-row input[type="text"] {
+  flex: 1; box-sizing: border-box; font: 13px var(--font-ui);
+  color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
+  border-radius: 7px; padding: 7px 9px;
+}
+/* Choix "Statut" vs "Lien" à la création d'une entrée de légende (demande
+   de Martin, 2026-10-06 : "différencier la création d'un lien [...] et
+   un statut [...], ce n'est pas la même chose", schema_v22.sql). */
+#gen-legend-kind-row { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--text-dim); margin-bottom: 8px; }
+#gen-legend-kind-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+/* Liste groupée en 2 sections (renderLegendManagerGroup) plutôt qu'une
+   liste plate, pour que la distinction statut/lien se voie aussi en
+   relisant la légende, pas seulement au moment de la créer. */
+.gen-legend-manager-group { margin-bottom: 12px; }
+.gen-legend-manager-group:last-child { margin-bottom: 0; }
+.gen-legend-manager-heading { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-dim); margin-bottom: 6px; }
+#gen-legend-list { max-height: 260px; overflow-y: auto; margin-top: 8px; }
+/* BUG signalé par Martin, 2026-10-06 ("menu ne va pas, blanc sur blanc") :
+   ce <select> n'avait JAMAIS reçu de style propre (seul "width:100%"
+   était posé) — il retombait donc entièrement sur le rendu natif du
+   navigateur (fond gris clair, texte noir), une boîte claire incongrue
+   au milieu d'une boîte de dialogue sombre. Même habillage que les
+   autres <select> de l'app. */
+#gen-custom-link-modal select {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui);
+  color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
+  border-radius: 7px; padding: 7px 9px;
+}
+/* Texte blanc sur blanc signalé par Martin : poser color/background sur
+   le <select> LUI-MÊME ne restyle jamais la liste déroulante native une
+   fois ouverte (ses <option> gardent le fond blanc du système, qui plus
+   le texte clair hérité du select devenait illisible) — il faut styler
+   explicitement les <option>. S'applique aussi à .panel.side-panel select
+   (ex. #gen-m-legend, l'anneau de couleur sur la fiche membre) qui avait
+   la même lacune. */
+#gen-custom-link-modal select option,
+.panel.side-panel select option,
+#fiche-panel select option { background-color: var(--surface); color: var(--text); }
+
+.gen-photo-preview {
+  width: 100%; height: 210px; border-radius: 10px; overflow: hidden; background: var(--surface-border);
+  margin-bottom: 6px; display: flex; align-items: center; justify-content: center;
+}
+.gen-photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Glisser-déposer d'image (demande de Martin, 2026-10-03) — retour visuel
+   pendant le survol avec un fichier en cours de glissement. */
+.gen-photo-preview.gen-photo-drop-active { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+/* Recadrage de la photo (demande de Martin, 2026-10-03 : "faut ajouter la
+   possibilité de recadrer la photo") — petit outil maison (pas de
+   dépendance npm ajoutée) : rectangle de cadrage à l'aspect ratio fixe
+   (CARD_W/82, identique à .gen-card-photo) déplaçable (glisser le cadre)
+   et redimensionnable (glisser le coin #gen-crop-handle), voir
+   openCropModal()/genealogy.ts. Réutilise .poi-overlay (même z-index
+   20000 que gen-relation-modal/gen-foreign-search-modal, au-dessus de
+   #gen-member-panel qui l'ouvre). */
+.gen-crop-box { width: 600px; }
+#gen-crop-stage {
+  position: relative; width: 100%; max-width: 560px; margin: 4px auto 10px; overflow: hidden;
+  background: var(--ink); border-radius: 8px; -webkit-user-select: none; user-select: none;
+}
+#gen-crop-img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-select: none; user-select: none; }
+#gen-crop-rect {
+  position: absolute; border: 2px solid var(--accent); cursor: move;
+  box-shadow: 0 0 0 2000px rgba(2, 4, 8, 0.6);
+}
+#gen-crop-handle {
+  position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); cursor: nwse-resize;
+}
+#gen-crop-hint { font-size: 11px; color: var(--text-dim); margin: -4px 0 4px; }
+/* Outil de recadrage générique (src/imageCrop.ts, #img-crop-modal) — demande
+   de Martin, 2026-10-14 : "Pouvoir recadrer une image dans les catégories
+   (pas possible actuellement)". Même principe visuel/CSS que le recadrage
+   de photo de membre d'arbre ci-dessus (#gen-crop-*), juste des ids
+   distincts puisque c'est un module séparé (dossier.ts l'utilise pour les
+   bannières de catégorie/sous-catégorie, à leur propre ratio d'affichage). */
+#img-crop-stage {
+  position: relative; width: 100%; max-width: 560px; margin: 4px auto 10px; overflow: hidden;
+  background: var(--ink); border-radius: 8px; -webkit-user-select: none; user-select: none;
+}
+#img-crop-img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-select: none; user-select: none; }
+#img-crop-rect {
+  position: absolute; border: 2px solid var(--accent); cursor: move;
+  box-shadow: 0 0 0 2000px rgba(2, 4, 8, 0.6);
+}
+#img-crop-handle {
+  position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); cursor: nwse-resize;
+}
+#img-crop-hint { font-size: 11px; color: var(--text-dim); margin: -4px 0 4px; }
+
+/* BUG (2026-10-03, signalé par Martin : "cliquer sur + Membre ne fait
+   rien") : #gen-member-panel hérite seulement de .panel.side-panel
+   (z-index 22, générique — voir #fiche-panel). Il s'affiche bien par-
+   dessus visuellement (son HTML vient après dans le DOM) mais reste
+   EN DESSOUS de #genealogy-view (z-index 10500, overlay plein écran qui
+   couvre tout le viewport) dans l'ordre d'empilement réel : tous les
+   clics sur ses champs (nom, dates, bouton Enregistrer...) atterrissent
+   en fait sur #genealogy-canvas-wrap juste en dessous (confirmé via
+   document.elementFromPoint), jamais sur le panneau — d'où l'impression
+   que rien ne se passe. Même classe de bug que .auth-panel (déjà réglé,
+   z-index 10600) et #readonly-toggle (10700), ici pour le panneau membre. */
+#gen-member-panel { z-index: 10700; }
+#gen-member-panel textarea { min-height: 70px; }
+#gen-m-relations { margin-top: 14px; border-top: 1px solid var(--surface-border); padding-top: 10px; }
+.gen-relation-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--surface-border);
+}
+#gen-foreign-search-results { max-height: 220px; overflow-y: auto; margin-top: 8px; }
+.gen-foreign-result { white-space: normal; }
+#gen-relation-modal-choices button { white-space: normal; text-align: left; }
+
+/* ===========================================================================
+   Frises chronologiques (src/frise.ts, schema_v27.sql) — overlay plein écran
+   ouvert depuis une entrée de dossier de type "frise". Une bande entre deux
+   lignes, les périodes écrites dedans, les dates aux bornes partagées ;
+   la place au-dessus et au-dessous est réservée aux événements (étape 3).
+   z-index 10500, comme #genealogy-view.
+   ========================================================================= */
+#timeline-view {
+  display: none; position: fixed; inset: 0; z-index: 10500;
+  background: var(--surface); color: var(--text); font-family: var(--font-ui);
+}
+#timeline-view.open { display: flex; flex-direction: column; }
+#timeline-topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 18px; border-bottom: 1px solid var(--surface-border);
+}
+#timeline-breadcrumb { display: flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; flex-wrap: wrap; }
+#timeline-title { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.tl-crumb {
+  background: none; border: none; padding: 0; cursor: pointer; font: inherit;
+  color: var(--accent); font-size: 14px;
+}
+.tl-crumb:hover { text-decoration: underline; }
+.tl-crumb-sep { color: var(--text-dim); }
+#timeline-subbar { display: flex; align-items: center; gap: 12px; padding: 8px 18px 0; }
+#timeline-subtitle { font-size: 13px; color: var(--text-dim); }
+#timeline-scroll {
+  flex: 1; overflow: hidden; display: flex; flex-direction: column; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#timeline-scroll.dragging { cursor: grabbing; }
+#timeline-stage { flex: none; width: max-content; min-width: 100%; margin: auto 0; padding: 36px 100px; box-sizing: border-box; } /* marges latérales fixées par frise.ts */
+#timeline-empty-hint { text-align: center; max-width: 520px; margin: auto; }
+.tl-band-wrap { position: relative; }
+.tl-zone { position: relative; }
+.tl-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; }
+.tl-layer > * { pointer-events: auto; }
+.tl-stem { position: absolute; width: 2.5px; border-radius: 1px; pointer-events: none !important; }
+.tl-dot { position: absolute; width: calc(10px * var(--tl-s, 1)); height: calc(10px * var(--tl-s, 1)); border-radius: 50%; border: 2px solid var(--surface); box-sizing: border-box; transform: translate(-50%, -50%); pointer-events: none !important; }
+.tl-point {
+  position: absolute; z-index: 2; transform: translateY(-50%); padding: 3px 10px; font: 600 calc(13px * var(--tl-s, 1)) var(--font-ui);
+  background: var(--surface); color: var(--text); border: 1.5px solid; border-radius: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.tl-point:hover { background: var(--surface-border); }
+.tl-band {
+  display: flex; height: calc(84px * var(--tl-s, 1));
+  border-top: 2px solid var(--ink, var(--text)); border-bottom: 2px solid var(--ink, var(--text));
+}
+.tl-cell {
+  position: relative; box-sizing: border-box; flex: none; padding: 6px 7px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  cursor: pointer; overflow: hidden;
+}
+.tl-period { border-left: 1px solid var(--surface-border); }
+.tl-period:first-child { border-left: none; }
+.tl-period.colored { background: color-mix(in srgb, var(--tl-color) 30%, transparent); }
+.tl-cell:hover, .tl-cell:focus-visible { outline: none; box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--accent) 10%, transparent); }
+.tl-cell-name { font-family: var(--font-display); font-size: calc(18px * var(--tl-s, 1)); font-weight: 600; line-height: 1.15; }
+.tl-gap .tl-cell-name { font-family: var(--font-ui); font-size: 12.5px; font-weight: 400; font-style: italic; color: var(--text-dim); }
+.tl-date-start, .tl-date-end { position: absolute; bottom: 4px; font-size: calc(10.5px * var(--tl-s, 1)); color: var(--text-dim); white-space: nowrap; }
+.tl-date-start { left: 6px; }
+.tl-date-end { right: 6px; font-style: italic; }
+.tl-cell-tools { position: absolute; right: 6px; top: 4px; display: none; gap: 4px; }
+.tl-cell:hover .tl-cell-tools, .tl-cell:focus-within .tl-cell-tools { display: flex; }
+.tl-tool {
+  font-size: 10.5px; padding: 2px 6px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--surface-border); background: var(--surface); color: var(--text);
+}
+.tl-tool:hover { background: var(--surface-border); }
+.tl-gap {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--text-dim) 22%, transparent) 6px 7px);
+  background-color: color-mix(in srgb, var(--text-dim) 10%, transparent);
+  border-left: 1px dashed var(--text-dim); border-right: 1px dashed var(--text-dim);
+}
+.tl-gap.colored { background-color: color-mix(in srgb, var(--tl-color) 22%, transparent); }
+.tl-issues { margin: 14px 0 0; font-size: 12.5px; color: #b3402a; max-width: 640px; white-space: normal; }
+.edit-control.tl-tool { display: inline-block; }
+body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-point { display: none; }
+
+#tl-point-card {
+  position: fixed; z-index: 10700; min-width: 180px; max-width: 280px; padding: 10px 12px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
+  border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); font-size: 13px;
+}
+.tl-card-date { color: var(--text-dim); font-size: 12px; margin: 2px 0 8px; }
+.tl-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+#tl-period-overlay, #tl-point-overlay {
+  display: none; position: fixed; inset: 0; z-index: 10600; background: rgba(0,0,0,0.45);
+  align-items: center; justify-content: center; padding: 16px;
+}
+#tl-period-overlay.open, #tl-point-overlay.open { display: flex; }
+#tl-period-box, #tl-point-box {
+  width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box;
+  background: var(--surface); color: var(--text); border: 1px solid var(--surface-border);
+  border-radius: 10px; padding: 18px 20px; font-family: var(--font-ui);
+}
+#tl-period-box h3, #tl-point-box h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; }
+.tl-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; margin-bottom: 12px; }
+.tl-field input[type="text"], .tl-field select, .tl-date input[type="text"] {
+  font: inherit; font-size: 13.5px; padding: 6px 8px; box-sizing: border-box;
+  border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); color: var(--text);
+}
+.tl-date { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid var(--surface-border); border-radius: 8px; padding: 8px 10px; margin: 0 0 12px; }
+.tl-date legend { font-size: 12px; color: var(--text-dim); padding: 0 4px; }
+.tl-date input[type="text"] { width: 74px; }
+.tl-date input[type="text"]:first-of-type { width: 92px; }
+.tl-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; }
+#tl-period-gapinfo { display: none; margin: 0 0 12px; font-size: 12.5px; color: var(--text-dim); }
+.tl-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.tl-swatch {
+  width: 26px; height: 26px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 2px solid transparent; box-shadow: 0 0 0 1px var(--surface-border);
+}
+.tl-swatch.none { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--surface-border) 4px 5px); }
+.tl-swatch.selected { border-color: var(--text); }
+.tl-sides { display: flex; gap: 8px; }
+.tl-note { margin: 0 0 10px; font-size: 12px; color: var(--text-dim); }
+.tl-error { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; color: #b3402a; }
+.tl-actions { display: flex; align-items: center; gap: 8px; }
+.tl-spacer { flex: 1; }
+.tl-primary { background: var(--accent); color: var(--d-on-accent); border-color: var(--accent); }
+#timeline-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Le nom d'une période s'adapte à la largeur de sa case : plus petit et sur 2 lignes si elle est étroite. */
+.tl-cell { container-type: inline-size; }
+.tl-cell-name {
+  max-width: 100%; overflow: hidden; overflow-wrap: break-word; white-space: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font-size: clamp(11px, 13cqw, calc(18px * var(--tl-s, 1)));
+}
+.tl-point.movable { cursor: ns-resize; touch-action: none; }
+.tl-point.dragging { box-shadow: 0 0 0 2px var(--accent); z-index: 5; }
+.tl-ruler { position: absolute; left: 0; right: 0; top: 0; height: calc(26px * var(--tl-s, 1)); }
+.tl-tick { position: absolute; top: 0; width: 1px; height: 7px; background: var(--text-dim); }
+.tl-tick.year { height: 10px; }
+.tl-tick-label { position: absolute; top: 9px; left: 0; transform: translateX(-50%); font-size: calc(10.5px * var(--tl-s, 1)); color: var(--text-dim); white-space: nowrap; }
+.tl-color-input { width: 38px; height: 28px; padding: 0; border: 1px solid var(--surface-border); border-radius: 6px; background: none; cursor: pointer; }
+.tl-swatches { align-items: center; }
+.entry-title { overflow-wrap: anywhere; }
+
+/* --- Page de dossier : mêmes colonnes pour les sous-catégories et les fiches --- */
+.dossier-sections-grid, .dossier-unsectioned {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 8px;
+}
+.dossier-frise-block { margin-bottom: 8px; }
+.dossier-frise-block .dossier-entry.frise { width: 100%; }
+.frise-open-label { display: flex; flex-direction: column; gap: 1px; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.frise-open-sub { font-family: var(--font-ui); font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
+.dossier-unsectioned .dossier-entry { min-height: 96px; justify-content: center; }
+.dossier-unsectioned .dossier-entry.text .entry-title { font-family: var(--font-display); font-size: 16px; }
+
+/* Titres centrés dans les pages de dossier */
+.dossier-cat-section-title { text-align: center; }
+.dossier-section-row .sec-name { text-align: center; }
+.dossier-unsectioned .dossier-entry .entry-title { text-align: center; }
+.frise-open-btn { justify-content: center; text-align: center; }
+.frise-open-label { align-items: center; }
+
+/* --- Frise : recherche, légende, survol, durées, catégories, fiches --- */
+#timeline-search-wrap { position: relative; }
+#timeline-search { font: inherit; font-size: 13px; padding: 5px 9px; width: 190px; box-sizing: border-box; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); color: var(--text); }
+#timeline-search-results { display: none; position: absolute; top: 100%; left: 0; z-index: 10650; width: 320px; max-width: 80vw; margin-top: 4px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); overflow: hidden; }
+.tl-result { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 7px 10px; font: inherit; font-size: 13px; border: 0; border-bottom: 1px solid var(--surface-border); background: none; color: var(--text); cursor: pointer; }
+.tl-result:last-child { border-bottom: 0; }
+.tl-result:hover { background: var(--surface-border); }
+.tl-result.none { color: var(--text-dim); cursor: default; }
+#timeline-legend { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 16px; align-items: center; }
+.tl-legend-chip, .tl-catchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font: inherit; font-size: 12.5px; border: 1px solid var(--surface-border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.tl-legend-chip.off { opacity: .45; text-decoration: line-through; }
+.tl-catchip.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tl-legend-all { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.tl-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+#tl-point-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#tl-hover-card { position: fixed; z-index: 10690; width: 230px; background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); overflow: hidden; pointer-events: none; font-size: 13px; }
+#tl-hover-card img, .tl-card-img { display: block; width: 100%; max-height: 130px; object-fit: cover; }
+.tl-card-img { border-radius: 6px; margin-bottom: 8px; }
+.tl-hover-body { padding: 8px 10px; }
+.tl-hover-cat { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+.tl-bar { position: absolute; height: 8px; border-radius: 4px; opacity: .85; cursor: pointer; }
+.tl-stem-end { opacity: .45; }
+.tl-point.is-duration { font-weight: 600; transform: translate(-50%, -50%); } /* centré au milieu de la durée */
+.tl-point.flash { animation: tl-flash 0.7s ease-in-out 3; }
+@keyframes tl-flash { 50% { box-shadow: 0 0 0 4px var(--accent); } }
+#tl-cat-overlay, #tl-fiches-overlay { display: none; position: fixed; inset: 0; z-index: 10600; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; padding: 16px; }
+#tl-cat-overlay.open, #tl-fiches-overlay.open { display: flex; }
+#tl-cat-box, #tl-fiches-box { width: min(520px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px 20px; font-family: var(--font-ui); }
+#tl-cat-box h3, #tl-fiches-box h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; }
+.tl-cat-row, .tl-fiche-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.tl-cat-row input[type="text"] { flex: 1; font: inherit; font-size: 13.5px; padding: 6px 8px; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); color: var(--text); }
+.tl-fiche-row span { flex: 1; font-size: 13.5px; }
+#tl-fiches-results, #tl-fiche-results { display: flex; flex-direction: column; }

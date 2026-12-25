@@ -1,0 +1,272 @@
+/* --- Entrées (mosaïque) ------------------------------------------------------ */
+#dossier-entries { margin-top: 6px; }
+.dossier-cat-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 22px 0 10px; }
+.dossier-cat-section-title:first-child { margin-top: 0; }
+.dossier-entry {
+  position: relative; cursor: pointer; display: flex; flex-direction: column;
+  border: 1px solid var(--surface-border); border-radius: 12px; padding: 14px 16px;
+  background: var(--surface); transition: box-shadow 120ms ease, transform 120ms ease;
+}
+.dossier-entry:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px); }
+.dossier-entry.link { cursor: default; }
+/* Entrée "genealogy" (point 2, 2026-10-03) : petite carte cliquable vers
+   l'overlay plein écran de src/genealogy.ts, pas de rendu inline. */
+.dossier-entry.genealogy .entry-title { font-weight: 600; font-size: 14.5px; color: var(--text); margin-bottom: 2px; }
+/* Bouton d'ouverture d'un arbre généalogique, refait sans emoji (demande
+   de Martin, 2026-10-06 : "Faire un beau bouton sur lequel cliquer...
+   Avec une belle écriture (ex : Généalogie — Mérovingiens ?)"). La carte
+   entière (.dossier-entry.genealogy) reste cliquable ; ceci n'est que
+   l'habillage visuel du contenu de la carte. */
+.dossier-entry.genealogy { padding: 0; border: none; background: none; box-shadow: none; }
+.dossier-entry.genealogy:hover { box-shadow: none; transform: none; }
+.gen-tree-open-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 16px 18px; border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
+  transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+.dossier-entry.genealogy:hover .gen-tree-open-btn {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  border-color: var(--accent);
+}
+/* Icône refaite en vrai tracé SVG (demande de Martin, 2026-10-16 : "revoir
+   ce logo de l'arbre, je ne veux pas quelque chose mal fait à l'IA comme
+   mtn.") — plus de hack CSS clip-path à angles droits ; voir TREE_ICON_SVG
+   dans dossier.ts (un médaillon ancêtre relié à deux descendants, lisible
+   à petite taille). Même structure .xxx-open-icon réutilisée pour tous
+   les types d'entrée (.entry-type-badge pour les badges plus petits). */
+.gen-tree-open-icon, .hemicycle-open-icon {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: var(--surface);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.gen-tree-open-icon svg, .hemicycle-open-icon svg { width: 18px; height: 18px; }
+.gen-tree-open-label {
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
+  letter-spacing: 0.2px;
+}
+.gen-tree-open-dash { color: var(--text-dim); font-weight: 500; }
+/* Bouton d'ouverture d'une frise chronologique (entrée de dossier de type
+   "frise", demande de Martin, 2026-10-06, src/frise.ts) — même habillage
+   que .gen-tree-open-btn ci-dessus pour rester visuellement cohérent, juste
+   une icône différente (chevrons façon chronologie plutôt qu'un arbre). */
+.dossier-entry.frise { padding: 0; border: none; background: none; box-shadow: none; }
+.dossier-entry.frise:hover { box-shadow: none; transform: none; }
+.frise-open-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 16px 18px; border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
+  transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+.dossier-entry.frise:hover .frise-open-btn {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.frise-open-icon {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent);
+  display: inline-block; position: relative;
+}
+.frise-open-icon::before {
+  content: ""; position: absolute; left: 7px; right: 7px; top: 15px; height: 2px;
+  background: var(--surface);
+}
+.frise-open-icon::after {
+  content: ""; position: absolute; left: 9px; top: 9px; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--surface);
+  box-shadow: 9px 4px 0 var(--surface), 9px -4px 0 var(--surface);
+}
+.frise-open-label {
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
+  letter-spacing: 0.2px;
+}
+.frise-open-dash { color: var(--text-dim); font-weight: 500; }
+/* Bouton d'ouverture d'un hémicycle (entrée de dossier de type
+   "hemicycle") — même habillage que .gen-tree-open-btn/.frise-open-btn
+   ci-dessus (demande de Martin, 2026-10-16 : "Faire également un bouton
+   pour accéder à l'hémicycle (pas d'affichage direct lors de la
+   création), on doit cliquer puis on arrive sur une page qui montre
+   l'hémicycle."). Le widget complet ne s'affiche plus que dans la vue de
+   lecture dédiée (voir openHemicycleReadView dans dossier.ts). */
+.dossier-entry.hemicycle { padding: 0; border: none; background: none; box-shadow: none; }
+.dossier-entry.hemicycle:hover { box-shadow: none; transform: none; }
+.hemicycle-open-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 16px 18px; border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
+  transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+.dossier-entry.hemicycle:hover .hemicycle-open-btn {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.hemicycle-open-label {
+  font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
+  letter-spacing: 0.2px;
+}
+.hemicycle-open-dash { color: var(--text-dim); font-weight: 500; }
+/* Petit badge d'icône par type, pour les entrées qui gardent leur aperçu
+   habituel (texte, lien) plutôt que le "beau bouton" plein cadre ci-dessus
+   — même famille visuelle (médaillon --accent, icône --surface), juste
+   plus petit, accolé au titre/libellé (demande de Martin, 2026-10-16,
+   voir .entry-title-row). */
+.entry-title-row { display: flex; align-items: center; gap: 8px; }
+.entry-type-badge {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: var(--surface);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.entry-type-badge svg { width: 13px; height: 13px; }
+/* Convention du projet (point 8, 2026-10-03) : TOUT bouton de suppression
+   de l'app (entrées de dossier, dirigeants de la fiche pays, membres/
+   relations d'arbre généalogique, groupes, partis d'hémicycle, sources,
+   etc.) réutilise la classe `.entry-del` (icône SVG poubelle — voir
+   TRASH_ICON_SVG dans dossier.ts — fond semi-transparent au survol,
+   couleur var(--text-dim) au repos / var(--accent) au survol) au lieu d'un
+   glyphe "×" texte brut nu, visuellement intrusif et incohérent avec le
+   reste de l'app (retour de Martin sur la liste des dirigeants). Un bouton
+   hors d'une `.dossier-entry` (positionnement absolu non pertinent) ajoute
+   `style="position:static;opacity:1;"` en ligne pour rester visible et dans
+   le flux — NE JAMAIS réintroduire un "×" texte brut nu dans ce projet,
+   même pour un nouvel ajout futur : ajoutez `.entry-del` à la place.
+
+   BUG (2026-10-03, re-signalé par Martin sur la liste des dirigeants —
+   "gros carré blanc... tu as mis des poubelles partout mais c'est pas ce
+   que je demandais") : l'apparence de base (fond transparent, taille
+   24x24, coin arrondi, couleur, survol) n'était définie QUE sous le
+   sélecteur `.dossier-entry .entry-del` — un bouton `.entry-del` utilisé
+   hors d'une `.dossier-entry` (fiche-leader-row, gen-relation-row,
+   gen-m-relations, groupes, partis d'hémicycle…) ne récupérait donc
+   AUCUN style de base, juste l'apparence par défaut du navigateur (fond
+   blanc, bordure, grand) — exactement le "carré blanc" signalé, répété
+   pour chaque bouton de suppression de la page. Fix : l'apparence de base
+   s'applique maintenant à `.entry-del`/`.entry-edit`/etc. partout, sans
+   condition d'ancêtre ; seuls le positionnement absolu et le fondu
+   "invisible tant qu'on ne survole pas la carte" restent réservés à
+   `.dossier-entry` (où ce comportement a du sens — ailleurs le bouton
+   doit rester visible en permanence, via l'inline
+   `style="position:static;opacity:1;"` déjà en place). */
+.entry-del, .entry-edit, .entry-replace-photo, .entry-fav, .entry-history {
+  display: inline-flex; align-items: center; justify-content: center;
+  appearance: none; border: none; background: transparent; cursor: pointer;
+  font-size: 15px; color: var(--text-dim); width: 24px; height: 24px; border-radius: 6px;
+  transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+.entry-del:hover, .entry-edit:hover, .entry-replace-photo:hover, .entry-fav:hover, .entry-history:hover {
+  background: var(--surface-border); color: var(--accent);
+}
+.dossier-entry .entry-del, .dossier-entry .entry-edit, .dossier-entry .entry-replace-photo,
+.dossier-entry .entry-fav, .dossier-entry .entry-history {
+  position: absolute; top: 8px; opacity: 0;
+}
+.dossier-entry:hover .entry-del, .dossier-entry:hover .entry-edit, .dossier-entry:hover .entry-replace-photo,
+.dossier-entry:hover .entry-fav, .dossier-entry:hover .entry-history { opacity: 1; }
+.dossier-entry .entry-del { right: 8px; }
+.dossier-entry .entry-edit { right: 34px; }
+.dossier-entry .entry-replace-photo { right: 60px; }
+.dossier-entry .entry-fav { right: 86px; }
+.dossier-entry .entry-history { right: 112px; }
+.dossier-entry .entry-fav.active { opacity: 1; color: var(--accent); }
+.dossier-entry .entry-meta { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 12px; }
+.dossier-entry .entry-date-hover { opacity: 0; transition: opacity 120ms ease; }
+.dossier-entry:hover .entry-date-hover { opacity: 1; }
+.entry-draft-badge { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); border: 1px solid var(--accent); border-radius: 10px; padding: 1px 7px; }
+.dossier-entry.text .entry-title { font-weight: 600; font-size: 14.5px; margin-bottom: 5px; color: var(--text); }
+/* Couverture d'un texte (demande de Martin, 2026-10-12) : sous le titre sur
+   l'aperçu de la carte uniquement — jamais dans #dossier-read-card (ce
+   template n'a pas d'élément .entry-cover, donc rien à masquer là). */
+.dossier-entry.text .entry-cover { max-width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; display: block; margin: 2px 0 8px; }
+.dossier-entry .entry-preview { font-size: 12.5px; line-height: 1.5; color: var(--text-dim); }
+.dossier-entry .entry-body { display: none; }
+#dossier-theme-view.reading-mode .entry-preview { display: none; }
+#dossier-theme-view.reading-mode .entry-body { display: block; font-size: 14px; line-height: 1.65; }
+#dossier-theme-view.reading-mode .entry-del, #dossier-theme-view.reading-mode .entry-edit,
+#dossier-theme-view.reading-mode .entry-replace-photo, #dossier-theme-view.reading-mode .entry-fav,
+#dossier-theme-view.reading-mode .entry-history, #dossier-theme-view.reading-mode .dossier-add-bar,
+#dossier-theme-view.reading-mode .dossier-section-actions { display: none !important; }
+#dossier-theme-view.reading-mode #dossier-inner { max-width: 680px; }
+.entry-body a[data-entity-kind], #dossier-read-body a[data-entity-kind] { color: var(--accent); text-decoration: underline; cursor: pointer; }
+.dossier-entry.photo img { max-width: 100%; border-radius: 8px; display: block; max-height: 160px; object-fit: cover; margin-bottom: 6px; }
+.dossier-entry.photo .entry-title { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+.dossier-entry.photo .entry-caption { font-size: 12px; color: var(--text-dim); }
+.dossier-entry.link a { color: var(--accent); font-weight: 600; font-size: 13.5px; word-break: break-all; }
+.dossier-entry .entry-wordcount { font-size: 10.5px; color: var(--text-dim); margin-top: 6px; }
+.entry-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.entry-tag-chip {
+  appearance: none; border: 1px solid var(--surface-border); border-radius: 10px;
+  background: rgba(255,255,255,0.03); color: var(--text-dim); font-size: 11px; padding: 2px 8px;
+}
+.entry-sources { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+.entry-sources a { color: var(--accent); }
+.entry-sources-label { font-weight: 600; }
+.yt-card { display: block; color: var(--text); text-decoration: none; }
+.yt-thumb-wrap { position: relative; border-radius: 8px; overflow: hidden; }
+.yt-thumb-wrap img { width: 100%; display: block; }
+.yt-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.3); color: #fff;
+}
+.yt-label { font-size: 12.5px; margin-top: 6px; color: var(--text); }
+
+/* --- Lightbox photo --------------------------------------------------------- */
+#dossier-lightbox {
+  display: none; position: fixed; inset: 0; z-index: 20500; background: rgba(5,8,16,0.9);
+  align-items: center; justify-content: center; flex-direction: column; padding: 30px;
+}
+#dossier-lightbox.open { display: flex; }
+/* Zoom/déplacement (2026-10-06, demande de Martin) — voir
+   dossier.ts::openLightbox et les écouteurs wheel/dblclick/mousedown juste
+   en dessous : `overflow: hidden` sur le conteneur recadre l'image une
+   fois zoomée (sinon elle déborderait de l'écran), et transform-origin
+   "center center" fait correspondre le calcul de setLightboxZoom (centré
+   sur le milieu de l'image avant d'ajuster pour l'ancrage souris). Pas de
+   transition CSS sur transform : au zoom/déplacement continu (molette,
+   glisser), une transition ajouterait un délai perceptible et désynchro-
+   niserait l'image du curseur. */
+#dossier-lightbox-img-wrap { overflow: hidden; max-width: 100%; max-height: 78vh; display: flex; align-items: center; justify-content: center; }
+#dossier-lightbox img {
+  max-width: 100%; max-height: 78vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  transform-origin: center center; user-select: none; -webkit-user-drag: none;
+}
+#dossier-lightbox-zoom-hint { color: var(--text-dim); font-size: 10.5px; margin-top: 8px; }
+#dossier-lightbox-caption { color: var(--text); margin-top: 14px; font-size: 13.5px; text-align: center; max-width: 640px; }
+#dossier-lightbox-close { position: absolute; top: 18px; right: 20px; color: var(--text); background: none; border: none; font-size: 22px; cursor: pointer; }
+
+/* --- Vue de lecture d'une entrée -------------------------------------------- */
+#dossier-entry-read-view { display: none; }
+.dossier-read-topbar { display: flex; justify-content: space-between; margin-bottom: 18px; }
+#dossier-read-card { border: none !important; box-shadow: none !important; padding: 0 !important; cursor: default; }
+#dossier-read-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 6px 0 14px; color: var(--text); }
+#dossier-read-meta { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+#dossier-read-wordcount { font-size: 11.5px; color: var(--text-dim); margin-top: 18px; }
+
+/* --- Sélecteur d'entité / historique (modales) ------------------------------ */
+#dossier-entity-picker, #dossier-history-modal {
+  display: none; position: fixed; inset: 0; z-index: 20200; background: rgba(2,4,8,0.6);
+  align-items: center; justify-content: center;
+}
+#dossier-entity-picker.open, #dossier-history-modal.open { display: flex; }
+#dossier-entity-picker-box, #dossier-history-box {
+  position: relative; background: var(--surface); border: 1px solid var(--surface-border); color: var(--text);
+  border-radius: 12px; padding: 20px 22px; width: 380px; max-width: 90vw; max-height: 80vh; overflow-y: auto;
+}
+#dossier-entity-picker-label { font-size: 12.5px; color: var(--text-dim); margin: 0 26px 10px 0; }
+#dossier-entity-picker-input {
+  width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 8px 10px;
+}
+#dossier-entity-picker-results { max-height: 220px; overflow-y: auto; margin-top: 8px; display: flex; flex-direction: column; }
+#dossier-entity-picker-results button {
+  appearance: none; border: none; background: transparent; color: var(--text); text-align: left;
+  padding: 7px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;
+}
+#dossier-entity-picker-results button:hover { background: var(--surface-border); }
+#dossier-history-box h2 { font-family: var(--font-display); font-size: 16px; margin: 0 26px 12px 0; }
+.dossier-history-row { border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.dhr-when { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
+.dhr-title { font-weight: 600; font-size: 13px; margin-top: 3px; }
+.dhr-preview { font-size: 12px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
+.dossier-history-row button { margin-top: 8px; }
