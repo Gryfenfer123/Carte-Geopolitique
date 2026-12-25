@@ -1,0 +1,9 @@
+# Chantier « design » — journal
+
+Périmètre : l'identité visuelle de **tout** le site (direction artistique « Poste de l'Atlas »,
+thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au clic sur un pays, et
+l'habillage de chaque écran. Aucune migration de base de données. Règles et jetons : `docs/DESIGN.md`.
+
+## Dernières nouvelles (la plus récente en haut)
+- 2026-12-25 — **Ouverture du chantier.** Direction artistique validée par Martin (planches Jour/Nuit : papier découpé + timbre-poste). Sauvegarde de l'état d'avant : tag local `avant-design` et **branche `avant-design`** sur GitHub (les tags sont refusés par GitHub depuis l'environnement de travail : erreur 403).
+  Prochaine étape : polices auto-hébergées + jetons Jour/Nuit (tout le site change d'un coup), puis menu à gauche et carte « timbre ».
