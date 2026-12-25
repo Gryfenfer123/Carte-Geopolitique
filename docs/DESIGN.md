@@ -79,6 +79,12 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 - **Chiffres** : une planche de 9 catégories (onglets dentelés) ; la catégorie ouverte liste ses indicateurs (valeur, unité, année, barre, rang « 22e/216 »). Cliquer un chiffre colorie la carte du monde (même état que le panneau Indicateurs).
 - **Échelle typographique de la carte** : titres de rubrique Bodoni 700 18 px ; noms et chiffres Bodoni 700 17–19 px ; libellés Bricolage 600 12 px ; valeurs 14–15 px ; texte courant 13,5–14 px. Seules les deux polices de la charte sont autorisées (contrôle automatisé en test : liste des polices hors charte = vide).
 
+## Bouton Retour du navigateur
+- **Retour = fermer la couche du dessus** (carte du pays, dossier, page de catégorie, vue de lecture, arbre, frise, mode historique, panneau, fenêtre de connexion). Un dernier Retour quitte le site.
+- La hauteur de l'historique du navigateur est égale au nombre de couches ouvertes (une entrée par couche). Fermer par un bouton du site redescend l'historique d'autant. « Avancer » est ignoré. Passer d'un panneau à un autre n'ajoute pas d'étape.
+- Garde-fou : si un texte est en cours de rédaction, Retour est refusé avec un message (rien n'est perdu).
+- Le module lit l'état de la page (identifiants des écrans) et clique sur leurs propres boutons de fermeture : **si un écran change l'identifiant de son bouton de fermeture, mettre à jour `navHistory.ts`**. Logique pure testable : `navStack.ts`.
+
 ## Couleur d'une catégorie
 Une catégorie de dossier prend toujours la même teinte (`--d-cat-1` … `--d-cat-6`) : `categoryBannerGradient()` (dans `dossier.ts`)
 la choisit à partir de l'**identifiant** de la catégorie. C'est la seule modification faite dans `dossier.ts` par le chantier design

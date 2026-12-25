@@ -5,6 +5,8 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Aucune migration de base de données. Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Bouton Retour du navigateur** : revient à l'état précédent de la carte (ferme dossier, catégorie, arbre, frise, panneau…), 36 scénarios automatisés réussis. Non testé : vrais gestes mobiles, Safari, Firefox.
+  Prochaine étape : infos clés de tous les pays.
 - 2026-12-26 — **Carte du pays refaite** : tout ouvert d'emblée, polices de la charte partout, infos clés en lignes illustrées, choix des chiffres en planche de catégories. Contrôlée en Jour, Nuit et mobile.
   Prochaine étape : bouton Retour du navigateur, puis infos clés de tous les pays.
 - 2026-12-26 — **Fluidité** : le menu de gauche ne surveille plus toute la page (cause probable de la perte de fluidité après le nouveau design). Autres pistes à mesurer (chantier optimisation) : ombres `drop-shadow` du pays sélectionné et de la carte du pays, polices variables.

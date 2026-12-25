@@ -24,6 +24,7 @@ import { initTheme, initShell } from "./design";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
+import { initNavHistory } from "./design/navHistory";
 
 // ---------------------------------------------------------------------------
 // App shell
@@ -51,6 +52,7 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 // couvrir tout le viewport.
 app.innerHTML = GABARIT_APPLICATION;
 initShell(); // menu de gauche, recherche, légende… (src/design/shell.ts) — range les éléments ci-dessus sans changer leurs identifiants
+initNavHistory({ avertir: (m) => showTransientBanner(m) }); // bouton Retour du navigateur = ferme la couche du dessus (src/design/navHistory.ts)
 
 // #fiche-panel et les autres panneaux latéraux (.panel.side-panel) sont
 // injectés directement dans document.body par dossier.ts/groups.ts/
