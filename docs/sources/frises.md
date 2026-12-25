@@ -214,3 +214,14 @@ Les URL exactes de chaque événement sont dans les fiches (champ sources) et da
 
 **Réserve de sourcing (barème non tenu à la lettre)** : plusieurs événements n'ont pas de source strictement universitaire indépendante (institutions publiques de référence : bpb, DHM, Bundestag). Concernés : 1530, 1555 (deux textes du même auteur), 1683, 1740, 1763, 1803, 1933, 1948-1949, 1949, 1961, 1989, 1990, 1992. À consolider avec Martin.
 
+## Angleterre / Royaume-Uni (frises_v10) et Espagne (frises_v11), 2026-12-26
+
+Les URL exactes de chaque événement sont dans les fiches (champ sources) et dans `supabase/frises/frises_v10.sql` / `frises_v11.sql`. Seules des adresses réellement consultées sont citées ; Wikipédia/Wikidata ne sont pas citées.
+
+**Angleterre — périodes** : bornes de la chronologie CLIO (« L'Angleterre ») : −54, 411, 1485, 1603, 1714, 1837, 1901 ; recoupées par Larousse et Herodote.net. Désaccord : la convention britannique retient plutôt 43 / 410.
+**Angleterre — événements (14)** : 1066 Hastings (English Heritage, Larousse, CLIO) ; 1215 Magna Carta (D. Carpenter/King's College London & UEA, National Archives, Univ. du Texas) ; 1485 Bosworth (Ohio State, EBSCO, Universalis, CLIO) ; 1534 Acte de suprématie (National Archives, Univ. de l'Oregon, CLIO) ; 1649 Charles Ier (Univ. de Warwick, National Archives, London Museum) ; 1689 Déclaration des droits (National Archives, Parlement, Universalis) ; 1707 Acte d'Union (Parlement, CLIO) ; 1801 Union avec l'Irlande (legislation.gov.uk, EBSCO, Encyclopedia.com) ; 1832 réforme (Hansard, Open University, National Archives) ; 1914 (National Archives, Univ. du Wisconsin, National Army Museum) ; 1945 (K. Laybourn/Historical Association, National WWII Museum, EBSCO) ; 1973 (Bodleian/Oxford, Institut universitaire européen, Parlement) ; 2016 et 2020 (Univ. de Louisville, bpb, Commission européenne).
+
+**Espagne — périodes** : convention enseignée en Espagne (manuel e-bookshelf : Edad Media 711-1492, Moderna 1492-1808, Contemporánea 1808- ; programme BOE : Antiquité jusqu'à 711, mais Moyen Âge 711-1474) ; début −218 (UOC, Univ. de Vigo).
+**Espagne — événements (11)** : −218 Emporion (UOC, Univ. de Vigo, Univ. de Chicago) ; 711 Guadalete (UCM, Herodote.net, BOE) ; 1492 Grenade (OUP, PBS) ; 1492 Alhambra (Govern balear, PBS) ; 1808 (UC3M, Univ. de Saragosse/UAM, Museo de Historia de Madrid) ; 1812 (Congreso, UNED, Congreso) ; 1931 (UC3M, Univ. de Grenade) ; 1936 (UC3M, UNED, UCM) ; 1975 (UNED, Junta de Andalucía, Univ. de la Experiencia de Saragosse) ; 1978 (Congreso, UC3M, Cortes) ; 1986 (Affaires étrangères, BOE, CVCE, RAE).
+
+**Réserve de sourcing (barème non tenu à la lettre)** : sans source universitaire : Hastings 1066, Grenade 1492, Alhambra 1492 (2 sources seulement), 1914, adhésion CEE de l'Espagne ; référendum Brexit : 2 sources seulement. Non écrits : fin de la guerre civile 1939 et autres (voir journal du chantier).

@@ -3,6 +3,15 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Frises de l'Angleterre/Royaume-Uni (`frises_v10.sql`) et de l'Espagne (`frises_v11.sql`)**, demandées par Martin (« fais des frises pour d'autres pays… ne t'arrête pas »), **exécutées par Claude via Supabase**, création seulement, relues en base. Ces deux pays n'avaient **pas de section « Chronologie »** : elle a été créée (catégorie Histoire, position 1). Angleterre : 7 périodes (−54, 411, 1485, 1603, 1714, 1837, 1901), 14 événements (0 sur « Bretagne romaine » et « Victorienne »). Espagne : 4 périodes (−218, 711, 1492, 1808), 11 événements.
+  **Points à reprendre avec Martin** :
+  1. Angleterre : bornes de la chronologie CLIO ; la convention britannique donne plutôt 43→410 pour la Bretagne romaine (ici −54→411). Pas d'événement avant 1066 ni sous Victoria (CLIO seul = non écrit) ; sous-périodes (anglo-saxons, Normands, Plantagenêts, Lancastre/York) à ajouter.
+  2. Angleterre : Acte de suprématie 1534 en année seule (3 nov. ou 18 déc. incertain) ; Glorieuse Révolution datée du 13 fév. 1689 (Déclaration des droits ; Bill of Rights 16 déc. 1689) ; Grande loi de réforme au 7 juin 1832 (sanction royale ; le 4 juin = vote des Communes) ; adhésion CEE 1er janv. 1973 (traité signé le 22 janv. 1972).
+  3. Espagne : convention enseignée en Espagne (Antiquité jusqu'en 711, pas 476) ; Moyen Âge 711→1492 (le programme officiel BOE dit 711→1474 : désaccord noté) ; début en 218 av. J.-C.
+  4. Espagne : soulèvement de juillet 1936 daté du 17 au 18 juillet (Melilla / péninsule) ; constitution de 1978 au 6 déc. (référendum ; sanction 27 déc., BOE 29 déc.) ; adhésion CEE au 1er janv. 1986 (traité 12 juin 1985).
+  5. Non écrits faute de sources : fin de la guerre civile (1er avril 1939), 1469, 1212, 1516, 1588, 1700/1714, 1898, 1981 ; pour l'Angleterre 43, 597, 793, 1348, 1588, 1603, 1805/1815, 1837, 1940.
+  6. Sourcing plus faible que le barème (aucune source universitaire) : Hastings 1066, Prise de Grenade 1492, Décret de l'Alhambra (enseignement des Baléares + PBS), 4 août 1914 (musées/archives), adhésion CEE de l'Espagne (institutionnelles).
+  7. Fiches sans texte ; frise des autres pays à poursuivre (Italie, Russie, États-Unis…).
 - 2026-12-25 — **Frise de l'Allemagne complète (premier jet)** : Époque moderne (10 événements, `frises_v8.sql`) et Époque contemporaine (22 événements, `frises_v9.sql`), **exécutés par Claude via Supabase** ; au total 8 + 19 + 10 + 22 = 59 événements sourcés (fiches sans texte). Vérifié : contrôles internes des scripts + relecture en base (10 et 22 placements, dates et catégories). Non vérifié : affichage à l'écran ; sourcing strictement universitaire pour certains événements (voir `docs/sources/frises.md`).
   **Points à reprendre avec Martin** :
   1. Catégories des 3 points de l'Antiquité (16, ≈85, ≈98).
