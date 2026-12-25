@@ -3,6 +3,7 @@ import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
 import * as d3 from "d3";
+import { mainCentroid, trimmedBox } from "./groupMarkers";
 import * as topojson from "topojson-client";
 import { supabase } from "./supabase";
 import type { Session } from "@supabase/supabase-js";
@@ -1808,19 +1809,17 @@ function flyToLonLat(lonlat: [number, number], zoom: number) {
   map.setView([lonlat[1], lonlat[0]], z, { animate: true });
 }
 
-// Cadre la carte sur un ensemble de pays (fiche d'une organisation) : boîte autour des centres des pays,
-// en laissant la place du panneau de droite. Les « centres » évitent qu'un archipel lointain n'élargisse tout.
+// Cadre la carte sur un ensemble de pays (fiche d'une organisation) : boîte autour des centres des grands morceaux
+// des pays (sans les 10 % les plus lointains), en laissant la place du panneau de droite.
 function fitToCountries(isos: string[]) {
   const pts: [number, number][] = [];
   isos.forEach((iso) => {
     const f = isoA3ToFeature.get(iso);
-    if (f) pts.push(d3.geoCentroid(f as unknown as d3.GeoPermissibleObjects));
+    if (f) pts.push(mainCentroid(f as unknown as GeoJSON.Feature, iso));
   });
-  if (!pts.length) return;
-  const lons = pts.map((p) => p[0]);
-  const lats = pts.map((p) => p[1]);
-  const bounds = L.latLngBounds([Math.min(...lats) - 4, Math.min(...lons) - 6], [Math.max(...lats) + 4, Math.max(...lons) + 6]);
-  map.fitBounds(bounds, { paddingTopLeft: [130, 70], paddingBottomRight: [470, 50], maxZoom: 5, animate: true });
+  const box = trimmedBox(pts);
+  if (!box) return;
+  map.fitBounds(L.latLngBounds(box[0], box[1]), { paddingTopLeft: [130, 70], paddingBottomRight: [470, 50], maxZoom: 5, animate: true });
 }
 
 function buildStaticSearchEntries(): StaticSearchEntry[] {

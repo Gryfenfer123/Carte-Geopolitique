@@ -760,7 +760,7 @@ export function initGroupsSystem(deps: {
     const wantDots = style === "aplat-pastilles" || style === "pastilles";
     if ((wantDots || style === "noms") && deps.geoMeasure) {
       items.forEach((it) => {
-        const m = deps.geoMeasure!(mainPolygon(it.feature) as unknown as GeoJSON.GeoJSON);
+        const m = deps.geoMeasure!(mainPolygon(it.feature, it.iso3) as unknown as GeoJSON.GeoJSON);
         if (!m || !isFinite(m.centroid[0]) || !isFinite(m.centroid[1])) return;
         const size = Math.max(m.bounds[1][0] - m.bounds[0][0], m.bounds[1][1] - m.bounds[0][1]);
         const marker: Marker = { id: it.id, x: m.centroid[0], y: m.centroid[1], color: it.color, near: it.near, name: countryInfo(it.iso3)?.name || it.iso3 };
