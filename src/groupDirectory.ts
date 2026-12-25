@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------------
 
 import { flagSvgSpan } from "./countryNames";
+import type { GroupStyleId } from "./groupStyles";
 import { groupByFamily, orgMatches, statusBuckets, visibleMemberCount, type OrgView, type StatusBucket } from "./groupModel";
 
 export type CountryInfo = { name: string; slug: string; iso2: string | null };
@@ -25,6 +26,9 @@ export type DirectoryApi = {
   toggleEditor(id: string): void;
   renderEditor(container: HTMLElement, id: string): void;
   deleteOrg(id: string): void;
+  styles: { id: GroupStyleId; label: string; hint: string }[];
+  currentStyle(): GroupStyleId;
+  setStyle(id: GroupStyleId): void;
 };
 
 const EYE_SVG =
@@ -85,6 +89,26 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     else renderList(orgs);
   }
 
+  // ----- Aspect du surlignage sur la carte -------------------------------------
+  function styleRow(): HTMLElement {
+    const wrap = el("div", "gd-styles");
+    wrap.appendChild(el("div", "gd-styles-title", "Aspect sur la carte"));
+    const chips = el("div", "gd-style-chips");
+    const cur = api.currentStyle();
+    api.styles.forEach((st) => {
+      const b = el("button", "gd-style-chip", st.label);
+      b.type = "button";
+      b.title = st.hint;
+      b.setAttribute("aria-pressed", String(st.id === cur));
+      b.addEventListener("click", () => api.setStyle(st.id));
+      chips.appendChild(b);
+    });
+    wrap.appendChild(chips);
+    const hint = api.styles.find((x) => x.id === cur)?.hint;
+    if (hint) wrap.appendChild(el("p", "gd-styles-hint", hint));
+    return wrap;
+  }
+
   // ----- Liste ---------------------------------------------------------------
   function renderList(orgs: OrgView[]) {
     const countryName = (iso: string) => api.country(iso)?.name || iso;
@@ -96,6 +120,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     input.setAttribute("aria-label", "Chercher une organisation ou un pays");
     bar.appendChild(input);
     host.appendChild(bar);
+    host.appendChild(styleRow());
 
     if (api.highlightedCount() > 0) {
       const clear = el("button", "gd-clear");
@@ -205,6 +230,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     actions.appendChild(show);
     actions.appendChild(dossier);
     host.appendChild(actions);
+    host.appendChild(styleRow());
 
     const buckets = statusBuckets(o.members);
     if (buckets.some((b) => b.rank > 0)) {

@@ -24,6 +24,7 @@ import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
+import { GROUP_STYLES, applyGroupStyle, ensureHatchPattern, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
 export type CountryLite = {
@@ -606,6 +607,13 @@ export function initGroupsSystem(deps: {
     toggleEditor,
     renderEditor: renderGroupEditor,
     deleteOrg: (id) => deleteGroup(id),
+    styles: GROUP_STYLES,
+    currentStyle: () => readGroupStyle(),
+    setStyle: (id: GroupStyleId) => {
+      applyGroupStyle(id);
+      renderGroupHighlights();
+      renderGroupsPanel();
+    },
   });
   const hero = createGroupHero({
     getOrg: (id) => orgViews().find((o) => o.id === id) || null,
@@ -715,24 +723,31 @@ export function initGroupsSystem(deps: {
   // Calque carte — porté de renderGroupHighlights()/gGroups (~8941-8957).
   // -------------------------------------------------------------------------
   function renderGroupHighlights() {
-    type Item = { id: string; color: string; near: boolean; feature: GeoJSON.Feature };
+    type Item = { id: string; color: string; near: boolean; hatch: boolean; feature: GeoJSON.Feature };
     const byIso = deps.getFeatureByIsoA3();
+    const hatching = document.body.dataset.groupStyle === "hachures";
     const items: Item[] = [];
     groupDocs.forEach((gr, id) => {
       if (!visibleGroups.has(id)) return;
       gr.members.forEach((iso3) => {
         const f = byIso.get(iso3);
-        if (f) items.push({ id: id + "__" + iso3, color: gr.color || "#e8b34a", near: (gr.status.get(iso3)?.rank ?? 0) > 0, feature: f });
+        if (!f) return;
+        const near = (gr.status.get(iso3)?.rank ?? 0) > 0;
+        const color = gr.color || "#e8b34a";
+        items.push({ id: id + "__" + iso3, color, near, hatch: false, feature: f });
+        // Aspect « Hachures » : un second tracé par pays porte les rayures (pas pour les statuts proches).
+        if (hatching && !near) items.push({ id: id + "__" + iso3 + "__h", color, near, hatch: true, feature: f });
       });
     });
+    setGroupsActive(items.length > 0);
+    if (hatching) ensureHatchPattern(deps.gGroupsLayer.node()?.ownerSVGElement ?? null);
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
       .data(items, (d) => d.id)
       .join("path")
-      .attr("class", (d) => "group-highlight" + (d.near ? " group-highlight-near" : ""))
+      .attr("class", (d) => (d.hatch ? "group-hatch" : "group-highlight" + (d.near ? " group-highlight-near" : "")))
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
-      .style("fill", (d) => d.color)
-      .style("stroke", (d) => d.color);
+      .style("--gc", (d) => d.color);
   }
 
   // -------------------------------------------------------------------------
@@ -831,6 +846,7 @@ export function initGroupsSystem(deps: {
   // -------------------------------------------------------------------------
   // Bootstrap
   // -------------------------------------------------------------------------
+  applyGroupStyle(readGroupStyle());
   const ready = (async () => {
     await loadGroupCategories();
     await waitForCountries();

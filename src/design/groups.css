@@ -118,3 +118,56 @@ path.group-highlight-near { fill-opacity: 0.12; stroke-dasharray: 5 3; }
   #group-hero { padding: 16px; }
   .gh-stat.main .gh-num { font-size: 36px; }
 }
+
+/* =====================================================================
+   Aspects du surlignage sur la carte (src/groupStyles.ts)
+   La couleur de l'organisation arrive par --gc (donnée). body[data-group-style] choisit l'aspect.
+   ===================================================================== */
+.gd-styles { margin: 0 0 12px; }
+.gd-styles-title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); margin-bottom: 6px; }
+.gd-style-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gd-style-chip {
+  font: inherit; font-size: 12.5px; cursor: pointer; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--d-line-2); background: var(--d-paper-2); color: var(--d-ink);
+}
+.gd-style-chip:hover { background: var(--d-paper); }
+.gd-style-chip[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); border-color: transparent; }
+.gd-style-chip:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 1px; }
+.gd-styles-hint { font-size: 12px; color: var(--d-ink-2); margin: 6px 0 0; }
+
+path.group-highlight { fill: var(--gc); stroke: var(--gc); }
+path.group-hatch { fill: url(#gd-hatch); stroke: none; pointer-events: none; }
+
+/* Fond de carte éteint pour les aspects qui le demandent, seulement quand une organisation est surlignée */
+body.groups-active[data-group-style="projecteur"] .leaflet-tile-pane { filter: grayscale(.9) brightness(.55); }
+body.groups-active[data-group-style="aplat"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
+body.groups-active[data-group-style="halo"] .leaflet-tile-pane { filter: brightness(.72) saturate(.85); }
+body.groups-active[data-group-style="decoupe"] .leaflet-tile-pane { filter: brightness(.82) saturate(.8); }
+body.groups-active[data-group-style="hachures"] .leaflet-tile-pane { filter: grayscale(.6) brightness(.85); }
+.leaflet-tile-pane { transition: filter .25s; }
+
+/* Projecteur : pays éclairés, simple liseré */
+body[data-group-style="projecteur"] path.group-highlight { fill-opacity: .1; stroke-width: 2; }
+body[data-group-style="projecteur"] path.group-highlight-near { fill-opacity: .06; stroke-dasharray: 5 3; }
+
+/* Découpe : papier soulevé (liseré clair + ombre portée), couleur de l'organisation au trait */
+body[data-group-style="decoupe"] path.group-highlight {
+  fill: var(--gc); fill-opacity: .18; stroke-width: 2.6;
+  filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 3px 3px rgba(0, 0, 0, .55));
+}
+body[data-group-style="decoupe"] path.group-highlight-near { fill-opacity: .08; stroke-width: 2; stroke-dasharray: 6 3; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+
+/* Halo : contour lumineux, sans remplissage */
+body[data-group-style="halo"] path.group-highlight {
+  fill: none; stroke-width: 2.2;
+  filter: drop-shadow(0 0 3px var(--gc)) drop-shadow(0 0 9px var(--gc));
+}
+body[data-group-style="halo"] path.group-highlight-near { stroke-dasharray: 5 3; filter: drop-shadow(0 0 4px var(--gc)); opacity: .75; }
+
+/* Aplat : pays pleins de couleur, fond gris */
+body[data-group-style="aplat"] path.group-highlight { fill-opacity: .82; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
+body[data-group-style="aplat"] path.group-highlight-near { fill-opacity: .4; stroke-dasharray: 4 3; }
+
+/* Hachures : teinte légère + rayures blanches */
+body[data-group-style="hachures"] path.group-highlight { fill-opacity: .34; stroke-width: 1.8; }
+body[data-group-style="hachures"] path.group-highlight-near { fill-opacity: .14; stroke-dasharray: 5 3; }
