@@ -31,7 +31,7 @@ import {
   extractYouTubeId,
   type DossierEntryLike,
 } from "./sanitize";
-import { loadCountryNameData, frenchCountryName, flagSvgSpan } from "./countryNames";
+import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
 import { buildMatcher } from "./autoLinkMatcher";
 import { openImageCropModal, readFileAsDataUrl } from "./imageCrop";
@@ -699,7 +699,6 @@ export function initFicheDossierSystem(deps: {
   placeFicheOnFrise?: (entryId: string, title: string | null) => void;
 }) {
   const { supabase } = deps;
-  loadCountryNameData();
 
   // --- DOM : construit une seule fois, ajouté à document.body -------------
   const root = document.createElement("div");

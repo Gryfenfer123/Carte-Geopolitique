@@ -46,3 +46,11 @@ Sauvegardes sur GitHub avant d'avancer : `sauvegarde-avant-optimisation` (82221a
 - Non fait, volontairement : découper la logique de `dossier.ts`, `frise.ts`, `genealogy.ts`, `main.ts`.
   Les gestes d'administrateur n'ont pas de test automatique, le risque dépasse le gain (aucun pour l'utilisateur).
 
+
+## 2026-12-26 — Drapeaux après les frontières
+
+- `FLAG_SVG_ISO2.json` (396 Ko transférés, plus lourd que les frontières) était demandé en même temps
+  qu'elles. Il est maintenant demandé une fois les frontières reçues (`main.ts`, plus `dossier.ts`).
+- Mesure (navigateur de test, connexion simulée à 1,6 Mbit/s, 3 essais) : carte visible à 5,0 s au lieu de 6,1 s ;
+  drapeaux disponibles à 6,7 s au lieu de 6,6 s. Drapeau vérifié dans l'en-tête d'un dossier.
+- Frise ouverte sans erreur sur le site en ligne après l'étape 3.

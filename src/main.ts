@@ -13,7 +13,7 @@ import { initIndicatorsSystem, type SovFeatureLike } from "./indicators";
 import { initLinksSystem, type LinkEntityKind } from "./links";
 import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
-import { frenchCountryName, loadCountryNames } from "./countryNames";
+import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
 import { initPoiSystem } from "./poi";
 import { initCompareSystem, exportWorldAsPng } from "./compareExport";
 import "./stylesDifferes";
@@ -883,9 +883,8 @@ map.on("zoom viewreset", resetOverlay);
 
 // Chargé en parallèle avec les frontières : les libellés de pays (dessinés
 // dès le premier resetOverlay() ci-dessous) ont besoin de FR_NAMES.json
-// (chargé par loadCountryNameData(), déjà appelé indépendamment par
-// src/dossier.ts — l'appel ici est sans effet de bord supplémentaire, la
-// promesse est mise en cache au premier appel). Sans ce `Promise.all`, un
+// (chargé par loadCountryNames() ; les drapeaux suivent, une fois les
+// frontières reçues, pour ne pas les ralentir). Sans ce `Promise.all`, un
 // premier resetOverlay() pouvait s'exécuter avant la fin du chargement des
 // noms français et affichait alors les noms anglais (Natural Earth) le
 // temps d'un prochain zoom/déplacement — repéré en vérifiant le site en
@@ -930,6 +929,7 @@ Promise.all([
   loadCountryNames(),
 ])
   .then(([sovTopo]) => {
+    void loadCountryNameData(); // drapeaux (fiches, dossiers, groupes) : après les frontières
     const geo = topojson.feature(
       sovTopo,
       sovTopo.objects.sovereignty_50m
