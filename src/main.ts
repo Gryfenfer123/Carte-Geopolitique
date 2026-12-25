@@ -683,6 +683,7 @@ const groupsSystem = initGroupsSystem({
   getAllCountries: getAllCountryRefs,
   gGroupsLayer,
   geoPath: (f) => geoPath(f),
+  geoMeasure: (f) => ({ bounds: geoPath.bounds(f), centroid: geoPath.centroid(f) }),
   getFeatureByIsoA3: () => isoA3ToFeature,
   openGroupDossier: (id, name, color) => ficheDossier.openGroupDossier(id, name, color),
   fitToCountries: (isos) => fitToCountries(isos),

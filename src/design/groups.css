@@ -136,38 +136,42 @@ path.group-highlight-near { fill-opacity: 0.12; stroke-dasharray: 5 3; }
 .gd-styles-hint { font-size: 12px; color: var(--d-ink-2); margin: 6px 0 0; }
 
 path.group-highlight { fill: var(--gc); stroke: var(--gc); }
-path.group-hatch { fill: url(#gd-hatch); stroke: none; pointer-events: none; }
 
-/* Fond de carte éteint pour les aspects qui le demandent, seulement quand une organisation est surlignée */
-body.groups-active[data-group-style="projecteur"] .leaflet-tile-pane { filter: grayscale(.9) brightness(.55); }
-body.groups-active[data-group-style="aplat"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
-body.groups-active[data-group-style="halo"] .leaflet-tile-pane { filter: brightness(.72) saturate(.85); }
-body.groups-active[data-group-style="decoupe"] .leaflet-tile-pane { filter: brightness(.82) saturate(.8); }
-body.groups-active[data-group-style="hachures"] .leaflet-tile-pane { filter: grayscale(.6) brightness(.85); }
+/* Tous les aspects partent de l'« aplat » ; chacun en change un détail. */
+body[data-group-style] path.group-highlight { fill-opacity: .82; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
+body[data-group-style] path.group-highlight-near { fill-opacity: .4; stroke-dasharray: 4 3; }
 .leaflet-tile-pane { transition: filter .25s; }
 
-/* Projecteur : pays éclairés, simple liseré */
-body[data-group-style="projecteur"] path.group-highlight { fill-opacity: .1; stroke-width: 2; }
-body[data-group-style="projecteur"] path.group-highlight-near { fill-opacity: .06; stroke-dasharray: 5 3; }
+/* Fond de carte : gris pour faire ressortir les pays (aplat de référence et ses variantes) */
+body.groups-active[data-group-style="aplat"] .leaflet-tile-pane,
+body.groups-active[data-group-style="aplat-pastilles"] .leaflet-tile-pane,
+body.groups-active[data-group-style="noms"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
 
-/* Découpe : papier soulevé (liseré clair + ombre portée), couleur de l'organisation au trait */
-body[data-group-style="decoupe"] path.group-highlight {
-  fill: var(--gc); fill-opacity: .18; stroke-width: 2.6;
-  filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 3px 3px rgba(0, 0, 0, .55));
+/* Aplat en couleurs : le fond garde ses couleurs (à peine assombri) */
+body.groups-active[data-group-style="couleurs"] .leaflet-tile-pane { filter: brightness(.88); }
+
+/* Aplat relief : contour plus foncé de la couleur de l'organisation */
+body.groups-active[data-group-style="relief"] .leaflet-tile-pane { filter: grayscale(.9) brightness(.85); }
+body[data-group-style="relief"] path.group-highlight { fill-opacity: .86; stroke: color-mix(in srgb, var(--gc) 45%, #000); stroke-width: 1.5; }
+
+/* Lavis : couleur translucide qui se mêle au terrain */
+body.groups-active[data-group-style="lavis"] .leaflet-tile-pane { filter: grayscale(.35) brightness(1.02); }
+body[data-group-style="lavis"] path.group-highlight { fill-opacity: .62; mix-blend-mode: multiply; stroke: var(--gc); stroke-width: 1; }
+body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .3; }
+
+/* Papier : fond d'atlas imprimé */
+body.groups-active[data-group-style="papier"] .leaflet-tile-pane { filter: sepia(.6) saturate(.6) brightness(1.12) contrast(.8) grayscale(.2); }
+body[data-group-style="papier"] path.group-highlight { fill-opacity: .9; stroke: rgba(60, 40, 20, .55); stroke-width: .9; }
+
+/* Pastilles seules : pas de remplissage, un point par pays */
+body.groups-active[data-group-style="pastilles"] .leaflet-tile-pane { filter: grayscale(.85) brightness(.7); }
+body[data-group-style="pastilles"] path.group-highlight { fill-opacity: 0; stroke-opacity: .55; stroke-width: 1; }
+body[data-group-style="pastilles"] path.group-highlight-near { stroke-opacity: .3; }
+
+/* Repères */
+circle.group-dot { fill: var(--gc); stroke: #fff; stroke-width: 1.8; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+circle.group-dot-near { fill-opacity: .55; stroke-dasharray: 3 2; }
+text.group-label {
+  font: 600 11px/1 var(--font-body, system-ui, sans-serif); fill: #fff; text-anchor: middle; dominant-baseline: middle;
+  stroke: rgba(0, 0, 0, .7); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; pointer-events: none;
 }
-body[data-group-style="decoupe"] path.group-highlight-near { fill-opacity: .08; stroke-width: 2; stroke-dasharray: 6 3; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
-
-/* Halo : contour lumineux, sans remplissage */
-body[data-group-style="halo"] path.group-highlight {
-  fill: none; stroke-width: 2.2;
-  filter: drop-shadow(0 0 3px var(--gc)) drop-shadow(0 0 9px var(--gc));
-}
-body[data-group-style="halo"] path.group-highlight-near { stroke-dasharray: 5 3; filter: drop-shadow(0 0 4px var(--gc)); opacity: .75; }
-
-/* Aplat : pays pleins de couleur, fond gris */
-body[data-group-style="aplat"] path.group-highlight { fill-opacity: .82; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
-body[data-group-style="aplat"] path.group-highlight-near { fill-opacity: .4; stroke-dasharray: 4 3; }
-
-/* Hachures : teinte légère + rayures blanches */
-body[data-group-style="hachures"] path.group-highlight { fill-opacity: .34; stroke-width: 1.8; }
-body[data-group-style="hachures"] path.group-highlight-near { fill-opacity: .14; stroke-dasharray: 5 3; }

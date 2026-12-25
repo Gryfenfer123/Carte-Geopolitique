@@ -24,7 +24,8 @@ import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
-import { GROUP_STYLES, applyGroupStyle, ensureHatchPattern, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
+import { GROUP_STYLES, applyGroupStyle, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
+import { LABEL_MIN_PX, SMALL_COUNTRY_PX, mainPolygon, type Marker } from "./groupMarkers";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
 export type CountryLite = {
@@ -81,6 +82,8 @@ export function initGroupsSystem(deps: {
   // superposés à gLand, recalculés à chaque zoom/déplacement).
   gGroupsLayer: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>;
   geoPath: (f: GeoJSON.GeoJSON) => string | null;
+  // Mesure à l'écran (pixels) : contour englobant et centre d'un objet géographique.
+  geoMeasure?: (f: GeoJSON.GeoJSON) => { bounds: [[number, number], [number, number]]; centroid: [number, number] };
   getFeatureByIsoA3: () => Map<string, GeoJSON.Feature>;
   openGroupDossier: (id: string, name: string, color: string) => void;
   // Cadre la carte sur des pays (à l'ouverture de la fiche d'une organisation).
@@ -731,31 +734,65 @@ export function initGroupsSystem(deps: {
   // Calque carte — porté de renderGroupHighlights()/gGroups (~8941-8957).
   // -------------------------------------------------------------------------
   function renderGroupHighlights() {
-    type Item = { id: string; color: string; near: boolean; hatch: boolean; feature: GeoJSON.Feature };
+    type Item = { id: string; iso3: string; color: string; near: boolean; feature: GeoJSON.Feature };
     const byIso = deps.getFeatureByIsoA3();
-    const hatching = document.body.dataset.groupStyle === "hachures";
+    const style = document.body.dataset.groupStyle;
     const items: Item[] = [];
     groupDocs.forEach((gr, id) => {
       if (!visibleGroups.has(id)) return;
       gr.members.forEach((iso3) => {
         const f = byIso.get(iso3);
         if (!f) return;
-        const near = (gr.status.get(iso3)?.rank ?? 0) > 0;
-        const color = gr.color || "#e8b34a";
-        items.push({ id: id + "__" + iso3, color, near, hatch: false, feature: f });
-        // Aspect « Hachures » : un second tracé par pays porte les rayures (pas pour les statuts proches).
-        if (hatching && !near) items.push({ id: id + "__" + iso3 + "__h", color, near, hatch: true, feature: f });
+        items.push({
+          id: id + "__" + iso3,
+          iso3,
+          color: gr.color || "#e8b34a",
+          near: (gr.status.get(iso3)?.rank ?? 0) > 0,
+          feature: f,
+        });
       });
     });
     setGroupsActive(items.length > 0);
-    if (hatching) ensureHatchPattern(deps.gGroupsLayer.node()?.ownerSVGElement ?? null);
+
+    // Repères (pastilles / noms) : calculés sur le plus grand morceau de chaque pays, à l'échelle actuelle.
+    const dots: Marker[] = [];
+    const labels: Marker[] = [];
+    const wantDots = style === "aplat-pastilles" || style === "pastilles";
+    if ((wantDots || style === "noms") && deps.geoMeasure) {
+      items.forEach((it) => {
+        const m = deps.geoMeasure!(mainPolygon(it.feature) as unknown as GeoJSON.GeoJSON);
+        if (!m || !isFinite(m.centroid[0]) || !isFinite(m.centroid[1])) return;
+        const size = Math.max(m.bounds[1][0] - m.bounds[0][0], m.bounds[1][1] - m.bounds[0][1]);
+        const marker: Marker = { id: it.id, x: m.centroid[0], y: m.centroid[1], color: it.color, near: it.near, name: countryInfo(it.iso3)?.name || it.iso3 };
+        if (style === "pastilles" || (wantDots && size < SMALL_COUNTRY_PX)) dots.push(marker);
+        if (style === "noms" && size >= LABEL_MIN_PX) labels.push(marker);
+      });
+    }
+
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
       .data(items, (d) => d.id)
       .join("path")
-      .attr("class", (d) => (d.hatch ? "group-hatch" : "group-highlight" + (d.near ? " group-highlight-near" : "")))
+      .attr("class", (d) => "group-highlight" + (d.near ? " group-highlight-near" : ""))
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
       .style("--gc", (d) => d.color);
+    deps.gGroupsLayer
+      .selectAll<SVGCircleElement, Marker>("circle.group-dot")
+      .data(dots, (d) => d.id)
+      .join("circle")
+      .attr("class", (d) => "group-dot" + (d.near ? " group-dot-near" : ""))
+      .attr("cx", (d) => d.x)
+      .attr("cy", (d) => d.y)
+      .attr("r", style === "pastilles" ? 7 : 5.5)
+      .style("--gc", (d) => d.color);
+    deps.gGroupsLayer
+      .selectAll<SVGTextElement, Marker>("text.group-label")
+      .data(labels, (d) => d.id)
+      .join("text")
+      .attr("class", "group-label")
+      .attr("x", (d) => d.x)
+      .attr("y", (d) => d.y)
+      .text((d) => d.name);
   }
 
   // -------------------------------------------------------------------------
