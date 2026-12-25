@@ -31,7 +31,8 @@ import {
   type DossierEntryLike,
 } from "./sanitize";
 import { loadCountryNameData, frenchCountryName, flagSvgSpan } from "./countryNames";
-import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, type LinkTarget } from "./linkIndex";
+import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
+import { buildMatcher } from "./autoLinkMatcher";
 import { openImageCropModal, readFileAsDataUrl } from "./imageCrop";
 
 // ---------------------------------------------------------------------------
@@ -1467,11 +1468,26 @@ export function initFicheDossierSystem(deps: {
   }
   function autoLinkEntryBody(html: string): string {
     if (!html) return html;
-    const entries = buildLinkIndexEntries({
-      countries: deps.getAllCountries().map((c) => ({ slug: c.slug, label: frenchCountryName(c.name) })),
-      groups: (deps.getGroups?.() ?? []).map((g) => ({ id: g.id, label: g.name })),
-    });
-    return autoLinkHtml(html, entries);
+    return autoLinkHtml(html, linkMatcher());
+  }
+  // La liste des noms est préparée une fois puis réutilisée pour tous les textes,
+  // tant que ni l'index, ni les pays, ni les groupes n'ont changé.
+  let matcherCache: ReturnType<typeof buildMatcher<ReturnType<typeof buildLinkIndexEntries>[number]>> | null = null;
+  let matcherKey: unknown[] = [];
+  function linkMatcher() {
+    const countries = deps.getAllCountries();
+    const groups = deps.getGroups?.() ?? [];
+    const key = [getLinkIndexCache(), countries, groups.map((g) => g.id + g.name).join("|")];
+    if (!matcherCache || key.some((v, i) => v !== matcherKey[i])) {
+      matcherKey = key;
+      matcherCache = buildMatcher(
+        buildLinkIndexEntries({
+          countries: countries.map((c) => ({ slug: c.slug, label: frenchCountryName(c.name) })),
+          groups: groups.map((g) => ({ id: g.id, label: g.name })),
+        })
+      );
+    }
+    return matcherCache;
   }
   // Résout un clic sur un lien auto-généré (data-link-target, JSON d'un
   // LinkTarget) ou sur l'ancienne bannière "Voir dans l'arbre
@@ -4151,15 +4167,14 @@ export function initFicheDossierSystem(deps: {
     // bidirectionnel membre d'arbre/fiche. En parallèle (pas bloquant tant
     // que ça n'a pas fini) : au pire les tout premiers rendus manquent les
     // toutes dernières entités créées ailleurs, régénéré au prochain rendu.
-    const linkIndexPromise = ensureLinkIndex(true);
-    await loadCategories(owner.categorySpace);
-    if (currentOwner !== owner) return;
-    await loadSections(owner.type, owner.id);
+    // Index déjà en mémoire : rafraîchi en arrière-plan, sans retarder l'ouverture.
+    const dejaCharge = isLinkIndexLoaded();
+    const rafraichi = ensureLinkIndex(!isLinkIndexFresh());
+    // Catégories, sous-catégories et fiches demandées en même temps (optimisation du 2026-12-25).
+    await Promise.all([loadCategories(owner.categorySpace), loadSections(owner.type, owner.id), loadEntries(owner.type, owner.id)]);
     if (currentOwner !== owner) return;
     populateCategorySelects();
-    await loadEntries(owner.type, owner.id);
-    if (currentOwner !== owner) return;
-    await linkIndexPromise;
+    if (!dejaCharge) await rafraichi;
     if (currentOwner !== owner) return;
     showDossierSummary();
   }

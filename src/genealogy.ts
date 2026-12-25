@@ -52,7 +52,7 @@ import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import type { DossierOwnerKind, DossierOwnerRef } from "./dossier";
 import { customConfirm, TRASH_ICON_SVG } from "./dossier";
-import { ensureLinkIndexLoaded, findLinkTargetForName, type LinkTarget } from "./linkIndex";
+import { ensureLinkIndexLoaded, isLinkIndexFresh, findLinkTargetForName, type LinkTarget } from "./linkIndex";
 
 // --- Types -------------------------------------------------------------
 
@@ -746,51 +746,41 @@ export function initGenealogySystem(deps: {
         // avec un membre local (ex. les parents d'un étranger lui-même
         // relié à un local). Requête isolée : si schema_v36.sql n'est pas
         // encore exécutée, on l'ignore sans casser le chargement.
-        try {
-          const { data: pinRows, error: pinErr } = await supabase
+        const marked = (column: "pinned" | "hidden") =>
+          supabase
             .from("genealogy_foreign_states")
             .select("member_id")
             .eq("owner_type", owner.type)
             .eq("owner_id", owner.id)
-            .eq("pinned", true);
-          if (!pinErr) (pinRows as { member_id: string }[] | null)?.forEach((r) => { if (!localIds.has(r.member_id)) foreignIds.add(r.member_id); });
-        } catch {
-          /* colonne pinned absente : ignoré */
-        }
+            .eq(column, true);
+        const [pins, hids] = await Promise.all([marked("pinned"), marked("hidden")]);
+        if (!pins.error) (pins.data as { member_id: string }[] | null)?.forEach((r) => { if (!localIds.has(r.member_id)) foreignIds.add(r.member_id); });
         // Membres étrangers MASQUÉS dans cet arbre (schema_v37.sql, demande
         // de Martin, 2026-10-22) : « Retirer de cet arbre » ne supprime plus
         // aucun lien, il masque seulement le membre ici.
-        try {
-          const { data: hidRows, error: hidErr } = await supabase
-            .from("genealogy_foreign_states")
-            .select("member_id")
-            .eq("owner_type", owner.type)
-            .eq("owner_id", owner.id)
-            .eq("hidden", true);
-          if (!hidErr) {
-            const hidden = new Set((hidRows as { member_id: string }[] | null)?.map((r) => r.member_id) || []);
-            hidden.forEach((id) => foreignIds.delete(id));
-            relations = relations.filter((r) => !hidden.has(r.member_a_id) && !hidden.has(r.member_b_id));
-          }
-        } catch {
-          /* colonne hidden absente : ignoré */
+        if (!hids.error) {
+          const hidden = new Set((hids.data as { member_id: string }[] | null)?.map((r) => r.member_id) || []);
+          hidden.forEach((id) => foreignIds.delete(id));
+          relations = relations.filter((r) => !hidden.has(r.member_a_id) && !hidden.has(r.member_b_id));
         }
         if (foreignIds.size) {
-          const { data: fRows } = await supabase
-            .from("genealogy_members")
-            .select(
-              "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id"
-            )
-            .in("id", Array.from(foreignIds));
+          // Fiches des membres étrangers + état "vu depuis cet arbre" (position
+          // glissée ici, case "a dirigé le pays" — voir ForeignStateRow).
+          const [{ data: fRows }, { data: fsRows }] = await Promise.all([
+            supabase
+              .from("genealogy_members")
+              .select(
+                "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id"
+              )
+              .in("id", Array.from(foreignIds)),
+            supabase
+              .from("genealogy_foreign_states")
+              .select("member_id, pos_x, pos_y, is_leader, legend_item_id")
+              .eq("owner_type", owner.type)
+              .eq("owner_id", owner.id)
+              .in("member_id", Array.from(foreignIds)),
+          ]);
           (fRows as MemberRow[] | null)?.forEach((m) => foreignMembers.set(m.id, m));
-          // État "vu depuis cet arbre" (position glissée ici + case "a
-          // dirigé le pays" propre à cet arbre) — voir ForeignStateRow.
-          const { data: fsRows } = await supabase
-            .from("genealogy_foreign_states")
-            .select("member_id, pos_x, pos_y, is_leader, legend_item_id")
-            .eq("owner_type", owner.type)
-            .eq("owner_id", owner.id)
-            .in("member_id", Array.from(foreignIds));
           (fsRows as ForeignStateRow[] | null)?.forEach((s) => foreignStates.set(s.member_id, s));
 
           // BUG signalé par Martin, 2026-10-06 : "si je fais un lien entre
@@ -1201,6 +1191,16 @@ export function initGenealogySystem(deps: {
   }
 
   // --- Rendu -----------------------------------------------------------------
+  // Pendant qu'on glisse une carte : les traits ne sont recalculés qu'une fois
+  // par image affichée (la souris envoie bien plus de positions que ça).
+  let linksFrame = 0;
+  function scheduleLinks() {
+    if (!linksFrame) linksFrame = requestAnimationFrame(() => {
+      linksFrame = 0;
+      renderLinks();
+    });
+  }
+
   function renderAll() {
     renderNodes();
     renderLinks();
@@ -1294,7 +1294,7 @@ export function initGenealogySystem(deps: {
         card.style.boxShadow = "";
       }
       const photoHtml = m.photo_url
-        ? '<img src="' + escapeHtml(m.photo_url) + '" alt="">'
+        ? '<img src="' + escapeHtml(m.photo_url) + '" alt="" loading="lazy" decoding="async">'
         : '<span class="gen-card-initials">' + escapeHtml(initials(m.name)) + "</span>";
       const foreignBadge = isForeign
         ? '<span class="gen-card-flag" title="Membre d\'un autre arbre">&#127757; ' + escapeHtml(foreignOwnerLabel(m)) + "</span>"
@@ -1460,7 +1460,7 @@ export function initGenealogySystem(deps: {
       card.style.left = nx + "px";
       card.style.top = ny + "px";
       displayPos.set(member.id, { x: nx, y: ny });
-      renderLinks();
+      scheduleLinks();
     }
     async function onEnd() {
       document.removeEventListener("mousemove", onMove);
@@ -2704,7 +2704,7 @@ export function initGenealogySystem(deps: {
     // dossier.ts/openDossierForOwner) — pour que le rattachement
     // bidirectionnel membre ↔ fiche tienne compte des sections/entrées
     // créées ailleurs depuis la dernière ouverture d'un arbre.
-    void ensureLinkIndexLoaded(supabase, true);
+    void ensureLinkIndexLoaded(supabase, !isLinkIndexFresh());
     await loadData(owner);
   }
 

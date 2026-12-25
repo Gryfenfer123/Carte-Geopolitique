@@ -78,3 +78,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Sauvegarde d'avant le chantier : branche GitHub `avant-design` (le dépôt refuse les tags depuis l'environnement de travail).
 - Dossiers : les 6 teintes de bandeau de catégorie (`CATEGORY_BANNER_PALETTE` dans `dossier.ts`) deviennent des jetons du thème ; le choix par identifiant (donc « même catégorie = même couleur ») est conservé. Seule retouche de `dossier.ts` par le chantier design.
 - Arbres : le plan de travail reste bleu sombre en Jour comme en Nuit (les couleurs de légende sont des données choisies pour un fond sombre).
+
+- 2026-12-25 (optimisation) — `leaflet.vectorgrid` retiré (inutilisé). Toute liste qui peut dépasser 1 000 lignes se lit avec `fetchAll.ts`. Au glisser de la carte, on ne recalcule pas les tracés (seulement au zoom).

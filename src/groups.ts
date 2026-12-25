@@ -18,6 +18,7 @@
 // réutilisant intégralement src/dossier.ts (bouton "Dossier" sur sa ligne).
 // ---------------------------------------------------------------------------
 
+import { fetchAll } from "./fetchAll";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
@@ -202,7 +203,7 @@ export function initGroupsSystem(deps: {
   async function loadGroups() {
     const [{ data: groupRows }, { data: memberRows }] = await Promise.all([
       supabase.from("groups").select("id, name, color, category_id, created_by"),
-      supabase.from("group_members").select("group_id, country_id"),
+      fetchAll<{ group_id: string; country_id: string }>((a, b) => supabase.from("group_members").select("group_id, country_id").order("group_id").order("country_id").range(a, b)),
     ]);
     groupDocs.clear();
     (groupRows || []).forEach((row) => {

@@ -29,13 +29,25 @@ const FLAG_OVERRIDE_ISO2: Record<string, string> = {
   australia: "AU",
 };
 
+let namesReady: Promise<void> | null = null;
+
+// Noms seuls (5 Ko) : ce dont la carte a besoin pour s'afficher.
+export function loadCountryNames(): Promise<void> {
+  namesReady ??= fetch(import.meta.env.BASE_URL + "data/raw/FR_NAMES.json")
+    .then((r) => r.json())
+    .then((names) => {
+      frNames = names;
+    });
+  return namesReady;
+}
+
+// Noms + drapeaux (1,3 Mo) : les drapeaux arrivent sans retarder la carte.
 export function loadCountryNameData(): Promise<void> {
   if (ready) return ready;
   ready = Promise.all([
-    fetch(import.meta.env.BASE_URL + "data/raw/FR_NAMES.json").then((r) => r.json()),
+    loadCountryNames(),
     fetch(import.meta.env.BASE_URL + "data/raw/FLAG_SVG_ISO2.json").then((r) => r.json()),
-  ]).then(([names, flags]) => {
-    frNames = names;
+  ]).then(([, flags]) => {
     flagSvgIso2 = flags;
   });
   return ready;

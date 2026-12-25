@@ -29,6 +29,8 @@
 // partagent le même nom), la première trouvée gagne.
 // ---------------------------------------------------------------------------
 
+import { fetchAll } from "./fetchAll";
+import { findMatches, type Matcher } from "./autoLinkMatcher";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind } from "./dossier";
 
@@ -48,22 +50,26 @@ type MemberRow = { id: string; owner_type: string; owner_id: string; name: strin
 type RawCache = { sections: SectionRow[]; entries: TextEntryRow[]; members: MemberRow[] };
 let cache: RawCache | null = null;
 let loading: Promise<RawCache> | null = null;
+let loadedAt = 0;
+/** L'index a-t-il été lu il y a moins d'une minute ? (évite de tout relire à chaque dossier ouvert) */
+export function isLinkIndexFresh(): boolean {
+  return cache !== null && Date.now() - loadedAt < 60_000;
+}
 
 export async function ensureLinkIndexLoaded(supabase: SupabaseClient, force = false): Promise<RawCache> {
   if (cache && !force) return cache;
   if (loading) return loading;
   loading = (async () => {
     const [secRes, entRes, memRes] = await Promise.all([
-      supabase.from("dossier_sections").select("id, owner_type, owner_id, category_id, title"),
-      supabase.from("dossier_entries").select("id, owner_type, owner_id, category_id, title").eq("type", "text"),
-      supabase.from("genealogy_members").select("id, owner_type, owner_id, name"),
+      fetchAll<SectionRow>((a, b) => supabase.from("dossier_sections").select("id, owner_type, owner_id, category_id, title").order("id").range(a, b)),
+      fetchAll<TextEntryRow>((a, b) => supabase.from("dossier_entries").select("id, owner_type, owner_id, category_id, title").eq("type", "text").order("id").range(a, b)),
+      fetchAll<MemberRow>((a, b) => supabase.from("genealogy_members").select("id, owner_type, owner_id, name").order("id").range(a, b)),
     ]);
-    const next: RawCache = {
-      sections: (secRes.data || []) as SectionRow[],
-      entries: (entRes.data || []) as TextEntryRow[],
-      members: (memRes.data || []) as MemberRow[],
-    };
+    // Lecture échouée : on garde l'ancienne liste plutôt qu'une liste tronquée.
+    if (cache && (secRes.error || entRes.error || memRes.error)) return cache;
+    const next: RawCache = { sections: secRes.data, entries: entRes.data, members: memRes.data };
     cache = next;
+    loadedAt = Date.now();
     return next;
   })();
   try {
@@ -138,18 +144,8 @@ export function findLinkTargetForName(name: string, wantKinds: LinkTarget["kind"
 // Auto-lien de texte — "première mention seulement" (façon Wikipédia) :
 // `alreadyLinked` est local à CHAQUE appel (donc à chaque entrée de texte
 // rendue séparément), jamais partagé entre deux entrées différentes.
-export function autoLinkHtml(html: string, entries: LinkIndexEntry[]): string {
-  if (!html) return html;
-  const seen = new Map<string, LinkIndexEntry>();
-  entries.forEach((e) => {
-    const key = e.label.trim().toLowerCase();
-    if (key.length >= 3 && !seen.has(key)) seen.set(key, e);
-  });
-  const sorted = Array.from(seen.values()).sort((a, b) => b.label.length - a.label.length);
-  if (!sorted.length) return html;
-  const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp("\\b(" + sorted.map((e) => escRe(e.label)).join("|") + ")\\b", "gi");
-  const byLower = new Map(sorted.map((e) => [e.label.toLowerCase(), e]));
+export function autoLinkHtml(html: string, matcher: Matcher<LinkIndexEntry>): string {
+  if (!html || !matcher.byFirst.size) return html;
   const template = document.createElement("template");
   template.innerHTML = html;
   const frag = template.content;
@@ -163,26 +159,24 @@ export function autoLinkHtml(html: string, entries: LinkIndexEntry[]): string {
       }
       if (child.nodeType !== Node.TEXT_NODE) return;
       const text = child.textContent || "";
-      pattern.lastIndex = 0;
-      if (!pattern.test(text)) return;
-      pattern.lastIndex = 0;
+      const matches = findMatches(matcher, text);
+      if (!matches.length) return;
       const out = document.createDocumentFragment();
       let last = 0;
-      let m: RegExpExecArray | null;
-      while ((m = pattern.exec(text))) {
-        const key = m[0].toLowerCase();
+      for (const m of matches) {
+        const found = text.slice(m.index, m.index + m.length);
+        const key = found.toLowerCase();
         if (m.index > last) out.appendChild(document.createTextNode(text.slice(last, m.index)));
         if (alreadyLinked.has(key)) {
-          out.appendChild(document.createTextNode(m[0]));
+          out.appendChild(document.createTextNode(found));
         } else {
-          const info = byLower.get(key)!;
           const a = document.createElement("a");
-          a.dataset.linkTarget = JSON.stringify(info.target);
-          a.textContent = m[0];
+          a.dataset.linkTarget = JSON.stringify(m.item.target);
+          a.textContent = found;
           out.appendChild(a);
           alreadyLinked.add(key);
         }
-        last = m.index + m[0].length;
+        last = m.index + m.length;
       }
       if (last < text.length) out.appendChild(document.createTextNode(text.slice(last)));
       child.replaceWith(out);

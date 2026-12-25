@@ -7,4 +7,13 @@ import { defineConfig } from "vite";
 // 404 sur le JS/CSS observée après le premier déploiement.
 export default defineConfig({
   base: "/Carte-Geopolitique/",
+  // Bibliothèques dans un fichier à part : après une mise à jour du site, le
+  // navigateur ne retélécharge que le code de l'atlas, pas les bibliothèques.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: { groups: [{ name: "bibliotheques", test: /node_modules[\\/](d3|leaflet|@supabase|topojson)/ }] },
+      },
+    },
+  },
 });

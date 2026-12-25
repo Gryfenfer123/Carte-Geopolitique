@@ -17,6 +17,7 @@ pas dessus, **chaque conversation a UN chantier** et ne touche qu'à ce qui lui 
 | `indicateurs` | Indicateurs chiffrés | `indicators.ts`, `public/data/raw/OWID_*.json` | `supabase/indicateurs/indicateurs_vN.sql` (**indicateurs_v1**) | à créer |
 | `design` | **Identité visuelle de tout le site** (direction artistique « Poste de l'Atlas », thème Jour/Nuit), menu de navigation à gauche, petite carte « timbre » au clic sur un pays, habillage de chaque écran (dossiers, frises, arbres, panneaux) | `src/design/` (jetons, polices, composants, menu) ; habillage des autres feuilles de style **par les variables communes** (voir `DESIGN.md`) | aucune (pas de base de données) | [`chantiers/design.md`](chantiers/design.md) |
 | `listes` | Listes de personnes avec photos alignées (présidents, dirigeants…), même principe que les arbres sans l'arbre | nouveaux modules `liste*.ts` (+ `liste.css`) | `supabase/listes/listes_vN.sql` (**listes_v1**, après accord de Martin) | [`chantiers/listes.md`](chantiers/listes.md) |
+| `optimisation` | Vitesse, fluidité, poids du site, lourdeur du code. **Transversal** : retouches ciblées dans les fichiers des autres chantiers, sans changer l'apparence | `fetchAll.ts`, `autoLinkMatcher.ts`, `vite.config.ts` | aucune pour l'instant | [`chantiers/optimisation.md`](chantiers/optimisation.md) |
 
 Fichiers **partagés** (tout le monde peut avoir à y brancher une ligne, jamais plus) : `main.ts`,
 `style.css`, `supabase.ts`, `index.html`. Pour une nouvelle fonctionnalité : un **nouveau fichier**

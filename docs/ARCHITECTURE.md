@@ -78,6 +78,8 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `friseSubPreview.ts` | Frises : aperçu d'une sous-frise au survol (lecture seule, cache 60 s) | 90 |
 | `historicalMap.ts` / `historiqueModel.ts` / `historiqueData.ts` / `historique.css` | Carte historique année par année (données Cliopatria) : interface Leaflet plein écran (curseur, lecture, zones, fiche d'un territoire, étiquettes) / logique pure (années, groupes, couleurs, décodage des tracés) / chargement à la demande des morceaux de tracés et des noms français (`noms_fr.json`, voir `construire_noms_fr.py`). Données : `public/data/historique/` (≈ 22 Mo, contours calés sur la côte et dates ajustées), préparées par `scripts/historique/` | 395 / 178 / 64 / 48 |
 | `dbGuard.ts` / `dbGuardModel.ts` | **Garde-fou des échanges avec la base** (audit 2026-10-30) : branché dans `supabase.ts` comme `fetch` du client, il observe TOUTES les requêtes ; erreur, réseau coupé ou « 0 ligne touchée » (règle de sécurité qui refuse sans erreur) → message rouge en bas de l'écran. Logique pure testée : `npm run test:dbguard` | 110 / 70 |
+| `fetchAll.ts` | Lecture complète d'une table par pages (Supabase coupe à 1 000 lignes sans prévenir) — **à utiliser pour toute liste qui peut grandir** | 33 |
+| `autoLinkMatcher.ts` | Repérage des noms à transformer en liens (logique pure) | 67 |
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
 | `compareExport.ts` | Comparateur de pays, export PNG de la carte, export JSON complet | 466 |
@@ -131,9 +133,8 @@ solidité, par ordre d'importance.
    À découper par fonctionnalité, **sans changer le comportement**, un morceau à la fois.
 4. **Règles d'accès non vérifiables depuis le dépôt** (voir `BASE_DE_DONNEES.md`).
 5. **Pas de linter ni de formateur** : le style varie d'un fichier à l'autre.
-6. **Un seul fichier JavaScript de ≈ 985 Ko** (≈ 285 Ko compressé) : acceptable aujourd'hui,
-   à surveiller. Un avertissement de Vite signale que l'import dynamique de D3 est sans effet
-   (D3 est aussi importé statiquement ailleurs).
+6. **Poids du JavaScript** (2026-12-25) : ≈ 420 Ko pour le site + 455 Ko de bibliothèques, en deux fichiers ;
+   toutes les fonctionnalités sont encore chargées à l'ouverture. Voir `chantiers/optimisation.md`.
 7. **Fermeture des panneaux latéraux** : `closeOtherSidePanels()` masque les autres panneaux
    sans appeler leur propre logique de fermeture ; une sauvegarde en attente dans la fiche
    pays pourrait ne pas être enregistrée si on ouvre un autre panneau (limite signalée dans

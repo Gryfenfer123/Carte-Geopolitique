@@ -12,7 +12,7 @@ import { initIndicatorsSystem, type SovFeatureLike } from "./indicators";
 import { initLinksSystem, type LinkEntityKind } from "./links";
 import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
-import { frenchCountryName, loadCountryNameData } from "./countryNames";
+import { frenchCountryName, loadCountryNames } from "./countryNames";
 import { initPoiSystem } from "./poi";
 import { initCompareSystem, exportWorldAsPng } from "./compareExport";
 import { initGenealogySystem } from "./genealogy";
@@ -688,11 +688,17 @@ function countryPropsToRef(props: CountryProps, iso2: string | null): CountryRef
   };
 }
 
+let refsPays: CountryRef[] = [];
+let refsPaysSource: unknown = null;
 function getAllCountryRefs(): CountryRef[] {
-  return sovFeatures.map((f) => {
-    const p = f.properties as CountryProps & { ISO_A2?: string };
-    return countryPropsToRef(p, (p.ISO_A2 as string) || null);
-  });
+  if (refsPaysSource !== sovFeatures) {
+    refsPaysSource = sovFeatures;
+    refsPays = sovFeatures.map((f) => {
+      const p = f.properties as CountryProps & { ISO_A2?: string };
+      return countryPropsToRef(p, (p.ISO_A2 as string) || null);
+    });
+  }
+  return refsPays;
 }
 
 // deps est un objet mutable : renderFicheIndicator/renderFicheGroups/
@@ -956,7 +962,10 @@ function redrawBorders() {
 // (même logique que l'exemple classique Leaflet + D3 : le SVG est réancré à
 // chaque `moveend`/`zoom` sur l'origine du pane pour éviter les décalages
 // d'arrondi à fort zoom).
-function resetOverlay() {
+// Deux niveaux (optimisation du 2026-12-25) : pendant un simple glissement de la
+// carte, les coordonnées des tracés ne changent pas, il suffit de replacer le
+// calque SVG. Tout n'est recalculé qu'au changement de zoom (ou de repère).
+function placerOverlay() {
   const bounds = map.getBounds();
   const topLeft = map.latLngToLayerPoint(bounds.getNorthWest());
   const bottomRight = map.latLngToLayerPoint(bounds.getSouthEast());
@@ -967,6 +976,10 @@ function resetOverlay() {
     .style("left", topLeft.x - pad + "px")
     .style("top", topLeft.y - pad + "px");
   overlayG.attr("transform", `translate(${-(topLeft.x - pad)},${-(topLeft.y - pad)})`);
+}
+
+function resetOverlay() {
+  placerOverlay();
   redrawBorders();
   redrawInfraLayers();
   groupsRedraw?.();
@@ -976,7 +989,8 @@ function resetOverlay() {
   redrawSubdivisions();
 }
 
-map.on("zoom viewreset move", resetOverlay);
+map.on("move", placerOverlay);
+map.on("zoom viewreset", resetOverlay);
 
 // Chargé en parallèle avec les frontières : les libellés de pays (dessinés
 // dès le premier resetOverlay() ci-dessous) ont besoin de FR_NAMES.json
@@ -1024,7 +1038,7 @@ Promise.all([
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   }),
-  loadCountryNameData(),
+  loadCountryNames(),
 ])
   .then(([sovTopo]) => {
     const geo = topojson.feature(
@@ -1532,128 +1546,141 @@ function disputedTerritoryName(props: Record<string, unknown>): string {
   return frenchCountryName((props.NAME as string) || "");
 }
 
+const calqueVisible = (g: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>) =>
+  g.node()!.style.display !== "none";
+
 function redrawInfraLayers() {
   // --- Territoires contestés ---------------------------------------------
-  gDisputed
-    .selectAll<SVGPathElement, GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>>("path")
-    .data(dispFeatures)
-    .join("path")
-    .attr("class", "disputed-outline")
-    .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
-    .on("mousemove", (event, d) => showEntityTip(event, disputedTerritoryName(d.properties)))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      const p = d.properties;
-      showInfraEntity("Territoire contesté", disputedTerritoryName(p), [
-        ["Statut", translateDisputedNote((p.NOTE_BRK as string) || "")],
-      ]);
-    });
+  if (calqueVisible(gDisputed)) {
+    gDisputed
+      .selectAll<SVGPathElement, GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>>("path")
+      .data(dispFeatures)
+      .join("path")
+      .attr("class", "disputed-outline")
+      .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
+      .on("mousemove", (event, d) => showEntityTip(event, disputedTerritoryName(d.properties)))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        const p = d.properties;
+        showInfraEntity("Territoire contesté", disputedTerritoryName(p), [
+          ["Statut", translateDisputedNote((p.NOTE_BRK as string) || "")],
+        ]);
+      });
+  }
 
   // --- Pipelines -----------------------------------------------------------
-  gPipelines
-    .selectAll<SVGPathElement, PipelineEntry>("path")
-    .data(pipelines)
-    .join("path")
-    .attr("class", (d) => "pipeline pipeline-" + d.kind)
-    .attr("d", (d) => pipelineLine(d.points));
+  if (calqueVisible(gPipelines)) {
+    gPipelines
+      .selectAll<SVGPathElement, PipelineEntry>("path")
+      .data(pipelines)
+      .join("path")
+      .attr("class", (d) => "pipeline pipeline-" + d.kind)
+      .attr("d", (d) => pipelineLine(d.points));
 
-  gPipelinesHit
-    .selectAll<SVGPathElement, PipelineEntry>("path")
-    .data(pipelines)
-    .join("path")
-    .attr("class", "pipeline-hit")
-    .attr("data-slug", pipelineSlug)
-    .attr("d", (d) => pipelineLine(d.points))
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]]);
-    });
+    gPipelinesHit
+      .selectAll<SVGPathElement, PipelineEntry>("path")
+      .data(pipelines)
+      .join("path")
+      .attr("class", "pipeline-hit")
+      .attr("data-slug", pipelineSlug)
+      .attr("d", (d) => pipelineLine(d.points))
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]]);
+      });
+  }
 
   // --- Câbles sous-marins ----------------------------------------------------
-  gCables
-    .selectAll<SVGPathElement, { cable: CableEntry; points: [number, number][] }>("path")
-    .data(cableRenderItems)
-    .join("path")
-    .attr("class", "cable")
-    .attr("d", (d) => pipelineLine(d.points));
+  if (calqueVisible(gCables)) {
+    gCables
+      .selectAll<SVGPathElement, { cable: CableEntry; points: [number, number][] }>("path")
+      .data(cableRenderItems)
+      .join("path")
+      .attr("class", "cable")
+      .attr("d", (d) => pipelineLine(d.points));
 
-  gCablesHit
-    .selectAll<SVGPathElement, { cable: CableEntry; points: [number, number][] }>("path")
-    .data(cableRenderItems)
-    .join("path")
-    .attr("class", "cable-hit")
-    .attr("data-slug", (d) => cableSlug(d.cable))
-    .attr("d", (d) => pipelineLine(d.points))
-    .on("mousemove", (event, d) => showEntityTip(event, d.cable.name))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity("Câble sous-marin", d.cable.name, [
-        ["Propriétaire", d.cable.owner],
-        ["Note", d.cable.note],
-      ]);
-    });
+    gCablesHit
+      .selectAll<SVGPathElement, { cable: CableEntry; points: [number, number][] }>("path")
+      .data(cableRenderItems)
+      .join("path")
+      .attr("class", "cable-hit")
+      .attr("data-slug", (d) => cableSlug(d.cable))
+      .attr("d", (d) => pipelineLine(d.points))
+      .on("mousemove", (event, d) => showEntityTip(event, d.cable.name))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Câble sous-marin", d.cable.name, [
+          ["Propriétaire", d.cable.owner],
+          ["Note", d.cable.note],
+        ]);
+      });
+  }
 
   // --- Fleuves ---------------------------------------------------------------
-  gRivers
-    .selectAll<SVGPathElement, RiverEntry>("path")
-    .data(rivers)
-    .join("path")
-    .attr("class", "river")
-    .style("stroke-width", (d) => riverWidth(d.scalerank) + "px")
-    .attr("d", (d) => pipelineLine(d.points));
+  if (calqueVisible(gRivers)) {
+    gRivers
+      .selectAll<SVGPathElement, RiverEntry>("path")
+      .data(rivers)
+      .join("path")
+      .attr("class", "river")
+      .style("stroke-width", (d) => riverWidth(d.scalerank) + "px")
+      .attr("d", (d) => pipelineLine(d.points));
 
-  gRiversHit
-    .selectAll<SVGPathElement, RiverEntry>("path")
-    .data(rivers)
-    .join("path")
-    .attr("class", "river-hit")
-    .attr("data-slug", riverSlug)
-    .attr("d", (d) => pipelineLine(d.points))
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip);
+    gRiversHit
+      .selectAll<SVGPathElement, RiverEntry>("path")
+      .data(rivers)
+      .join("path")
+      .attr("class", "river-hit")
+      .attr("data-slug", riverSlug)
+      .attr("d", (d) => pipelineLine(d.points))
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip);
 
-  // --- Lacs (fusionnés dans la même entrée de légende que les fleuves) -----
-  gLakes
-    .selectAll<SVGPathElement, LakeEntry>("path")
-    .data(lakes)
-    .join("path")
-    .attr("class", "lake")
-    .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip);
+    // --- Lacs (fusionnés dans la même entrée de légende que les fleuves) -----
+    gLakes
+      .selectAll<SVGPathElement, LakeEntry>("path")
+      .data(lakes)
+      .join("path")
+      .attr("class", "lake")
+      .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip);
+  }
 
   // --- Bases militaires --------------------------------------------------
-  gBases
-    .selectAll<SVGPathElement, BaseEntry>("path.military-base")
-    .data(bases)
-    .join("path")
-    .attr("class", "military-base")
-    .attr("data-slug", baseSlug)
-    .attr("d", baseSymbol)
-    .attr("transform", (d) => {
-      const c = projectLonLat([d.lon, d.lat]);
-      return "translate(" + c[0] + "," + c[1] + ")";
-    })
-    .on("mousemove", (event, d) =>
-      showEntityTip(event, d.name)
-    )
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity("Base militaire étrangère", d.name, [
-        ["Puissance", d.power],
-        ["Type", baseTypeFr[d.type] || d.type],
-        ["Note", d.note],
-      ]);
-    });
+  if (calqueVisible(gBases)) {
+    gBases
+      .selectAll<SVGPathElement, BaseEntry>("path.military-base")
+      .data(bases)
+      .join("path")
+      .attr("class", "military-base")
+      .attr("data-slug", baseSlug)
+      .attr("d", baseSymbol)
+      .attr("transform", (d) => {
+        const c = projectLonLat([d.lon, d.lat]);
+        return "translate(" + c[0] + "," + c[1] + ")";
+      })
+      .on("mousemove", (event, d) =>
+        showEntityTip(event, d.name)
+      )
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Base militaire étrangère", d.name, [
+          ["Puissance", d.power],
+          ["Type", baseTypeFr[d.type] || d.type],
+          ["Note", d.note],
+        ]);
+      });
+  }
 
   // --- Zones naturelles (point 5, 2026-10-03 ; refonte 2026-10-16) --------
   // Fini le symbole triangle de taille fixe : chaque entité est maintenant
@@ -1662,105 +1689,113 @@ function redrawInfraLayers() {
   // change donc d'échelle avec le zoom au lieu de rester un pictogramme
   // minuscule. Repli sur un petit disque (naturalFallbackSymbol) si une
   // entrée n'a pas de `geometry` (donnée non régénérée).
-  gNatural
-    .selectAll<SVGPathElement, NaturalFeatureEntry>("path.natural-feature")
-    .data(naturalFeatures)
-    .join("path")
-    .attr("class", "natural-feature")
-    .attr("data-slug", naturalSlug)
-    .attr("d", (d) =>
-      d.geometry ? geoPath(d.geometry as unknown as GeoJSON.GeoJSON) : naturalFallbackSymbol()
-    )
-    .attr("transform", (d) => (d.geometry ? null : "translate(" + projectLonLat([d.lon, d.lat]).join(",") + ")"))
-    .attr("fill", (d) => NATURAL_TYPE_COLOR[d.type])
-    .attr("fill-opacity", (d) => (d.geometry ? 0.3 : 1))
-    .attr("stroke", (d) => (d.geometry ? NATURAL_TYPE_COLOR[d.type] : "none"))
-    .attr("stroke-width", (d) => (d.geometry ? 1.3 : 0))
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity("Zone naturelle", d.name, [
-        ["Type", NATURAL_TYPE_FR[d.type]],
-        ["Note", d.note],
-      ]);
-    });
+  if (calqueVisible(gNatural)) {
+    gNatural
+      .selectAll<SVGPathElement, NaturalFeatureEntry>("path.natural-feature")
+      .data(naturalFeatures)
+      .join("path")
+      .attr("class", "natural-feature")
+      .attr("data-slug", naturalSlug)
+      .attr("d", (d) =>
+        d.geometry ? geoPath(d.geometry as unknown as GeoJSON.GeoJSON) : naturalFallbackSymbol()
+      )
+      .attr("transform", (d) => (d.geometry ? null : "translate(" + projectLonLat([d.lon, d.lat]).join(",") + ")"))
+      .attr("fill", (d) => NATURAL_TYPE_COLOR[d.type])
+      .attr("fill-opacity", (d) => (d.geometry ? 0.3 : 1))
+      .attr("stroke", (d) => (d.geometry ? NATURAL_TYPE_COLOR[d.type] : "none"))
+      .attr("stroke-width", (d) => (d.geometry ? 1.3 : 0))
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Zone naturelle", d.name, [
+          ["Type", NATURAL_TYPE_FR[d.type]],
+          ["Note", d.note],
+        ]);
+      });
+  }
 
   // --- Ports -----------------------------------------------------------------
-  gPorts
-    .selectAll<SVGCircleElement, PortEntry>("circle")
-    .data(ports)
-    .join("circle")
-    .attr("class", "port")
-    .attr("data-slug", portSlug)
-    .attr("r", (d) => portRadius(d.teu))
-    .attr("cx", (d) => projectLonLat([d.lon, d.lat])[0])
-    .attr("cy", (d) => projectLonLat([d.lon, d.lat])[1])
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      const rank = ports.indexOf(d) + 1;
-      showInfraEntity("Port", d.name, [
-        ["Pays", d.country],
-        ["Rang mondial (conteneurs)", rank === 1 ? "1er" : rank + "e"],
-      ]);
-    });
+  if (calqueVisible(gPorts)) {
+    gPorts
+      .selectAll<SVGCircleElement, PortEntry>("circle")
+      .data(ports)
+      .join("circle")
+      .attr("class", "port")
+      .attr("data-slug", portSlug)
+      .attr("r", (d) => portRadius(d.teu))
+      .attr("cx", (d) => projectLonLat([d.lon, d.lat])[0])
+      .attr("cy", (d) => projectLonLat([d.lon, d.lat])[1])
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        const rank = ports.indexOf(d) + 1;
+        showInfraEntity("Port", d.name, [
+          ["Pays", d.country],
+          ["Rang mondial (conteneurs)", rank === 1 ? "1er" : rank + "e"],
+        ]);
+      });
+  }
 
   // --- Détroits ----------------------------------------------------------
-  const side = STRAIT_BASE;
-  const shapeD = bowtiePathD(side / 2);
-  gStraits
-    .selectAll<SVGPathElement, StraitEntry>("path")
-    .data(straits)
-    .join("path")
-    .attr("class", "strait")
-    .attr("data-slug", straitSlug)
-    .attr("d", shapeD)
-    .attr("transform", (d) => {
-      const c = projectLonLat([d.lon, d.lat]);
-      return "translate(" + c[0] + "," + c[1] + ")";
-    })
-    .on("mousemove", (event, d) => showEntityTip(event, d.name))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity("Détroit", d.name, [["Note", d.note]]);
-    });
+  if (calqueVisible(gStraits)) {
+    const side = STRAIT_BASE;
+    const shapeD = bowtiePathD(side / 2);
+    gStraits
+      .selectAll<SVGPathElement, StraitEntry>("path")
+      .data(straits)
+      .join("path")
+      .attr("class", "strait")
+      .attr("data-slug", straitSlug)
+      .attr("d", shapeD)
+      .attr("transform", (d) => {
+        const c = projectLonLat([d.lon, d.lat]);
+        return "translate(" + c[0] + "," + c[1] + ")";
+      })
+      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Détroit", d.name, [["Note", d.note]]);
+      });
+  }
 
   // --- Capitales -----------------------------------------------------------
-  const showLabels = map.getZoom() >= CITY_LABEL_MIN_ZOOM;
-  const cityG = gCities
-    .selectAll<SVGGElement, CityEntry>("g.city")
-    .data(cities)
-    .join((enter) => {
-      const g = enter.append("g").attr("class", "city").attr("data-slug", capitalSlug);
-      g.append("circle").attr("class", "city-dot").attr("r", 2);
-      g.append("text")
-        .attr("class", "city-label")
-        .attr("x", 5)
-        .attr("y", 3.5)
-        .text((d) => d.n);
-      return g;
+  if (calqueVisible(gCities)) {
+    const showLabels = map.getZoom() >= CITY_LABEL_MIN_ZOOM;
+    const cityG = gCities
+      .selectAll<SVGGElement, CityEntry>("g.city")
+      .data(cities)
+      .join((enter) => {
+        const g = enter.append("g").attr("class", "city").attr("data-slug", capitalSlug);
+        g.append("circle").attr("class", "city-dot").attr("r", 2);
+        g.append("text")
+          .attr("class", "city-label")
+          .attr("x", 5)
+          .attr("y", 3.5)
+          .text((d) => d.n);
+        return g;
+      });
+    cityG.attr("transform", (d) => {
+      const c = projectLonLat([d.lon, d.lat]);
+      return "translate(" + c[0] + "," + c[1] + ")";
     });
-  cityG.attr("transform", (d) => {
-    const c = projectLonLat([d.lon, d.lat]);
-    return "translate(" + c[0] + "," + c[1] + ")";
-  });
-  const labelSel = cityG.select(".city-label");
-  if (showLabels) labelSel.style("display", null);
-  else labelSel.style("display", "none");
-  cityG
-    .on("mousemove", (event, d) => showEntityTip(event, d.n))
-    .on("mouseleave", hideEntityTip)
-    .on("click", (event, d) => {
-      if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
-      event.stopPropagation();
-      showInfraEntity("Capitale", d.n, d.note ? [["Note", d.note]] : []);
-    });
+    const labelSel = cityG.select(".city-label");
+    if (showLabels) labelSel.style("display", null);
+    else labelSel.style("display", "none");
+    cityG
+      .on("mousemove", (event, d) => showEntityTip(event, d.n))
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Capitale", d.n, d.note ? [["Note", d.note]] : []);
+      });
+  }
 }
 
 Promise.all([
@@ -1827,45 +1862,47 @@ document.getElementById("toggle-disputed")!.addEventListener("change", (e) => {
   const show = (e.target as HTMLInputElement).checked;
   disputedShown = show;
   setLayerVisible(gDisputed, show);
+  redrawInfraLayers();
   redrawBorders();
 });
 document.getElementById("toggle-cities")!.addEventListener("change", (e) => {
   setLayerVisible(gCities, (e.target as HTMLInputElement).checked);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-ports")!.addEventListener("change", (e) => {
   setLayerVisible(gPorts, (e.target as HTMLInputElement).checked);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-straits")!.addEventListener("change", (e) => {
   setLayerVisible(gStraits, (e.target as HTMLInputElement).checked);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-pipelines")!.addEventListener("change", (e) => {
   const show = (e.target as HTMLInputElement).checked;
   setLayerVisible(gPipelines, show);
   setLayerVisible(gPipelinesHit, show);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-bases")!.addEventListener("change", (e) => {
   setLayerVisible(gBases, (e.target as HTMLInputElement).checked);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-natural")!.addEventListener("change", (e) => {
   setLayerVisible(gNatural, (e.target as HTMLInputElement).checked);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-cables")!.addEventListener("change", (e) => {
   const show = (e.target as HTMLInputElement).checked;
   setLayerVisible(gCables, show);
   setLayerVisible(gCablesHit, show);
+  redrawInfraLayers();
 });
 document.getElementById("toggle-rivers-lakes")!.addEventListener("change", (e) => {
   const show = (e.target as HTMLInputElement).checked;
   setLayerVisible(gRivers, show);
   setLayerVisible(gRiversHit, show);
   setLayerVisible(gLakes, show);
-});
-
-// Recalcule le seuil d'affichage des libellés de capitales à chaque
-// changement de niveau de zoom Leaflet (équivalent du seuil `LABEL_MIN_K`
-// de l'artifact, piloté ici par `map.getZoom()` — voir CITY_LABEL_MIN_ZOOM).
-map.on("zoomend", () => {
-  if (cities.length) redrawInfraLayers();
+  redrawInfraLayers();
 });
 
 // ---------------------------------------------------------------------------

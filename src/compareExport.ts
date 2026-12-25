@@ -22,6 +22,7 @@
 //    internes (privés) des autres modules.
 // ---------------------------------------------------------------------------
 
+import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { normalizeSearch } from "./search";
 
@@ -382,8 +383,7 @@ export async function exportWorldAsPng(opts: {
   showBanner: (text: string) => void;
 }) {
   try {
-    const d3 = await import("d3");
-    const W = 2800;
+        const W = 2800;
     const mapH = 1450;
     const legendH = 0;
     const canvas = document.createElement("canvas");

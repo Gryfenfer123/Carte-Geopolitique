@@ -24,6 +24,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind, MiniDossierKind } from "./dossier";
 import { LINK_CATEGORY_META } from "./indicators";
+import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexLoaded } from "./linkIndex";
 
 export function normalizeSearch(s: string): string {
@@ -233,19 +234,29 @@ export function initSearchSystem(deps: {
     if (dossierIndexLoading) return dossierIndexLoading;
     dossierIndexLoading = (async () => {
       const [entriesRes, sectionsRes, categoriesRes, linksRes] = await Promise.all([
-        supabase
-          .from("dossier_entries")
-          .select(
-            "id, owner_type, owner_id, type, title, body_html, caption, link_label, link_url, hemicycle_data, category_id, section_id, tags, favorite, status, sources"
-          )
-          .in("type", ["text", "photo", "link", "hemicycle"]),
-        supabase.from("dossier_sections").select("id, owner_type, owner_id, category_id, parent_section_id, title"),
+        fetchAll<DossierEntryRow>((a, b) =>
+          supabase
+            .from("dossier_entries")
+            .select(
+              "id, owner_type, owner_id, type, title, body_html, caption, link_label, link_url, hemicycle_data, category_id, section_id, tags, favorite, status, sources"
+            )
+            .in("type", ["text", "photo", "link", "hemicycle"])
+            .order("id")
+            .range(a, b)
+        ),
+        fetchAll<DossierSectionRow>((a, b) =>
+          supabase.from("dossier_sections").select("id, owner_type, owner_id, category_id, parent_section_id, title").order("id").range(a, b)
+        ),
         supabase.from("dossier_categories").select("id, name, space"),
-        supabase
-          .from("country_links")
-          .select(
-            "id, entity_a_kind, entity_a_id, entity_a_label, entity_b_kind, entity_b_id, entity_b_label, category, description, start_date, end_date"
-          ),
+        fetchAll<CountryLinkRow>((a, b) =>
+          supabase
+            .from("country_links")
+            .select(
+              "id, entity_a_kind, entity_a_id, entity_a_label, entity_b_kind, entity_b_id, entity_b_label, category, description, start_date, end_date"
+            )
+            .order("id")
+            .range(a, b)
+        ),
       ]);
       const categories = new Map<string, DossierCategoryRow>();
       (categoriesRes.data || []).forEach((c) => categories.set(c.id, c as DossierCategoryRow));
@@ -326,10 +337,19 @@ export function initSearchSystem(deps: {
   // recherche "#étiquette" de l'ancienne modale "Recherche dans les
   // dossiers" (retirée) — en texte libre plutôt qu'avec une syntaxe `#`
   // dédiée (un mot d'étiquette tape simplement comme le reste).
+  let titlesSource: unknown = null;
+  let titles = new Map<string, string>();
+  function sectionTitles() {
+    if (titlesSource !== dossierIndexCache) {
+      titlesSource = dossierIndexCache;
+      titles = new Map((dossierIndexCache?.sections ?? []).map((s) => [s.id, s.title || ""]));
+    }
+    return titles;
+  }
   function dossierEntryRowToResult(row: DossierEntryRow): UnifiedSearchResult & { kind: "dossier-entry" } {
     const title = entryDisplayTitle(row);
     const catName = categoryName(row.category_id);
-    const secName = dossierIndexCache!.sections.find((s) => s.id === row.section_id)?.title || null;
+    const secName = (row.section_id && sectionTitles().get(row.section_id)) || null;
     const excerpt = rowPlainText(row).slice(0, 160);
     const ownerLabel = ownerLabelFor(row.owner_type, row.owner_id);
     const typeLabel = ENTRY_TYPE_LABEL_FR[row.type] || "Entrée";
@@ -425,14 +445,24 @@ export function initSearchSystem(deps: {
   // d'un même espace (pas une entité navigable unique — "Histoire" n'est
   // pas UN endroit précis), alors que chaque section qu'elle contient l'est
   // déjà via buildSectionEntries().
+  let heavyCache: UnifiedSearchResult[] = [];
+  let heavyKey: unknown[] = [];
+  function heavyEntries(countryCount: number, groups: UnifiedSearchResult[]): UnifiedSearchResult[] {
+    // Refaite si l'index, les noms d'arbres/fiches, les pays ou les groupes ont changé.
+    const key = [dossierIndexCache, getLinkIndexCache(), countryCount, groups.map((g) => g.id + g.label).join("|")];
+    if (key.some((v, i) => v !== heavyKey[i])) {
+      heavyKey = key;
+      heavyCache = buildSectionEntries()
+        .concat(buildLinkEntries())
+        .concat(buildDossierEntryEntries())
+        .concat(buildGenealogyMemberEntries());
+    }
+    return heavyCache;
+  }
   function searchIndexAll(): UnifiedSearchResult[] {
     const staticEntries = deps.getStaticEntries() as unknown as UnifiedSearchResult[];
-    return staticEntries
-      .concat(buildGroupEntries())
-      .concat(buildSectionEntries())
-      .concat(buildLinkEntries())
-      .concat(buildDossierEntryEntries())
-      .concat(buildGenealogyMemberEntries());
+    const groups = buildGroupEntries();
+    return staticEntries.concat(groups, heavyEntries(staticEntries.length, groups));
   }
 
   async function selectResult(entry: UnifiedSearchResult) {
@@ -536,11 +566,12 @@ export function initSearchSystem(deps: {
     document.addEventListener("click", (e) => {
       if (topWrap && !topWrap.contains(e.target as Node)) topResults.classList.remove("open");
     });
-    // Préchauffe l'index du contenu des dossiers + des liens dès le
-    // chargement — même esprit que le préchargement en arrière-plan de
-    // l'artifact.
-    ensureDossierIndexLoaded().catch(() => {});
-    ensureLinkIndexLoaded(supabase).catch(() => {});
+    // Index chargé dès qu'on clique dans la barre de recherche (et non plus à
+    // l'ouverture du site : plusieurs Mo pour un visiteur qui ne cherche rien).
+    topInput.addEventListener("focus", () => {
+      ensureDossierIndexLoaded().catch(() => {});
+      ensureLinkIndexLoaded(supabase).catch(() => {});
+    });
   }
 
   // ===========================================================================
