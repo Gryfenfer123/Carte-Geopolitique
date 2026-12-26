@@ -237,7 +237,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v188** (`supabase/arbres/arbres_v188.sql`).  (v187 livrée et exécutée.)
+Prochaine migration : **arbres_v189** (`supabase/arbres/arbres_v189.sql`).  (v188 livrée et exécutée.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays
@@ -289,5 +289,6 @@ Sima Zhou → Sima Jin → Yuan de Jin non confirmée ; fautes de saisie de la b
 - 2026-10-24 — v92 à v103 (jamais exécutées) : la recherche de la section « Dynastie » d'un pays ignore maintenant les majuscules (la vraie base écrit « DYNASTIE » pour le Royaume-Uni, ma copie « Dynastie »). Le générateur (`lib.py`) fait de même pour les prochains lots.
 - 2026-10-24 — v64 à v103 exécutées sur la vraie base Supabase (avec l'accord de Martin, via son navigateur connecté) ; v39 à v63 y étaient déjà. Vérification : un membre témoin de chaque migration est présent (aucun manquant) ; la base compte alors 3872 membres et 6362 liens.
 - 2026-10-24 — v104 à v109 exécutées sur Supabase (Iran ; Égypte ; Hachémites et Al Saoud ; Maroc, Libye, Éthiopie ; Inde, Thaïlande, Vietnam, Afghanistan ; Géorgie, Arménie, Israël). Outil de test (`mock.py`) : crée désormais la section « Dynastie » de tous les pays de la base. Pays restants : voir `arbres-a-faire-martin.md`.
+- 2026-12-26 — arbres_v188 : Ottomans, 20 mères de sultans ajoutées et reliées (source TDV). Demande de Martin : arbres complets partout (mères, épouses, filles/sœurs mariées à d'autres dynasties) ; file de travail dans `docs/chantiers/arbres-completude.md`, sources dans `docs/sources/arbres-completude.md`.
 - 2026-12-26 — arbres_v187 : cadrage exact de 1209 portraits (détection de visage ; les ~900 sans visage détecté — peinture de trois-quarts, turbans, profils — gardent le cadrage automatique, à ajuster avec « Recadrer »). Outil : cascade pico (MIT), exécutée dans le navigateur ; liste dans scripts/photos/cadrage-v187.txt.
 - 2026-12-26 — Aperçu de la fiche aligné sur la carte : même cadrage (`#cadre=…`) et même format (300×160). Avant, l'aperçu ignorait le cadrage et montrait le centre de l'image, la carte le haut (visage coupé). Reste à améliorer : le cadrage automatique des portraits « presque carrés » coupe parfois le haut du visage (détection de visage non faite).
