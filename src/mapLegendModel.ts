@@ -29,12 +29,39 @@ export function yearRange(years: number[]): string {
   return min === max ? String(min) : `${min} à ${max}`;
 }
 
+/** Arrondit à deux chiffres significatifs, pour des bornes de paliers lisibles. */
+function round2(v: number): number {
+  return v === 0 ? 0 : Number(v.toPrecision(2));
+}
+
 /**
- * Valeur correspondant à la position t (0 à 1) sur la barre de couleurs. La carte utilise une échelle
- * en racine carrée (voir indicators.ts) : le milieu de la barre n'est PAS la moyenne du min et du max.
+ * Bornes de paliers « par quantiles » : chaque palier regroupe à peu près le même nombre de pays, ce qui
+ * permet d'en différencier beaucoup. Les bornes sont arrondies ; les doublons sautent (moins de paliers).
  */
-export function valueAt(t: number, min: number, max: number): number {
-  const root = (v: number) => Math.sign(v) * Math.sqrt(Math.abs(v));
-  const r = root(min) + t * (root(max) - root(min));
-  return Math.sign(r) * r * r;
+export function classBreaks(values: number[], count = 6): number[] {
+  const s = [...values].sort((a, b) => a - b);
+  if (!s.length) return [];
+  const breaks: number[] = [];
+  for (let i = 1; i < count; i++) {
+    const pos = (i / count) * (s.length - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.ceil(pos);
+    const b = round2(s[lo] + (s[hi] - s[lo]) * (pos - lo));
+    if (b > s[0] && b <= s[s.length - 1] && b !== breaks[breaks.length - 1]) breaks.push(b);
+  }
+  return breaks;
+}
+
+/** Rang du palier d'une valeur : une valeur égale à une borne va dans le palier du dessus. */
+export function classIndex(v: number, breaks: number[]): number {
+  return breaks.filter((b) => v >= b).length;
+}
+
+export function classLabels(breaks: number[], format: (v: number) => string): string[] {
+  if (!breaks.length) return ["Toutes les valeurs"];
+  return [
+    "moins de " + format(breaks[0]),
+    ...breaks.slice(1).map((b, i) => `de ${format(breaks[i])} à moins de ${format(b)}`),
+    format(breaks[breaks.length - 1]) + " et plus",
+  ];
 }

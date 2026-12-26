@@ -88,7 +88,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
 | `compareExport.ts` | Comparateur de pays, export JSON complet | 196 |
-| `mapExport.ts` (+ `.css`), `mapLegendModel.ts`, `mapRegions.ts` | Export PNG (monde ou région) avec légende ; contenu et sources des légendes | 450 |
+| `mapExport.ts` (+ `.css`), `mapLegendModel.ts`, `mapRegions.ts`, `mapInsets.ts`, `mapInsetPicker.ts` | Export PNG (monde ou région) avec légende ; contenu et sources des légendes | 450 |
 | `countryNames.ts` | Noms français des pays et drapeaux | 74 |
 | `imageCrop.ts` | Outil de recadrage d'image | 195 |
 

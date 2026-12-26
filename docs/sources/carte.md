@@ -14,3 +14,12 @@
 Aucune donnée ajoutée. La légende reprend ce que le dépôt sait déjà (`src/mapLegendModel.ts`) :
 - 29 indicateurs présents depuis la reprise de l'ancienne version (commit 031d844) : « Our World in Data » (attribution du projet, non revérifiée, lien précis non enregistré).
 - 27 indicateurs ajoutés par le commit b8b151a : **aucune source individuelle enregistrée** ; la légende le dit et cite la liste globale du message de commit. À sourcer un par un (chantier `indicateurs`).
+
+## Export de la carte : paliers, couleurs, zones (2026-12-26)
+
+| Ce qui a été fait | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|
+| Couleurs des paliers (YlOrRd), via `d3.schemeYlOrRd` | ColorBrewer, C. Brewer et M. Harrower, Pennsylvania State University | https://colorbrewer2.org/export/LICENSE.txt | Licence type Apache ; mention : « This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/) » | primaire (auteurs de la palette) |
+| Nombre de paliers (6, dans la fourchette usuelle 3 à 7) | Axis Maps, guide « Data classification » ; SAGE, Encyclopedia of Geographic Information Science, « Classification of Data » | https://www.axismaps.com/guide/data-classification ; https://sk.sagepub.com/ency/edvol/embed/geoinfoscience/chpt/classification-data | pages consultées, rien de recopié | secondaire / universitaire |
+| Appartenance d'un pays à une région | Natural Earth, champs CONTINENT et REGION_UN de `public/data/raw/SOV.json` | https://www.naturalearthdata.com/about/terms-of-use/ | Domaine public | jeu cartographique de référence |
+| Moyen-Orient (Asie de l'Ouest sans le Caucase, plus Égypte et Iran) | **Aucune liste officielle : choix éditorial de Claude, à valider par Martin** | — | — | non sourcé, convention d'usage |

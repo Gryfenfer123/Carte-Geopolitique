@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// Cadrages proposés à l'export de la carte. Logique pure (aucune donnée géopolitique : ce sont des
-// fenêtres en degrés, pas des listes de pays).
+// Cadrages proposés à l'export de la carte et pays qui en font partie. Logique pure. Les cadrages sont
+// des fenêtres en degrés ; l'appartenance vient du champ CONTINENT de Natural Earth (docs/sources/carte.md).
 // ---------------------------------------------------------------------------
 
 export type Region = { id: string; label: string; box?: { west: number; east: number; south: number; north: number } };
@@ -25,4 +25,28 @@ export function boxOutline(box: NonNullable<Region["box"]>, steps = 24): [number
     points.push([lon, box.south], [lon, box.north], [box.west, lat], [box.east, lat]);
   }
   return points;
+}
+
+const CONTINENT: Record<string, string> = {
+  europe: "Europe",
+  afrique: "Africa",
+  asie: "Asia",
+  "amerique-nord": "North America",
+  "amerique-sud": "South America",
+  oceanie: "Oceania",
+};
+// Aucune liste officielle du Moyen-Orient : Asie de l'Ouest sans le Caucase, plus l'Égypte et l'Iran (usage courant).
+const MOYEN_ORIENT = new Set("BHR CYP CYN EGY IRN IRQ ISR JOR KWT LBN OMN PSE QAT SAU SYR TUR ARE YEM".split(" "));
+
+type CountryProps = { iso_a3?: string; CONTINENT?: string; REGION_UN?: string; SUBREGION?: string };
+
+/** Le pays fait-il partie de la zone étudiée ? Sinon il est estompé sur la carte. */
+export function inRegion(region: Region, p: CountryProps): boolean {
+  if (region.id === "monde") return true;
+  if (region.id === "moyen-orient") return MOYEN_ORIENT.has(p.iso_a3 || "");
+  // La Russie est à cheval : Natural Earth la range en Europe, on la garde aussi sur la carte d'Asie.
+  if (region.id === "asie" && p.iso_a3 === "RUS") return true;
+  // Îles de l'océan Indien classées « Seven seas » : rattachées par leur région ONU.
+  const continent = p.CONTINENT?.startsWith("Seven seas") ? p.REGION_UN : p.CONTINENT;
+  return continent === CONTINENT[region.id];
 }
