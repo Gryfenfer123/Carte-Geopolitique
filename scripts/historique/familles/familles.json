@@ -19,7 +19,9 @@
      "type": "universitaire",
      "licence": "usage pédagogique libre (citation)",
      "fiabilite": "haute",
-     "constat": "« the continuation of the Roman state » (Byzance)"
+     "constat": "« the continuation of the Roman state » (Byzance)",
+     "lecture": "page lue",
+     "verifie": "2026-11-12"
     },
     {
      "titre": "Encyclopaedia Britannica — Roman Empire",
@@ -27,7 +29,15 @@
      "type": "ouvrage de référence",
      "licence": "citation",
      "fiabilite": "haute",
-     "constat": "Auguste 1er empereur 27 av. J.-C. ; scission Est/Ouest 364 ; Ouest disparaît 476 ; l'Empire d'Orient devient l'Empire byzantin"
+     "constat": "Auguste 1er empereur 27 av. J.-C. ; scission Est/Ouest 364 ; Ouest disparaît 476 ; l'Empire d'Orient devient l'Empire byzantin",
+     "lecture": "page lue",
+     "verifie": "2026-11-12"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Roman Kingdom",
+     "raison": "le passage Royauté → République n'a pas été lu : couleur propre."
     }
    ]
   },
@@ -35,7 +45,6 @@
    "id": "perse",
    "nom": "Perse et Iran",
    "membres": [
-    "Median Kingdom",
     "Achaemenid Empire",
     "Parthian Empire",
     "Sasanian Empire",
@@ -46,8 +55,61 @@
     "Pahlavi Dynasty",
     "Islamic Republic of Iran"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "University of Exeter — module ARA1021 (2023/4)",
+     "url": "https://www.exeter.ac.uk/study/studyinformation/modules/info/?moduleCode=ARA1021&ay=2023/4&sys=0",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Les objectifs du module nomment l'empire achéménide, suivi des empires parthe et sassanide.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Cambridge University Press — The Cambridge History of Iran, vol. 7 (résumé)",
+     "url": "https://www.cambridge.org/core/books/cambridge-history-of-iran/5C8E0F5F76CDA01CFBC1505F1612CD48",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Le volume 7 couvre 1722-1979, de Nadir Shah aux périodes afsharide, zand, qajare et pahlavie, jusqu'à la naissance de la République islamique.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Ohio State University — Middle East Studies Center, « A History of US-Iranian Relations »",
+     "url": "https://mesc.osu.edu/news/history-us-iranian-relations",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Séfévides font du chiisme duodécimain la religion d'État en 1501 ; dynastie Pahlavi de 1925 à 1979 ; République islamique proclamée en 1979 (1er avril).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Islamic Monarchy",
+     "url": "https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/islamic-monarchy",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Séfévides sont suivis des dynasties tribales afsharide (1736-1796) et zand (1751-1794) ; les Qajars (1795-1925) éliminent Zands et Afsharides ; les Pahlavis (1925-1979) leur succèdent.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Iran",
+     "url": "https://www.encyclopedia.com/places/asia/iranian-political-geography/iran",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La partie historique traite des Séfévides, de Nadir Shah et des Afsharides, des Zands, des Qajars, des Pahlavis et de la République islamique déclarée par Khomeiny en 1979.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Median Kingdom",
+     "raison": "aucune source lue ne le range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "Seuls les États dont une source lue fait la succession de l'Iran sont regroupés ; les autres États de l'aire iranienne (Séleucides, Bouyides, Ghaznavides, Timourides…) gardent leur couleur."
   },
   {
    "id": "chine",
@@ -70,12 +132,68 @@
     "Southern Song",
     "Ming Dynasty",
     "Qing Dynasty",
-    "Empire of China",
     "Republic of China",
     "People's Republic of China"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Columbia University — Asia for Educators, « Timelines: CHINA »",
+     "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Qin (221-206 av. J.-C.), Han (206 av. J.-C.-220), Trois Royaumes (220-265), Jin (265-420), Dynasties du Nord et du Sud (386-589), Sui (581-618), Tang (618-906), Song (du Nord 960-1127, du Sud 1127-1279), Ming (1368-1644), Qing (1644-1912), période républicaine (1912-1949), République populaire (depuis 1949).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Sichuan University (Zhou Yi) — « The 20th Century History of China (1912-1992) », syllabus hébergé par Pacific Lutheran University",
+     "url": "https://www.plu.edu/studyaway/wp-content/uploads/sites/222/2014/11/20th-century-history.pdf",
+     "type": "universitaire (cours)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Chronologie de la Chine en liste : Xin (9-23), Trois Royaumes (Wei 220-265, Shu Han 221-263, Wu 222-263), Jin (265-420), dynasties du Sud Liu Song (420-479), Qi du Sud (479-502), Liang (502-557), Chen (557-589).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Ohio State University — East Asian History, module 2, « Chinese History »",
+     "url": "https://www.asc.ohio-state.edu/varde.1/eah/module02/m02chinese.html",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "La succession des dynasties s'achève en 1911-1912 avec la République de Chine ; la République populaire est fondée en 1949.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of California San Diego — « Periods of Chinese History » (PDF du site de D. K. Jordan, auteur non nommé sur le document)",
+     "url": "https://pages.ucsd.edu/~dkjordan/chin/chinahistory/PeriodsOfChineseHistory.pdf",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Liste les périodes Qin, Han, Trois Royaumes, Jin, Sui, Tang, Song, Ming, Qing, République de Chine et République populaire de Chine.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Dynasties in Chinese history",
+     "url": "https://www.ebsco.com/research-starters/history/dynasties-chinese-history/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Chute des Qing en 1912 et établissement de la République de Chine ; liste notamment les Qin, Han, Tang et Ming.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Yuan Dynasty",
+     "raison": "la dynastie Yuan est dans la famille « mongols » (États successeurs de l'Empire mongol) ; une seule famille par État : elle garde la couleur mongole."
+    },
+    {
+     "nom": "Empire of China",
+     "raison": "(1915-1916) aucune source lue ne le range dans la lignée : couleur propre."
+    }
+   ],
+   "note": "République de Chine et République populaire de Chine partagent la même base de couleur : c'est une convention de couleur (même aire historique), qui ne prend aucune position sur le statut de Taïwan. Les dynasties du Nord (386-581), les Cinq Dynasties, les Liao, Jin (jurchens) et Xia occidentaux, les Ming du Sud ne sont pas regroupés pour l'instant (pas de source lue qui les range sans débat) : couleur propre."
   },
   {
    "id": "mongols",
@@ -96,7 +214,9 @@
      "type": "universitaire (cours)",
      "licence": "CC (LibreTexts)",
      "fiabilite": "moyenne-haute",
-     "constat": "quatre khanats succèdent à l'empire de Gengis Khan : Yuan, Ilkhanat, Chagatai, Horde d'Or"
+     "constat": "quatre khanats succèdent à l'empire de Gengis Khan : Yuan, Ilkhanat, Chagatai, Horde d'Or",
+     "lecture": "page lue",
+     "verifie": "2026-11-12"
     },
     {
      "titre": "Encyclopaedia Britannica — Mongolia, « The successor states of the Mongol empire »",
@@ -104,7 +224,23 @@
      "type": "ouvrage de référence",
      "licence": "citation",
      "fiabilite": "haute",
-     "constat": "Horde d'Or, maison de Djaghataï, Il-Khans d'Iran, dynastie Yuan fondée par Khubilai : États successeurs"
+     "constat": "Horde d'Or, maison de Djaghataï, Il-Khans d'Iran, dynastie Yuan fondée par Khubilai : États successeurs",
+     "lecture": "page lue",
+     "verifie": "2026-11-12"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Northern Yuan",
+     "raison": "non lu : couleur propre."
+    },
+    {
+     "nom": "Eastern Chagatai Khanate",
+     "raison": "non lu : couleur propre."
+    },
+    {
+     "nom": "Golden Horde",
+     "raison": "reste hors famille pour l'instant (famille « horde-or » à sourcer)."
     }
    ]
   },
@@ -132,35 +268,140 @@
     "Grand Principality of Moscow",
     "Tsardom of Russia",
     "Russian Empire",
-    "Russian Republic",
     "Union of Soviet Socialist Republics",
     "Russian Federation"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Cambridge University Press — The New Cambridge Medieval History, ch. 29 « Russia » (résumé du chapitre)",
+     "url": "https://www.cambridge.org/core/books/abs/new-cambridge-medieval-history/russia/9E4FF05289B765A447DA3045E3A87A6B",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Le chapitre présente l'État russe comme issu de la grande-principauté centrée sur Moscou (XIVe s.), puis Empire russe, Union soviétique et Russie moderne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY FMCC) — Boundless World History, « The Grand Duchy of Moscow » (HIS101 – Biel)",
+     "url": "https://courses.lumenlearning.com/suny-fmcc-boundless-worldhistory/chapter/the-grand-duchy-of-moscow/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Ivan III, grand-prince de Moscou (1462) ; Ivan IV prend le titre de « tsar de toutes les Russies » en 1547.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (Herkimer College) — World Geography, ch. 3.2 « The USSR and the Russian Federation »",
+     "url": "https://courses.lumenlearning.com/atd-herkimer-worldgeography/chapter/3-2-the-ussr-and-the-russian-federation/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Tout le territoire de l'Empire russe devient l'URSS (1922-1991) ; la page désigne ensuite la Russie, aujourd'hui Fédération de Russie.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Muscovy",
+     "url": "https://www.encyclopedia.com/history/modern-europe/russian-soviet-and-cis-history/muscovy",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Moscovie, noyau de la Russie moderne ; premier tsar en 1547 ; Pierre Ier rebaptise le royaume « Empire russe » en 1721.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Kievan Rus'",
+     "raison": "filiation avec la Russie disputée entre historiographies russe, ukrainienne et biélorusse, sans convention unique : on n'écrit rien (couleur propre)."
+    },
+    {
+     "nom": "Rus'",
+     "raison": "même cas que « Kievan Rus' »."
+    },
+    {
+     "nom": "Russian Republic",
+     "raison": "(1917) aucune source lue ne la range dans la lignée : couleur propre."
+    }
+   ]
   },
   {
    "id": "ottoman",
    "nom": "Ottomans et Turquie",
    "membres": [
     "Ottoman Empire",
-    "Ottoman Tripolitania",
     "Republic of Turkey"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Lumen (SUNY HCCC) — World History 2, « Ataturk and Turkish Independence »",
+     "url": "https://courses.lumenlearning.com/suny-hccc-worldhistory2/chapter/ataturk-and-turkish-independence/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Sultanat aboli le 1er novembre 1922 (fin de 623 ans de règne ottoman) ; traité de Lausanne (24 juillet 1923) : la République de Turquie est reconnue comme État successeur ; République proclamée le 29 octobre 1923.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Ohio State University — Origins, Y. Akın, « The Long End of the Ottoman Empire »",
+     "url": "https://origins.osu.edu/read/long-end-ottoman-empire",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "La dynastie ottomane est abolie en novembre 1922 ; la République de Turquie est proclamée en octobre 1923.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of North Carolina — American Diplomacy, W. R. Pearson, « The Creation of Türkiye » (essai d'un ancien diplomate)",
+     "url": "https://americandiplomacy.web.unc.edu/2023/11/turkiyes-first-100-years/",
+     "type": "universitaire (revue en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "L'Empire ottoman est le prédécesseur de la Turquie moderne ; sultanat aboli en 1922 ; l'État naît en 1923.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Turkey (republic)",
+     "url": "https://www.encyclopedia.com/places/asia/turkey-political-geography/turkey-republic",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Sultanat aboli le 1er novembre 1922 par le gouvernement provisoire de Mustafa Kemal ; République proclamée en octobre 1923.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Ottoman Turks",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ottoman-turks",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "État ottoman fondé vers 1299 en Bithynie ; la révolte de Kemal Atatürk (1922) y met fin et crée une république nationale turque.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Ottoman Tripolitania",
+     "raison": "province ottomane, pas une phase de la lignée Empire ottoman → Turquie : aucune source lue ne la regroupe ; couleur propre."
+    }
+   ]
   },
   {
    "id": "france",
-   "nom": "France",
+   "nom": "France (des Francs à la Ve République)",
    "membres": [
+    "Kingdom of the Franks",
+    "=Merovingian Empire",
+    "=Carolingian Empire",
+    "Kingdom of Neustria",
     "West Franks",
     "Kingdom of France",
-    "Bourbon Kingdom of France",
     "French First Republic",
     "French Directory",
     "French Consulate",
     "First French Empire",
+    "Bourbon Kingdom of France",
     "French Second Republic",
     "Second French Empire",
     "French Third Republic",
@@ -169,8 +410,136 @@
     "French Fourth Republic",
     "French Fifth Republic"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Humanities LibreTexts — Brooks, Western Civilization: A Concise History, ch. 15.6 « France »",
+     "url": "https://human.libretexts.org/Bookshelves/History/World_History/Western_Civilization_-_A_Concise_History_I_(Brooks)/15:_Early_Medieval_Europe/15.06:_France",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Clovis, roi mérovingien, unit les Francs et fonde un royaume durable dont le nom est devenu « France » (Francs → France).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Merovingians",
+     "url": "https://www.encyclopedia.com/people/history/french-history-biographies/merovingians",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Clovis est le véritable fondateur de la dynastie mérovingienne (l'en-tête de la page donne 476-750) ; Pépin III, élu roi des Francs en 751, dépose le dernier Mérovingien.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY HCCC) — Western Civilization, ch. 8, « The End of the Carolingians »",
+     "url": "https://courses.lumenlearning.com/suny-hccc-worldhistory/chapter/the-end-of-the-carolingians/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'empire de Charlemagne, couronné empereur en 800, s'appelle historiographiquement l'empire carolingien ; le traité de Verdun le divise en trois regna et sa fragmentation mène aux territoires de la France et de l'Allemagne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Frankish Civil Wars",
+     "url": "https://www.ebsco.com/research-starters/history/frankish-civil-wars/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Neustrie est l'une des trois grandes régions du royaume franc (avec l'Austrasie et l'Aquitaine) ; Charles Martel la conquiert en 724.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Yale Law School — Avalon Project, « The Ordinance of Louis the Pius - Division of the Empire of the Year 817 » (page contenant la note de Henderson sur le traité de Verdun)",
+     "url": "https://avalon.law.yale.edu/medieval/verdun.asp",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Selon la note de Henderson, le traité de Verdun (843) a fait naître trois royaumes qui se sont ensuite développés en France, Italie et Allemagne (aucun texte authentique du traité ne subsiste).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Treaty of Verdun",
+     "url": "https://www.encyclopedia.com/history/modern-europe/treaties-and-alliances/treaty-verdun",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "843 : Charles II le Chauve reçoit la France ; Louis le Germanique, l'Allemagne à l'est du Rhin ; Lothaire Ier, la région centrale et le titre impérial.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Brown University Library — « Paris: Capital of the 19th Century », chronologie 1",
+     "url": "https://library.brown.edu/cds/paris/chronology1.html",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Première République à partir du 22 septembre 1792 ; Directoire à partir d'octobre 1795 ; Consulat de 1799 à 1804.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University College London — Chronology of the French Revolution",
+     "url": "https://www.ucl.ac.uk/museums-static/obl4he/frenchrevolution/26_chronology_of_the_french_revolution.html",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Coup d'État des 9-10 novembre 1799 (fin du Directoire, Consulat) ; Napoléon proclamé empereur le 18 mai 1804.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Kansas — A. Cienciala, « The Rise and Fall of Communist Nations », ch. 1 « Marx and the Marxists »",
+     "url": "https://acienciala.ku.edu/communistnationssince1917/ch1.html",
+     "type": "universitaire (cours)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Après 1815 : monarchie (1815-1848), Deuxième République (1848-1852), Second Empire (1852-1870), Troisième République (1870-1940) ; la page cite aussi les Quatrième et Cinquième Républiques (dates entre crochets, non reprises ici).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — France",
+     "url": "https://www.ebsco.com/research-starters/geography-and-cartography/france/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Succession des régimes : Première République, Premier Empire (1804-1815), Deuxième République (1848-1852), Second Empire (1852), Troisième République (1870), Quatrième (1946-1958), Cinquième (1958).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — France (histoire)",
+     "url": "https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/french-political-geography/france",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Convention proclame la Première République (1792) ; Napoléon empereur en 1804 ; Deuxième République en 1848 ; Second Empire (1852-1871 selon la page) ; libération de Paris en 1944 et installation à Paris du gouvernement de de Gaulle.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Georgetown Law Library — French Legal Research, « Constitution »",
+     "url": "https://guides.ll.georgetown.edu/francelegalresearch/constitution",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Constitutions françaises de 1848, 1852, 1875, 1940, 1946 et 1958 (celle de 1958 est la Cinquième République).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Brown University Library — « Paris: Capital of the 19th Century », chronologie 8",
+     "url": "https://library.brown.edu/cds/paris/chronology8.html",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Troisième République de 1871 à 1940 ; Vichy en juillet 1940 ; Quatrième République officiellement en 1946.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Charles de Gaulle",
+     "url": "https://www.ebsco.com/research-starters/history/charles-de-gaulle/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "De Gaulle dirige les Forces françaises libres pendant la Seconde Guerre mondiale ; il fonde la Cinquième République en 1958.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "« West Franks » = royaume de l'Ouest issu de Verdun (nom Cliopatria) ; « Bourbon Kingdom of France » = la monarchie de 1815 à 1848 (Restauration et monarchie de Juillet, nom Cliopatria). Les membres marqués « = » (Merovingian Empire, Carolingian Empire) ne colorent que l'État de ce nom, pas les entités de l'ensemble Cliopatria du même nom."
   },
   {
    "id": "grande-bretagne",
@@ -180,10 +549,77 @@
     "Norman England",
     "Kingdom of England",
     "Commonwealth of England",
-    "Kingdom of Great Britain"
+    "Kingdom of Great Britain",
+    "British Empire"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "University of Wisconsin–Madison — page de cours « Anglo-British Law & History, 1 » (site ~rkeyser)",
+     "url": "https://users.ssc.wisc.edu/~rkeyser/?page_id=526",
+     "type": "universitaire (cours)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Angleterre anglo-saxonne vers 500-1066 ; conquête et dynastie normandes de 1066 à 1154.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — England",
+     "url": "https://www.ebsco.com/research-starters/geography-and-cartography/england/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Pas de royaume d'Angleterre avant 927 (le Wessex conquiert ses voisins) ; ce royaume dure jusqu'en 1066 ; l'Angleterre est le siège de l'Empire britannique.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (College of William & Mary) — US History I, « Turmoil in Britain »",
+     "url": "https://courses.lumenlearning.com/wm-ushistory1/chapter/turmoil-in-britain/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Après 1649 la monarchie est dissoute et l'Angleterre devient une république (Commonwealth) dirigée par Cromwell ; Restauration en 1660.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Establishment of the English Commonwealth",
+     "url": "https://www.ebsco.com/research-starters/history/establishment-english-commonwealth/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "1649 : gouvernement sans roi (Commonwealth) ; Cromwell devient ensuite lord protecteur.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Aberdeen — University Collections, exposition « 2007 Acts of Union », introduction",
+     "url": "https://exhibitions.abdn.ac.uk/university-collections/exhibits/show/acts-of-union/introduction",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Union des Parlements d'Angleterre et d'Écosse en 1707 ; la page parle du nouveau royaume de Grande-Bretagne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — United Kingdom (histoire)",
+     "url": "https://www.encyclopedia.com/international/legal-and-political-magazines/united-kingdom-2",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Anglo-Saxons (Ve-VIe s.) puis conquête normande de 1066 ; Grande-Bretagne en 1707 ; Royaume-Uni le 1er janvier 1801.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Kingdom of Scotland",
+     "raison": "royaume distinct jusqu'à l'union de 1707 : couleur propre."
+    },
+    {
+     "nom": "Denmark-England",
+     "raison": "union de la période de Knut (1 tracé) : aucune source lue ne la range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "Le Royaume-Uni (depuis 1801) n'a pas d'État propre dans Cliopatria : il est porté par « British Empire », qui est membre (État et ensemble) : les colonies prennent la nuance de l'Empire britannique du moment."
   },
   {
    "id": "espagne",
@@ -192,12 +628,59 @@
     "Crown of Castile",
     "Crown of Aragon",
     "Kingdom of Spain",
+    "Spanish Empire",
     "First Spanish Republic",
     "Second Spanish Republic",
     "Francoist Spain"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Humanities LibreTexts — E. Yepes, Brief Hispanic Cultural History, « Minimal History of Spain »",
+     "url": "https://human.libretexts.org/Bookshelves/Languages/Spanish/History_and_Culture_Bookshelf/Brief_Hispanic_Cultural_History_(Yepes)/06:_Accessories/6.03:_Minimal_History_of_Spain",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "1492 : Rois catholiques (Aragon, Castille) ; Première République de 1873 (22 mois) ; victoire de Franco en 1939.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Marriage of Ferdinand and Isabella",
+     "url": "https://www.ebsco.com/research-starters/history/marriage-ferdinand-and-isabella/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le mariage de 1469 a mené à l'unification de l'Aragon et de la Castille, d'où est née l'Espagne actuelle (la page nuance : royaumes encore séparés jusqu'en 1504).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Castile",
+     "url": "https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/spanish-and-portuguese-political-geography/castile",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Castille, territoire souverain des rois d'Espagne, est unie à l'Aragon par le mariage de 1469 (Ferdinand II d'Aragon, Isabelle Ire de Castille).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Université d'Arkansas centrale (domaine uca.edu) — « The Making of Spain », chap. 3 (auteur et ouvrage non indiqués sur la page)",
+     "url": "https://libro.uca.edu/herr/ms03.htm",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "L'union de la Castille et de l'Aragon vient du mariage de 1469 des héritiers des deux royaumes ; cette union est purement dynastique : chaque royaume garde ses institutions et son droit.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Spain Becomes a Republic",
+     "url": "https://www.ebsco.com/research-starters/politics-and-government/spain-becomes-republic/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "République proclamée en avril 1931 (constitution de la Seconde République : 9 décembre 1931) ; régime de Franco jusqu'à sa mort le 20 novembre 1975 ; monarchie restaurée avec Juan Carlos.",
+     "verifie": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "portugal",
@@ -214,29 +697,86 @@
   },
   {
    "id": "allemagne",
-   "nom": "Reich allemand et Allemagne",
-   "membres": [
-    "German Empire",
-    "Weimar Republic",
-    "Nazi Germany",
-    "Federal Republic of Germany",
-    "German Democratic Republic",
-    "Federated Republic of Germany"
-   ],
-   "statut": "a_sourcer",
-   "sources": []
-  },
-  {
-   "id": "prusse",
-   "nom": "Prusse",
+   "nom": "Prusse et Allemagne",
    "membres": [
     "Duchy of Prussia",
     "Electorate of Brandenburg",
     "Brandenburg-Prussia",
-    "Kingdom of Prussia"
+    "Kingdom of Prussia",
+    "North German Confederation",
+    "German Empire",
+    "Weimar Republic",
+    "Nazi Germany",
+    "Federal Republic of Germany",
+    "Federated Republic of Germany"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Michigan State University (globalEDGE) — « Germany: History »",
+     "url": "https://globaledge.msu.edu/countries/germany/history/",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "1871 : Bismarck, chancelier de Prusse, unifie l'Allemagne ; 1919 République de Weimar ; 1945 zones d'occupation ; 1949 RFA et RDA ; 1990 réunification (la page ne mentionne pas 1933).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY) — World History, « Frederick the Great and Prussia »",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/frederick-the-great-and-prussia/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "1701 : Frédéric Ier, roi de Prusse ; le Brandebourg fait partie de l'Empire allemand en 1871.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY) — World History, « The German Empire »",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/24-4-5-the-german-empire/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le 10 décembre 1870, le Reichstag de la Confédération de l'Allemagne du Nord la rebaptise Empire allemand ; le roi de Prusse Guillaume Ier devient empereur.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Prussia",
+     "url": "https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/german-political-geography/prussia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Prusse ducale depuis la sécularisation de l'Ordre teutonique (1525) ; Brandebourg et Prusse ont le même souverain à partir de 1619 ; Frédéric Ier « roi en Prusse » en 1701 ; le Brandebourg-Prusse naît de l'électorat de Brandebourg ; la Prusse mène l'unification et l'Empire de 1871.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Germany (histoire)",
+     "url": "https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/german-political-geography/germany",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Second Empire proclamé en 1871 ; République de Weimar ; Hitler et le parti nazi au pouvoir en 1933 ; 1949 : RFA et RDA ; réunification le 3 octobre 1990.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Weimar Republic",
+     "url": "https://www.ebsco.com/research-starters/politics-and-government/weimar-republic/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "République de Weimar de 1919 à 1933.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "German Democratic Republic",
+     "raison": "État distinct (1949-1990) qu'aucune source lue ne range dans la lignée ; couleur propre."
+    },
+    {
+     "nom": "German Confederation",
+     "raison": "association d'États dont la Prusse et l'Autriche étaient membres : elle ne se range pas dans une seule lignée ; couleur propre."
+    }
+   ]
   },
   {
    "id": "habsbourg",
@@ -249,8 +789,64 @@
     "Republic of Austria",
     "Second Republic of Austria"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Cambridge University Press — S. Beller, A Concise History of Austria (2007), introduction",
+     "url": "https://www.cambridge.org/core/books/abs/concise-history-of-austria/introduction/5BEFF27B0AE356814965A9F6F2D9327A",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Jusqu'en 1918, « Autriche » désigne l'empire dynastique multinational de la monarchie des Habsbourg ; Première République après 1918 ; Anschluss de 1938 à 1945 ; depuis 1945, identité nationale autrichienne distincte.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Austro-Hungarian Monarchy",
+     "url": "https://www.encyclopedia.com/history/modern-europe/austria-and-hungary-history/austro-hungarian-monarchy",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Habsbourg gouvernent comme empereurs du Saint-Empire depuis le XIIIe siècle ; François II se proclame François Ier après la fin du Saint-Empire (1806 selon la page) ; le compromis de 1867 crée l'Empire austro-hongrois.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Austro-Hungarian Empire",
+     "url": "https://www.ebsco.com/research-starters/history/austro-hungarian-empire/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "François Ier regroupe en 1804 les territoires des Habsbourg en Empire d'Autriche ; l'Autriche-Hongrie naît en 1867 de la fusion de l'Empire d'Autriche et du royaume de Hongrie (double monarchie).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Michigan State University (globalEDGE) — « Austria: History »",
+     "url": "https://globaledge.msu.edu/countries/austria/history",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La République d'Autriche est créée en 1920 (la page dit : deux ans après la fin de l'empire des Habsbourg) ; Anschluss en 1938 ; occupation alliée en 1945 ; traité de 1955 : Autriche neutre et indépendante.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Austria Regains Its Independence",
+     "url": "https://www.ebsco.com/research-starters/history/austria-regains-its-independence/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le traité d'État de 1955 rétablit l'Autriche comme État souverain, indépendant et démocratique dans ses frontières d'avant 1938 ; la restauration des Habsbourg est interdite.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of California Press — M. Bunzl, Symptoms of Modernity: Jews and Queers in Late-Twentieth-Century Vienna (2004), ch. 1 « Myths and Silences »",
+     "url": "https://content.ucpress.edu/pages/10032/10032.ch01.pdf",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Quand l'Autriche est rétablie après la Seconde Guerre mondiale, la construction d'une nation autrichienne prend un caractère d'urgence renouvelé.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Divergences mineures entre sources, sans effet sur la couleur : date de l'Empire d'Autriche (1804 pour EBSCO ; après 1806 pour Encyclopedia.com) et date de la République (après 1918 pour Beller ; 1920 pour globalEDGE)."
   },
   {
    "id": "saint-empire",
@@ -261,8 +857,54 @@
     "Holy Roman Empire",
     "Holy Roman Empire Minor States"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Yale Law School — Avalon Project, « The Ordinance of Louis the Pius - Division of the Empire of the Year 817 » (page contenant la note de Henderson sur le traité de Verdun)",
+     "url": "https://avalon.law.yale.edu/medieval/verdun.asp",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Selon la note de Henderson, le traité de Verdun (843) a fait naître trois royaumes qui se sont ensuite développés en France, Italie et Allemagne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Treaty of Verdun",
+     "url": "https://www.encyclopedia.com/history/modern-europe/treaties-and-alliances/treaty-verdun",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "843 : Louis le Germanique reçoit l'Allemagne à l'est du Rhin ; Lothaire Ier, la région centrale et le titre impérial.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Louis the German",
+     "url": "https://www.ebsco.com/research-starters/biography/louis-german/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le traité de Verdun (août 843) est devenu la pierre angulaire du royaume d'Allemagne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen/LibreTexts — Western Civilization, ch. 9.14 « Rise of the Holy Roman Empire »",
+     "url": "https://chem.libretexts.org/Courses/Lumen_Learning/Book%3A_Western_Civilization_(Lumen)/Ch._08_The_Middle_Ages_in_Europe/09.14%3A_Rise_of_the_Holy_Roman_Empire",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Otton Ier, roi allemand dès 936, est couronné empereur en 962 par Jean XII ; le Saint-Empire est dissous en 1806.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY FMCC) — Boundless World History, « The Holy Roman Empire » (HIS101 – Biel)",
+     "url": "https://courses.lumenlearning.com/suny-fmcc-boundless-worldhistory/chapter/the-holy-roman-empire/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Otton Ier roi en 936, empereur en 962 ; le Saint-Empire existe de façon continue pendant plus de huit siècles.",
+     "verifie": "2026-12-26"
+    }
+   ]
   },
   {
    "id": "japon",
@@ -279,8 +921,55 @@
     "Empire of Japan",
     "Japan"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Columbia University — Asia for Educators, « Timelines: JAPAN »",
+     "url": "https://afe.easia.columbia.edu/timelines/japan_timeline.htm",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Liste les périodes Asuka, Nara, Heian (794-1185), Kamakura (1185-1333), restauration de Kenmu (1333-1336), Ashikaga ou Muromachi (1336-1573), Tokugawa ou Edo (1600-1867) et Meiji (1868-1912).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Pittsburgh — japanpitt.pitt.edu, « Timeline »",
+     "url": "https://japanpitt.pitt.edu/node/101",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Liste Heian (794-1185), restauration de Kenmu (1333-1336) comme interrègne avant les Ashikaga (1336-1568), Azuchi-Momoyama (1568-1600), Meiji (1868-1912) et l'après-guerre (depuis 1945).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Columbia University — Asia for Educators, « Timelines: JAPAN » (version histoire moderne)",
+     "url": "http://afe.easia.columbia.edu/timelines/japan_modern_timeline.htm",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Période Tokugawa (Edo) de 1600 à 1867 ; ère Meiji de 1868 à 1912 (la page ne mentionne pas la constitution de 1947).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Colorado Boulder — Program for Teaching East Asia, E. Segal (Michigan State University), « Medieval Japan: An Introductory Essay » (2008)",
+     "url": "https://www.colorado.edu/ptea-curriculum/sites/default/files/attached-files/medieval-essay.pdf",
+     "type": "universitaire (cours)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Shogunat Muromachi (Ashikaga) de 1336 à 1573 ; guerre d'Ōnin (1467-1477) ; époque des Provinces en guerre ; les trois unificateurs (Nobunaga, Hideyoshi, Ieyasu).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — Medieval Japanese warfare",
+     "url": "https://www.ebsco.com/research-starters/military-history-and-science/medieval-japanese-warfare/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Période Sengoku (Provinces en guerre, 1477-1601) ; Tokugawa Ieyasu établit le shogunat Tokugawa vers 1600 (la page ne parle pas de la guerre d'Ōnin).",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les dates de fin des périodes varient selon les sources (Ashikaga : 1568 pour Pittsburgh, 1573 pour Columbia et Colorado) : sans effet sur la couleur, qui ne dépend pas des dates."
   },
   {
    "id": "coree",
@@ -371,8 +1060,73 @@
     "United Arab Republic",
     "Arab Republic of Egypt"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "University College London — Digital Egypt, « Chronology of Islamic Egypt »",
+     "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/islamic.html",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Période dite khédiviale à partir de 1805 (Mehmed Ali), puis Royaume d'Égypte ; révolution de 1952 ; république indépendante depuis 1953.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (TC3) — Boundless World History, « Egypt »",
+     "url": "https://courses.lumenlearning.com/tc3-boundless-worldhistory/chapter/egypt/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Mehmed Ali prend le pouvoir en 1805 ; union avec la Syrie en 1958 (République arabe unie) ; l'Égypte porte officiellement le nom de RAU jusqu'en 1971.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen (SUNY) — World History, « British Involvement in Egypt Post-Independence »",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/33-5-2-british-involvement-in-egypt-post-independence/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le Royaume d'Égypte est établi en 1922 après la déclaration unilatérale d'indépendance.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Muhammad 'Ali, Dynasty of (Encyclopedia of Islam and the Muslim World)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/muhammad-ali-dynasty",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Mehmed Ali est nommé gouverneur en 1805 ; Ismaïl premier khédive ; Husayn Kamil sultan ; Fouad et Farouk rois ; Farouk quitte l'Égypte en juillet 1952 ; monarchie abolie et république proclamée en juin 1953.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — Egypt (histoire)",
+     "url": "https://www.encyclopedia.com/places/africa/egyptian-political-geography/egypt",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "République proclamée le 18 juin 1953 (Naguib, premier président) ; union avec la Syrie (RAU) le 1er février 1958.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — United Arab Republic (entrée de l'Encyclopedia of the Modern Middle East and North Africa)",
+     "url": "https://www.encyclopedia.com/history/asia-and-africa/egyptian-history/united-arab-republic",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'Égypte a gardé le nom de République arabe unie jusqu'en 1971, quand elle est devenue la République arabe d'Égypte.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "American University in Cairo — A. E. Hillal Dessouki, « Shifting Tides: Egypt's Unexpected Path After the 1973 War », The Cairo Review of Global Affairs (2023)",
+     "url": "https://fount.aucegypt.edu/cgi/viewcontent.cgi?article=6143&context=faculty_journal_articles",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Sadate propose en 1971 de changer le nom du pays : de « République arabe unie » à « République arabe d'Égypte ».",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les sources ne s'accordent pas sur le point de départ du mot « khédivat » (1805 pour UCL ; premier khédive = Ismaïl pour Encyclopedia.com) : sans effet sur la couleur, qui ne dépend pas des dates."
   },
   {
    "id": "bresil",

@@ -11,6 +11,10 @@ Données source : Cliopatria v0.2.1 (CC BY 4.0), voir `public/data/historique/SO
 | `verifier_donnees.py` | Contrôle la structure des fichiers produits et, si on lui donne le fichier d'origine, la fidélité des contours (recouvrement). |
 | `construire_noms_fr.py` | Construit `noms_fr.json` (noms français) à partir de `wikidata_fr_brut.json` (libellés Wikidata récupérés le 2026-10-23, positions = index dans `index.json`) et de `traductions_fr.json` (propositions à relire). Liste `EXCLUS` = libellés Wikidata hors-sujet. |
 | `tester-modele.mjs` | Teste `src/historiqueModel.ts` sur les vraies données (Node 22.18+ : `node scripts/historique/tester-modele.mjs`). |
+| `construire_familles.py` + `familles/familles.json` | Construit `public/data/historique/couleurs.json` : une base de teinte par famille d'États (lignée), une variante proche par régime. Seules les familles `statut = "source"` servent, et seulement avec leurs sources (le programme refuse sinon). |
+| `familles/generer_doc_sources.py` | Écrit le registre `docs/sources/historique_familles.md` à partir de `familles.json` (ne jamais l'éditer à la main). |
+| `apercu_couleurs.py` | Dessine une famille en bandeau ou une carte d'une année (images de contrôle, hors site). |
+| `tester-couleurs.mjs` | Teste les couleurs avec la vraie logique du site : couverture, bande de teintes, régimes successifs distincts, cas concrets, sources et registre (`node scripts/historique/tester-couleurs.mjs`). |
 
 ## Régénérer les données (seulement si la source change : chaque régénération alourdit l'historique Git de ~13 Mo)
 ```bash
@@ -46,3 +50,13 @@ python3 -I gshhg_vers_terres.py <res_f> /tmp/terres_gshhg2.geojson 300000 0.001 
 python3 -I preparer_cliopatria.py <cliopatria.geojson> /tmp/s5 --terres /tmp/terres_gshhg2.geojson --debut -700
 python3 -I lacs_completes.py /tmp/s5 /tmp/s7 <res_f> /tmp/terres_gshhg2.geojson 500      # ≈ 1 h
 ```
+
+## Couleurs par famille (2026-12-25/26)
+```bash
+# 1. ajouter ou corriger une famille : scripts/historique/familles/familles.json (membres = noms Cliopatria ; sources lues, avec lien, constat, date « verifie »)
+python3 -I scripts/historique/familles/generer_doc_sources.py      # registre des sources
+python3 -I scripts/historique/construire_familles.py               # couleurs.json (≈ 30 s la première fois : les voisinages sont calculés puis gardés si CACHE_VOISINAGES=/tmp/voisinages.pkl)
+node scripts/historique/tester-couleurs.mjs                        # doit afficher « tout passe »
+python3 -I scripts/historique/apercu_couleurs.py public/data/historique /tmp/france.png famille:france     # coup d'œil (ou carte:1900)
+```
+Règle : une famille n'est active qu'avec ≥ 1 source universitaire et ≥ 1 ouvrage de référence dont la page a été ouverte (voir `docs/sources/README.md`). Les colonies et vassaux prennent la nuance de l'ensemble Cliopatria du moment.

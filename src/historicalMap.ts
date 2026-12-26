@@ -29,7 +29,7 @@
 import { ajouterFonds } from "./historiqueFonds";
 import L from "leaflet";
 import "./historique.css";
-import { cleUnite, couleurEntite, familleDe } from "./historiqueCouleurs";
+import { cleUnite, couleurEntite, ensembleDeLigne, familleDe } from "./historiqueCouleurs";
 import type { CouleursFamilles } from "./historiqueCouleurs";
 import { assurerTraces, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
 import {
@@ -66,7 +66,9 @@ const STYLE_SURVOL = { weight: 2.2, fillOpacity: 0.78, opacity: 1 };
 const DELAI_CURSEUR_MS = 120; // on attend que le curseur se pose avant de charger des fichiers
 const MAX_TRACES_EN_MEMOIRE = 4000;
 
-type Visible = { ligne: Ligne; nom: string; groupe: string; groupeAffiche: string; decode: TraceDecodee; calque: L.Polygon };
+type Couleur = { remplissage: string; contour: string };
+// couleur = celle de CE territoire : dans une famille, chaque État a sa propre nuance, que la surbrillance doit conserver
+type Visible = { ligne: Ligne; nom: string; groupe: string; groupeAffiche: string; decode: TraceDecodee; calque: L.Polygon; couleur: Couleur };
 
 export function initHistoricalMapSystem(ancre?: ChildNode) {
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -161,17 +163,14 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     return carte;
   }
 
-  // clé de surbrillance (unité de couleur) → nom d'une entité qui la porte, pour retrouver la couleur
-  const entiteDeCle = new Map<string, string>();
-
-  function styleDuGroupe(groupe: string, survol: boolean) {
-    const c = couleurEntite(couleursFam, entiteDeCle.get(groupe) ?? groupe, groupe);
+  function styleDe(couleur: Couleur, groupe: string, survol: boolean) {
     const selectionne = groupe === groupeSelectionne;
-    return { color: c.contour, fillColor: c.remplissage, ...(survol || selectionne ? STYLE_SURVOL : STYLE_NORMAL) };
+    return { color: couleur.contour, fillColor: couleur.remplissage, ...(survol || selectionne ? STYLE_SURVOL : STYLE_NORMAL) };
   }
 
+  // Surbrillance de toute l'unité de couleur (famille, ensemble…) : chaque territoire garde SA nuance.
   function surligner(groupe: string, survol: boolean) {
-    for (const v of visibles) if (v.groupe === groupe) v.calque.setStyle(styleDuGroupe(groupe, survol));
+    for (const v of visibles) if (v.groupe === groupe) v.calque.setStyle(styleDe(v.couleur, groupe, survol));
   }
 
   function dessiner(idx: HistoriqueIndex, lignes: Ligne[]) {
@@ -185,18 +184,18 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       const nomSource = nomDeLigne(idx, ligne);
       const nom = nomAffiche(nomsFr, nomSource);
       const groupe0 = groupeDeLigne(idx, ligne);
-      const groupe = cleUnite(couleursFam, nomSource, groupe0); // unité de couleur : sert de clé de surbrillance
-      entiteDeCle.set(groupe, nomSource);
+      const ensemble = ensembleDeLigne(idx, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
+      const groupe = cleUnite(couleursFam, nomSource, groupe0, ensemble); // unité de couleur : sert de clé de surbrillance
       const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
       // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond (qui ferme la fiche)
-      const couleur = couleurEntite(couleursFam, nomSource, groupe0);
-      const calque = L.polygon(decode.latlngs, { ...styleDuGroupe(groupe, false), color: couleur.contour, fillColor: couleur.remplissage, bubblingMouseEvents: false });
+      const couleur = couleurEntite(couleursFam, nomSource, groupe0, ensemble);
+      const calque = L.polygon(decode.latlngs, { ...styleDe(couleur, groupe, false), bubblingMouseEvents: false });
       calque.bindTooltip(groupeAffiche !== nom ? `${nom} — ${groupeAffiche}` : nom, { sticky: true, className: "historical-tooltip" });
       calque.on("mouseover", () => surligner(groupe, true));
       calque.on("mouseout", () => surligner(groupe, false));
       calque.on("click", () => selectionner(idx, ligne, groupe));
       couchePolygones!.addLayer(calque);
-      visibles.push({ ligne, nom, groupe, groupeAffiche, decode, calque });
+      visibles.push({ ligne, nom, groupe, groupeAffiche, decode, calque, couleur });
     }
     placerEtiquettes();
   }
@@ -249,7 +248,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       fiche.append(p);
     };
     if (groupeAffiche !== nom) ligneTexte(`Membre de : ${groupeAffiche}`);
-    const famille = familleDe(couleursFam, nomSource);
+    const famille = familleDe(couleursFam, nomSource, ensembleDeLigne(idx, ligne));
     if (famille) ligneTexte(`Famille de couleurs (convention d'affichage) : ${famille}`);
     if (nomSource !== nom) {
       ligneTexte(`Nom d'origine (source, anglais) : ${nomSource}${estTraduction(nomsFr, nomSource) ? " — traduction française proposée, à confirmer" : ""}`);
