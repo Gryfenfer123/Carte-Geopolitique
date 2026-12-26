@@ -196,13 +196,13 @@ body[data-group-style] path.group-highlight-near { fill-opacity: .3; stroke: var
 body[data-group-style] path.group-highlight-near2 { fill-opacity: .17; stroke-dasharray: 2 4; }
 body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .24; mix-blend-mode: multiply; }
 body[data-group-style="lavis"] path.group-highlight-near2 { fill-opacity: .13; }
-body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .45; stroke-width: calc(var(--band, 2.6px) * .8); }
+body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .4; filter: saturate(.4) brightness(1.15); stroke-width: calc(var(--band, 2.6px) * .8); }
 body[data-group-style="drapeaux"] path.group-highlight-near2 { fill-opacity: .25; }
 body[data-group-style="drapeaux"] path.group-highlight-extra { fill-opacity: 0; }
 
 /* ---------- légende des organisations surlignées ---------- */
 .group-legend {
-  position: fixed; left: 78px; bottom: 74px; z-index: 600; max-width: 240px; max-height: 40vh; overflow: auto;
+  position: fixed; left: 440px; bottom: 14px; z-index: 600; max-width: 215px; max-height: 40vh; overflow: auto;
   background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
   padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 12px;
 }
