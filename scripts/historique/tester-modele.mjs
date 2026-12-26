@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import * as M from "../../src/historiqueModel.ts";
+import { planMiseAJour } from "../../src/historiqueDifference.ts";
 
 const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..", "public", "data", "historique");
 const index = JSON.parse(readFileSync(path.join(racine, "index.json"), "utf8"));
@@ -126,6 +127,44 @@ for (const l of index.lignes) {
   parNom.set(cle, (parNom.get(cle) ?? 0) + 1);
 }
 verifier(index.lignes.every((l) => l[1] <= l[2]), "chaque ligne a un début ≤ fin");
+
+// Chargement par étapes : mêmes fichiers que le chargement simple, les plus lourds en territoires d'abord
+for (const a of [-500, 0, 800, 1500, 1914, 2000]) {
+  const l = M.lignesALAnnee(index, a);
+  const ordre = M.morceauxParImportance(index, l);
+  verifier(JSON.stringify([...ordre].sort((x, y) => x - y)) === JSON.stringify(M.morceauxNecessaires(index, l)), `étapes ${a} : mêmes fichiers que le chargement simple`);
+  const poids = (m) => l.filter((x) => M.morceauDeTrace(index, x[3]) === m).reduce((t, x) => t + x[5], 0);
+  verifier(ordre.every((m, i) => i === 0 || poids(ordre[i - 1]) >= poids(m)), `étapes ${a} : du plus au moins important`);
+}
+
+// Passage d'une année à l'autre sans tout redessiner : on simule la pile de calques d'une carte (Leaflet : ajout = dessus,
+// « premier plan » = remonter) et on vérifie qu'on retrouve EXACTEMENT l'ordre voulu, pour chaque pas d'un an et quelques grands sauts.
+function appliquer(pile, nouvelles) {
+  const p = planMiseAJour(pile, nouvelles);
+  let r = pile.filter((x) => !p.retirer.includes(x));
+  r = r.concat(p.ajouter);
+  for (let i = p.premierAReordonner; i < nouvelles.length; i++) r = r.filter((x) => x !== nouvelles[i]).concat([nouvelles[i]]);
+  return { r, p };
+}
+let pile = [];
+let gardes = 0, totalLignes = 0;
+for (let a = M.ANNEE_MIN; a <= M.ANNEE_MAX; a++) {
+  const nv = M.lignesALAnnee(index, a);
+  const { r, p } = appliquer(pile, nv);
+  if (r.length !== nv.length || r.some((x, i) => x !== nv[i])) { verifier(false, `plan de mise à jour : ordre faux en ${a}`); break; }
+  if (a > M.ANNEE_MIN) { gardes += nv.length - p.ajouter.length; totalLignes += nv.length; }
+  pile = nv;
+}
+for (const [de, vers] of [[-500, 2000], [2000, -500], [1500, 1950], [1950, 1700], [800, 1914]]) {
+  const { r } = appliquer(M.lignesALAnnee(index, de), M.lignesALAnnee(index, vers));
+  const nv = M.lignesALAnnee(index, vers);
+  verifier(r.length === nv.length && r.every((x, i) => x === nv[i]), `plan de mise à jour : saut ${de} → ${vers}`);
+}
+verifier(gardes / totalLignes > 0.8, `d'une année à l'autre, au moins 80 % des territoires gardent leur calque (mesuré : ${Math.round((100 * gardes) / totalLignes)} %)`);
+const vide = planMiseAJour([], []);
+verifier(vide.retirer.length === 0 && vide.ajouter.length === 0 && vide.premierAReordonner === 0, "plan de mise à jour : listes vides");
+verifier(planMiseAJour(["a", "b"], ["a", "b"]).premierAReordonner === 2, "plan de mise à jour : rien ne change, rien à remonter");
+verifier(planMiseAJour(["a", "b"], ["b", "a"]).premierAReordonner === 0, "plan de mise à jour : ordre inversé, tout remonter");
 
 if (echecs > 0) {
   console.error(`\n✘ ${echecs} échec(s)`);

@@ -35,7 +35,9 @@ import L from "leaflet";
 import "./historique.css";
 import { cleUnite, couleurEntite, ensembleDeLigne, familleDe } from "./historiqueCouleurs";
 import type { CouleursFamilles } from "./historiqueCouleurs";
-import { assurerTraces, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
+import { ANNEE_DE_DEPART, assurerTracesParEtapes, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
+import { brancherAnticipation } from "./historiqueAnticipation";
+import { planMiseAJour } from "./historiqueDifference";
 import {
   ANNEE_MAX,
   ANNEE_MIN,
@@ -53,7 +55,6 @@ import {
 } from "./historiqueModel";
 import type { HistoriqueIndex, Ligne, NomsFr, TraceDecodee } from "./historiqueModel";
 
-const ANNEE_DE_DEPART = 1500;
 const REGIONS: { nom: string; bornes: L.LatLngBoundsLiteral }[] = [
   { nom: "Monde", bornes: [[-58, -170], [78, 180]] },
   { nom: "Europe", bornes: [[34, -14], [62, 45]] },
@@ -65,12 +66,17 @@ const REGIONS: { nom: string; bornes: L.LatLngBoundsLiteral }[] = [
 const VITESSES = [1, 5, 10, 25, 50, 100]; // années par seconde pendant la lecture
 const STYLE_NORMAL = { weight: 1, fillOpacity: 0.55, opacity: 0.9 };
 const STYLE_SURVOL = { weight: 2.2, fillOpacity: 0.78, opacity: 1 };
+const ATTENTE_AVANT_DESSIN_INTERMEDIAIRE_MS = 400; // à l'ouverture : on ne dessine pas avant la fin du chargement s'il est rapide…
+const DELAI_DESSIN_INTERMEDIAIRE_MS = 300; // … sinon on dessine au fur et à mesure des téléchargements, au plus un toutes les 300 ms
 const DELAI_CURSEUR_MS = 120; // on attend que le curseur se pose avant de charger des fichiers
 const MAX_TRACES_EN_MEMOIRE = 4000;
 
 type Couleur = { remplissage: string; contour: string };
 // couleur = celle de CE territoire : dans une famille, chaque État a sa propre nuance, que la surbrillance doit conserver
 type Visible = { ligne: Ligne; nom: string; groupe: string; groupeAffiche: string; decode: TraceDecodee; calque: L.Polygon; couleur: Couleur };
+
+// Dès que ce code est chargé (il l'est au calme, peu après l'affichage du site), on prépare l'ouverture : voir historiqueAnticipation.ts.
+brancherAnticipation();
 
 export function initHistoricalMapSystem(ancre?: ChildNode) {
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -175,31 +181,44 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     for (const v of visibles) if (v.groupe === groupe) v.calque.setStyle(styleDe(v.couleur, groupe, survol));
   }
 
-  function dessiner(idx: HistoriqueIndex, lignes: Ligne[]) {
+  function creerVisible(idx: HistoriqueIndex, ligne: Ligne, brut: number[][][]): Visible {
+    const decode = decoder(ligne[3], brut);
+    const nomSource = nomDeLigne(idx, ligne);
+    const nom = nomAffiche(nomsFr, nomSource);
+    const groupe0 = groupeDeLigne(idx, ligne);
+    const ensemble = ensembleDeLigne(idx, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
+    const groupe = cleUnite(couleursFam, nomSource, groupe0, ensemble); // unité de couleur : sert de clé de surbrillance
+    const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
+    // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond (qui ferme la fiche)
+    const couleur = couleurEntite(couleursFam, nomSource, groupe0, ensemble);
+    const calque = L.polygon(decode.latlngs, { ...styleDe(couleur, groupe, false), bubblingMouseEvents: false });
+    calque.bindTooltip(groupeAffiche !== nom ? `${nom} — ${groupeAffiche}` : nom, { sticky: true, className: "historical-tooltip" });
+    calque.on("mouseover", () => surligner(groupe, true));
+    calque.on("mouseout", () => surligner(groupe, false));
+    calque.on("click", () => selectionner(idx, ligne, groupe));
+    return { ligne, nom, groupe, groupeAffiche, decode, calque, couleur };
+  }
+
+  // On ne refait que ce qui change d'une année à l'autre (voir historiqueDifference.ts) : un territoire qui garde le même tracé
+  // garde son calque. Sans cela, chaque pas du curseur recréait ~250 polygones (calcul, mémoire, saccades).
+  // Les lignes dont le fichier de tracés n'est pas encore arrivé sont ignorées : on peut donc appeler dessiner() à chaque arrivée.
+  function dessiner(idx: HistoriqueIndex, lignes: Ligne[], avecEtiquettes = true) {
     assurerCarte();
-    couchePolygones!.clearLayers();
-    visibles = [];
-    for (const ligne of lignes) {
-      const brut = traceChargee(idx, ligne[3]);
-      if (!brut) continue;
-      const decode = decoder(ligne[3], brut);
-      const nomSource = nomDeLigne(idx, ligne);
-      const nom = nomAffiche(nomsFr, nomSource);
-      const groupe0 = groupeDeLigne(idx, ligne);
-      const ensemble = ensembleDeLigne(idx, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
-      const groupe = cleUnite(couleursFam, nomSource, groupe0, ensemble); // unité de couleur : sert de clé de surbrillance
-      const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
-      // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond (qui ferme la fiche)
-      const couleur = couleurEntite(couleursFam, nomSource, groupe0, ensemble);
-      const calque = L.polygon(decode.latlngs, { ...styleDe(couleur, groupe, false), bubblingMouseEvents: false });
-      calque.bindTooltip(groupeAffiche !== nom ? `${nom} — ${groupeAffiche}` : nom, { sticky: true, className: "historical-tooltip" });
-      calque.on("mouseover", () => surligner(groupe, true));
-      calque.on("mouseout", () => surligner(groupe, false));
-      calque.on("click", () => selectionner(idx, ligne, groupe));
-      couchePolygones!.addLayer(calque);
-      visibles.push({ ligne, nom, groupe, groupeAffiche, decode, calque, couleur });
+    const pretes = lignes.filter((l) => traceChargee(idx, l[3]));
+    const dejaLa = new Map(visibles.map((v) => [v.ligne, v]));
+    const plan = planMiseAJour(visibles.map((v) => v.ligne), pretes);
+    for (const l of plan.retirer) couchePolygones!.removeLayer(dejaLa.get(l)!.calque);
+    const nouvelles = new Map<Ligne, Visible>();
+    for (const l of plan.ajouter) {
+      const v = creerVisible(idx, l, traceChargee(idx, l[3])!);
+      couchePolygones!.addLayer(v.calque);
+      nouvelles.set(l, v);
     }
-    placerEtiquettes();
+    const suivantes = pretes.map((l) => dejaLa.get(l) ?? nouvelles.get(l)!);
+    // Grands dessous, petits dessus. Rien à remonter si la carte était vide : les calques viennent d'être ajoutés dans le bon ordre.
+    if (dejaLa.size > plan.retirer.length) for (let i = plan.premierAReordonner; i < suivantes.length; i++) suivantes[i].calque.bringToFront();
+    visibles = suivantes;
+    if (avecEtiquettes) placerEtiquettes();
   }
 
   // Étiquettes : seulement pour les territoires assez grands pour contenir leur nom à l'écran actuel,
@@ -309,15 +328,29 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     enChargement = true;
     etiquetteAnnee.classList.add("loading");
     try {
-      index ??= await chargerIndex();
-      nomsFr ??= await chargerNomsFr();
-      couleursFam ??= await chargerCouleurs();
-      const lignes = lignesALAnnee(index, an);
-      await assurerTraces(index, lignes);
+      // Les trois petits fichiers se téléchargent en même temps (et sont souvent déjà là : voir historiqueAnticipation.ts).
+      [index, nomsFr, couleursFam] = await Promise.all([chargerIndex(), chargerNomsFr(), chargerCouleurs()]);
+      const idx = index;
+      const lignes = lignesALAnnee(idx, an);
+      // Première image : on dessine au fur et à mesure que les fichiers arrivent. Ensuite on garde l'ancienne image jusqu'à ce que
+      // la nouvelle soit complète (sinon la carte aurait des trous pendant le chargement).
+      // Dessin intermédiaire seulement si le téléchargement dure (connexion lente : on voit la carte se former au lieu d'attendre) et au plus
+      // un toutes les 300 ms ; sur une bonne connexion tout arrive vite et un dessin de plus coûterait plus (surtout sur un petit ordinateur) qu'il ne rapporte.
+      const premiere = visibles.length === 0;
+      const debut = performance.now();
+      let dernierDessin = debut;
+      const dessinIntermediaire = () => {
+        const maintenant = performance.now();
+        if (mon !== jeton || maintenant - debut < ATTENTE_AVANT_DESSIN_INTERMEDIAIRE_MS || maintenant - dernierDessin < DELAI_DESSIN_INTERMEDIAIRE_MS) return;
+        dessiner(idx, lignes, false);
+        dernierDessin = performance.now();
+      };
+      if (premiere) dessinIntermediaire();
+      await assurerTracesParEtapes(idx, lignes, { annule: () => mon !== jeton, surMorceau: premiere ? dessinIntermediaire : undefined });
       if (mon !== jeton) return; // une sélection plus récente a pris le dessus
-      dessiner(index, lignes);
+      dessiner(idx, lignes);
       montrerErreur(false);
-      void precharger(index, an);
+      void precharger(idx, an, mon);
     } catch (err) {
       if (mon !== jeton) return;
       console.error("Vue historique : échec du chargement pour l'année " + an, err);
@@ -330,10 +363,10 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     }
   }
 
-  // Pendant qu'on regarde une année, on prépare discrètement la suivante (lecture fluide).
-  async function precharger(idx: HistoriqueIndex, an: number) {
+  // Pendant qu'on regarde une année, on prépare discrètement la suivante (lecture fluide) ; on s'arrête si la personne bouge le curseur.
+  async function precharger(idx: HistoriqueIndex, an: number, mon: number) {
     try {
-      await assurerTraces(idx, lignesALAnnee(idx, bornerAnnee(an + 15)));
+      await assurerTracesParEtapes(idx, lignesALAnnee(idx, bornerAnnee(an + 15)), { concurrence: 2, annule: () => mon !== jeton });
     } catch {
       /* sans importance : le vrai chargement réessaiera */
     }

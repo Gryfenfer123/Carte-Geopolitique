@@ -163,6 +163,19 @@ export function morceauxNecessaires(index: HistoriqueIndex, lignes: Ligne[]): nu
   return [...numeros].sort((a, b) => a - b);
 }
 
+/**
+ * Les mêmes fichiers que morceauxNecessaires, mais dans l'ordre où il vaut mieux les charger : d'abord ceux qui portent les plus
+ * grands territoires (superficie cumulée des lignes de l'année), pour que l'essentiel de la carte apparaisse avant le reste.
+ */
+export function morceauxParImportance(index: HistoriqueIndex, lignes: Ligne[]): number[] {
+  const poids = new Map<number, number>();
+  for (const l of lignes) {
+    const m = morceauDeTrace(index, l[3]);
+    poids.set(m, (poids.get(m) ?? 0) + l[5]);
+  }
+  return [...poids.keys()].sort((a, b) => poids.get(b)! - poids.get(a)! || a - b);
+}
+
 /** Décode un tracé stocké en écarts entiers vers des coordonnées prêtes pour la carte. */
 export function decoderTrace(trace: TraceCodee): TraceDecodee {
   const latlngs: [number, number][][][] = [];

@@ -20,6 +20,7 @@ Données source : Cliopatria v0.2.1 (CC BY 4.0), voir `public/data/historique/SO
 | `familles/exporter_sources_publiques.py` | Écrit `public/data/historique/familles_sources.json` (sources de chaque famille, lues par la fiche d'État du site) à partir de `familles.json` : copie publique **générée**, ne jamais l'éditer à la main ; à relancer avec `generer_doc_sources.py`. |
 | `tester-comparaison.mjs` | Teste l'outil « Comparer deux cartes » (`src/historiqueComparaison*.ts`) sur les vraies données (`node scripts/historique/tester-comparaison.mjs`). |
 | `tester-fiche.mjs` | Teste la fiche d'État (`src/historiqueFicheModel.ts`) sur les 1 896 États réels, et que `familles_sources.json` est à jour par rapport à `familles.json` (sinon : relancer l'export) (`node scripts/historique/tester-fiche.mjs`). |
+| `mesurer_ouverture.py` | Mesure l'ouverture de la carte et le pas d'un an dans un vrai navigateur (réseau et processeur simulés, médiane de N essais) sur `dist/` après `npm run build` : à relancer avant et après toute modification du chargement ou du dessin. Mode d'emploi en tête du script. |
 | `apercu_couleurs.py` | Dessine une famille en bandeau ou une carte d'une année (images de contrôle, hors site). |
 | `tester-couleurs.mjs` | Teste les couleurs avec la vraie logique du site : couverture, bande de teintes, régimes successifs distincts, cas concrets, sources et registre (`node scripts/historique/tester-couleurs.mjs`). |
 
