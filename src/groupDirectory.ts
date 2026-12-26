@@ -146,7 +146,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     box.checked = api.labelsOn();
     box.addEventListener("change", () => api.setLabels(box.checked));
     lab.appendChild(box);
-    lab.appendChild(document.createTextNode(" Afficher le nom des organisations sur la carte (test)"));
+    lab.appendChild(document.createTextNode(" Afficher les organisations en haut de la carte"));
     wrap.appendChild(lab);
     const bd = api.currentBackdrop();
     if (bd) {

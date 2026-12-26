@@ -10,7 +10,7 @@
     "check:repo": "node scripts/check-repo.mjs",
     "preview": "vite preview",
     "test:dbguard": "tsc src/dbGuardModel.ts --ignoreConfig --outDir node_modules/.cache/dbguard --module esnext --target es2020 && echo '{\"type\":\"module\"}' > node_modules/.cache/dbguard/package.json && node scripts/tests/dbGuardModel.test.mjs",
-    "test:grouplabels": "tsc src/groupLabels.ts --ignoreConfig --outDir node_modules/.cache/grouplabels --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/grouplabels/package.json && node scripts/tests/groupLabels.test.mjs",
+    "test:groupbanner": "tsc src/groupBanner.ts --ignoreConfig --outDir node_modules/.cache/groupbanner --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/groupbanner/package.json && node scripts/tests/groupBanner.test.mjs",
     "test:groupbacklink": "tsc src/groupBackLink.ts --ignoreConfig --outDir node_modules/.cache/groupbacklink --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/groupbacklink/package.json && node scripts/tests/groupBackLink.test.mjs",
     "test:memoire": "node --experimental-strip-types scripts/test-memoire.mjs && node scripts/test-memoire-donnees.mjs",
     "test:access": "tsc src/design/access.ts --ignoreConfig --outDir node_modules/.cache/access --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/access/package.json && node scripts/tests/access.test.mjs",

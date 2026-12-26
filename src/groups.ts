@@ -29,7 +29,7 @@ import { createGroupFiche } from "./groupFiche";
 import { initGroupBackLink, armBackLink } from "./groupBackLink";
 import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
-import { ensureLabelsLayer, heaviestCluster, renderLabels, type Area, type LabelBox, type Spot } from "./groupLabels";
+import { renderBanner, type Area } from "./groupBanner";
 import { mainPolygon } from "./groupMarkers";
 import {
   BACKDROPS,
@@ -178,14 +178,14 @@ export function initGroupsSystem(deps: {
   // Statut donné aux pays que l'on ajoute à une organisation (choisi dans l'éditeur ; par défaut le premier statut).
   const newMemberStatus = new Map<string, MemberStatus>();
 
-  /** Zone de carte réellement visible : hors menu de gauche, hors panneau ouvert à droite, hors barre du haut. */
+  /** Zone de carte réellement visible : hors menu de gauche, hors panneau ouvert à droite. */
   function visibleMapArea(): Area {
     let right = window.innerWidth;
     document.querySelectorAll<HTMLElement>(".side-panel.open").forEach((p) => {
       const r = p.getBoundingClientRect();
       if (r.width > 100 && r.left > window.innerWidth / 3) right = Math.min(right, r.left);
     });
-    return { left: 140, right, top: 80, bottom: window.innerHeight - 70 };
+    return { left: 140, right };
   }
 
   // -------------------------------------------------------------------------
@@ -897,38 +897,9 @@ export function initGroupsSystem(deps: {
       // Pays dans plusieurs organisations (hors Drapeaux) : la première donne l'aplat, chacune des suivantes ajoute ses rayures.
       .style("fill", (d) => (d.slot > 0 && style !== "drapeaux" ? ensureStripePattern(deps.gGroupsLayer.node()?.ownerSVGElement ?? null, d.color) : null));
 
-    // Noms des organisations (option) : au centre du groupe de pays voisins le plus lourd.
-    if (outlines) {
-      const labelLayer = ensureLabelsLayer(outlines);
-      if (!readLabels() || !deps.geoPathBounds) labelLayer.replaceChildren();
-      else {
-        const boxes: LabelBox[] = [];
-        visibleOrgs.forEach((o) => {
-          const gr = groupDocs.get(o.id);
-          if (!gr) return;
-          const all = Array.from(gr.members).filter((iso) => byIso.has(iso) && (gr.status.get(iso)?.rank ?? 0) < HIDDEN_RANK);
-          const core = all.filter((iso) => (gr.status.get(iso)?.rank ?? 0) === 0);
-          const pool = core.length ? core : all;
-          const polys = new Map(pool.map((iso) => [iso, mainPolygon(byIso.get(iso)!, iso)]));
-          const spots: Spot[] = pool.map((iso) => {
-            const mp = polys.get(iso)!;
-            const [lon, lat] = d3.geoCentroid(mp as unknown as d3.GeoPermissibleObjects);
-            return { iso3: iso, lon, lat, weight: d3.geoArea(mp as unknown as d3.GeoPermissibleObjects) };
-          });
-          const cluster = heaviestCluster(spots);
-          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-          cluster.forEach((iso) => {
-            const b = deps.geoPathBounds!(polys.get(iso) as unknown as GeoJSON.GeoJSON);
-            x0 = Math.min(x0, b[0][0]);
-            y0 = Math.min(y0, b[0][1]);
-            x1 = Math.max(x1, b[1][0]);
-            y1 = Math.max(y1, b[1][1]);
-          });
-          if (isFinite(x0)) boxes.push({ id: o.id, name: o.name, color: o.color, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 });
-        });
-        renderLabels(labelLayer, boxes, visibleMapArea());
-      }
-    }
+    // Noms des organisations affichées (option) : bandeau en haut de la carte, pas sur un pays.
+    if (readLabels()) renderBanner(visibleOrgs.map((o) => ({ id: o.id, name: o.name, color: o.color })), visibleMapArea());
+    else renderBanner([], visibleMapArea());
   }
 
   // -------------------------------------------------------------------------

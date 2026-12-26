@@ -74,7 +74,7 @@ export function setGroupsActive(active: boolean) {
   document.body.classList.toggle("groups-active", active);
 }
 
-// Noms des organisations posés sur la carte (src/groupLabels.ts) : activé par défaut pendant le test.
+// Noms des organisations posés sur la carte (bandeau, src/groupBanner.ts) : activé par défaut pendant le test.
 const LABELS_KEY = "atlas-group-labels";
 export function readLabels(): boolean {
   try {

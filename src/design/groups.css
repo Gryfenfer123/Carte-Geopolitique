@@ -207,7 +207,14 @@ body[data-group-style="drapeaux"] .gl-swatch:not(.near) { background: repeating-
 /* ---------- rayures (pays dans plusieurs organisations) et noms sur la carte ---------- */
 body[data-group-style] path.group-highlight-extra { fill-opacity: .95; }
 .gd-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--d-ink-2); margin: 10px 0 0; cursor: pointer; }
-.group-label {
-  font-family: var(--font-display, serif); font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
-  fill: #fff; stroke: color-mix(in srgb, var(--gc) 65%, #000); stroke-width: .18em; stroke-linejoin: round; paint-order: stroke;
+.group-banner {
+  position: fixed; top: 78px; z-index: 600; pointer-events: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
 }
+.group-banner-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: rgba(20, 24, 40, .82); color: #fff; backdrop-filter: blur(4px);
+  font: 700 13px/1 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.group-banner-chip i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
