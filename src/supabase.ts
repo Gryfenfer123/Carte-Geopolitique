@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { guardedFetch } from "./dbGuard"; // prévient quand la base refuse une action (audit 2026-10-30)
+import { avecMemoire } from "./memoireDonnees";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as
@@ -16,5 +17,5 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const supabase = createClient(supabaseUrl ?? "", supabaseAnonKey ?? "", {
-  global: { fetch: guardedFetch },
+  global: { fetch: avecMemoire(guardedFetch) }, // lectures servies de la mémoire quand c'est sûr
 });

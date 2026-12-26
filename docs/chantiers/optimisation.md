@@ -54,3 +54,18 @@ Sauvegardes sur GitHub avant d'avancer : `sauvegarde-avant-optimisation` (82221a
 - Mesure (navigateur de test, connexion simulée à 1,6 Mbit/s, 3 essais) : carte visible à 5,0 s au lieu de 6,1 s ;
   drapeaux disponibles à 6,7 s au lieu de 6,6 s. Drapeau vérifié dans l'en-tête d'un dossier.
 - Frise ouverte sans erreur sur le site en ligne après l'étape 3.
+
+## 2026-12-26 — Contenus en mémoire (demande de Martin : charger au début pour attendre moins ensuite)
+
+Sauvegarde avant : branche `sauvegarde-avant-prechargement`.
+
+- 2 s après l'affichage du site, `src/memoireDonnees.ts` lit les tables en entier (ordre de rangement,
+  `order=ctid`), sur ordinateur seulement (rien sur écran tactile, économiseur de données ou 2G/3G).
+- Les lectures simples sont ensuite servies par `src/memoireRequetes.ts` ; tri sur du texte, égalités de tri,
+  jointures, `ilike`, plus de 1 000 lignes : la base répond comme avant.
+- Oubli : table modifiée ; tout après une suppression, un changement de connexion ou 10 minutes ;
+  les autres onglets du navigateur sont prévenus. **Une écriture faite ailleurs (autre conversation, SQL)
+  se voit au plus tard après 10 minutes, ou en rechargeant la page.**
+- **Nouvelle table lue par le site : l'ajouter à `TABLES`** pour qu'elle profite de la mémoire.
+- Vérifié avant publication sur les vraies données : 110 demandes des écrans, aucune différence de contenu ;
+  arbres Wittelsbach et Capétiens dessinés à l'identique avec l'ordre de la mémoire. Tests : `npm run test:memoire`.

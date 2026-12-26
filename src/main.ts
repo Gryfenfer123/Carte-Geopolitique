@@ -18,6 +18,7 @@ import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./coun
 import { initPoiSystem } from "./poi";
 import { initCompareSystem, exportWorldAsPng } from "./compareExport";
 import "./stylesDifferes";
+import { demarrerPrechargement } from "./memoireDonnees";
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
@@ -2174,3 +2175,4 @@ document.getElementById("export-png-btn")!.addEventListener("click", () => {
 });
 
 prechargerEcransDifferes();
+demarrerPrechargement(); // contenus en mémoire (src/memoireDonnees.ts)
