@@ -937,7 +937,7 @@ const SOV_ISO_A3_FIX: Record<string, string> = {
   Australia: "AUS",
   "New Zealand": "NZL",
 };
-Promise.all([
+const frontieresPretes = Promise.all([
   fetch(import.meta.env.BASE_URL + "data/raw/SOV.json").then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
@@ -1706,7 +1706,8 @@ function redrawInfraLayers() {
   }
 }
 
-Promise.all([
+// Les calques facultatifs attendent les frontières, pour ne pas leur disputer la connexion au démarrage.
+frontieresPretes.then(() => Promise.all([
   fetch(import.meta.env.BASE_URL + "data/raw/DISP.json").then((r) => r.json()),
   fetch(import.meta.env.BASE_URL + "data/raw/PORTS.json").then((r) => r.json()) as Promise<PortEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/STRAITS.json").then((r) => r.json()) as Promise<StraitEntry[]>,
@@ -1718,7 +1719,7 @@ Promise.all([
   fetch(import.meta.env.BASE_URL + "data/raw/LAKES.json").then((r) => r.json()) as Promise<LakeEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/CITIES.json").then((r) => r.json()) as Promise<CityEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/BASE_TYPE_FR.json").then((r) => r.json()) as Promise<Record<string, string>>,
-])
+]))
   .then(
     ([
       dispTopo,

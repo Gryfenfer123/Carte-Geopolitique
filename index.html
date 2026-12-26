@@ -5,6 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carte Géopolitique — Prototype</title>
+    <!-- Démarrage : les frontières sont demandées en même temps que le code, et les connexions vers
+         les images satellite et la base sont ouvertes d'avance. -->
+    <link rel="preload" href="/data/raw/SOV.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/data/raw/FR_NAMES.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://server.arcgisonline.com" />
+    <link rel="preconnect" href="https://jitdrirhmvqlhrprdlhg.supabase.co" crossorigin />
     <meta name="theme-color" content="#fffbf2" />
     <script>
       /* Thème enregistré appliqué avant le premier affichage (évite l'éclair Jour → Nuit).
