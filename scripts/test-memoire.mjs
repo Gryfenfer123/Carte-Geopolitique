@@ -35,4 +35,8 @@ assert.equal(ids("owner=eq.FRA", []), null);
 const grande = Array.from({ length: 1001 }, (_, i) => ({ id: i }));
 assert.equal(ids("select=id", grande), null, "plus de 1 000 lignes : laissé à la base");
 assert.deepEqual(repondre(t, new URLSearchParams("select=id,owner&id=eq.a")), [{ id: "a", owner: "FRA" }]);
+const pages = [{ id: 2, k: "a" }, { id: 1, k: "b" }, { id: 3, k: "a" }];
+assert.deepEqual(ids("order=id.asc&offset=0&limit=2", pages), [1, 2]);
+assert.deepEqual(ids("order=id.asc&offset=2&limit=2", pages), [3], "page suivante, même tri");
+assert.deepEqual(ids("k=eq.a&order=id.asc&offset=0&limit=2", pages), [2, 3], "un autre filtre n'hérite pas du tri gardé");
 console.log("Répondeur en mémoire : tous les tests passent");

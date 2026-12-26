@@ -132,13 +132,13 @@ def scenarios(pg):
     yield "zoom dans l'arbre", "const c=document.elementFromPoint(700,450); for(let i=0;i<6;i++){c.dispatchEvent(new WheelEvent('wheel',{deltaY:i<3?-240:240,clientX:700,clientY:450,bubbles:true,cancelable:true})); await new Promise(r=>setTimeout(r,120))}"
     yield "glisser dans l'arbre", "const c=document.elementFromPoint(700,450); const ev=(t,x,y)=>c.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true,pointerId:1,buttons:1,button:0,view:window})); ev('pointerdown',700,450); c.dispatchEvent(new MouseEvent('mousedown',{clientX:700,clientY:450,bubbles:true,view:window})); for(let i=1;i<=30;i++){ev('pointermove',700+i*8,450+i*3); document.dispatchEvent(new MouseEvent('mousemove',{clientX:700+i*8,clientY:450+i*3,bubbles:true,view:window})); await new Promise(r=>requestAnimationFrame(r))} ev('pointerup',940,540); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,view:window}))"
     yield "recharger", None
-    yield "chercher (2)", "__cherche('Allemagne'); await new Promise(r=>setTimeout(r,400))"
-    yield "choisir (2)", "return __b('AllemagnePays')"
-    yield "dossier Allemagne (2)", "return __b('Ouvrir le dossier')"
+    yield "chercher (2)", "__cherche('Royaume-Uni'); await new Promise(r=>setTimeout(r,400))"
+    yield "choisir (2)", "return __b('Royaume-UniPays')"
+    yield "dossier Royaume-Uni", "return __b('Ouvrir le dossier')"
     yield "Histoire (2)", "return __b('Histoire')"
     yield "Chronologie", "return __b('Chronologie')"
-    yield "Époque contemporaine", "return __b('Époque contemporaine')"
     yield "frise", "const e=document.querySelector('.frise-open-btn'); if(e)e.click(); return !!e"
+    yield "défiler la frise", "const e=[...document.querySelectorAll('[id*=frise] *, #timeline-view *')].find(x=>x.scrollWidth>x.clientWidth+50&&/(auto|scroll)/.test(getComputedStyle(x).overflowX)); if(!e)return false; for(let i=0;i<30;i++){e.scrollLeft+=60; await new Promise(r=>requestAnimationFrame(r))}"
 
 
 with sync_playwright() as p:

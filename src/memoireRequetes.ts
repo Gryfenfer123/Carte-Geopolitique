@@ -82,6 +82,9 @@ function trier(lignes: Ligne[], ordre: string): Ligne[] | null {
   return egalite ? null : triees;
 }
 
+// Une table relue est un nouveau tableau : son ancien résultat trié disparaît avec elle.
+const dejaTriees = new WeakMap<Ligne[], Map<string, Ligne[]>>();
+
 /** Lignes que la base renverrait pour ces paramètres d'adresse, ou null si on ne sait pas l'affirmer. */
 export function repondre(table: Ligne[], params: URLSearchParams): Ligne[] | null {
   if (!table.length) return null;
@@ -116,8 +119,19 @@ export function repondre(table: Ligne[], params: URLSearchParams): Ligne[] | nul
       tests.push(test);
     }
   }
-  let lignes: Ligne[] | null = table.filter((l) => tests.every((t) => t(l)));
-  if (ordre) lignes = trier(lignes, ordre);
+  const filtrer = () => table.filter((l) => tests.every((t) => t(l)));
+  // Une grande liste est demandée page par page : on ne la filtre et ne la trie qu'une fois.
+  let lignes: Ligne[] | null;
+  if (ordre && params.has("offset")) {
+    const cle = [...params].filter(([n]) => n !== "offset" && n !== "limit" && n !== "select").join("&");
+    let parDemande = dejaTriees.get(table);
+    if (!parDemande) dejaTriees.set(table, (parDemande = new Map()));
+    lignes = parDemande.get(cle) ?? null;
+    if (!lignes) {
+      lignes = trier(filtrer(), ordre);
+      if (lignes) parDemande.set(cle, lignes);
+    }
+  } else lignes = ordre ? trier(filtrer(), ordre) : filtrer();
   if (!lignes) return null;
   lignes = lignes.slice(debut, limite === null ? undefined : debut + limite);
   // La base coupe à 1 000 lignes : au-delà, on la laisse répondre pour rester identique.
