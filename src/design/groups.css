@@ -140,7 +140,7 @@ path.group-highlight { fill: var(--gc); stroke: var(--gc); }
 /* Tous les aspects partent de l'« aplat » ; chacun en change un détail. */
 body[data-group-style] path.group-highlight { fill-opacity: .82; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
 body[data-group-style] path.group-highlight-near { fill-opacity: .4; stroke-dasharray: 4 3; }
-.leaflet-tile-pane { transition: filter .25s; }
+.leaflet-tile-pane { transition: filter .25s, opacity .25s; }
 
 /* Fond de carte : gris pour faire ressortir les pays (aplat de référence et drapeaux) */
 body.groups-active[data-group-style="aplat"] .leaflet-tile-pane,
@@ -163,7 +163,8 @@ body.groups-active[data-group-style="papier"] .leaflet-tile-pane { filter: sepia
 body[data-group-style="papier"] path.group-highlight { fill-opacity: .9; stroke: rgba(60, 40, 20, .55); stroke-width: .9; }
 
 /* Carte claire : fond presque blanc (cartes de situation) */
-body.groups-active[data-group-style="claire"] .leaflet-tile-pane { filter: grayscale(1) brightness(1.65) contrast(.45); }
+body.groups-active[data-group-style="claire"] #map { background: #eceff1; }
+body.groups-active[data-group-style="claire"] .leaflet-tile-pane { filter: grayscale(1); opacity: .16; }
 body[data-group-style="claire"] path.group-highlight { fill-opacity: .95; stroke: rgba(0, 0, 0, .3); stroke-width: .8; }
 body[data-group-style="claire"] path.group-highlight-near { fill-opacity: .5; }
 
