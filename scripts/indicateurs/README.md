@@ -1,0 +1,11 @@
+# Indicateurs : mise à jour des chiffres
+
+    pip install openpyxl
+    python3 scripts/indicateurs/importer.py
+
+- Les fichiers bruts sont gardés dans `~/.cache/carte-indicateurs` (variable `INDIC_CACHE`).
+  **Vider ce dossier pour retélécharger les données récentes.**
+- `sources.py` : un lecteur par organisme. `importer.py` : le tableau `PLAN` (source, contrôle, tolérance).
+- Certaines adresses contiennent une édition (PNUD 2026, SIPRI 1949-2025, Transparency 2025, ogives 2026,
+  listes OTAN/UE) : les changer à la sortie de l'édition suivante, et mettre à jour `CONSULTE`.
+- Après l'import : lire `docs/sources/indicateurs-ecarts.csv`, puis `npm run check:repo` et `npm run build`.

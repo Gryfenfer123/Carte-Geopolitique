@@ -113,7 +113,7 @@ export function initShell(): void {
   groupeA.appendChild(accueil);
 
   const aAdopter: [string, Entree, HTMLElement][] = [
-    ["indicators-btn", { cle: "indicateurs", libelle: "Indicateurs", icone: ICONES.indicateurs, titre: "Indicateurs (Our World in Data)" }, groupeA],
+    ["indicators-btn", { cle: "indicateurs", libelle: "Indicateurs", icone: ICONES.indicateurs, titre: "Indicateurs" }, groupeA],
     ["groups-btn", { cle: "groupes", libelle: "Groupes", icone: ICONES.groupes, titre: "Groupes de pays" }, groupeA],
     ["compare-btn", { cle: "comparer", libelle: "Comparer", icone: ICONES.comparer, titre: "Comparer deux pays" }, groupeA],
     ["historical-toggle-btn", { cle: "historique", libelle: "Historique", icone: ICONES.historique, titre: "Vue historique" }, groupeA],

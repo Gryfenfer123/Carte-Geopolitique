@@ -11,7 +11,7 @@ import { flagSvgSpan } from "./countryNames";
 import { mainPolygon } from "./groupMarkers";
 import { formatOwidNumber } from "./indicators";
 import { owidCategories, owidData } from "./design/owid";
-import { classBreaks, classIndex, classLabels, indicatorSource, yearRange } from "./mapLegendModel";
+import { classBreaks, classIndex, classLabels, yearRange } from "./mapLegendModel";
 import { boxOutline, inRegion, REGIONS, type Region } from "./mapRegions";
 import { drawInsets, INSET_COLUMN } from "./mapInsets";
 import { createInsetPicker } from "./mapInsetPicker";
@@ -91,11 +91,11 @@ async function indicatorBlock(deps: MapExportDeps, region: Region): Promise<Indi
   const fills = new Map<string, string>();
   const values = new Map<string, string>();
   for (const [iso, e] of entries) {
-    fills.set(iso, binary ? "#2c7fb8" : scheme[classIndex(e.v, breaks)]);
-    values.set(iso, binary ? "Membre" : formatOwidNumber(e.v, meta.decimals) + (meta.unit.startsWith("%") ? " %" : " " + meta.unit));
+    fills.set(iso, binary ? (e.v ? "#2c7fb8" : NON_MEMBER) : scheme[classIndex(e.v, breaks)]);
+    values.set(iso, binary ? (e.v ? "Membre" : "Non membre") : formatOwidNumber(e.v, meta.decimals) + (meta.unit.startsWith("%") ? " %" : " " + meta.unit));
   }
   const years = yearRange(shownYears);
-  const lines = ["Source : " + indicatorSource(meta.id), (years.includes(" ") ? "Années : " : "Année : ") + years];
+  const lines = ["Source : " + meta.source, (years.includes(" ") ? "Années : " : "Année : ") + years];
   const rows: LegendRow[] = binary
     ? [{ label: "Membre", color: "#2c7fb8", rank: 0 }, { label: "Non membre", color: NON_MEMBER, rank: 0 }]
     : [

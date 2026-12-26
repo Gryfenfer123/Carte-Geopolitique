@@ -6,7 +6,7 @@
 
 export type OwidEntry = { v: number; y: number };
 export type OwidData = Record<string, Record<string, OwidEntry>>;
-export type OwidIndicator = { id: string; label: string; unit: string; decimals: number };
+export type OwidIndicator = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 export type OwidCategory = { id: string; label: string; indicators: OwidIndicator[] };
 
 function charger<T>(nom: string): Promise<T | null> {
