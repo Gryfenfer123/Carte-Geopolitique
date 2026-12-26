@@ -3,6 +3,10 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 (nuit) — **Frises du Japon (`frises_v16.sql`) et de la Turquie (`frises_v17.sql`)**, exécutées par Claude, création seulement.
+  **Points à reprendre avec Martin** :
+  1. Japon : Edo commence en 1603 (Columbia, Pittsburgh) alors que Hawai'i Press donne 1600 ; Sekigahara est donc dans « Unification ». Kamakura = 1185 (1192 = nomination de shōgun, débat savant). Taishō/Shōwa/Heisei : peu de sources croisées (Hawai'i Press, Columbia). Sekigahara : mois seul (octobre 1600), le jour varie selon les sources. Tokugawa 1603 : année seule. Constitution Meiji : sources officielles japonaises, peu d'universitaires.
+  2. Turquie : une seule frise « Empire ottoman → République » ; bornes 1299 (début ottoman usuel), 1839 (Tanzimat, DergiPark/Charles/METU), 1876 (Constitution), 1923. L'abolition du sultanat (1922) tombe donc dans « Fin de l'Empire ottoman » et le califat (1924) dans la République. La période 1876-1923 est peu sourcée côté périodisation (convention de ma part : à valider).
 - 2026-12-26 (nuit) — **Frises de la Russie (`frises_v14.sql`) et de la Chine (`frises_v15.sql`)**, demandées par Martin (« avance sur le plus de pays… sources universitaires et détaillées »), exécutées par Claude via Supabase, création seulement.
   **Points à reprendre avec Martin** :
   1. Russie : périodes de Bucknell (860 / 1689 / 1917 / 1991) recoupées par la Cambridge History of Russia (1689, 1917) ; 860 est la date de départ de Bucknell (862 est aussi courante). Événements sans source universitaire forte : 988 (baptême, date approximative, titre « vers 988 »), 1547 (couronnement d'Ivan IV, année seule : 16 janv. ancien style = 26 janv. nouveau style, Wikipédia hésite), 1861 (manifeste daté 3 mars nouveau style = 19 févr. ancien style), 1991 (accords du 8 déc. puis dissolution du 26 déc. ; sources RFE/RL, bibliothèque présidentielle russe, TVP). 1917 : 7 nov. nouveau style (25 oct. ancien style). 1721 : 2 nov. nouveau style.
