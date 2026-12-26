@@ -250,6 +250,7 @@ RLS**. Règles :
 | arbres_v178 | Photos libres (Wikimedia Commons) pour 1 101 fiches sans photo (`photo_url` seulement si vide). Idempotente, aucune suppression. |
 | arbres_v179 | Photos libres (vague 2, tous types d’images) pour 108 fiches sans photo. Idempotente, aucune suppression. |
 | arbres_v180 | Cadrage des 1 209 photos ajoutées (v178/v179) : `#cadre=X,Y` ou `#cadre=contain` en fin d’adresse, lu par `src/photoFraming.ts`. Idempotente, aucune suppression. |
+| arbres_v181 | Photos libres (vague 3, 457 fiches), posées avec leur cadrage ; l’adresse est calculée en SQL (md5 Commons + encodage). Idempotente, aucune suppression. |
 | `data_owid_load.sql` + `owid_chunks/` | Chargement des données d'indicateurs (rejouable, upserts) — à exécuter après v1 à v7 |
 | frises_v2 | Frises : table `timeline_reigns` (règnes d'un membre d'arbre sur une frise : dates + sources) ; lecture publique, écriture admin ; ne touche à aucune donnée existante — **non exécutée** au 2026-11-02 |
 | frises_v1 | Frises : EXEMPLE « Histoire de France » — 3 frises emboîtées (14 périodes ; Révolution : 4 ; Convention : 3), 40 points avec fiches vides sourcées ; ajoute des données, ne modifie aucune table, idempotent — à exécuter une seule fois (une 2e exécution ne duplique rien) |
