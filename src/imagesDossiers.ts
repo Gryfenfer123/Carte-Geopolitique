@@ -73,14 +73,18 @@ export function garderLesImages() {
   });
 }
 
-/** Les bannières de catégorie servent à tous les dossiers : on les prépare quelques secondes
- *  après l'ouverture du site, pour qu'elles soient déjà là au premier dossier. */
+/** Images des dossiers, par paliers après l'ouverture du site : d'abord les bannières de catégorie
+ *  (elles servent à tous les dossiers), puis les couvertures de rubrique et les photos des textes. */
 export function demarrerPrechargementBannieres(client: SupabaseClient) {
   if (!connexionConfortable()) return;
   window.addEventListener("load", () => {
     setTimeout(async () => {
       const { data } = await client.from("dossier_categories").select("image_url").not("image_url", "is", null);
-      void prechargerImages((data || []).map((c) => c.image_url as string));
+      await prechargerImages((data || []).map((c) => c.image_url as string));
+      const rubriques = await client.from("dossier_sections").select("cover_image_url").not("cover_image_url", "is", null);
+      await prechargerImages((rubriques.data || []).map((s) => s.cover_image_url as string));
+      const textes = await client.from("dossier_entries").select("photo_url").not("photo_url", "is", null);
+      await prechargerImages((textes.data || []).map((t) => t.photo_url as string));
     }, 4_000);
   });
 }
