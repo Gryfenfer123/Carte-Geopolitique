@@ -1,0 +1,233 @@
+{
+ "_lisez-moi": [
+  "Corrections de noms français de la carte historique (décidées le 2026-12-26, chantier historique) : libellés Wikidata venus d'un identifiant qui désignait un AUTRE État.",
+  "« apres » rempli = traduction littérale du nom d'origine, classée « proposée, à confirmer » ; « apres » null = on retire le libellé et le nom d'origine s'affiche.",
+  "Application : python3 scripts/historique/appliquer_corrections_noms.py (idempotent). Contrôle : node scripts/historique/tester-noms-liens.mjs.",
+  "« partages_revus » : libellés français portés par plusieurs États, examinés un par un le 2026-12-26 et jugés voulus (phases successives d'un même État, régimes successifs d'un même pays, ou usage français courant). Les dates affichées dans la fiche les distinguent. Un NOUVEAU libellé partagé fait échouer le test : il faut l'examiner avant de l'ajouter."
+ ],
+ "corrections": [
+  {
+   "nom": "Yugoslavia",
+   "avant": "république fédérative socialiste de Yougoslavie",
+   "apres": "Yougoslavie",
+   "raison": "Le libellé venait de l'identifiant Q83286, qui est celui de la République fédérative socialiste de Yougoslavie (1945–1992). L'État de la carte (1919–1945) est antérieur : traduction littérale du nom d'origine."
+  },
+  {
+   "nom": "Ceylon",
+   "avant": "Ceylan britannique",
+   "apres": "Ceylan",
+   "raison": "Le libellé venait de l'identifiant Q918153 (Ceylan britannique, 1815–1948). L'État de la carte (1236–1504) précède de plusieurs siècles la période britannique : traduction littérale du nom d'origine."
+  },
+  {
+   "nom": "Luxembourg",
+   "avant": "duché de Luxembourg",
+   "apres": null,
+   "raison": "Le libellé venait de l'identifiant Q2719360 (duché de Luxembourg, 1353–1795). L'État de la carte (1890–2024) est le Luxembourg moderne. Pas de libellé : le nom d'origine « Luxembourg » est aussi le nom français."
+  },
+  {
+   "nom": "Norway-Denmark",
+   "avant": "royaume de Danemark et de Norvège",
+   "apres": "Norvège-Danemark",
+   "raison": "Le libellé venait de l'identifiant Q62651 (union Danemark-Norvège, 1536–1814), anachronique pour l'État de la carte (1046–1055) : traduction littérale du nom d'origine."
+  },
+  {
+   "nom": "Principality of Serbia",
+   "avant": "Rascie",
+   "apres": "Principauté de Serbie",
+   "raison": "« Rascie » est le nom français de la grande principauté de Serbie (identifiant Q1311990, XIe–XIIIe siècle), pas de la principauté de l'État de la carte (768–961) : traduction littérale du nom d'origine."
+  },
+  {
+   "nom": "Great Yuan",
+   "avant": "dynastie Yuan en Chine",
+   "apres": null,
+   "raison": "Le libellé venait de l'identifiant Q7313 (dynastie Yuan de Chine, 1271–1368), sans rapport avec l'entité de la carte (-110 → 50). Pas de traduction sûre : le nom d'origine s'affiche."
+  }
+ ],
+ "partages_revus": {
+  "adal": [
+   "Adal Sultanate",
+   "Sultanate of Harar"
+  ],
+  "albanie": [
+   "Albania",
+   "Republic of Albania"
+  ],
+  "anasazis": [
+   "Puebloans - Aztec Regional System",
+   "Puebloans - Chaco Regional System"
+  ],
+  "antigonides": [
+   "Antigonid Dynasty",
+   "Antigonid Macedonia"
+  ],
+  "arménie": [
+   "Armenia",
+   "Republic of Armenia"
+  ],
+  "bahreïn": [
+   "Bahrain",
+   "Kingdom of Bahrain"
+  ],
+  "birmanie": [
+   "Burma",
+   "Union of Myanmar"
+  ],
+  "brésil": [
+   "Federated Republic of Brazil",
+   "Republic of Brazil",
+   "Unitary State of Brazil"
+  ],
+  "cambodge": [
+   "Cambodia",
+   "Kingdom of Cambodia"
+  ],
+  "chypre": [
+   "Cyprus Condominium",
+   "Republic of Cyprus"
+  ],
+  "cuba": [
+   "Communist Cuba",
+   "Republic of Cuba"
+  ],
+  "dioclée": [
+   "Great Principality of Duklja",
+   "Kingdom of Duklja"
+  ],
+  "empire britannique": [
+   "British Colonial Empire",
+   "British Empire"
+  ],
+  "empire colonial portugais": [
+   "Portuguese Colonies",
+   "Portuguese Empire"
+  ],
+  "empire pândya": [
+   "Pandya Dynasty",
+   "Pandya Empire"
+  ],
+  "estonie": [
+   "Estonia",
+   "Republic of Estonia"
+  ],
+  "frise": [
+   "Frisia",
+   "Frisia Kingdom"
+  ],
+  "göktürks": [
+   "Eastern Göktürks",
+   "Western Göktürks"
+  ],
+  "haïti": [
+   "Haiti",
+   "Republic of Haiti"
+  ],
+  "koweït": [
+   "Kuwait",
+   "State of Kuwait"
+  ],
+  "maison capétienne d'anjou-sicile": [
+   "Capetian House of Anjou",
+   "House of Anjou-Sicily"
+  ],
+  "makurie": [
+   "Makuria",
+   "Makuria Kingdom"
+  ],
+  "malaya": [
+   "Federation of Malaya",
+   "Malaya"
+  ],
+  "mogholistan": [
+   "Eastern Moghulistan",
+   "Moghulistan",
+   "Western Moghulistan"
+  ],
+  "monaco": [
+   "Kingdom of Monaco",
+   "Principality of Monaco"
+  ],
+  "principauté de galicie-volhynie": [
+   "Galicia-Volhynia",
+   "Halych-Volhynia occupation",
+   "Principality of Galicia-Volhynia"
+  ],
+  "principauté de riazan": [
+   "Principality of Ryazan",
+   "Ryazan"
+  ],
+  "principauté de tourov et pinsk": [
+   "Principality of Pinsk",
+   "Principality of Turov",
+   "Principality of Turov and Pinsk"
+  ],
+  "qatar": [
+   "Qatar",
+   "Qatar Dynasty",
+   "State of Qatar"
+  ],
+  "rhodes": [
+   "Domain of Rhodes",
+   "Rhodes"
+  ],
+  "royaume de haute-bourgogne": [
+   "Upper Burgundy",
+   "Upper Burgundy and Italy"
+  ],
+  "royaume de kutai": [
+   "Kutai Kingdom",
+   "Sultanate of Kutai Kartanegara"
+  ],
+  "royaume de lazique": [
+   "Kingdom of Lazica",
+   "Lazica"
+  ],
+  "royaume de naples": [
+   "Kingdom of Naples",
+   "Kingdom of Naples (Napoleonic)"
+  ],
+  "royaume de provence": [
+   "Kingdom of Lower Burgundy",
+   "Lower Burgundy"
+  ],
+  "royaume de wei": [
+   "Cao Wei",
+   "Wei"
+  ],
+  "royaume du kanem-bornou": [
+   "Bornu Empire",
+   "Empire of Kanem"
+  ],
+  "rus' de kiev": [
+   "Kievan Rus'",
+   "Rus'"
+  ],
+  "serbie": [
+   "Republic of Serbia",
+   "Serbia"
+  ],
+  "syrie": [
+   "Ba'athist Syria",
+   "Republic of Syria",
+   "Syria"
+  ],
+  "venezuela": [
+   "Republic of Venezuela",
+   "Venezuela"
+  ],
+  "xiongnu": [
+   "Southern Xiongnu",
+   "Xiongnu"
+  ],
+  "égypte": [
+   "Arab Republic of Egypt",
+   "Republic of Egypt"
+  ]
+ },
+ "notes_partages": {
+  "royaume de wei": "« Wei » (royaume des Royaumes combattants) et « Cao Wei » (Trois Royaumes) s'écrivent tous deux « royaume de Wei » en français courant ; les dates les distinguent.",
+  "royaume de naples": "Deux royaumes distincts (royaume angevin puis aragonais, et royaume napoléonien) ; le libellé Wikidata est le même, les dates les distinguent.",
+  "malaya": "Le territoire (« Malaya », 1294–1351) et la Fédération de Malaya (1958–1962) portent le même nom français ; les dates les distinguent.",
+  "serbie": "« Serbia » (1918) et « Republic of Serbia » (depuis 2006) : même pays à deux époques.",
+  "haïti": "Haïti à deux époques (1792–1802 ; 1936–2024) : même pays."
+ }
+}

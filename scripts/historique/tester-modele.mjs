@@ -91,10 +91,11 @@ const france = M.lignesALAnnee(index, 1550).find((l) => M.nomDeLigne(index, l) =
 const df = M.decoderTrace(trace(france[3]));
 verifier(df.centre[0] > 42 && df.centre[0] < 51 && df.centre[1] > -5 && df.centre[1] < 8, `centre du royaume de France en 1550 : ${df.centre}`);
 
-// Liens
+// Liens (la France n'a plus d'identifiant Wikidata : le sien était celui de la Restauration, retiré le 2026-12-26 → on prend les Ming)
 const meta = index.meta[france[0]];
-verifier((M.lienWikidata(meta) ?? "").startsWith("https://www.wikidata.org/wiki/Q"), "lien Wikidata");
 verifier((M.lienWikipedia(meta) ?? "").startsWith("https://en.wikipedia.org/wiki/"), "lien Wikipédia");
+const metaMing = index.meta[M.lignesALAnnee(index, 1500).find((l) => M.nomDeLigne(index, l) === "Ming Dynasty")[0]];
+verifier((M.lienWikidata(metaMing) ?? "").startsWith("https://www.wikidata.org/wiki/Q"), "lien Wikidata");
 verifier(M.lienWikidata(["x", "", "", ""]) === null && M.lienWikipedia(["x", "", "", ""]) === null, "liens absents → null");
 
 // Noms français
@@ -107,7 +108,9 @@ verifier(M.nomAffiche(nomsFr, "Nom inconnu xyz") === "Nom inconnu xyz", "nom inc
 verifier(M.nomAffiche({ version: 1, fr: { x: "élam" }, traduits: [] }, "x") === "Élam", "première lettre en majuscule");
 verifier(M.estTraduction(nomsFr, "Roman Empire") === true && M.estTraduction(nomsFr, "Ming Dynasty") === false, "drapeau traduction");
 const sansFr = new Set();
-for (const m of index.meta) if (!nomsFr.fr[M.nomSansParentheses(index.noms[m[0]])]) sansFr.add(index.noms[m[0]]);
+// Exception voulue : les noms dont le libellé français a été retiré exprès (corrections_noms_fr.json, « apres » vide) gardent leur nom d'origine.
+const volontairementSansFr = new Set(JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "corrections_noms_fr.json"), "utf8")).corrections.filter((c) => c.apres === null).map((c) => c.nom));
+for (const m of index.meta) if (!nomsFr.fr[M.nomSansParentheses(index.noms[m[0]])] && !volontairementSansFr.has(index.noms[m[0]])) sansFr.add(index.noms[m[0]]);
 verifier(sansFr.size === 0, `${sansFr.size} entité(s) sans nom français : ${[...sansFr].slice(0, 5)}`);
 verifier(nomsFr.traduits.every((n) => n in nomsFr.fr), "chaque traduction listée existe");
 

@@ -9,8 +9,12 @@ Données source : Cliopatria v0.2.1 (CC BY 4.0), voir `public/data/historique/SO
 | `corrections_dates.py` + `corrections_dates_manuelles.json` + `corrections_dates_wikidata.txt` | Avance les débuts/fins d'entités à leur date historique sourcée (garde-fous : fenêtre entre deux instantanés, pas de trou, pas de doublon). Rapport : `corrections_dates_rapport.json`. |
 | `audit/` | Mesures de l'audit des frontières (lecture seule) ; résultats : `docs/chantiers/historique_audit_2026-10-24.md`. |
 | `verifier_donnees.py` | Contrôle la structure des fichiers produits et, si on lui donne le fichier d'origine, la fidélité des contours (recouvrement). |
-| `construire_noms_fr.py` | Construit `noms_fr.json` (noms français) à partir de `wikidata_fr_brut.json` (libellés Wikidata récupérés le 2026-10-23, positions = index dans `index.json`) et de `traductions_fr.json` (propositions à relire). Liste `EXCLUS` = libellés Wikidata hors-sujet. |
+| `construire_noms_fr.py` | Construit `noms_fr.json` (noms français) à partir de `wikidata_fr_brut.json` (libellés Wikidata récupérés le 2026-10-23, positions = index dans `index.json`). **Plus rejouable tel quel** : il attend l'ancien index de 1 590 noms alors que l'index actuel en a 1 558 (régénéré avec `--debut -700`) ; `noms_fr.json` publié est correct (clés = noms), et les corrections se font par `corrections_noms_fr.json` et de `traductions_fr.json` (propositions à relire). Liste `EXCLUS` = libellés Wikidata hors-sujet. |
 | `tester-modele.mjs` | Teste `src/historiqueModel.ts` sur les vraies données (Node 22.18+ : `node scripts/historique/tester-modele.mjs`). |
+| `corrections_liens.json` + `appliquer_corrections_liens.py` | **Liens Wikipédia/Wikidata retirés** de `index.json` (champ `meta`) parce qu'ils désignent un autre sujet que l'État (79 entrées, raison de chacune), plus les listes d'identifiants partagés et d'écarts de dates déjà examinés. Le script est idempotent ; **à relancer après toute régénération de `index.json`** (`preparer_cliopatria.py`). |
+| `corrections_noms_fr.json` + `appliquer_corrections_noms.py` | **Noms français corrigés** dans `noms_fr.json` (libellé Wikidata venu d'un identifiant d'un autre État), plus la liste des libellés partagés déjà examinés. Idempotent ; à relancer après tout rebuild de `noms_fr.json`. |
+| `generer_doc_liens_retires.py` | Écrit le registre lisible `docs/sources/historique_liens_retires.md` (liens retirés, noms corrigés, raisons, sources) à partir des deux JSON ci-dessus : généré, ne jamais l'éditer à la main. |
+| `tester-noms-liens.mjs` | Teste liens et noms : retraits tenus, aucun lien vide ne fait de lien, identifiants Wikidata partagés ou dates incompatibles seulement s'ils ont été examinés, noms français partagés idem, registre à jour. **Un cas nouveau fait échouer le test : il faut l'examiner, pas le faire taire.** |
 | `construire_familles.py` + `familles/familles.json` | Construit `public/data/historique/couleurs.json` : une base de teinte par famille d'États (lignée), une variante proche par régime. Seules les familles `statut = "source"` servent, et seulement avec leurs sources (le programme refuse sinon). |
 | `familles/generer_doc_sources.py` | Écrit le registre `docs/sources/historique_familles.md` à partir de `familles.json` (ne jamais l'éditer à la main). |
 | `familles/exporter_sources_publiques.py` | Écrit `public/data/historique/familles_sources.json` (sources de chaque famille, lues par la fiche d'État du site) à partir de `familles.json` : copie publique **générée**, ne jamais l'éditer à la main ; à relancer avec `generer_doc_sources.py`. |
@@ -65,3 +69,13 @@ node scripts/historique/tester-fiche.mjs                           # doit affich
 python3 -I scripts/historique/apercu_couleurs.py public/data/historique /tmp/france.png famille:france     # coup d'œil (ou carte:1900)
 ```
 Règle : une famille n'est active qu'avec ≥ 1 source universitaire et ≥ 1 ouvrage de référence dont la page a été ouverte (voir `docs/sources/README.md`). Les colonies et vassaux prennent la nuance de l'ensemble Cliopatria du moment.
+
+## Lancer tous les tests de la carte historique (ils sont aussi lancés à chaque mise en ligne)
+```bash
+npm run test:historique     # modèle, couleurs, fiche, comparaison, noms et liens : ≈ 8 s (Node 22.18+, d'où Node 22 dans .github/workflows)
+```
+
+## Après une régénération des données (ordre)
+1. `preparer_cliopatria.py` (index, tracés) → 2. `corrections_dates.py` / `corrections_formes.py` … (chantiers de dates et de formes) →
+3. **`appliquer_corrections_liens.py`** → 4. (si `noms_fr.json` est reconstruit) **`appliquer_corrections_noms.py`** →
+5. `generer_doc_liens_retires.py` → 6. `npm run test:historique`. Si `tester-noms-liens.mjs` signale un cas nouveau, l'examiner (voir ci-dessus).

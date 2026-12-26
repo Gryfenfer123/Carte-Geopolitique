@@ -131,7 +131,7 @@ vérifiées par `.github/workflows/verify.yml`. Regarder l'onglet **Actions** du
 À lire avant d'embaucher ou de confier le projet à quelqu'un : ce sont les vrais chantiers de
 solidité, par ordre d'importance.
 
-1. **Aucun test automatisé** dans le dépôt, alors que la spécification des frises parle de
+1. **Presque aucun test automatisé** dans le dépôt (exceptions : la carte historique a 5 tests sur ses vraies données, lancés à chaque mise en ligne par `npm run test:historique` depuis le 2026-12-26 ; quelques tests `test:*` isolés), alors que la spécification des frises parle de
    logique « testée ». `friseModel.ts` est pur (sans DOM) et se prête bien aux tests : à
    ajouter en premier (Vitest), puis pour les règles de dates et de périodes.
 2. **Migrations incomplètes** (v13–v18, v21–v23, v25 absentes) : la base ne peut pas être

@@ -13,7 +13,8 @@
     "test:grouplabels": "tsc src/groupLabels.ts --ignoreConfig --outDir node_modules/.cache/grouplabels --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/grouplabels/package.json && node scripts/tests/groupLabels.test.mjs",
     "test:groupbacklink": "tsc src/groupBackLink.ts --ignoreConfig --outDir node_modules/.cache/groupbacklink --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/groupbacklink/package.json && node scripts/tests/groupBackLink.test.mjs",
     "test:memoire": "node --experimental-strip-types scripts/test-memoire.mjs && node scripts/test-memoire-donnees.mjs",
-    "test:access": "tsc src/design/access.ts --ignoreConfig --outDir node_modules/.cache/access --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/access/package.json && node scripts/tests/access.test.mjs"
+    "test:access": "tsc src/design/access.ts --ignoreConfig --outDir node_modules/.cache/access --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/access/package.json && node scripts/tests/access.test.mjs",
+    "test:historique": "node --experimental-strip-types scripts/historique/tester-modele.mjs && node --experimental-strip-types scripts/historique/tester-couleurs.mjs && node --experimental-strip-types scripts/historique/tester-fiche.mjs && node --experimental-strip-types scripts/historique/tester-comparaison.mjs && node --experimental-strip-types scripts/historique/tester-noms-liens.mjs"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

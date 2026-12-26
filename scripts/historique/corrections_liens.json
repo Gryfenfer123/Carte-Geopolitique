@@ -1,0 +1,1139 @@
+{
+ "_lisez-moi": [
+  "Liens Wikipédia/Wikidata RETIRÉS de la carte historique parce qu'ils pointent vers un autre sujet que l'État de la carte (décidé le 2026-12-26, chantier historique).",
+  "Principe : on ne devine jamais un lien ; dans le doute on retire (règle « dans le doute, on n'écrit pas »). On ne remplace rien : un lien retiré n'est pas remplacé par un autre.",
+  "Chaque entrée dit : l'État (nom Cliopatria), le lien d'origine (wikipedia, wikidata), ce qui est retiré, le motif court (cas) et la raison détaillée.",
+  "Application : python3 scripts/historique/appliquer_corrections_liens.py (idempotent). À relancer après toute régénération de index.json par preparer_cliopatria.py.",
+  "Contrôle : node scripts/historique/tester-noms-liens.mjs (échoue si un lien retiré réapparaît, ou si un identifiant Wikidata est partagé par plusieurs États sans avoir été examiné).",
+  "« partages_qid_revus » : identifiants Wikidata portés par plusieurs États APRÈS les retraits, examinés un par un le 2026-12-26 et jugés voulus (phases d'un même État ou régimes successifs d'un même pays : mêmes pages Wikipédia). « ecarts_dates_revus » : liens dont les dates Wikidata ne recoupent pas la période de la carte (±60 ans), examinés et gardés (catégories dans « avis_categories »). Un NOUVEAU cas fait échouer le test : l'examiner avant de l'ajouter."
+ ],
+ "retraits": [
+  {
+   "nom": "Jin",
+   "wikipedia": "Jin (Chinese state)",
+   "wikidata": "Q6201794",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q6201794 est celui de « Former Jin » (dates Wikidata : 896 → 923), un autre État de la base : il ne peut pas décrire aussi « Jin »."
+  },
+  {
+   "nom": "Qi",
+   "wikipedia": "Qi (state)",
+   "wikidata": "Q1143524",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1143524 est celui de « Northern Qi » (dates Wikidata : 550 → 577), un autre État de la base : il ne peut pas décrire aussi « Qi »."
+  },
+  {
+   "nom": "Wu",
+   "wikipedia": "Wu (state)",
+   "wikidata": "Q274488",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q274488 est celui de « Eastern Wu » (dates Wikidata : 198 → 280), un autre État de la base : il ne peut pas décrire aussi « Wu »."
+  },
+  {
+   "nom": "Lu",
+   "wikipedia": "Lu (state)",
+   "wikidata": "Q555994",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q555994 est celui de « Aq Qoyunlu » (dates Wikidata : 1378 → 1508), un autre État de la base : il ne peut pas décrire aussi « Lu »."
+  },
+  {
+   "nom": "Song",
+   "wikipedia": "Song (state)",
+   "wikidata": "Q7462",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q7462 est celui de « Northern Song / Southern Song (la dynastie Song) » (dates Wikidata : 960 → 1279), un autre État de la base : il ne peut pas décrire aussi « Song »."
+  },
+  {
+   "nom": "Qin",
+   "wikipedia": "Qin (state)",
+   "wikidata": "Q1471995",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1471995 est celui de « Former Qin » (dates Wikidata : 350 → 394), un autre État de la base : il ne peut pas décrire aussi « Qin »."
+  },
+  {
+   "nom": "Yan",
+   "wikipedia": "Yan (state)",
+   "wikidata": "Q1472004",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1472004 est celui de « Former Yan » (dates Wikidata : 337 → 370), un autre État de la base : il ne peut pas décrire aussi « Yan »."
+  },
+  {
+   "nom": "Yan",
+   "wikipedia": "Eighteen Kingdoms",
+   "wikidata": "Q1472004",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1472004 est celui de « Former Yan » (dates Wikidata : 337 → 370), un autre État de la base : il ne peut pas décrire aussi « Yan »."
+  },
+  {
+   "nom": "Han",
+   "wikipedia": "Han (state)",
+   "wikidata": "Q1968654",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1968654 est celui de « Beylik of Saruhan » (dates Wikidata : 1313 → 1412), un autre État de la base : il ne peut pas décrire aussi « Han »."
+  },
+  {
+   "nom": "Wei",
+   "wikipedia": "Wei (state)",
+   "wikidata": "Q320930",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q320930 est celui de « Cao Wei » (dates Wikidata : 220 → 265), un autre État de la base : il ne peut pas décrire aussi « Wei »."
+  },
+  {
+   "nom": "Wei",
+   "wikipedia": "Eighteen Kingdoms",
+   "wikidata": "Q320930",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q320930 est celui de « Cao Wei » (dates Wikidata : 220 → 265), un autre État de la base : il ne peut pas décrire aussi « Wei »."
+  },
+  {
+   "nom": "Zhao",
+   "wikipedia": "Zhao (state)",
+   "wikidata": "Q1574107",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1574107 est celui de « Former Zhao » (dates Wikidata : 304 → 329), un autre État de la base : il ne peut pas décrire aussi « Zhao »."
+  },
+  {
+   "nom": "Yue",
+   "wikipedia": "Yue (state)",
+   "wikidata": "Q1936158",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1936158 est celui de « Minyue » (dates Wikidata : -334 → -110), un autre État de la base : il ne peut pas décrire aussi « Yue »."
+  },
+  {
+   "nom": "Cao",
+   "wikipedia": "Cao (state)",
+   "wikidata": "Q204077",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q204077 est celui de « Cao Cao », un autre État de la base : il ne peut pas décrire aussi « Cao ». Le site Wikidata indique d'ailleurs que Q204077 est une personne (le général Cao Cao)."
+  },
+  {
+   "nom": "Xia",
+   "wikipedia": "Xia",
+   "wikidata": "Q7427",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q7427 est celui de « Western Xia » (dates Wikidata : 1038 → 1227), un autre État de la base : il ne peut pas décrire aussi « Xia »."
+  },
+  {
+   "nom": "Liang Dynasty",
+   "wikipedia": "Liang dynasty",
+   "wikidata": "Q783489",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q783489 est celui de « Later Liang Dynasty » (dates Wikidata : 907 → 923), un autre État de la base : il ne peut pas décrire aussi « Liang Dynasty »."
+  },
+  {
+   "nom": "Joseon",
+   "wikipedia": "Joseon",
+   "wikidata": "Q28405",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q28405 est celui de « Gojoseon » (dates Wikidata : -2333 → -108), un autre État de la base : il ne peut pas décrire aussi « Joseon »."
+  },
+  {
+   "nom": "Roman Republic",
+   "wikipedia": "Roman Republic",
+   "wikidata": "Q175881",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q175881 est celui de « Revolutionary Roman Republic » (dates Wikidata : 1798 → 1799), un autre État de la base : il ne peut pas décrire aussi « Roman Republic »."
+  },
+  {
+   "nom": "Roman Empire",
+   "wikipedia": "Roman Empire",
+   "wikidata": "Q12544",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q12544 est celui de « Eastern Roman Empire » (dates Wikidata : 285 → 1453), un autre État de la base : il ne peut pas décrire aussi « Roman Empire »."
+  },
+  {
+   "nom": "Kingdom of France",
+   "wikipedia": "Kingdom of France",
+   "wikidata": "Q207162",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q207162 est celui de « Bourbon Kingdom of France » (dates Wikidata : 1815 → 1830), un autre État de la base : il ne peut pas décrire aussi « Kingdom of France »."
+  },
+  {
+   "nom": "Buyid Dynasty",
+   "wikipedia": "Buyid dynasty",
+   "wikidata": "Q12536",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q12536 est celui de « Abbasid Caliphate » (dates Wikidata : 750 → 1258), un autre État de la base : il ne peut pas décrire aussi « Buyid Dynasty »."
+  },
+  {
+   "nom": "Ceylon",
+   "wikipedia": "Sri Lanka",
+   "wikidata": "Q918153",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q918153 est celui de « British Ceylon » (dates Wikidata : 1815 → 1948), un autre État de la base : il ne peut pas décrire aussi « Ceylon »."
+  },
+  {
+   "nom": "Luxembourg",
+   "wikipedia": "Luxembourg",
+   "wikidata": "Q2719360",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q2719360 est celui de « Duchy of Luxembourg » (dates Wikidata : 1353 → 1795), un autre État de la base : il ne peut pas décrire aussi « Luxembourg »."
+  },
+  {
+   "nom": "Malaya",
+   "wikipedia": "Malaya",
+   "wikidata": "Q1479726",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1479726 est celui de « Federation of Malaya » (dates Wikidata : 1948 → 1963), un autre État de la base : il ne peut pas décrire aussi « Malaya »."
+  },
+  {
+   "nom": "Serbia",
+   "wikipedia": "Serbia",
+   "wikidata": "Q1311990",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q1311990 est celui de « Grand Principality of Serbia » (dates Wikidata : 1084 → 1217), un autre État de la base : il ne peut pas décrire aussi « Serbia »."
+  },
+  {
+   "nom": "Duchy of Wrocław",
+   "wikipedia": "Duchy of Wrocław",
+   "wikidata": "Q568638",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q568638 est celui de « Duchy of Silesia » (dates Wikidata : 1138 → 1742), un autre État de la base : il ne peut pas décrire aussi « Duchy of Wrocław »."
+  },
+  {
+   "nom": "First French colonial empire",
+   "wikipedia": "French colonial empire ",
+   "wikidata": "Q71084",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q71084 est celui de « First French Empire » (dates Wikidata : 1804 → 1815), un autre État de la base : il ne peut pas décrire aussi « First French colonial empire »."
+  },
+  {
+   "nom": "Yugoslavia",
+   "wikipedia": "Yugoslavia",
+   "wikidata": "Q83286",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q83286 est celui de « Socialist Federal Republic of Yugoslavia », un autre État de la base : il ne peut pas décrire aussi « Yugoslavia »."
+  },
+  {
+   "nom": "Republic of China",
+   "wikipedia": "Republic of China (1912-1949)",
+   "wikidata": "Q148",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q148 est celui de « People's Republic of China », un autre État de la base : il ne peut pas décrire aussi « Republic of China »."
+  },
+  {
+   "nom": "Slovakia",
+   "wikipedia": "Slovakia",
+   "wikidata": "Q33946",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q33946 est celui de « Czechoslovakia » (dates Wikidata : 1918 → 1992), un autre État de la base : il ne peut pas décrire aussi « Slovakia »."
+  },
+  {
+   "nom": "Romania",
+   "wikipedia": "Romania",
+   "wikidata": "Q203493",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q203493 est celui de « Kingdom of Romania » (dates Wikidata : 1881 → 1947), un autre État de la base : il ne peut pas décrire aussi « Romania »."
+  },
+  {
+   "nom": "Lebanon",
+   "wikipedia": "Lebanon",
+   "wikidata": "Q139708",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q139708 est celui de « French Mandate for Syria and Lebanon » (dates Wikidata : 1923 → 1946), un autre État de la base : il ne peut pas décrire aussi « Lebanon »."
+  },
+  {
+   "nom": "Republic of Albania",
+   "wikipedia": "Albania",
+   "wikidata": "Q467864",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q467864 est celui de « People's Socialist Republic of Albania » (dates Wikidata : 1946 → 1992), un autre État de la base : il ne peut pas décrire aussi « Republic of Albania »."
+  },
+  {
+   "nom": "Republic of Bulgaria",
+   "wikipedia": "Bulgaria",
+   "wikidata": "Q121932",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q121932 est celui de « People's Republic of Bulgaria » (dates Wikidata : 1946 → 1990), un autre État de la base : il ne peut pas décrire aussi « Republic of Bulgaria »."
+  },
+  {
+   "nom": "Republic of Korea",
+   "wikipedia": "South Korea",
+   "wikidata": "Q423",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q423 est celui de « Democratic People's Republic of Korea », un autre État de la base : il ne peut pas décrire aussi « Republic of Korea »."
+  },
+  {
+   "nom": "Republic of Vietnam",
+   "wikipedia": "South Vietnam",
+   "wikidata": "Q172640",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q172640 est celui de « Democratic Republic of Vietnam » (dates Wikidata : 1945 → 1976), un autre État de la base : il ne peut pas décrire aussi « Republic of Vietnam »."
+  },
+  {
+   "nom": "Republic of the Congo",
+   "wikipedia": "Republic of the Congo",
+   "wikidata": "Q974",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q974 est celui de « Democratic Republic of the Congo », un autre État de la base : il ne peut pas décrire aussi « Republic of the Congo »."
+  },
+  {
+   "nom": "Guinea",
+   "wikipedia": "Guinea",
+   "wikidata": "Q983",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q983 est celui de « Equatorial Guinea », un autre État de la base : il ne peut pas décrire aussi « Guinea »."
+  },
+  {
+   "nom": "Republic of Yemen",
+   "wikipedia": "Yemen",
+   "wikidata": "Q199841",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q199841 est celui de « People's Democratic Republic of Yemen » (dates Wikidata : 1967 → 1990), un autre État de la base : il ne peut pas décrire aussi « Republic of Yemen »."
+  },
+  {
+   "nom": "Mexico",
+   "wikipedia": "Mexico",
+   "wikidata": "Q5062192",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q5062192 est celui de « Centralist Mexico » (dates Wikidata : 1835 → 1846), un autre État de la base : il ne peut pas décrire aussi « Mexico »."
+  },
+  {
+   "nom": "Japan",
+   "wikipedia": "Japan",
+   "wikidata": "Q188712",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q188712 est celui de « Empire of Japan » (dates Wikidata : 1868 → 1947), un autre État de la base : il ne peut pas décrire aussi « Japan »."
+  },
+  {
+   "nom": "Haiti",
+   "wikipedia": "Haiti",
+   "wikidata": "Q2006756",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q2006756 est celui de « Empire of Haiti » (dates Wikidata : 1804 → 1806), un autre État de la base : il ne peut pas décrire aussi « Haiti »."
+  },
+  {
+   "nom": "Syria",
+   "wikipedia": "Syria",
+   "wikidata": "Q41137",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "Les dates Wikidata de l'identifiant Q41137 (-2025 → -609) ne peuvent pas être celles du pays actuel : cet identifiant désigne autre chose (un territoire ou un État antique), pas « Syria » (1973–2024)."
+  },
+  {
+   "nom": "Ukraine",
+   "wikipedia": "Ukraine",
+   "wikidata": "Q598570",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q598570 est aussi celui de « Sloboda Ukraine » (une région historique, 1670–1768) dans la base : il ne peut pas décrire à la fois cette région et le pays actuel « Ukraine »."
+  },
+  {
+   "nom": "Hungary",
+   "wikipedia": "Hungary",
+   "wikidata": "Q28513",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q28513 est celui de « Austria-Hungary » (dates Wikidata : 1867 → 1918), un autre État de la base : il ne peut pas décrire aussi « Hungary »."
+  },
+  {
+   "nom": "Denmark",
+   "wikipedia": "Denmark",
+   "wikidata": "Q350186",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-d-un-autre-etat",
+   "raison": "L'identifiant Q350186 est aussi celui de « Danish Magnates », rattaché à la page « Christopher II of Denmark » (un roi) : il ne peut pas décrire à la fois ce roi et le pays actuel « Denmark »."
+  },
+  {
+   "nom": "Chauhan Dynasty",
+   "wikipedia": "Chauhan Dynasty",
+   "wikidata": "Q1068371",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q1068371 est donné à plusieurs États différents (Chauhan Dynasty ; Han Dynasty) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Han Dynasty",
+   "wikipedia": "Han dynasty",
+   "wikidata": "Q1068371",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q1068371 est donné à plusieurs États différents (Chauhan Dynasty ; Han Dynasty) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Indo-Sasanian Empire",
+   "wikipedia": "Kushano-Sasanian Kingdom",
+   "wikidata": "Q1661685",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q1661685 est donné à plusieurs États différents (Indo-Sasanian Empire ; Sasanian Empire) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Sasanian Empire",
+   "wikipedia": "Sasanian Empire",
+   "wikidata": "Q1661685",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q1661685 est donné à plusieurs États différents (Indo-Sasanian Empire ; Sasanian Empire) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Later Western Liang",
+   "wikipedia": "Western Liang (555–587)",
+   "wikidata": "Q4186404",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q4186404 est donné à plusieurs États différents (Later Western Liang ; Western Liang) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Western Liang",
+   "wikipedia": "Western Liang (Sixteen Kingdoms)",
+   "wikidata": "Q4186404",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q4186404 est donné à plusieurs États différents (Later Western Liang ; Western Liang) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Oghuz Turks",
+   "wikipedia": "Oghuz Khagan",
+   "wikidata": "Q2118293",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q2118293 est donné à plusieurs États différents (Oghuz Turks ; Turks) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Turks",
+   "wikipedia": "Turk",
+   "wikidata": "Q2118293",
+   "retirer": [
+    "wikidata"
+   ],
+   "cas": "identifiant-partage-incertain",
+   "raison": "L'identifiant Q2118293 est donné à plusieurs États différents (Oghuz Turks ; Turks) : un seul peut être le bon et on ne peut pas savoir lequel sans source. Retiré à tous."
+  },
+  {
+   "nom": "Athenian Coalition",
+   "wikipedia": "Peloponnesian War",
+   "wikidata": "Q33745",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Peloponnesian War » parle d'une guerre (431–404 av. J.-C.). L'identifiant Q33745 (dates Wikidata : -431 → -404), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Qarlugs",
+   "wikipedia": "Mongol invasion of Central Asia",
+   "wikidata": "Q2330335",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Mongol invasion of Central Asia » parle d'une invasion mongole (1216–1221), pas des Qarluqs. L'identifiant Q2330335 (dates Wikidata : 1216 → 1221), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Kingdom of Pajana",
+   "wikipedia": "Lontara script",
+   "wikidata": "Q1074947",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Lontara script » parle d'une écriture (le lontara). L'identifiant Q1074947, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Zhai",
+   "wikipedia": "Qin dynasty",
+   "wikidata": "Q7183",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Qin dynasty » parle de la dynastie Qin, un autre État. L'identifiant Q7183 (dates Wikidata : -221 → -206), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Cuban Nationalists",
+   "wikipedia": "Fidel Castro",
+   "wikidata": "Q11256",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Fidel Castro » est la biographie de Fidel Castro (né en 1926), sans lien avec les indépendantistes de 1895–1899. L'identifiant Q11256, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Sultanate of Bone",
+   "wikipedia": "Sultan",
+   "wikidata": "Q43292",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Sultan » est la page du titre de « sultan », pas celle du sultanat de Bone. L'identifiant Q43292, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Barghawata Conference",
+   "wikipedia": "Casablanca",
+   "wikidata": "Q7903",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Casablanca » est la page de la ville actuelle de Casablanca, pas celle de la confédération. L'identifiant Q7903, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "County of Barcelona",
+   "wikipedia": "Girona",
+   "wikidata": "Q7038",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Girona » est la page de la ville de Gérone, pas celle du comté de Barcelone. L'identifiant Q7038, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Omani Slave Coast",
+   "wikipedia": "Omanis",
+   "wikidata": "Q4334533",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Omanis » est la page du peuple omanais, pas celle de la côte omanaise d'Afrique de l'Est. L'identifiant Q4334533, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Hungarian Nationalists",
+   "wikipedia": "Austria-Hungary",
+   "wikidata": "Q28513",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Austria-Hungary » parle de l'Autriche-Hongrie, l'État que ces nationalistes combattaient. L'identifiant Q28513 (dates Wikidata : 1867 → 1918), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Great Yuan",
+   "wikipedia": "Yuan dynasty",
+   "wikidata": "Q7313",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Yuan dynasty » parle de la dynastie Yuan de Chine (1271–1368), pas du Dayuan (Ferghana) de l'Antiquité. L'identifiant Q7313 (dates Wikidata : 1271 → 1368), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Great Mongol State",
+   "wikipedia": "Yuan dynasty",
+   "wikidata": "Q7313",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page Wikipédia « Yuan dynasty » parle de la dynastie Yuan de Chine (1271–1368), pas de l'État mongol de 1912–1923. L'identifiant Q7313 (dates Wikidata : 1271 → 1368), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Southern Liang",
+   "wikipedia": "Liang dynasty",
+   "wikidata": "Q1069868",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-etat",
+   "raison": "La page Wikipédia « Liang dynasty » parle de la dynastie Liang (502–557), pas des Liang du Sud (397–414). L'identifiant Q1069868 (dates Wikidata : 502 → 587), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Norway-Denmark",
+   "wikipedia": "Denmark-Norway",
+   "wikidata": "Q62651",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-etat",
+   "raison": "La page Wikipédia « Denmark-Norway » parle de l'union Danemark-Norvège de 1536–1814, pas de celle de 1046–1055. L'identifiant Q62651 (dates Wikidata : 1536 → 1814), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Duchy of Łęczyca",
+   "wikipedia": "Łęczyca Voivodeship",
+   "wikidata": "Q970940",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-etat",
+   "raison": "La page Wikipédia « Łęczyca Voivodeship » parle de la voïvodie de Łęczyca (à partir de 1339), une autre unité administrative. L'identifiant Q970940 (dates Wikidata : 1339 → 1793), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "County of Brabant",
+   "wikipedia": "Landgraviate of Brabant",
+   "wikidata": "Q751868",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "page-d-un-autre-etat",
+   "raison": "La page Wikipédia « Landgraviate of Brabant » parle du landgraviat de Brabant (1085–1183), une autre entité. L'identifiant Q751868 (dates Wikidata : 1085 → 1183), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Grand Duchy of Kraków",
+   "wikipedia": "Grand Duchy of Kraków",
+   "wikidata": "Q688918",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Grand Duchy of Kraków » parle du grand-duché autrichien de Cracovie (1846–1918), pas de celui de 1279–1293. L'identifiant Q688918 (dates Wikidata : 1846 → 1918), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Republic of Baden",
+   "wikipedia": "Republic of Baden",
+   "wikidata": "Q690821",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Republic of Baden » parle de la République de Bade de 1918–1945, pas de celle de 1849. L'identifiant Q690821 (dates Wikidata : 1918 → 1945), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Tahirid Sultanate",
+   "wikipedia": "Tahirid dynasty",
+   "wikidata": "Q373981",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Tahirid dynasty » parle des Tahirides du Khorassan (821–873), pas des Tahirides du Yémen (XVe siècle). L'identifiant Q373981 (dates Wikidata : 821 → 873), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "People's Republic of Zanzibar",
+   "wikipedia": "People's Republic of Zanzibar",
+   "wikidata": "Q157535",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « People's Republic of Zanzibar » parle de la république populaire de Zanzibar de 1964, pas de l'État de 1856–1889. L'identifiant Q157535 (dates Wikidata : 1964 → 1964), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Kingdom of Lithuania",
+   "wikipedia": "Kingdom of Lithuania",
+   "wikidata": "Q1656775",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Kingdom of Lithuania » parle du royaume de Mindaugas (XIIIe siècle), pas de l'État de 1919–1939. L'identifiant Q1656775 (dates Wikidata : 1251 → 1263), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Italian Republic",
+   "wikipedia": "Italy",
+   "wikidata": "Q38",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Italy » parle de l'Italie actuelle (République italienne), pas de la République italienne de Napoléon (1803–1813). L'identifiant Q38, associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Principality of Serbia",
+   "wikipedia": "Principality of Serbia",
+   "wikidata": "Q1311990",
+   "retirer": [
+    "wikipedia",
+    "wikidata"
+   ],
+   "cas": "homonyme",
+   "raison": "La page Wikipédia « Principality of Serbia » parle de la principauté de Serbie de 1815–1882 (la principauté du haut Moyen Âge a une autre page). L'identifiant Q1311990 (dates Wikidata : 1084 → 1217), associé à cette page dans la base, est retiré avec elle."
+  },
+  {
+   "nom": "Spanish Empire",
+   "wikipedia": "History of Spain (1808–1874)",
+   "wikidata": "Q80702",
+   "retirer": [
+    "wikipedia"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page « History of Spain (1808–1874) » est une histoire d'une période de l'Espagne, pas la page de l'empire espagnol ; l'identifiant Q80702 (dates Wikidata 1492 → 1976) reste, car il correspond bien à l'Empire espagnol."
+  },
+  {
+   "nom": "Dutch Cape Colony",
+   "wikipedia": "Dutch Cape Coast",
+   "wikidata": "Q4807130",
+   "retirer": [
+    "wikipedia"
+   ],
+   "cas": "page-d-un-autre-sujet",
+   "raison": "La page « Dutch Cape Coast » n'est pas celle de la colonie du Cap ; l'identifiant Q4807130 (dates Wikidata 1652 → 1795) reste, car il correspond bien à la colonie hollandaise du Cap."
+  }
+ ],
+ "avis_categories": {
+  "territoire": "Page d'un territoire (région, île, ville) que l'État a occupé : piste large, jamais une preuve. Wikidata date l'unité administrative moderne, d'où l'écart.",
+  "pays": "Page du pays actuel pour un État antérieur du même pays ; Wikidata date le pays actuel, d'où l'écart.",
+  "autre-phase": "Même État ou même lignée à une autre phase que celle dont Wikidata donne les dates.",
+  "meme-nom": "Même nom que l'État de la carte, mais Wikidata date une autre époque de ce nom : à confirmer.",
+  "partielles": "Dates Wikidata incomplètes (début sans fin, ou une seule année) : l'écart n'est pas probant."
+ },
+ "partages_qid_revus": {
+  "Q1050": [
+   "Eswatini",
+   "Swaziland"
+  ],
+  "Q1057118": [
+   "Chenla",
+   "Land Chenla",
+   "Water Chenla"
+  ],
+  "Q1059707": [
+   "Lan Na",
+   "Lan Na Kingdom"
+  ],
+  "Q1108445": [
+   "Kievan Rus'",
+   "Rus'"
+  ],
+  "Q1139762": [
+   "Bornu Empire",
+   "Empire of Kanem"
+  ],
+  "Q1191125": [
+   "Eastern Chagatai Khanate",
+   "Eastern Moghulistan",
+   "Moghulistan",
+   "Western Moghulistan"
+  ],
+  "Q12491027": [
+   "Balinese Kingdom",
+   "Early Balinese Kingdoms"
+  ],
+  "Q1252942": [
+   "Great Principality of Duklja",
+   "Kingdom of Duklja"
+  ],
+  "Q12536": [
+   "Abbasid Caliphate",
+   "Abbasid Caliphate/Buyid Dynasty"
+  ],
+  "Q12548": [
+   "Holy Roman Empire",
+   "Holy Roman Empire Minor States"
+  ],
+  "Q13590051": [
+   "Burgundian Kingdom",
+   "Burgundians"
+  ],
+  "Q136884": [
+   "Kingdom of Lazica",
+   "Lazica"
+  ],
+  "Q146246": [
+   "Carolingian Empire",
+   "Kingdom of the Franks",
+   "Merovingian Empire"
+  ],
+  "Q148499": [
+   "Electorate of Brandenburg",
+   "Margraviate of Brandenburg"
+  ],
+  "Q155": [
+   "Brazilian Republic",
+   "Federated Republic of Brazil",
+   "Republic of Brazil",
+   "Unitary State of Brazil"
+  ],
+  "Q17427": [
+   "Chinese Communists",
+   "Communist Party of China"
+  ],
+  "Q1794655": [
+   "Kutai Kingdom",
+   "Sultanate of Kutai Kartanegara"
+  ],
+  "Q188836": [
+   "Southern Xiongnu",
+   "Xiongnu"
+  ],
+  "Q191": [
+   "Estonia",
+   "Republic of Estonia"
+  ],
+  "Q200262": [
+   "Kingdom of Navarre",
+   "Kingdom of Pamplona"
+  ],
+  "Q200464": [
+   "Portuguese Colonies",
+   "Portuguese Empire"
+  ],
+  "Q205466": [
+   "Eastern Göktürks",
+   "Western Göktürks"
+  ],
+  "Q2096678": [
+   "Beylik of Isfendiyar",
+   "Beylik of Sinop"
+  ],
+  "Q227": [
+   "Azerbaijan Democratic Republic",
+   "Republic of Azerbaijan"
+  ],
+  "Q229": [
+   "Cyprus Condominium",
+   "Republic of Cyprus"
+  ],
+  "Q235": [
+   "Kingdom of Monaco",
+   "Principality of Monaco"
+  ],
+  "Q2365048": [
+   "Adal Sultanate",
+   "Sultanate of Harar"
+  ],
+  "Q237325": [
+   "Antigonid Dynasty",
+   "Antigonid Macedonia"
+  ],
+  "Q239502": [
+   "Galicia-Volhynia",
+   "Halych-Volhynia occupation",
+   "Principality of Galicia-Volhynia"
+  ],
+  "Q241": [
+   "Communist Cuba",
+   "Republic of Cuba"
+  ],
+  "Q25979": [
+   "Eastern Kushans",
+   "Kushan Empire",
+   "Western Kushans"
+  ],
+  "Q269109": [
+   "Principality of Ryazan",
+   "Ryazan"
+  ],
+  "Q28567": [
+   "Later Mayan City-States",
+   "Mayan City-States"
+  ],
+  "Q33235": [
+   "Upper Burgundy",
+   "Upper Burgundy and Italy"
+  ],
+  "Q33242": [
+   "Kingdom of Lower Burgundy",
+   "Lower Burgundy"
+  ],
+  "Q398": [
+   "Bahrain",
+   "Kingdom of Bahrain"
+  ],
+  "Q399": [
+   "Armenia",
+   "Republic of Armenia"
+  ],
+  "Q424": [
+   "Cambodia",
+   "Kingdom of Cambodia"
+  ],
+  "Q43048": [
+   "Domain of Rhodes",
+   "Rhodes"
+  ],
+  "Q4332415": [
+   "Four Oirats",
+   "Oirat Confederation"
+  ],
+  "Q4492881": [
+   "Frisia",
+   "Frisia Kingdom"
+  ],
+  "Q45813": [
+   "Hunnic Empire",
+   "Huns"
+  ],
+  "Q459188": [
+   "Kingdom of Mann",
+   "Kingdom of the Isles"
+  ],
+  "Q478805": [
+   "Puebloans - Aztec Regional System",
+   "Puebloans - Chaco Regional System"
+  ],
+  "Q4807130": [
+   "Dutch Cape Colony",
+   "Napoleonic Batavia Republic"
+  ],
+  "Q494354": [
+   "Eastern Kara-Khanids",
+   "Kara-Khanids",
+   "Western Karakhanid Khanate"
+  ],
+  "Q5349053": [
+   "Chang-shan",
+   "Dai",
+   "Henan",
+   "Hán",
+   "Jiaodong",
+   "Jibei",
+   "Jiujiang",
+   "Liaodong",
+   "Linjiang",
+   "Sai",
+   "Yin",
+   "Yong"
+  ],
+  "Q581741": [
+   "Chimor",
+   "Chimu Empire"
+  ],
+  "Q631210": [
+   "Nogai Horde",
+   "Small Horde"
+  ],
+  "Q671362": [
+   "Principality of Pinsk",
+   "Principality of Turov",
+   "Principality of Turov and Pinsk"
+  ],
+  "Q717": [
+   "Republic of Venezuela",
+   "Venezuela"
+  ],
+  "Q7245121": [
+   "Principality of Valona",
+   "Principality of Valona and Kanina"
+  ],
+  "Q7462": [
+   "Northern Song",
+   "Southern Song"
+  ],
+  "Q79": [
+   "Arab Republic of Egypt",
+   "Republic of Egypt"
+  ],
+  "Q796": [
+   "Iraqi Republic",
+   "Republic of Iraq"
+  ],
+  "Q817": [
+   "Kuwait",
+   "State of Kuwait"
+  ],
+  "Q829356": [
+   "Makuria",
+   "Makuria Kingdom"
+  ],
+  "Q83546": [
+   "Principality of Rostov-Suzdal",
+   "Principality of Vladimir-Suzdal"
+  ],
+  "Q836": [
+   "Burma",
+   "Union of Myanmar"
+  ],
+  "Q840601": [
+   "East Turkestan",
+   "East Turkestan Republic"
+  ],
+  "Q844910": [
+   "Pandya Dynasty",
+   "Pandya Empire"
+  ],
+  "Q846": [
+   "Qatar",
+   "Qatar Dynasty",
+   "State of Qatar"
+  ],
+  "Q858": [
+   "Ba'athist Syria",
+   "Republic of Syria"
+  ],
+  "Q8680": [
+   "British Colonial Empire",
+   "British Empire"
+  ],
+  "Q939200": [
+   "Capetian House of Anjou",
+   "House of Anjou-Sicily"
+  ]
+ },
+ "ecarts_dates_revus": {
+  "Janapada of Kamboja|Q2586782": "partielles",
+  "Janapada of Kuru|Q1068408": "autre-phase",
+  "Minaeans|Q1177379": "partielles",
+  "Early Cheras|Q877155": "autre-phase",
+  "Aquitaine|Q1179": "territoire",
+  "Strathclyde|Q124661": "territoire",
+  "Cyprus Condominium|Q229": "territoire",
+  "Kingdom of Pamplona|Q200262": "autre-phase",
+  "County of Rosellón|Q13522657": "territoire",
+  "Taifa of Córdoba|Q2285679": "meme-nom",
+  "County of Touraine|Q605051": "territoire",
+  "Michoacán|Q79861": "territoire",
+  "Isle of Man|Q9676": "territoire",
+  "County of Béarn|Q213763": "territoire",
+  "Cambodia|Q424": "pays",
+  "Bahrain|Q398": "pays",
+  "French Colony of Guiana|Q3769": "territoire",
+  "Duchy of Mecklenburg|Q109252949": "meme-nom",
+  "Pahang Sultanate|Q30592233": "meme-nom",
+  "Swaziland|Q1050": "pays",
+  "Armenia|Q399": "pays",
+  "Azerbaijan Democratic Republic|Q227": "pays"
+ }
+}
