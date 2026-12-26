@@ -182,3 +182,11 @@ body[data-group-style="duotone"] path.group-highlight { fill-opacity: .95; strok
 /* Drapeaux : le remplissage (le drapeau du pays) est posé par le code */
 body[data-group-style="drapeaux"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1.2; }
 body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .5; }
+
+/* ---------- retour depuis la fiche d'un pays ---------- */
+.gd-backbar {
+  display: block; width: 100%; text-align: left; margin: 0 0 10px; padding: 8px 12px;
+  border: 1.5px solid var(--d-line); border-radius: 10px;
+  background: var(--d-well); color: var(--d-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.gd-backbar:hover { text-decoration: underline; }

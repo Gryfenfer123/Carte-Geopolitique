@@ -24,6 +24,7 @@ import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
+import { initGroupBackLink } from "./groupBackLink";
 import { GROUP_STYLES, applyGroupStyle, ensureFlagPattern, hueOf, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
@@ -638,6 +639,16 @@ export function initGroupsSystem(deps: {
   function renderGroupsPanel() {
     directory.render();
   }
+
+  // Fiche d'un pays ouverte depuis une organisation : bouton « ← Retour à <organisation> » (src/groupBackLink.ts).
+  initGroupBackLink({
+    selectedOrg: () => directory.selected(),
+    orgName: (id) => groupDocs.get(id)?.name || null,
+    reopenOrg: (id) => {
+      $("groups-panel").classList.add("open");
+      directory.select(id);
+    },
+  });
 
   function newGroupId(): string {
     return "grp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
