@@ -27,6 +27,7 @@
 // ---------------------------------------------------------------------------
 
 import { ajouterFonds } from "./historiqueFonds";
+import { brancherComparaison } from "./historiqueComparaisonLien";
 import L from "leaflet";
 import "./historique.css";
 import { cleUnite, couleurEntite, ensembleDeLigne, familleDe } from "./historiqueCouleurs";
@@ -404,6 +405,12 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     carte?.fitBounds(REGIONS[i].bornes);
   });
   definirAnnee(annee);
+
+  // Bouton « Comparer » : deux cartes côte à côte (historiqueComparaison.ts, chargée au premier clic), parties de l'année et de la zone affichées ici.
+  brancherComparaison(racine.querySelector<HTMLElement>(".historique-commandes .historique-groupe:last-child")!, () => {
+    const b = carte?.getBounds();
+    return { annee, bornes: b ? [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]] : null };
+  });
 
   // Point d'extension pour le lien date ↔ vue historique (demande de Martin du 2026-10-06 : cliquer
   // une date dans une fiche ou une frise ouvre la carte à cette époque) — câblage prévu plus tard.

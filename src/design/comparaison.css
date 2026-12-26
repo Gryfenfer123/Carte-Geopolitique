@@ -1,0 +1,112 @@
+/* ===========================================================================
+   Comparaison de deux cartes historiques (src/historiqueComparaison.ts) — plein écran au-dessus de la carte historique.
+   Couleurs et polices : uniquement les jetons de tokens.css (Jour et Nuit). Aucune couleur écrite en dur.
+   =========================================================================== */
+
+.cmp {
+  display: none; position: fixed; inset: 0; z-index: 10600; flex-direction: column;
+  background: var(--d-paper); color: var(--d-ink); font-family: var(--font-ui);
+}
+.cmp.open { display: flex; }
+.cmp:focus { outline: 0; } /* l'écran reçoit le focus à l'ouverture : pas de cadre autour de toute la page */
+
+/* ---------- Barre du haut ---------- */
+.cmp-haut {
+  position: relative; display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap;
+  padding: 10px 62px 10px 20px; border-bottom: 1.5px solid var(--d-line); background: var(--d-paper);
+}
+.cmp-titre { margin: 0; font: 700 19px/1.1 var(--font-display); color: var(--d-ink); }
+.cmp-reglages { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--d-ink-2); }
+.cmp-reglages label { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-reglages select { padding: 5px 8px; font-size: 12.5px; }
+.cmp-case { cursor: pointer; }
+.cmp .close-x { position: absolute; top: 8px; right: 12px; }
+
+/* ---------- Les deux côtés ---------- */
+.cmp-cotes { flex: 1 1 auto; display: flex; gap: 0; min-height: 0; }
+.cmp-cote { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border-right: 1.5px solid var(--d-line); }
+.cmp-cote:last-child { border-right: 0; }
+
+.cmp-commandes {
+  display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap;
+  padding: 7px 12px; border-bottom: 1px dashed var(--d-line-2); background: var(--d-paper);
+  font-size: 12px; color: var(--d-ink-2);
+}
+.cmp-pastille {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: var(--d-r-pill);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--d-btn-bg); color: var(--d-btn-fg); font: 700 14px/1 var(--font-display);
+}
+.cmp-curseur { flex: 1 1 140px; min-width: 100px; }
+.cmp-annee { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-annee-champ { width: 78px; padding: 5px 7px; font-size: 12.5px; }
+.cmp-pas { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.cmp-pas .btn-small { padding: 4px 7px; font-size: 11.5px; }
+.cmp-zone { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-zone select { padding: 5px 8px; font-size: 12.5px; max-width: 210px; }
+
+/* Recherche d'un pays, d'une lignée ou d'un État */
+.cmp-recherche { position: relative; flex: 1 1 200px; min-width: 160px; }
+.cmp-recherche-champ { width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 12.5px; }
+.cmp-resultats {
+  position: absolute; left: 0; right: 0; top: calc(100% + 3px); z-index: 1300; margin: 0; padding: 4px; list-style: none;
+  max-height: 260px; overflow: auto; background: var(--d-paper); color: var(--d-ink);
+  border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2);
+}
+.cmp-resultats[hidden] { display: none; }
+.cmp-resultats li { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: var(--d-r-s); cursor: pointer; }
+.cmp-resultats li:hover, .cmp-resultats li.actif { background: var(--d-sel); color: var(--d-on-sel); }
+.cmp-res-nom { font-weight: 600; font-size: 13px; }
+.cmp-res-detail { font-size: 11px; line-height: 1.3; color: var(--d-ink-2); }
+.cmp-resultats li:hover .cmp-res-detail, .cmp-resultats li.actif .cmp-res-detail { color: inherit; }
+
+/* ---------- La carte ---------- */
+.cmp-carte-zone { position: relative; flex: 1 1 auto; min-height: 0; }
+.cmp-carte { position: absolute; inset: 0; }
+
+/* Date et lieu de la carte, en haut à droite (le zoom de Leaflet occupe le coin haut gauche). */
+.cmp-etiquette {
+  position: absolute; top: 10px; right: 10px; z-index: 1000; pointer-events: none; text-align: right;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+}
+.cmp-etiquette-annee, .cmp-etiquette-lieu {
+  background: var(--map-glass); color: var(--map-glass-ink); border-radius: var(--d-r-m); padding: 3px 10px;
+}
+.cmp-etiquette-annee { font: 700 22px/1.2 var(--font-display); }
+.cmp-etiquette-annee.loading { opacity: 0.55; }
+.cmp-etiquette-annee.loading::after { content: " ⋯"; }
+.cmp-etiquette-lieu { font: 600 12px/1.3 var(--font-ui); }
+.cmp-etiquette-lieu:empty { display: none; }
+/* Le nom est celui du lieu CHOISI pour le cadrage, pas celui de ce que montre la carte à cette date : on l'écrit clairement. */
+.cmp-etiquette-lieu::before { content: "Cadrage : "; font-weight: 400; }
+
+/* Fiche rapide d'un territoire cliqué */
+.cmp-info {
+  position: absolute; left: 10px; bottom: 26px; z-index: 1100; max-width: min(330px, calc(100% - 20px));
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m);
+  padding: 9px 36px 9px 12px; font-size: 12.5px; line-height: 1.45; box-shadow: var(--d-elev-2);
+}
+.cmp-info[hidden] { display: none; }
+.cmp-info h3 { margin: 0 0 4px; font: 700 16px/1.2 var(--font-display); color: var(--d-ink); }
+.cmp-info p { margin: 2px 0; }
+.cmp-info .close-x { position: absolute; top: 4px; right: 5px; }
+
+.cmp-message {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1200; margin: 0;
+  max-width: calc(100% - 24px); padding: 6px 12px; font-size: 12.5px; text-align: center;
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2);
+}
+.cmp-message[hidden] { display: none; }
+
+.cmp-source { margin: 0; padding: 5px 20px; border-top: 1.5px solid var(--d-line); font-size: 10.5px; }
+
+/* ---------- Écran étroit : les deux cartes l'une sous l'autre ---------- */
+@media (max-width: 820px) {
+  .cmp-cotes { flex-direction: column; }
+  .cmp-cote { border-right: 0; border-bottom: 1.5px solid var(--d-line); }
+  .cmp-cote:last-child { border-bottom: 0; }
+  .cmp-commandes { padding: 5px 10px; gap: 6px 8px; }
+  .cmp-pas .btn-small:nth-child(2), .cmp-pas .btn-small:nth-child(5) { display: none; } /* garde −100 −1 +1 +100 */
+  .cmp-source { display: none; }
+  .cmp-haut { padding-left: 12px; }
+}

@@ -13,6 +13,7 @@ import "./dossier.css";
 import "./frise.css";
 import "./tree.css";
 import "./groups.css";
+import "./comparaison.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";
 export { initShell } from "./shell";

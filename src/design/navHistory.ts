@@ -44,6 +44,7 @@ function lireCouchesOuvertes(): Cle[] {
   if (ouvert("genealogy-view")) res.push("arbre");
   if (ouvert("timeline-view")) res.push("frise");
   if (document.getElementById("historical-toggle-btn")?.classList.contains("active")) res.push("historique");
+  if (ouvert("comparaison-view")) res.push("comparaison"); // comparaison de deux cartes (par-dessus la carte historique)
   return res;
 }
 
@@ -68,6 +69,8 @@ function fermer(cle: Cle): void {
     cliquer("timeline-back");
   } else if (cle === "historique") {
     cliquer("historical-toggle-btn");
+  } else if (cle === "comparaison") {
+    cliquer("comparaison-close");
   }
 }
 
@@ -193,6 +196,7 @@ export function initNavHistory(options: Options = {}): void {
     ["genealogy-view", CLASSE],
     ["timeline-view", CLASSE],
     ["historical-toggle-btn", CLASSE],
+    ["comparaison-view", CLASSE],
     ["auth-panel", CACHE],
   ];
   const obs = new MutationObserver(planifier);
