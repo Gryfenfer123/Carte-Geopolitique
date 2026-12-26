@@ -34,8 +34,6 @@ export type DirectoryApi = {
   /** null = cet aspect n'a pas de choix de fond. */
   currentBackdrop(): BackdropId | null;
   setBackdrop(id: BackdropId): void;
-  labelsOn(): boolean;
-  setLabels(on: boolean): void;
 };
 
 const EYE_SVG =
@@ -140,14 +138,6 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     wrap.appendChild(chips);
     const hint = api.styles.find((x) => x.id === cur)?.hint;
     if (hint) wrap.appendChild(el("p", "gd-styles-hint", hint));
-    const lab = el("label", "gd-check");
-    const box = el("input");
-    box.type = "checkbox";
-    box.checked = api.labelsOn();
-    box.addEventListener("change", () => api.setLabels(box.checked));
-    lab.appendChild(box);
-    lab.appendChild(document.createTextNode(" Afficher les organisations en haut de la carte"));
-    wrap.appendChild(lab);
     const bd = api.currentBackdrop();
     if (bd) {
       wrap.appendChild(el("div", "gd-styles-title gd-sub", "Fond de carte"));

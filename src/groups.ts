@@ -29,16 +29,13 @@ import { createGroupFiche } from "./groupFiche";
 import { initGroupBackLink, armBackLink } from "./groupBackLink";
 import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
-import { renderBanner, type Area } from "./groupBanner";
 import { mainPolygon } from "./groupMarkers";
 import {
   BACKDROPS,
   GROUP_STYLES,
   applyBackdrop,
   applyGroupStyle,
-  applyLabels,
   ensureStripePattern,
-  readLabels,
   hasBackdropChoice,
   readBackdrop,
   readGroupStyle,
@@ -177,16 +174,6 @@ export function initGroupsSystem(deps: {
   let expandedGroupId: string | null = null;
   // Statut donné aux pays que l'on ajoute à une organisation (choisi dans l'éditeur ; par défaut le premier statut).
   const newMemberStatus = new Map<string, MemberStatus>();
-
-  /** Zone de carte réellement visible : hors menu de gauche, hors panneau ouvert à droite. */
-  function visibleMapArea(): Area {
-    let right = window.innerWidth;
-    document.querySelectorAll<HTMLElement>(".side-panel.open").forEach((p) => {
-      const r = p.getBoundingClientRect();
-      if (r.width > 100 && r.left > window.innerWidth / 3) right = Math.min(right, r.left);
-    });
-    return { left: 140, right };
-  }
 
   // -------------------------------------------------------------------------
   // Mode "Ajouter pays sur la carte" (édition d'un groupe) — porté de
@@ -667,11 +654,6 @@ export function initGroupsSystem(deps: {
       renderGroupHighlights();
       renderGroupsPanel();
     },
-    labelsOn: () => readLabels(),
-    setLabels: (on) => {
-      applyLabels(on);
-      renderGroupHighlights();
-    },
     backdrops: BACKDROPS,
     currentBackdrop: () => (hasBackdropChoice(readGroupStyle()) ? readBackdrop() : null),
     setBackdrop: (id) => {
@@ -709,14 +691,11 @@ export function initGroupsSystem(deps: {
   }
 
   // Fiche d'un pays ouverte depuis une organisation : bouton « ← Retour à <organisation> » (src/groupBackLink.ts).
-  // Les noms sur la carte se replacent quand un panneau latéral s'ouvre ou se ferme (zone visible différente).
-  let labelsRaf = 0;
-  const relayoutLabels = () => {
-    cancelAnimationFrame(labelsRaf);
-    labelsRaf = requestAnimationFrame(() => renderGroupHighlights());
-  };
-  document.querySelectorAll(".side-panel").forEach((p) => new MutationObserver(relayoutLabels).observe(p, { attributes: true, attributeFilter: ["class"] }));
-  window.addEventListener("resize", relayoutLabels);
+  // Carte allégée tant que le panneau Groupes ou la petite fiche d'organisation est ouvert (voir groups.css).
+  const focusPanels = ["groups-panel", "group-fiche-panel"].map((id) => document.getElementById(id)).filter((p): p is HTMLElement => !!p);
+  const syncFocus = () => document.body.classList.toggle("groups-focus", focusPanels.some((p) => p.classList.contains("open")));
+  focusPanels.forEach((p) => new MutationObserver(syncFocus).observe(p, { attributes: true, attributeFilter: ["class"] }));
+  syncFocus();
 
   initGroupBackLink({
     selectedOrg: () => directory.selected(),
@@ -896,10 +875,6 @@ export function initGroupsSystem(deps: {
       .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6))
       // Pays dans plusieurs organisations (hors Drapeaux) : la première donne l'aplat, chacune des suivantes ajoute ses rayures.
       .style("fill", (d) => (d.slot > 0 && style !== "drapeaux" ? ensureStripePattern(deps.gGroupsLayer.node()?.ownerSVGElement ?? null, d.color) : null));
-
-    // Noms des organisations affichées (option) : bandeau en haut de la carte, pas sur un pays.
-    if (readLabels()) renderBanner(visibleOrgs.map((o) => ({ id: o.id, name: o.name, color: o.color })), visibleMapArea());
-    else renderBanner([], visibleMapArea());
   }
 
   // -------------------------------------------------------------------------

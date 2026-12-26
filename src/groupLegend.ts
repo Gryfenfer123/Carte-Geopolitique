@@ -23,7 +23,10 @@ export function createGroupLegend(host: HTMLElement) {
       block.className = "gl-org";
       const title = document.createElement("div");
       title.className = "gl-title";
-      title.textContent = o.name;
+      const dot = document.createElement("i");
+      dot.className = "gl-dot";
+      dot.style.background = o.color;
+      title.append(dot, document.createTextNode(o.name));
       block.appendChild(title);
       legendRows(o.members).forEach((st) => {
         const row = document.createElement("div");

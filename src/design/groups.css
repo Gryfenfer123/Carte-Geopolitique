@@ -175,13 +175,16 @@ body[data-group-style="drapeaux"] path.group-highlight-near2 { stroke-dasharray:
 
 /* ---------- légende des organisations surlignées ---------- */
 .group-legend {
-  position: fixed; left: 440px; bottom: 14px; z-index: 600; max-width: 215px; max-height: 40vh; overflow: auto;
+  /* Carte unique des organisations affichées : le nom de chacune sert de titre à sa légende.
+     Alignée sur le haut du menu de gauche et des panneaux (y = 80px), juste à droite du menu. */
+  position: fixed; left: 142px; top: 80px; z-index: 600; width: 218px; max-height: calc(100vh - 170px); overflow: auto;
   background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
   padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 12px;
 }
 .group-legend[hidden] { display: none; }
 .gl-org + .gl-org { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line); }
-.gl-title { font-weight: 700; margin-bottom: 3px; }
+.gl-title { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.gl-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--d-paper), 0 0 0 3px var(--d-line); }
 .gl-row { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
 .gl-swatch { width: 16px; height: 11px; border-radius: 3px; background: var(--gc); border: 1.8px solid var(--gc); flex: none; }
 .gl-swatch.near { background: color-mix(in srgb, var(--gc) 30%, transparent); border-style: dashed; }
@@ -207,14 +210,11 @@ body[data-group-style="drapeaux"] .gl-swatch:not(.near) { background: repeating-
 /* ---------- rayures (pays dans plusieurs organisations) et noms sur la carte ---------- */
 body[data-group-style] path.group-highlight-extra { fill-opacity: .95; }
 .gd-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--d-ink-2); margin: 10px 0 0; cursor: pointer; }
-.group-banner {
-  position: fixed; top: 78px; z-index: 600; pointer-events: none;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-}
-.group-banner-chip {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px;
-  background: rgba(20, 24, 40, .82); color: #fff; backdrop-filter: blur(4px);
-  font: 700 13px/1 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
-}
-.group-banner-chip i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+
+/* ---------- carte allégée quand on explore les organisations ----------
+   Panneau Groupes (ou petite fiche) ouvert : on masque ce qui n'aide pas (légende générale, bascule de fond,
+   mode lecture). La croix du panneau les ramène. */
+body.groups-focus #legend-pill,
+body.groups-focus #legend,
+body.groups-focus #style-switch,
+body.groups-focus #readonly-toggle-btn { display: none !important; }

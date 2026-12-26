@@ -74,23 +74,6 @@ export function setGroupsActive(active: boolean) {
   document.body.classList.toggle("groups-active", active);
 }
 
-// Noms des organisations posés sur la carte (bandeau, src/groupBanner.ts) : activé par défaut pendant le test.
-const LABELS_KEY = "atlas-group-labels";
-export function readLabels(): boolean {
-  try {
-    return localStorage.getItem(LABELS_KEY) !== "0";
-  } catch {
-    return true;
-  }
-}
-export function applyLabels(on: boolean) {
-  try {
-    localStorage.setItem(LABELS_KEY, on ? "1" : "0");
-  } catch {
-    /* ignore */
-  }
-}
-
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /** Motif de rayures d'une couleur (pays dans plusieurs organisations : les rayures sont celles de l'organisation suivante). */
