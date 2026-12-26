@@ -22,3 +22,8 @@ Code : `groups.ts`, `links.ts`, `linkIndex.ts` (+ le mode groupe de `dossier.ts`
 ## Constat de départ (2026-11-02)
 - 25 groupes en base (14 du semis d'origine + groupes créés ensuite : UE, OTAN partenaires, GNL, minerais critiques…).
 - Droits : tout compte connecté peut modifier `group_members` (audit 2026-10-30, à traiter par le chantier `acces`).
+
+### 2026-12-26 (7) — Vérification des listes imprécises (groupes_v6)
+- **Fait** : listes OTAN (PfP 16 : Bosnie ajoutée ; Dialogue méditerranéen 7 ; Initiative d'Istanbul 4 ; partenaires dans le monde 8 ; total 35 = chiffre officiel), Mercosur (Venezuela « Membre suspendu », 7 États associés, Bolivie 7 août 2024), UE (9 candidats confirmés ; Géorgie « de fait à l'arrêt » selon la Commission le 4 nov. 2026), Conseil de sécurité (10 élus 2026 exacts ; lien erroné `ga12345` remplacé), Schengen 29 et zone euro 21 exacts. Migration exécutée par moi et contrôlée dans la base (OTAN 67 lignes, Mercosur 5 + 1 + 7).
+- **Sources** : `docs/sources/groupes.md`, section « Vérification des listes — 26 décembre 2026 ».
+- **Non vérifié / limites** : sources officielles surtout (OTAN, Mercosur, ONU, Commission) — pas de source universitaire pour la plupart des listes ; dates de candidature UE par pays non revérifiées une à une ; Conseil de sécurité à mettre à jour au 1er janvier 2027.
