@@ -2,6 +2,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-26 — arbres_v186 : 1 photo de plus ; passe Wikipédia de/es/it sur les 1 394 fiches restantes : une seule correspondance sûre. La recherche automatique est épuisée ; reste du travail manuel ou d'autres sources (musées, archives).
 - 2026-12-26 — arbres_v185 livrée et exécutée : 56 photos libres de plus (vague 5, pages Wikipédia), cadrées, 0 lien cassé.
 - 2026-12-26 — arbres_v184 : lien mort de Jacques de Monaco retiré (fichier supprimé de Commons, aucune image libre de remplacement). Contrôle de tous les liens d'images de la base (3 367) : 0 lien cassé.
 - 2026-12-26 — arbres_v183 livrée et exécutée : 263 photos libres de plus (vague 4), cadrées, 0 lien cassé ; fiches sans année incluses (contrôle dynastie/titre, à revoir en priorité).
@@ -236,7 +237,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v186** (`supabase/arbres/arbres_v186.sql`).  (v185 livrée et exécutée.)
+Prochaine migration : **arbres_v187** (`supabase/arbres/arbres_v187.sql`).  (v186 livrée et exécutée.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays

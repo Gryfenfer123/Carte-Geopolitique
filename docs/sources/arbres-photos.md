@@ -2334,3 +2334,12 @@ Image principale de la page Wikipédia (fr ou en) dont le titre reprend le nom d
 | f0f011e2 | [Abusaiduthmaniiicoin.jpg](https://commons.wikimedia.org/wiki/File:Abusaiduthmaniiicoin.jpg) | CC BY-SA 4.0 | Wikipédia fr |
 | f29d0341 | [SplitBaptistryKing.jpg](https://commons.wikimedia.org/wiki/File:SplitBaptistryKing.jpg) | CC BY-SA 4.0 | Wikipédia en |
 | fe81575b | [Eleonora_Barbara_Liechtenstein,_roz._Thun-Hohenstein.jpg](https://commons.wikimedia.org/wiki/File:Eleonora_Barbara_Liechtenstein%2C_roz._Thun-Hohenstein.jpg) | Public domain | Wikipédia fr |
+
+
+## arbres_v186 (1 fiche)
+
+Page Wikipédia italienne, nom identique et années citées ; licence vérifiée sur Commons. Passe de recherche sur les Wikipédia allemand, espagnol et italien : 1 394 fiches testées, une seule correspondance sûre.
+
+| Fiche | Fichier Commons | Licence | Source |
+|---|---|---|---|
+| a5c822ee | [Stefan_Uroš_III.jpg](https://commons.wikimedia.org/wiki/File:Stefan_Uro%C5%A1_III.jpg) | CC BY 4.0 | Wikipédia it |

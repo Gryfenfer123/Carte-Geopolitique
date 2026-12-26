@@ -257,6 +257,7 @@ RLS**. Règles :
 | arbres_v178 | Photos libres (Wikimedia Commons) pour 1 101 fiches sans photo (`photo_url` seulement si vide). Idempotente, aucune suppression. |
 | arbres_v179 | Photos libres (vague 2, tous types d’images) pour 108 fiches sans photo. Idempotente, aucune suppression. |
 | arbres_v180 | Cadrage des 1 209 photos ajoutées (v178/v179) : `#cadre=X,Y` ou `#cadre=contain` en fin d’adresse, lu par `src/photoFraming.ts`. Idempotente, aucune suppression. |
+| arbres_v186 | 1 photo libre (Stefan Uroš III Dečanski), après une passe de recherche sur les Wikipédia de, es, it. Idempotente, aucune suppression. |
 | arbres_v185 | Photos libres (vague 5, 56 fiches : image principale de la page Wikipédia, relues), posées avec leur cadrage. Idempotente, aucune suppression. |
 | arbres_v184 | Retire un lien d'image mort (Jacques de Monaco, fichier supprimé de Commons). Une seule fiche, ancien lien noté dans le fichier. |
 | arbres_v183 | Photos libres (vague 4, 263 fiches : recherche Wikidata par nom, y compris fiches sans année avec contrôle dynastie/titre), posées avec leur cadrage. Idempotente, aucune suppression. |
