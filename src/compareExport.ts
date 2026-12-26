@@ -33,7 +33,7 @@ type IndicatorRow = { category: string; label: string; unit: string; decimals: n
 export function initCompareSystem(deps: {
   getAllCountries: () => CompareCountry[];
   getCountryIndicatorRows: (c: { name: string; iso_a3: string }) => IndicatorRow[];
-  formatIndicatorValue: (v: number | null, decimals: number) => string;
+  formatIndicatorValue: (v: number | null, decimals: number, unit?: string) => string;
 }) {
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -42,7 +42,7 @@ export function initCompareSystem(deps: {
     <div id="compare-panel" class="panel side-panel">
       <button class="close-x" id="compare-close" aria-label="Fermer">&times;</button>
       <h2>Comparer deux pays</h2>
-      <p class="muted">Choisissez deux pays pour comparer leurs indicateurs (Our World in Data) côte à côte.</p>
+      <p class="muted">Choisissez deux pays pour comparer leurs indicateurs (sources officielles) côte à côte.</p>
       <div class="compare-pickers">
         <div class="compare-picker">
           <input type="text" id="compare-input-a" placeholder="Premier pays…" autocomplete="off">
@@ -145,9 +145,9 @@ export function initCompareSystem(deps: {
       const labelTd = document.createElement("td");
       labelTd.textContent = rowA.label + (rowA.unit ? " (" + rowA.unit + ")" : "");
       const aTd = document.createElement("td");
-      aTd.textContent = deps.formatIndicatorValue(rowA.value, rowA.decimals);
+      aTd.textContent = deps.formatIndicatorValue(rowA.value, rowA.decimals, rowA.unit);
       const bTd = document.createElement("td");
-      bTd.textContent = deps.formatIndicatorValue(rowB ? rowB.value : null, rowA.decimals);
+      bTd.textContent = deps.formatIndicatorValue(rowB ? rowB.value : null, rowA.decimals, rowA.unit);
       // Petite barre comparative inline quand les deux valeurs sont des
       // nombres positifs — simple indication visuelle, pas un graphique.
       if (rowA.value !== null && rowB && rowB.value !== null && rowA.value >= 0 && rowB.value >= 0) {

@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Reconstruit les indicateurs depuis les sources officielles, avec contrôle par une seconde source.
+
+Usage :  pip install openpyxl ; python3 scripts/indicateurs/importer.py
+Écrit :  public/data/raw/OWID_DATA.json et OWID_CATEGORIES.json (noms historiques, lus par le site)
+         docs/sources/indicateurs.md (fiches) et indicateurs-ecarts.csv (chiffres écartés)
+
+Règle (Martin, 2026-12-26) : organisme officiel, puis contrôle avec une autre source ; si l'écart est
+trop important, le chiffre n'est pas affiché tant qu'il n'a pas été revérifié.
+"""
+import csv
+import json
+import os
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sources as s  # noqa: E402
+
+RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CONSULTE = "2026-12-26"
+AN_MIN = 2016  # plus ancien que dix ans : on n'affiche pas
+
+# Nature du contrôle
+IND = "indépendant"    # autre organisme, autre calcul
+COPIE = "recopie"      # même donnée d'origine rediffusée : ne vérifie que la transcription
+AUCUN = "aucun"
+
+
+def W(code, nom=None):
+    return (f"Banque mondiale{f' ({nom})' if nom else ''}", f"https://data.worldbank.org/indicator/{code}", lambda: s.wb(code))
+
+
+def O(slug, nom, col=None):
+    return (f"Our World in Data ({nom})", f"https://ourworldindata.org/grapher/{slug}", lambda: s.owid_grapher(slug, col))
+
+
+def WPP(col, factor=1.0):
+    return ("ONU, World Population Prospects 2024", "https://population.un.org/wpp/downloads", lambda: s.wpp(col, factor))
+
+
+def I(code, nom="FMI, Perspectives de l'économie mondiale"):
+    return (nom, f"https://www.imf.org/external/datamapper/{code}", lambda: s.imf(code))
+
+
+def S(nom, url, fn):
+    return (nom, url, fn)
+
+
+UNSD = "https://unstats.un.org/unsd/snaama/Downloads"
+EIA = "https://www.eia.gov/international/data/world"
+OWID_E = "https://github.com/owid/energy-data"
+SIPRI = "https://www.sipri.org/databases/milex"
+UIS = "https://databrowser.uis.unesco.org/"
+GHO = "https://www.who.int/data/gho"
+TWH_PAR_QBTU = 293.07107
+
+
+def energie(col, factor=1.0):
+    return S("Energy Institute, traité par Our World in Data", OWID_E, lambda: s.owid_file("energy", col, factor))
+
+
+def eia(prod, factor=1.0):
+    return S("US Energy Information Administration", EIA, lambda: s.eia(prod, factor))
+
+
+def eia_par_habitant():
+    pop = s.wpp("TPopulation1July", 1000)
+    return {i: {y: v * TWH_PAR_QBTU * 1e9 / pop[i][y]
+                for y, v in d.items() if pop.get(i, {}).get(y)} for i, d in s.eia("44").items()}
+
+
+def part_population():
+    pop, mil = s.wb("SP.POP.TOTL"), s.wb("MS.MIL.TOTL.P1")
+    return {i: {y: 100 * v / pop[i][y] for y, v in d.items() if pop.get(i, {}).get(y)} for i, d in mil.items()}
+
+
+def reserves_pct():
+    res, pib = s.wb("FI.RES.TOTL.CD"), s.wb("NY.GDP.MKTP.CD")
+    return {i: {y: 100 * v / pib[i][y] for y, v in d.items() if pib.get(i, {}).get(y)} for i, d in res.items()}
+
+
+def fas_stock():
+    a = s.owid_grapher("nuclear-warhead-inventories", "Deployed strategic warheads")
+    b = s.owid_grapher("nuclear-warhead-inventories", "Deployed nonstrategic warheads")
+    c = s.owid_grapher("nuclear-warhead-inventories", "Nondeployed warheads")
+    return {i: {y: v + b[i][y] + c[i][y] for y, v in d.items()} for i, d in a.items()}
+
+
+# SIPRI Yearbook 2026, tableau 8A.1, colonne « military stockpile », janvier 2026 (recopié à la main).
+OGIVES = {"USA": 3700, "RUS": 4400, "GBR": 225, "FRA": 290, "CHN": 620, "IND": 190, "PAK": 170, "PRK": 60, "ISR": 90}
+OTAN = ("ALB BEL BGR CAN HRV CZE DNK EST FIN FRA DEU GRC HUN ISL ITA LVA LTU LUX MNE NLD MKD NOR POL PRT ROU SVK SVN "
+        "ESP SWE TUR GBR USA").split()
+UE = "AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split()
+
+
+def membres(liste):
+    return lambda: {i: {2026: 1.0 if i in liste else 0.0} for i in s.pays()}
+
+
+# id : (source officielle, source de contrôle, nature, écart absolu toléré, écart relatif toléré, options)
+# Le chiffre est écarté si |a - b| dépasse À LA FOIS la marge absolue et la marge relative.
+PLAN = {
+    "population": (W("SP.POP.TOTL"), WPP("TPopulation1July", 1000), IND, 20000, .05, {}),
+    "esperance_vie": (WPP("LEx"), S("OMS, Global Health Observatory", GHO, lambda: s.gho("WHOSIS_000001", "SEX_BTSX")), IND, 3, 0, {"max": 2023}),
+    "fecondite": (WPP("TFR"), W("SP.DYN.TFRT.IN"), COPIE, .25, .1, {"max": 2023}),
+    "age_median": (WPP("MedianAgePop"), O("median-age", "reprise ONU"), COPIE, 1, .05, {"max": 2023}),
+    "urbanisation": (O("share-of-population-urban", "ONU, World Urbanization Prospects 2025"), W("SP.URB.TOTL.IN.ZS"), IND, 10, 0, {}),
+    "taux_natalite": (WPP("CBR"), W("SP.DYN.CBRT.IN"), COPIE, 2, .1, {"max": 2023}),
+    "taux_mortalite": (WPP("CDR"), W("SP.DYN.CDRT.IN"), COPIE, 1.5, .15, {"max": 2023}),
+    "solde_migratoire": (WPP("NetMigrations", 1000), W("SM.POP.NETM"), COPIE, 20000, .25, {"max": 2023}),
+    "densite_population": (WPP("PopDensity"), W("EN.POP.DNST"), IND, 5, .1, {"max": 2023}),
+    "pop_moins_15": (W("SP.POP.0014.TO.ZS"), None, AUCUN, 0, 0, {}),
+    "pop_plus_65": (W("SP.POP.65UP.TO.ZS"), None, AUCUN, 0, 0, {}),
+
+    "pib": (W("NY.GDP.MKTP.PP.KD"), None, IND, 0, .2, {"ctrl": "pib_courant"}),
+    "pib_par_habitant": (W("NY.GDP.PCAP.PP.KD"), None, IND, 0, .2, {"ctrl": "pibh_courant"}),
+    "idh": (S("PNUD, Rapport sur le développement humain 2026", "https://hdr.undp.org/data-center/documentation-and-downloads", s.pnud_idh),
+            O("human-development-index", "reprise PNUD"), COPIE, .01, 0, {}),
+    "chomage": (W("SL.UEM.TOTL.ZS", "modèle de l'OIT"), I("LUR"), IND, 2.5, .25, {}),
+    "gini": (W("SI.POV.GINI"), O("economic-inequality-gini-index", "reprise Banque mondiale"), COPIE, .015, 0, {"facteur": .01}),
+    "pauvrete_extreme": (W("SI.POV.DDAY"), O("share-of-population-in-extreme-poverty", "reprise Banque mondiale"), COPIE, 1, .1, {}),
+    "inflation": (I("PCPIPCH"), W("FP.CPI.TOTL.ZG"), IND, 2, .2, {}),
+    "balance_commerciale_pct_pib": (W("NE.RSB.GNFS.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Exports"], ["Imports"])), IND, 4, .2, {}),
+    "reserves_change_pct_pib": (S("Banque mondiale (réserves / PIB)", "https://data.worldbank.org/indicator/FI.RES.TOTL.CD", reserves_pct), None, AUCUN, 0, 0, {}),
+    "part_agriculture_pib": (W("NV.AGR.TOTL.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Agriculture"])), IND, 3, .25, {}),
+    "part_industrie_pib": (W("NV.IND.TOTL.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Mining", "Construction"])), IND, 5, .2, {}),
+    "part_services_pib": (W("NV.SRV.TOTL.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Wholesale", "Transport", "Other Activities"])), IND, 6, .12, {}),
+
+    "co2_total": (S("Global Carbon Project, traité par Our World in Data", "https://github.com/owid/co2-data", lambda: s.owid_file("co2", "co2")),
+                  W("EN.GHG.CO2.MT.CE.AR5", "base EDGAR, Commission européenne"), IND, 3, .15, {}),
+    "co2_par_habitant": (S("Global Carbon Project, traité par Our World in Data", "https://github.com/owid/co2-data", lambda: s.owid_file("co2", "co2_per_capita")),
+                         W("EN.GHG.CO2.PC.CE.AR5", "base EDGAR"), IND, .5, .15, {}),
+    # Pas de contrôle : la série Jones et al. range une partie de l'agriculture avec les sols, les deux ne se comparent pas.
+    "ges_par_habitant": (W("EN.GHG.ALL.PC.CE.AR5", "base EDGAR, hors sols et forêts"), None, AUCUN, 0, 0, {}),
+    "energie_par_habitant": (energie("energy_per_capita"), S("US Energy Information Administration", EIA, eia_par_habitant), IND, 3000, .3, {}),
+    "part_renouvelables": (energie("renewables_share_energy"), eia("29"), IND, 10, .2, {"ctrl_serie": energie("renewables_electricity")}),
+    "part_fossile": (energie("fossil_share_energy"), eia("4411", 1), IND, 30, .2, {"ctrl_serie": energie("fossil_fuel_consumption"), "somme": ["4411", "4413", "4415"]}),
+    "part_charbon": (energie("coal_share_energy"), eia("4411", TWH_PAR_QBTU), IND, 20, .2, {"ctrl_serie": energie("coal_consumption")}),
+    "part_gaz": (energie("gas_share_energy"), eia("4413", TWH_PAR_QBTU), IND, 20, .2, {"ctrl_serie": energie("gas_consumption")}),
+    "part_petrole": (energie("oil_share_energy"), eia("4415", TWH_PAR_QBTU), IND, 20, .2, {"ctrl_serie": energie("oil_consumption")}),
+    "part_nucleaire": (energie("nuclear_share_energy"), eia("27"), IND, 5, .15, {"ctrl_serie": energie("nuclear_electricity")}),
+
+    "mil_pct_pib": (S("SIPRI, base des dépenses militaires", SIPRI, lambda: s.sipri("Share of GDP", 100)), W("MS.MIL.XPND.GD.ZS", "reprise SIPRI"), COPIE, .3, .1, {}),
+    "mil_depenses": (S("SIPRI, base des dépenses militaires", SIPRI, lambda: s.sipri("Constant (2024) US$", 1e6)), None, AUCUN, 0, 0, {}),
+    "effectifs_armee_pct": (S("IISS via Banque mondiale (rapporté à la population)", "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1", part_population), None, AUCUN, 0, 0, {}),
+    "effectifs_armee": (W("MS.MIL.TOTL.P1", "données IISS"), None, AUCUN, 0, 0, {}),
+    "ogives_nucleaires": (S("SIPRI Yearbook 2026 (stock militaire)", "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf", lambda: {i: {2026: float(v)} for i, v in OGIVES.items()}),
+                          S("Federation of American Scientists (mêmes auteurs en partie)", "https://ourworldindata.org/grapher/nuclear-warhead-inventories", fas_stock), COPIE, 5, .02, {"max": 2026}),
+    "casques_bleus_onu": (S("ONU, Département des opérations de paix", "https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender", lambda: s.casques_bleus()[0]), None, AUCUN, 0, 0, {"max": 2026}),
+
+    "democratie_electorale": (O("electoral-democracy-index", "V-Dem", "Electoral democracy index"), None, AUCUN, 0, 0, {}),
+    "democratie_liberale": (O("liberal-democracy-index", "V-Dem", "Liberal democracy index"), None, AUCUN, 0, 0, {}),
+    "corruption_ipc": (S("Transparency International, IPC 2025", "https://www.transparency.org/en/cpi/2025", s.cpi),
+                       O("ti-corruption-perception-index", "reprise Transparency", "Corruption Perceptions Index"), COPIE, 1, 0, {}),
+
+    "commerce_pct_pib": (W("NE.TRD.GNFS.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Exports", "Imports"])), IND, 10, .15, {}),
+    "ide_entrant_pct_pib": (W("BX.KLT.DINV.WD.GD.ZS"), None, AUCUN, 0, 0, {}),
+    "membre_otan": (S("OTAN", "https://www.nato.int/cps/en/natohq/topics_52044.htm", membres(OTAN)), None, AUCUN, 0, 0, {"max": 2026}),
+    "membre_ue": (S("Union européenne", "https://european-union.europa.eu/principles-countries-history/eu-countries_fr", membres(UE)), None, AUCUN, 0, 0, {"max": 2026}),
+    "aide_developpement_pct_pib": (S("OCDE, Comité d'aide au développement (équivalent-don)", "https://data-explorer.oecd.org/", s.oecd_apd), None, AUCUN, 0, 0, {}),
+
+    "mortalite_infantile": (S("Groupe interinstitutions de l'ONU (IGME), via l'OMS", GHO, lambda: s.gho("MDG_0000000007", "SEX_BTSX")), WPP("Q5"), IND, 5, .3, {}),
+    "depenses_sante_pct_pib": (S("OMS, Global Health Expenditure Database", GHO, lambda: s.gho("GHED_CHEGDP_SHA2011")), W("SH.XPD.CHEX.GD.ZS", "reprise OMS"), COPIE, .5, .1, {}),
+    "medecins_pour_1000": (S("OMS, comptes nationaux des personnels de santé", GHO, lambda: s.gho("HWF_0001", None, .1)), W("SH.MED.PHYS.ZS", "reprise OMS"), COPIE, .3, .15, {}),
+    "acces_eau_potable": (S("OMS/UNICEF, programme de suivi (JMP)", GHO, lambda: s.gho("WSH_WATER_SAFELY_MANAGED", "RESIDENCEAREATYPE_TOTL")), W("SH.H2O.SMDW.ZS", "reprise JMP"), COPIE, 3, .05, {}),
+    "taux_alphabetisation": (S("Institut de statistique de l'UNESCO", UIS, lambda: s.uis("LR.AG15T99")), W("SE.ADT.LITR.ZS", "reprise UNESCO"), COPIE, 2, .03, {}),
+    "depenses_education_pct_pib": (S("Institut de statistique de l'UNESCO", UIS, lambda: s.uis("XGDP.FSGOV")), W("SE.XPD.TOTL.GD.ZS", "reprise UNESCO"), COPIE, .5, .1, {}),
+    "internet_pct_population": (W("IT.NET.USER.ZS", "données UIT"), O("share-of-individuals-using-the-internet", "reprise UIT"), COPIE, 3, .08, {}),
+    "abonnements_mobiles_pour_100": (W("IT.CEL.SETS.P2", "données UIT"), O("mobile-cellular-subscriptions-per-100-people", "reprise UIT"), COPIE, 5, .08, {}),
+}
+
+# Écarts revérifiés à la main et expliqués par une différence de méthode : le chiffre officiel est gardé.
+VERIFIES = {
+    ("ogives_nucleaires", "IND"): "SIPRI compte 12 têtes déployées en plus des 178 stockées ; la FAS (via OWID) ne montre que les 178",
+    ("energie_par_habitant", "ISL"): "hydraulique et géothermie : l'Energy Institute et l'EIA ne les convertissent pas pareil",
+    ("energie_par_habitant", "NOR"): "hydraulique : l'Energy Institute et l'EIA ne la convertissent pas pareil",
+}
+
+ZERO_SUSPECT = {"energie_par_habitant", "depenses_education_pct_pib", "ide_entrant_pct_pib"}
+
+UNITES = {
+    "pib": "$ international (PPA, prix constants 2021)",
+    "pib_par_habitant": "$ international / hab. (PPA, prix constants 2021)",
+    "mil_depenses": "$ US constants (2024)",
+    "ogives_nucleaires": "ogives (stock militaire, estimation)",
+    "aide_developpement_pct_pib": "% du RNB",
+}
+
+
+def controle_pib(ind):
+    """PIB : le FMI ne publie qu'en dollars courants. On compare donc les deux organismes en dollars courants,
+    et si l'écart est trop grand, le chiffre affiché (en dollars constants) est écarté."""
+    if ind == "pib":
+        return s.wb("NY.GDP.MKTP.PP.CD"), s.scale(s.imf("PPPGDP"), 1e9)
+    return s.wb("NY.GDP.PCAP.PP.CD"), s.imf("PPPPC")
+
+
+def calculer(ind):
+    officiel, controle, nature, marge_abs, marge_rel, opt = PLAN[ind]
+    nom, url, lire = officiel
+    serie = lire()
+    if opt.get("facteur"):
+        serie = s.scale(serie, opt["facteur"])
+    plafond = opt.get("max", 2025)
+
+    a_comparer, autre, ctrl_nom, ctrl_url = serie, None, "", ""
+    if "ctrl" in opt:
+        a_comparer, autre = controle_pib(ind)
+        ctrl_nom, ctrl_url = "FMI, Perspectives de l'économie mondiale", "https://www.imf.org/external/datamapper/PPPGDP"
+    elif controle:
+        ctrl_nom, ctrl_url, lire_ctrl = controle
+        autre = lire_ctrl()
+        if opt.get("facteur") and ind != "gini":
+            autre = s.scale(autre, opt["facteur"])
+        if "ctrl_serie" in opt:  # énergie : les définitions des « parts » diffèrent, on compare les quantités
+            a_comparer = opt["ctrl_serie"][2]()
+            if "somme" in opt:
+                t = [s.eia(p, TWH_PAR_QBTU) for p in opt["somme"]]
+                autre = {i: {y: sum(x[i][y] for x in t) for y in d if all(y in x.get(i, {}) for x in t)} for i, d in t[0].items()}
+
+    valeurs, ecarts, stats = {}, [], Counter()
+    for iso, d in serie.items():
+        annees = [y for y in d if AN_MIN <= y <= plafond]
+        if not annees:
+            continue
+        an = max(annees)
+        # Un zéro (ou presque) qui veut visiblement dire « pas de mesure » : on n'affiche pas.
+        if ind in ZERO_SUSPECT and abs(d[an]) < .005:
+            ecarts.append((ind, iso, an, round(d[an], 4), "", "valeur nulle suspecte"))
+            stats["écartés"] += 1
+            continue
+        statut = "sans contrôle"
+        if autre is not None:
+            communes = [y for y in a_comparer.get(iso, {}) if y in autre.get(iso, {}) and an - 3 <= y <= an]
+            if communes:
+                y = max(communes)
+                a, b = a_comparer[iso][y], autre[iso][y]
+                gap = abs(a - b)
+                if (ind, iso) not in VERIFIES and gap > marge_abs and gap > marge_rel * max(abs(a), abs(b)):
+                    ecarts.append((ind, iso, y, round(a, 4), round(b, 4), nature))
+                    stats["écartés"] += 1
+                    continue
+                statut = "contrôlé"
+        stats[statut] += 1
+        valeurs[iso] = (an, d[an])
+    return valeurs, ecarts, stats, (nom, url, ctrl_nom, ctrl_url, nature)
+
+
+def main():
+    cats = json.load(open(os.path.join(RACINE, "public/data/raw/OWID_CATEGORIES.json"), encoding="utf-8"))
+    ids = [i["id"] for c in cats for i in c["indicators"]]
+    data, ecarts, fiches = {}, [], {}
+    for ind in ids:
+        if ind == "nb_ambassades":
+            continue
+        meta = next(i for c in cats for i in c["indicators"] if i["id"] == ind)
+        valeurs, ec, stats, src = calculer(ind)
+        print(f"{ind:32s} {len(valeurs):4d} pays  {dict(stats)}", file=sys.stderr)
+        for iso, (an, v) in valeurs.items():
+            v = round(v, meta["decimals"] + 1)
+            data.setdefault(iso, {})[ind] = {"v": int(v) if v == int(v) else v, "y": an}
+        ecarts += ec
+        fiches[ind] = (len(valeurs), sorted({a for a, _ in valeurs.values()}), stats, src)
+
+    for cat in cats:
+        cat["indicators"] = [i for i in cat["indicators"] if i["id"] in fiches]
+        for i in cat["indicators"]:
+            nom, url, ctrl_nom, _, nature = fiches[i["id"]][3]
+            controle = fiches[i["id"]][2]["contrôlé"]
+            i["unit"] = UNITES.get(i["id"], i["unit"])
+            i["source"] = nom
+            i["url"] = url
+            i["controle"] = ("non contrôlé par une seconde source" if not controle else
+                             f"recoupé avec {ctrl_nom}" if nature == IND else
+                             f"recopie vérifiée avec {ctrl_nom}")
+
+    def ecrire(nom, objet):
+        with open(os.path.join(RACINE, "public/data/raw", nom), "w", encoding="utf-8") as f:
+            json.dump(objet, f, ensure_ascii=False, separators=(",", ":"))
+
+    ecrire("OWID_DATA.json", dict(sorted(data.items())))
+    ecrire("OWID_CATEGORIES.json", cats)
+
+    with open(os.path.join(RACINE, "docs/sources/indicateurs-ecarts.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["indicateur", "pays", "année", "source officielle", "source de contrôle", "nature du contrôle"])
+        w.writerows(sorted(ecarts))
+
+    lignes = []
+    for ind in ids:
+        if ind not in fiches:
+            continue
+        n, ans, st, (nom, url, ctrl_nom, ctrl_url, nature) = fiches[ind]
+        ctrl = f"[{ctrl_nom}]({ctrl_url}) ({nature})" if ctrl_nom else "aucune"
+        lignes.append(f"| `{ind}` | [{nom}]({url}) | {ctrl} | {n} | {min(ans)}–{max(ans)} | "
+                      f"{st['contrôlé']} | {st['sans contrôle']} | {st['écartés']} |")
+    with open(os.path.join(RACINE, "docs/sources/indicateurs.md"), "w", encoding="utf-8") as f:
+        f.write(f"""# Sources — chantier indicateurs
+
+Consultées le {CONSULTE}. Fichier **généré** par `scripts/indicateurs/importer.py` (ne pas l'éditer à la main).
+
+**Règle (Martin, 2026-12-26, propre aux indicateurs)** : organisme officiel, puis contrôle par une autre source ;
+si l'écart est trop important, le chiffre n'est pas affiché tant qu'il n'est pas revérifié. La liste des chiffres
+écartés est dans `indicateurs-ecarts.csv`. Les tolérances sont écrites dans le programme (tableau `PLAN`),
+les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
+
+- « indépendant » : autre organisme ou autre calcul. « recopie » : même donnée d'origine rediffusée,
+  le contrôle ne vérifie que la transcription. Au-delà de trois ans d'écart, aucune comparaison.
+- Seule la dernière année disponible est gardée, jamais avant {AN_MIN} ; les prévisions ne sont pas reprises.
+- Droits de réutilisation : **à vérifier source par source avant toute ouverture au public ou offre payante**.
+- Retiré : `nb_ambassades` (Lowy Institute) — aucun fichier source récupérable.
+
+| Indicateur | Source officielle | Contrôle | Pays | Années | Contrôlés | Sans contrôle | Écartés |
+|---|---|---|---|---|---|---|---|
+""" + "\n".join(lignes) + "\n")
+
+
+if __name__ == "__main__":
+    main()

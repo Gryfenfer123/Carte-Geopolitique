@@ -11,7 +11,7 @@ import { flagSvgSpan } from "./countryNames";
 import { mainPolygon } from "./groupMarkers";
 import { formatOwidNumber } from "./indicators";
 import { owidCategories, owidData } from "./design/owid";
-import { indicatorSource, valueAt, yearRange } from "./mapLegendModel";
+import { valueAt, yearRange } from "./mapLegendModel";
 import { boxOutline, REGIONS, type Region } from "./mapRegions";
 
 type CountryRef = { isoA3: string; slug: string; iso2: string | null };
@@ -77,7 +77,7 @@ async function indicatorBlock(deps: MapExportDeps): Promise<Block | null> {
   const gradient = document.getElementById("indicator-legend-gradient")?.style.background || "";
   const colors = gradient.match(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/gi) || [];
   const years = yearRange(used.map((e) => e.y));
-  const lines = ["Unité : " + meta.unit, "Source : " + indicatorSource(meta.id), (years.includes(" ") ? "Années : " : "Année : ") + years];
+  const lines = ["Unité : " + meta.unit, "Source : " + meta.source, (years.includes(" ") ? "Années : " : "Année : ") + years];
   if (meta.unit === "oui/non") {
     // Seuls les membres ont une valeur : le gris veut dire « non membre », pas « inconnu ». La couleur est celle de la carte.
     const color = document.querySelector("#indicator-layer path:not(.no-data)")?.getAttribute("fill") || "#5b9fe0";

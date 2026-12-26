@@ -20,10 +20,9 @@
 
 import { peutEditer } from "./design/access";
 import * as d3 from "d3";
-import { indicatorSource } from "./mapLegendModel";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number };
+type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 type OwidCategory = { id: string; label: string; indicators: OwidIndicatorMeta[] };
 type OwidEntry = { v: number; y: number };
 type OwidCountryData = Record<string, OwidEntry>;
@@ -151,7 +150,7 @@ export function initIndicatorsSystem(deps: {
     <div id="indicators-panel" class="panel side-panel">
       <button class="close-x" id="indicators-close" aria-label="Fermer">&times;</button>
       <h2>Indicateurs sur la carte</h2>
-      <p class="muted">Colore chaque pays selon un indicateur (données Our World in Data). Un seul indicateur actif à la fois sur la carte.</p>
+      <p class="muted">Colore chaque pays selon un indicateur (sources officielles : Banque mondiale, ONU, SIPRI…). Un seul indicateur actif à la fois sur la carte.</p>
       <label class="field-label">Catégorie</label>
       <select id="indicator-category-select"></select>
       <label class="field-label">Indicateur</label>
@@ -370,8 +369,13 @@ export function initIndicatorsSystem(deps: {
     }
     const features = deps.getSovFeatures();
     const values: number[] = [];
-    features.forEach((f) => {
+    // Oui/non (OTAN, UE) : seuls les membres sont colorés, les non-membres restent gris.
+    const colored = (f: SovFeatureLike) => {
       const e = owidEntry(countryIso3(f.properties), indId);
+      return e && !(meta.unit === "oui/non" && !e.v) ? e : null;
+    };
+    features.forEach((f) => {
+      const e = colored(f);
       if (e) values.push(e.v);
     });
     if (!values.length) {
@@ -390,18 +394,29 @@ export function initIndicatorsSystem(deps: {
       .selectAll<SVGPathElement, SovFeatureLike>("path")
       .data(features)
       .join("path")
-      .classed("no-data", (d) => !owidEntry(countryIso3(d.properties), indId))
+      .classed("no-data", (d) => !colored(d))
       .attr("d", (d) => deps.geoPath(d as unknown as GeoJSON.GeoJSON) || "")
       .attr("fill", (d) => {
-        const e = owidEntry(countryIso3(d.properties), indId);
+        const e = colored(d);
         return e ? colorFn(valueToT(e.v)) : null;
       });
     deps.gIndicatorLayer.style("display", null);
     $("indicator-legend-title").textContent = meta.label;
-    $("indicator-legend-ticks").innerHTML =
-      "<span>" + formatOwidNumber(min, meta.decimals) + "</span><span>" + formatOwidNumber(max, meta.decimals) + "</span>";
-    $("indicator-legend-note").textContent =
-      "Unité : " + meta.unit + " · dernière année disponible par pays · source : " + indicatorSource(meta.id) + " · zones grisées = pas de donnée.";
+    const yesNo = meta.unit === "oui/non";
+    if (yesNo) $("indicator-legend-gradient").style.background = colorFn(valueToT(1));
+    $("indicator-legend-ticks").innerHTML = yesNo
+      ? "<span>Membre</span>"
+      : "<span>" + formatOwidNumber(min, meta.decimals) + "</span><span>" + formatOwidNumber(max, meta.decimals) + "</span>";
+    const note = $("indicator-legend-note");
+    note.textContent = yesNo
+      ? "Zones grisées = non membre. Source : "
+      : "Unité : " + meta.unit + " · dernière année disponible par pays · zones grisées = pas de donnée. Source : ";
+    const link = document.createElement("a");
+    link.href = meta.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = meta.source;
+    note.append(link, " (" + meta.controle + ").");
     legend.style.display = "block";
   }
 
@@ -420,11 +435,13 @@ export function initIndicatorsSystem(deps: {
       }
       box.innerHTML =
         '<span class="val">' +
-        formatOwidNumber(e.v, meta.decimals) +
+        formatCountryIndicatorValue(e.v, meta.decimals, meta.unit) +
         '</span> <span class="unit">' +
-        meta.unit +
+        (meta.unit === "oui/non" ? "" : meta.unit) +
         '</span><br><span class="year">données ' +
         e.y +
+        " · " +
+        meta.source +
         "</span>";
     });
   }
@@ -457,7 +474,7 @@ export function initIndicatorsSystem(deps: {
 
   // -------------------------------------------------------------------------
   // Widget injecté dans la fiche pays (deps.renderFicheIndicator de
-  // dossier.ts) — porté de la section "Indicateur (Our World in Data)" du
+  // dossier.ts) — porté de la section « Indicateur » du
   // panneau fiche + updateFicheIndicatorValue().
   // -------------------------------------------------------------------------
   function renderFicheIndicatorWidget(container: HTMLElement, country: { isoA3: string }) {
@@ -466,7 +483,7 @@ export function initIndicatorsSystem(deps: {
     container.innerHTML = "";
     const label = document.createElement("label");
     label.className = "field-label";
-    label.textContent = "Indicateur (Our World in Data)";
+    label.textContent = "Indicateur";
     container.appendChild(label);
     const picker = document.createElement("div");
     picker.className = "owid-picker";
@@ -544,8 +561,10 @@ export function initIndicatorsSystem(deps: {
     });
     return rows;
   }
-  function formatCountryIndicatorValue(v: number | null, decimals: number): string {
-    return v === null ? "—" : formatOwidNumber(v, decimals);
+  function formatCountryIndicatorValue(v: number | null, decimals: number, unit?: string): string {
+    if (v === null) return "—";
+    if (unit === "oui/non") return v ? "Oui" : "Non";
+    return formatOwidNumber(v, decimals);
   }
 
   return {

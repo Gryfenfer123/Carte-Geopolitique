@@ -1,8 +1,11 @@
 # Journal — chantier indicateurs
 
-- 2026-12-26 — Inventaire des 56 indicateurs (`docs/sources/indicateurs.md`) : sources précises absentes, attribution « Our World in Data » inexacte pour le lot B, OTAN/UE « pas de donnée » pour les non-membres. Prochaine étape : réimporter depuis les producteurs officiels, avec source affichée par indicateur.
+- 2026-12-26 — Tous les chiffres réimportés depuis les organismes officiels avec contrôle (`scripts/indicateurs/importer.py`), source affichée, OTAN/UE « Non ». Prochaine étape : revérifier les écartés utiles, puis développer l'outil (classement, évolution).
 
 ## Points ouverts
-- `PIB` : 2022 ; effectifs militaires : 2020 ; aide au développement : 2019 ; abonnements mobiles : 76 pays, années anciennes (2008–2025).
-- Années mêlées dans un même indicateur (ex. dépenses d'éducation : 1973–2023).
-- Tables Supabase `indicators` / `indicator_values` (29 indicateurs) non utilisées par le site.
+- Contrôle seulement « recopie » ou absent pour une partie des indicateurs (voir `docs/sources/indicateurs.md`).
+- Médecins : France, États-Unis, Chine, Italie écartés (OMS et Banque mondiale divergent) ; chercher une 3e source (OCDE).
+- Droits de réutilisation à vérifier avant ouverture au public (SIPRI, Transparency, Energy Institute…).
+- `nb_ambassades` retiré (aucun fichier source récupérable).
+- Effectifs militaires : dernière année 2020.
+- Tables Supabase `indicators` / `indicator_values` inutilisées par le site.

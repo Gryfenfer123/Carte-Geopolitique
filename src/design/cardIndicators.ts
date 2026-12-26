@@ -59,7 +59,11 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       const an = el("span", "ci-annee");
       an.textContent = String(e.y);
       sous.appendChild(an);
+      const src = el("span", "ci-source");
+      src.textContent = ind.source;
+      sous.appendChild(src);
       b.appendChild(sous);
+      b.title = `Source : ${ind.source} (${ind.controle}).`;
 
       if (!booleen) {
         let tri = triees.get(ind.id);

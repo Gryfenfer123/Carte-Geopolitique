@@ -2146,7 +2146,7 @@ document.getElementById("favorites-toggle-btn")!.addEventListener("click", () =>
 const compareSystem = initCompareSystem({
   getAllCountries: getAllCountryRefs,
   getCountryIndicatorRows: (c) => indicatorsSystem.getCountryIndicatorRows(c),
-  formatIndicatorValue: (v, decimals) => indicatorsSystem.formatCountryIndicatorValue(v, decimals),
+  formatIndicatorValue: (v, decimals, unit) => indicatorsSystem.formatCountryIndicatorValue(v, decimals, unit),
 });
 document.getElementById("compare-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("compare-panel");
