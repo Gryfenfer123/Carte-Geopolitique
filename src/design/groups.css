@@ -179,9 +179,42 @@ body.groups-active[data-group-style="duotone"] .leaflet-tile-pane {
 }
 body[data-group-style="duotone"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1; filter: brightness(1.2) saturate(1.2); }
 
-/* Drapeaux : le remplissage (le drapeau du pays) est posé par le code */
-body[data-group-style="drapeaux"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1.2; }
-body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .5; }
+/* Drapeaux : le remplissage (le drapeau du pays) est posé par le code ; le contour a la couleur de l'organisation
+   (--band = largeur de la bande, une bande par organisation quand un pays est dans plusieurs). */
+body[data-group-style="drapeaux"] path.group-highlight { fill-opacity: 1; stroke: var(--gc); stroke-width: var(--band, 2.6px); stroke-linejoin: round; }
+body[data-group-style="drapeaux"] path.group-highlight-extra { fill: none; fill-opacity: 0; }
+
+/* Fond de carte au choix (Aplat et Drapeaux) : sombre = défaut ci-dessus, intermédiaire, classique = carte telle quelle */
+body.groups-active[data-group-style="aplat"][data-group-backdrop="moyen"] .leaflet-tile-pane,
+body.groups-active[data-group-style="drapeaux"][data-group-backdrop="moyen"] .leaflet-tile-pane { filter: grayscale(.55) brightness(.92) contrast(.95); }
+body.groups-active[data-group-style="aplat"][data-group-backdrop="classique"] .leaflet-tile-pane,
+body.groups-active[data-group-style="drapeaux"][data-group-backdrop="classique"] .leaflet-tile-pane { filter: none; }
+
+/* Pays non membres (candidats, partenaires…) : dans TOUS les aspects, teinte nettement plus claire + contour pointillé
+   de la couleur de l'organisation. Rang 2 et plus (ex. « partenaire dans le monde ») : encore plus clair, pointillés fins. */
+body[data-group-style] path.group-highlight-near { fill-opacity: .3; stroke: var(--gc); stroke-width: 1.8; stroke-dasharray: 6 3; mix-blend-mode: normal; }
+body[data-group-style] path.group-highlight-near2 { fill-opacity: .17; stroke-dasharray: 2 4; }
+body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .24; mix-blend-mode: multiply; }
+body[data-group-style="lavis"] path.group-highlight-near2 { fill-opacity: .13; }
+body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .45; stroke-width: calc(var(--band, 2.6px) * .8); }
+body[data-group-style="drapeaux"] path.group-highlight-near2 { fill-opacity: .25; }
+body[data-group-style="drapeaux"] path.group-highlight-extra { fill-opacity: 0; }
+
+/* ---------- légende des organisations surlignées ---------- */
+.group-legend {
+  position: fixed; left: 78px; bottom: 74px; z-index: 600; max-width: 240px; max-height: 40vh; overflow: auto;
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
+  padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 12px;
+}
+.group-legend[hidden] { display: none; }
+.gl-org + .gl-org { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line); }
+.gl-title { font-weight: 700; margin-bottom: 3px; }
+.gl-row { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
+.gl-swatch { width: 16px; height: 11px; border-radius: 3px; background: var(--gc); border: 1.8px solid var(--gc); flex: none; }
+.gl-swatch.near { background: color-mix(in srgb, var(--gc) 30%, transparent); border-style: dashed; }
+.gl-swatch.near2 { background: color-mix(in srgb, var(--gc) 17%, transparent); }
+body[data-group-style="drapeaux"] .gl-swatch:not(.near) { background: repeating-linear-gradient(90deg, #fff 0 33%, color-mix(in srgb, var(--gc) 60%, #fff) 33% 66%, #fff 66% 100%); }
+.gd-sub { margin-top: 10px; }
 
 /* ---------- retour depuis la fiche d'un pays ---------- */
 .gd-backbar {

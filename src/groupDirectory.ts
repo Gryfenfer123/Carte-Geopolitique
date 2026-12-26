@@ -6,7 +6,7 @@
 // ---------------------------------------------------------------------------
 
 import { flagSvgSpan } from "./countryNames";
-import type { GroupStyleId } from "./groupStyles";
+import type { BackdropId, GroupStyleId } from "./groupStyles";
 import { groupByFamily, orgMatches, statusBuckets, visibleMemberCount, type OrgView, type StatusBucket } from "./groupModel";
 
 export type CountryInfo = { name: string; slug: string; iso2: string | null };
@@ -30,6 +30,10 @@ export type DirectoryApi = {
   styles: { id: GroupStyleId; label: string; hint: string }[];
   currentStyle(): GroupStyleId;
   setStyle(id: GroupStyleId): void;
+  backdrops: { id: BackdropId; label: string }[];
+  /** null = cet aspect n'a pas de choix de fond. */
+  currentBackdrop(): BackdropId | null;
+  setBackdrop(id: BackdropId): void;
 };
 
 const EYE_SVG =
@@ -81,13 +85,21 @@ export function renderMemberBuckets(container: HTMLElement, buckets: StatusBucke
 export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
   let selectedId: string | null = null;
   let query = "";
+  // Mémoire de l'écran : familles ouvertes/fermées et position de défilement de la liste,
+  // pour que rien ne se referme ni ne remonte quand on clique ailleurs.
+  const familyOpen = new Map<string, boolean>();
+  let listScroll = 0;
+  const scroller = () => host.parentElement;
 
   function render() {
+    const keep = scroller()?.scrollTop ?? 0;
     host.innerHTML = "";
     const orgs = api.getOrgs();
     if (selectedId && !orgs.some((o) => o.id === selectedId)) selectedId = null;
     if (selectedId) renderDetail(orgs.find((o) => o.id === selectedId)!);
     else renderList(orgs);
+    const sc = scroller();
+    if (sc) sc.scrollTop = keep;
   }
 
   // ----- Aspect du surlignage sur la carte -------------------------------------
@@ -107,10 +119,24 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     wrap.appendChild(chips);
     const hint = api.styles.find((x) => x.id === cur)?.hint;
     if (hint) wrap.appendChild(el("p", "gd-styles-hint", hint));
+    const bd = api.currentBackdrop();
+    if (bd) {
+      wrap.appendChild(el("div", "gd-styles-title gd-sub", "Fond de carte"));
+      const row = el("div", "gd-style-chips");
+      api.backdrops.forEach((b) => {
+        const c = el("button", "gd-style-chip", b.label);
+        c.type = "button";
+        c.setAttribute("aria-pressed", String(b.id === bd));
+        c.addEventListener("click", () => api.setBackdrop(b.id));
+        row.appendChild(c);
+      });
+      wrap.appendChild(row);
+    }
     return wrap;
   }
 
   // ----- Liste ---------------------------------------------------------------
+  let paintClear: () => void = () => {};
   function renderList(orgs: OrgView[]) {
     const countryName = (iso: string) => api.country(iso)?.name || iso;
     const bar = el("div", "gd-bar");
@@ -123,16 +149,19 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     host.appendChild(bar);
     host.appendChild(styleRow());
 
-    if (api.highlightedCount() > 0) {
-      const clear = el("button", "gd-clear");
-      clear.type = "button";
-      clear.textContent = "Effacer le surlignage de la carte (" + api.highlightedCount() + ")";
-      clear.addEventListener("click", () => {
-        api.clearHighlights();
-        render();
-      });
-      host.appendChild(clear);
-    }
+    const clear = el("button", "gd-clear");
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      api.clearHighlights();
+      render();
+    });
+    host.appendChild(clear);
+    paintClear = () => {
+      const n = api.highlightedCount();
+      clear.hidden = n === 0;
+      clear.textContent = "Effacer le surlignage de la carte (" + n + ")";
+    };
+    paintClear();
 
     const results = el("div", "gd-results");
     host.appendChild(results);
@@ -147,7 +176,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
       const searching = query.trim().length > 0;
       groupByFamily(shown, api.familyName, api.familyOrder).forEach((fam, i) => {
         const det = el("details", "gd-family");
-        det.open = searching || i === 0;
+        det.open = searching || (familyOpen.has(fam.name) ? familyOpen.get(fam.name)! : i === 0);
+        if (!searching) det.addEventListener("toggle", () => familyOpen.set(fam.name, det.open));
         const sum = el("summary", "gd-family-title");
         sum.appendChild(el("span", "gd-family-name", fam.name));
         sum.appendChild(el("span", "gd-family-count", String(fam.orgs.length)));
@@ -184,7 +214,12 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     eye.setAttribute("aria-label", eye.title);
     eye.addEventListener("click", () => {
       api.setHighlighted(o.id, !api.isHighlighted(o.id));
-      render();
+      // On ne redessine pas la liste : on met seulement l'œil (et le compteur) à jour sur place.
+      const now = api.isHighlighted(o.id);
+      eye.setAttribute("aria-pressed", String(now));
+      eye.title = now ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
+      eye.setAttribute("aria-label", eye.title);
+      paintClear();
     });
     row.appendChild(open);
     row.appendChild(eye);
@@ -262,6 +297,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
   }
 
   function select(id: string | null) {
+    if (selectedId === null && id !== null) listScroll = scroller()?.scrollTop ?? 0;
+    const backToList = id === null;
     selectedId = id;
     if (id) {
       api.setHighlighted(id, true);
@@ -269,7 +306,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     }
     render();
     host.scrollTop = 0;
-    host.parentElement?.scrollTo?.({ top: 0 });
+    scroller()?.scrollTo?.({ top: backToList ? listScroll : 0 });
   }
 
   return { render, select, selected: () => selectedId };

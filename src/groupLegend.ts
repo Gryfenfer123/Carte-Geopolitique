@@ -1,0 +1,42 @@
+// ---------------------------------------------------------------------------
+// Légende des organisations surlignées sur la carte : qui est quelle couleur, et ce que veut dire
+// « teinte pleine » / « teinte claire pointillée » (pays candidats, partenaires…).
+// Indispensable avec l'aspect Drapeaux, où la couleur de l'organisation n'est plus que le contour.
+// ---------------------------------------------------------------------------
+
+import type { MemberStatus } from "./groupModel";
+import { usedStatuses } from "./groupModel";
+
+export type LegendOrg = { id: string; name: string; color: string; members: Map<string, MemberStatus> };
+
+/** Lignes de légende d'une organisation : un statut = une ligne (rang 0 = plein ; rang >0 = clair pointillé ; rang ≥2 = plus clair encore). Pure. */
+export function legendRows(members: Map<string, MemberStatus>): MemberStatus[] {
+  return usedStatuses(members);
+}
+
+export function createGroupLegend(host: HTMLElement) {
+  function render(orgs: LegendOrg[]) {
+    host.innerHTML = "";
+    host.hidden = orgs.length === 0;
+    orgs.forEach((o) => {
+      const block = document.createElement("div");
+      block.className = "gl-org";
+      const title = document.createElement("div");
+      title.className = "gl-title";
+      title.textContent = o.name;
+      block.appendChild(title);
+      legendRows(o.members).forEach((st) => {
+        const row = document.createElement("div");
+        row.className = "gl-row";
+        const sw = document.createElement("span");
+        sw.className = "gl-swatch" + (st.rank > 0 ? " near" : "") + (st.rank > 1 ? " near2" : "");
+        sw.style.setProperty("--gc", o.color);
+        row.appendChild(sw);
+        row.appendChild(document.createTextNode(st.label));
+        block.appendChild(row);
+      });
+      host.appendChild(block);
+    });
+  }
+  return { render };
+}

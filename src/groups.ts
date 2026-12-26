@@ -25,7 +25,21 @@ import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
 import { initGroupBackLink } from "./groupBackLink";
-import { GROUP_STYLES, applyGroupStyle, ensureFlagPattern, hueOf, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
+import { createGroupLegend } from "./groupLegend";
+import { mainPolygon } from "./groupMarkers";
+import {
+  BACKDROPS,
+  GROUP_STYLES,
+  applyBackdrop,
+  applyGroupStyle,
+  ensureFlagPattern,
+  hasBackdropChoice,
+  hueOf,
+  readBackdrop,
+  readGroupStyle,
+  setGroupsActive,
+  type GroupStyleId,
+} from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
 export type CountryLite = {
@@ -82,6 +96,8 @@ export function initGroupsSystem(deps: {
   // superposés à gLand, recalculés à chaque zoom/déplacement).
   gGroupsLayer: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>;
   geoPath: (f: GeoJSON.GeoJSON) => string | null;
+  /** Cadre en pixels [[x0,y0],[x1,y1]] d'un objet géographique (pour caler les drapeaux). */
+  geoPathBounds?: (f: GeoJSON.GeoJSON) => [[number, number], [number, number]];
   getFeatureByIsoA3: () => Map<string, GeoJSON.Feature>;
   openGroupDossier: (id: string, name: string, color: string) => void;
   // Cadre la carte sur des pays (à l'ouverture de la fiche d'une organisation).
@@ -129,7 +145,14 @@ export function initGroupsSystem(deps: {
       </details>
     </div>
   `;
+  const legendHost = document.createElement("div");
+  legendHost.id = "group-legend";
+  legendHost.className = "group-legend";
+  legendHost.hidden = true;
+  legendHost.setAttribute("aria-label", "Légende des organisations surlignées");
+  root.appendChild(legendHost);
   while (root.firstChild) document.body.appendChild(root.firstChild);
+  const legend = createGroupLegend(legendHost);
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const banner = document.getElementById("link-banner");
   function showBanner(text: string) {
@@ -627,6 +650,12 @@ export function initGroupsSystem(deps: {
       renderGroupHighlights();
       renderGroupsPanel();
     },
+    backdrops: BACKDROPS,
+    currentBackdrop: () => (hasBackdropChoice(readGroupStyle()) ? readBackdrop() : null),
+    setBackdrop: (id) => {
+      applyBackdrop(id);
+      renderGroupsPanel();
+    },
   });
   const hero = createGroupHero({
     getOrg: (id) => orgViews().find((o) => o.id === id) || null,
@@ -747,45 +776,60 @@ export function initGroupsSystem(deps: {
   // Calque carte — porté de renderGroupHighlights()/gGroups (~8941-8957).
   // -------------------------------------------------------------------------
   function renderGroupHighlights() {
-    type Item = { id: string; iso3: string; color: string; near: boolean; feature: GeoJSON.Feature };
+    type Item = { id: string; iso3: string; color: string; rank: number; slot: number; slots: number; feature: GeoJSON.Feature };
     const byIso = deps.getFeatureByIsoA3();
     const style = document.body.dataset.groupStyle;
     const items: Item[] = [];
+    const perCountry = new Map<string, number>(); // nombre d'organisations surlignées par pays
+    const visibleOrgs: { id: string; name: string; color: string; members: Map<string, MemberStatus> }[] = [];
     groupDocs.forEach((gr, id) => {
       if (!visibleGroups.has(id)) return;
+      visibleOrgs.push({ id, name: gr.name || id, color: gr.color || "#e8b34a", members: gr.status });
       gr.members.forEach((iso3) => {
         const f = byIso.get(iso3);
         if (!f) return;
-        items.push({
-          id: id + "__" + iso3,
-          iso3,
-          color: gr.color || "#e8b34a",
-          near: (gr.status.get(iso3)?.rank ?? 0) > 0,
-          feature: f,
-        });
+        const slot = perCountry.get(iso3) ?? 0;
+        perCountry.set(iso3, slot + 1);
+        items.push({ id: id + "__" + iso3, iso3, color: gr.color || "#e8b34a", rank: gr.status.get(iso3)?.rank ?? 0, slot, slots: 0, feature: f });
       });
     });
+    items.forEach((it) => (it.slots = perCountry.get(it.iso3) ?? 1));
     setGroupsActive(items.length > 0);
+    legend.render(visibleOrgs);
     // Aspect « Duotone » : le fond prend la teinte de la première organisation surlignée.
     if (items.length) document.body.style.setProperty("--gc-hue", String(Math.round(hueOf(items[0].color))));
-    // Aspect « Drapeaux » : chaque pays est rempli par son drapeau (motif créé une fois par pays).
+    // Aspect « Drapeaux » : chaque pays est rempli par son drapeau, cadré sur son plus grand morceau.
+    // Le contour porte la couleur de l'organisation ; un pays dans plusieurs organisations a un contour par organisation (bandes).
     const flagFill = new Map<string, string>();
     if (style === "drapeaux") {
       const svg = deps.gGroupsLayer.node()?.ownerSVGElement ?? null;
       items.forEach((it) => {
         if (flagFill.has(it.iso3)) return;
         const info = countryInfo(it.iso3);
-        if (info && ensureFlagPattern(svg, it.iso3, info.slug, info.iso2)) flagFill.set(it.iso3, "url(#gd-flag-" + it.iso3 + ")");
+        if (!info) return;
+        const b = deps.geoPathBounds?.(mainPolygon(it.feature, it.iso3) as unknown as GeoJSON.GeoJSON);
+        if (!b) return;
+        const box = { x: b[0][0], y: b[0][1], w: b[1][0] - b[0][0], h: b[1][1] - b[0][1] };
+        if (ensureFlagPattern(svg, it.iso3, info.slug, info.iso2, box)) flagFill.set(it.iso3, "url(#gd-flag-" + it.iso3 + ")");
       });
     }
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
       .data(items, (d) => d.id)
       .join("path")
-      .attr("class", (d) => "group-highlight" + (d.near ? " group-highlight-near" : ""))
+      .attr(
+        "class",
+        (d) =>
+          "group-highlight" +
+          (d.rank > 0 ? " group-highlight-near" : "") +
+          (d.rank > 1 ? " group-highlight-near2" : "") +
+          (d.slot > 0 ? " group-highlight-extra" : ""),
+      )
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
       .style("--gc", (d) => d.color)
-      .style("fill", (d) => flagFill.get(d.iso3) ?? null);
+      // Largeur de la bande de contour (drapeaux) : la première organisation est la plus large, la dernière la plus fine.
+      .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6))
+      .style("fill", (d) => (d.slot === 0 ? flagFill.get(d.iso3) ?? null : null));
   }
 
   // -------------------------------------------------------------------------
@@ -885,6 +929,7 @@ export function initGroupsSystem(deps: {
   // Bootstrap
   // -------------------------------------------------------------------------
   applyGroupStyle(readGroupStyle());
+  applyBackdrop(readBackdrop());
   const ready = (async () => {
     await loadGroupCategories();
     await waitForCountries();
