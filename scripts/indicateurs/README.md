@@ -13,6 +13,6 @@
 
 ## Séries par année
 
-L'importeur écrit aussi `public/data/raw/series/<id>.json` = `{iso3: [[année, valeur], …]}` (depuis 2016), pour les pays
+L'importeur écrit aussi `public/data/raw/series/<id>.json` = `{iso3: [[année, valeur], …]}` (depuis 1950, ou le début de la source), pour les pays
 qui ont une valeur affichée et au moins deux années. Chaque année passe le même contrôle, à année égale : une année
 contredite est laissée de côté. Rien pour l'OTAN, l'UE et les ogives nucléaires (un seul état à jour).

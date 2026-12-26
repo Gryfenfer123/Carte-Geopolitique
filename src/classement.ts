@@ -39,11 +39,15 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
   const region = el("select", "clt-region");
   region.setAttribute("aria-label", "Zone");
   REGIONS.forEach((r) => region.add(new Option(r.label, r.id)));
+  const periode = el("select", "clt-periode");
+  periode.setAttribute("aria-label", "Période");
+  periode.add(new Option("Toutes les années", "0"));
+  [50, 30, 10].forEach((n) => periode.add(new Option(`${n} dernières années`, String(n))));
   const sens = el("button", "clt-bouton");
   sens.type = "button";
   const fermer = el("button", "clt-bouton clt-fermer", "Fermer");
   fermer.type = "button";
-  tete.append(el("h2", "", "Classement et évolution"), choix, region, sens, fermer);
+  tete.append(el("h2", "", "Classement et évolution"), choix, region, periode, sens, fermer);
 
   const corps = el("div", "clt-corps");
   const gauche = el("div", "clt-liste");
@@ -144,7 +148,10 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     if (!teintes.size) puces.append(el("span", "clt-vide", `Cliquez sur un pays du classement pour voir son évolution (jusqu'à ${MAX}).`));
     graphe.replaceChildren();
     if (teintes.size && !ouiNon) {
-      dessinerEvolution(graphe, [...teintes].map(([iso, t]) => ({ nom: noms.get(iso) ?? iso, teinte: t, points: points[iso] ?? [] })), format(ind));
+      const courbes = [...teintes].map(([iso, t]) => ({ nom: noms.get(iso) ?? iso, teinte: t, points: points[iso] ?? [] }));
+      // La période se compte à partir de la dernière année disponible parmi les pays affichés.
+      const depuis = Number(periode.value) ? Math.max(...courbes.flatMap((c) => c.points.map((p) => p[0]))) - Number(periode.value) + 1 : 0;
+      dessinerEvolution(graphe, courbes.map((c) => ({ ...c, points: c.points.filter((p) => p[0] >= depuis) })), format(ind));
     }
     source.replaceChildren();
     const lien = el("a", "", ind.source);
@@ -160,6 +167,7 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     void detail();
   });
   region.addEventListener("change", liste);
+  periode.addEventListener("change", () => void detail());
   filtre.addEventListener("input", liste);
   sens.addEventListener("click", () => {
     croissant = !croissant;

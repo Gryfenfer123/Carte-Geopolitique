@@ -25,7 +25,7 @@ def _idb_rows():
         garde = []
         for r in lecteur:
             # GEO_ID national : « W140000WO » + code pays à deux lettres.
-            if r["GEO_ID"].startswith("W140000WO") and 2016 <= int(r["#YR"]) <= 2025:
+            if r["GEO_ID"].startswith("W140000WO") and s.DEBUT <= int(r["#YR"]) <= 2025:
                 garde.append(r)
         return garde
 
@@ -55,8 +55,8 @@ AGES = ["POP65_69", "POP70_74", "POP75_79", "POP80_84", "POP85_89", "POP90_94", 
 
 def eurostat(code):
     def lire():
-        d = s.fetch_json(f"eurostat_{code}.json", "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
-                         f"demo_pjanind?indic_de={code}&sinceTimePeriod=2016")
+        d = s.fetch_json(f"eurostat_long_{code}.json", "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+                         f"demo_pjanind?indic_de={code}&sinceTimePeriod={s.DEBUT}")
         geo = {i: g for g, i in d["dimension"]["geo"]["category"]["index"].items()}
         temps = {i: t for t, i in d["dimension"]["time"]["category"]["index"].items()}
         n = d["size"][d["id"].index("time")]
@@ -92,12 +92,12 @@ def climatewatch(source, secteur, gaz):
     return lire
 
 
-COFOG_URL = "https://api.imf.org/external/sdmx/2.1/data/GFS_COFOG/...GF02_T..?startPeriod=2016&detail=dataonly"
+COFOG_URL = "https://api.imf.org/external/sdmx/2.1/data/GFS_COFOG/...GF02_T..?startPeriod=1972&detail=dataonly"
 
 
 def fmi_defense():
     """Dépense de défense déclarée par les États au FMI (administrations publiques, % du PIB)."""
-    path = os.path.join(s.CACHE, "cofog.csv")
+    path = os.path.join(s.CACHE, "cofog_long.csv")
     if not os.path.exists(path):
         import subprocess
         subprocess.run(["curl", "-sS", "--fail", "--max-time", "600", "-H", "Accept: application/vnd.sdmx.data+csv",
@@ -145,6 +145,6 @@ def cnuced_ide():
     with open(os.path.join(dossier, "US_FdiFlowsStock.csv"), encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             v = r["Percentage of Gross Domestic Product"]
-            if r["Flow"] == "08" and r["Direction"] == "1" and v and r["Economy"].isdigit() and 2016 <= int(r["Year"]) <= 2025:
+            if r["Flow"] == "08" and r["Direction"] == "1" and v and r["Economy"].isdigit() and s.DEBUT <= int(r["Year"]) <= 2025:
                 s.add(out, m49.get(int(r["Economy"])), r["Year"], v)
     return out

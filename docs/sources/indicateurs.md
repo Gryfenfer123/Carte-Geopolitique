@@ -9,11 +9,19 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 
 - « indépendant » : autre organisme ou autre calcul. « recopie » : même donnée d'origine rediffusée,
   le contrôle ne vérifie que la transcription. Au-delà de trois ans d'écart, aucune comparaison.
-- Seule la dernière année disponible est gardée, jamais avant 2016 ; les prévisions ne sont pas reprises.
+- Valeur affichée : la dernière année disponible, jamais avant 2016 ; les prévisions ne sont pas reprises.
+- Évolution (`public/data/raw/series/`) : toutes les années publiées depuis 1950.
 - Droits de réutilisation : **à vérifier source par source avant toute ouverture au public ou offre payante**.
 - Retiré : `nb_ambassades` (Lowy Institute) — aucun fichier source récupérable.
 
 « Concordance » : nombre de chiffres confirmés par 1, 2 ou 3 sources indépendantes (la source affichée compte).
+
+## Séries (graphiques d'évolution)
+
+Mêmes sources et mêmes licences que ci-dessus, contrôle refait année par année. Beaucoup d'années anciennes n'ont
+aucune source de contrôle : elles reposent alors sur la seule source affichée. Les chiffres anciens suivent la
+définition de la source (ex. SIPRI : « Germany » avant 1990 = Allemagne de l'Ouest ; ONU : frontières actuelles).
+Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicode CLDR), leurs codes de la norme ISO 3166.
 
 | Indicateur | Source affichée | Contrôle | Sources en plus | Pays | Années | Concordance 1 / 2 / 3+ | Écartés |
 |---|---|---|---|---|---|---|---|
@@ -72,10 +80,3 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |
 | `internet_pct_population` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.NET.USER.ZS) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/share-of-individuals-using-the-internet) (recopie) | — | 204 | 2016–2025 | 204 / 0 / 0 | 3 |
 | `abonnements_mobiles_pour_100` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.CEL.SETS.P2) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people) (recopie) | — | 207 | 2021–2025 | 207 / 0 / 0 | 3 |
-
-## Séries 2016 → dernière année (graphiques d'évolution)
-
-Mêmes sources officielles et de contrôle que la dernière valeur de chaque indicateur (tableau ci-dessus), mêmes
-licences. Contrôle refait année par année par `scripts/indicateurs/importer.py` ; une année sans source de contrôle
-disponible garde la seule source officielle. Les noms des territoires sans tracé sur la carte viennent du navigateur
-(Unicode CLDR), leurs codes de la norme ISO 3166.

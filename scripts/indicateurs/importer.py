@@ -261,8 +261,8 @@ def calculer(ind):
         base = PLAN["mil_pct_pib"][0][2]() if cmp_t == "part" else serie
         plus.append((nom_t, url_t, lire_t(), abs_t, rel_t, base))
     for iso, d in serie.items():
-        annees = [y for y in d if AN_MIN <= y <= plafond]
-        if not annees:
+        annees = [y for y in d if s.DEBUT <= y <= plafond]
+        if not annees or max(annees) < AN_MIN:
             continue
         an = max(annees)
         # Un zéro (ou presque) qui veut visiblement dire « pas de mesure » : on n'affiche pas.
@@ -400,11 +400,19 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 
 - « indépendant » : autre organisme ou autre calcul. « recopie » : même donnée d'origine rediffusée,
   le contrôle ne vérifie que la transcription. Au-delà de trois ans d'écart, aucune comparaison.
-- Seule la dernière année disponible est gardée, jamais avant {AN_MIN} ; les prévisions ne sont pas reprises.
+- Valeur affichée : la dernière année disponible, jamais avant {AN_MIN} ; les prévisions ne sont pas reprises.
+- Évolution (`public/data/raw/series/`) : toutes les années publiées depuis {s.DEBUT}.
 - Droits de réutilisation : **à vérifier source par source avant toute ouverture au public ou offre payante**.
 - Retiré : `nb_ambassades` (Lowy Institute) — aucun fichier source récupérable.
 
 « Concordance » : nombre de chiffres confirmés par 1, 2 ou 3 sources indépendantes (la source affichée compte).
+
+## Séries (graphiques d'évolution)
+
+Mêmes sources et mêmes licences que ci-dessus, contrôle refait année par année. Beaucoup d'années anciennes n'ont
+aucune source de contrôle : elles reposent alors sur la seule source affichée. Les chiffres anciens suivent la
+définition de la source (ex. SIPRI : « Germany » avant 1990 = Allemagne de l'Ouest ; ONU : frontières actuelles).
+Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicode CLDR), leurs codes de la norme ISO 3166.
 
 | Indicateur | Source affichée | Contrôle | Sources en plus | Pays | Années | Concordance 1 / 2 / 3+ | Écartés |
 |---|---|---|---|---|---|---|---|

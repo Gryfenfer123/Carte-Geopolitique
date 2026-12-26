@@ -17,6 +17,7 @@ from functools import lru_cache
 import openpyxl
 
 csv.field_size_limit(10**9)
+DEBUT = 1950  # les séries remontent jusque-là quand la source le permet
 CACHE = os.environ.get("INDIC_CACHE", os.path.expanduser("~/.cache/carte-indicateurs"))
 
 
@@ -52,7 +53,7 @@ WPP_URL = ("https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(St
 @lru_cache(None)
 def wpp_rows():
     with gzip.open(fetch("wpp.csv.gz", WPP_URL), "rt", encoding="utf-8-sig") as f:
-        return [r for r in csv.DictReader(f) if r["ISO3_code"] and r["LocTypeName"] == "Country/Area" and 2010 <= int(r["Time"]) <= 2025]
+        return [r for r in csv.DictReader(f) if r["ISO3_code"] and r["LocTypeName"] == "Country/Area" and DEBUT <= int(r["Time"]) <= 2025]
 
 
 def wpp(column, factor=1.0):
@@ -76,8 +77,10 @@ def pays():
 # --- Banque mondiale ---------------------------------------------------------
 @lru_cache(None)
 def wb(code):
-    url = f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000&date=2010:2025"
-    data = fetch_json(f"wb_{code}.json", url)
+    url = f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=30000&date={DEBUT}:2025"
+    data = fetch_json(f"wb_{DEBUT}_{code}.json", url)
+    if data[0]["pages"] != 1:
+        raise RuntimeError(f"Banque mondiale {code} : réponse coupée en plusieurs pages")
     out = {}
     for r in data[1]:
         if r["countryiso3code"] in pays():
@@ -94,7 +97,7 @@ def imf(code):
         iso = alias.get(iso, iso)
         if iso in pays():
             for y, v in serie.items():
-                if 2010 <= int(y) <= 2025:  # les prévisions ne sont pas reprises
+                if DEBUT <= int(y) <= 2025:  # les prévisions ne sont pas reprises
                     add(out, iso, y, v)
     return out
 
@@ -106,7 +109,7 @@ def owid_grapher(slug, column=None):
     with open(path, encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             col = column or list(r)[3]
-            if r["Code"] in pays() and int(r["Year"]) >= 2010:
+            if r["Code"] in pays() and int(r["Year"]) >= DEBUT:
                 add(out, r["Code"], r["Year"], r[col])
     return out
 
@@ -117,7 +120,7 @@ def owid_file(which, column, factor=1.0):
     out = {}
     with open(fetch(f"owid-{which}.csv", url), encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
-            if r["iso_code"] in pays() and int(r["year"]) >= 2010 and r[column]:
+            if r["iso_code"] in pays() and int(r["year"]) >= DEBUT and r[column]:
                 add(out, r["iso_code"], r["year"], float(r[column]) * factor)
     return out
 
@@ -139,7 +142,7 @@ def eia_all():
             prod, act = left.split("-")
             if (prod, act, unit) in wanted and iso in pays():
                 for y, v in d.get("data", []):
-                    if int(y) >= 2010 and isinstance(v, (int, float)):
+                    if int(y) >= DEBUT and isinstance(v, (int, float)):
                         add(out.setdefault(prod, {}), iso, y, v)
     return out
 
@@ -183,7 +186,7 @@ def sipri(sheet, factor=1.0):
                 head = row
             continue
         nom = str(row[0] or "").strip()
-        cells = [(y, v) for y, v in zip(head, row) if isinstance(y, int) and y >= 2010 and isinstance(v, (int, float))]
+        cells = [(y, v) for y, v in zip(head, row) if isinstance(y, int) and y >= DEBUT and isinstance(v, (int, float))]
         if not cells:
             continue
         iso = noms().get(nom.lower())
@@ -210,7 +213,7 @@ def unsd():
         iso = m49().get(int(row[0])) if row[0] else None
         if iso:
             for y, v in zip(head, row):
-                if str(y).isdigit() and int(y) >= 2010 and isinstance(v, (int, float)):
+                if str(y).isdigit() and int(y) >= DEBUT and isinstance(v, (int, float)):
                     add(out.setdefault(str(row[2]).strip(), {}), iso, y, v)
     return out
 
@@ -236,7 +239,7 @@ def unsd_pct(plus, moins=()):
 
 # --- UNESCO, OMS, OCDE, ONU maintien de la paix, Transparency, PNUD ----------
 def uis(code):
-    d = fetch_json(f"uis_{code}.json", f"https://api.uis.unesco.org/api/public/data/indicators?indicator={code}&start=2010&end=2025")
+    d = fetch_json(f"uis_{DEBUT}_{code}.json", f"https://api.uis.unesco.org/api/public/data/indicators?indicator={code}&start={DEBUT}&end=2025")
     out = {}
     for r in d["records"]:
         if r["geoUnit"] in pays():
@@ -250,14 +253,14 @@ def gho(code, dim=None, factor=1.0):
     for r in d["value"]:
         if r.get("SpatialDimType") == "COUNTRY" and r["SpatialDim"] in pays() and (dim is None or r.get("Dim1") == dim):
             total = all(str(r.get(k) or "").endswith("_TOTL") for k in ("Dim3",) if r.get(k))
-            if total and r.get("NumericValue") is not None and r["TimeDim"] >= 2010:
+            if total and r.get("NumericValue") is not None and r["TimeDim"] >= DEBUT:
                 add(out, r["SpatialDim"], r["TimeDim"], r["NumericValue"] * factor)
     return out
 
 
 def oecd_apd():
-    path = fetch("oecd_dac1.csv", "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,/all"
-                 "?startPeriod=2018&endPeriod=2025&format=csvfile")
+    path = fetch("oecd_dac1_long.csv", "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,/all"
+                 "?startPeriod=1950&endPeriod=2025&format=csvfile")
     out = {}
     with open(path, encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -267,18 +270,23 @@ def oecd_apd():
 
 
 def casques_bleus():
+    """({pays: {année: effectif}}, dernier relevé). Années passées : relevé de décembre ; année en cours : le dernier."""
     path = fetch("onu_uc.csv", "https://data.humdata.org/dataset/76d1790e-1303-4284-a245-e9093419e357/resource/"
                  "ee990c5a-f9c0-418c-bc1c-de4d90b60544/download/dpo-uchistorical.csv")
     with open(path, encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     dernier = max(r["last_reporting_date"] for r in rows)
-    out = {}
+    releves = {d[:4]: d for d in sorted({r["last_reporting_date"] for r in rows}) if d[5:7] == "12" or d == dernier}
+    gardes, out = set(releves.values()), {}
     for r in rows:
-        if r["last_reporting_date"] == dernier and r["isocode3"] in pays():
-            y = int(dernier[:4])
+        if r["last_reporting_date"] in gardes and r["isocode3"] in pays():
+            y = int(r["last_reporting_date"][:4])
             n = float(r["male_personnel"] or 0) + float(r["female_personnel"] or 0)
-            out.setdefault(r["isocode3"], {y: 0.0})[y] += n
-    return out, dernier
+            d = out.setdefault(r["isocode3"], {})
+            d[y] = d.get(y, 0.0) + n
+    # Seuls les pays présents au dernier relevé ont une valeur « actuelle ».
+    fin = int(dernier[:4])
+    return {i: d for i, d in out.items() if fin in d}, dernier
 
 
 def cpi():
@@ -305,8 +313,22 @@ def cpi():
             if iso in pays():
                 add(out, iso, 2025, row[score_i])
         if len(out) > 150:
-            return out
-    raise RuntimeError("classement Transparency illisible")
+            break
+    else:
+        raise RuntimeError("classement Transparency illisible")
+    # Années passées : feuille des séries depuis 2012 (première année comparable selon Transparency).
+    annees = None
+    for row in openpyxl.load_workbook(buf, data_only=True)["CPI Timeseries 2012 - 2025"].iter_rows(values_only=True):
+        if annees is None:
+            if row and "ISO3" in row:
+                iso_i = row.index("ISO3")
+                annees = [(i, int(str(c).split()[-1])) for i, c in enumerate(row) if str(c).startswith("CPI score")]
+            continue
+        iso = {"KSV": "XKX"}.get(row[iso_i], row[iso_i])
+        for i, y in annees:
+            if iso in pays() and y < 2025 and isinstance(row[i], (int, float)):
+                add(out, iso, y, row[i])
+    return out
 
 
 HDR_URL = "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Trends_Table.xlsx"

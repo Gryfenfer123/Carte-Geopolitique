@@ -32,14 +32,18 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     svg.append("line").attr("class", "clt-grille").attr("x1", M.gauche).attr("x2", L - M.droite).attr("y1", y(t)).attr("y2", y(t));
     svg.append("text").attr("class", "clt-axe").attr("x", M.gauche - 8).attr("y", y(t) + 4).attr("text-anchor", "end").text(format(t));
   }
-  for (const a of annees) {
+  // Sur une longue période, on n'écrit qu'une année sur 5 ou 10.
+  const pas = annees.length <= 12 ? 1 : annees.length <= 30 ? 5 : 10;
+  for (const a of annees.filter((n) => n % pas === 0)) {
     svg.append("text").attr("class", "clt-axe").attr("x", x(a)).attr("y", H - 8).attr("text-anchor", "middle").text(a);
   }
   const trace = d3.line<number | null>().defined((v) => v !== null).x((_, i) => x(annees[i])).y((v) => y(v as number));
   series.forEach((s, i) => {
     svg.append("path").attr("class", `clt-courbe clt-t${s.teinte}`).attr("d", trace(valeurs[i]));
     valeurs[i].forEach((v, j) => {
-      if (v !== null) svg.append("circle").attr("class", `clt-point clt-t${s.teinte}`).attr("cx", x(annees[j])).attr("cy", y(v)).attr("r", 4);
+      // Sur une longue période, seuls les chiffres isolés gardent un point (sans lui ils seraient invisibles).
+      const isole = (valeurs[i][j - 1] ?? null) === null && (valeurs[i][j + 1] ?? null) === null;
+      if (v !== null && (annees.length <= 25 || isole)) svg.append("circle").attr("class", `clt-point clt-t${s.teinte}`).attr("cx", x(annees[j])).attr("cy", y(v)).attr("r", 4);
     });
   });
 
@@ -73,6 +77,10 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     bulle.classList.toggle("a-gauche", x(annees[j]) > L / 2);
   });
 
+  const detail = document.createElement("details");
+  detail.className = "clt-tableau";
+  detail.open = annees.length <= 15;
+  detail.appendChild(document.createElement("summary")).textContent = `Chiffres année par année (${annees[0]}–${annees[annees.length - 1]})`;
   const table = document.createElement("table");
   table.className = "clt-annees";
   const tete = table.insertRow();
@@ -84,5 +92,6 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     tr.insertCell().textContent = String(a);
     valeurs.forEach((v) => (tr.insertCell().textContent = v[j] === null ? "—" : format(v[j] as number)));
   });
-  hote.appendChild(table);
+  detail.appendChild(table);
+  hote.appendChild(detail);
 }
