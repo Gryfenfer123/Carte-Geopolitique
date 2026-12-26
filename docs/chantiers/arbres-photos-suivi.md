@@ -8,8 +8,8 @@ Tout est sourcé dans `docs/sources/arbres-photos.md`. Cadrage : `#cadre=…` à
 | A. Photos posées par Claude — à vérifier | 2227 (dont 0 vérifiées) |
 | B1. Sans photo, sans aucune année (recherche stricte à faire) | 598 |
 | B2. Sans photo, pas encore cherchée en profondeur | 796 |
-| B3. Sans photo, cherchée sans résultat libre | 55 |
-| C. Photo déjà là avant mon travail (non revue ici) | 1141 |
+| B3. Sans photo, cherchée sans résultat libre | 56 |
+| C. Photo déjà là avant mon travail (non revue ici) | 1140 |
 
 Dernière régénération : voir `git log` de ce fichier.
 
@@ -640,8 +640,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Élie de Bourbon-Parme** (1880–1959 ; Bourbon-Parme · Duc de Parme (titulaire)) `2781a0f2` — image (peinture, miniature ou photo) · Public domain · [ELIAS_OF_BORBON,_DUKE_OF_PARMA.jpg](https://commons.wikimedia.org/wiki/File:ELIAS_OF_BORBON%2C_DUKE_OF_PARMA.jpg) · Q526028 · v181
 - [ ] **Élisa Bonaparte** (1777–1820 ; Bonaparte · Grande-duchesse de Toscane) `471645f5` — image (peinture, miniature ou photo) · Public domain · [Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg](https://commons.wikimedia.org/wiki/File:Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg) · Q151083 · v181
 - [ ] **Élisabeth Alexeïevna (Louise de Bade)** (1779–1826 ; Zähringen (Bade) · Impératrice de Russie) `80cdd307` — image (peinture, miniature ou photo) · PD · [Elizaveta_Alekseevna,_by_Jean-Laurent_Mosnier.jpg](https://commons.wikimedia.org/wiki/File:Elizaveta_Alekseevna%2C_by_Jean-Laurent_Mosnier.jpg) · Q168664 · v178
-- [ ] **Élisabeth de Bavière** (1227–1273 ; Wittelsbach · Reine de Germanie) `1f955b05` — image (peinture, miniature ou photo) · PD · [Elisabeth_von_Bayern_(1227–1273).jpg](https://commons.wikimedia.org/wiki/File:Elisabeth_von_Bayern_%281227%E2%80%931273%29.jpg) · Q261237 · v178
 - [ ] **Élisabeth de Bavière** (1443–1484 ; Wittelsbach · Électrice de Saxe) `d6d007e4` — image (peinture, miniature ou photo) · PD · [ElisabethBayxSachsen.jpg](https://commons.wikimedia.org/wiki/File:ElisabethBayxSachsen.jpg) · Q68285 · v178
+- [ ] **Élisabeth de Bavière** (1227–1273 ; Wittelsbach · Reine de Germanie) `1f955b05` — image (peinture, miniature ou photo) · PD · [Elisabeth_von_Bayern_(1227–1273).jpg](https://commons.wikimedia.org/wiki/File:Elisabeth_von_Bayern_%281227%E2%80%931273%29.jpg) · Q261237 · v178
 - [ ] **Élisabeth de Bohême** (1292–1330 ; Přemyslides / Luxembourg · Reine de Bohême, comtesse de Luxembourg) `760da691` — image (peinture, miniature ou photo) · Public domain · [Elisabeth_of_Bohemia.png](https://commons.wikimedia.org/wiki/File:Elisabeth_of_Bohemia.png) · Q254322 · v179
 - [ ] **Élisabeth de Bohême** (1292–1330 ; Maison de Přemysl (par alliance : Luxembourg) · Reine de Bohême) `483b6a2c` — image (peinture, miniature ou photo) · Public domain · [Elisabeth_of_Bohemia.png](https://commons.wikimedia.org/wiki/File:Elisabeth_of_Bohemia.png) · Q254322 · v182
 - [ ] **Élisabeth de Bosnie** (1340–1387 ; Kotromanić · Reine de Hongrie et de Pologne) `7174394a` — image (peinture, miniature ou photo) · Public domain · [Elizabeth_of_Bosnia_1383.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_of_Bosnia_1383.jpg) · Q231166 · v182
@@ -3672,6 +3672,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Inge Ier** (1135–1161 ; Norvège · Roi de Norvège) `9bfdbc46` — image trouvée mais écartée (pas un portrait)
 - [ ] **Irmengarde de Chiemsee** (?–866 ; Carolingiens · Abbesse de Chiemsee) `5c31d956` — image trouvée mais écartée (pas un portrait)
 - [ ] **Ismail Samani** (?–907 ; Samanides · Émir samanide (892-907)) `cd63d971` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jacques de Monaco** (2014–? ; Grimaldi · Prince héréditaire de Monaco) `8b479f16` — cherché sans résultat libre (fichier Commons précédent supprimé ; Wikidata sans image)
 - [ ] **Jacques Ier de Chypre** (1334–1398 ; Lusignan · Roi de Chypre (1382-1398)) `4c86b19e` — image trouvée mais écartée (pas un portrait)
 - [ ] **Jean de Durazzo (de Gravina)** (1294–1336 ; Anjou-Naples · Duc de Durazzo, frère de Robert) `8f963624` — image trouvée mais écartée (pas un portrait)
 - [ ] **Jeanne d'Angleterre (1165-1199)** (1165–1199 ; Plantagenêts · Reine de Sicile, comtesse de Toulouse) `d2bc229d` — image trouvée mais écartée (pas un portrait)
