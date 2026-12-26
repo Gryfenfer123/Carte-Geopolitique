@@ -12,6 +12,7 @@ export type HeroApi = {
   familyName(id: string): string | null;
   country(iso3: string): CountryInfo | null;
   setHighlighted(id: string, on: boolean): void;
+  focus(id: string): void;
 };
 
 export function createGroupHero(api: HeroApi) {
@@ -68,6 +69,7 @@ export function createGroupHero(api: HeroApi) {
     map.addEventListener("click", () => {
       api.setHighlighted(org.id, true);
       document.getElementById("dossier-view")?.classList.remove("open");
+      api.focus(org.id);
     });
     h.appendChild(map);
 

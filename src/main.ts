@@ -3,7 +3,7 @@ import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
 import * as d3 from "d3";
-import { mainCentroid, trimmedBox } from "./groupMarkers";
+import { mainPolygon } from "./groupMarkers";
 import * as topojson from "topojson-client";
 import { supabase } from "./supabase";
 import type { Session } from "@supabase/supabase-js";
@@ -691,10 +691,9 @@ const groupsSystem = initGroupsSystem({
   getAllCountries: getAllCountryRefs,
   gGroupsLayer,
   geoPath: (f) => geoPath(f),
-  geoMeasure: (f) => ({ bounds: geoPath.bounds(f), centroid: geoPath.centroid(f) }),
   getFeatureByIsoA3: () => isoA3ToFeature,
   openGroupDossier: (id, name, color) => ficheDossier.openGroupDossier(id, name, color),
-  fitToCountries: (isos) => fitToCountries(isos),
+  fitToCountries: (core, all) => fitToCountries(core, all),
   setMapAddCursor: (active) => document.querySelector(".map-wrap")!.classList.toggle("group-add-cursor", active),
   onBeforeMapAddMode: () => linksSystem?.exitLinkMode(),
   resolveGroupClickForLink: (id, name) => linksSystem?.handleGroupClick(id, name) ?? false,
@@ -1809,17 +1808,41 @@ function flyToLonLat(lonlat: [number, number], zoom: number) {
   map.setView([lonlat[1], lonlat[0]], z, { animate: true });
 }
 
-// Cadre la carte sur un ensemble de pays (fiche d'une organisation) : boîte autour des centres des grands morceaux
-// des pays (sans les 10 % les plus lointains), en laissant la place du panneau de droite.
-function fitToCountries(isos: string[]) {
-  const pts: [number, number][] = [];
-  isos.forEach((iso) => {
-    const f = isoA3ToFeature.get(iso);
-    if (f) pts.push(mainCentroid(f as unknown as GeoJSON.Feature, iso));
-  });
-  const box = trimmedBox(pts);
-  if (!box) return;
-  map.fitBounds(L.latLngBounds(box[0], box[1]), { paddingTopLeft: [130, 70], paddingBottomRight: [470, 50], maxZoom: 5, animate: true });
+// Cadre la carte sur une organisation : TOUS ses membres doivent être visibles, centrés dans la place
+// laissée libre par le panneau. On cadre sur le plus grand morceau de chaque pays (pas sur la Guyane
+// ou l'Alaska). Si cadrer tous les statuts oblige à montrer le monde entier, on cadre sur le statut principal.
+function fitToCountries(core: string[], all: string[]) {
+  const boxOf = (isos: string[]): [[number, number], [number, number]] | null => {
+    let s = 90, w = 180, n = -90, e = -180;
+    let any = false;
+    isos.forEach((iso) => {
+      const f = isoA3ToFeature.get(iso);
+      if (!f) return;
+      const [[bw, bs], [be, bn]] = d3.geoBounds(mainPolygon(f as unknown as GeoJSON.Feature, iso) as unknown as d3.GeoPermissibleObjects);
+      const east = bw > be ? 180 : be; // morceau à cheval sur l'antiméridien (Russie, Fidji) : on garde la partie est jusqu'à 180°
+      s = Math.min(s, bs);
+      n = Math.max(n, bn);
+      w = Math.min(w, bw);
+      e = Math.max(e, east);
+      any = true;
+    });
+    return any ? [[s, w], [n, e]] : null;
+  };
+  const panel = document.getElementById("groups-panel");
+  const panelOpen = !!panel && panel.classList.contains("open");
+  const right = panelOpen ? Math.min(panel!.offsetWidth + 30, window.innerWidth * 0.5) : 40;
+  const left = 110;
+  const pad = L.point(left + right, 150);
+  const allBox = boxOf(all);
+  if (!allBox) return;
+  let target = allBox;
+  const coreBox = boxOf(core);
+  if (coreBox && core.length < all.length) {
+    const zAll = map.getBoundsZoom(L.latLngBounds(allBox[0], allBox[1]), false, pad);
+    const zCore = map.getBoundsZoom(L.latLngBounds(coreBox[0], coreBox[1]), false, pad);
+    if (zAll < 3 && zCore > zAll) target = coreBox;
+  }
+  map.fitBounds(L.latLngBounds(target[0], target[1]), { paddingTopLeft: [left, 80], paddingBottomRight: [right, 70], maxZoom: 6, animate: true });
 }
 
 function buildStaticSearchEntries(): StaticSearchEntry[] {

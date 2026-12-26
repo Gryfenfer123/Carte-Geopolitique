@@ -142,10 +142,9 @@ body[data-group-style] path.group-highlight { fill-opacity: .82; stroke: rgba(25
 body[data-group-style] path.group-highlight-near { fill-opacity: .4; stroke-dasharray: 4 3; }
 .leaflet-tile-pane { transition: filter .25s; }
 
-/* Fond de carte : gris pour faire ressortir les pays (aplat de référence et ses variantes) */
+/* Fond de carte : gris pour faire ressortir les pays (aplat de référence et drapeaux) */
 body.groups-active[data-group-style="aplat"] .leaflet-tile-pane,
-body.groups-active[data-group-style="aplat-pastilles"] .leaflet-tile-pane,
-body.groups-active[data-group-style="noms"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
+body.groups-active[data-group-style="drapeaux"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
 
 /* Aplat en couleurs : le fond garde ses couleurs (à peine assombri) */
 body.groups-active[data-group-style="couleurs"] .leaflet-tile-pane { filter: brightness(.88); }
@@ -163,15 +162,22 @@ body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .3; }
 body.groups-active[data-group-style="papier"] .leaflet-tile-pane { filter: sepia(.6) saturate(.6) brightness(1.12) contrast(.8) grayscale(.2); }
 body[data-group-style="papier"] path.group-highlight { fill-opacity: .9; stroke: rgba(60, 40, 20, .55); stroke-width: .9; }
 
-/* Pastilles seules : pas de remplissage, un point par pays */
-body.groups-active[data-group-style="pastilles"] .leaflet-tile-pane { filter: grayscale(.85) brightness(.7); }
-body[data-group-style="pastilles"] path.group-highlight { fill-opacity: 0; stroke-opacity: .55; stroke-width: 1; }
-body[data-group-style="pastilles"] path.group-highlight-near { stroke-opacity: .3; }
+/* Carte claire : fond presque blanc (cartes de situation) */
+body.groups-active[data-group-style="claire"] .leaflet-tile-pane { filter: grayscale(1) brightness(1.65) contrast(.45); }
+body[data-group-style="claire"] path.group-highlight { fill-opacity: .95; stroke: rgba(0, 0, 0, .3); stroke-width: .8; }
+body[data-group-style="claire"] path.group-highlight-near { fill-opacity: .5; }
 
-/* Repères */
-circle.group-dot { fill: var(--gc); stroke: #fff; stroke-width: 1.8; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
-circle.group-dot-near { fill-opacity: .55; stroke-dasharray: 3 2; }
-text.group-label {
-  font: 600 11px/1 var(--font-body, system-ui, sans-serif); fill: #fff; text-anchor: middle; dominant-baseline: middle;
-  stroke: rgba(0, 0, 0, .7); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; pointer-events: none;
+/* Carte sombre : fond presque noir, pays en couleur vive */
+body.groups-active[data-group-style="sombre"] .leaflet-tile-pane { filter: grayscale(1) brightness(.3) contrast(1.1); }
+body[data-group-style="sombre"] path.group-highlight { fill-opacity: .96; stroke: rgba(0, 0, 0, .55); stroke-width: .8; filter: saturate(1.25) brightness(1.1); }
+body[data-group-style="sombre"] path.group-highlight-near { fill-opacity: .5; }
+
+/* Duotone : le fond prend la teinte de l'organisation (--gc-hue, calculée depuis sa couleur) */
+body.groups-active[data-group-style="duotone"] .leaflet-tile-pane {
+  filter: grayscale(1) sepia(1) saturate(2.4) hue-rotate(calc(var(--gc-hue, 38) * 1deg - 38deg)) brightness(.78) contrast(.95);
 }
+body[data-group-style="duotone"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1; filter: brightness(1.2) saturate(1.2); }
+
+/* Drapeaux : le remplissage (le drapeau du pays) est posé par le code */
+body[data-group-style="drapeaux"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1.2; }
+body[data-group-style="drapeaux"] path.group-highlight-near { fill-opacity: .5; }

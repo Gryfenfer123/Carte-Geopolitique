@@ -24,8 +24,7 @@ import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
-import { GROUP_STYLES, applyGroupStyle, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
-import { LABEL_MIN_PX, SMALL_COUNTRY_PX, mainPolygon, type Marker } from "./groupMarkers";
+import { GROUP_STYLES, applyGroupStyle, ensureFlagPattern, hueOf, readGroupStyle, setGroupsActive, type GroupStyleId } from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 
 export type CountryLite = {
@@ -82,12 +81,11 @@ export function initGroupsSystem(deps: {
   // superposés à gLand, recalculés à chaque zoom/déplacement).
   gGroupsLayer: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>;
   geoPath: (f: GeoJSON.GeoJSON) => string | null;
-  // Mesure à l'écran (pixels) : contour englobant et centre d'un objet géographique.
-  geoMeasure?: (f: GeoJSON.GeoJSON) => { bounds: [[number, number], [number, number]]; centroid: [number, number] };
   getFeatureByIsoA3: () => Map<string, GeoJSON.Feature>;
   openGroupDossier: (id: string, name: string, color: string) => void;
   // Cadre la carte sur des pays (à l'ouverture de la fiche d'une organisation).
-  fitToCountries?: (isos: string[]) => void;
+  // `core` = pays du statut principal (membres) ; `all` = tous les statuts. Voir fitToCountries dans main.ts.
+  fitToCountries?: (core: string[], all: string[]) => void;
   onVisibleGroupsChanged?: () => void;
   // Bascule la classe CSS de curseur sur la carte pendant le mode "cliquer
   // un pays sur la carte pour l'ajouter" — porté de
@@ -588,6 +586,14 @@ export function initGroupsSystem(deps: {
     }
     renderGroupsPanel();
   }
+  // Cadre la carte sur l'organisation (tous ses membres visibles, centrés si possible).
+  function focusOrg(id: string) {
+    const gr = groupDocs.get(id);
+    if (!gr) return;
+    const all = Array.from(gr.members);
+    const core = all.filter((iso) => (gr.status.get(iso)?.rank ?? 0) === 0);
+    deps.fitToCountries?.(core.length ? core : all, all);
+  }
   const directory = createGroupDirectory($("groups-list"), {
     getOrgs: orgViews,
     familyName: groupCategoryName,
@@ -595,12 +601,7 @@ export function initGroupsSystem(deps: {
     country: countryInfo,
     isHighlighted: (id) => visibleGroups.has(id),
     setHighlighted,
-    focusOrg: (id) => {
-      const gr = groupDocs.get(id);
-      if (!gr) return;
-      const core = Array.from(gr.members).filter((iso) => (gr.status.get(iso)?.rank ?? 0) === 0);
-      deps.fitToCountries?.(core.length ? core : Array.from(gr.members));
-    },
+    focusOrg,
     clearHighlights: () => {
       visibleGroups.clear();
       renderGroupHighlights();
@@ -631,6 +632,7 @@ export function initGroupsSystem(deps: {
     familyName: groupCategoryName,
     country: countryInfo,
     setHighlighted,
+    focus: focusOrg,
   });
 
   function renderGroupsPanel() {
@@ -753,46 +755,26 @@ export function initGroupsSystem(deps: {
       });
     });
     setGroupsActive(items.length > 0);
-
-    // Repères (pastilles / noms) : calculés sur le plus grand morceau de chaque pays, à l'échelle actuelle.
-    const dots: Marker[] = [];
-    const labels: Marker[] = [];
-    const wantDots = style === "aplat-pastilles" || style === "pastilles";
-    if ((wantDots || style === "noms") && deps.geoMeasure) {
+    // Aspect « Duotone » : le fond prend la teinte de la première organisation surlignée.
+    if (items.length) document.body.style.setProperty("--gc-hue", String(Math.round(hueOf(items[0].color))));
+    // Aspect « Drapeaux » : chaque pays est rempli par son drapeau (motif créé une fois par pays).
+    const flagFill = new Map<string, string>();
+    if (style === "drapeaux") {
+      const svg = deps.gGroupsLayer.node()?.ownerSVGElement ?? null;
       items.forEach((it) => {
-        const m = deps.geoMeasure!(mainPolygon(it.feature, it.iso3) as unknown as GeoJSON.GeoJSON);
-        if (!m || !isFinite(m.centroid[0]) || !isFinite(m.centroid[1])) return;
-        const size = Math.max(m.bounds[1][0] - m.bounds[0][0], m.bounds[1][1] - m.bounds[0][1]);
-        const marker: Marker = { id: it.id, x: m.centroid[0], y: m.centroid[1], color: it.color, near: it.near, name: countryInfo(it.iso3)?.name || it.iso3 };
-        if (style === "pastilles" || (wantDots && size < SMALL_COUNTRY_PX)) dots.push(marker);
-        if (style === "noms" && size >= LABEL_MIN_PX) labels.push(marker);
+        if (flagFill.has(it.iso3)) return;
+        const info = countryInfo(it.iso3);
+        if (info && ensureFlagPattern(svg, it.iso3, info.slug, info.iso2)) flagFill.set(it.iso3, "url(#gd-flag-" + it.iso3 + ")");
       });
     }
-
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
       .data(items, (d) => d.id)
       .join("path")
       .attr("class", (d) => "group-highlight" + (d.near ? " group-highlight-near" : ""))
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
-      .style("--gc", (d) => d.color);
-    deps.gGroupsLayer
-      .selectAll<SVGCircleElement, Marker>("circle.group-dot")
-      .data(dots, (d) => d.id)
-      .join("circle")
-      .attr("class", (d) => "group-dot" + (d.near ? " group-dot-near" : ""))
-      .attr("cx", (d) => d.x)
-      .attr("cy", (d) => d.y)
-      .attr("r", style === "pastilles" ? 7 : 5.5)
-      .style("--gc", (d) => d.color);
-    deps.gGroupsLayer
-      .selectAll<SVGTextElement, Marker>("text.group-label")
-      .data(labels, (d) => d.id)
-      .join("text")
-      .attr("class", "group-label")
-      .attr("x", (d) => d.x)
-      .attr("y", (d) => d.y)
-      .text((d) => d.name);
+      .style("--gc", (d) => d.color)
+      .style("fill", (d) => flagFill.get(d.iso3) ?? null);
   }
 
   // -------------------------------------------------------------------------
