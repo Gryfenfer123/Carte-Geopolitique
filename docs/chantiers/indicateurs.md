@@ -1,5 +1,6 @@
 # Journal — chantier indicateurs
 
+- 2026-12-26 — Classement et évolution 2016→ (`classement.ts`, `evolution.ts`, séries `data/raw/series/`) ; comparaison : 4 pays, années, unités corrigées (`compareExport.ts`, chantier carte, à la demande de Martin). Prochaine étape : 3e source pour les médecins (OCDE).
 - 2026-12-26 — Chiffres à source unique comparés à d'autres sources (Census, OTAN, FMI, CNUCED, PIK, Climate Watch) ; contredits retirés ; nombre de sources affiché sur la fiche. Prochaine étape : classement et évolution.
 - 2026-12-26 — Tous les chiffres réimportés depuis les organismes officiels avec contrôle (`scripts/indicateurs/importer.py`), source affichée, OTAN/UE « Non ». Prochaine étape : revérifier les écartés utiles, puis développer l'outil (classement, évolution).
 

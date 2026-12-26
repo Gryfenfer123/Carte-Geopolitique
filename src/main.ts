@@ -17,6 +17,7 @@ import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./sea
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
 import { initPoiSystem } from "./poi";
 import { initCompareSystem } from "./compareExport";
+import { initClassement, type Ouverture } from "./classement";
 import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
@@ -2160,6 +2161,12 @@ function showTransientBanner(text: string) {
   banner.classList.add("open");
   setTimeout(() => banner.classList.remove("open"), 4000);
 }
+
+// Classement et évolution des indicateurs (src/classement.ts), ouvert depuis Indicateurs et Comparer.
+const classement = initClassement({
+  getPays: () => getAllCountryRefs().map((c, i) => ({ iso: c.isoA3, nom: c.name, slug: c.slug, iso2: c.iso2, props: sovFeatures[i].properties as Record<string, unknown> })),
+});
+document.addEventListener("classement:ouvrir", (e) => void classement.ouvrir((e as CustomEvent<Ouverture>).detail));
 
 // Export de la carte en image, avec légende (src/mapExport.ts).
 initMapExport({

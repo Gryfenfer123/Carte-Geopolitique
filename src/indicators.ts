@@ -161,6 +161,7 @@ export function initIndicatorsSystem(deps: {
         <div id="indicator-legend-ticks" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);"></div>
         <div id="indicator-legend-note" class="muted" style="margin-top:6px;"></div>
       </div>
+      <button id="indicator-ranking" class="btn-small" style="margin-top:16px;margin-right:8px;">Classement et évolution</button>
       <button id="indicator-clear" class="btn-small" style="margin-top:16px;">Retirer de la carte</button>
     </div>
     <div id="appearance-panel" class="panel side-panel">
@@ -470,6 +471,7 @@ export function initIndicatorsSystem(deps: {
   });
   indicatorSelect.addEventListener("change", () => setSelectedIndicator(indicatorCategorySelect.value, indicatorSelect.value || null));
   $("indicator-clear").addEventListener("click", () => setSelectedIndicator(indicatorCategorySelect.value, null));
+  $("indicator-ranking").addEventListener("click", () => document.dispatchEvent(new CustomEvent("classement:ouvrir", { detail: { indicateur: selected.ind } })));
   $("indicators-close").addEventListener("click", () => $("indicators-panel").classList.remove("open"));
 
   // -------------------------------------------------------------------------
@@ -543,13 +545,16 @@ export function initIndicatorsSystem(deps: {
   // -------------------------------------------------------------------------
   function getCountryIndicatorRows(
     nameOrIso: { name?: string; iso_a3?: string } | string
-  ): { category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null }[] {
+  ): { id: string; source: string; n: number; category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null }[] {
     const iso3 = typeof nameOrIso === "string" ? nameOrIso : countryIso3(nameOrIso);
-    const rows: { category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null }[] = [];
+    const rows: { id: string; source: string; n: number; category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null }[] = [];
     categories.forEach((cat) => {
       cat.indicators.forEach((ind) => {
         const e = owidEntry(iso3, ind.id);
         rows.push({
+          id: ind.id,
+          source: ind.source,
+          n: e?.n ?? 1,
           category: cat.label,
           label: ind.label,
           unit: ind.unit,

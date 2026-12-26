@@ -24,7 +24,7 @@ import { normalizeSearch } from "./search";
 
 export type CompareCountry = { isoA3: string; slug: string; name: string; continent: string; iso2: string | null };
 
-type IndicatorRow = { category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null };
+type IndicatorRow = { id: string; source: string; n: number; category: string; label: string; unit: string; decimals: number; value: number | null; year: number | null };
 
 // ---------------------------------------------------------------------------
 // 1. Comparateur
@@ -41,33 +41,33 @@ export function initCompareSystem(deps: {
   root.innerHTML = `
     <div id="compare-panel" class="panel side-panel">
       <button class="close-x" id="compare-close" aria-label="Fermer">&times;</button>
-      <h2>Comparer deux pays</h2>
-      <p class="muted">Choisissez deux pays pour comparer leurs indicateurs (sources officielles) côte à côte.</p>
+      <h2>Comparer des pays</h2>
+      <p class="muted">Choisissez de deux à quatre pays. Sous chaque chiffre : son année. Cliquez sur un indicateur pour voir son évolution.</p>
       <div class="compare-pickers">
-        <div class="compare-picker">
-          <input type="text" id="compare-input-a" placeholder="Premier pays…" autocomplete="off">
-          <div class="compare-results" id="compare-results-a"></div>
-        </div>
-        <div class="compare-picker">
-          <input type="text" id="compare-input-b" placeholder="Second pays…" autocomplete="off">
-          <div class="compare-results" id="compare-results-b"></div>
-        </div>
+        ${["a", "b", "c", "d"]
+          .map(
+            (k, n) => `<div class="compare-picker">
+          <input type="text" id="compare-input-${k}" placeholder="${["Premier pays…", "Second pays…", "Troisième (facultatif)", "Quatrième (facultatif)"][n]}" autocomplete="off">
+          <div class="compare-results" id="compare-results-${k}"></div>
+        </div>`
+          )
+          .join("")}
       </div>
       <div id="compare-table-wrap"></div>
     </div>
   `;
   while (root.firstChild) document.body.appendChild(root.firstChild);
 
-  let countryA: CompareCountry | null = null;
-  let countryB: CompareCountry | null = null;
+  const choisis: (CompareCountry | null)[] = [null, null, null, null];
 
-  function setupPicker(inputId: string, resultsId: string, onPick: (c: CompareCountry) => void) {
+  function setupPicker(inputId: string, resultsId: string, onPick: (c: CompareCountry | null) => void) {
     const input = $(inputId) as HTMLInputElement;
     const results = $(resultsId);
     function render() {
       const q = normalizeSearch(input.value.trim());
       results.innerHTML = "";
       if (!q) {
+        onPick(null);
         results.classList.remove("open");
         return;
       }
@@ -102,60 +102,71 @@ export function initCompareSystem(deps: {
     });
   }
 
-  setupPicker("compare-input-a", "compare-results-a", (c) => {
-    countryA = c;
-    renderTable();
-  });
-  setupPicker("compare-input-b", "compare-results-b", (c) => {
-    countryB = c;
-    renderTable();
-  });
+  ["a", "b", "c", "d"].forEach((k, i) =>
+    setupPicker(`compare-input-${k}`, `compare-results-${k}`, (c) => {
+      choisis[i] = c;
+      renderTable();
+    })
+  );
 
   function renderTable() {
     const wrap = $("compare-table-wrap");
     wrap.innerHTML = "";
-    if (!countryA || !countryB) return;
+    const pays = choisis.filter((c): c is CompareCountry => !!c);
+    $("compare-panel").classList.toggle("compare-large", pays.length > 2);
+    if (pays.length < 2) return;
 
-    const rowsA = deps.getCountryIndicatorRows({ name: countryA.name, iso_a3: countryA.isoA3 });
-    const rowsB = deps.getCountryIndicatorRows({ name: countryB.name, iso_a3: countryB.isoA3 });
-
+    const colonnes = pays.map((c) => deps.getCountryIndicatorRows({ name: c.name, iso_a3: c.isoA3 }));
     const table = document.createElement("table");
     table.className = "compare-table";
-
     const head = document.createElement("tr");
-    head.innerHTML = `<th></th><th>${escapeHtml(frenchCountryName(countryA.name))}</th><th>${escapeHtml(
-      frenchCountryName(countryB.name)
-    )}</th>`;
+    head.innerHTML = "<th></th>" + pays.map((c) => `<th>${escapeHtml(frenchCountryName(c.name))}</th>`).join("");
     table.appendChild(head);
 
     let lastCategory = "";
-    rowsA.forEach((rowA, i) => {
-      const rowB = rowsB[i];
-      if (rowA.category !== lastCategory) {
-        lastCategory = rowA.category;
+    colonnes[0].forEach((row, i) => {
+      if (row.category !== lastCategory) {
+        lastCategory = row.category;
         const catTr = document.createElement("tr");
         catTr.className = "compare-cat-row";
         const td = document.createElement("td");
-        td.colSpan = 3;
-        td.textContent = rowA.category;
+        td.colSpan = pays.length + 1;
+        td.textContent = row.category;
         catTr.appendChild(td);
         table.appendChild(catTr);
       }
       const tr = document.createElement("tr");
       const labelTd = document.createElement("td");
-      labelTd.textContent = rowA.label + (rowA.unit ? " (" + rowA.unit + ")" : "");
-      const aTd = document.createElement("td");
-      aTd.textContent = deps.formatIndicatorValue(rowA.value, rowA.decimals, rowA.unit);
-      const bTd = document.createElement("td");
-      bTd.textContent = deps.formatIndicatorValue(rowB ? rowB.value : null, rowA.decimals, rowA.unit);
-      // Petite barre comparative inline quand les deux valeurs sont des
-      // nombres positifs — simple indication visuelle, pas un graphique.
-      if (rowA.value !== null && rowB && rowB.value !== null && rowA.value >= 0 && rowB.value >= 0) {
-        const max = Math.max(rowA.value, rowB.value) || 1;
-        aTd.appendChild(compareBar(rowA.value / max));
-        bTd.appendChild(compareBar(rowB.value / max));
-      }
-      tr.append(labelTd, aTd, bTd);
+      const lien = document.createElement("button");
+      lien.type = "button";
+      lien.className = "compare-lien";
+      // L'unité n'est pas répétée quand le nom la contient déjà, ni pour les oui/non.
+      lien.textContent = row.label + (row.unit && row.unit !== "oui/non" && !row.label.includes(row.unit) ? " (" + row.unit + ")" : "");
+      lien.title = "Source : " + row.source + " — voir le classement et l'évolution";
+      lien.addEventListener("click", () =>
+        document.dispatchEvent(new CustomEvent("classement:ouvrir", { detail: { indicateur: row.id, pays: pays.map((c) => c.isoA3) } }))
+      );
+      labelTd.appendChild(lien);
+      tr.appendChild(labelTd);
+
+      const valeurs = colonnes.map((col) => col[i].value);
+      const nombres = valeurs.filter((v): v is number => v !== null);
+      const barres = row.unit !== "oui/non" && nombres.length > 1 && nombres.every((v) => v >= 0);
+      const max = Math.max(...nombres, 0) || 1;
+      colonnes.forEach((col) => {
+        const r = col[i];
+        const td = document.createElement("td");
+        td.textContent = deps.formatIndicatorValue(r.value, r.decimals, r.unit);
+        if (r.value !== null) {
+          const an = document.createElement("div");
+          an.className = "compare-annee";
+          an.textContent = String(r.year);
+          an.title = r.n > 1 ? `${r.n} sources concordantes` : "source de référence";
+          td.appendChild(an);
+          if (barres) td.appendChild(compareBar(r.value / max));
+        }
+        tr.appendChild(td);
+      });
       table.appendChild(tr);
     });
 

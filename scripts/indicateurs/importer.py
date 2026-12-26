@@ -255,7 +255,7 @@ def calculer(ind):
                 t = [s.eia(p, TWH_PAR_QBTU) for p in opt["somme"]]
                 autre = {i: {y: sum(x[i][y] for x in t) for y in d if all(y in x.get(i, {}) for x in t)} for i, d in t[0].items()}
 
-    valeurs, ecarts, stats = {}, [], Counter()
+    valeurs, ecarts, stats, series = {}, [], Counter(), {}
     plus = []
     for nom_t, url_t, lire_t, abs_t, rel_t, cmp_t in TIERS.get(ind, []):
         base = PLAN["mil_pct_pib"][0][2]() if cmp_t == "part" else serie
@@ -305,7 +305,25 @@ def calculer(ind):
         stats[statut] += 1
         stats[f"n{min(n, 3)}"] += 1
         valeurs[iso] = (an, d[an], n)
-    return valeurs, ecarts, stats, (nom, url, ctrl_nom, ctrl_url, nature)
+
+        # Évolution : chaque année passe les mêmes contrôles, à année égale ; une année contredite est laissée en blanc.
+        def admise(x):
+            if ind in ZERO_SUSPECT and abs(d[x]) < .005:
+                return False
+            if autre is not None and (ind, iso) not in VERIFIES and x in a_comparer.get(iso, {}) and x in autre.get(iso, {}):
+                a, b = a_comparer[iso][x], autre[iso][x]
+                if abs(a - b) > marge_abs and abs(a - b) > marge_rel * max(abs(a), abs(b)):
+                    return False
+            if ind in ETAIENT_SEULS:
+                for _, _, autre_t, abs_t, rel_t, base in plus:
+                    if x in base.get(iso, {}) and x in autre_t.get(iso, {}):
+                        a, b = base[iso][x], autre_t[iso][x]
+                        if abs(a - b) > abs_t and abs(a - b) > rel_t * max(abs(a), abs(b)):
+                            return False
+            return True
+
+        series[iso] = [(x, d[x]) for x in sorted(annees) if x == an or admise(x)]
+    return valeurs, ecarts, stats, (nom, url, ctrl_nom, ctrl_url, nature), series
 
 
 def main():
@@ -316,7 +334,12 @@ def main():
         if ind == "nb_ambassades":
             continue
         meta = next(i for c in cats for i in c["indicators"] if i["id"] == ind)
-        valeurs, ec, stats, src = calculer(ind)
+        valeurs, ec, stats, src, series = calculer(ind)
+        os.makedirs(os.path.join(RACINE, "public/data/raw/series"), exist_ok=True)
+        deux = {i: [[a, round(v, meta["decimals"] + 1)] for a, v in pts] for i, pts in sorted(series.items()) if len(pts) > 1}
+        if ind not in ("membre_otan", "membre_ue", "ogives_nucleaires"):  # pas d'évolution : une seule année
+            with open(os.path.join(RACINE, "public/data/raw/series", ind + ".json"), "w", encoding="utf-8") as f:
+                json.dump(deux, f, separators=(",", ":"))
         print(f"{ind:32s} {len(valeurs):4d} pays  {dict(stats)}", file=sys.stderr)
         for iso, (an, v, n_src) in valeurs.items():
             v = round(v, meta["decimals"] + 1)

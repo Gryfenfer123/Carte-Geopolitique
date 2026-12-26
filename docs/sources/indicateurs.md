@@ -72,3 +72,10 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |
 | `internet_pct_population` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.NET.USER.ZS) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/share-of-individuals-using-the-internet) (recopie) | — | 204 | 2016–2025 | 204 / 0 / 0 | 3 |
 | `abonnements_mobiles_pour_100` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.CEL.SETS.P2) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people) (recopie) | — | 207 | 2021–2025 | 207 / 0 / 0 | 3 |
+
+## Séries 2016 → dernière année (graphiques d'évolution)
+
+Mêmes sources officielles et de contrôle que la dernière valeur de chaque indicateur (tableau ci-dessus), mêmes
+licences. Contrôle refait année par année par `scripts/indicateurs/importer.py` ; une année sans source de contrôle
+disponible garde la seule source officielle. Les noms des territoires sans tracé sur la carte viennent du navigateur
+(Unicode CLDR), leurs codes de la norme ISO 3166.
