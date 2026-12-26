@@ -42,9 +42,21 @@ function condition(colonne: string, expression: string, colonnes: Set<string>): 
   return null;
 }
 
-// Tri : uniquement nombres, booléens et dates ISO. Le classement alphabétique de la base diffère de
-// celui du navigateur : un tri sur du texte reste à la base.
+// Tri : nombres, booléens, dates ISO, identifiants (uuid) et codes en majuscules (« FRA »). Pour ces
+// valeurs la base et le navigateur classent pareil ; pour les autres textes non, la base répond.
 const DATE_ISO = /^\d{4}-\d{2}-\d{2}([T ][\d:.]+([+-]\d{2}(:\d{2})?|Z)?)?$/;
+const TEXTES_SURS = [/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, /^[A-Z]+$/, DATE_ISO];
+function triable(lignes: Ligne[], colonne: string): boolean {
+  let forme: RegExp | undefined;
+  for (const l of lignes) {
+    const v = l[colonne];
+    if (v === null || typeof v === "number" || typeof v === "boolean") continue;
+    if (typeof v !== "string") return false;
+    forme ??= TEXTES_SURS.find((f) => f.test(v));
+    if (!forme?.test(v)) return false;
+  }
+  return true;
+}
 function trier(lignes: Ligne[], ordre: string): Ligne[] | null {
   const cles = ordre.split(",").map((morceau) => {
     const [colonne, ...options] = morceau.split(".");
@@ -52,11 +64,7 @@ function trier(lignes: Ligne[], ordre: string): Ligne[] | null {
     const nullsAvant = options.includes("nullsfirst") || (sens === -1 && !options.includes("nullslast"));
     return { colonne, sens, nullsAvant };
   });
-  for (const { colonne } of cles)
-    for (const l of lignes) {
-      const v = l[colonne];
-      if (v === undefined || (v !== null && typeof v !== "number" && typeof v !== "boolean" && !(typeof v === "string" && DATE_ISO.test(v)))) return null;
-    }
+  if (!cles.every(({ colonne }) => triable(lignes, colonne))) return null;
   let egalite = false;
   const comparer = (a: Ligne, b: Ligne) => {
     for (const { colonne, sens, nullsAvant } of cles) {

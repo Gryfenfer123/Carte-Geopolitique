@@ -18,7 +18,14 @@ assert.deepEqual(ids("or=(id.in.(a),owner.eq.DEU)"), ["a", "c"]);
 assert.deepEqual(ids("pinned=eq.true"), ["a"]);
 assert.deepEqual(ids("note=is.null"), ["a"]);
 assert.deepEqual(ids("note=neq.n"), ["c"]);
-assert.deepEqual(ids("order=id.asc"), null, "tri sur du texte : laissé à la base");
+assert.deepEqual(ids("order=name.asc"), null, "tri sur du texte libre : laissé à la base");
+const u = [
+  { id: "bbbbbbbb-0000-0000-0000-000000000000", code: "FRA" },
+  { id: "aaaaaaaa-0000-0000-0000-000000000000", code: "DEU" },
+];
+assert.deepEqual(ids("order=id.asc", u), [u[1].id, u[0].id], "identifiants : triables");
+assert.deepEqual(ids("order=code.asc,id.asc", u), [u[1].id, u[0].id], "codes pays : triables");
+assert.deepEqual(ids("order=code.asc", [...u, { id: "x", code: "fr-x" }]), null, "formes mêlées : laissé à la base");
 assert.deepEqual(ids("order=position.asc"), null, "égalité : laissée à la base");
 assert.deepEqual(ids("offset=1&limit=1"), ["b"]);
 assert.equal(ids("inconnue=eq.1"), null);
