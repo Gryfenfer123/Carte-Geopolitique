@@ -5,10 +5,10 @@ Tout est sourcé dans `docs/sources/arbres-photos.md`. Cadrage : `#cadre=…` à
 
 | Catégorie | Fiches |
 |---|---|
-| A. Photos posées par Claude — à vérifier | 1964 (dont 0 vérifiées) |
-| B1. Sans photo, sans aucune année (recherche stricte à faire) | 723 |
-| B2. Sans photo, pas encore cherchée en profondeur | 970 |
-| B3. Sans photo, cherchée sans résultat libre | 19 |
+| A. Photos posées par Claude — à vérifier | 2227 (dont 0 vérifiées) |
+| B1. Sans photo, sans aucune année (recherche stricte à faire) | 598 |
+| B2. Sans photo, pas encore cherchée en profondeur | 796 |
+| B3. Sans photo, cherchée sans résultat libre | 55 |
 | C. Photo déjà là avant mon travail (non revue ici) | 1141 |
 
 Dernière régénération : voir `git log` de ce fichier.
@@ -26,59 +26,84 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Abd al-Hafid du Maroc** (1875–1937 ; Alaouites · Sultan du Maroc (1908-1912)) `0cd8bb5a` — image (peinture, miniature ou photo) · Public domain · [السلطان_عبد_الحفيظ.jpg](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%81%D9%8A%D8%B8.jpg) · Q276936 · v181
 - [ ] **Abd al-Ilah** (1913–1958 ; Hachémites (Irak) · Régent d'Irak (1939-1953)) `37327b6d` — image (peinture, miniature ou photo) · Public domain · ['Abd_al-Ilah_of_Hejaz.jpg](https://commons.wikimedia.org/wiki/File:%27Abd_al-Ilah_of_Hejaz.jpg) · Q307540 · v181
 - [ ] **Abd al-Malik** (644–705 ; Omeyyades · Calife omeyyade (685-705)) `b20237a8` — pièce/sceau · Public domain · [First_Umayyad_gold_dinar,_Caliph_Abd_al-Malik,_695_CE.jpg](https://commons.wikimedia.org/wiki/File:First_Umayyad_gold_dinar%2C_Caliph_Abd_al-Malik%2C_695_CE.jpg) · Q36788 · v182
+- [ ] **Abd al-Malik I** (sans année ; Samanides · Émir samanide (954-961)) `5cd937c2` — pièce/sceau · CC BY-SA 3.0 · [Gold_coin_of_the_Samanid_ruler_Abd_al-Malik_I,_minted_at_Nishapur_in_955_or_956.jpg](https://commons.wikimedia.org/wiki/File:Gold_coin_of_the_Samanid_ruler_Abd_al-Malik_I%2C_minted_at_Nishapur_in_955_or_956.jpg) · Q2670959 · v183
 - [ ] **Abd al-Rahman du Maroc** (1778–1859 ; Alaouites · Sultan du Maroc (1822-1859)) `838e7650` — image (peinture, miniature ou photo) · Public domain · [Abderrahman_Ben_Hicham.jpg](https://commons.wikimedia.org/wiki/File:Abderrahman_Ben_Hicham.jpg) · Q508848 · v182
 - [ ] **Abdallah ben Abdelaziz** (1924–2015 ; Al Saoud · Roi d'Arabie saoudite (2005-2015)) `3804eee9` — image (peinture, miniature ou photo) · PD · [King_Abdullah_bin_Abdul_al-Saud_January_2007.jpg](https://commons.wikimedia.org/wiki/File:King_Abdullah_bin_Abdul_al-Saud_January_2007.jpg) · Q57298 · v178
 - [ ] **Abdallah Ier de Jordanie** (1882–1951 ; Hachémites · Émir puis roi de Jordanie (1921-1951)) `d63ccdfe` — image (peinture, miniature ou photo) · PD · [Portrait_of_Abdullah_bin_Hussein.png](https://commons.wikimedia.org/wiki/File:Portrait_of_Abdullah_bin_Hussein.png) · Q192780 · v178
+- [ ] **Abdallah II de Jordanie** (1962–? ; Hachémites · Roi de Jordanie (depuis 1999)) `f9f39d38` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [King_Abdullah_portrait.jpg](https://commons.wikimedia.org/wiki/File:King_Abdullah_portrait.jpg) · Q57464 · v183
 - [ ] **Abdul Rahman ibn Fayçal** (1850–1928 ; Al Saoud · Dernier émir du Nejd, père d'Ibn Saoud) `7d5732c6` — image (peinture, miniature ou photo) · Public domain · [Abdul_Rahman_bin_Faisal_bin_Turki_Al_Saud.jpg](https://commons.wikimedia.org/wiki/File:Abdul_Rahman_bin_Faisal_bin_Turki_Al_Saud.jpg) · Q317421 · v181
 - [ ] **Abdülaziz** (1830–1876 ; Ottomans · Sultan) `251cb877` — image (peinture, miniature ou photo) · PD · [Sultan_Abdulaziz.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Abdulaziz.jpg) · Q151500 · v178
 - [ ] **Abdülhamid Ier** (1725–1789 ; Ottomans · Sultan) `1bfc8c10` — image (peinture, miniature ou photo) · PD · [Portrait_of_Abdülhamid_I_of_the_Ottoman_Empire.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Abd%C3%BClhamid_I_of_the_Ottoman_Empire.jpg) · Q170707 · v178
 - [ ] **Abdülhamid II** (1842–1918 ; Ottomans · Sultan) `5b3b1ee2` — image (peinture, miniature ou photo) · PD · [Sultan_Abdul_Hamid_II_in_1899.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Abdul_Hamid_II_in_1899.jpg) · Q134817 · v178
 - [ ] **Abdullah al-Salim** (1895–1965 ; Al Sabah · Premier émir du Koweït indépendant (1950-1965)) `d37ca4df` — image (peinture, miniature ou photo) · PD · [Abdullah_Al-Salim_Al-Sabah.jpg](https://commons.wikimedia.org/wiki/File:Abdullah_Al-Salim_Al-Sabah.jpg) · Q2183167 · v178
+- [ ] **Abdülmecid Ier** (1823–1861 ; Ottomans · Sultan) `fd96c722` — image (peinture, miniature ou photo) · Public domain · [Sultan_Abdülmecid_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Abd%C3%BClmecid_-_Google_Art_Project.jpg) · Q174772 · v183
+- [ ] **Abdülmecid II** (1868–1944 ; Ottomans · Dernier calife) `c5a69aab` — image (peinture, miniature ou photo) · Public domain · [Portrait_Caliph_Abdulmecid_II.jpg](https://commons.wikimedia.org/wiki/File:Portrait_Caliph_Abdulmecid_II.jpg) · Q203768 · v183
 - [ ] **Abdur Rahman Khan** (1844–1901 ; Durrani et Barakzaï · Émir d'Afghanistan (1880-1901)) `33eaa7fd` — image (peinture, miniature ou photo) · Public domain · [Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg](https://commons.wikimedia.org/wiki/File:Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg) · Q31649 · v182
 - [ ] **Abel** (1218–1252 ; Estridsen · Roi de Danemark) `c1669bd6` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Abel_af_Danmark.JPG](https://commons.wikimedia.org/wiki/File:Abel_af_Danmark.JPG) · Q27932 · v181
 - [ ] **Abu Bakar de Johor** (1833–1895 ; Sultans de Johor · Maharaja puis sultan de Johor (sultan 1886-1895)) `1156c637` — image (peinture, miniature ou photo) · Public domain · [Johor-AbuBakar.jpg](https://commons.wikimedia.org/wiki/File:Johor-AbuBakar.jpg) · Q2637695 · v181
+- [ ] **Abu Inan Faris** (sans année ; Mérinides · Sultan mérinide (1348-1358)) `dc24670b` — image (peinture, miniature ou photo) · Public domain · [Abu_'Inaniya.jpg](https://commons.wikimedia.org/wiki/File:Abu_%27Inaniya.jpg) · Q336990 · v183
 - [ ] **Abu Saïd** (1305–1335 ; Ilkhans · Ilkhan (1316-1335)) `b1f3cca4` — image (peinture, miniature ou photo) · Public domain · [In_the_Court_of_Abu_Saʿid,_folio_from_a_manuscript_of_Nigaristan,_Iran,_probably_Shiraz,_dated_1573-74_(Abu_Saʿid_detail).jpg](https://commons.wikimedia.org/wiki/File:In_the_Court_of_Abu_Sa%CA%BFid%2C_folio_from_a_manuscript_of_Nigaristan%2C_Iran%2C_probably_Shiraz%2C_dated_1573-74_%28Abu_Sa%CA%BFid_detail%29.jpg) · Q335301 · v181
+- [ ] **Abu Yahya ibn Abd al-Haqq** (sans année ; Mérinides · Émir mérinide (1244-1258)) `c482d8c6` — pièce/sceau · CC BY-SA 4.0 · [Abu_Bakr_Abu_Yahya_Marinid_gold_coin.jpg](https://commons.wikimedia.org/wiki/File:Abu_Bakr_Abu_Yahya_Marinid_gold_coin.jpg) · Q335461 · v183
 - [ ] **Adalbert Ier le Victorieux** (985–1055 ; Babenberg · Margrave d'Autriche (1018-1055)) `cfbdfba6` — image (peinture, miniature ou photo) · Public domain · [Adalbert_der_Siegreiche.jpg](https://commons.wikimedia.org/wiki/File:Adalbert_der_Siegreiche.jpg) · Q75692 · v181
 - [ ] **Adélaïde d'Autriche** (1822–1855 ; Habsbourg-Lorraine · Reine de Sardaigne) `cf87d333` — image (peinture, miniature ou photo) · Public domain · [Maria_Adelaide.jpg](https://commons.wikimedia.org/wiki/File:Maria_Adelaide.jpg) · Q231856 · v181
 - [ ] **Adélaïde de France** (1732–1800 ; Bourbon · Fille de Louis XV (Mesdames)) `16f64c01` — image (peinture, miniature ou photo) · PD · [Madame_adelaide_de_France.jpg](https://commons.wikimedia.org/wiki/File:Madame_adelaide_de_France.jpg) · Q237832 · v178
 - [ ] **Adélaïde de Hesse** (1324–1371 ; Maison de Hesse · Reine de Pologne) `65ff9044` — image (peinture, miniature ou photo) · PD · [Jan_Matejko_-_Adelajda_Heska_1865.jpg](https://commons.wikimedia.org/wiki/File:Jan_Matejko_-_Adelajda_Heska_1865.jpg) · Q354818 · v178
 - [ ] **Adélaïde de Löwenstein-Wertheim-Rosenberg** (1831–1909 ; Maison de Bragance · Épouse de Michel Ier) `d5567005` — image (peinture, miniature ou photo) · PD · [Princess_Adelaide_of_Lowenstein_Werheim_Rosenberg,_Duchess_of_Braganza.jpg](https://commons.wikimedia.org/wiki/File:Princess_Adelaide_of_Lowenstein_Werheim_Rosenberg%2C_Duchess_of_Braganza.jpg) · Q261811 · v178
+- [ ] **Adélaïde de Rheinfelden** (sans année ; Rheinfelden (Souabe) · Reine de Hongrie) `d6b79db2` — image (peinture, miniature ou photo) · Public domain · [Ladislav.jpg](https://commons.wikimedia.org/wiki/File:Ladislav.jpg) · Q354918 · v183
+- [ ] **Adélaïde de Suse** (sans année ; Suse · Comtesse de Savoie, marquise de Turin) `f8cf8661` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_Adelaide_di_Susa_moglie_di_Oddone_-_Google_Art_Project_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Adelaide_di_Susa_moglie_di_Oddone_-_Google_Art_Project_%28cropped%29.jpg) · Q275998 · v183
 - [ ] **Adélaïde-Marie d'Anhalt-Dessau** (1833–1916 ; Anhalt-Dessau · Grande-duchesse de Luxembourg) `b270132d` — image (peinture, miniature ou photo) · Public domain · [Stauffer_-_Adelheid_von_Anhalt.jpg](https://commons.wikimedia.org/wiki/File:Stauffer_-_Adelheid_von_Anhalt.jpg) · Q266195 · v182
-- [ ] **Adolf de Nassau** (1255–1298 ; Maison de Nassau · Roi des Romains) `cedf3a37` — image (peinture, miniature ou photo) · Public domain · [Kaisersaal_Frankfurt_am_Main,_Nr._25_-_Adolf_von_Nassau,_(Heinrich_Karl_Anton_Mücke).png](https://commons.wikimedia.org/wiki/File:Kaisersaal_Frankfurt_am_Main%2C_Nr._25_-_Adolf_von_Nassau%2C_%28Heinrich_Karl_Anton_M%C3%BCcke%29.png) · Q160101 · v179
 - [ ] **Adolf de Nassau** (1255–1298 ; Maison de Nassau · Roi des Romains) `7891f225` — image (peinture, miniature ou photo) · PD · [Kaisersaal_Frankfurt_am_Main,_Nr._25_-_Adolf_von_Nassau,_(Heinrich_Karl_Anton_Mücke).png](https://commons.wikimedia.org/wiki/File:Kaisersaal_Frankfurt_am_Main%2C_Nr._25_-_Adolf_von_Nassau%2C_%28Heinrich_Karl_Anton_M%C3%BCcke%29.png) · Q160101 · v178
+- [ ] **Adolf de Nassau** (1255–1298 ; Maison de Nassau · Roi des Romains) `cedf3a37` — image (peinture, miniature ou photo) · Public domain · [Kaisersaal_Frankfurt_am_Main,_Nr._25_-_Adolf_von_Nassau,_(Heinrich_Karl_Anton_Mücke).png](https://commons.wikimedia.org/wiki/File:Kaisersaal_Frankfurt_am_Main%2C_Nr._25_-_Adolf_von_Nassau%2C_%28Heinrich_Karl_Anton_M%C3%BCcke%29.png) · Q160101 · v179
 - [ ] **Adolphe de Holstein-Gottorp** (1526–1586 ; Oldenbourg (Holstein-Gottorp) · Duc de Holstein-Gottorp) `9ff1e551` — image (peinture, miniature ou photo) · Public domain · [Adolf_I._von_Schleswig-Holstein-Gottorf.jpg](https://commons.wikimedia.org/wiki/File:Adolf_I._von_Schleswig-Holstein-Gottorf.jpg) · Q60211 · v182
 - [ ] **Adolphe de Luxembourg** (1817–1905 ; Nassau-Weilburg · Duc de Nassau (1839-1866), grand-duc de Luxembourg (1890-1905)) `31249974` — image (peinture, miniature ou photo) · PD · [Grand-duc_Adolphe.jpg](https://commons.wikimedia.org/wiki/File:Grand-duc_Adolphe.jpg) · Q57302 · v178
 - [ ] **Adolphe-Frédéric** (1710–1771 ; Holstein-Gottorp · Roi de Suède) `8b351507` — image (peinture, miniature ou photo) · PD · [Adolph_Frederick_of_Sweden_c_1751_by_Gustaf_Lundberg_&_Jakob_Björck.jpg](https://commons.wikimedia.org/wiki/File:Adolph_Frederick_of_Sweden_c_1751_by_Gustaf_Lundberg_%26_Jakob_Bj%C3%B6rck.jpg) · Q52931 · v178
+- [ ] **Aelia Eudocia** (sans année ; Théodosiens · Épouse de Théodose II) `37be3c5f` — image (peinture, miniature ou photo) · Public domain · [Hagia_Eudokia.jpg](https://commons.wikimedia.org/wiki/File:Hagia_Eudokia.jpg) · Q229307 · v183
+- [ ] **Aelia Eudoxia** (sans année ; Théodosiens · Épouse d'Arcadius) `a3afdd04` — image (peinture, miniature ou photo) · Public domain · [Aelia_Eudoxia,_wife_of_Arcadius.png](https://commons.wikimedia.org/wiki/File:Aelia_Eudoxia%2C_wife_of_Arcadius.png) · Q232981 · v183
+- [ ] **Aéropos II** (sans année ; Argéades · Roi de Macédoine (398/7-395/4 av. J.-C.)) `c4e5f951` — image (peinture, miniature ou photo) · Public domain · [Aeropos_II._398-395-4_BCE.jpg](https://commons.wikimedia.org/wiki/File:Aeropos_II._398-395-4_BCE.jpg) · Q346476 · v183
 - [ ] **Agafia de Rus** (1190–1248 ; Rurikides · Duchesse de Mazovie) `e5f62908` — image (peinture, miniature ou photo) · Public domain · [Conradmazovia_and_Agafia.jpeg](https://commons.wikimedia.org/wiki/File:Conradmazovia_and_Agafia.jpeg) · Q2975930 · v182
 - [ ] **Agha Mohammad Khan** (1742–1797 ; Qajars · Fondateur de la dynastie qajare (1789-1797)) `e23e5175` — image (peinture, miniature ou photo) · Public domain · [A_portrait_of_Agha_Muhammad_Khan,_Persia,_Qajar,_dated_1795.jpg](https://commons.wikimedia.org/wiki/File:A_portrait_of_Agha_Muhammad_Khan%2C_Persia%2C_Qajar%2C_dated_1795.jpg) · Q324974 · v181
 - [ ] **Agnès d'Antioche (Châtillon)** (1154–1184 ; Châtillon (Antioche) · Reine de Hongrie) `bfbc556e` — image (peinture, miniature ou photo) · Public domain · [Chatillon_Anna_arcrekonstrukció.jpg](https://commons.wikimedia.org/wiki/File:Chatillon_Anna_arcrekonstrukci%C3%B3.jpg) · Q86846 · v181
 - [ ] **Agnès d'Autriche (1280, reine de Hongrie)** (1280–1364 ; Habsbourg · Reine de Hongrie) `ce881189` — image (peinture, miniature ou photo) · Public domain · [Agnes_of_Austria,queen_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Agnes_of_Austria%2Cqueen_of_Hungary.jpg) · Q272413 · v182
+- [ ] **Agnès d'Autriche (reine de Hongrie)** (1154–1182 ; Babenberg · Reine de Hongrie) `b77b3cfa` — image (peinture, miniature ou photo) · Public domain · [Agnes_von_Österreich,_Gemahlin_Steffan_von_Hungern_(1151-1182).png](https://commons.wikimedia.org/wiki/File:Agnes_von_%C3%96sterreich%2C_Gemahlin_Steffan_von_Hungern_%281151-1182%29.png) · Q80879 · v183
 - [ ] **Agnès de Bohême (sainte)** (1211–1282 ; Přemyslides · Abbesse des Clarisses de Prague, sainte) `63f4bfee` — image (peinture, miniature ou photo) · PD · [AnezkaPremyslovna.jpg](https://commons.wikimedia.org/wiki/File:AnezkaPremyslovna.jpg) · Q394727 · v178
 - [ ] **Agnès de Brandebourg** (1257–1304 ; Brandebourg (Ascaniens) · Reine de Danemark, régente) `89ff365e` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Skt._Bendts_Kirke_kalkmaleri._Agnes_of_Brandenburg.jpg](https://commons.wikimedia.org/wiki/File:Skt._Bendts_Kirke_kalkmaleri._Agnes_of_Brandenburg.jpg) · Q262204 · v178
+- [ ] **Agnès de Méranie** (sans année ; Andechs-Méranie · Duchesse d'Autriche) `0bd2f9fc` — image (peinture, miniature ou photo) · Public domain · [AnezkaMeranie_1263.jpg](https://commons.wikimedia.org/wiki/File:AnezkaMeranie_1263.jpg) · Q74788 · v183
+- [ ] **Agrippa Postumus** (sans année ; Julio-Claudiens · Fils d'Agrippa et de Julia l'Aînée) `062d2ec2` — image (peinture, miniature ou photo) · CC BY 3.0 · [P1080702_Louvre_Agrippa_Postumus_MND1961_rwk.JPG](https://commons.wikimedia.org/wiki/File:P1080702_Louvre_Agrippa_Postumus_MND1961_rwk.JPG) · Q325906 · v183
+- [ ] **Agrippine l'Aînée** (sans année ; Julio-Claudiens · Fille d'Agrippa et de Julia l'Aînée, mère de Caligula) `de62011a` — image (peinture, miniature ou photo) · Public domain · [(Venice)_Portrait_of_Agrippine_Major_in_National_archeologic_museum.jpg](https://commons.wikimedia.org/wiki/File:%28Venice%29_Portrait_of_Agrippine_Major_in_National_archeologic_museum.jpg) · Q229413 · v183
+- [ ] **Agrippine la Jeune** (sans année ; Julio-Claudiens · Fille de Germanicus, mère de Néron) `3d20e6eb` — image (peinture, miniature ou photo) · CC0 · [Rome_Agrippina_Minor.jpg](https://commons.wikimedia.org/wiki/File:Rome_Agrippina_Minor.jpg) · Q154732 · v183
 - [ ] **Ahmad al-Jaber** (1885–1950 ; Al Sabah · Cheikh du Koweït (1921-1950)) `9f1c8de5` — image (peinture, miniature ou photo) · PD · [Ahmad_Al-Jaber_Al-Sabah.png](https://commons.wikimedia.org/wiki/File:Ahmad_Al-Jaber_Al-Sabah.png) · Q400907 · v178
 - [ ] **Ahmad ben Ali** (1922–1977 ; Al Thani · Émir du Qatar (1960-1972)) `2bf0c4e3` — image (peinture, miniature ou photo) · Public domain · [Ahmad_bin_Ali_Al_Thani_(1972)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al_Thani_%281972%29_%28cropped%29.jpg) · Q2827460 · v182
 - [ ] **Ahmad ben Yahya** (1891–1962 ; Hamid ad-Din · Imam et roi du Yémen (1948-1962)) `01d87a50` — image (peinture, miniature ou photo) · Public domain · [YemenAhmad.jpg](https://commons.wikimedia.org/wiki/File:YemenAhmad.jpg) · Q400961 · v182
 - [ ] **Ahmad Bey** (?–1497 ; Aq Qoyunlu · Souverain Aq Qoyunlu (1497)) `421089ca` — pièce/sceau · Public domain · [Coin_of_Sultan_Ahmad_(Aq_Qoyunlu).jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Sultan_Ahmad_%28Aq_Qoyunlu%29.jpg) · Q12839839 · v181
+- [ ] **Ahmad II** (1862–1942 ; Husseinites · Bey de Tunis (1929-1942)) `66e4d1f9` — image (peinture, miniature ou photo) · Public domain · [Ahmed_Ben_Gallini.JPG](https://commons.wikimedia.org/wiki/File:Ahmed_Ben_Gallini.JPG) · Q977010 · v183
 - [ ] **Ahmad Samani** (?–914 ; Samanides · Émir samanide (907-914)) `fc602e32` — pièce/sceau · CC BY-SA 3.0 · [AhmadSamaniSamanidCoinHistoryofIran.jpg](https://commons.wikimedia.org/wiki/File:AhmadSamaniSamanidCoinHistoryofIran.jpg) · Q1136589 · v179
 - [ ] **Ahmad Sanjar** (?–1157 ; Seldjoukides · Sultan seldjoukide (1118-1157)) `6399fb9d` — image (peinture, miniature ou photo) · Public domain · [Sultan_Sanjar_with_courtiers_(Sanjar_enthroned),_fol._Walters_Ms._W.676_Fa,_Six_leaves_from_Majma`_al-tavarikh_by_Hafiz_Abru.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_with_courtiers_%28Sanjar_enthroned%29%2C_fol._Walters_Ms._W.676_Fa%2C_Six_leaves_from_Majma%60_al-tavarikh_by_Hafiz_Abru.jpg) · Q337506 · v181
 - [ ] **Ahmad Shah** (1898–1930 ; Qajars · Dernier shah qajar (1909-1925)) `7fdd69c3` — image (peinture, miniature ou photo) · PD · [AhmadShahQajar2.jpg](https://commons.wikimedia.org/wiki/File:AhmadShahQajar2.jpg) · Q317799 · v178
 - [ ] **Ahmad Shah Durrani** (1722–1772 ; Durrani et Barakzaï · Fondateur de l'Empire durrani (1747-1772)) `193f77c3` — image (peinture, miniature ou photo) · PD · [Portrait_of_Ahmad-Shah_Durrani._Mughal_miniature._ca._1757,_Bibliothèque_nationale_de_France.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Ahmad-Shah_Durrani._Mughal_miniature._ca._1757%2C_Biblioth%C3%A8que_nationale_de_France.jpg) · Q46798 · v178
 - [ ] **Ahmad Tajuddin** (1912–1950 ; Maison de Bolkiah · Sultan de Brunéi (1924-1950)) `82129dfa` — image (peinture, miniature ou photo) · Public domain · [Sultan_Ahmad_Tajuddin_Akhazul_Khairi_Waddien.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Ahmad_Tajuddin_Akhazul_Khairi_Waddien.jpg) · Q40111 · v182
 - [ ] **Ahmed Ier** (1590–1617 ; Ottomans · Sultan) `45d0c580` — image (peinture, miniature ou photo) · CC0 · [Portrait_of_Sultan_Ahmet_I_(r._1603–17)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Ahmet_I_%28r._1603%E2%80%9317%29_%28cropped%29.jpg) · Q114749 · v181
+- [ ] **Ahmed II** (1643–1695 ; Ottomans · Sultan) `2cb15bf5` — image (peinture, miniature ou photo) · Public domain · [Ahmet_II.jpg](https://commons.wikimedia.org/wiki/File:Ahmet_II.jpg) · Q199660 · v183
+- [ ] **Ahmed III** (1673–1736 ; Ottomans · Sultan) `2f877346` — image (peinture, miniature ou photo) · Public domain · [III._Ahmet.jpg](https://commons.wikimedia.org/wiki/File:III._Ahmet.jpg) · Q199482 · v183
+- [ ] **Ahmès-Néfertary** (sans année ; Dynastie XVIII · Grande épouse royale, épouse de son frère Ahmôsis Ier) `1afd008f` — image (peinture, miniature ou photo) · CC BY 3.0 · [-1140_Ahmes-Nefertari_anagoria.JPG](https://commons.wikimedia.org/wiki/File:-1140_Ahmes-Nefertari_anagoria.JPG) · Q239626 · v183
+- [ ] **Ahmôsis Ier** (sans année ; Dynastie XVIII · Pharaon, fondateur de la XVIIIe dynastie (règne : 1570-1546 av. J.-C., chronologie « haute »)) `0cc944f8` — sculpture · CC0 · [Head_of_Ahmose_I_MET_DP140854.jpg](https://commons.wikimedia.org/wiki/File:Head_of_Ahmose_I_MET_DP140854.jpg) · Q7222 · v183
+- [ ] **Ahuitzotl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1486-1502)) `d66fbdfb` — image (peinture, miniature ou photo) · Public domain · [Ahuitzotl.jpg](https://commons.wikimedia.org/wiki/File:Ahuitzotl.jpg) · Q351758 · v183
 - [ ] **Aiko, princesse Toshi** (2001–? ; Famille impériale du Japon · Princesse, fille de Naruhito) `e34953ca` — image (peinture, miniature ou photo) · CC BY 4.0 · [Princess_Aiko_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Princess_Aiko_%28cropped%29.jpg) · Q743509 · v181
 - [ ] **Akbar** (1542–1605 ; Empire moghol · Empereur moghol (1556-1605)) `c7b30f9a` — image (peinture, miniature ou photo) · PD · [Contemporary_seated_portrait_of_Akbar,_1605.jpg](https://commons.wikimedia.org/wiki/File:Contemporary_seated_portrait_of_Akbar%2C_1605.jpg) · Q8597 · v178
 - [ ] **Akbar II** (1760–1837 ; Empire moghol · Empereur moghol (1806-1837)) `ec8d0db8` — image (peinture, miniature ou photo) · Public domain · [Circle_of_Ghulam_Ali_Khan_Portrait_painting_of_Akbar_II_ca_1827_ROM.jpg](https://commons.wikimedia.org/wiki/File:Circle_of_Ghulam_Ali_Khan_Portrait_painting_of_Akbar_II_ca_1827_ROM.jpg) · Q2091579 · v181
+- [ ] **Akhénaton** (sans année ; Dynastie XVIII · Pharaon (règne : c. 1353-1336 av. J.-C.)) `f488cc99` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [GD-EG-Caire-Musée061.JPG](https://commons.wikimedia.org/wiki/File:GD-EG-Caire-Mus%C3%A9e061.JPG) · Q81794 · v183
 - [ ] **Akihito** (1933–? ; Famille impériale du Japon · Empereur du Japon (n° 125)) `f55dd44a` — image (peinture, miniature ou photo) · PD · [Emperor_Akihito_(2016).jpg](https://commons.wikimedia.org/wiki/File:Emperor_Akihito_%282016%29.jpg) · Q37979 · v178
 - [ ] **Al-Amin** (787–813 ; Abbassides · Calife abbasside (809-813)) `720218d6` — pièce/sceau · CC BY 3.0 · [Abbasid_Dinar_-_Al_Amin_-_195_AH_(811_AD).jpg](https://commons.wikimedia.org/wiki/File:Abbasid_Dinar_-_Al_Amin_-_195_AH_%28811_AD%29.jpg) · Q293495 · v179
 - [ ] **Al-Aziz Billah** (955–996 ; Fatimides · Calife fatimide (975-996)) `e0eea2d5` — pièce/sceau · CC BY-SA 2.5 · [Dinar_of_al-'Aziz_billah,_AH_366_(AD_976-977).jpg](https://commons.wikimedia.org/wiki/File:Dinar_of_al-%27Aziz_billah%2C_AH_366_%28AD_976-977%29.jpg) · Q286542 · v179
 - [ ] **Al-Hadi** (759–786 ; Abbassides · Calife abbasside (785-786)) `5dc94500` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Dirhem_of_Al-Hadi,_AH_170.jpg](https://commons.wikimedia.org/wiki/File:Dirhem_of_Al-Hadi%2C_AH_170.jpg) · Q293490 · v182
 - [ ] **Al-Mahdi** (744–785 ; Abbassides · Calife abbasside (775-785)) `e87f26a1` — pièce/sceau · CC BY 3.0 · [Abbasid_Dinar_-_Al_Mahdi_-_167_AH_(783_AD).jpg](https://commons.wikimedia.org/wiki/File:Abbasid_Dinar_-_Al_Mahdi_-_167_AH_%28783_AD%29.jpg) · Q293482 · v179
 - [ ] **Al-Mahdi Billah** (874–934 ; Fatimides · Premier calife fatimide (909-934)) `5cdcc8fd` — image (peinture, miniature ou photo) · CC0 · [Calif_al_Mahdi_Kairouan_912_CE(png).png](https://commons.wikimedia.org/wiki/File:Calif_al_Mahdi_Kairouan_912_CE%28png%29.png) · Q307629 · v182
+- [ ] **Al-Mamoun** (786–833 ; Abbassides · Calife abbasside (813-833)) `3fcb50fe` — image (peinture, miniature ou photo) · CC BY-SA 3.0 igo · [Khalili_Collection_Islamic_Art_av_107.jpg](https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_av_107.jpg) · Q61056 · v183
 - [ ] **Al-Mansur Billah** (914–953 ; Fatimides · Calife fatimide (946-953)) `5ee44375` — pièce/sceau · CC BY-SA 2.5 · [Gold_dinar_of_al-Mansur,_al-Mansuriya,_AH_338.jpg](https://commons.wikimedia.org/wiki/File:Gold_dinar_of_al-Mansur%2C_al-Mansuriya%2C_AH_338.jpg) · Q982704 · v182
 - [ ] **Al-Mouizz li-Din Allah** (931–975 ; Fatimides · Calife fatimide (953-975), conquiert l'Égypte) `1f88adcf` — image (peinture, miniature ou photo) · Public domain · [Fatimiden-_Abu_Tamim_al-Muizz_-_Münzkabinett,_Berlin_-_5545286.jpg](https://commons.wikimedia.org/wiki/File:Fatimiden-_Abu_Tamim_al-Muizz_-_M%C3%BCnzkabinett%2C_Berlin_-_5545286.jpg) · Q335443 · v181
 - [ ] **Al-Muhtadee Billah** (1974–? ; Maison de Bolkiah · Prince héritier de Brunéi) `26921d84` — image (peinture, miniature ou photo) · Public domain · [Al-Muhtadee_Billah_(2023).jpg](https://commons.wikimedia.org/wiki/File:Al-Muhtadee_Billah_%282023%29.jpg) · Q431442 · v182
 - [ ] **Al-Qaïm bi-Amr Allah** (893–946 ; Fatimides · Calife fatimide (934-946)) `0775c10c` — pièce/sceau · CC BY-SA 2.5 · [Gold_dinar_of_al-Qaim,_AH_322-334.jpg](https://commons.wikimedia.org/wiki/File:Gold_dinar_of_al-Qaim%2C_AH_322-334.jpg) · Q293549 · v179
 - [ ] **Al-Saffah** (721–754 ; Abbassides · Premier calife abbasside (750-754)) `c50e171f` — image (peinture, miniature ou photo) · Public domain · [Balami_-_Tarikhnama_-_Abu'l-'Abbas_al-Saffah_is_proclaimed_the_first_'Abbasid_Caliph_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Balami_-_Tarikhnama_-_Abu%27l-%27Abbas_al-Saffah_is_proclaimed_the_first_%27Abbasid_Caliph_%28cropped%29.jpg) · Q252087 · v182
+- [ ] **Al-Wathiq** (812–847 ; Abbassides · Calife abbasside (842-847)) `222a3cc7` — pièce/sceau · CC BY-SA 2.5 · [Dinar_of_al-Wathiq,_AH_227-232.jpg](https://commons.wikimedia.org/wiki/File:Dinar_of_al-Wathiq%2C_AH_227-232.jpg) · Q284585 · v183
 - [ ] **Alamgir II** (1699–1759 ; Empire moghol · Empereur moghol (1754-1759)) `230d647c` — image (peinture, miniature ou photo) · PD · [Emperor_Alamgir_II.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Alamgir_II.jpg) · Q732026 · v178
 - [ ] **Alaungpaya** (1714–1760 ; Konbaung · Fondateur de la dynastie Konbaung (1752-1760)) `749672eb` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Pyinoolwin_--_DSA_Alaungpaya.JPG](https://commons.wikimedia.org/wiki/File:Pyinoolwin_--_DSA_Alaungpaya.JPG) · Q470978 · v181
 - [ ] **Albert de Mecklembourg** (1338–1412 ; Mecklembourg · Roi de Suède (1364-1389)) `6ba14820` — sculpture · Public domain · [Albert_of_Sweden_effigy_2010.jpg](https://commons.wikimedia.org/wiki/File:Albert_of_Sweden_effigy_2010.jpg) · Q167250 · v182
@@ -87,22 +112,29 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Albertine-Agnès de Nassau** (1634–1696 ; Orange-Nassau · Princesse de Nassau-Dietz) `18909a16` — image (peinture, miniature ou photo) · Public domain · [1634_Albertina_Agnes.jpg](https://commons.wikimedia.org/wiki/File:1634_Albertina_Agnes.jpg) · Q271950 · v181
 - [ ] **Albertine-Frédérique de Bade-Durlach** (1682–1755 ; Bade-Durlach · Princesse de Holstein-Gottorp) `8c14109b` — image (peinture, miniature ou photo) · PD · [Margravine_Albertina_Frederica_of_Baden-Durlach.jpg](https://commons.wikimedia.org/wiki/File:Margravine_Albertina_Frederica_of_Baden-Durlach.jpg) · Q2670667 · v178
 - [ ] **Albrecht de Bavière** (1905–1996 ; Wittelsbach · Duc de Bavière, chef de la maison de Wittelsbach) `5170d532` — image (peinture, miniature ou photo) · Public domain · [Alberto,_Duque_de_Baviera_(1948).jpg](https://commons.wikimedia.org/wiki/File:Alberto%2C_Duque_de_Baviera_%281948%29.jpg) · Q45195 · v181
+- [ ] **Aldona de Lituanie** (1309–1339 ; Gediminides (Lituanie) · Reine de Pologne) `dc0ad3f1` — image (peinture, miniature ou photo) · Public domain · [Anna_lithuania_(682447).jpg](https://commons.wikimedia.org/wiki/File:Anna_lithuania_%28682447%29.jpg) · Q252763 · v183
 - [ ] **Alexandra d'Oldenbourg** (1838–1900 ; Oldenbourg · Grande-duchesse de Russie) `ac80866f` — image (peinture, miniature ou photo) · Public domain · [Alexandra_Petrovna_of_Oldenburg._Grand_Duchess_of_Russia.jpg](https://commons.wikimedia.org/wiki/File:Alexandra_Petrovna_of_Oldenburg._Grand_Duchess_of_Russia.jpg) · Q58001 · v181
 - [ ] **Alexandra de Grèce** (1921–1993 ; Glücksbourg · Reine de Yougoslavie) `a5f32fe9` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Aleksandra_Karadjordjevic.jpg](https://commons.wikimedia.org/wiki/File:Aleksandra_Karadjordjevic.jpg) · Q167423 · v182
 - [ ] **Alexandra de Luxembourg** (1991–? ; Nassau-Weilburg · Prince(sse) de Luxembourg) `72ac0a85` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Alexandra_de_Luxembourg_-_cropped.jpg](https://commons.wikimedia.org/wiki/File:Alexandra_de_Luxembourg_-_cropped.jpg) · Q619598 · v178
+- [ ] **Alexandra Salomé** (-141–-67 ; Hasmonéens et Hérodiens · Reine de Judée (-76 à -67)) `436989cb` — image (peinture, miniature ou photo) · Public domain · [Salome_Alexandra.jpg](https://commons.wikimedia.org/wiki/File:Salome_Alexandra.jpg) · Q266591 · v183
 - [ ] **Alexandre de Beauharnais** (1760–1794 ; Beauharnais · Premier mari de Joséphine) `460c77b6` — image (peinture, miniature ou photo) · PD · [Général_ALEXANDRE_FRANCOIS_MARIE_DE_BEAUHARNAIS_(1760-1794).jpg](https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_ALEXANDRE_FRANCOIS_MARIE_DE_BEAUHARNAIS_%281760-1794%29.jpg) · Q456122 · v178
 - [ ] **Alexandre de Belgique** (1942–2009 ; Saxe-Cobourg (Belgique) · Prince de Belgique) `b8bee371` — image (peinture, miniature ou photo) · CC0 · [Prins_Alexander_van_Belgie_op_Schiphol_Zoon_van_ex_koning_Leopold_van_Belgie,_Bestanddeelnr_915-4036_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Prins_Alexander_van_Belgie_op_Schiphol_Zoon_van_ex_koning_Leopold_van_Belgie%2C_Bestanddeelnr_915-4036_%28cropped%29.jpg) · Q2525208 · v178
 - [ ] **Alexandre de Médicis** (1510–1537 ; Médicis · Premier duc de Florence) `2f14d3ea` — image (peinture, miniature ou photo) · Public domain · [Jacopo_Pontormo_056.jpg](https://commons.wikimedia.org/wiki/File:Jacopo_Pontormo_056.jpg) · Q378232 · v181
 - [ ] **Alexandre de Tver** (1301–1339 ; Riourikides · Grand-prince de Vladimir (1326-1327)) `468e3806` — image (peinture, miniature ou photo) · Public domain · [Alexander_Pskov.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Pskov.jpg) · Q679083 · v181
 - [ ] **Alexandre de Yougoslavie (fils d'Alexandre)** (1982–? ; Karađorđević · Prince) `e441e27a` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Princ-Aleksandar.jpg](https://commons.wikimedia.org/wiki/File:Princ-Aleksandar.jpg) · Q3268153 · v178
+- [ ] **Alexandre des Pays-Bas** (1818–1848 ; Orange-Nassau · Prince d'Orange) `9423204a` — image (peinture, miniature ou photo) · Public domain · [PrinsAlexanderderNederlanden1818.jpg](https://commons.wikimedia.org/wiki/File:PrinsAlexanderderNederlanden1818.jpg) · Q2201566 · v183
 - [ ] **Alexandre Farnèse** (1545–1592 ; Farnèse · Duc de Parme, gouverneur des Pays-Bas espagnols) `a6463f97` — image (peinture, miniature ou photo) · Public domain · [Vaenius_-_Alexander_Farnese.png](https://commons.wikimedia.org/wiki/File:Vaenius_-_Alexander_Farnese.png) · Q312903 · v181
 - [ ] **Alexandre Ier** (1777–1825 ; Holstein-Gottorp-Romanov · Empereur de Russie (1801-1825)) `fff8c132` — image (peinture, miniature ou photo) · PD · [Emperor_Alexander_I_of_Russia_by_Alexander_Molinari_1813.png](https://commons.wikimedia.org/wiki/File:Emperor_Alexander_I_of_Russia_by_Alexander_Molinari_1813.png) · Q15193 · v178
+- [ ] **Alexandre Ier** (1078–1124 ; Dunkeld · Roi d'Écosse) `92290c04` — image (peinture, miniature ou photo) · Public domain · [Alexander_I_(Alba)_i.JPG](https://commons.wikimedia.org/wiki/File:Alexander_I_%28Alba%29_i.JPG) · Q60843 · v183
+- [ ] **Alexandre Ier Balas** (sans année ; Séleucides · Roi séleucide (150-145 av. J.-C.)) `4fb4c33e` — image (peinture, miniature ou photo) · Public domain · [AlexanderI.jpg](https://commons.wikimedia.org/wiki/File:AlexanderI.jpg) · Q297657 · v183
 - [ ] **Alexandre Ier de Grèce** (1893–1920 ; Glücksbourg (Grèce) · Roi des Hellènes (1917-1920)) `b3777e2a` — image (peinture, miniature ou photo) · PD · [King_Alexander_of_Greece.jpg](https://commons.wikimedia.org/wiki/File:King_Alexander_of_Greece.jpg) · Q151742 · v178
 - [ ] **Alexandre Ier de Yougoslavie** (1888–1934 ; Karađorđević · Roi des Serbes, Croates et Slovènes puis de Yougoslavie (1921-1934)) `5c95a47a` — image (peinture, miniature ou photo) · Public domain · [Kralj_aleksandar1.jpg](https://commons.wikimedia.org/wiki/File:Kralj_aleksandar1.jpg) · Q207384 · v181
+- [ ] **Alexandre Ier le Bon** (1375–1432 ; Mușat · Voïvode de Moldavie (1400-1432)) `aa27450e` — image (peinture, miniature ou photo) · CC0 · [Alexander_the_good.jpg](https://commons.wikimedia.org/wiki/File:Alexander_the_good.jpg) · Q435994 · v183
 - [ ] **Alexandre Ier Obrenović** (1876–1903 ; Obrenović · Roi de Serbie (1889-1903), assassiné) `30ba3616` — image (peinture, miniature ou photo) · Public domain · [AlejandroIDeSerbiaEn1900.jpg](https://commons.wikimedia.org/wiki/File:AlejandroIDeSerbiaEn1900.jpg) · Q297547 · v182
-- [ ] **Alexandre II** (?–-368 ; Argéades · Roi de Macédoine (369-368 av. J.-C.)) `d462fef3` — pièce/sceau · CC BY-SA 2.5 · [Alexander_II_of_Macedon_bronze_coin.jpg](https://commons.wikimedia.org/wiki/File:Alexander_II_of_Macedon_bronze_coin.jpg) · Q313883 · v179
 - [ ] **Alexandre II** (1198–1249 ; Dunkeld · Roi d'Écosse) `0074ddea` — image (peinture, miniature ou photo) · PD · [Alexander_II_(Alba)_ii.JPG](https://commons.wikimedia.org/wiki/File:Alexander_II_%28Alba%29_ii.JPG) · Q237889 · v178
 - [ ] **Alexandre II** (1818–1881 ; Holstein-Gottorp-Romanov · Empereur de Russie (1855-1881)) `41951938` — image (peinture, miniature ou photo) · PD · [Zar_Alexander_II_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Zar_Alexander_II_%28cropped%29.jpg) · Q83171 · v178
+- [ ] **Alexandre II** (?–-368 ; Argéades · Roi de Macédoine (369-368 av. J.-C.)) `d462fef3` — pièce/sceau · CC BY-SA 2.5 · [Alexander_II_of_Macedon_bronze_coin.jpg](https://commons.wikimedia.org/wiki/File:Alexander_II_of_Macedon_bronze_coin.jpg) · Q313883 · v179
+- [ ] **Alexandre III** (1241–1286 ; Dunkeld · Roi d'Écosse) `940d22f6` — image (peinture, miniature ou photo) · Public domain · [Alexander_III_and_Ollamh_Rígh.JPG](https://commons.wikimedia.org/wiki/File:Alexander_III_and_Ollamh_R%C3%ADgh.JPG) · Q211109 · v183
 - [ ] **Alexandre III** (1845–1894 ; Holstein-Gottorp-Romanov · Empereur de Russie (1881-1894)) `b460f60b` — image (peinture, miniature ou photo) · PD · [Tsar_Alexander_III_c._1885.jpg](https://commons.wikimedia.org/wiki/File:Tsar_Alexander_III_c._1885.jpg) · Q120180 · v178
 - [ ] **Alexandre III le Grand** (?–-323 ; Argéades · Roi de Macédoine (336-323 av. J.-C.)) `1b70b86a` — image (peinture, miniature ou photo) · CC BY 2.0 · [Alexander_the_Great,_from_Alexandria,_Egypt,_3rd_cent._BCE,_Ny_Carlsberg_Glyptotek,_Copenhagen_(5)_(36375553176).jpg](https://commons.wikimedia.org/wiki/File:Alexander_the_Great%2C_from_Alexandria%2C_Egypt%2C_3rd_cent._BCE%2C_Ny_Carlsberg_Glyptotek%2C_Copenhagen_%285%29_%2836375553176%29.jpg) · Q8409 · v181
 - [ ] **Alexandre Nevski (saint)** (1221–1263 ; Riourikides · Prince de Novgorod, grand-prince de Vladimir (1252-1263)) `6734c7fd` — image (peinture, miniature ou photo) · Public domain · [AlexanderNevskyTitul.jpg](https://commons.wikimedia.org/wiki/File:AlexanderNevskyTitul.jpg) · Q174044 · v182
@@ -118,6 +150,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Alfonsina Orsini** (1472–1520 ; Orsini · Épouse de Pierre II) `64ae5624` — image (peinture, miniature ou photo) · PD · [Sandro_Botticelli_068.jpg](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_068.jpg) · Q450857 · v178
 - [ ] **Alfred de Liechtenstein** (1842–1907 ; Liechtenstein · Prince, époux de sa cousine Henriette) `d1b6a42e` — image (peinture, miniature ou photo) · PD · [Alfred_von_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Alfred_von_Liechtenstein.jpg) · Q2506976 · v178
 - [ ] **Alfred de Saxe-Cobourg et Gotha** (1844–1900 ; Maison de Wettin · Duc d'Édimbourg, duc de Saxe-Cobourg et Gotha (1893-1900)) `55d13bfe` — image (peinture, miniature ou photo) · PD · [Alfred_duke_of_Edinburgh.jpg](https://commons.wikimedia.org/wiki/File:Alfred_duke_of_Edinburgh.jpg) · Q158143 · v178
+- [ ] **Algirdas** (1296–1377 ; Gediminides · Grand-duc de Lituanie) `36883efb` — image (peinture, miniature ou photo) · Public domain · [Algirdas_kunigaikštis.jpg](https://commons.wikimedia.org/wiki/File:Algirdas_kunigaik%C5%A1tis.jpg) · Q336754 · v183
 - [ ] **Ali ibn Hussein** (1879–1935 ; Hachémites · Roi du Hedjaz (1924-1925)) `9ab3d1ab` — image (peinture, miniature ou photo) · PD · [Ali_of_Hejaz.jpg](https://commons.wikimedia.org/wiki/File:Ali_of_Hejaz.jpg) · Q2304055 · v178
 - [ ] **Alice de Battenberg** (1885–1969 ; Battenberg · Princesse de Grèce et de Danemark) `acb3e847` — image (peinture, miniature ou photo) · Public domain · [Alice_de_Battenberg.jpg](https://commons.wikimedia.org/wiki/File:Alice_de_Battenberg.jpg) · Q116062 · v181
 - [ ] **Alice de Bourbon-Parme** (1849–1935 ; Bourbon-Parme · Grande-duchesse de Toscane (seconde épouse de Ferdinand IV)) `e16532e2` — image (peinture, miniature ou photo) · Public domain · [Anonymous_Photographer_-_Photograph_of_Alice_of_Bourbon-Parma,_Grand_Duchess_of_Tuscany.jpg](https://commons.wikimedia.org/wiki/File:Anonymous_Photographer_-_Photograph_of_Alice_of_Bourbon-Parma%2C_Grand_Duchess_of_Tuscany.jpg) · Q238470 · v181
@@ -152,8 +185,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Amédée VIII** (1383–1451 ; Maison de Savoie · Premier duc de Savoie, antipape Félix V) `9b67b8fd` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_Amedeo_VIII_-_Google_Art_Project_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Amedeo_VIII_-_Google_Art_Project_%28cropped%29.jpg) · Q312636 · v181
 - [ ] **Amélie d'Orléans** (1865–1951 ; Bourbon-Orléans · Dernière reine du Portugal) `5fc016de` — image (peinture, miniature ou photo) · PD · [Retrato_da_Rainha_D._Amélia.jpg](https://commons.wikimedia.org/wiki/File:Retrato_da_Rainha_D._Am%C3%A9lia.jpg) · Q236965 · v178
 - [ ] **Amélie de Leuchtenberg** (1812–1873 ; Beauharnais · Impératrice du Brésil) `db85428a` — image (peinture, miniature ou photo) · PD · [Retrato_da_D._Amélia_de_Beauharnais_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Retrato_da_D._Am%C3%A9lia_de_Beauharnais_-_Google_Art_Project.jpg) · Q129837 · v178
+- [ ] **Amélie de Saxe (duchesse de Bavière-Landshut)** (sans année ; Wettin · Duchesse de Bavière-Landshut) `0a7a4c78` — image (peinture, miniature ou photo) · Public domain · [AmaliaSaBaRo.JPG](https://commons.wikimedia.org/wiki/File:AmaliaSaBaRo.JPG) · Q452976 · v183
 - [ ] **Amélie de Solms-Braunfels** (1602–1675 ; Solms-Braunfels · Princesse d'Orange) `d7945ea1` — image (peinture, miniature ou photo) · PD · [Amalia_van_Solms_(Gerard_van_Honthorst,_1650).jpg](https://commons.wikimedia.org/wiki/File:Amalia_van_Solms_%28Gerard_van_Honthorst%2C_1650%29.jpg) · Q62511 · v178
 - [ ] **Amélie de Suède** (1805–1853 ; Holstein-Gottorp · Princesse de Suède) `a4fcdda3` — image (peinture, miniature ou photo) · PD · [Amalia_of_Sweden_c_1840_by_Josef_Kriehuber.jpg](https://commons.wikimedia.org/wiki/File:Amalia_of_Sweden_c_1840_by_Josef_Kriehuber.jpg) · Q641581 · v178
+- [ ] **Amenhotep Ier** (sans année ; Dynastie XVIII · Pharaon (règne : c. 1526-1506 av. J.-C., chronologie « basse »)) `38a89622` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [58_I_Amenhotep_I.jpg](https://commons.wikimedia.org/wiki/File:58_I_Amenhotep_I.jpg) · Q157966 · v183
 - [ ] **Amha Selassie Ier** (1916–1997 ; Dynastie salomonide · Dernier empereur d'Éthiopie (1974, en exil)) `a339a78e` — image (peinture, miniature ou photo) · Public domain · [Crown_Prince_Asfaw_Wossen.jpg](https://commons.wikimedia.org/wiki/File:Crown_Prince_Asfaw_Wossen.jpg) · Q470528 · v181
 - [ ] **Anarawd ap Rhodri** (?–916 ; Rois de Gwynedd · Roi de Gwynedd (878-916)) `277bd2a4` — image (peinture, miniature ou photo) · CC0 · [Anarawd_ap_Rhodri.png](https://commons.wikimedia.org/wiki/File:Anarawd_ap_Rhodri.png) · Q486165 · v181
 - [ ] **Anastasia du Monténégro** (1868–1935 ; Petrović-Njegoš · Duchesse de Leuchtenberg puis grande-duchesse de Russie) `d3782636` — image (peinture, miniature ou photo) · Public domain · [Grand_Duchess_Anastasia_Nikolaevna_of_Russia_(born_Princess_Stana_Petrović-Njegoš).jpg](https://commons.wikimedia.org/wiki/File:Grand_Duchess_Anastasia_Nikolaevna_of_Russia_%28born_Princess_Stana_Petrovi%C4%87-Njego%C5%A1%29.jpg) · Q235583 · v182
@@ -166,14 +201,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **André II de Vladimir** (1222–1264 ; Riourikides · Grand-prince de Vladimir (1248-1252)) `2b1c5aa3` — image (peinture, miniature ou photo) · PD · [Андрей_II_на_ВЛадимирском_престоле.png](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_II_%D0%BD%D0%B0_%D0%92%D0%9B%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%B5%D1%81%D1%82%D0%BE%D0%BB%D0%B5.png) · Q472739 · v178
 - [ ] **Andrianampoinimerina** (1745–? ; Monarchie merina · Roi d'Imerina (1787-1810)) `d06d65a0` — image (peinture, miniature ou photo) · PD · [Andrianampoinimerina_HQ.jpg](https://commons.wikimedia.org/wiki/File:Andrianampoinimerina_HQ.jpg) · Q218622 · v178
 - [ ] **Andronic Ier Comnène** (1118–1185 ; Comnène · Empereur byzantin) `7f04927c` — image (peinture, miniature ou photo) · PD · [143_-_Andronikos_I_Komnenos_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:143_-_Andronikos_I_Komnenos_%28Mutinensis_-_color%29.png) · Q41830 · v178
+- [ ] **Andronic II Paléologue** (1259–1332 ; Paléologue · Empereur byzantin) `303f3172` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Miniature_of_Andronikos_II.png](https://commons.wikimedia.org/wiki/File:Miniature_of_Andronikos_II.png) · Q37067 · v183
 - [ ] **Andronic III Paléologue** (1297–1341 ; Paléologue · Empereur byzantin) `8513a0be` — image (peinture, miniature ou photo) · PD · [Андроник_III_Палеолог.jpg](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BD%D0%B8%D0%BA_III_%D0%9F%D0%B0%D0%BB%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3.jpg) · Q37063 · v178
 - [ ] **Angelina Arianiti** (?–1520 ; Arianiti (Albanie) · Despotesse de Serbie, sainte) `567a4b54` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Krušedol_monastery_49.JPG](https://commons.wikimedia.org/wiki/File:Kru%C5%A1edol_monastery_49.JPG) · Q447704 · v178
 - [ ] **Ankan** (466–536 ; Famille impériale du Japon · Empereur du Japon (n° 27)) `377985f9` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ankan.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ankan.jpg) · Q241765 · v181
+- [ ] **Ankō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 20)) `aef0019f` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ankō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ank%C5%8D.jpg) · Q361010 · v183
+- [ ] **Anna Dandolo** (sans année ; Dandolo (Venise) · Reine de Serbie) `d9bbceb1` — image (peinture, miniature ou photo) · Public domain · [Anna_Dandolo_death.jpg](https://commons.wikimedia.org/wiki/File:Anna_Dandolo_death.jpg) · Q468663 · v183
 - [ ] **Anna Léopoldovna** (1718–1746 ; Romanov · Régente de Russie (1740-1741)) `a4085a06` — image (peinture, miniature ou photo) · PD · [Anna_Leopoldovna_by_L.Caravaque_(after_1733,_Tropinin_museum).jpg](https://commons.wikimedia.org/wiki/File:Anna_Leopoldovna_by_L.Caravaque_%28after_1733%2C_Tropinin_museum%29.jpg) · Q159651 · v178
 - [ ] **Anna Pavlovna de Russie** (1795–1865 ; Romanov · Reine des Pays-Bas) `2581afdf` — image (peinture, miniature ou photo) · PD · [Hulst_-_Portrait_of_Queen_Paulowna.jpg](https://commons.wikimedia.org/wiki/File:Hulst_-_Portrait_of_Queen_Paulowna.jpg) · Q160800 · v178
 - [ ] **Anna Petrovna** (1708–1728 ; Romanov · Duchesse de Holstein-Gottorp) `6a3227ba` — image (peinture, miniature ou photo) · PD · [Louis_Caravaque_-_Portrait_of_princess_Anna_Petrovna_-_M.Ob.1198_-_National_Museum_in_Warsaw.jpg](https://commons.wikimedia.org/wiki/File:Louis_Caravaque_-_Portrait_of_princess_Anna_Petrovna_-_M.Ob.1198_-_National_Museum_in_Warsaw.jpg) · Q153319 · v178
 - [ ] **Anne d'Autriche (reine de Pologne)** (1573–1598 ; Habsbourg · Reine de Pologne et de Suède) `d6b7f2a8` — image (peinture, miniature ou photo) · PD · [Kober,_Martin_-_Portrait_of_Anna_of_Austria,_Queen_of_Poland.JPG](https://commons.wikimedia.org/wiki/File:Kober%2C_Martin_-_Portrait_of_Anna_of_Austria%2C_Queen_of_Poland.JPG) · Q161133 · v178
 - [ ] **Anne d'Egmont** (1533–1558 ; Egmont · Princesse d'Orange) `b7d734ad` — image (peinture, miniature ou photo) · PD · [Anna_von_Egmond.jpg](https://commons.wikimedia.org/wiki/File:Anna_von_Egmond.jpg) · Q266926 · v178
+- [ ] **Anne de Bohême** (1201–1265 ; Přemyslides · Duchesse de Silésie) `b91542c6` — image (peinture, miniature ou photo) · Public domain · [Jadwiga_Śląska.jpg](https://commons.wikimedia.org/wiki/File:Jadwiga_%C5%9Al%C4%85ska.jpg) · Q434662 · v183
 - [ ] **Anne de Bretagne** (1477–1514 ; Bretagne · Reine de France, duchesse de Bretagne) `04270c2e` — image (peinture, miniature ou photo) · PD · [BNF_-_Latin_9474_-_Jean_Bourdichon_-_Grandes_Heures_d'Anne_de_Bretagne_-_f._3r_-_Anne_de_Bretagne_entre_trois_saintes_(détail).jpg](https://commons.wikimedia.org/wiki/File:BNF_-_Latin_9474_-_Jean_Bourdichon_-_Grandes_Heures_d%27Anne_de_Bretagne_-_f._3r_-_Anne_de_Bretagne_entre_trois_saintes_%28d%C3%A9tail%29.jpg) · Q201143 · v178
 - [ ] **Anne de Celje** (1386–1416 ; Comtes de Celje (Slovénie) · Reine de Pologne) `fad1fef7` — image (peinture, miniature ou photo) · Public domain · [Marceli_Krajewski_-_Anna_Cylejska.jpg](https://commons.wikimedia.org/wiki/File:Marceli_Krajewski_-_Anna_Cylejska.jpg) · Q258360 · v182
 - [ ] **Anne de Chypre** (1418–1462 ; Lusignan · Duchesse de Savoie) `6c0c2f65` — image (peinture, miniature ou photo) · CC BY 2.0 · [Anne_of_Lusignan_(Cyprus),_duchesse_of_Savoie.jpg](https://commons.wikimedia.org/wiki/File:Anne_of_Lusignan_%28Cyprus%29%2C_duchesse_of_Savoie.jpg) · Q660020 · v178
@@ -195,6 +234,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Anne-Marie-Louise d'Orléans (la Grande Mademoiselle)** (1627–1693 ; Bourbon · Duchesse de Montpensier) `908bd216` — image (peinture, miniature ou photo) · PD · [Anne_Marie_Louise_d'Orléans,_Duchess_of_Montpensier,_La_Grande_Mademoiselle_-_Versailles_MV_3476.jpg](https://commons.wikimedia.org/wiki/File:Anne_Marie_Louise_d%27Orl%C3%A9ans%2C_Duchess_of_Montpensier%2C_La_Grande_Mademoiselle_-_Versailles_MV_3476.jpg) · Q231832 · v178
 - [ ] **Anne-Marie-Louise de Médicis** (1667–1743 ; Médicis · Électrice palatine, dernière des Médicis) `6fe70583` — image (peinture, miniature ou photo) · Public domain · [Anna_Maria_Luisa_de'_Medici_in_1691_by_an_unknown_artist,_held_in_the_Stadtmuseum_Landeshauptstadt_Düsseldorf.jpg](https://commons.wikimedia.org/wiki/File:Anna_Maria_Luisa_de%27_Medici_in_1691_by_an_unknown_artist%2C_held_in_the_Stadtmuseum_Landeshauptstadt_D%C3%BCsseldorf.jpg) · Q233181 · v181
 - [ ] **Anne-Sophie de Schwarzbourg-Rudolstadt** (1700–1780 ; Schwarzbourg / Wettin · Duchesse de Saxe-Cobourg-Saalfeld) `d8c76b5d` — image (peinture, miniature ou photo) · PD · [Anna_Sophie_of_Schwarzburg-Rudolstadt_-_Veste_Coburg_(cropped).png](https://commons.wikimedia.org/wiki/File:Anna_Sophie_of_Schwarzburg-Rudolstadt_-_Veste_Coburg_%28cropped%29.png) · Q1090562 · v178
+- [ ] **Anne-Sophie Reventlow** (sans année ; Reventlow · Reine de Danemark) `645b0578` — image (peinture, miniature ou photo) · Public domain · [Annasophiereventlow.jpg](https://commons.wikimedia.org/wiki/File:Annasophiereventlow.jpg) · Q237745 · v183
+- [ ] **Antiochos II Théos** (sans année ; Séleucides · Roi séleucide (261-246 av. J.-C.)) `613758c4` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Antiochos_II_Theos_portrait.jpg](https://commons.wikimedia.org/wiki/File:Antiochos_II_Theos_portrait.jpg) · Q222930 · v183
+- [ ] **Antiochos IV Épiphane** (sans année ; Séleucides · Roi séleucide (175-164 av. J.-C.)) `25e261a7` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Antiochus_IV_Epiphanes_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg](https://commons.wikimedia.org/wiki/File:Antiochus_IV_Epiphanes_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg) · Q3356 · v183
+- [ ] **Antiochos V Eupator** (sans année ; Séleucides · Roi séleucide (164-162 av. J.-C.)) `3e3d18e8` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Antiochus_v.jpg](https://commons.wikimedia.org/wiki/File:Antiochus_v.jpg) · Q298628 · v183
 - [ ] **Antoine de Bourbon-Siciles, comte de Lecce** (1816–1843 ; Bourbon-Siciles · Comte de Lecce) `c3232d28` — image (peinture, miniature ou photo) · PD · [Prince_Antonio_of_the_Two_Sicilies,_Count_of_Lecce.jpg](https://commons.wikimedia.org/wiki/File:Prince_Antonio_of_the_Two_Sicilies%2C_Count_of_Lecce.jpg) · Q16154236 · v178
 - [ ] **Antoine Farnèse** (1679–1731 ; Farnèse · Dernier duc Farnèse de Parme) `1e1b0e68` — image (peinture, miniature ou photo) · PD · [Antonio_Farnese,_Duke_of_Parma_-_Galleria_nazionale,_Parma.jpg](https://commons.wikimedia.org/wiki/File:Antonio_Farnese%2C_Duke_of_Parma_-_Galleria_nazionale%2C_Parma.jpg) · Q548485 · v178
 - [ ] **Antoine-Florian de Liechtenstein** (1656–1721 ; Liechtenstein · Prince de Liechtenstein (1718-1721)) `c2c8f107` — image (peinture, miniature ou photo) · PD · [Anton_Florian_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Anton_Florian_v_Liechtenstein.jpg) · Q589374 · v178
@@ -205,12 +248,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Antoku** (1178–1185 ; Famille impériale du Japon · Empereur du Japon (n° 81)) `2a21dd18` — image (peinture, miniature ou photo) · PD · [Emperor_Antoku.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Antoku.jpg) · Q316651 · v178
 - [ ] **Antonia de Luxembourg** (1899–1954 ; Nassau-Weilburg · Princesse héritière de Bavière) `a9433967` — image (peinture, miniature ou photo) · PD · [Antonia_of_Luxembourg.jpg](https://commons.wikimedia.org/wiki/File:Antonia_of_Luxembourg.jpg) · Q266142 · v178
 - [ ] **Antónia de Portugal** (1845–1913 ; Bragance · Princesse de Hohenzollern-Sigmaringen) `7ad31217` — image (peinture, miniature ou photo) · PD · [Doña_Antónia.jpg](https://commons.wikimedia.org/wiki/File:Do%C3%B1a_Ant%C3%B3nia.jpg) · Q255704 · v178
+- [ ] **Antonin le Pieux** (sans année ; Nerva-Antonins · Empereur romain (138-161)) `24f135d0` — image (peinture, miniature ou photo) · Public domain · [Antoninus_Pius_Glyptothek_Munich_337_cropped.jpg](https://commons.wikimedia.org/wiki/File:Antoninus_Pius_Glyptothek_Munich_337_cropped.jpg) · Q1429 · v183
 - [ ] **Aram Shah** (1176–1211 ; Sultanat de Delhi · Sultan de Delhi (1210-1211)) `83def12b` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Aram_Shah_of_the_Mamluk_Sultanate.jpg](https://commons.wikimedia.org/wiki/File:Aram_Shah_of_the_Mamluk_Sultanate.jpg) · Q2349158 · v179
+- [ ] **Arcadius** (sans année ; Théodosiens · Empereur romain (395-408)) `8d70d834` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Arcadius_Istanbul_Museum.PNG](https://commons.wikimedia.org/wiki/File:Arcadius_Istanbul_Museum.PNG) · Q159369 · v183
+- [ ] **Ardachîr Ier** (180–242 ; Sassanides · Fondateur de l'Empire sassanide (224-242)) `cb95d341` — image (peinture, miniature ou photo) · Public domain · [Gold-Münze_Ardaschir_I_Sassaniden.jpg](https://commons.wikimedia.org/wiki/File:Gold-M%C3%BCnze_Ardaschir_I_Sassaniden.jpg) · Q371319 · v183
 - [ ] **Ari Behn** (1972–2019 ; Behn · Ex-époux de la princesse Märtha Louise) `f40d0d32` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ari_Behn.jpg](https://commons.wikimedia.org/wiki/File:Ari_Behn.jpg) · Q472623 · v179
 - [ ] **Ariane des Pays-Bas** (2007–? ; Orange-Nassau · Princesse des Pays-Bas) `c11e84c4` — image (peinture, miniature ou photo) · CC BY 4.0 · [Koningsdag_Emmen_2024_04_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Koningsdag_Emmen_2024_04_%28cropped%29.jpg) · Q1076063 · v181
 - [ ] **Ariq Böke** (1219–1266 ; Gengiskhanides · Prétendant au grand khanat) `c656cb7f` — image (peinture, miniature ou photo) · Public domain · [Ariq_Böke.jpg](https://commons.wikimedia.org/wiki/File:Ariq_B%C3%B6ke.jpg) · Q470293 · v179
+- [ ] **Aristobule Ier** (?–-103 ; Hasmonéens et Hérodiens · Roi de Judée (-104 à -103)) `6929441f` — image (peinture, miniature ou photo) · Public domain · [Aristobulus-I.jpg](https://commons.wikimedia.org/wiki/File:Aristobulus-I.jpg) · Q335124 · v183
+- [ ] **Aristobule II** (?–-49 ; Hasmonéens et Hérodiens · Roi de Judée (-66 à -63)) `405eb31c` — image (peinture, miniature ou photo) · Public domain · [Aristobulus_II.jpg](https://commons.wikimedia.org/wiki/File:Aristobulus_II.jpg) · Q359679 · v183
 - [ ] **Aristobule IV** (-31–-7 ; Hasmonéens et Hérodiens · Fils d'Hérode le Grand et de Mariamne) `2ce27639` — image (peinture, miniature ou photo) · PD · [Aristobulus_IV.png](https://commons.wikimedia.org/wiki/File:Aristobulus_IV.png) · Q716075 · v178
 - [ ] **Arnulf de Bavière** (1852–1907 ; Wittelsbach · Prince de Bavière) `5a7369b4` — image (peinture, miniature ou photo) · PD · [Arnulf_von_Bayern.jpg](https://commons.wikimedia.org/wiki/File:Arnulf_von_Bayern.jpg) · Q64956 · v178
+- [ ] **Árpád** (845–907 ; Árpád · Grand-prince des Hongrois) `71c7c081` — image (peinture, miniature ou photo) · Public domain · [Árpád_Ráckeve.JPG](https://commons.wikimedia.org/wiki/File:%C3%81rp%C3%A1d_R%C3%A1ckeve.JPG) · Q210207 · v183
 - [ ] **Arsès (Artaxerxès IV)** (?–-336 ; Achéménides · Roi des rois (-338 à -336)) `c96ca2fe` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Artaxerxes_IV_Arses.jpg](https://commons.wikimedia.org/wiki/File:Artaxerxes_IV_Arses.jpg) · Q260783 · v179
 - [ ] **Arsinoé II** (-316–-270 ; Ptolémées · Reine, épouse de Ptolémée II) `5b7aa8ec` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [ArsinoeII.jpg](https://commons.wikimedia.org/wiki/File:ArsinoeII.jpg) · Q40234 · v179
 - [ ] **Arsinoé III** (-246–-204 ; Ptolémées · Reine, épouse de Ptolémée IV) `1fae8295` — sculpture · CC BY-SA 4.0 · [Ptolemaic_Egyptian_queen_head,_possibly_Arsinoe_III_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg](https://commons.wikimedia.org/wiki/File:Ptolemaic_Egyptian_queen_head%2C_possibly_Arsinoe_III_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg) · Q40258 · v179
@@ -244,7 +293,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Auguste-Wilhelmine de Hesse-Darmstadt** (?–1796 ; Hesse · Première épouse de Maximilien Ier Joseph de Bavière) `b3d0a535` — image (peinture, miniature ou photo) · Public domain · [Portrait_der_Pfalzgräfin_Auguste_Wilhelmine_von_Pfalz-Zweibrücken_(1765-1796).jpg](https://commons.wikimedia.org/wiki/File:Portrait_der_Pfalzgr%C3%A4fin_Auguste_Wilhelmine_von_Pfalz-Zweibr%C3%BCcken_%281765-1796%29.jpg) · Q234249 · v181
 - [ ] **Aurangzeb** (1618–1707 ; Empire moghol · Empereur moghol (1658-1707)) `5862ae4c` — image (peinture, miniature ou photo) · PD · [Aurangzeb_(r._1658-1707).jpg_(Cropped).jpg](https://commons.wikimedia.org/wiki/File:Aurangzeb_%28r._1658-1707%29.jpg_%28Cropped%29.jpg) · Q485547 · v178
 - [ ] **Aurore Demidova** (1873–1904 ; Demidov (Russie) · Princesse) `448bd456` — image (peinture, miniature ou photo) · Public domain · [Avrora_Demidova.JPG](https://commons.wikimedia.org/wiki/File:Avrora_Demidova.JPG) · Q4157508 · v181
+- [ ] **Axayacatl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1469-1481)) `1a7199f4` — image (peinture, miniature ou photo) · Public domain · [Axayacatl.jpg](https://commons.wikimedia.org/wiki/File:Axayacatl.jpg) · Q351751 · v183
 - [ ] **Aymon de Savoie** (1291–1343 ; Maison de Savoie · Comte de Savoie) `1fb2f965` — image (peinture, miniature ou photo) · PD · [Ritratto_di_Aimone_di_Savoia.png](https://commons.wikimedia.org/wiki/File:Ritratto_di_Aimone_di_Savoia.png) · Q547610 · v178
+- [ ] **Ayurbarwada (Yuan Renzong)** (1285–1320 ; Gengiskhanides · Empereur Yuan (1311-1320)) `87050386` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumAyurbarvadaBuyantuPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumAyurbarvadaBuyantuPortrait.jpg) · Q8540 · v183
 - [ ] **Az-Zahir li-Izaz Din Allah** (1005–1036 ; Fatimides · Calife fatimide (1021-1036)) `9596fd33` — pièce/sceau · CC BY-SA 2.5 · [Gold_dinar_of_al-Zahir_li-I'zaz_Din_Allah,_AH_416.jpg](https://commons.wikimedia.org/wiki/File:Gold_dinar_of_al-Zahir_li-I%27zaz_Din_Allah%2C_AH_416.jpg) · Q1740272 · v182
 - [ ] **Azzon Visconti** (1302–1339 ; Visconti · Seigneur de Milan) `b681cbc3` — image (peinture, miniature ou photo) · Public domain · [Visconti,_Azzone.jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Azzone.jpg) · Q511928 · v182
 - [ ] **Babur** (1483–1530 ; Empire moghol · Fondateur de l'Empire moghol (1526-1530)) `9a14b806` — image (peinture, miniature ou photo) · Public domain · [Humayun_and_Babur_(Late_Shah_Jahan_Album)_Babur_detail.jpg](https://commons.wikimedia.org/wiki/File:Humayun_and_Babur_%28Late_Shah_Jahan_Album%29_Babur_detail.jpg) · Q797848 · v179
@@ -255,15 +306,21 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Bahadur Shah II** (1775–1862 ; Empire moghol · Dernier empereur moghol (1837-1857)) `ee26bbe3` — image (peinture, miniature ou photo) · PD · [Bahadur_Shah_II.jpg](https://commons.wikimedia.org/wiki/File:Bahadur_Shah_II.jpg) · Q127369 · v178
 - [ ] **Bahram Shah** (1212–1242 ; Sultanat de Delhi · Sultan de Delhi (1240-1242)) `66e14865` — image (peinture, miniature ou photo) · Public domain · [Photograph_of_an_Indian_miniature_painting_depicting_Bahram_Shah_of_the_Mamluk_Sultanate,_published_in_'Tawarikh-i-Ghuri'_by_Munshi_Bulaqi_Das_Sahib_(1881).jpg](https://commons.wikimedia.org/wiki/File:Photograph_of_an_Indian_miniature_painting_depicting_Bahram_Shah_of_the_Mamluk_Sultanate%2C_published_in_%27Tawarikh-i-Ghuri%27_by_Munshi_Bulaqi_Das_Sahib_%281881%29.jpg) · Q337442 · v181
 - [ ] **Balban** (?–1287 ; Sultanat de Delhi · Sultan de Delhi (1266-1287)) `c2950f27` — image (peinture, miniature ou photo) · Public domain · [Sultan_Ghayas-ud-Din_Balban.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Ghayas-ud-Din_Balban.jpg) · Q374288 · v179
+- [ ] **Balthazar-Charles d'Autriche** (1629–1646 ; Maison de Habsbourg · Prince des Asturies, héritier de Philippe IV) `9ff77bce` — image (peinture, miniature ou photo) · Public domain · [Retrato_del_príncipe_Baltasar_Carlos,_by_Martínez_del_Mazo.jpg](https://commons.wikimedia.org/wiki/File:Retrato_del_pr%C3%ADncipe_Baltasar_Carlos%2C_by_Mart%C3%ADnez_del_Mazo.jpg) · Q552232 · v183
 - [ ] **Barbara de Brandebourg** (1423–1481 ; Brandebourg-Hohenzollern · Marquise de Mantoue) `79fd79b5` — image (peinture, miniature ou photo) · Public domain · [Andrea_Mantegna_056_detail.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_056_detail.jpg) · Q64222 · v182
 - [ ] **Barbara Zápolya** (1495–1515 ; Zápolya · Reine de Pologne) `bf504674` — image (peinture, miniature ou photo) · CC BY 1.0 · [BarbZap.png](https://commons.wikimedia.org/wiki/File:BarbZap.png) · Q242145 · v178
 - [ ] **Basarab Ier le Fondateur** (1270–1352 ; Basarab · Voïvode de Valachie (v. 1310-1352)) `3a415b95` — image (peinture, miniature ou photo) · PD · [Basarab_I_of_Wallachia.jpg](https://commons.wikimedia.org/wiki/File:Basarab_I_of_Wallachia.jpg) · Q324748 · v178
+- [ ] **Basile Ier** (811–886 ; Macédonienne · Empereur byzantin) `b0e457c7` — image (peinture, miniature ou photo) · CC0 · [Roman_Emperor_Basil_I.png](https://commons.wikimedia.org/wiki/File:Roman_Emperor_Basil_I.png) · Q41592 · v183
 - [ ] **Basile II** (958–1025 ; Macédonienne · Empereur byzantin) `f9fc3660` — image (peinture, miniature ou photo) · PD · [Basilios_II.jpg](https://commons.wikimedia.org/wiki/File:Basilios_II.jpg) · Q41833 · v178
+- [ ] **Basilina** (sans année ; Constantiniens · Mère de Julien) `17d68feb` — image (peinture, miniature ou photo) · CC BY 2.0 · [Ostia_antica-09.jpg](https://commons.wikimedia.org/wiki/File:Ostia_antica-09.jpg) · Q260258 · v183
 - [ ] **Batu Khan** (1205–1255 ; Gengiskhanides · Fondateur de la Horde d'Or) `f0ec3282` — image (peinture, miniature ou photo) · PD · [Batu_Khan_on_the_Throne_by_Rashid_al-Din_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Batu_Khan_on_the_Throne_by_Rashid_al-Din_%28cropped%29.jpg) · Q175138 · v178
 - [ ] **Baudouin de Belgique, prince de Belgique** (1869–1891 ; Saxe-Cobourg (Belgique) · Prince) `ee3d8009` — image (peinture, miniature ou photo) · Public domain · [Prince_Baudouin_(1869-1891)-nb-crop.jpg](https://commons.wikimedia.org/wiki/File:Prince_Baudouin_%281869-1891%29-nb-crop.jpg) · Q635716 · v182
 - [ ] **Bayezid II** (1447–1512 ; Ottomans · Sultan) `82e03574` — image (peinture, miniature ou photo) · PD · [Sultan_Gazi_Bayezid_Han_II_-_السلطان_الغازي_بايزيد_خان_الثاني.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Gazi_Bayezid_Han_II_-_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%D9%8A_%D8%A8%D8%A7%D9%8A%D8%B2%D9%8A%D8%AF_%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg) · Q165983 · v178
+- [ ] **Béatrice d'Este** (sans année ; Maison d'Este · Reine de Hongrie) `4d093e2e` — image (peinture, miniature ou photo) · Public domain · [Beatrice_d'Este,_Queen_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Beatrice_d%27Este%2C_Queen_of_Hungary.jpg) · Q269315 · v183
 - [ ] **Béatrice d'Este** (1475–1497 ; Este · Duchesse de Milan) `f388aa57` — image (peinture, miniature ou photo) · PD · [Miniatura_di_Beatrice_d'Este_contorno_ritagliato.jpg](https://commons.wikimedia.org/wiki/File:Miniatura_di_Beatrice_d%27Este_contorno_ritagliato.jpg) · Q813280 · v178
+- [ ] **Béatrice de Castille (reine du Portugal)** (1242–1303 ; Maison d'Ivrée · Reine du Portugal, épouse d'Alphonse III) `f8591703` — image (peinture, miniature ou photo) · Public domain · [Rainha_D._Beatriz_de_Castela_I.jpg](https://commons.wikimedia.org/wiki/File:Rainha_D._Beatriz_de_Castela_I.jpg) · Q236970 · v183
 - [ ] **Béatrice de Portugal (duchesse de Savoie)** (1504–1538 ; Aviz · Duchesse de Savoie) `3ef5ff0e` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_Beatrice_di_Braganza_-_Google_Art_Project_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Beatrice_di_Braganza_-_Google_Art_Project_%28cropped%29.jpg) · Q621453 · v182
+- [ ] **Béatrice de Provence** (1229–1267 ; Anjou-Naples · Reine de Sicile, épouse de Charles Ier) `7ff8e15d` — image (peinture, miniature ou photo) · Public domain · [BeatrixProvensalska.jpg](https://commons.wikimedia.org/wiki/File:BeatrixProvensalska.jpg) · Q126531 · v183
 - [ ] **Béatrice de Rethel** (1130–1185 ; Rethel · Reine de Sicile, 3e épouse de Roger II) `debd5644` — image (peinture, miniature ou photo) · PD · [Roger2_beatrixzRethelu.jpg](https://commons.wikimedia.org/wiki/File:Roger2_beatrixzRethelu.jpg) · Q178502 · v178
 - [ ] **Béatrice de Sicile** (1326–1365 ; Maison de Barcelone) `871d49e5` — image (peinture, miniature ou photo) · PD · [Ruprecht_und_Gattin_2.jpg](https://commons.wikimedia.org/wiki/File:Ruprecht_und_Gattin_2.jpg) · Q519036 · v178
 - [ ] **Béatrice Regina della Scala** (1331–1384 ; Della Scala · Dame de Milan) `1995be71` — image (peinture, miniature ou photo) · Public domain · [Bernabò_e_Beatrice_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Bernab%C3%B2_e_Beatrice_Visconti.jpg) · Q51089 · v182
@@ -272,25 +329,31 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Béla III** (1148–1196 ; Árpád · Roi de Hongrie (1172-1196)) `cde68ecd` — image (peinture, miniature ou photo) · PD · [Bela_3.jpg](https://commons.wikimedia.org/wiki/File:Bela_3.jpg) · Q86978 · v178
 - [ ] **Béla IV** (1206–1270 ; Árpád · Roi de Hongrie (1235-1270)) `a43466a4` — image (peinture, miniature ou photo) · PD · [Béla_IV_(Chronica_Hungarorum).jpg](https://commons.wikimedia.org/wiki/File:B%C3%A9la_IV_%28Chronica_Hungarorum%29.jpg) · Q152370 · v178
 - [ ] **Bénédicte de Danemark** (1944–? ; Glücksbourg · Princesse de Danemark) `56c9dd56` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Benedikte_by_Christian_Ursilva.jpg](https://commons.wikimedia.org/wiki/File:Benedikte_by_Christian_Ursilva.jpg) · Q817052 · v178
+- [ ] **Bengt Birgersson** (1254–? ; Folkung · Fils de Birger Jarl) `a34acdd1` — image (peinture, miniature ou photo) · Public domain · [Bengt_Birgersson.JPG](https://commons.wikimedia.org/wiki/File:Bengt_Birgersson.JPG) · Q817212 · v183
 - [ ] **Bérengère de Barcelone** (1116–1149 ; Maison de Barcelone · Reine de Castille et León) `be3ee4cd` — image (peinture, miniature ou photo) · PD · [Berenguela_of_Barcelona.png](https://commons.wikimedia.org/wiki/File:Berenguela_of_Barcelona.png) · Q113021 · v178
 - [ ] **Bérengère de Portugal** (1194–1221 ; Portugal (Bourgogne) · Reine de Danemark) `0373f6a9` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Berengaria_of_Portugal_cro.png](https://commons.wikimedia.org/wiki/File:Berengaria_of_Portugal_cro.png) · Q253571 · v182
 - [ ] **Bérénice (princesse hérodienne)** (28–? ; Hasmonéens et Hérodiens · Fille d'Agrippa Ier, compagne de Titus) `b0f51325` — image (peinture, miniature ou photo) · Public domain · [Star_Lore_Of_All_Ages_(1911),_0579,_Berenice.png](https://commons.wikimedia.org/wiki/File:Star_Lore_Of_All_Ages_%281911%29%2C_0579%2C_Berenice.png) · Q466696 · v181
+- [ ] **Bérénice II** (-267–-221 ; Ptolémées · Reine, épouse de Ptolémée III) `430b2a40` — sculpture · Public domain · [Head_Berenike_II_Glyptothek_Munich.jpg](https://commons.wikimedia.org/wiki/File:Head_Berenike_II_Glyptothek_Munich.jpg) · Q40010 · v183
 - [ ] **Bernabò Visconti** (1323–1385 ; Visconti · Seigneur de Milan) `71c94da7` — image (peinture, miniature ou photo) · PD · [Visconti,_Barnabò.jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Barnab%C3%B2.jpg) · Q378756 · v178
 - [ ] **Bernard Ier de Brunswick-Lunebourg** (?–1434 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `5490e124` — image (peinture, miniature ou photo) · PD · [BernhardIvonbraunschweig-lüneburg.jpg](https://commons.wikimedia.org/wiki/File:BernhardIvonbraunschweig-l%C3%BCneburg.jpg) · Q689386 · v178
 - [ ] **Bernhard de Lippe-Biesterfeld** (1911–2004 ; Lippe-Biesterfeld · Prince consort des Pays-Bas) `0dc981f2` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Bernhard_of_Lippe-Biesterfeld_1976.jpg](https://commons.wikimedia.org/wiki/File:Bernhard_of_Lippe-Biesterfeld_1976.jpg) · Q57304 · v181
 - [ ] **Bertil de Suède, duc de Halland** (1912–1997 ; Bernadotte · Duc de Halland) `f03f703d` — image (peinture, miniature ou photo) · Public domain · [Prins_Bertil_1934.jpg](https://commons.wikimedia.org/wiki/File:Prins_Bertil_1934.jpg) · Q361261 · v181
 - [ ] **Bianca Cappello** (1548–1587 ; Cappello · Seconde épouse de François Ier) `8cfd9ecd` — image (peinture, miniature ou photo) · Public domain · [Scipione_Pulzone_-_Bianca_Cappello_(1584,_KHM).jpg](https://commons.wikimedia.org/wiki/File:Scipione_Pulzone_-_Bianca_Cappello_%281584%2C_KHM%29.jpg) · Q258111 · v181
 - [ ] **Bidatsu** (538–585 ; Famille impériale du Japon · Empereur du Japon (n° 30)) `8f859335` — image (peinture, miniature ou photo) · PD · [Emperor_Bidatsu.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Bidatsu.jpg) · Q316637 · v178
+- [ ] **Bindusara** (sans année ; Maurya · Empereur maurya (v. 298-272 av. J.-C.)) `a3309e34` — image (peinture, miniature ou photo) · CC BY 2.0 · [I42_1karshapana_Maurya_Bindusara_MACW4165_1ar_(8486583162).jpg](https://commons.wikimedia.org/wiki/File:I42_1karshapana_Maurya_Bindusara_MACW4165_1ar_%288486583162%29.jpg) · Q315526 · v183
 - [ ] **Birendra Bir Bikram Shah** (1945–2001 ; Shah · Roi du Népal (1972-2001), assassiné) `cc8e5725` — image (peinture, miniature ou photo) · PD · [Birendra_Bir_Bikram_Shah.jpg](https://commons.wikimedia.org/wiki/File:Birendra_Bir_Bikram_Shah.jpg) · Q162306 · v178
 - [ ] **Birger Jarl** (1210–1266 ; Folkung · Jarl, régent de Suède) `0bf05ad7` — image (peinture, miniature ou photo) · PD · [Birger_jarl_(Forssén).jpg](https://commons.wikimedia.org/wiki/File:Birger_jarl_%28Forss%C3%A9n%29.jpg) · Q316828 · v178
 - [ ] **Birger Magnusson** (1280–1321 ; Folkung · Roi de Suède) `75c464e1` — image (peinture, miniature ou photo) · PD · [Birger_of_Sweden_(1280)_c_1322.jpg](https://commons.wikimedia.org/wiki/File:Birger_of_Sweden_%281280%29_c_1322.jpg) · Q434782 · v178
+- [ ] **Birutė** (sans année ; Palanga · Épouse de Kęstutis, mère de Vytautas) `56de5db5` — image (peinture, miniature ou photo) · Public domain · [Biruta.JPG](https://commons.wikimedia.org/wiki/File:Biruta.JPG) · Q2371160 · v183
 - [ ] **Blanche d'Artois** (1248–1302 ; Capétiens · Reine de Navarre, épouse d'Henri Ier) `78ca35e1` — image (peinture, miniature ou photo) · PD · [BlancheArtois.jpg](https://commons.wikimedia.org/wiki/File:BlancheArtois.jpg) · Q242769 · v178
 - [ ] **Blanche de Montferrat** (1472–1519 ; Montferrat · Duchesse de Savoie) `7ccdb3af` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Crea_figlie_guglielmoVIII.jpg](https://commons.wikimedia.org/wiki/File:Crea_figlie_guglielmoVIII.jpg) · Q45427 · v178
+- [ ] **Blanche de Namur** (sans année ; Namur · Reine de Norvège et de Suède) `1d8f0127` — image (peinture, miniature ou photo) · Public domain · [Drottning_Blanka,_målning_av_Albert_Edelfelt_från_1877.jpg](https://commons.wikimedia.org/wiki/File:Drottning_Blanka%2C_m%C3%A5lning_av_Albert_Edelfelt_fr%C3%A5n_1877.jpg) · Q242598 · v183
 - [ ] **Blanche de Navarre (comtesse de Champagne)** (1177–1229 ; Blois-Champagne (Navarre) · Régente de Champagne, sœur de Sanche VII) `2fdd6595` — image (peinture, miniature ou photo) · Public domain · [BlancheTroyes.jpg](https://commons.wikimedia.org/wiki/File:BlancheTroyes.jpg) · Q261922 · v181
 - [ ] **Blanche II de Navarre** (1424–1464 ; Trastamare (Navarre) · Héritière de Navarre, répudiée par Henri IV de Castille) `61960a71` — image (peinture, miniature ou photo) · PD · [La_reina_Blanca_II_de_Navarra_(Museo_del_Prado).jpg](https://commons.wikimedia.org/wiki/File:La_reina_Blanca_II_de_Navarra_%28Museo_del_Prado%29.jpg) · Q853282 · v178
 - [ ] **Blanche Ire de Navarre** (1387–1441 ; Évreux (Navarre) · Reine de Navarre (1425-1441)) `34017186` — image (peinture, miniature ou photo) · Public domain · [BlancaI_navarra.jpg](https://commons.wikimedia.org/wiki/File:BlancaI_navarra.jpg) · Q233865 · v179
 - [ ] **Blanche-Marie Sforza** (1472–1510 ; Sforza · Impératrice, épouse de Maximilien Ier) `925432de` — image (peinture, miniature ou photo) · PD · [Ambrogio_de_Predis_-_Bianca_Maria_Sforza_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ambrogio_de_Predis_-_Bianca_Maria_Sforza_-_Google_Art_Project.jpg) · Q161136 · v178
 - [ ] **Blanche-Marie Visconti** (1425–1468 ; Visconti · Duchesse de Milan, épouse de François Sforza) `8fbc7d6a` — image (peinture, miniature ou photo) · PD · [Bianca_Maria_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Bianca_Maria_Visconti.jpg) · Q1232642 · v178
+- [ ] **Bo Yikao** (sans année ; Zhou (Ji) · Fils aîné du roi Wen) `ff5d5182` — image (peinture, miniature ou photo) · CC BY 2.0 · [Ping_Sien_Si_-_046_Bo_yi_kao_(15947992030).jpg](https://commons.wikimedia.org/wiki/File:Ping_Sien_Si_-_046_Bo_yi_kao_%2815947992030%29.jpg) · Q2923034 · v183
 - [ ] **Bodawpaya** (1745–1819 ; Konbaung · Roi de Birmanie (1782-1819)) `9c341373` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Statute_of_king_Bodawpaya_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Statute_of_king_Bodawpaya_%28cropped%29.jpg) · Q796571 · v179
 - [ ] **Bogdan III l'Aveugle** (1479–1517 ; Mușat · Voïvode de Moldavie (1504-1517)) `84b30b74` — image (peinture, miniature ou photo) · PD · [Bogdan_III.jpg](https://commons.wikimedia.org/wiki/File:Bogdan_III.jpg) · Q1048126 · v178
 - [ ] **Bohémond Ier de Tarente** (1058–1111 ; Hauteville · Prince d'Antioche, chef de la 1re croisade) `cfaef95f` — image (peinture, miniature ou photo) · Public domain · [Bohemond_I_of_Antioch_(by_Blondel).jpg](https://commons.wikimedia.org/wiki/File:Bohemond_I_of_Antioch_%28by_Blondel%29.jpg) · Q220806 · v182
@@ -303,23 +366,33 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Bona Sforza** (1494–1557 ; Sforza (Milan) · Reine de Pologne) `dd0ecce2` — image (peinture, miniature ou photo) · PD · [Cranach_the_Younger_Bona_Sforza.jpg](https://commons.wikimedia.org/wiki/File:Cranach_the_Younger_Bona_Sforza.jpg) · Q229434 · v178
 - [ ] **Bonne de Berry** (1365–1435 ; Valois-Berry · Comtesse de Savoie) `7cc0406c` — image (peinture, miniature ou photo) · PD · [Ritratto_di_Bona_di_Berry_moglie_di_Amedeo_VII_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Bona_di_Berry_moglie_di_Amedeo_VII_-_Google_Art_Project.jpg) · Q735117 · v178
 - [ ] **Bonne de Bourbon** (1341–1402 ; Bourbon · Comtesse de Savoie) `6f62644b` — image (peinture, miniature ou photo) · PD · [Bona_Borbon.jpg](https://commons.wikimedia.org/wiki/File:Bona_Borbon.jpg) · Q2626231 · v178
+- [ ] **Bonne de Luxembourg** (sans année ; Valois-Bourgogne · Épouse de Jean II (m. 1332)) `862c91eb` — image (peinture, miniature ou photo) · Public domain · [Bona_Lucemburská.png](https://commons.wikimedia.org/wiki/File:Bona_Lucembursk%C3%A1.png) · Q235487 · v183
 - [ ] **Bonne de Savoie** (1449–1503 ; Savoie · Duchesse de Milan, régente) `200e2ea5` — image (peinture, miniature ou photo) · PD · [Bona_of_Savoy_with_saint_02.jpg](https://commons.wikimedia.org/wiki/File:Bona_of_Savoy_with_saint_02.jpg) · Q2721001 · v178
 - [ ] **Boris Godounov** (1552–1605 ; Godounov · Régent puis tsar de Russie (1598-1605)) `be9dcb49` — image (peinture, miniature ou photo) · PD · [Boris_Godunov.jpg](https://commons.wikimedia.org/wiki/File:Boris_Godunov.jpg) · Q170172 · v178
 - [ ] **Boris Ier** (?–907 ; Krum · Knèze de Bulgarie (852-889), christianise la Bulgarie) `d39ce982` — image (peinture, miniature ou photo) · PD · [TzarBorisDidacticGospelConstantinePreslavski.jpg](https://commons.wikimedia.org/wiki/File:TzarBorisDidacticGospelConstantinePreslavski.jpg) · Q311057 · v178
 - [ ] **Boris II** (931–977 ; Krum · Tsar de Bulgarie (969-977)) `190248c5` — image (peinture, miniature ou photo) · Public domain · [Boris_II.jpg](https://commons.wikimedia.org/wiki/File:Boris_II.jpg) · Q441182 · v182
 - [ ] **Bořivoj Ier** (852–888 ; Maison Přemyslide · Premier Duc de Bohême historiquement attesté) `05931282` — image (peinture, miniature ou photo) · PD · [Křest_knížete_Bořivoje.jpg](https://commons.wikimedia.org/wiki/File:K%C5%99est_kn%C3%AD%C5%BEete_Bo%C5%99ivoje.jpg) · Q360116 · v178
+- [ ] **Börte** (1161–1230 ; Khongirad · Première épouse de Gengis Khan) `527bd60c` — image (peinture, miniature ou photo) · Public domain · [Wife_of_Tumanba_Khan.jpg](https://commons.wikimedia.org/wiki/File:Wife_of_Tumanba_Khan.jpg) · Q234805 · v183
 - [ ] **Boun Oum** (1912–1980 ; Maisons royales du Laos · Prince de Champassak, renonce à ses droits en 1946) `d489c975` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Boun_Oum_1971.jpg](https://commons.wikimedia.org/wiki/File:Boun_Oum_1971.jpg) · Q2196351 · v178
 - [ ] **Bretislav II** (1060–1100 ; Přemyslides · Duc de Bohême (1092-1100)) `cb8a3583` — image (peinture, miniature ou photo) · Public domain · [Brzetysław_II.jpg](https://commons.wikimedia.org/wiki/File:Brzetys%C5%82aw_II.jpg) · Q251752 · v182
 - [ ] **Brian Boru** (941–1014 ; Dál gCais · Grand roi d'Irlande (1002-1014)) `1615f779` — image (peinture, miniature ou photo) · PD · [Brian_Bóruma_mac_Cennétig_(1723)_(crop).jpg](https://commons.wikimedia.org/wiki/File:Brian_B%C3%B3ruma_mac_Cenn%C3%A9tig_%281723%29_%28crop%29.jpg) · Q272498 · v178
+- [ ] **Britannicus** (sans année ; Julio-Claudiens · Fils de Claude) `b24c6da6` — image (peinture, miniature ou photo) · CC BY 2.0 · [Britannicus-Louvre.jpg](https://commons.wikimedia.org/wiki/File:Britannicus-Louvre.jpg) · Q313115 · v183
+- [ ] **Buretsu** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 25)) `95d18171` — image (peinture, miniature ou photo) · Public domain · [Emperor_Buretsu.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Buretsu.jpg) · Q334644 · v183
+- [ ] **Cadwallon ab Ieuaf** (sans année ; Rois de Gwynedd · Roi de Gwynedd (985-986)) `a4ce6bc7` — image (peinture, miniature ou photo) · Public domain · [CawdallonabIeuaf_historieofcambria.png](https://commons.wikimedia.org/wiki/File:CawdallonabIeuaf_historieofcambria.png) · Q2178315 · v183
 - [ ] **Caligula** (?–41 ; Julio-Claudiens · Empereur romain (37-41)) `47ba6475` — sculpture · CC0 · [Portrait_Head_of_Caligula_-_Getty_Museum_(72.AA.155).jpg](https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Caligula_-_Getty_Museum_%2872.AA.155%29.jpg) · Q1409 · v181
+- [ ] **Cao Zhi** (sans année ; Cao (Wei) · Prince de Chen, poète) `e8224264` — image (peinture, miniature ou photo) · Public domain · [Portrait_Cao_Zhi.jpg](https://commons.wikimedia.org/wiki/File:Portrait_Cao_Zhi.jpg) · Q698890 · v183
 - [ ] **Cápac Yupanqui** (?–1350 ; Sapa Inca · Sapa Inca (c. 1320-1350)) `242d9fc6` — image (peinture, miniature ou photo) · PD · [Cápac_Yupanqui_(cropped).jpg](https://commons.wikimedia.org/wiki/File:C%C3%A1pac_Yupanqui_%28cropped%29.jpg) · Q166029 · v178
 - [ ] **Caracalla** (188–217 ; Sévères · Empereur romain (règne 192-217 selon la page)) `e7757299` — image (peinture, miniature ou photo) · CC BY 4.0 · [0_Caracalla_-_Museo_Massimo_alle_Terme.JPG](https://commons.wikimedia.org/wiki/File:0_Caracalla_-_Museo_Massimo_alle_Terme.JPG) · Q1446 · v179
 - [ ] **Carl Johan Bernadotte** (1916–2012 ; Bernadotte · Comte Bernadotte) `bfb98565` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Carl_Johan_Bernadotte_2010.jpg](https://commons.wikimedia.org/wiki/File:Carl_Johan_Bernadotte_2010.jpg) · Q437019 · v178
+- [ ] **Carol Ier** (1839–1914 ; Hohenzollern-Sigmaringen · Prince (1866) puis premier roi de Roumanie (1881-1914)) `c824615b` — image (peinture, miniature ou photo) · Public domain · [Carol_I_of_Romania_edited.jpg](https://commons.wikimedia.org/wiki/File:Carol_I_of_Romania_edited.jpg) · Q57146 · v183
 - [ ] **Caroline Bonaparte** (1782–1839 ; Bonaparte · Reine de Naples) `d81ce1b0` — image (peinture, miniature ou photo) · Public domain · [Caroline_Bonaparte_(1782-1839)_(A).jpg](https://commons.wikimedia.org/wiki/File:Caroline_Bonaparte_%281782-1839%29_%28A%29.jpg) · Q152782 · v181
 - [ ] **Caroline d'Orange-Nassau (1743-1787)** (1743–1787 ; Orange-Nassau · Princesse de Nassau-Weilbourg) `f8021c82` — image (peinture, miniature ou photo) · PD · [Portrait_of_Carolina_van_Oranje-Nassau,_PF_de_la_Croix.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Carolina_van_Oranje-Nassau%2C_PF_de_la_Croix.jpg) · Q256638 · v178
+- [ ] **Caroline de Bade (reine de Bavière)** (sans année ; Zähringen (Bade) · Reine de Bavière, seconde épouse de Maximilien Ier Joseph) `6dfa9c87` — image (peinture, miniature ou photo) · Public domain · [Königin_Karoline_von_Bayern.jpg](https://commons.wikimedia.org/wiki/File:K%C3%B6nigin_Karoline_von_Bayern.jpg) · Q170195 · v183
 - [ ] **Caroline de Danemark (1793-1881)** (1793–1881 ; Oldenbourg · Princesse de Danemark) `690a0d60` — image (peinture, miniature ou photo) · Public domain · [1793_Caroline.jpg](https://commons.wikimedia.org/wiki/File:1793_Caroline.jpg) · Q2010331 · v181
+- [ ] **Caroline de Manderscheid-Blankenheim** (sans année ; Manderscheid-Blankenheim · Princesse de Liechtenstein) `c39e67f9` — image (peinture, miniature ou photo) · Public domain · [Eduard_Ströhling_-_Fürstin_Karoline_von_Liechtenstein_(1768–1831)_geb._Gräfin_von_Manderscheidt-Blankenheim.jpg](https://commons.wikimedia.org/wiki/File:Eduard_Str%C3%B6hling_-_F%C3%BCrstin_Karoline_von_Liechtenstein_%281768%E2%80%931831%29_geb._Gr%C3%A4fin_von_Manderscheidt-Blankenheim.jpg) · Q334615 · v183
 - [ ] **Caroline de Monaco** (1957–? ; Grimaldi · Princesse de Hanovre) `d187a81f` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Princess_Caroline.jpg](https://commons.wikimedia.org/wiki/File:Princess_Caroline.jpg) · Q233966 · v178
 - [ ] **Caroline de Nassau-Sarrebruck** (1704–1774 ; Nassau-Sarrebruck · Comtesse palatine de Deux-Ponts) `13f9959b` — image (peinture, miniature ou photo) · PD · [Caroline_of_Nassau-Saarbrücken,_Countess_Palatine_of_Zweibrücken.jpg](https://commons.wikimedia.org/wiki/File:Caroline_of_Nassau-Saarbr%C3%BCcken%2C_Countess_Palatine_of_Zweibr%C3%BCcken.jpg) · Q469041 · v178
+- [ ] **Caroline Gibert de Lametz** (sans année ; Gibert de Lametz (Champagne) · Princesse de Monaco) `6e843258` — image (peinture, miniature ou photo) · Public domain · [Caroline_gibert_cl_lg.JPG](https://commons.wikimedia.org/wiki/File:Caroline_gibert_cl_lg.JPG) · Q444983 · v183
 - [ ] **Caroline Reuss de Greiz** (?–1905 ; Reuss · Grande-duchesse de Saxe-Weimar-Eisenach (1903-1905)) `5b9dc960` — image (peinture, miniature ou photo) · PD · [1884_Karoline.jpg](https://commons.wikimedia.org/wiki/File:1884_Karoline.jpg) · Q292052 · v178
 - [ ] **Caroline-Amélie d'Augustenbourg** (1796–1881 ; Augustenbourg · Reine de Danemark) `df51266a` — image (peinture, miniature ou photo) · Public domain · [Louis_Auguste_François_Aumont_-_Dronning_Caroline_Amalie_fra_Danmark.jpg](https://commons.wikimedia.org/wiki/File:Louis_Auguste_Fran%C3%A7ois_Aumont_-_Dronning_Caroline_Amalie_fra_Danmark.jpg) · Q57845 · v181
 - [ ] **Caroline-Mathilde de Grande-Bretagne** (1751–1775 ; Hanovre · Reine de Danemark) `da8e81b3` — image (peinture, miniature ou photo) · PD · [Carolinemathildedenmark.jpg](https://commons.wikimedia.org/wiki/File:Carolinemathildedenmark.jpg) · Q57668 · v178
@@ -332,7 +405,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Catherine de Bragance** (1638–1705 ; Maison de Bragance · Reine d'Angleterre, épouse de Charles II) `2bfc323d` — image (peinture, miniature ou photo) · PD · [Sir_Peter_Lely_(1618-80)_-_Catherine_of_Braganza_(1638-1705)_-_RCIN_401214_-_Royal_Collection.jpg](https://commons.wikimedia.org/wiki/File:Sir_Peter_Lely_%281618-80%29_-_Catherine_of_Braganza_%281638-1705%29_-_RCIN_401214_-_Royal_Collection.jpg) · Q176253 · v178
 - [ ] **Catherine de Brandebourg-Küstrin** (1549–1602 ; Maison de Hohenzollern · Électrice de Brandebourg) `380b7aa1` — image (peinture, miniature ou photo) · PD · [Catherine_of_Brandenburg-Küstrin.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_Brandenburg-K%C3%BCstrin.jpg) · Q267483 · v178
 - [ ] **Catherine de Foix** (1468–1517 ; Foix (Navarre) · Reine de Navarre (1483-1517)) `2f8c274f` — image (peinture, miniature ou photo) · CC0 · [Catherine_de_Foix.jpg](https://commons.wikimedia.org/wiki/File:Catherine_de_Foix.jpg) · Q236896 · v182
+- [ ] **Catherine de Hongrie (reine de Serbie)** (sans année ; Árpád · Reine de Serbie et de Syrmie) `b1c0d98f` — image (peinture, miniature ou photo) · Public domain · [Catherine.0.arpad-1-.jpg](https://commons.wikimedia.org/wiki/File:Catherine.0.arpad-1-.jpg) · Q842650 · v183
 - [ ] **Catherine de Rohan** (?–1607 ; Rohan · Comtesse palatine de Deux-Ponts) `1e0cc118` — image (peinture, miniature ou photo) · PD · [So-called_portrait_of_Catherine_de_Rohan,_Countess_Palatine_of_Zweibrücken.jpg](https://commons.wikimedia.org/wiki/File:So-called_portrait_of_Catherine_de_Rohan%2C_Countess_Palatine_of_Zweibr%C3%BCcken.jpg) · Q75579159 · v178
+- [ ] **Catherine de Saxe** (1421–1476 ; Maison de Wettin · Électrice de Brandebourg) `a2271b95` — image (peinture, miniature ou photo) · Public domain · [KatharinaSaxony.jpg](https://commons.wikimedia.org/wiki/File:KatharinaSaxony.jpg) · Q431376 · v183
 - [ ] **Catherine de Saxe-Lauenbourg** (1513–1535 ; Saxe-Lauenbourg · Reine de Suède) `35803429` — image (peinture, miniature ou photo) · Public domain · [Catherine_Ascania_of_Sweden.jpg](https://commons.wikimedia.org/wiki/File:Catherine_Ascania_of_Sweden.jpg) · Q236774 · v181
 - [ ] **Catherine de Suède (1584-1638)** (1584–1638 ; Vasa · Comtesse palatine de Kleebourg) `dea8be65` — image (peinture, miniature ou photo) · Public domain · [Catalina_Vasa.JPG](https://commons.wikimedia.org/wiki/File:Catalina_Vasa.JPG) · Q2073728 · v181
 - [ ] **Catherine de Wurtemberg** (1783–1835 ; Wurtemberg · Reine de Westphalie) `f58d5a0f` — image (peinture, miniature ou photo) · Public domain · [Catherine_of_Würtemberg_(1783–1835),_Wife_of_Jérôme_Bonaparte,_King_of_Westphalia.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_W%C3%BCrtemberg_%281783%E2%80%931835%29%2C_Wife_of_J%C3%A9r%C3%B4me_Bonaparte%2C_King_of_Westphalia.jpg) · Q236184 · v179
@@ -342,6 +417,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Catherine Jagellon** (1526–1583 ; Jagellon · Reine de Suède) `5fbd94f4` — image (peinture, miniature ou photo) · PD · [Cranach_the_Younger_Catherine_Jagiellon.jpg](https://commons.wikimedia.org/wiki/File:Cranach_the_Younger_Catherine_Jagiellon.jpg) · Q233277 · v178
 - [ ] **Catherine Parr** (1512–1548 ; Parr · 6e épouse d'Henri VIII) `7451ba19` — image (peinture, miniature ou photo) · Public domain · [Catherine_Parr_from_NPG.jpg](https://commons.wikimedia.org/wiki/File:Catherine_Parr_from_NPG.jpg) · Q192943 · v181
 - [ ] **Catherine Stenbock** (1535–1621 ; Stenbock · Reine de Suède) `8cd6dfb7` — image (peinture, miniature ou photo) · PD · [Catherine_of_Sweden_(1552)_c_1565.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_Sweden_%281552%29_c_1565.jpg) · Q256139 · v178
+- [ ] **Catherine Sunesdotter** (sans année ; Sune · Reine de Suède) `feb67048` — sculpture · Public domain · [Catherine_of_Sweden_(1244)_effigy_1905.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_Sweden_%281244%29_effigy_1905.jpg) · Q2721477 · v183
 - [ ] **Catherine Visconti** (1360–1404 ; Visconti · Duchesse de Milan, régente) `9f0603ed` — image (peinture, miniature ou photo) · PD · [Caterina_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Caterina_Visconti.jpg) · Q2464997 · v178
 - [ ] **Catherine-Belgica de Nassau** (1578–1648 ; Orange-Nassau · Comtesse de Hanau) `c9deb849` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_a_Woman,_Jan_Anthonisz._van_Ravesteyn_(1617).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Woman%2C_Jan_Anthonisz._van_Ravesteyn_%281617%29.jpg) · Q447766 · v181
 - [ ] **Catherine-Michelle d'Espagne** (1567–1597 ; Habsbourg d'Espagne · Duchesse de Savoie) `d7dfca49` — image (peinture, miniature ou photo) · PD · [Catalina_Micaela_of_Spain_by_Alonso_Sánchez_Coello.jpg](https://commons.wikimedia.org/wiki/File:Catalina_Micaela_of_Spain_by_Alonso_S%C3%A1nchez_Coello.jpg) · Q233187 · v178
@@ -349,6 +425,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **César d'Este** (1562–1628 ; Este · Premier duc de Modène) `8363433f` — image (peinture, miniature ou photo) · PD · [Cesare_d’Este.jpg](https://commons.wikimedia.org/wiki/File:Cesare_d%E2%80%99Este.jpg) · Q59657 · v178
 - [ ] **Chabi** (1216–1281 ; Khongirad · Impératrice, épouse de Kubilaï) `5185a4a1` — image (peinture, miniature ou photo) · Public domain · [YuanEmpressAlbumChabi.jpg](https://commons.wikimedia.org/wiki/File:YuanEmpressAlbumChabi.jpg) · Q846131 · v179
 - [ ] **Chaghri Beg** (989–1060 ; Seldjoukides · Co-fondateur de la dynastie seldjoukide) `ecf2c72b` — pièce/sceau · CC BY-SA 2.5 · [Coin_of_Ahmad_Qavurt,_minted_in_Jiroft.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Ahmad_Qavurt%2C_minted_in_Jiroft.jpg) · Q870223 · v182
+- [ ] **Chandragupta Maurya** (sans année ; Maurya · Fondateur de l'empire maurya (v. 321-298 av. J.-C.)) `4437c522` — image (peinture, miniature ou photo) · Public domain · [Chandragupt_maurya_Birla_mandir_6_dec_2009_(31)_(cropped).JPG](https://commons.wikimedia.org/wiki/File:Chandragupt_maurya_Birla_mandir_6_dec_2009_%2831%29_%28cropped%29.JPG) · Q188541 · v183
 - [ ] **Charlène Wittstock** (1978–? ; Wittstock (Afrique du Sud) · Princesse de Monaco) `cb46b5d5` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Charlene,_Princess_of_Monaco-6.jpg](https://commons.wikimedia.org/wiki/File:Charlene%2C_Princess_of_Monaco-6.jpg) · Q208466 · v182
 - [ ] **Charles d'Autriche (infant)** (1607–1632 ; Maison de Habsbourg · Infant, fils de Philippe III) `cca0006e` — image (peinture, miniature ou photo) · PD · [Diego_Velázquez_044.jpg](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_044.jpg) · Q572119 · v178
 - [ ] **Charles de Belgique, comte de Flandre** (1903–1983 ; Saxe-Cobourg (Belgique) · Régent de Belgique) `1ae01f88` — image (peinture, miniature ou photo) · Public domain · [Karel_van_België_Charles_de_Belgique_Karl_von_Belgien.jpg](https://commons.wikimedia.org/wiki/File:Karel_van_Belgi%C3%AB_Charles_de_Belgique_Karl_von_Belgien.jpg) · Q445553 · v181
@@ -359,6 +436,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Charles de Viane** (1421–1461 ; Trastamare (Navarre) · Prince de Viane, héritier de Navarre) `568969f8` — image (peinture, miniature ou photo) · PD · [Princep_carles_de_viana.jpg](https://commons.wikimedia.org/wiki/File:Princep_carles_de_viana.jpg) · Q470641 · v178
 - [ ] **Charles Eusèbe de Liechtenstein** (1611–1684 ; Liechtenstein · Prince de Liechtenstein (1627-1684)) `b4b032fe` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Porträt_des_jungen_Fürsten_Karl_Eusebius_von_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_des_jungen_F%C3%BCrsten_Karl_Eusebius_von_Liechtenstein.jpg) · Q698118 · v178
 - [ ] **Charles Ier** (1863–1908 ; Maison de Bragance · Roi du Portugal (1889-1908), assassiné) `6a898dbe` — image (peinture, miniature ou photo) · Public domain · [King_Carlos_I_of_Portugal_-_National_Portrait_Gallery.png](https://commons.wikimedia.org/wiki/File:King_Carlos_I_of_Portugal_-_National_Portrait_Gallery.png) · Q158874 · v181
+- [ ] **Charles Ier d'Anjou** (1226–1285 ; Anjou-Naples · Roi de Sicile puis de Naples, comte de Provence) `82828df6` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Palazzo_Reale_di_Napoli_-_Carlo_I_d'Angiò.jpg](https://commons.wikimedia.org/wiki/File:Palazzo_Reale_di_Napoli_-_Carlo_I_d%27Angi%C3%B2.jpg) · Q203829 · v183
 - [ ] **Charles Ier d'Autriche** (1887–1922 ; Habsbourg-Lorraine · Dernier empereur d'Autriche et roi de Hongrie (1916-1918)) `3a29ff64` — image (peinture, miniature ou photo) · PD · [Emperor_karl_of_austria-hungary_1917.png](https://commons.wikimedia.org/wiki/File:Emperor_karl_of_austria-hungary_1917.png) · Q51068 · v178
 - [ ] **Charles Ier de Brunswick-Wolfenbüttel** (1713–1780 ; Welf (Brunswick-Wolfenbüttel) · Duc de Brunswick-Wolfenbüttel) `489777c8` — image (peinture, miniature ou photo) · PD · [Karl_I._von_Braunschweig.jpg](https://commons.wikimedia.org/wiki/File:Karl_I._von_Braunschweig.jpg) · Q543311 · v178
 - [ ] **Charles Ier de Deux-Ponts-Birkenfeld** (1560–1600 ; Wittelsbach (Birkenfeld) · Comte palatin de Deux-Ponts-Birkenfeld) `ede81b4f` — image (peinture, miniature ou photo) · Public domain · [Karl_I._von_Pfalz-Zweibruecken-Birkenfeld.jpg](https://commons.wikimedia.org/wiki/File:Karl_I._von_Pfalz-Zweibruecken-Birkenfeld.jpg) · Q66645 · v181
@@ -377,6 +455,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Charles III Philippe du Palatinat** (1661–1742 ; Wittelsbach (Neubourg) · Électeur palatin (1716-1742)) `bdf45188` — image (peinture, miniature ou photo) · PD · [Karl_Philipp,_Kurfürst_(1716-1742).jpg](https://commons.wikimedia.org/wiki/File:Karl_Philipp%2C_Kurf%C3%BCrst_%281716-1742%29.jpg) · Q62594 · v178
 - [ ] **Charles IX** (1550–1611 ; Vasa · Roi de Suède) `fb7b5be8` — image (peinture, miniature ou photo) · PD · [Karl_IX.jpg](https://commons.wikimedia.org/wiki/File:Karl_IX.jpg) · Q52939 · v178
 - [ ] **Charles le Téméraire** (?–1477 ; Valois-Bourgogne · Duc de Bourgogne (1467-1477)) `187785de` — image (peinture, miniature ou photo) · PD · [Charles_the_Bold_1460.jpg](https://commons.wikimedia.org/wiki/File:Charles_the_Bold_1460.jpg) · Q151120 · v178
+- [ ] **Charles VII (Karl Sverkersson)** (1130–1167 ; Suède · Roi de Suède) `aedc2bfa` — pièce/sceau · Public domain · [Karl_Sverkerssons_sigill.jpg](https://commons.wikimedia.org/wiki/File:Karl_Sverkerssons_sigill.jpg) · Q315055 · v183
 - [ ] **Charles VIII Knutsson Bonde** (1408–1470 ; Bonde · Roi de Suède et de Norvège) `ac472375` — image (peinture, miniature ou photo) · Public domain · [Carl_II_of_Sweden,_Carl_I_of_Norway.jpg](https://commons.wikimedia.org/wiki/File:Carl_II_of_Sweden%2C_Carl_I_of_Norway.jpg) · Q310433 · v182
 - [ ] **Charles XII** (1682–1718 ; Maison du Palatinat-Deux-Ponts · Roi de Suède (mort sans héritier)) `841eb365` — image (peinture, miniature ou photo) · PD · [Copy_Charles_XII_-_Nationalmuseum_-_17886.png](https://commons.wikimedia.org/wiki/File:Copy_Charles_XII_-_Nationalmuseum_-_17886.png) · Q52934 · v178
 - [ ] **Charles XIII** (1748–1818 ; Holstein-Gottorp · Roi de Suède et de Norvège) `6878b56a` — image (peinture, miniature ou photo) · PD · [Charles_XIII_of_Sweden.jpg](https://commons.wikimedia.org/wiki/File:Charles_XIII_of_Sweden.jpg) · Q52928 · v178
@@ -397,11 +476,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Charles-Ferdinand, duc de Berry** (1778–1820 ; Bourbon · Fils de Charles X) `948bf5dc` — image (peinture, miniature ou photo) · Public domain · [Danloux_-_Charles_Ferdinand_d'Artois_(1778-1820),_duc_de_Berry.jpg](https://commons.wikimedia.org/wiki/File:Danloux_-_Charles_Ferdinand_d%27Artois_%281778-1820%29%2C_duc_de_Berry.jpg) · Q464657 · v181
 - [ ] **Charles-Frédéric de Holstein-Gottorp** (1700–1739 ; Holstein-Gottorp · Duc de Holstein-Gottorp) `515a76c3` — image (peinture, miniature ou photo) · PD · [Carl_Frederick_of_Sweden_c_1722_by_David_von_Krafft.jpg](https://commons.wikimedia.org/wiki/File:Carl_Frederick_of_Sweden_c_1722_by_David_von_Krafft.jpg) · Q57852 · v178
 - [ ] **Charles-Frédéric de Saxe-Weimar-Eisenach** (1783–1853 ; Wettin (Saxe-Weimar) · Grand-duc de Saxe-Weimar-Eisenach) `b2c6ad62` — image (peinture, miniature ou photo) · Public domain · [Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg](https://commons.wikimedia.org/wiki/File:Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg) · Q60631 · v182
+- [ ] **Charles-Gustave de Suède** (1782–1783 ; Holstein-Gottorp · Duc de Småland) `87ac2cd5` — image (peinture, miniature ou photo) · Public domain · [Carl_Gustav_of_Sweden_(1782-1783).jpg](https://commons.wikimedia.org/wiki/File:Carl_Gustav_of_Sweden_%281782-1783%29.jpg) · Q26720405 · v183
 - [ ] **Charles-Léopold de Mecklembourg** (1678–1747 ; Mecklembourg · Duc de Mecklembourg-Schwerin) `3fe460aa` — image (peinture, miniature ou photo) · Public domain · [Karl_Leopold_von_Mecklenburg-Schwerin.jpg](https://commons.wikimedia.org/wiki/File:Karl_Leopold_von_Mecklenburg-Schwerin.jpg) · Q682701 · v181
 - [ ] **Charles-Louis d'Autriche** (1833–1896 ; Habsbourg-Lorraine · Archiduc, père de François-Ferdinand et d'Otton) `67be1780` — image (peinture, miniature ou photo) · PD · [Karl_Ludwig_von_Österreich.jpg](https://commons.wikimedia.org/wiki/File:Karl_Ludwig_von_%C3%96sterreich.jpg) · Q78519 · v178
 - [ ] **Charles-Marie-Isidore de Bourbon (infant Don Carlos)** (1788–1855 ; Bourbon d'Espagne · Frère de Ferdinand VII, prétendant carliste) `d7803f0f` — image (peinture, miniature ou photo) · Public domain · [Carlos_María_Isidro_de_Borbón,_por_Vicente_López.jpg](https://commons.wikimedia.org/wiki/File:Carlos_Mar%C3%ADa_Isidro_de_Borb%C3%B3n%2C_por_Vicente_L%C3%B3pez.jpg) · Q343621 · v181
-- [ ] **Charles-Philippe de Suède** (1979–? ; Bernadotte · Prince de Suède, duc de Värmland) `73dd90ba` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Prince_Carl_Philip_in_January_2014.jpg](https://commons.wikimedia.org/wiki/File:Prince_Carl_Philip_in_January_2014.jpg) · Q214704 · v181
 - [ ] **Charles-Philippe de Suède** (1601–1622 ; Vasa · Duc de Södermanland) `f5fd1f0c` — image (peinture, miniature ou photo) · Public domain · [Flemish_School_-_Carl_Philip_of_Sweden.jpg](https://commons.wikimedia.org/wiki/File:Flemish_School_-_Carl_Philip_of_Sweden.jpg) · Q938013 · v182
+- [ ] **Charles-Philippe de Suède** (1979–? ; Bernadotte · Prince de Suède, duc de Värmland) `73dd90ba` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Prince_Carl_Philip_in_January_2014.jpg](https://commons.wikimedia.org/wiki/File:Prince_Carl_Philip_in_January_2014.jpg) · Q214704 · v181
 - [ ] **Charles-Théodore de Bavière** (1724–1799 ; Wittelsbach (Sulzbach) · Électeur palatin (1742-1799), électeur de Bavière (1777-1799)) `6a24edaf` — image (peinture, miniature ou photo) · PD · [Anton_Hickel_(workshop)_Karl_Theodor.jpg](https://commons.wikimedia.org/wiki/File:Anton_Hickel_%28workshop%29_Karl_Theodor.jpg) · Q44961 · v178
 - [ ] **Charles-Théodore de Bavière (1795-1875)** (1795–1875 ; Wittelsbach · Prince de Bavière) `6df94d5d` — image (peinture, miniature ou photo) · PD · [Prinz_Karl_von_Bayern.jpg](https://commons.wikimedia.org/wiki/File:Prinz_Karl_von_Bayern.jpg) · Q61548 · v178
 - [ ] **Charles-Théodore en Bavière** (1839–1909 ; Wittelsbach · Duc en Bavière, ophtalmologue) `2afe6f22` — image (peinture, miniature ou photo) · PD · [Carl-Theodor-Bayern.jpg](https://commons.wikimedia.org/wiki/File:Carl-Theodor-Bayern.jpg) · Q57972 · v178
@@ -414,6 +494,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Charlotte de Hesse-Cassel** (1627–1686 ; Hesse · Électrice palatine) `4f7884a3` — image (peinture, miniature ou photo) · PD · [Charlotte_von_Hessen-Kassel_um_1650.jpg](https://commons.wikimedia.org/wiki/File:Charlotte_von_Hessen-Kassel_um_1650.jpg) · Q261876 · v178
 - [ ] **Charlotte de Luxembourg** (1896–1985 ; Nassau-Weilburg · Grande-duchesse de Luxembourg (1919-1964)) `6c5caa00` — image (peinture, miniature ou photo) · PD · [Charlotte,_Grand_Duchess_of_Luxembourg.jpg](https://commons.wikimedia.org/wiki/File:Charlotte%2C_Grand_Duchess_of_Luxembourg.jpg) · Q155608 · v178
 - [ ] **Charlotte de Monaco** (1898–1977 ; Grimaldi · Princesse héréditaire, duchesse de Valentinois) `44835634` — image (peinture, miniature ou photo) · PD · [Princess_Charlotte,_Duchess_of_Valentinois.jpg](https://commons.wikimedia.org/wiki/File:Princess_Charlotte%2C_Duchess_of_Valentinois.jpg) · Q254060 · v178
+- [ ] **Charlotte de Saxe-Meiningen** (sans année ; Wettin (Saxe-Meiningen) · Duchesse de Saxe-Gotha-Altenbourg) `7c421be3` — image (peinture, miniature ou photo) · Public domain · [Charlotte_Amalie_of_Saxe-Meiningen.jpg](https://commons.wikimedia.org/wiki/File:Charlotte_Amalie_of_Saxe-Meiningen.jpg) · Q63603 · v183
 - [ ] **Charlotte-Amélie de Danemark (1706-1782)** (1706–1782 ; Oldenbourg · Princesse de Danemark) `288d0d4d` — image (peinture, miniature ou photo) · Public domain · [Charlotte_Amalie_of_Denmark_-_Nasjonalmuseet.png](https://commons.wikimedia.org/wiki/File:Charlotte_Amalie_of_Denmark_-_Nasjonalmuseet.png) · Q1973462 · v182
 - [ ] **Charlotte-Amélie de Hesse-Cassel** (1650–1714 ; Hesse-Cassel · Reine de Danemark et de Norvège) `c284527a` — image (peinture, miniature ou photo) · PD · [Charlotte_Amalie_of_Hesse-Kassel_1690.jpg](https://commons.wikimedia.org/wiki/File:Charlotte_Amalie_of_Hesse-Kassel_1690.jpg) · Q231820 · v178
 - [ ] **Charlotte-Brabantine de Nassau** (1580–1631 ; Orange-Nassau · Duchesse de La Trémoille) `adbbfd7c` — image (peinture, miniature ou photo) · Public domain · [Charlottebrabantinaofnassau.jpg](https://commons.wikimedia.org/wiki/File:Charlottebrabantinaofnassau.jpg) · Q459423 · v181
@@ -425,6 +506,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Chenghua (Zhu Jianshen)** (1447–1487 ; Ming (Zhu) · Empereur (1464-1487)) `c732b597` — image (peinture, miniature ou photo) · Public domain · [Portrait_assis_de_l'empereur_Ming_Xianzong.jpg](https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Xianzong.jpg) · Q9991 · v181
 - [ ] **Cheoljong (Yi Byeon)** (1831–1864 ; Joseon (Yi) · Roi (1849-1864)) `c45cf3d7` — image (peinture, miniature ou photo) · Public domain · [A_portrait_of_Cheoljong.jpg](https://commons.wikimedia.org/wiki/File:A_portrait_of_Cheoljong.jpg) · Q482850 · v182
 - [ ] **Chōkei** (1343–1394 ; Famille impériale du Japon · Empereur du Japon (n° 98)) `43e1c71d` — image (peinture, miniature ou photo) · PD · [Emperor_Chokei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Chokei.jpg) · Q464039 · v178
+- [ ] **Chongzhen (Zhu Youjian)** (1611–1644 ; Ming (Zhu) · Dernier empereur Ming (1627-1644)) `f33790e3` — image (peinture, miniature ou photo) · Public domain · [明愍帝朱由检.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%84%8D%E5%B8%9D%E6%9C%B1%E7%94%B1%E6%A3%80.jpg) · Q10069 · v183
 - [ ] **Christian de Brandebourg-Bayreuth** (1581–1655 ; Hohenzollern (Brandebourg-Bayreuth) · Margrave de Brandebourg-Bayreuth) `f67bd3a6` — image (peinture, miniature ou photo) · Public domain · [Christian_von_Brandenburg-Bayreuth_(aka).jpg](https://commons.wikimedia.org/wiki/File:Christian_von_Brandenburg-Bayreuth_%28aka%29.jpg) · Q565577 · v181
 - [ ] **Christian Ier de Birkenfeld-Bischwiller** (1598–1654 ; Wittelsbach (Birkenfeld) · Comte palatin de Birkenfeld-Bischwiller) `d73df912` — image (peinture, miniature ou photo) · Public domain · [Christian_I._von_Pfalz-Birkenfeld-Bischweiler.jpeg](https://commons.wikimedia.org/wiki/File:Christian_I._von_Pfalz-Birkenfeld-Bischweiler.jpeg) · Q657550 · v181
 - [ ] **Christian II de Birkenfeld-Bischwiller** (1637–1717 ; Wittelsbach (Birkenfeld) · Comte palatin de Birkenfeld-Bischwiller) `75268b27` — image (peinture, miniature ou photo) · Public domain · [Christian_II._(Pfalz-Zweibrücken-Birkenfeld).jpeg](https://commons.wikimedia.org/wiki/File:Christian_II._%28Pfalz-Zweibr%C3%BCcken-Birkenfeld%29.jpeg) · Q65139 · v181
@@ -437,12 +519,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Christian-Auguste de Sulzbach** (1622–1708 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `7125a7c9` — image (peinture, miniature ou photo) · Public domain · [ChristianAugustPfalzSulz.jpg](https://commons.wikimedia.org/wiki/File:ChristianAugustPfalzSulz.jpg) · Q63539 · v181
 - [ ] **Christian-Ernst de Brandebourg-Bayreuth** (1644–1712 ; Hohenzollern (Brandebourg-Bayreuth) · Margrave de Brandebourg-Bayreuth) `d1559260` — image (peinture, miniature ou photo) · Public domain · [Christian_Ernst_Brandenburg-Bayreuth_um_1685_001.JPG](https://commons.wikimedia.org/wiki/File:Christian_Ernst_Brandenburg-Bayreuth_um_1685_001.JPG) · Q538128 · v181
 - [ ] **Christina des Pays-Bas** (1947–2019 ; Orange-Nassau · Princesse des Pays-Bas) `a14df6df` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Princess_Christina_of_the_Netherlands_1968.jpg](https://commons.wikimedia.org/wiki/File:Princess_Christina_of_the_Netherlands_1968.jpg) · Q435324 · v181
-- [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `dcf3193f` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
 - [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `20b55b44` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
+- [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `dcf3193f` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
 - [ ] **Christine de Hesse** (1543–1604 ; Hesse · Duchesse de Holstein-Gottorp) `b42f9b16` — image (peinture, miniature ou photo) · PD · [Christine_von_Hessen_painting.jpg](https://commons.wikimedia.org/wiki/File:Christine_von_Hessen_painting.jpg) · Q264709 · v178
 - [ ] **Christine de Holstein-Gottorp (1573-1625)** (1573–1625 ; Oldenbourg (Holstein-Gottorp) · Reine de Suède) `b36cbc6a` — image (peinture, miniature ou photo) · PD · [Christina_of_Sweden_(1573)_c_1610.jpg](https://commons.wikimedia.org/wiki/File:Christina_of_Sweden_%281573%29_c_1610.jpg) · Q233496 · v178
 - [ ] **Christine de Lorraine** (1565–1637 ; Lorraine · Grande-duchesse de Toscane) `b68e21d4` — image (peinture, miniature ou photo) · Public domain · [Pulzone,_Scipione_-_Cristina_di_Lorena,_granduchessa_di_Toscana_-_1590.jpg](https://commons.wikimedia.org/wiki/File:Pulzone%2C_Scipione_-_Cristina_di_Lorena%2C_granduchessa_di_Toscana_-_1590.jpg) · Q257579 · v182
 - [ ] **Christine de Suède** (1626–1689 ; Vasa · Reine de Suède) `7401af24` — image (peinture, miniature ou photo) · Public domain · [Queen_Christina_(Sébastien_Bourdon)_-_Nationalmuseum_-_18075FXD.jpg](https://commons.wikimedia.org/wiki/File:Queen_Christina_%28S%C3%A9bastien_Bourdon%29_-_Nationalmuseum_-_18075FXD.jpg) · Q52937 · v181
+- [ ] **Christine-Louise d'Oettingen-Oettingen** (sans année ; Oettingen · Duchesse de Brunswick-Wolfenbüttel) `58648c90` — image (peinture, miniature ou photo) · Public domain · [Christina_Louise_of_Oettingen-Oettingen.jpg](https://commons.wikimedia.org/wiki/File:Christina_Louise_of_Oettingen-Oettingen.jpg) · Q61264 · v183
 - [ ] **Christophe Ier** (1219–1259 ; Estridsen · Roi de Danemark) `d186a4cf` — image (peinture, miniature ou photo) · PD · [Christoffer_I_Ribe.JPG](https://commons.wikimedia.org/wiki/File:Christoffer_I_Ribe.JPG) · Q206315 · v178
 - [ ] **Christophe II** (1276–1332 ; Estridsen · Roi de Danemark) `d9f614e1` — image (peinture, miniature ou photo) · CC BY 3.0 · [Krzysztof2_sorø.JPG](https://commons.wikimedia.org/wiki/File:Krzysztof2_sor%C3%B8.JPG) · Q350186 · v178
 - [ ] **Christopher O'Neill** (1974–? ; O'Neill · Époux de la princesse Madeleine) `1d20c9ed` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Christopher_O’Neill-5.jpg](https://commons.wikimedia.org/wiki/File:Christopher_O%E2%80%99Neill-5.jpg) · Q2753075 · v178
@@ -458,13 +541,17 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Clémentine de Belgique** (1872–1955 ; Saxe-Cobourg (Belgique) · Princesse Napoléon) `fd5a4906` — image (peinture, miniature ou photo) · PD · [Clementina_da_Bélgica,_Princesa_Napoleão.jpg](https://commons.wikimedia.org/wiki/File:Clementina_da_B%C3%A9lgica%2C_Princesa_Napole%C3%A3o.jpg) · Q261129 · v178
 - [ ] **Cléopâtre II** (-185–-116 ; Ptolémées · Reine, sœur et épouse de Ptolémée VI puis de Ptolémée VIII) `e0ab3c72` — image (peinture, miniature ou photo) · Public domain · [Egyptian_-_Intaglio_Portrait_of_Cleopatra_II_-_Walters_421319.jpg](https://commons.wikimedia.org/wiki/File:Egyptian_-_Intaglio_Portrait_of_Cleopatra_II_-_Walters_421319.jpg) · Q40247 · v182
 - [ ] **Cléopâtre III** (-160–-101 ; Ptolémées · Reine, fille de Ptolémée VI, épouse de Ptolémée VIII) `60ef275f` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Cleopatra-III-at-Kom-Ombo.jpg](https://commons.wikimedia.org/wiki/File:Cleopatra-III-at-Kom-Ombo.jpg) · Q40003 · v182
+- [ ] **Cléopâtre Séléné II** (-40–-5 ; Ptolémées · Fille de Cléopâtre VII et d'Antoine, reine de Maurétanie) `c114f332` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Cleopatra_Selene_II.jpg](https://commons.wikimedia.org/wiki/File:Cleopatra_Selene_II.jpg) · Q40058 · v183
+- [ ] **Cléopâtre VII** (-69–-30 ; Ptolémées · Dernière reine d'Égypte (-51 à -30)) `c0fcc188` — image (peinture, miniature ou photo) · Public domain · [Kleopatra-VII.-Altes-Museum-Berlin1.jpg](https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg) · Q635 · v183
 - [ ] **Clotilde de France** (1759–1802 ; Bourbon · Reine de Sardaigne) `b979fd63` — image (peinture, miniature ou photo) · PD · [Ducreux_-_Marie_Clotilde_of_France_-_Versailles_MV_3902.png](https://commons.wikimedia.org/wiki/File:Ducreux_-_Marie_Clotilde_of_France_-_Versailles_MV_3902.png) · Q668220 · v178
+- [ ] **Commode** (?–192 ; Nerva-Antonins · Empereur romain (177-192)) `f3237645` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Commodo_vestito_da_Ercole_ai_Musei_Capitolini.jpg](https://commons.wikimedia.org/wiki/File:Commodo_vestito_da_Ercole_ai_Musei_Capitolini.jpg) · Q1434 · v183
 - [ ] **Conrad Ier de Mazovie** (1188–1247 ; Piast · Duc de Mazovie, haut-duc de Pologne (1229-1232, 1241-1243)) `cb3e65af` — image (peinture, miniature ou photo) · Public domain · [Konrad_I_mazowiecki_(275073).jpg](https://commons.wikimedia.org/wiki/File:Konrad_I_mazowiecki_%28275073%29.jpg) · Q53460 · v182
 - [ ] **Conrad II de Souabe** (1172–1196 ; Hohenstaufen · Duc de Souabe et de Rothenburg) `e502bf27` — image (peinture, miniature ou photo) · Public domain · [Vad-0321_052_Konrad_von_Schwaben.jpg](https://commons.wikimedia.org/wiki/File:Vad-0321_052_Konrad_von_Schwaben.jpg) · Q664749 · v182
 - [ ] **Conradin** (1252–1268 ; Hohenstaufen · Duc de Souabe, roi de Jérusalem et de Sicile (dernier Hohenstaufen)) `92dbade5` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Konradin_(Cropped).jpg](https://commons.wikimedia.org/wiki/File:Konradin_%28Cropped%29.jpg) · Q158246 · v178
 - [ ] **Constance Chlore** (?–306 ; Constantiniens · Empereur romain (père de Constantin Ier)) `4f5a353b` — image (peinture, miniature ou photo) · CC BY 3.0 · [Const.chlorus01_pushkin.jpg](https://commons.wikimedia.org/wiki/File:Const.chlorus01_pushkin.jpg) · Q131195 · v178
 - [ ] **Constance d'Aragon** (1179–1222 ; Maison de Barcelone · Reine de Hongrie, impératrice du Saint-Empire) `c71cce09` — image (peinture, miniature ou photo) · Public domain · [KonstancieAragonska_Uhry.jpg](https://commons.wikimedia.org/wiki/File:KonstancieAragonska_Uhry.jpg) · Q234253 · v182
 - [ ] **Constance de Bretagne** (1161–1201 ; Bretagne · Duchesse de Bretagne) `37b2cdf2` — image (peinture, miniature ou photo) · PD · [Portrait_of_Mrs_Siddons_as_Constance_in_King_John_(4673471).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Mrs_Siddons_as_Constance_in_King_John_%284673471%29.jpg) · Q234317 · v178
+- [ ] **Constance de Hongrie** (1180–1240 ; Árpád · Reine de Bohême) `75981043` — image (peinture, miniature ou photo) · CC0 · [Konstancie_Uherska_Porta_Coeli.jpg](https://commons.wikimedia.org/wiki/File:Konstancie_Uherska_Porta_Coeli.jpg) · Q240860 · v183
 - [ ] **Constance II** (?–361 ; Constantiniens · Empereur romain) `7f0c1f74` — sculpture · CC BY 2.0 · [Statua_di_Costanzo_II_-_San_Giovanni_in_Laterano.jpg](https://commons.wikimedia.org/wiki/File:Statua_di_Costanzo_II_-_San_Giovanni_in_Laterano.jpg) · Q46418 · v179
 - [ ] **Constant** (?–350 ; Constantiniens · Empereur romain d'Occident) `1418d70f` — image (peinture, miniature ou photo) · Public domain · [Emperor_Constans_Louvre_Ma1021.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Constans_Louvre_Ma1021.jpg) · Q185538 · v181
 - [ ] **Constantijn des Pays-Bas** (1969–? ; Orange-Nassau · Prince des Pays-Bas) `61cc619d` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Prince_Constantijn_2013_cropped.jpg](https://commons.wikimedia.org/wiki/File:Prince_Constantijn_2013_cropped.jpg) · Q355254 · v178
@@ -480,11 +567,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Cosimo l'Ancien** (1389–1464 ; Médicis · Maître de Florence (1434-1464)) `0daae3a4` — image (peinture, miniature ou photo) · Public domain · [Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg) · Q48544 · v181
 - [ ] **Cosme Ier** (1519–1574 ; Médicis · Duc de Florence, premier grand-duc de Toscane) `38414dbd` — image (peinture, miniature ou photo) · PD · [Agnolo_Bronzino_-_Cosimo_I_de'_Medici_in_armour_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg) · Q48547 · v178
 - [ ] **Cosme II** (1590–1621 ; Médicis · Grand-duc de Toscane) `507c3d51` — image (peinture, miniature ou photo) · Public domain · [Cristofano_Allori_-_Cosimo_II_(1608-1618).jpg](https://commons.wikimedia.org/wiki/File:Cristofano_Allori_-_Cosimo_II_%281608-1618%29.jpg) · Q312297 · v181
+- [ ] **Cosme III** (1642–1723 ; Médicis · Grand-duc de Toscane) `29b7c014` — image (peinture, miniature ou photo) · Public domain · [Gabbiani,_Giovanni_Gaetano_(attr.)_-_Official_portrait_of_Cosimo_III_de'_Medici_as_Grand_Duke_of_Tuscany.jpg](https://commons.wikimedia.org/wiki/File:Gabbiani%2C_Giovanni_Gaetano_%28attr.%29_-_Official_portrait_of_Cosimo_III_de%27_Medici_as_Grand_Duke_of_Tuscany.jpg) · Q47292 · v183
+- [ ] **Cuitlahuac** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1520)) `84018d73` — image (peinture, miniature ou photo) · Public domain · [Cuitlahuac2.jpg](https://commons.wikimedia.org/wiki/File:Cuitlahuac2.jpg) · Q315628 · v183
+- [ ] **Cunedda** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 450-460)) `8c24ea19` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Crop_Cunedda_from_File_History_of_the_Kings.jpg](https://commons.wikimedia.org/wiki/File:Crop_Cunedda_from_File_History_of_the_Kings.jpg) · Q2487300 · v183
 - [ ] **Cynan Dindaethwy** (?–816 ; Rois de Gwynedd · Roi de Gwynedd (vers 798-816)) `3c2df99a` — image (peinture, miniature ou photo) · Public domain · [Cynandindaethwy_historieofcambria.png](https://commons.wikimedia.org/wiki/File:Cynandindaethwy_historieofcambria.png) · Q2670643 · v179
 - [ ] **Cyprian Bhekuzulu** (1924–1968 ; Rois zoulous · Roi des Zoulous (1948-1968)) `16795fc1` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Cyprian_Bhekuzulu_kaSolomon.jpg](https://commons.wikimedia.org/wiki/File:Cyprian_Bhekuzulu_kaSolomon.jpg) · Q887978 · v178
 - [ ] **Cyrille de Bulgarie** (1895–1945 ; Saxe-Cobourg-Gotha (Koháry) · Prince de Preslav, régent (1943-1944)) `30594506` — image (peinture, miniature ou photo) · PD · [BASA-3K-15-273-9-Prince_Kyril_of_Bulgaria.jpeg](https://commons.wikimedia.org/wiki/File:BASA-3K-15-273-9-Prince_Kyril_of_Bulgaria.jpeg) · Q134123 · v178
 - [ ] **Daeng Ibrahim** (1810–1862 ; Sultans de Johor · Temenggong de Johor (1841-1862)) `4d3358f5` — image (peinture, miniature ou photo) · Public domain · [Temenggong_Daeng_Ibrahim.jpg](https://commons.wikimedia.org/wiki/File:Temenggong_Daeng_Ibrahim.jpg) · Q20448002 · v181
 - [ ] **Dafydd ab Owain Gwynedd** (?–1203 ; Rois de Gwynedd · Roi de Gwynedd (1170-1195)) `1da03e61` — image (peinture, miniature ou photo) · PD · [DafyddabOwainGwynedd_HistorieofCambria.png](https://commons.wikimedia.org/wiki/File:DafyddabOwainGwynedd_HistorieofCambria.png) · Q654278 · v178
+- [ ] **Dafydd ap Gruffydd** (?–1283 ; Rois de Gwynedd · Roi de Gwynedd (1282-1283)) `113f0ab3` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Bedd_y_Dywysoges_Elizabeth_Ferrers,_gwraig_Dafydd_ap_Gruffudd_03.jpg](https://commons.wikimedia.org/wiki/File:Bedd_y_Dywysoges_Elizabeth_Ferrers%2C_gwraig_Dafydd_ap_Gruffudd_03.jpg) · Q592561 · v183
 - [ ] **Dafydd ap Llywelyn** (?–1246 ; Rois de Gwynedd · Roi de Gwynedd (1240-1246)) `413081c2` — image (peinture, miniature ou photo) · PD · [Llywelyn_the_Great_(Dafydd).JPG](https://commons.wikimedia.org/wiki/File:Llywelyn_the_Great_%28Dafydd%29.JPG) · Q1157156 · v178
 - [ ] **Dagmar de Bohême (Marguerite)** (1186–1212 ; Přemyslides · Reine de Danemark) `20d20795` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Sct_Bendt-Dagmarmindetavle.jpg](https://commons.wikimedia.org/wiki/File:Sct_Bendt-Dagmarmindetavle.jpg) · Q263412 · v181
 - [ ] **Dagmar de Danemark (1890-1961)** (1890–1961 ; Glücksbourg · Princesse de Danemark) `c8128982` — image (peinture, miniature ou photo) · Public domain · [1910_Princess_Dagmar_of_Denmark_(1890-1961).jpg](https://commons.wikimedia.org/wiki/File:1910_Princess_Dagmar_of_Denmark_%281890-1961%29.jpg) · Q972656 · v182
@@ -499,9 +590,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Darinka Kvekić** (1838–1892 ; Kvekić (Trieste) · Princesse du Monténégro) `ba85731a` — image (peinture, miniature ou photo) · PD · [Darinka_Petrovic.jpg](https://commons.wikimedia.org/wiki/File:Darinka_Petrovic.jpg) · Q2590896 · v178
 - [ ] **Darius Ier** (-550–-486 ; Achéménides · Roi des rois (-522 à -486)) `6ce6af20` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Darius_the_great._jpg.jpg](https://commons.wikimedia.org/wiki/File:Darius_the_great._jpg.jpg) · Q44387 · v178
 - [ ] **Darius II** (?–-404 ; Achéménides · Roi des rois (-423 à -404)) `2911a01a` — image (peinture, miniature ou photo) · CC BY 4.0 · [Darius_II_(reduced_shadow).jpg](https://commons.wikimedia.org/wiki/File:Darius_II_%28reduced_shadow%29.jpg) · Q202236 · v178
+- [ ] **Darius III** (-380–-330 ; Achéménides · Dernier roi des rois (-336 à -330), vaincu par Alexandre) `35ca6a39` — image (peinture, miniature ou photo) · Public domain · [Darius_III_of_Persia.jpg](https://commons.wikimedia.org/wiki/File:Darius_III_of_Persia.jpg) · Q102865 · v183
 - [ ] **David IV le Bâtisseur** (1073–1125 ; Bagrationi · Roi de Géorgie (1089-1125)) `57c6d986` — image (peinture, miniature ou photo) · Public domain · [David_IV,_detail_from_icon,_St._Catherine_Monastery.jpg](https://commons.wikimedia.org/wiki/File:David_IV%2C_detail_from_icon%2C_St._Catherine_Monastery.jpg) · Q36760 · v181
 - [ ] **David VII Oulou** (1215–1270 ; Bagrationi · Roi de Géorgie (1247-1270)) `eb834158` — image (peinture, miniature ou photo) · Public domain · [King_David_VII_Ulugh.jpg](https://commons.wikimedia.org/wiki/File:King_David_VII_Ulugh.jpg) · Q887093 · v182
 - [ ] **Delphine de Saxe-Cobourg** (1968–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `88753087` — image (peinture, miniature ou photo) · CC0 · [Delphine_van_Saksen-Coburg_(2024).png](https://commons.wikimedia.org/wiki/File:Delphine_van_Saksen-Coburg_%282024%29.png) · Q432537 · v181
+- [ ] **Démétrios Ier Sôter** (sans année ; Séleucides · Roi séleucide (162-150 av. J.-C.)) `b920e777` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Demetrius_I.png](https://commons.wikimedia.org/wiki/File:Demetrius_I.png) · Q296304 · v183
+- [ ] **Démétrios II Nicator** (sans année ; Séleucides · Roi séleucide (145-138 puis 129-125 av. J.-C.)) `84d8fe06` — image (peinture, miniature ou photo) · Public domain · [DemetriusII.jpg](https://commons.wikimedia.org/wiki/File:DemetriusII.jpg) · Q309719 · v183
 - [ ] **Denis le Laboureur** (1261–1325 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1279-1325)) `ddbc82a2` — image (peinture, miniature ou photo) · Public domain · [D._Dinis_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:D._Dinis_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) · Q212890 · v181
 - [ ] **Désirée Clary** (1777–1860 ; Clary · Reine de Suède et de Norvège) `40288793` — image (peinture, miniature ou photo) · PD · [Désirée_Clary1807-Robert_Lefèvre.jpg](https://commons.wikimedia.org/wiki/File:D%C3%A9sir%C3%A9e_Clary1807-Robert_Lef%C3%A8vre.jpg) · Q211749 · v178
 - [ ] **Devorguilla de Galloway** (1210–1290 ; Galloway · Dame de Galloway, mère de Jean Balliol) `5a61115e` — image (peinture, miniature ou photo) · PD · [Dervorguilla_of_Galloway_(d.1290),_Lady_of_Balliol.jpg](https://commons.wikimedia.org/wiki/File:Dervorguilla_of_Galloway_%28d.1290%29%2C_Lady_of_Balliol.jpg) · Q2004866 · v178
@@ -535,20 +629,23 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Édouard de Westminster** (1453–1471 ; Angleterre · Prince de Galles, fils de Henri VI) `0cca05f0` — image (peinture, miniature ou photo) · PD · [Edward_of_Westminster,_Prince_of_Wales_by_Silvester_Harding.jpg](https://commons.wikimedia.org/wiki/File:Edward_of_Westminster%2C_Prince_of_Wales_by_Silvester_Harding.jpg) · Q313262 · v178
 - [ ] **Édouard Ier Farnèse** (1612–1646 ; Farnèse · Duc de Parme) `d00f5289` — image (peinture, miniature ou photo) · PD · [Odoardo_Farnese_(crop).jpg](https://commons.wikimedia.org/wiki/File:Odoardo_Farnese_%28crop%29.jpg) · Q506507 · v178
 - [ ] **Édouard II Farnèse** (1666–1693 ; Farnèse · Prince héréditaire de Parme) `6360dcd6` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Edouard-II-Farnese-pere-dElisabeth.jpg](https://commons.wikimedia.org/wiki/File:Edouard-II-Farnese-pere-dElisabeth.jpg) · Q964936 · v182
+- [ ] **Élagabal** (203–222 ; Sévères · Empereur romain (218-222)) `c5aef3a6` — sculpture · CC BY-SA 4.0 · [Bust_of_Elagabalus_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016_(2).jpg](https://commons.wikimedia.org/wiki/File:Bust_of_Elagabalus_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016_%282%29.jpg) · Q1762 · v183
 - [ ] **Éléonore d'Aragon (Naples)** (1450–1493 ; Aragon-Naples · Duchesse de Ferrare) `a810968f` — image (peinture, miniature ou photo) · PD · [EleonoraCornazzano.png](https://commons.wikimedia.org/wiki/File:EleonoraCornazzano.png) · Q671407 · v178
 - [ ] **Éléonore d'Autriche** (1534–1594 ; Habsbourg · Duchesse de Mantoue) `098f6f03` — image (peinture, miniature ou photo) · PD · [Anonym_Erzherzogin_Eleonore.jpg](https://commons.wikimedia.org/wiki/File:Anonym_Erzherzogin_Eleonore.jpg) · Q269302 · v178
 - [ ] **Éléonore de Médicis** (1567–1611 ; Médicis · Duchesse de Mantoue) `376de58a` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Duchess_Eleonora_de'_Medici.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Duchess_Eleonora_de%27_Medici.jpg) · Q1991420 · v182
 - [ ] **Éléonore de Sicile** (1325–1375 ; Maison de Barcelone · Reine d'Aragon) `a3f7becc` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Eleanor_of_Sicily_(crop)_-_Monastery_of_Poblet_-_Catalonia_2014.JPG](https://commons.wikimedia.org/wiki/File:Eleanor_of_Sicily_%28crop%29_-_Monastery_of_Poblet_-_Catalonia_2014.JPG) · Q241635 · v178
 - [ ] **Éléonore de Tolède** (1522–1562 ; Tolède · Duchesse de Florence) `8974197c` — image (peinture, miniature ou photo) · PD · [Bronzino,_Agnolo_-_Eleonora_of_Toledo_-_National_Gallery_in_Prague.jpg](https://commons.wikimedia.org/wiki/File:Bronzino%2C_Agnolo_-_Eleonora_of_Toledo_-_National_Gallery_in_Prague.jpg) · Q237717 · v178
 - [ ] **Éléonore Reuss de Köstritz** (1860–1917 ; Reuss · Tsarine de Bulgarie) `ae405441` — image (peinture, miniature ou photo) · PD · [Елеонора_Българска.jpg](https://commons.wikimedia.org/wiki/File:%D0%95%D0%BB%D0%B5%D0%BE%D0%BD%D0%BE%D1%80%D0%B0_%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B0.jpg) · Q239948 · v178
+- [ ] **Éléonore-Dorothée d'Anhalt-Dessau** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `443aed46` — image (peinture, miniature ou photo) · Public domain · [Eleonora_Dorothea_of_Anhalt-Dessau_duchess_of_Saxe-Weimar1.JPG](https://commons.wikimedia.org/wiki/File:Eleonora_Dorothea_of_Anhalt-Dessau_duchess_of_Saxe-Weimar1.JPG) · Q456864 · v183
 - [ ] **Élie de Bourbon-Parme** (1880–1959 ; Bourbon-Parme · Duc de Parme (titulaire)) `2781a0f2` — image (peinture, miniature ou photo) · Public domain · [ELIAS_OF_BORBON,_DUKE_OF_PARMA.jpg](https://commons.wikimedia.org/wiki/File:ELIAS_OF_BORBON%2C_DUKE_OF_PARMA.jpg) · Q526028 · v181
 - [ ] **Élisa Bonaparte** (1777–1820 ; Bonaparte · Grande-duchesse de Toscane) `471645f5` — image (peinture, miniature ou photo) · Public domain · [Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg](https://commons.wikimedia.org/wiki/File:Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg) · Q151083 · v181
 - [ ] **Élisabeth Alexeïevna (Louise de Bade)** (1779–1826 ; Zähringen (Bade) · Impératrice de Russie) `80cdd307` — image (peinture, miniature ou photo) · PD · [Elizaveta_Alekseevna,_by_Jean-Laurent_Mosnier.jpg](https://commons.wikimedia.org/wiki/File:Elizaveta_Alekseevna%2C_by_Jean-Laurent_Mosnier.jpg) · Q168664 · v178
-- [ ] **Élisabeth de Bavière** (1443–1484 ; Wittelsbach · Électrice de Saxe) `d6d007e4` — image (peinture, miniature ou photo) · PD · [ElisabethBayxSachsen.jpg](https://commons.wikimedia.org/wiki/File:ElisabethBayxSachsen.jpg) · Q68285 · v178
 - [ ] **Élisabeth de Bavière** (1227–1273 ; Wittelsbach · Reine de Germanie) `1f955b05` — image (peinture, miniature ou photo) · PD · [Elisabeth_von_Bayern_(1227–1273).jpg](https://commons.wikimedia.org/wiki/File:Elisabeth_von_Bayern_%281227%E2%80%931273%29.jpg) · Q261237 · v178
+- [ ] **Élisabeth de Bavière** (1443–1484 ; Wittelsbach · Électrice de Saxe) `d6d007e4` — image (peinture, miniature ou photo) · PD · [ElisabethBayxSachsen.jpg](https://commons.wikimedia.org/wiki/File:ElisabethBayxSachsen.jpg) · Q68285 · v178
 - [ ] **Élisabeth de Bohême** (1292–1330 ; Přemyslides / Luxembourg · Reine de Bohême, comtesse de Luxembourg) `760da691` — image (peinture, miniature ou photo) · Public domain · [Elisabeth_of_Bohemia.png](https://commons.wikimedia.org/wiki/File:Elisabeth_of_Bohemia.png) · Q254322 · v179
 - [ ] **Élisabeth de Bohême** (1292–1330 ; Maison de Přemysl (par alliance : Luxembourg) · Reine de Bohême) `483b6a2c` — image (peinture, miniature ou photo) · Public domain · [Elisabeth_of_Bohemia.png](https://commons.wikimedia.org/wiki/File:Elisabeth_of_Bohemia.png) · Q254322 · v182
 - [ ] **Élisabeth de Bosnie** (1340–1387 ; Kotromanić · Reine de Hongrie et de Pologne) `7174394a` — image (peinture, miniature ou photo) · Public domain · [Elizabeth_of_Bosnia_1383.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_of_Bosnia_1383.jpg) · Q231166 · v182
+- [ ] **Élisabeth de Brandebourg (duchesse de Calenberg)** (sans année ; Hohenzollern · Duchesse de Brunswick-Calenberg-Göttingen) `41d8c65f` — image (peinture, miniature ou photo) · Public domain · [Elisabeth_von_Brandenburg_1510-1558.jpg](https://commons.wikimedia.org/wiki/File:Elisabeth_von_Brandenburg_1510-1558.jpg) · Q542899 · v183
 - [ ] **Élisabeth de France** (1602–1644 ; Bourbon · Reine d'Espagne) `99767669` — image (peinture, miniature ou photo) · PD · [Peter_Paul_Rubens_186.jpg](https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_186.jpg) · Q274732 · v178
 - [ ] **Élisabeth de France (Madame Élisabeth)** (1764–1794 ; Bourbon · Sœur de Louis XVI) `fc492c59` — image (peinture, miniature ou photo) · PD · [Vigée_Le_Brun_-_Élisabeth_of_France,_Versailles.jpg](https://commons.wikimedia.org/wiki/File:Vig%C3%A9e_Le_Brun_-_%C3%89lisabeth_of_France%2C_Versailles.jpg) · Q274709 · v178
 - [ ] **Élisabeth de Görlitz** (1390–1451 ; Luxembourg · Duchesse de Luxembourg) `d9c323b1` — image (peinture, miniature ou photo) · PD · [Elisabeth_von_Görlitz.png](https://commons.wikimedia.org/wiki/File:Elisabeth_von_G%C3%B6rlitz.png) · Q266265 · v178
@@ -566,6 +663,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Élisabeth Ire** (1709–1762 ; Romanov · Impératrice de Russie (1741-1762)) `cc0ab643` — image (peinture, miniature ou photo) · PD · [Elizabeth_of_Russia_by_V.Eriksen.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_of_Russia_by_V.Eriksen.jpg) · Q130752 · v178
 - [ ] **Élisabeth la Coumane** (1244–1290 ; Coumans · Reine de Hongrie) `7e28df95` — image (peinture, miniature ou photo) · Public domain · [AlzbetaKumanska_kralovna.jpg](https://commons.wikimedia.org/wiki/File:AlzbetaKumanska_kralovna.jpg) · Q265467 · v182
 - [ ] **Élisabeth Mikhaïlovna de Russie** (1826–1845 ; Romanov · Duchesse de Nassau (1844-1845)) `6bd40d83` — image (peinture, miniature ou photo) · PD · [Elizabeth_Mikhailovna_by_Hau.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_Mikhailovna_by_Hau.jpg) · Q260550 · v178
+- [ ] **Élisabeth von Gutmann** (sans année ; Gutmann (Autriche) · Princesse de Liechtenstein) `f34fc30f` — image (peinture, miniature ou photo) · Public domain · [Elsa,_Princess_of_Liechtenstein_postcard_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Elsa%2C_Princess_of_Liechtenstein_postcard_%28cropped%29.jpg) · Q449185 · v183
 - [ ] **Élisabeth-Amélie d'Autriche** (1878–1960 ; Habsbourg-Lorraine (archiduchesse) · Princesse de Liechtenstein) `a06a73b7` — image (peinture, miniature ou photo) · Public domain · [Archduchess_Elisabeth_Amalie_of_Austria,_Princess_of_Liechtenstein.JPG](https://commons.wikimedia.org/wiki/File:Archduchess_Elisabeth_Amalie_of_Austria%2C_Princess_of_Liechtenstein.JPG) · Q254613 · v181
 - [ ] **Élisabeth-Auguste de Sulzbach** (1721–1794 ; Wittelsbach (Sulzbach) · Électrice palatine et de Bavière) `97f11595` — image (peinture, miniature ou photo) · Public domain · [Kurfüstin_Elisabeth_Auguste_am_Spinett.jpg](https://commons.wikimedia.org/wiki/File:Kurf%C3%BCstin_Elisabeth_Auguste_am_Spinett.jpg) · Q272476 · v181
 - [ ] **Élisabeth-Auguste-Sophie de Neubourg** (1693–1728 ; Wittelsbach (Neubourg) · Princesse héritière de Sulzbach) `78cd4f03` — image (peinture, miniature ou photo) · Public domain · [Pierre_Goudreaux_-_Elisabeth_Auguste_Sofie_of_Neuburg.png](https://commons.wikimedia.org/wiki/File:Pierre_Goudreaux_-_Elisabeth_Auguste_Sofie_of_Neuburg.png) · Q65713 · v182
@@ -581,6 +679,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Erdmann-Auguste de Brandebourg-Bayreuth** (1615–1651 ; Hohenzollern (Brandebourg-Bayreuth) · Prince héritier de Brandebourg-Bayreuth) `12e311de` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Berlin_Glam_on_Tour_Jagdschloss_Grunewald_2018_209_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Berlin_Glam_on_Tour_Jagdschloss_Grunewald_2018_209_%28cropped%29.jpg) · Q329229 · v178
 - [ ] **Erdmuthe-Sophie de Saxe** (?–1670 ; Wettin · Margravine de Brandebourg-Bayreuth, première épouse de Christian-Ernst) `ebaf39fe` — image (peinture, miniature ou photo) · PD · [1644_Erdmute.jpg](https://commons.wikimedia.org/wiki/File:1644_Erdmute.jpg) · Q1349370 · v178
 - [ ] **Éric à la Hache sanglante** (?–954 ; Norvège · Roi de Norvège) `a4488982` — pièce/sceau · CC BY 2.0 · [Eric_Bloodaxe_silver_penny;_struck_952-954_AD_(obverse).jpg](https://commons.wikimedia.org/wiki/File:Eric_Bloodaxe_silver_penny%3B_struck_952-954_AD_%28obverse%29.jpg) · Q213791 · v179
+- [ ] **Éric Birgersson** (1250–? ; Folkung · Fils de Birger Jarl) `bd0ee1fc` — sculpture · Public domain · [Eric_of_Sweden_(1251)_effigy_2009.jpg](https://commons.wikimedia.org/wiki/File:Eric_of_Sweden_%281251%29_effigy_2009.jpg) · Q3486875 · v183
 - [ ] **Éric de Poméranie** (1382–1459 ; Poméranie · Roi de Danemark, de Norvège et de Suède) `cc31b7ba` — image (peinture, miniature ou photo) · CC BY 2.5 pl · [Eryk_I_Pomorski_Darłowo.jpg](https://commons.wikimedia.org/wiki/File:Eryk_I_Pomorski_Dar%C5%82owo.jpg) · Q161958 · v182
 - [ ] **Éric Ier de Brunswick-Calenberg** (1470–1540 ; Welf (Brunswick-Calenberg) · Duc de Brunswick-Calenberg-Göttingen) `776d0598` — image (peinture, miniature ou photo) · PD · [Erich_Elisabeth.jpg](https://commons.wikimedia.org/wiki/File:Erich_Elisabeth.jpg) · Q66274 · v178
 - [ ] **Éric Ier Ejegod** (1056–1103 ; Estridsen · Roi de Danemark) `3e9aa62e` — image (peinture, miniature ou photo) · Public domain · [Erik_1._Ejegod.jpg](https://commons.wikimedia.org/wiki/File:Erik_1._Ejegod.jpg) · Q318478 · v182
@@ -626,10 +725,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Farouk Ier** (1920–1965 ; Dynastie de Méhémet-Ali · Roi d'Égypte (1936-1952), déposé) `706b8da7` — image (peinture, miniature ou photo) · PD · [Farouk-King-.jpg](https://commons.wikimedia.org/wiki/File:Farouk-King-.jpg) · Q213001 · v178
 - [ ] **Fath Ali Shah** (1772–1834 ; Qajars · Shah (1797-1834)) `233f297d` — image (peinture, miniature ou photo) · PD · [Portrait_of_Fath_Ali_Shah_Standing.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Fath_Ali_Shah_Standing.jpg) · Q175299 · v178
 - [ ] **Fawzia d'Égypte** (1921–2013 ; Pahlavi · Première épouse du shah, princesse d'Égypte) `155cbcc0` — image (peinture, miniature ou photo) · Public domain · [Princess_Fawzia_Fuad_of_Egypt_by_Armand.jpg](https://commons.wikimedia.org/wiki/File:Princess_Fawzia_Fuad_of_Egypt_by_Armand.jpg) · Q238539 · v181
+- [ ] **Fayçal ben Abdelaziz** (1906–1975 ; Al Saoud · Roi d'Arabie saoudite (1964-1975)) `8ba9ea6a` — image (peinture, miniature ou photo) · Public domain · [King_Faisal_bin_Abdulaziz.jpg](https://commons.wikimedia.org/wiki/File:King_Faisal_bin_Abdulaziz.jpg) · Q217167 · v183
 - [ ] **Fayçal Ier d'Irak** (1885–1933 ; Hachémites (Irak) · Roi de Syrie (1920) puis d'Irak (1921-1933)) `0bfd44a4` — image (peinture, miniature ou photo) · PD · [Faisal_I,_King_of_Syria_and_King_of_Iraq.jpg](https://commons.wikimedia.org/wiki/File:Faisal_I%2C_King_of_Syria_and_King_of_Iraq.jpg) · Q212486 · v178
 - [ ] **Fayçal II d'Irak** (1935–1958 ; Hachémites (Irak) · Dernier roi d'Irak (1939-1958)) `dd43ff09` — image (peinture, miniature ou photo) · PD · [Faisal_II_of_Iraq,_1950s.jpg](https://commons.wikimedia.org/wiki/File:Faisal_II_of_Iraq%2C_1950s.jpg) · Q149724 · v178
 - [ ] **Félix Baciocchi** (1762–1841 ; Baciocchi · Prince de Lucques, époux d'Élisa) `c27cff0f` — image (peinture, miniature ou photo) · PD · [Felice_Baciocchi_by_Marie-Guillemine_Benoist.jpg](https://commons.wikimedia.org/wiki/File:Felice_Baciocchi_by_Marie-Guillemine_Benoist.jpg) · Q675151 · v178
 - [ ] **Félix de Luxembourg** (1984–? ; Nassau-Weilburg · Prince(sse) de Luxembourg) `6b272392` — image (peinture, miniature ou photo) · PD · [Prince_Félix_of_Luxembourg.jpg](https://commons.wikimedia.org/wiki/File:Prince_F%C3%A9lix_of_Luxembourg.jpg) · Q316797 · v178
+- [ ] **Féodora de Saxe-Meiningen** (sans année ; Wettin (Saxe-Meiningen) · Grande-duchesse de Saxe-Weimar-Eisenach (1910-1918)) `654380a2` — image (peinture, miniature ou photo) · Public domain · [Feodora_of_Saxe-Meiningen,_grand_duchess_of_Saxe-Weimar-Eisenach.jpg](https://commons.wikimedia.org/wiki/File:Feodora_of_Saxe-Meiningen%2C_grand_duchess_of_Saxe-Weimar-Eisenach.jpg) · Q66639 · v183
 - [ ] **Ferdinand d'Autriche (cardinal-infant)** (1609–1641 ; Maison de Habsbourg · Gouverneur des Pays-Bas espagnols) `db1864d1` — image (peinture, miniature ou photo) · PD · [Anton_van_Dyck_-_The_Cardinal-Infante_Fernando_de_Austria.jpg](https://commons.wikimedia.org/wiki/File:Anton_van_Dyck_-_The_Cardinal-Infante_Fernando_de_Austria.jpg) · Q559041 · v178
 - [ ] **Ferdinand de Médicis, grand-prince** (1663–1713 ; Médicis · Héritier non couronné de Toscane) `78598cea` — image (peinture, miniature ou photo) · Public domain · [Portrait-Of-Ferdinand-II-De-Medici.jpg](https://commons.wikimedia.org/wiki/File:Portrait-Of-Ferdinand-II-De-Medici.jpg) · Q465178 · v181
 - [ ] **Ferdinand de Savoie, duc de Gênes** (1822–1855 ; Maison de Savoie · Duc de Gênes) `b81f7ff8` — image (peinture, miniature ou photo) · Public domain · [1st_Duke_of_Genoa.jpg](https://commons.wikimedia.org/wiki/File:1st_Duke_of_Genoa.jpg) · Q459441 · v181
@@ -647,6 +748,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ferdinand-Albert II de Brunswick-Wolfenbüttel** (1680–1735 ; Welf (Brunswick-Wolfenbüttel) · Duc de Brunswick-Wolfenbüttel) `77d734e9` — image (peinture, miniature ou photo) · PD · [Ferdinand_Albrecht_II_Braunschweig.jpg](https://commons.wikimedia.org/wiki/File:Ferdinand_Albrecht_II_Braunschweig.jpg) · Q551123 · v178
 - [ ] **Ferdinand-Philippe, duc d'Orléans** (1810–1842 ; Orléans · Prince royal, fils aîné de Louis-Philippe) `9558effd` — image (peinture, miniature ou photo) · PD · [75_-_Musée_du_Louvre_-_Ferdinand-Philippe_d'Orléans_par_Ingres_-_RF_2005-13.jpg](https://commons.wikimedia.org/wiki/File:75_-_Mus%C3%A9e_du_Louvre_-_Ferdinand-Philippe_d%27Orl%C3%A9ans_par_Ingres_-_RF_2005-13.jpg) · Q458688 · v178
 - [ ] **Ferrante Ier de Naples** (1423–1494 ; Aragon-Naples · Roi de Naples (1458-1494), fils naturel d'Alphonse V) `d6eb4cf6` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ferdinando_I_Napoli.JPG](https://commons.wikimedia.org/wiki/File:Ferdinando_I_Napoli.JPG) · Q437838 · v182
+- [ ] **Fiodor III** (1661–1682 ; Romanov · Tsar de Russie (1676-1682)) `d1c3f032` — image (peinture, miniature ou photo) · Public domain · [Feodor_III_of_Russia.jpg](https://commons.wikimedia.org/wiki/File:Feodor_III_of_Russia.jpg) · Q184868 · v183
 - [ ] **Firuz Ier (Rukn al-Din)** (1211–1236 ; Sultanat de Delhi · Sultan de Delhi (1236)) `3a91264a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Rukn_al-Din_Firoz_(3).jpg](https://commons.wikimedia.org/wiki/File:Rukn_al-Din_Firoz_%283%29.jpg) · Q2360374 · v181
 - [ ] **Firuz II (Jalal al-Din Khalji)** (1220–1296 ; Sultanat de Delhi · Sultan de Delhi (1290-1296), dynastie Khalji) `0d8e93c1` — image (peinture, miniature ou photo) · Public domain · [Imaginary_portrait_of_Sultan_Firuz_Khalji.jpg](https://commons.wikimedia.org/wiki/File:Imaginary_portrait_of_Sultan_Firuz_Khalji.jpg) · Q2691885 · v181
 - [ ] **Firuz III (Firuz Shah Tughluq)** (1309–1388 ; Sultanat de Delhi · Sultan de Delhi (1351-1388)) `f11c5885` — image (peinture, miniature ou photo) · Public domain · [Firoz_Shah_Taghlak.jpg](https://commons.wikimedia.org/wiki/File:Firoz_Shah_Taghlak.jpg) · Q455442 · v181
@@ -672,7 +774,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **François-Joseph Ier** (1830–1916 ; Habsbourg-Lorraine · Empereur d'Autriche (1848-1916), roi de Hongrie) `c8a5d1e0` — image (peinture, miniature ou photo) · PD · [Franz_Joseph_I_of_Austria.1910_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Franz_Joseph_I_of_Austria.1910_%28cropped%29.jpg) · Q51056 · v178
 - [ ] **François-Joseph Ier de Liechtenstein** (1726–1781 ; Liechtenstein · Prince de Liechtenstein (1772-1781)) `7b497b37` — image (peinture, miniature ou photo) · PD · [Franz_Josef_I_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Franz_Josef_I_Liechtenstein.jpg) · Q452240 · v178
 - [ ] **François, prince de Joinville** (1818–1900 ; Orléans · Amiral, fils de Louis-Philippe) `ab88b140` — image (peinture, miniature ou photo) · PD · [1843_portrait_of_Prince_Francois_of_Orléans,_Prince_of_Joinville_by_Winterhalter_(Versailles).jpg](https://commons.wikimedia.org/wiki/File:1843_portrait_of_Prince_Francois_of_Orl%C3%A9ans%2C_Prince_of_Joinville_by_Winterhalter_%28Versailles%29.jpg) · Q454337 · v178
+- [ ] **Françoise d'Aubigné (Mme de Maintenon)** (1635–1719 ; Aubigné · Seconde épouse secrète de Louis XIV (1683)) `e6ed6a59` — image (peinture, miniature ou photo) · Public domain · [Pierre_Mignard_-_Françoise_d'Aubigné,_marquise_de_Maintenon_(1694).jpg](https://commons.wikimedia.org/wiki/File:Pierre_Mignard_-_Fran%C3%A7oise_d%27Aubign%C3%A9%2C_marquise_de_Maintenon_%281694%29.jpg) · Q230670 · v183
 - [ ] **Françoise Kinsky de Wchinitz et Tettau** (1813–1881 ; Kinsky (Bohême) · Princesse de Liechtenstein) `b9c17442` — image (peinture, miniature ou photo) · Public domain · [Fürstin_Franziska_von_Liechtenstein_(1813–1881).jpg](https://commons.wikimedia.org/wiki/File:F%C3%BCrstin_Franziska_von_Liechtenstein_%281813%E2%80%931881%29.jpg) · Q433689 · v182
+- [ ] **Françoise-Athénaïs de Rochechouart (Mme de Montespan)** (1640–1707 ; Rochechouart-Mortemart · Maîtresse de Louis XIV) `2b8dc265` — image (peinture, miniature ou photo) · Public domain · [Madame_de_Montespan_Pierre_Mignard_Studio.JPG](https://commons.wikimedia.org/wiki/File:Madame_de_Montespan_Pierre_Mignard_Studio.JPG) · Q230982 · v183
 - [ ] **Françoise-Marie de Bourbon (Mlle de Blois)** (1677–1749 ; Bourbon · Fille légitimée de Louis XIV, duchesse d'Orléans) `b91a0834` — image (peinture, miniature ou photo) · PD · [Francoise_Marie_de_Bourbon_par_Caminade_Alexandre-François.jpg](https://commons.wikimedia.org/wiki/File:Francoise_Marie_de_Bourbon_par_Caminade_Alexandre-Fran%C3%A7ois.jpg) · Q237666 · v178
 - [ ] **Frédéric d'Orange-Nassau (1774-1799)** (1774–1799 ; Orange-Nassau · Prince d'Orange-Nassau) `9df5a377` — image (peinture, miniature ou photo) · Public domain · [Wilhelm-Georg-Friedrich-Oranien.jpg](https://commons.wikimedia.org/wiki/File:Wilhelm-Georg-Friedrich-Oranien.jpg) · Q316076 · v182
 - [ ] **Frédéric Ier de Saxe-Gotha-Altenbourg** (1646–1691 ; Wettin (Saxe-Gotha-Altenbourg) · Duc de Saxe-Gotha-Altenbourg (1675-1691)) `b458d701` — image (peinture, miniature ou photo) · PD · [Attributed_to_Schilbach_-_Frederick_I_of_Saxe-Gotha-Altenburg_(cropped).png](https://commons.wikimedia.org/wiki/File:Attributed_to_Schilbach_-_Frederick_I_of_Saxe-Gotha-Altenburg_%28cropped%29.png) · Q63770 · v178
@@ -688,6 +792,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Frédéric IV de Naples** (1452–1504 ; Aragon-Naples · Roi de Naples (1496-1501), dernier roi aragonais) `25c04be1` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Frederick_IV_of_Naples.jpg](https://commons.wikimedia.org/wiki/File:Frederick_IV_of_Naples.jpg) · Q264060 · v182
 - [ ] **Frédéric IV de Saxe-Gotha-Altenbourg** (1774–1825 ; Wettin (Saxe-Gotha-Altenbourg) · Duc de Saxe-Gotha-Altenbourg (1822-1825), dernier de sa lignée) `96b0c0ab` — image (peinture, miniature ou photo) · PD · [Friedrich_IV._von_Sachsen-Gotha-Altenburg.jpg](https://commons.wikimedia.org/wiki/File:Friedrich_IV._von_Sachsen-Gotha-Altenburg.jpg) · Q649856 · v178
 - [ ] **Frédéric IV du Palatinat** (1574–1610 ; Wittelsbach (Simmern) · Électeur palatin (1583-1610)) `151a30e1` — image (peinture, miniature ou photo) · Public domain · [Friedrich_IV_Pfalz_MATEO.jpg](https://commons.wikimedia.org/wiki/File:Friedrich_IV_Pfalz_MATEO.jpg) · Q60746 · v181
+- [ ] **Frédéric V** (1723–1766 ; Oldenbourg · Roi de Danemark et de Norvège) `2c0726f0` — image (peinture, miniature ou photo) · Public domain · [C.G._Pilo_-_Portrait_of_Frederik_V_in_Anointment_Robe_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:C.G._Pilo_-_Portrait_of_Frederik_V_in_Anointment_Robe_-_Google_Art_Project.jpg) · Q156187 · v183
+- [ ] **Frédéric V de Nuremberg** (1332–1398 ; Maison de Hohenzollern · Burgrave de Nuremberg) `b5beebc9` — image (peinture, miniature ou photo) · Public domain · [Friedrich_V._1378.png](https://commons.wikimedia.org/wiki/File:Friedrich_V._1378.png) · Q63886 · v183
 - [ ] **Frédéric V de Souabe** (1164–1170 ; Hohenstaufen · Duc de Souabe) `56508165` — image (peinture, miniature ou photo) · PD · [Frederick_V,_Duke_of_Swabia.jpg](https://commons.wikimedia.org/wiki/File:Frederick_V%2C_Duke_of_Swabia.jpg) · Q2190533 · v178
 - [ ] **Frédéric VI** (1768–1839 ; Oldenbourg · Roi de Danemark et de Norvège) `6d680181` — image (peinture, miniature ou photo) · PD · [Frederik6coronation.jpg](https://commons.wikimedia.org/wiki/File:Frederik6coronation.jpg) · Q155002 · v178
 - [ ] **Frédéric VII** (1808–1863 ; Oldenbourg · Dernier roi de la ligne principale des Oldenbourg) `5b8a6caa` — image (peinture, miniature ou photo) · PD · [Frederik_VII_af_August_Schiøtt.jpg](https://commons.wikimedia.org/wiki/File:Frederik_VII_af_August_Schi%C3%B8tt.jpg) · Q94941 · v178
@@ -703,6 +809,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Frédérique de Hanovre** (1917–1981 ; Hanovre (Welf) · Reine des Hellènes) `40b3669a` — image (peinture, miniature ou photo) · PD · [HRH_Princess_Frederica_of_Hanover.jpg](https://commons.wikimedia.org/wiki/File:HRH_Princess_Frederica_of_Hanover.jpg) · Q61351 · v178
 - [ ] **Frédérique de Mecklembourg-Strelitz** (?–1841 ; Mecklembourg-Strelitz · Reine de Hanovre) `4d4e9aa1` — image (peinture, miniature ou photo) · PD · [Friederike_von_Preussen_-_1796.jpg](https://commons.wikimedia.org/wiki/File:Friederike_von_Preussen_-_1796.jpg) · Q237990 · v178
 - [ ] **Friso des Pays-Bas** (1968–2013 ; Orange-Nassau · Prince des Pays-Bas) `4e8e3c31` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Friso_2b.jpg](https://commons.wikimedia.org/wiki/File:Friso_2b.jpg) · Q352981 · v182
+- [ ] **Frozza Orseolo** (sans année ; Orseolo (Venise) · Margravine d'Autriche) `69fcafcd` — image (peinture, miniature ou photo) · Public domain · [Markgraefin_Adelhaid.JPG](https://commons.wikimedia.org/wiki/File:Markgraefin_Adelhaid.JPG) · Q1885480 · v183
 - [ ] **Fumihito, prince Akishino** (1965–? ; Famille impériale du Japon · Prince héritier présomptif) `06dcf55b` — image (peinture, miniature ou photo) · PD · [Fumihito,_Crown_Prince_Akishino_(54751644693,_cropped).jpg](https://commons.wikimedia.org/wiki/File:Fumihito%2C_Crown_Prince_Akishino_%2854751644693%2C_cropped%29.jpg) · Q311174 · v178
 - [ ] **Fushimi** (1265–1317 ; Famille impériale du Japon · Empereur du Japon (n° 92)) `5496f7a3` — image (peinture, miniature ou photo) · PD · [Emperor_Fushimi.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Fushimi.jpg) · Q373949 · v178
 - [ ] **Gabriel de Belgique** (2003–? ; Saxe-Cobourg (Belgique) · Prince de Belgique) `468f5f6d` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [HRH_Prince_Gabriel_AD_2023_KMS_(cropped).jpg](https://commons.wikimedia.org/wiki/File:HRH_Prince_Gabriel_AD_2023_KMS_%28cropped%29.jpg) · Q1199838 · v178
@@ -756,10 +863,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ghazi d'Irak** (1912–1939 ; Hachémites (Irak) · Roi d'Irak (1933-1939)) `8ea9a09f` — image (peinture, miniature ou photo) · Public domain · [Ghazi3.jpg](https://commons.wikimedia.org/wiki/File:Ghazi3.jpg) · Q314784 · v181
 - [ ] **Gia Long** (1762–1820 ; Dynastie des Nguyen · Empereur du Viêt Nam (1802-1820), fondateur des Nguyen) `4a2e4d6b` — image (peinture, miniature ou photo) · PD · [Emperor_Gia_Long.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Gia_Long.jpg) · Q210417 · v178
 - [ ] **Giovanni di Bicci de' Medici** (1360–1429 ; Médicis · Fondateur de la banque Médicis) `15974c82` — image (peinture, miniature ou photo) · PD · [Giovanni_di_Bicci_de'_Medici_Portrait_by_Agnolo_Bronzino.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_di_Bicci_de%27_Medici_Portrait_by_Agnolo_Bronzino.jpg) · Q333393 · v178
+- [ ] **Giovanni di Cosimo** (1421–1463 ; Médicis · Fils de Cosimo l'Ancien) `487ed0a7` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Giovanni_Medici_by_Mina_Fiesole_(casting_in_Pushkin_museum)_01_by_shakko.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_Medici_by_Mina_Fiesole_%28casting_in_Pushkin_museum%29_01_by_shakko.jpg) · Q981561 · v183
+- [ ] **Giric Ier** (?–890 ; Maison d'Alpin · Roi d'Écosse) `d7102346` — image (peinture, miniature ou photo) · Public domain · [Gregorius_the_Great_or_Giric_of_Scotland.jpg](https://commons.wikimedia.org/wiki/File:Gregorius_the_Great_or_Giric_of_Scotland.jpg) · Q139139 · v183
 - [ ] **Girvan Yuddha Bikram Shah** (1797–1816 ; Shah · Roi du Népal (1799-1816)) `0d964817` — image (peinture, miniature ou photo) · PD · [King_Girvan_Yuddhavikram_Shah_(1797-1816)_LACMA_M.76.129.jpg](https://commons.wikimedia.org/wiki/File:King_Girvan_Yuddhavikram_Shah_%281797-1816%29_LACMA_M.76.129.jpg) · Q2714587 · v178
 - [ ] **Gisèle de Bavière** (985–1065 ; Ottoniens (Bavière) · Reine de Hongrie) `c5d2a162` — image (peinture, miniature ou photo) · PD · [Portrayal_of_Gisela_of_Hungary_on_the_coronation_pall-2.jpg](https://commons.wikimedia.org/wiki/File:Portrayal_of_Gisela_of_Hungary_on_the_coronation_pall-2.jpg) · Q232039 · v178
 - [ ] **Gisèle de Bourgogne** (950–1007 ; Duchesse de Bavière) `c4651f24` — image (peinture, miniature ou photo) · Public domain · [Henry_II_of_Bavaria_and_his_wife.jpg](https://commons.wikimedia.org/wiki/File:Henry_II_of_Bavaria_and_his_wife.jpg) · Q254389 · v182
+- [ ] **Gisèle de Bourgogne (comtesse de Savoie)** (sans année ; Bourgogne · Comtesse de Savoie) `2acdce61` — image (peinture, miniature ou photo) · Public domain · [Gisele_de_Bourgogne.jpg](https://commons.wikimedia.org/wiki/File:Gisele_de_Bourgogne.jpg) · Q623188 · v183
+- [ ] **Gjon II Kastrioti** (1456–1514 ; Kastrioti · Duc de San Pietro in Galatina) `7e33a8e0` — image (peinture, miniature ou photo) · Public domain · [Gjon_II_Kastrioti.jpg](https://commons.wikimedia.org/wiki/File:Gjon_II_Kastrioti.jpg) · Q980195 · v183
 - [ ] **Gjon Kastrioti** (?–1437 ; Kastrioti · Seigneur de Mat, père de Skanderbeg) `584916e3` — image (peinture, miniature ou photo) · PD · [GjonKastrioti.jpg](https://commons.wikimedia.org/wiki/File:GjonKastrioti.jpg) · Q1396923 · v178
+- [ ] **Gnaeus Domitius Ahenobarbus (consul 32)** (sans année ; Julio-Claudiens · Père de Néron) `5fe7da82` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Gnaeus_Domitius_Ahenobarbus_(Konsul_32).jpg](https://commons.wikimedia.org/wiki/File:Gnaeus_Domitius_Ahenobarbus_%28Konsul_32%29.jpg) · Q351503 · v183
 - [ ] **Go-Daigo** (1288–1339 ; Famille impériale du Japon · Empereur du Japon (n° 96)) `67ca5596` — image (peinture, miniature ou photo) · PD · [Emperor_Godaigo_by_Monkan-bō_Kōshin.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Godaigo_by_Monkan-b%C5%8D_K%C5%8Dshin.jpg) · Q313942 · v178
 - [ ] **Go-Fukakusa** (1243–1304 ; Famille impériale du Japon · Empereur du Japon (n° 89)) `139b80b6` — image (peinture, miniature ou photo) · PD · [Emperor_Go-Fukakusa.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Fukakusa.jpg) · Q349246 · v178
 - [ ] **Go-Fushimi** (1288–1336 ; Famille impériale du Japon · Empereur du Japon (n° 93)) `b40040b1` — image (peinture, miniature ou photo) · PD · [Emperor_Go-Fushimi.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Fushimi.jpg) · Q440454 · v178
@@ -785,6 +897,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Go-Toba** (1180–1239 ; Famille impériale du Japon · Empereur du Japon (n° 82)) `bb38633a` — image (peinture, miniature ou photo) · PD · [Hyakuninisshu_099.jpg](https://commons.wikimedia.org/wiki/File:Hyakuninisshu_099.jpg) · Q316658 · v178
 - [ ] **Go-Tsuchimikado** (1442–1500 ; Famille impériale du Japon · Empereur du Japon (n° 103)) `c8ba4321` — image (peinture, miniature ou photo) · PD · [Emperor_Go-Tsuchimikado.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Tsuchimikado.jpg) · Q380623 · v178
 - [ ] **Go-Yōzei** (1571–1617 ; Famille impériale du Japon · Empereur du Japon (n° 107)) `794cb3a3` — image (peinture, miniature ou photo) · Public domain · [Emperor_Go-Yozei3.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Yozei3.jpg) · Q349440 · v181
+- [ ] **Gojong (Yi Myeong-bok)** (1852–1919 ; Joseon (Yi) · Roi (1864-1897) puis premier empereur coréen (1897-1907)) `f5f17bd0` — image (peinture, miniature ou photo) · Public domain · [Gojong_of_the_Korean_Empire_02.jpg](https://commons.wikimedia.org/wiki/File:Gojong_of_the_Korean_Empire_02.jpg) · Q257425 · v183
 - [ ] **Gongmin (Goryeo)** (1330–1374 ; Goryeo (Wang) · Roi (1351-1374), libère Goryeo des Yuan) `e677f8b7` — image (peinture, miniature ou photo) · PD · [King_Kongmin_of_Koryo.jpg](https://commons.wikimedia.org/wiki/File:King_Kongmin_of_Koryo.jpg) · Q494074 · v178
 - [ ] **Goodwill Zwelithini** (1948–2021 ; Rois zoulous · Roi des Zoulous (1968-2021)) `fc4f61de` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [King_Goodwill_Zwelithini.jpg](https://commons.wikimedia.org/wiki/File:King_Goodwill_Zwelithini.jpg) · Q888222 · v178
 - [ ] **Grace Kelly** (1929–1982 ; Kelly (États-Unis) · Princesse de Monaco, actrice) `8004c1e2` — image (peinture, miniature ou photo) · CC0 · [Gracia_van_Monaco_(1972).jpg](https://commons.wikimedia.org/wiki/File:Gracia_van_Monaco_%281972%29.jpg) · Q3925 · v178
@@ -817,6 +930,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Guillaume V d'Orange** (1748–1806 ; Orange-Nassau · Prince d'Orange, dernier stathouder) `3abfa9ef` — image (peinture, miniature ou photo) · PD · [William_V,_Prince_of_Orange_-_Bone_1801.jpg](https://commons.wikimedia.org/wiki/File:William_V%2C_Prince_of_Orange_-_Bone_1801.jpg) · Q312215 · v178
 - [ ] **Guillaume-Ernest de Saxe-Weimar-Eisenach** (1876–1923 ; Wettin (Saxe-Weimar) · Dernier grand-duc de Saxe-Weimar-Eisenach (1901-1918)) `8fd87d79` — image (peinture, miniature ou photo) · PD · [GrandDukeWILHELM.jpg](https://commons.wikimedia.org/wiki/File:GrandDukeWILHELM.jpg) · Q58037 · v178
 - [ ] **Guillaume-Frédéric de Nassau-Dietz** (1613–1664 ; Nassau-Dietz · Stathouder de Frise) `623e76ff` — image (peinture, miniature ou photo) · PD · [Willem_Frederik_van_Nassau.jpg](https://commons.wikimedia.org/wiki/File:Willem_Frederik_van_Nassau.jpg) · Q702722 · v178
+- [ ] **Guillaume, duc de Nassau** (1792–1839 ; Nassau-Weilburg · Duc de Nassau (1816-1839)) `47d9c703` — image (peinture, miniature ou photo) · Public domain · [Wilhelm_I_Nassau_by_Vladimir_Hau_1838_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Wilhelm_I_Nassau_by_Vladimir_Hau_1838_%28cropped%29.jpg) · Q705120 · v183
 - [ ] **Gunilla Bielke** (1568–1597 ; Bielke · Reine de Suède) `57b713c1` — image (peinture, miniature ou photo) · PD · [Gunilla_Bielke.jpg](https://commons.wikimedia.org/wiki/File:Gunilla_Bielke.jpg) · Q235659 · v178
 - [ ] **Gustave de Suède, prince de Vasa** (1799–1877 ; Holstein-Gottorp · Prince héritier) `d5e11d62` — image (peinture, miniature ou photo) · Public domain · [Gustav_of_Sweden_(1799)_c_1830.jpg](https://commons.wikimedia.org/wiki/File:Gustav_of_Sweden_%281799%29_c_1830.jpg) · Q472635 · v181
 - [ ] **Gustave Eriksson** (1568–1607 ; Vasa · Fils d'Éric XIV) `f652b240` — image (peinture, miniature ou photo) · Public domain · [Gustav_of_Sweden_(1568)_alleged_portrait_c_1880_by_J._S._Salmson.jpg](https://commons.wikimedia.org/wiki/File:Gustav_of_Sweden_%281568%29_alleged_portrait_c_1880_by_J._S._Salmson.jpg) · Q2595418 · v181
@@ -832,12 +946,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Gyanendra Bir Bikram Shah** (1947–? ; Shah · Roi du Népal (1950-1951 ; 2001-2008)) `ae3ab72b` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Gyanendra_01.jpg](https://commons.wikimedia.org/wiki/File:Gyanendra_01.jpg) · Q201327 · v178
 - [ ] **Haakon de Norvège** (1973–? ; Glücksbourg · Prince héritier de Norvège) `a1d1a434` — image (peinture, miniature ou photo) · CC BY 4.0 · [Haakon_in_2025_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Haakon_in_2025_%28cropped%29.jpg) · Q165241 · v181
 - [ ] **Haakon Ier le Bon** (920–961 ; Norvège · Roi de Norvège) `ca1dfd26` — image (peinture, miniature ou photo) · Public domain · [Peter_Nicolai_Arbo-Håkon_den_gode_og_bøndene_ved_blotet_på_Mære.jpg](https://commons.wikimedia.org/wiki/File:Peter_Nicolai_Arbo-H%C3%A5kon_den_gode_og_b%C3%B8ndene_ved_blotet_p%C3%A5_M%C3%A6re.jpg) · Q314477 · v182
+- [ ] **Haakon IV Haakonsson** (1204–1263 ; Norvège · Roi de Norvège) `ca01447f` — image (peinture, miniature ou photo) · Public domain · [Kong_Haakon_Haakonsson_PI_III_1.jpg](https://commons.wikimedia.org/wiki/File:Kong_Haakon_Haakonsson_PI_III_1.jpg) · Q316039 · v183
 - [ ] **Haakon le Jeune** (1232–1257 ; Norvège · Co-roi de Norvège) `9ae84d82` — image (peinture, miniature ou photo) · PD · [HaakonMargreteHaakon268.jpg](https://commons.wikimedia.org/wiki/File:HaakonMargreteHaakon268.jpg) · Q888209 · v178
+- [ ] **Haakon V Magnusson** (1270–1319 ; Norvège · Roi de Norvège) `dced1082` — image (peinture, miniature ou photo) · Public domain · [Haakon_Magnussens_segl-013.jpg](https://commons.wikimedia.org/wiki/File:Haakon_Magnussens_segl-013.jpg) · Q313153 · v183
+- [ ] **Haakon VI** (1340–1380 ; Folkung · Roi de Norvège (1343-1380), de Suède (1362-1364)) `1a5046e9` — image (peinture, miniature ou photo) · Public domain · [Kong_Haakon_VI_Magnusson_PI_XVII_1.jpg](https://commons.wikimedia.org/wiki/File:Kong_Haakon_VI_Magnusson_PI_XVII_1.jpg) · Q313015 · v183
 - [ ] **Haakon VII de Norvège** (1872–1957 ; Glücksbourg · Roi de Norvège) `cd8097f9` — image (peinture, miniature ou photo) · PD · [Portrett_av_Kong_Haakon_VII_-_King_Haakon_VII,_1946_(6817780248)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Portrett_av_Kong_Haakon_VII_-_King_Haakon_VII%2C_1946_%286817780248%29_%28cropped%29.jpg) · Q154927 · v178
 - [ ] **Habibullah Khan** (1872–1919 ; Durrani et Barakzaï · Émir d'Afghanistan (1901-1919)) `88ce1e7e` — image (peinture, miniature ou photo) · Public domain · [Habibullah.jpg](https://commons.wikimedia.org/wiki/File:Habibullah.jpg) · Q334869 · v182
 - [ ] **Hadrien** (?–138 ; Nerva-Antonins · Empereur romain (117-138)) `a2c8f0ee` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Arte_romana,_da_roma,_adriano,_117-138.JPG](https://commons.wikimedia.org/wiki/File:Arte_romana%2C_da_roma%2C_adriano%2C_117-138.JPG) · Q1427 · v179
 - [ ] **Haile Melekot** (1824–1855 ; Dynastie salomonide · Roi du Choa (1847-1855)) `3bd31d40` — image (peinture, miniature ou photo) · PD · [Haile_Melekot.JPG](https://commons.wikimedia.org/wiki/File:Haile_Melekot.JPG) · Q49689 · v178
 - [ ] **Haile Selassie Ier** (1892–1975 ; Dynastie salomonide · Empereur d'Éthiopie (1930-1974)) `71a54198` — image (peinture, miniature ou photo) · PD · [Haile_Selassie_in_full_dress.jpg](https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress.jpg) · Q41178 · v178
+- [ ] **Halfdan le Noir** (sans année ; Norvège · Roi de Vestfold) `f64e0ae9` — image (peinture, miniature ou photo) · Public domain · [Peter-nicolai-arbo-gudtorm-sindre.jpg](https://commons.wikimedia.org/wiki/File:Peter-nicolai-arbo-gudtorm-sindre.jpg) · Q504932 · v183
 - [ ] **Hamad ben Isa (roi)** (1950–? ; Al Khalifa · Roi de Bahreïn (depuis 1999)) `896d4809` — image (peinture, miniature ou photo) · Public domain · [Bilateral_Meeting_with_King_Hamad_bin_Isa_Al_Khalifa_-_54551307222_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Bilateral_Meeting_with_King_Hamad_bin_Isa_Al_Khalifa_-_54551307222_%28cropped%29.jpg) · Q57352 · v181
 - [ ] **Hamad ben Khalifa** (1952–2026 ; Al Thani · Émir du Qatar (1995-2013)) `253d2580` — image (peinture, miniature ou photo) · CC BY 2.0 · [5th_Global_Forum_Vienna_2013_(8512954534)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:5th_Global_Forum_Vienna_2013_%288512954534%29_%28cropped%29.jpg) · Q57360 · v178
 - [ ] **Hamengkubuwono I** (1717–1792 ; Sultans de Yogyakarta · Premier sultan de Yogyakarta (1755-1792)) `c5dede1d` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Raden_Mas_Sujono.jpg](https://commons.wikimedia.org/wiki/File:Raden_Mas_Sujono.jpg) · Q1135417 · v178
@@ -852,10 +970,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Han Jing (Liu Qi)** (-188–-141 ; Han (Liu) · Empereur de Chine (-157 à -141)) `bab1048d` — image (peinture, miniature ou photo) · PD · [Liu_Qi_(Emperor_Jing_of_Han).png](https://commons.wikimedia.org/wiki/File:Liu_Qi_%28Emperor_Jing_of_Han%29.png) · Q7224 · v178
 - [ ] **Han Ling (Liu Hong)** (156–189 ; Han (Liu) · Empereur de Chine (168 à 189)) `497d72c9` — image (peinture, miniature ou photo) · PD · [汉灵帝_(cropped).png](https://commons.wikimedia.org/wiki/File:%E6%B1%89%E7%81%B5%E5%B8%9D_%28cropped%29.png) · Q7299 · v178
 - [ ] **Han Ming (Liu Zhuang)** (28–75 ; Han (Liu) · Empereur de Chine (57 à 75)) `717bbc0b` — image (peinture, miniature ou photo) · PD · [Liu_Zhuang_(Emperor_Ming_of_Han).png](https://commons.wikimedia.org/wiki/File:Liu_Zhuang_%28Emperor_Ming_of_Han%29.png) · Q7271 · v178
+- [ ] **Han Ping (Liu Kan)** (-9–6 ; Han (Liu) · Empereur de Chine (-1 à 6)) `34f5f0bd` — image (peinture, miniature ou photo) · Public domain · [Liu_Kan.jpg](https://commons.wikimedia.org/wiki/File:Liu_Kan.jpg) · Q7244 · v183
 - [ ] **Han Xian (Liu Xie)** (181–234 ; Han (Liu) · Empereur de Chine (189 à 220), dernier empereur Han) `55dbd430` — image (peinture, miniature ou photo) · Public domain · [Emperor_Xian_Qing_illustration.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Xian_Qing_illustration.jpg) · Q7316 · v179
 - [ ] **Han Xuan (Liu Bingyi / Liu Xun)** (-91–-48 ; Han (Liu) · Empereur de Chine (-74 à -48)) `fac25390` — image (peinture, miniature ou photo) · PD · [Liu_Xun_(Emperor_Xuan_of_Han).png](https://commons.wikimedia.org/wiki/File:Liu_Xun_%28Emperor_Xuan_of_Han%29.png) · Q7230 · v178
+- [ ] **Han Yuan (Liu Shi)** (-75–-33 ; Han (Liu) · Empereur de Chine (-48 à -33)) `5e07b8f6` — image (peinture, miniature ou photo) · Public domain · [Emperor_Yuan_of_Han2.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Yuan_of_Han2.jpg) · Q7232 · v183
 - [ ] **Hanazono** (1297–1348 ; Famille impériale du Japon · Empereur du Japon (n° 95)) `7582324f` — image (peinture, miniature ou photo) · PD · [Emperor_Hanazono_detail.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Hanazono_detail.jpg) · Q440503 · v178
 - [ ] **Hans-Adam Ier de Liechtenstein** (1662–1712 ; Liechtenstein · Prince de Liechtenstein (1684-1712), acquiert Schellenberg et Vaduz) `2c368b8d` — image (peinture, miniature ou photo) · Public domain · [Johann_Adam_Andreas_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Johann_Adam_Andreas_v_Liechtenstein.jpg) · Q581481 · v182
+- [ ] **Hanzei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 18)) `d4fbac19` — image (peinture, miniature ou photo) · Public domain · [Emperor_Hanzei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Hanzei.jpg) · Q329769 · v183
 - [ ] **Harald de Danemark** (1876–1949 ; Glücksbourg · Prince de Danemark) `7774af7a` — image (peinture, miniature ou photo) · Public domain · [Prince_Harald_of_Denmark.jpg](https://commons.wikimedia.org/wiki/File:Prince_Harald_of_Denmark.jpg) · Q1799886 · v181
 - [ ] **Harald III Hardrada** (1015–1066 ; Norvège · Roi de Norvège) `2fec23e3` — image (peinture, miniature ou photo) · Public domain · [Harald_III_of_Norway.jpg](https://commons.wikimedia.org/wiki/File:Harald_III_of_Norway.jpg) · Q203647 · v181
 - [ ] **Harald III Hen** (1041–1080 ; Estridsen · Roi de Danemark) `b762c0ba` — image (peinture, miniature ou photo) · PD · [Harald_3._Hen.jpg](https://commons.wikimedia.org/wiki/File:Harald_3._Hen.jpg) · Q225212 · v178
@@ -920,6 +1041,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Hicham ibn Abd al-Malik** (691–743 ; Omeyyades · Calife omeyyade (724-743)) `eb2de662` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Siria_(damasco),_califfo_hisham,_dirhem_omayyade,_724-743.JPG](https://commons.wikimedia.org/wiki/File:Siria_%28damasco%29%2C_califfo_hisham%2C_dirhem_omayyade%2C_724-743.JPG) · Q128332 · v181
 - [ ] **Higashiyama** (1675–1710 ; Famille impériale du Japon · Empereur du Japon (n° 113)) `7ae4ece8` — image (peinture, miniature ou photo) · PD · [Emperor_Higashiyama.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Higashiyama.jpg) · Q313801 · v178
 - [ ] **Hippolyte d'Este (cardinal)** (1479–1520 ; Este · Cardinal, fils d'Hercule Ier) `03d5e693` — image (peinture, miniature ou photo) · Public domain · [Cardinal_Ippolito_d’Este,_by_Bartolomeo_Veneto_(1502-1531).jpg](https://commons.wikimedia.org/wiki/File:Cardinal_Ippolito_d%E2%80%99Este%2C_by_Bartolomeo_Veneto_%281502-1531%29.jpg) · Q765798 · v182
+- [ ] **Hippolyte de Médicis** (1511–1535 ; Médicis · Cardinal, maître de Florence (1523-1529)) `35efa46f` — image (peinture, miniature ou photo) · Public domain · [Ippolito_de'_Medici.jpg](https://commons.wikimedia.org/wiki/File:Ippolito_de%27_Medici.jpg) · Q378185 · v183
 - [ ] **Hisahito** (2006–? ; Famille impériale du Japon · Prince, fils de Fumihito) `8edc5451` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [悠仁親王殿下.jpg](https://commons.wikimedia.org/wiki/File:%E6%82%A0%E4%BB%81%E8%A6%AA%E7%8E%8B%E6%AE%BF%E4%B8%8B.jpg) · Q844333 · v178
 - [ ] **Hōjō Masako** (1157–1225 ; Hōjō · Épouse de Yoritomo, « nonne shogun ») `48b2a0ec` — image (peinture, miniature ou photo) · Public domain · [Hojo_Masako.jpg](https://commons.wikimedia.org/wiki/File:Hojo_Masako.jpg) · Q463961 · v182
 - [ ] **Hong Taiji (Qing Taizong)** (1592–1643 ; Qing (Aisin Gioro) · Empereur (1626-1643), fonde officiellement les Qing) `a00ea2f1` — image (peinture, miniature ou photo) · PD · [Emperor_Huang_Taiji.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Huang_Taiji.jpg) · Q296367 · v178
@@ -927,7 +1049,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Hongzhi (Zhu Youtang)** (1470–1505 ; Ming (Zhu) · Empereur (1487-1505)) `40ffdeb3` — image (peinture, miniature ou photo) · PD · [明孝宗.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E5%AD%9D%E5%AE%97.jpg) · Q9994 · v178
 - [ ] **Honoré II de Monaco** (1597–1662 ; Grimaldi · Premier prince de Monaco (seigneur en 1604, prince en 1633)) `aace91c2` — image (peinture, miniature ou photo) · Public domain · [HonoriusIIMonaco-1-.jpg](https://commons.wikimedia.org/wiki/File:HonoriusIIMonaco-1-.jpg) · Q474802 · v181
 - [ ] **Honoré III de Monaco** (1720–1795 ; Grimaldi · Prince de Monaco (1733-1793)) `c10b357d` — image (peinture, miniature ou photo) · Public domain · [Honoré_III,_Prince_of_Monaco_by_Jean_Baptiste_van_Loo.jpg](https://commons.wikimedia.org/wiki/File:Honor%C3%A9_III%2C_Prince_of_Monaco_by_Jean_Baptiste_van_Loo.jpg) · Q673897 · v181
+- [ ] **Honorius** (384–423 ; Théodosiens · Empereur romain (395-423)) `b0785320` — image (peinture, miniature ou photo) · Public domain · [Jean-Paul_Laurens_-_The_Byzantine_Emperor_Honorius_-_1880.jpg](https://commons.wikimedia.org/wiki/File:Jean-Paul_Laurens_-_The_Byzantine_Emperor_Honorius_-_1880.jpg) · Q159798 · v183
 - [ ] **Horikawa** (1079–1107 ; Famille impériale du Japon · Empereur du Japon (n° 73)) `61d55950` — image (peinture, miniature ou photo) · PD · [堀河天皇.jpg](https://commons.wikimedia.org/wiki/File:%E5%A0%80%E6%B2%B3%E5%A4%A9%E7%9A%87.jpg) · Q464267 · v178
+- [ ] **Hormizd II** (?–309 ; Sassanides · Roi des rois (302-309)) `ff8be811` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Hormidzii.jpg](https://commons.wikimedia.org/wiki/File:Hormidzii.jpg) · Q313599 · v183
+- [ ] **Hormizd IV** (540–590 ; Sassanides · Roi des rois (579-590)) `a0a835c5` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Hormidziv.jpg](https://commons.wikimedia.org/wiki/File:Hormidziv.jpg) · Q315902 · v183
 - [ ] **Hosein Qoli Khan Qajar** (1751–1777 ; Qajars · Chef qajar, père de Fath Ali Shah) `bbd673a6` — image (peinture, miniature ou photo) · Public domain · [Hossein_Qoli_Khan_Qajar_Portrait.jpg](https://commons.wikimedia.org/wiki/File:Hossein_Qoli_Khan_Qajar_Portrait.jpg) · Q3141002 · v182
 - [ ] **Houlagou** (1217–1265 ; Ilkhans · Premier ilkhan (1256-1265)) `2dfe81d7` — image (peinture, miniature ou photo) · PD · [Ğāmi‛_al-tavārīḫ._Rašīd_al-Dīn_Fazl-ullāh_Hamadānī_-_btv1b8427170s_(360_of_597)_-_Hulegu_Khan_detail.jpg](https://commons.wikimedia.org/wiki/File:%C4%9E%C4%81mi%E2%80%9B_al-tav%C4%81r%C4%AB%E1%B8%AB._Ra%C5%A1%C4%ABd_al-D%C4%ABn_Fazl-ull%C4%81h_Hamad%C4%81n%C4%AB_-_btv1b8427170s_%28360_of_597%29_-_Hulegu_Khan_detail.jpg) · Q177320 · v178
 - [ ] **Houlagou** (1217–1265 ; Gengiskhanides · Fondateur de l'Ilkhanat) `b001eb0f` — image (peinture, miniature ou photo) · PD · [Ğāmi‛_al-tavārīḫ._Rašīd_al-Dīn_Fazl-ullāh_Hamadānī_-_btv1b8427170s_(360_of_597)_-_Hulegu_Khan_detail.jpg](https://commons.wikimedia.org/wiki/File:%C4%9E%C4%81mi%E2%80%9B_al-tav%C4%81r%C4%AB%E1%B8%AB._Ra%C5%A1%C4%ABd_al-D%C4%ABn_Fazl-ull%C4%81h_Hamad%C4%81n%C4%AB_-_btv1b8427170s_%28360_of_597%29_-_Hulegu_Khan_detail.jpg) · Q177320 · v178
@@ -942,6 +1067,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Humbert II d'Italie** (1904–1983 ; Maison de Savoie · Dernier roi d'Italie) `8c272a87` — image (peinture, miniature ou photo) · PD · [Umberto_II,_1944.jpg](https://commons.wikimedia.org/wiki/File:Umberto_II%2C_1944.jpg) · Q187149 · v178
 - [ ] **Humbert II de Savoie** (1065–1103 ; Maison de Savoie · Comte de Savoie) `d624029b` — image (peinture, miniature ou photo) · PD · [Umberto_II_conte_di_Savoia.jpg](https://commons.wikimedia.org/wiki/File:Umberto_II_conte_di_Savoia.jpg) · Q553289 · v178
 - [ ] **Humbert III de Savoie** (1136–1188 ; Maison de Savoie · Comte de Savoie) `a4786cce` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_Umberto_III_il_beato_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Umberto_III_il_beato_-_Google_Art_Project.jpg) · Q664561 · v182
+- [ ] **Hürrem Sultan (Roxelane)** (1502–1558 ; Ottomans · Épouse de Soliman Ier, mère de Selim II) `fce27cde` — image (peinture, miniature ou photo) · Public domain · [Titian_-_Portrait_of_a_Woman_(La_Sultana_Rossa).jpg](https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_Woman_%28La_Sultana_Rossa%29.jpg) · Q255809 · v183
 - [ ] **Hussein de Jordanie** (1935–1999 ; Hachémites · Roi de Jordanie (1952-1999)) `b06b959c` — image (peinture, miniature ou photo) · Public domain · [HusseinJordanien.jpg](https://commons.wikimedia.org/wiki/File:HusseinJordanien.jpg) · Q146906 · v182
 - [ ] **Hussein de Jordanie (prince héritier)** (1994–? ; Hachémites · Prince héritier de Jordanie) `bb6331eb` — image (peinture, miniature ou photo) · PD · [Crown_Prince_Hussein_of_Jordan_cropped.jpeg](https://commons.wikimedia.org/wiki/File:Crown_Prince_Hussein_of_Jordan_cropped.jpeg) · Q981927 · v178
 - [ ] **Hussein ibn Ali** (1853–1931 ; Hachémites · Chérif de La Mecque, roi du Hedjaz (1916-1924), meneur de la Révolte arabe) `bd410388` — image (peinture, miniature ou photo) · PD · [The_King_of_Hedjaz_and_Arab_Independence_(page_04).png](https://commons.wikimedia.org/wiki/File:The_King_of_Hedjaz_and_Arab_Independence_%28page_04%29.png) · Q128906 · v178
@@ -952,6 +1078,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Iago ab Idwal** (?–1039 ; Rois de Gwynedd · Roi de Gwynedd (950-979)) `d420385c` — image (peinture, miniature ou photo) · Public domain · [IagoabIdwalapMeurig_historieofcambria.png](https://commons.wikimedia.org/wiki/File:IagoabIdwalapMeurig_historieofcambria.png) · Q32735 · v179
 - [ ] **Iaroslav Ier le Sage** (978–1054 ; Riourikides · Grand-prince de Kiev (1019-1054)) `a2006b61` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Yaroslav_I_the_Wise_-_fresco_of_the_Novospassky_Monastery.png](https://commons.wikimedia.org/wiki/File:Yaroslav_I_the_Wise_-_fresco_of_the_Novospassky_Monastery.png) · Q188943 · v181
 - [ ] **Iaroslav II de Vladimir** (1191–1246 ; Riourikides · Grand-prince de Vladimir (1238-1246)) `54415377` — image (peinture, miniature ou photo) · PD · [Yaroslav_II_Vsevolodovich_grand_duke_of_Vladimir.jpg](https://commons.wikimedia.org/wiki/File:Yaroslav_II_Vsevolodovich_grand_duke_of_Vladimir.jpg) · Q359396 · v178
+- [ ] **Ibrahim de Ghazni** (sans année ; Ghaznévides · Sultan ghaznévide (1059-1099)) `71ca6eb5` — pièce/sceau · CC BY-SA 3.0 · [IbrahimGhaznavidCoin.jpg](https://commons.wikimedia.org/wiki/File:IbrahimGhaznavidCoin.jpg) · Q141055 · v183
 - [ ] **Ibrahim Ier** (1615–1648 ; Ottomans · Sultan) `be64783e` — image (peinture, miniature ou photo) · PD · [Ibrahim_I.jpg](https://commons.wikimedia.org/wiki/File:Ibrahim_I.jpg) · Q168776 · v178
 - [ ] **Ibrahim Ismail de Johor** (1958–? ; Sultans de Johor · Sultan de Johor (depuis 2010)) `aa654db8` — image (peinture, miniature ou photo) · CC BY 4.0 · [King_Ibrahim_of_Malaysia_August_2025.jpg](https://commons.wikimedia.org/wiki/File:King_Ibrahim_of_Malaysia_August_2025.jpg) · Q2657043 · v178
 - [ ] **Ibrahim Pacha** (1789–1848 ; Dynastie de Méhémet-Ali · Wali d'Égypte (1848), conquérant de la Syrie) `f28e5ef2` — image (peinture, miniature ou photo) · PD · [Portrait_d'Ibrahim_Pacha_2.JPG](https://commons.wikimedia.org/wiki/File:Portrait_d%27Ibrahim_Pacha_2.JPG) · Q311789 · v178
@@ -965,15 +1092,20 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Impératrice Ma** (1332–1382 ; Ma · Épouse de Hongwu) `ef8a1e14` — image (peinture, miniature ou photo) · PD · [孝慈高皇后1.jpg](https://commons.wikimedia.org/wiki/File:%E5%AD%9D%E6%85%88%E9%AB%98%E7%9A%87%E5%90%8E1.jpg) · Q1068941 · v178
 - [ ] **Impératrice Masako (Owada)** (1963–? ; Owada · Épouse de Naruhito) `f3ee7b65` — image (peinture, miniature ou photo) · CC0 · [Empress_Masako_at_TICAD7.jpg](https://commons.wikimedia.org/wiki/File:Empress_Masako_at_TICAD7.jpg) · Q230433 · v178
 - [ ] **Impératrice Michiko (Shōda)** (1934–? ; Shōda · Épouse d'Akihito) `15896f2d` — image (peinture, miniature ou photo) · CC BY 4.0 · [Empress_Michiko_Formal_Portrait_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Empress_Michiko_Formal_Portrait_%28cropped%29.jpg) · Q87610 · v181
+- [ ] **Impératrice Myeongseong (reine Min)** (1851–1895 ; Joseon (Yi) · Épouse de Gojong, assassinée) `1015791d` — image (peinture, miniature ou photo) · Public domain · [Queen_Min-oval_portrait.jpg](https://commons.wikimedia.org/wiki/File:Queen_Min-oval_portrait.jpg) · Q464503 · v183
 - [ ] **Impératrice Shōken (Ichijō Haruko)** (1849–1914 ; Ichijō · Épouse de Meiji) `0ce588e8` — image (peinture, miniature ou photo) · PD · [Empress_Shoken2.jpg](https://commons.wikimedia.org/wiki/File:Empress_Shoken2.jpg) · Q269520 · v178
 - [ ] **Impératrice Teimei (Kujō Sadako)** (1884–1951 ; Kujō · Épouse de Taishō) `3d928bf2` — image (peinture, miniature ou photo) · Public domain · [Empress_Sadako-big-1912.jpg](https://commons.wikimedia.org/wiki/File:Empress_Sadako-big-1912.jpg) · Q1197656 · v181
 - [ ] **Inca Roca** (?–1380 ; Sapa Inca · Sapa Inca (c. 1350-1380)) `98d9baf9` — image (peinture, miniature ou photo) · PD · [Brooklyn_Museum_-_Inca_Roca,_Sixth_Inca,_1_of_14_Portraits_of_Inca_Kings.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Inca_Roca%2C_Sixth_Inca%2C_1_of_14_Portraits_of_Inca_Kings.jpg) · Q377942 · v178
 - [ ] **Inès de Castro** (1325–1355 ; Maison de Bourgogne (Portugal) · Maîtresse puis épouse posthume de Pierre Ier, assassinée) `d4baa6f1` — image (peinture, miniature ou photo) · Public domain · [8-_Rainha_D._Inês_-_A_Morta.jpg](https://commons.wikimedia.org/wiki/File:8-_Rainha_D._In%C3%AAs_-_A_Morta.jpg) · Q234022 · v182
 - [ ] **Ingeborg de Danemark** (1878–1958 ; Glücksbourg · Princesse de Suède) `3196cf28` — image (peinture, miniature ou photo) · PD · [Princess_Ingeborg_of_Denmark.jpg](https://commons.wikimedia.org/wiki/File:Princess_Ingeborg_of_Denmark.jpg) · Q234033 · v178
+- [ ] **Ingeborg Eriksdotter** (?–1254 ; Suède · Épouse de Birger Jarl) `d3afd589` — pièce/sceau · Public domain · [Ingiburga_of_Sweden_(1210s)_seal_1905.jpg](https://commons.wikimedia.org/wiki/File:Ingiburga_of_Sweden_%281210s%29_seal_1905.jpg) · Q467512 · v183
 - [ ] **Ingeborg Haakonsdatter** (1301–1361 ; Norvège · Duchesse de Suède) `27d900f9` — sculpture · Public domain · [Ingiburga_of_Sweden_(daughter_of_Hacon)_bust_2009_Linköping_(2)_crop.jpg](https://commons.wikimedia.org/wiki/File:Ingiburga_of_Sweden_%28daughter_of_Hacon%29_bust_2009_Link%C3%B6ping_%282%29_crop.jpg) · Q467530 · v181
+- [ ] **Ingeborg Magnusdotter** (1277–1319 ; Folkung · Fille de Magnus Ladulås) `9b163e34` — image (peinture, miniature ou photo) · CC BY 3.0 · [Ingeborg_Magnusdatter_af_Sverige_(Ringsted).jpg](https://commons.wikimedia.org/wiki/File:Ingeborg_Magnusdatter_af_Sverige_%28Ringsted%29.jpg) · Q1883688 · v183
 - [ ] **Ingegerd de Suède (Irène)** (1001–1050 ; Munsö (Suède) · Grande-princesse de Kiev) `b47837b7` — image (peinture, miniature ou photo) · Public domain · [Ярослав_Мудрый_и_Ингигерд_Транковского.jpg](https://commons.wikimedia.org/wiki/File:%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2_%D0%9C%D1%83%D0%B4%D1%80%D1%8B%D0%B9_%D0%B8_%D0%98%D0%BD%D0%B3%D0%B8%D0%B3%D0%B5%D1%80%D0%B4_%D0%A2%D1%80%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg) · Q2332287 · v181
 - [ ] **Ingrid Alexandra de Norvège** (2004–? ; Glücksbourg · Princesse héritière) `314f699d` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Prinsesse_Ingrid_Alexandra_Kadettangen_03.jpg](https://commons.wikimedia.org/wiki/File:Prinsesse_Ingrid_Alexandra_Kadettangen_03.jpg) · Q165249 · v178
 - [ ] **Ingrid de Suède** (1910–2000 ; Bernadotte (Suède) · Reine de Danemark) `a78782ce` — image (peinture, miniature ou photo) · CC0 · [Ingrid_of_Sweden_and_Denmark_1954.jpg](https://commons.wikimedia.org/wiki/File:Ingrid_of_Sweden_and_Denmark_1954.jpg) · Q163010 · v178
+- [ ] **Ingyō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 19)) `9646ccee` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ingyō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ingy%C5%8D.jpg) · Q349258 · v183
+- [ ] **Injong (Goryeo)** (1109–1146 ; Goryeo (Wang) · Roi (1122-1146)) `aea4d6bf` — image (peinture, miniature ou photo) · CC BY 4.0 · [路允迪面见高丽仁宗.jpg](https://commons.wikimedia.org/wiki/File:%E8%B7%AF%E5%85%81%E8%BF%AA%E9%9D%A2%E8%A7%81%E9%AB%98%E4%B8%BD%E4%BB%81%E5%AE%97.jpg) · Q493874 · v183
 - [ ] **Iouri de Zvenigorod** (1374–1434 ; Riourikides · Grand-prince de Moscou (1433-1434)) `4c8f73e7` — image (peinture, miniature ou photo) · Public domain · [Jury_Zvenigorodsky_mal.jpg](https://commons.wikimedia.org/wiki/File:Jury_Zvenigorodsky_mal.jpg) · Q2622520 · v181
 - [ ] **Iouri II de Vladimir** (1189–1238 ; Riourikides · Grand-prince de Vladimir (1212-1238)) `85d72a3e` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Unknown_Artist_-_Iouri_II_de_Vladimir.jpg](https://commons.wikimedia.org/wiki/File:Unknown_Artist_-_Iouri_II_de_Vladimir.jpg) · Q547869 · v182
 - [ ] **Iouri III de Moscou** (1281–1325 ; Riourikides · Grand-prince de Vladimir (1318-1322)) `6cc96db9` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Юрий_III_Московский_(стенопись_Архангельского_собора).jpg](https://commons.wikimedia.org/wiki/File:%D0%AE%D1%80%D0%B8%D0%B9_III_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%28%D1%81%D1%82%D0%B5%D0%BD%D0%BE%D0%BF%D0%B8%D1%81%D1%8C_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%D0%B0%29.jpg) · Q297295 · v178
@@ -983,16 +1115,19 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Isabella de Danemark** (2007–? ; Glücksbourg · Prince / princesse de Danemark) `cd977188` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [The_Danish_Royal_Family_at_Amalienborg_-_Princess_Isabella.jpg](https://commons.wikimedia.org/wiki/File:The_Danish_Royal_Family_at_Amalienborg_-_Princess_Isabella.jpg) · Q1429306 · v178
 - [ ] **Isabelle d'Aragon (sainte Isabelle du Portugal)** (1271–1336 ; Maison de Barcelone · Reine du Portugal, épouse de Denis) `51b0fab8` — image (peinture, miniature ou photo) · PD · [6-_Rainha_D._Isabel_-_A_Santa.jpg](https://commons.wikimedia.org/wiki/File:6-_Rainha_D._Isabel_-_A_Santa.jpg) · Q235857 · v178
 - [ ] **Isabelle d'Este** (1474–1539 ; Este · Marquise de Mantoue) `7029062f` — image (peinture, miniature ou photo) · PD · [Da_Vinci_Isabella_d'Este.jpg](https://commons.wikimedia.org/wiki/File:Da_Vinci_Isabella_d%27Este.jpg) · Q593626 · v178
+- [ ] **Isabelle de Bourbon** (sans année ; Valois-Bourgogne · Seconde épouse de Charles le Téméraire, mère de Marie) `a68e4485` — image (peinture, miniature ou photo) · Public domain · [Isabella_of_Bourbon_Flemish_School_Hospice_Comtesse.jpg](https://commons.wikimedia.org/wiki/File:Isabella_of_Bourbon_Flemish_School_Hospice_Comtesse.jpg) · Q466300 · v183
 - [ ] **Isabelle de Clermont-Tarente** (1424–1465 ; Aragon-Naples · Reine de Naples, épouse de Ferrante Ier) `1e2ade20` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Isabella_Guilhem_de_Clermont.jpg](https://commons.wikimedia.org/wiki/File:Isabella_Guilhem_de_Clermont.jpg) · Q249953 · v181
 - [ ] **Isabelle de France** (1389–1409 ; Valois · Reine d'Angleterre, 2e épouse de Richard II) `f540feab` — image (peinture, miniature ou photo) · PD · [Isabela_Richard2-big.jpg](https://commons.wikimedia.org/wiki/File:Isabela_Richard2-big.jpg) · Q229901 · v178
 - [ ] **Isabelle de France (reine de Navarre)** (1241–1271 ; Capétiens · Reine de Navarre, épouse de Thibaut II) `bd0bae4a` — image (peinture, miniature ou photo) · PD · [Isabella_of_France_(1242-1271)_(cropped).png](https://commons.wikimedia.org/wiki/File:Isabella_of_France_%281242-1271%29_%28cropped%29.png) · Q257141 · v178
 - [ ] **Isabelle de Médicis** (1542–1576 ; Médicis · Duchesse de Bracciano) `3263323d` — image (peinture, miniature ou photo) · PD · [Isabella_de'_Medici_02.jpg](https://commons.wikimedia.org/wiki/File:Isabella_de%27_Medici_02.jpg) · Q271831 · v178
+- [ ] **Isabelle de Portugal** (sans année ; Valois-Bourgogne · Mère de Charles le Téméraire) `666d47aa` — image (peinture, miniature ou photo) · Public domain · [Rogier_van_der_Weyden_(workshop_of)_-_Portrait_of_Isabella_of_Portugal.jpg](https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_%28workshop_of%29_-_Portrait_of_Isabella_of_Portugal.jpg) · Q466268 · v183
 - [ ] **Isabelle de Valois** (1348–1372 ; Valois · Comtesse de Vertus) `77045910` — image (peinture, miniature ou photo) · PD · [Isabella_of_Valois_(1348–1372).png](https://commons.wikimedia.org/wiki/File:Isabella_of_Valois_%281348%E2%80%931372%29.png) · Q679986 · v178
 - [ ] **Isabelle Ire de Jérusalem** (1172–1205 ; Anjou (Jérusalem) · Reine de Jérusalem, épouse d'Aimery) `7cb125e8` — image (peinture, miniature ou photo) · PD · [Isabella_I_of_Jerusalem.jpeg](https://commons.wikimedia.org/wiki/File:Isabella_I_of_Jerusalem.jpeg) · Q235629 · v178
 - [ ] **Isma'il Ier** (?–1325 ; Nasrides · Émir de Grenade (1314-1325)) `e8c5cded` — image (peinture, miniature ou photo) · Public domain · [Assassination_of_Ismail_I_of_Granada_by_Muhammad_ibn_Ismail,_1325.png](https://commons.wikimedia.org/wiki/File:Assassination_of_Ismail_I_of_Granada_by_Muhammad_ibn_Ismail%2C_1325.png) · Q563129 · v181
 - [ ] **Ismaïl Ier** (1487–1524 ; Safavides · Fondateur de l'Empire safavide (1501-1524)) `8ea9c0c9` — image (peinture, miniature ou photo) · PD · [Shah_Ismail_I_Safavid,_Behzad.jpg](https://commons.wikimedia.org/wiki/File:Shah_Ismail_I_Safavid%2C_Behzad.jpg) · Q214559 · v178
 - [ ] **Ismaïl II** (1537–1577 ; Safavides · Shah (1576-1577)) `041b1b67` — image (peinture, miniature ou photo) · Public domain · [Shah_Ismail_II_hunting._Frontispiece._Isma'il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin,_1576-77.jpg](https://commons.wikimedia.org/wiki/File:Shah_Ismail_II_hunting._Frontispiece._Isma%27il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin%2C_1576-77.jpg) · Q123088 · v182
 - [ ] **Ismaïl Pacha** (1830–1895 ; Dynastie de Méhémet-Ali · Khédive d'Égypte (1863-1879)) `7f4e0d71` — image (peinture, miniature ou photo) · PD · [Isma'il_Pasha.jpg](https://commons.wikimedia.org/wiki/File:Isma%27il_Pasha.jpg) · Q159378 · v178
+- [ ] **Itzcoatl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1427-1440)) `237f60e7` — image (peinture, miniature ou photo) · Public domain · [Itzcoatl.jpg](https://commons.wikimedia.org/wiki/File:Itzcoatl.jpg) · Q318072 · v183
 - [ ] **Ivan Alexandre** (?–1371 ; Chichman · Tsar de Bulgarie (1331-1371)) `da935432` — image (peinture, miniature ou photo) · PD · [Ivan_Alexander.jpg](https://commons.wikimedia.org/wiki/File:Ivan_Alexander.jpg) · Q122610 · v178
 - [ ] **Ivan Asen Ier** (?–1196 ; Asen · Tsar de Bulgarie (v. 1188-1196)) `57f11593` — image (peinture, miniature ou photo) · PD · [N_pavlovic_assen.jpg](https://commons.wikimedia.org/wiki/File:N_pavlovic_assen.jpg) · Q748091 · v178
 - [ ] **Ivan Asen II** (?–1241 ; Asen · Tsar de Bulgarie (1218-1241)) `37c8c29c` — image (peinture, miniature ou photo) · PD · [G_danchov_ivan_asen.jpg](https://commons.wikimedia.org/wiki/File:G_danchov_ivan_asen.jpg) · Q313427 · v178
@@ -1027,14 +1162,17 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jean II Comnène** (1087–1143 ; Comnène · Empereur byzantin) `6f0e73ad` — image (peinture, miniature ou photo) · Public domain · [Jean_II_Comnene.jpg](https://commons.wikimedia.org/wiki/File:Jean_II_Comnene.jpg) · Q41628 · v181
 - [ ] **Jean II de Chypre** (1418–1458 ; Lusignan · Roi de Chypre (1432-1458)) `70663dcd` — image (peinture, miniature ou photo) · CC0 · [Portret_van_Janus_II_van_Cyprus_Iohannes_Del_Gratia_Cipri_etc_Rex_(titel_op_object),_RP-P-OB-5821.jpg](https://commons.wikimedia.org/wiki/File:Portret_van_Janus_II_van_Cyprus_Iohannes_Del_Gratia_Cipri_etc_Rex_%28titel_op_object%29%2C_RP-P-OB-5821.jpg) · Q878962 · v178
 - [ ] **Jean II de Deux-Ponts** (1584–1635 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `5898b997` — image (peinture, miniature ou photo) · Public domain · [Johann_II_von_Pfalz-Zweibruecken.jpg](https://commons.wikimedia.org/wiki/File:Johann_II_von_Pfalz-Zweibruecken.jpg) · Q65796 · v181
+- [ ] **Jean II de France** (sans année ; Valois-Bourgogne · Roi de France, duc de Bourgogne (1361-1363)) `797bd2c4` — image (peinture, miniature ou photo) · Public domain · [Jean_II_Le_Bon_-_BnF_-_Musée_du_Louvre_Peinures_RF_2490.jpg](https://commons.wikimedia.org/wiki/File:Jean_II_Le_Bon_-_BnF_-_Mus%C3%A9e_du_Louvre_Peinures_RF_2490.jpg) · Q169992 · v183
 - [ ] **Jean II de Liechtenstein** (1840–1929 ; Liechtenstein · Prince de Liechtenstein (1858-1929), non marié) `de5dec15` — image (peinture, miniature ou photo) · PD · [John_Quincy_Adams_-_Porträt_des_Fürsten_Johann_II._von_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:John_Quincy_Adams_-_Portr%C3%A4t_des_F%C3%BCrsten_Johann_II._von_Liechtenstein.jpg) · Q317016 · v178
 - [ ] **Jean II de Palatinat-Simmern** (1492–1557 ; Wittelsbach (Simmern) · Comte palatin de Simmern) `89742c8f` — image (peinture, miniature ou photo) · PD · [JohannIISimmern.jpg](https://commons.wikimedia.org/wiki/File:JohannIISimmern.jpg) · Q67712 · v178
 - [ ] **Jean III de Suède** (1537–1592 ; Vasa (Suède) · Roi de Suède) `3161e73d` — image (peinture, miniature ou photo) · PD · [John_III_of_Sweden.jpg](https://commons.wikimedia.org/wiki/File:John_III_of_Sweden.jpg) · Q52944 · v178
 - [ ] **Jean III Sobieski** (1629–1696 ; Sobieski · Roi de Pologne (1674-1696)) `68cea387` — image (peinture, miniature ou photo) · Public domain · [Schultz_John_III_Sobieski.jpg](https://commons.wikimedia.org/wiki/File:Schultz_John_III_Sobieski.jpg) · Q53454 · v181
 - [ ] **Jean III Vatatzès** (1192–1254 ; Laskaris · Empereur byzantin) `ac141afe` — image (peinture, miniature ou photo) · Public domain · [149_-_John_III_Doukas_Vatatzes_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:149_-_John_III_Doukas_Vatatzes_%28Mutinensis_-_color%29.png) · Q37072 · v181
 - [ ] **Jean IV Lascaris** (1250–1305 ; Laskaris · Empereur byzantin) `a5156f30` — image (peinture, miniature ou photo) · PD · [John_IV_Laskaris_miniature.jpg](https://commons.wikimedia.org/wiki/File:John_IV_Laskaris_miniature.jpg) · Q37088 · v178
+- [ ] **Jean V Paléologue** (1332–1391 ; Paléologue · Empereur byzantin) `72e522c8` — image (peinture, miniature ou photo) · Public domain · [Giovanni_V_di_Bisanzio_monete.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_V_di_Bisanzio_monete.jpg) · Q37070 · v183
 - [ ] **Jean VI** (1767–1826 ; Maison de Bragance · Roi du Portugal (1816-1826)) `a3b37039` — image (peinture, miniature ou photo) · Public domain · [Retrato_D._Joao_(Henri-François_Riesener).jpg](https://commons.wikimedia.org/wiki/File:Retrato_D._Joao_%28Henri-Fran%C3%A7ois_Riesener%29.jpg) · Q676301 · v182
 - [ ] **Jean VI Cantacuzène** (1292–1383 ; Cantacuzène · Empereur byzantin) `7bbef145` — image (peinture, miniature ou photo) · PD · [John_VI_Kantakouzenos.jpg](https://commons.wikimedia.org/wiki/File:John_VI_Kantakouzenos.jpg) · Q37084 · v178
+- [ ] **Jean VII Paléologue** (1370–1408 ; Paléologue · Empereur byzantin) `4075d6d2` — pièce/sceau · Public domain · [Half_Stavraton_John_VII.jpg](https://commons.wikimedia.org/wiki/File:Half_Stavraton_John_VII.jpg) · Q37074 · v183
 - [ ] **Jean VIII Paléologue** (1392–1448 ; Paléologue · Empereur byzantin) `0fc88c3e` — image (peinture, miniature ou photo) · PD · [Palaio.jpg](https://commons.wikimedia.org/wiki/File:Palaio.jpg) · Q37062 · v178
 - [ ] **Jean Visconti** (1290–1354 ; Visconti · Archevêque et seigneur de Milan) `74eecbe8` — image (peinture, miniature ou photo) · PD · [Visconti,_Giovanni_(1290-1354).jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Giovanni_%281290-1354%29.jpg) · Q777163 · v178
 - [ ] **Jean-Casimir du Palatinat** (1543–1592 ; Wittelsbach (Simmern) · Régent du Palatinat, chef du parti calviniste) `7cee674d` — image (peinture, miniature ou photo) · PD · [Johann_Casimir_(Pfalz).jpg](https://commons.wikimedia.org/wiki/File:Johann_Casimir_%28Pfalz%29.jpg) · Q62482 · v178
@@ -1051,15 +1189,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jean-Sigismond Zápolya** (1540–1571 ; Zápolya · Roi élu de Hongrie, premier prince de Transylvanie) `b9cb5eac` — image (peinture, miniature ou photo) · Public domain · [Jan_Zygmunt_Zapolya.jpg](https://commons.wikimedia.org/wiki/File:Jan_Zygmunt_Zapolya.jpg) · Q313396 · v182
 - [ ] **Jean, duc d'Östergötland** (1589–1618 ; Vasa · Duc d'Östergötland) `6a232d78` — image (peinture, miniature ou photo) · PD · [Duke_of_Ostrogothia.jpg](https://commons.wikimedia.org/wiki/File:Duke_of_Ostrogothia.jpg) · Q1383646 · v178
 - [ ] **Jeanne d'Angleterre** (1210–1238 ; Plantagenêts · Reine d'Écosse, épouse d'Alexandre II) `fee3b75f` — image (peinture, miniature ou photo) · PD · [JoanEngland.jpg](https://commons.wikimedia.org/wiki/File:JoanEngland.jpg) · Q242287 · v178
+- [ ] **Jeanne d'Aragon (reine de Naples)** (1455–1517 ; Aragon-Naples · Seconde épouse de Ferrante Ier) `7eeb0730` — image (peinture, miniature ou photo) · Public domain · [Recueil._Portraits_de_Jeanne_d'Aragon,_femme_du_vice-roi_Ascanio_Colonna_(XVIe_s.)_-_btv1b103352986.jpg](https://commons.wikimedia.org/wiki/File:Recueil._Portraits_de_Jeanne_d%27Aragon%2C_femme_du_vice-roi_Ascanio_Colonna_%28XVIe_s.%29_-_btv1b103352986.jpg) · Q1077646 · v183
 - [ ] **Jeanne de France (reine de Navarre)** (1343–1373 ; Valois · Reine de Navarre, épouse de Charles II) `c4279528` — image (peinture, miniature ou photo) · PD · [Joan_of_Valois,_Queen_of_Navarre1.jpg](https://commons.wikimedia.org/wiki/File:Joan_of_Valois%2C_Queen_of_Navarre1.jpg) · Q917090 · v178
 - [ ] **Jeanne de Naples (reine, épouse de Ferrandino)** (1478–1518 ; Aragon-Naples · Reine de Naples) `0a69853a` — image (peinture, miniature ou photo) · Public domain · [Jeanne_d'Aragon_(BM_1871,1209.2124).jpg](https://commons.wikimedia.org/wiki/File:Jeanne_d%27Aragon_%28BM_1871%2C1209.2124%29.jpg) · Q948330 · v182
 - [ ] **Jeanne de Savoie (Giovanna)** (1907–2000 ; Savoie · Tsarine de Bulgarie) `d9c16e7f` — image (peinture, miniature ou photo) · PD · [Giovanna_of_Italy.jpg](https://commons.wikimedia.org/wiki/File:Giovanna_of_Italy.jpg) · Q235168 · v178
 - [ ] **Jeanne II de Naples** (1371–1435 ; Anjou-Naples · Reine de Naples (1414-1435)) `0f7d67d7` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Giovanna_II.jpg](https://commons.wikimedia.org/wiki/File:Giovanna_II.jpg) · Q236933 · v182
 - [ ] **Jeanne II de Navarre** (1312–1349 ; Évreux (Navarre) · Reine de Navarre (1328-1349)) `bb9cb492` — image (peinture, miniature ou photo) · Public domain · [Jana2Navarra_hlava.jpg](https://commons.wikimedia.org/wiki/File:Jana2Navarra_hlava.jpg) · Q230031 · v182
 - [ ] **Jeanne Ire de Naples** (1325–1382 ; Anjou-Naples · Reine de Naples (1343-1382), comtesse de Provence) `41f5b9f8` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Giovanna_I_di_Napoli_-_Niccolò_di_Tommaso_(1360_circa).jpg](https://commons.wikimedia.org/wiki/File:Giovanna_I_di_Napoli_-_Niccol%C3%B2_di_Tommaso_%281360_circa%29.jpg) · Q235381 · v182
+- [ ] **Jelena Šubić** (sans année ; Šubić de Bribir (Croatie) · Mère de Tvrtko Ier) `7da602bb` — image (peinture, miniature ou photo) · Public domain · [Jelena_Šubić.PNG](https://commons.wikimedia.org/wiki/File:Jelena_%C5%A0ubi%C4%87.PNG) · Q751780 · v183
 - [ ] **Jeongjo (Yi San)** (1752–1800 ; Joseon (Yi) · Roi (1776-1800)) `aeba0717` — image (peinture, miniature ou photo) · PD · [King_JeongJo_of_Joseon.jpg](https://commons.wikimedia.org/wiki/File:King_JeongJo_of_Joseon.jpg) · Q26530 · v178
 - [ ] **Jérémie Wiśniowiecki** (1612–1651 ; Wiśniowiecki · Prince, voïvode de Ruthénie) `785a34f9` — image (peinture, miniature ou photo) · Public domain · [Jeremi_Wiśniowiecki.jpg](https://commons.wikimedia.org/wiki/File:Jeremi_Wi%C5%9Bniowiecki.jpg) · Q963002 · v182
 - [ ] **Jevrem Obrenović** (1790–1856 ; Obrenović · Frère de Miloš Ier, chef de la maison) `afa44604` — image (peinture, miniature ou photo) · PD · [Jevrem_Obrenović.jpg](https://commons.wikimedia.org/wiki/File:Jevrem_Obrenovi%C4%87.jpg) · Q749422 · v178
+- [ ] **Ji Dan (duc de Zhou)** (sans année ; Zhou (Ji) · Régent sous le roi Cheng) `fe38c392` — image (peinture, miniature ou photo) · Public domain · [Zhou_gong.jpg](https://commons.wikimedia.org/wiki/File:Zhou_gong.jpg) · Q468747 · v183
 - [ ] **Jia Nanfeng (impératrice Huijia)** (257–300 ; Jia · Impératrice de Chine, au cœur de la guerre des Huit Princes) `a11fdb1f` — image (peinture, miniature ou photo) · Public domain · [繡像三國演義續編_惠賈皇后.jpg](https://commons.wikimedia.org/wiki/File:%E7%B9%A1%E5%83%8F%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9%E7%BA%8C%E7%B7%A8_%E6%83%A0%E8%B3%88%E7%9A%87%E5%90%8E.jpg) · Q712318 · v181
 - [ ] **Jiajing (Zhu Houcong)** (1507–1567 ; Ming (Zhu) · Empereur (1521-1567)) `bf2d6481` — image (peinture, miniature ou photo) · PD · [Portrait_officiel_de_l'empereur_Jiajing.jpg](https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_l%27empereur_Jiajing.jpg) · Q10011 · v178
 - [ ] **Jianwen (Zhu Yunwen)** (1377–1402 ; Ming (Zhu) · Empereur (1398-1402)) `17954e50` — image (peinture, miniature ou photo) · PD · [Jianwen_Emperor.jpg](https://commons.wikimedia.org/wiki/File:Jianwen_Emperor.jpg) · Q9961 · v178
@@ -1068,6 +1209,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jigme Khesar Namgyel Wangchuck** (1980–? ; Wangchuck · Cinquième roi du Bhoutan (depuis 2006)) `e770a78d` — image (peinture, miniature ou photo) · CC BY 4.0 · [Jigme_Khesar_Namgyel_Wangchuck_at_the_Enthronement_of_Naruhito.jpg](https://commons.wikimedia.org/wiki/File:Jigme_Khesar_Namgyel_Wangchuck_at_the_Enthronement_of_Naruhito.jpg) · Q57376 · v179
 - [ ] **Jigme Singye Wangchuck** (1955–? ; Wangchuck · Quatrième roi du Bhoutan (1972-2006)) `a0acf6f2` — image (peinture, miniature ou photo) · Public domain · [Jigme_Singye_Wangchuck.jpg](https://commons.wikimedia.org/wiki/File:Jigme_Singye_Wangchuck.jpg) · Q200273 · v179
 - [ ] **Jigme Wangchuck** (1905–1952 ; Wangchuck · Deuxième roi du Bhoutan (1926-1952)) `0239e9f8` — image (peinture, miniature ou photo) · Public domain · [Bhutan-Jigme-Wangchuck.jpg](https://commons.wikimedia.org/wiki/File:Bhutan-Jigme-Wangchuck.jpg) · Q318177 · v182
+- [ ] **Jingtai (Zhu Qiyu)** (1428–1457 ; Ming (Zhu) · Empereur (1449-1457)) `dc2eaa1e` — image (peinture, miniature ou photo) · Public domain · [Jingtai.jpg](https://commons.wikimedia.org/wiki/File:Jingtai.jpg) · Q9988 · v183
 - [ ] **Jitō** (646–703 ; Famille impériale du Japon · Impératrice régnante du Japon (n° 41)) `766dcced` — image (peinture, miniature ou photo) · Public domain · [Empress_Jito_by_Katsukawa_Shunsho.png](https://commons.wikimedia.org/wiki/File:Empress_Jito_by_Katsukawa_Shunsho.png) · Q232026 · v182
 - [ ] **Joachim de Danemark** (1969–? ; Glücksbourg · Prince de Danemark) `2c473c0c` — image (peinture, miniature ou photo) · PD · [Joachim_of_Denmark_Dannebrogs_800-årsdag,_Københavns_Domkirke,_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Joachim_of_Denmark_Dannebrogs_800-%C3%A5rsdag%2C_K%C3%B8benhavns_Domkirke%2C_%28cropped%29.jpg) · Q159101 · v178
 - [ ] **Joachim Murat** (1767–1815 ; Murat · Roi de Naples) `1d521e24` — image (peinture, miniature ou photo) · PD · [Murat2.jpg](https://commons.wikimedia.org/wiki/File:Murat2.jpg) · Q151173 · v178
@@ -1075,6 +1217,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Joseph de Saxe-Altenbourg** (1789–1868 ; Wettin (Saxe-Altenbourg) · Duc de Saxe-Altenbourg (1834-1848)) `8c42b435` — image (peinture, miniature ou photo) · PD · [Herzog_Joseph_von_Sachsen-Altenburg.jpg](https://commons.wikimedia.org/wiki/File:Herzog_Joseph_von_Sachsen-Altenburg.jpg) · Q213716 · v178
 - [ ] **Joseph-Charles de Sulzbach** (1694–1729 ; Wittelsbach (Sulzbach) · Prince héritier de Sulzbach) `69100adc` — image (peinture, miniature ou photo) · Public domain · [Joseph_Karl_Emanuel_von_Pfalz-Sulzbach_-_Peter_Jacob_Horemans.jpg](https://commons.wikimedia.org/wiki/File:Joseph_Karl_Emanuel_von_Pfalz-Sulzbach_-_Peter_Jacob_Horemans.jpg) · Q63649 · v181
 - [ ] **Joseph-Jean-Adam de Liechtenstein** (1690–1732 ; Liechtenstein · Prince de Liechtenstein (1721-1732)) `19723825` — image (peinture, miniature ou photo) · Public domain · [Josef_Johann_Adam_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Josef_Johann_Adam_v_Liechtenstein.jpg) · Q693086 · v182
+- [ ] **Josépha de Fürstenberg-Weitra** (sans année ; Fürstenberg-Weitra · Princesse de Liechtenstein) `75956b3e` — image (peinture, miniature ou photo) · Public domain · [Josepha_Sophie_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Josepha_Sophie_v_Liechtenstein.jpg) · Q445851 · v183
 - [ ] **Joséphine de Belgique** (1872–1958 ; Saxe-Cobourg (Belgique) · Princesse de Hohenzollern) `7b66f575` — image (peinture, miniature ou photo) · PD · [Joséphine_Caroline_of_Belgium,_Princess_of_Hohenzollern.jpg](https://commons.wikimedia.org/wiki/File:Jos%C3%A9phine_Caroline_of_Belgium%2C_Princess_of_Hohenzollern.jpg) · Q269400 · v178
 - [ ] **Joséphine de Danemark** (2011–? ; Glücksbourg · Prince / princesse de Danemark) `03af998e` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [The_Danish_Royal_Family_at_Amalienborg_-_Princess_Josephine.jpg](https://commons.wikimedia.org/wiki/File:The_Danish_Royal_Family_at_Amalienborg_-_Princess_Josephine.jpg) · Q3185931 · v178
 - [ ] **Joséphine de Leuchtenberg** (1807–1876 ; Leuchtenberg · Reine de Suède et de Norvège) `b47f1c54` — image (peinture, miniature ou photo) · PD · [Жозефина_Лейхтенбергская,_королева_Швеции_и_Норвегии.jpg](https://commons.wikimedia.org/wiki/File:%D0%96%D0%BE%D0%B7%D0%B5%D1%84%D0%B8%D0%BD%D0%B0_%D0%9B%D0%B5%D0%B9%D1%85%D1%82%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%2C_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0_%D0%A8%D0%B2%D0%B5%D1%86%D0%B8%D0%B8_%D0%B8_%D0%9D%D0%BE%D1%80%D0%B2%D0%B5%D0%B3%D0%B8%D0%B8.jpg) · Q229810 · v178
@@ -1082,7 +1225,11 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jovan Branković** (?–1502 ; Branković · Despote titulaire de Serbie (1493-1502)) `84cdfb2f` — image (peinture, miniature ou photo) · PD · [Jovan_Branković,_by_Andreja_Raičević.jpg](https://commons.wikimedia.org/wiki/File:Jovan_Brankovi%C4%87%2C_by_Andreja_Rai%C4%8Devi%C4%87.jpg) · Q1959796 · v178
 - [ ] **Judith de Bohême** (1056–1086 ; Přemyslides · Duchesse de Pologne) `6ed2ddce` — image (peinture, miniature ou photo) · Public domain · [Michał_Stachowicz_-_Judith_of_Bohemia.jpg](https://commons.wikimedia.org/wiki/File:Micha%C5%82_Stachowicz_-_Judith_of_Bohemia.jpg) · Q2418631 · v181
 - [ ] **Judith de Schweinfurt** (1003–1058 ; Schweinfurt (Bavière) · Duchesse de Bohême) `7a23b3e1` — image (peinture, miniature ou photo) · PD · [Jitka_od_Břetislava.jpg](https://commons.wikimedia.org/wiki/File:Jitka_od_B%C5%99etislava.jpg) · Q61978 · v178
+- [ ] **Julia Flavia** (sans année ; Flaviens · Fille de Titus (peut-être)) `1780f750` — sculpture · CC0 · [Portrait_Head_of_Julia_Titi,_front_-_Getty_Museum_(58.AA.1).jpg](https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Julia_Titi%2C_front_-_Getty_Museum_%2858.AA.1%29.jpg) · Q239314 · v183
 - [ ] **Júlia Hunyady de Kéthely** (1831–1919 ; Hunyady (Hongrie) · Princesse de Serbie) `76a6f8d2` — image (peinture, miniature ou photo) · PD · [Hunyady_Júlia_szerb_fejedelemné.jpg](https://commons.wikimedia.org/wiki/File:Hunyady_J%C3%BAlia_szerb_fejedelemn%C3%A9.jpg) · Q2330944 · v178
+- [ ] **Julia Maesa** (sans année ; Sévères · Sœur de Julia Domna) `ebe11dea` — image (peinture, miniature ou photo) · CC BY 3.0 · [Woman_from_Severan_dinasty_(casting_in_Pushkin_museum)_01_by_shakko.jpg](https://commons.wikimedia.org/wiki/File:Woman_from_Severan_dinasty_%28casting_in_Pushkin_museum%29_01_by_shakko.jpg) · Q231258 · v183
+- [ ] **Julia Mamaea** (sans année ; Sévères · Fille de Maesa, mère de Sévère Alexandre) `73f19b1f` — image (peinture, miniature ou photo) · CC BY 3.0 · [Julia_mammea01_pushkin.jpg](https://commons.wikimedia.org/wiki/File:Julia_mammea01_pushkin.jpg) · Q235090 · v183
+- [ ] **Julia Soaemias** (sans année ; Sévères · Fille de Maesa, mère d'Élagabal) `c091ec22` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Perge_-_Julia_Soemias_2.jpg](https://commons.wikimedia.org/wiki/File:Perge_-_Julia_Soemias_2.jpg) · Q232380 · v183
 - [ ] **Juliana des Pays-Bas** (1909–2004 ; Orange-Nassau · Reine des Pays-Bas) `55a8be6c` — image (peinture, miniature ou photo) · CC0 · [Portrait_of_Queen_Juliana,_1973.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Queen_Juliana%2C_1973.jpg) · Q154946 · v178
 - [ ] **Julie Clary** (1771–1845 ; Clary · Reine de Naples puis d'Espagne, épouse de Joseph) `58437982` — image (peinture, miniature ou photo) · Public domain · [Julie_Clary_by_Robert_Lefèvre.jpg](https://commons.wikimedia.org/wiki/File:Julie_Clary_by_Robert_Lef%C3%A8vre.jpg) · Q235412 · v181
 - [ ] **Julien** (?–363 ; Constantiniens · Empereur romain (360-363)) `0351677a` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [JulianusII-antioch(360-363)-CNG.jpg](https://commons.wikimedia.org/wiki/File:JulianusII-antioch%28360-363%29-CNG.jpg) · Q33941 · v181
@@ -1105,18 +1252,23 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Kayumars** (?–1290 ; Sultanat de Delhi · Sultan de Delhi (1290)) `6a9af1d1` — pièce/sceau · CC BY-SA 3.0 · [Copper_coin_of_Shamsuddin_kayumars.jpg](https://commons.wikimedia.org/wiki/File:Copper_coin_of_Shamsuddin_kayumars.jpg) · Q3695807 · v179
 - [ ] **Kazan** (968–1008 ; Famille impériale du Japon · Empereur du Japon (n° 65)) `abfd7cd2` — image (peinture, miniature ou photo) · PD · [Tennō_Kazan.jpg](https://commons.wikimedia.org/wiki/File:Tenn%C5%8D_Kazan.jpg) · Q361000 · v178
 - [ ] **Keitai** (450–531 ; Famille impériale du Japon · Empereur du Japon (n° 26)) `4c2d7495` — sculpture · CC BY-SA 3.0 · [Statue_of_Emperor_Keitai.jpg](https://commons.wikimedia.org/wiki/File:Statue_of_Emperor_Keitai.jpg) · Q349277 · v181
+- [ ] **Kenzō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 23)) `04fb43b3` — image (peinture, miniature ou photo) · Public domain · [Emperor_Kenzō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Kenz%C5%8D.jpg) · Q360966 · v183
 - [ ] **Kęstutis** (1297–1382 ; Gediminides · Grand-duc de Lituanie) `0361553a` — image (peinture, miniature ou photo) · PD · [Kiejstut.JPG](https://commons.wikimedia.org/wiki/File:Kiejstut.JPG) · Q355869 · v178
 - [ ] **Khai Dinh** (1885–1925 ; Dynastie des Nguyen · Empereur du Viêt Nam (1916-1925)) `c3a5a62d` — image (peinture, miniature ou photo) · PD · [Roi-Khai-Dinh.jpg](https://commons.wikimedia.org/wiki/File:Roi-Khai-Dinh.jpg) · Q468758 · v178
 - [ ] **Khaled ben Abdelaziz** (1913–1982 ; Al Saoud · Roi d'Arabie saoudite (1975-1982)) `00e0d77e` — image (peinture, miniature ou photo) · Public domain · [Khalid_II_of_Saudi_Arabia_portrait.jpg](https://commons.wikimedia.org/wiki/File:Khalid_II_of_Saudi_Arabia_portrait.jpg) · Q208301 · v182
 - [ ] **Khalifa ben Hamad** (1932–2016 ; Al Thani · Émir du Qatar (1972-1995)) `fddaae8f` — image (peinture, miniature ou photo) · PD · [Khalifa_bin_Hamad_Al_Thani_(1972)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Khalifa_bin_Hamad_Al_Thani_%281972%29_%28cropped%29.jpg) · Q2072385 · v178
 - [ ] **Khalifa ben Zayed** (1948–2022 ; Al Nahyan · Président des Émirats arabes unis (2004-2022)) `1452df01` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Sheikh_Khalifa.jpg](https://commons.wikimedia.org/wiki/File:Sheikh_Khalifa.jpg) · Q1059948 · v178
 - [ ] **Kham Souk (Champassak)** (1839–1900 ; Maisons royales du Laos · Prince de Champassak, père de Ratsadanay) `62edc692` — image (peinture, miniature ou photo) · Public domain · [Champassak-Kham-Souk.jpg](https://commons.wikimedia.org/wiki/File:Champassak-Kham-Souk.jpg) · Q1740509 · v182
+- [ ] **Kham Souk (Luang Prabang)** (1840–1904 ; Maisons royales du Laos · Roi de Luang Prabang (1895-1904)) `f4c058c3` — image (peinture, miniature ou photo) · Public domain · [Laotian_King_Zakarine.jpg](https://commons.wikimedia.org/wiki/File:Laotian_King_Zakarine.jpg) · Q772678 · v183
 - [ ] **Khizr Khan** (?–1421 ; Sultanat de Delhi · Sultan de Delhi (1414-1421), dynastie Sayyid) `d5e62332` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Khizr_Khan_(4).jpg](https://commons.wikimedia.org/wiki/File:Khizr_Khan_%284%29.jpg) · Q2741754 · v178
 - [ ] **Khosro II Parviz** (570–628 ; Sassanides · Roi des rois (590-628), dernière grande guerre contre Byzance) `7b275930` — sculpture · CC BY-SA 3.0 · [Taq-e_Bostan_-_detail_of_equestrian_statue.jpg](https://commons.wikimedia.org/wiki/File:Taq-e_Bostan_-_detail_of_equestrian_statue.jpg) · Q212732 · v181
+- [ ] **Khusrau Malik** (?–1191 ; Ghaznévides · Dernier sultan ghaznévide (1160-1186)) `1bd1304a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Billon_Jital_of_Khusrau_Malik_(Ghaznavid_empire),_struck_in_Lahore.jpg](https://commons.wikimedia.org/wiki/File:Billon_Jital_of_Khusrau_Malik_%28Ghaznavid_empire%29%2C_struck_in_Lahore.jpg) · Q140973 · v183
 - [ ] **Kigeli IV Rwabugiri** (1840–1895 ; Bami du Rwanda · Mwami du Rwanda (1867-1895)) `5bb9c291` — image (peinture, miniature ou photo) · PD · [Mwami_Kigeri_IV_Rwabugiri.jpg](https://commons.wikimedia.org/wiki/File:Mwami_Kigeri_IV_Rwabugiri.jpg) · Q327452 · v178
+- [ ] **Kinmei** (509–571 ; Famille impériale du Japon · Empereur du Japon (n° 29)) `8182b1a3` — image (peinture, miniature ou photo) · Public domain · [Emperor_Kinmei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Kinmei.jpg) · Q329792 · v183
 - [ ] **Kira Kirillovna de Russie** (1909–1967 ; Romanov · Princesse de Prusse) `26b78212` — image (peinture, miniature ou photo) · Public domain · [Grand_Duchess_Kira_Kirillovna_of_Russia.jpg](https://commons.wikimedia.org/wiki/File:Grand_Duchess_Kira_Kirillovna_of_Russia.jpg) · Q237341 · v181
 - [ ] **Knud de Danemark** (1900–1976 ; Glücksbourg · Prince héréditaire) `64d3eb25` — image (peinture, miniature ou photo) · CC BY 4.0 · [Prince_Knud_in_uniform_by_Elfelt_&_Co_08.jpg](https://commons.wikimedia.org/wiki/File:Prince_Knud_in_uniform_by_Elfelt_%26_Co_08.jpg) · Q381069 · v178
 - [ ] **Knud Lavard** (1096–1131 ; Estridsen · Duc de Slesvig, père de Valdemar Ier) `0a4ea258` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Knut_Lavard.jpg](https://commons.wikimedia.org/wiki/File:Knut_Lavard.jpg) · Q434760 · v178
+- [ ] **Knud VI** (1162–1202 ; Estridsen · Roi de Danemark) `45ab789d` — image (peinture, miniature ou photo) · Public domain · [Knud_den_Sjettes_segl.png](https://commons.wikimedia.org/wiki/File:Knud_den_Sjettes_segl.png) · Q359596 · v183
 - [ ] **Knut Ier Eriksson** (?–1196 ; Suède · Roi de Suède) `1615e9c8` — image (peinture, miniature ou photo) · Public domain · [Canute_I_of_Sweden_c_1290.jpg](https://commons.wikimedia.org/wiki/File:Canute_I_of_Sweden_c_1290.jpg) · Q320977 · v181
 - [ ] **Kōbun** (648–672 ; Famille impériale du Japon · Empereur du Japon (n° 39)) `5ccaf7bf` — image (peinture, miniature ou photo) · Public domain · [Emperor_Kōbun.jpg](https://commons.wikimedia.org/wiki/File:Emperor_K%C5%8Dbun.jpg) · Q357242 · v181
 - [ ] **Kōgon (Cour du Nord)** (1313–1364 ; Famille impériale du Japon · Empereur du Japon de la Cour du Nord (Nord 1)) `0cc1fbfa` — image (peinture, miniature ou photo) · PD · [光厳法皇像.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%89%E5%8E%B3%E6%B3%95%E7%9A%87%E5%83%8F.jpg) · Q471885 · v178
@@ -1130,8 +1282,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Konoe** (1139–1155 ; Famille impériale du Japon · Empereur du Japon (n° 76)) `17f66a35` — image (peinture, miniature ou photo) · PD · [Emperor_Konoe_by_Kōtarō_Miyake.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Konoe_by_K%C5%8Dtar%C5%8D_Miyake.jpg) · Q373997 · v178
 - [ ] **Kösem Sultan** (1589–1651 ; Ottomans · Épouse d'Ahmed Ier, mère de Mourad IV et d'Ibrahim, régente) `d3ec139f` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Claes_Rålamb_Kösem_Sultan.png](https://commons.wikimedia.org/wiki/File:Claes_R%C3%A5lamb_K%C3%B6sem_Sultan.png) · Q61127 · v178
 - [ ] **Kōtoku** (597–654 ; Famille impériale du Japon · Empereur du Japon (n° 36)) `145db2c1` — image (peinture, miniature ou photo) · Public domain · [Emperor_Kotoku.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Kotoku.jpg) · Q317980 · v182
+- [ ] **Krum** (?–814 ; Krum · Khan de Bulgarie (v. 803-814)) `442d8814` — image (peinture, miniature ou photo) · Public domain · [Krum33.jpg](https://commons.wikimedia.org/wiki/File:Krum33.jpg) · Q192104 · v183
 - [ ] **Kubilaï Khan (Yuan Shizu)** (1215–1294 ; Gengiskhanides · Grand khan, fondateur de la dynastie Yuan (1271-1294)) `7ca95b8a` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumKhubilaiPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg) · Q7523 · v179
 - [ ] **Külüg Khan (Yuan Wuzong)** (1281–1311 ; Gengiskhanides · Empereur Yuan (1307-1311)) `b0713b53` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumQaishanKulugPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumQaishanKulugPortrait.jpg) · Q8532 · v179
+- [ ] **Kusala (Yuan Mingzong)** (1300–1329 ; Gengiskhanides · Empereur Yuan (1329)) `83beb51f` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Khutughtu_Khan_Kusala.jpg](https://commons.wikimedia.org/wiki/File:Khutughtu_Khan_Kusala.jpg) · Q8659 · v183
 - [ ] **Ladislas Ier de Naples** (1377–1414 ; Anjou-Naples · Roi de Naples (1386-1414)) `4263c204` — image (peinture, miniature ou photo) · PD · [Ladislao_d'Angiò_re_di_Napoli.jpg](https://commons.wikimedia.org/wiki/File:Ladislao_d%27Angi%C3%B2_re_di_Napoli.jpg) · Q317593 · v178
 - [ ] **Ladislas II** (1131–1163 ; Árpád · Roi de Hongrie (1162-1163)) `03b0b8c9` — image (peinture, miniature ou photo) · PD · [Chronicon_Pictum_P121_A_korona_elrablása.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P121_A_korona_elrabl%C3%A1sa.JPG) · Q87044 · v178
 - [ ] **Ladislas II l'Exilé** (1105–1159 ; Piast · Haut-duc de Pologne (1138-1146)) `522c29e7` — image (peinture, miniature ou photo) · Public domain · [Wladyslaw_II_Wygnaniec_(275008).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_II_Wygnaniec_%28275008%29.jpg) · Q54051 · v181
@@ -1158,11 +1312,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Léopold IV le Généreux** (1108–1141 ; Babenberg · Margrave d'Autriche (1136-1141), duc de Bavière) `87ed6da2` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Stift_Heiligenkreuz_-_Babenbergerfenster_7_Leopold.jpg](https://commons.wikimedia.org/wiki/File:Stift_Heiligenkreuz_-_Babenbergerfenster_7_Leopold.jpg) · Q280495 · v181
 - [ ] **Léopold V le Vertueux** (1157–1194 ; Babenberg · Duc d'Autriche (1177-1194) et de Styrie (1192)) `ab6f5fa5` — image (peinture, miniature ou photo) · Public domain · [Herzog_Leopold_V._Babenberg.jpg](https://commons.wikimedia.org/wiki/File:Herzog_Leopold_V._Babenberg.jpg) · Q319713 · v181
 - [ ] **Léopold VI le Glorieux** (1176–1230 ; Babenberg · Duc d'Autriche et de Styrie (1198-1230)) `2dd3f89f` — image (peinture, miniature ou photo) · Public domain · [LeopoldVI.jpg](https://commons.wikimedia.org/wiki/File:LeopoldVI.jpg) · Q437303 · v181
+- [ ] **Léopoldine de Sternberg** (sans année ; Sternberg · Princesse de Liechtenstein) `8bfcd898` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Portrait_of_Princess_Maria_Leopoldine_von_Liechtenstein,_née_Countess_von_Sternberg_(1733-1809).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Princess_Maria_Leopoldine_von_Liechtenstein%2C_n%C3%A9e_Countess_von_Sternberg_%281733-1809%29.jpg) · Q274521 · v183
 - [ ] **Leszek II le Noir** (1241–1288 ; Piast · Haut-duc de Pologne (1279-1288)) `c2161757` — image (peinture, miniature ou photo) · Public domain · [Leszek_Czarny_(76844125)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Leszek_Czarny_%2876844125%29_%28cropped%29.jpg) · Q53994 · v181
 - [ ] **Letsie III** (1963–? ; Rois du Lesotho · Roi du Lesotho (1990-1995 ; depuis 1996)) `b314422e` — image (peinture, miniature ou photo) · CC BY 4.0 · [King_Letsie_III_at_the_Enthronement_of_Naruhito_(1).jpg](https://commons.wikimedia.org/wiki/File:King_Letsie_III_at_the_Enthronement_of_Naruhito_%281%29.jpg) · Q57537 · v179
 - [ ] **Lilian Baels** (1916–2002 ; Baels · Princesse de Réthy) `f8a6c4f3` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Mary_Lilian_Baels.jpg](https://commons.wikimedia.org/wiki/File:Mary_Lilian_Baels.jpg) · Q81179 · v178
 - [ ] **Liudolf de Souabe** (930–957 ; Ottoniens · Duc de Souabe) `0c9a2bf3` — image (peinture, miniature ou photo) · Public domain · [Liudolf_of_Swabia_and_his_wife_Ida.jpg](https://commons.wikimedia.org/wiki/File:Liudolf_of_Swabia_and_his_wife_Ida.jpg) · Q504535 · v181
+- [ ] **Livie** (sans année ; Julio-Claudiens · Mère de Tibère et de Drusus) `a0123866` — image (peinture, miniature ou photo) · Public domain · [(Toulouse)_Livie_Musée_Saint-Raymond_Ra_340.jpg](https://commons.wikimedia.org/wiki/File:%28Toulouse%29_Livie_Mus%C3%A9e_Saint-Raymond_Ra_340.jpg) · Q469701 · v183
 - [ ] **Lloque Yupanqui** (?–1290 ; Sapa Inca · Sapa Inca (c. 1260-1290)) `498de58d` — image (peinture, miniature ou photo) · PD · [Brooklyn_Museum_-_Lloqui_Ypanqui,_Third_Inca,_1_of_14_Portraits_of_Inca_Kings.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Lloqui_Ypanqui%2C_Third_Inca%2C_1_of_14_Portraits_of_Inca_Kings.jpg) · Q165928 · v178
+- [ ] **Llywelyn ab Iorwerth** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1195-1240)) `f86d2316` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Pen_Llywelyn_ab_Iorwerth,_Castell_Degannwy.png](https://commons.wikimedia.org/wiki/File:Pen_Llywelyn_ab_Iorwerth%2C_Castell_Degannwy.png) · Q467685 · v183
 - [ ] **Llywelyn ap Gruffudd** (?–1282 ; Rois de Gwynedd · Roi de Gwynedd (1246-1282)) `d8e571c6` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Llewelyn_Ein_Llyw_Olaf.jpg](https://commons.wikimedia.org/wiki/File:Llewelyn_Ein_Llyw_Olaf.jpg) · Q369651 · v178
 - [ ] **Llywelyn ap Seisyll** (?–1023 ; Rois de Gwynedd · Roi de Gwynedd (1018-1023)) `70fa89bb` — image (peinture, miniature ou photo) · Public domain · [LlywelynapSeisyll_historieofcambria.png](https://commons.wikimedia.org/wiki/File:LlywelynapSeisyll_historieofcambria.png) · Q953828 · v179
 - [ ] **Longqing (Zhu Zaiji)** (1537–1572 ; Ming (Zhu) · Empereur (1567-1572)) `260a1810` — image (peinture, miniature ou photo) · Public domain · [MingMuzong1.jpg](https://commons.wikimedia.org/wiki/File:MingMuzong1.jpg) · Q10059 · v181
@@ -1175,6 +1332,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Louis de Savoie (roi consort de Chypre)** (1436–1482 ; Savoie · Comte de Genève, roi consort de Chypre) `5a3f6300` — image (peinture, miniature ou photo) · PD · [Louisdesavoyeroidechypre.jpg](https://commons.wikimedia.org/wiki/File:Louisdesavoyeroidechypre.jpg) · Q672446 · v178
 - [ ] **Louis de Tarente** (1320–1362 ; Anjou-Naples · Prince de Tarente, roi de Naples par mariage (1352-1362)) `878dfa74` — image (peinture, miniature ou photo) · PD · [Louis_of_Taranto.jpg](https://commons.wikimedia.org/wiki/File:Louis_of_Taranto.jpg) · Q738040 · v178
 - [ ] **Louis Ier** (1786–1868 ; Wittelsbach · Roi de Bavière) `e62118c0` — image (peinture, miniature ou photo) · PD · [Ludwig_I_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_I_of_Bavaria.jpg) · Q44361 · v178
+- [ ] **Louis Ier** (1838–1889 ; Maison de Bragance · Roi du Portugal (1861-1889)) `cfcd2a61` — image (peinture, miniature ou photo) · Public domain · [Louis_I,_Koning_van_Portugal_(1838_-_1889)_(1).jpg](https://commons.wikimedia.org/wiki/File:Louis_I%2C_Koning_van_Portugal_%281838_-_1889%29_%281%29.jpg) · Q156175 · v183
 - [ ] **Louis Ier d'Anjou** (1339–1384 ; Anjou-Naples · Duc d'Anjou, héritier désigné de Jeanne Ire) `3b7347e4` — image (peinture, miniature ou photo) · PD · [Louis-I-Anjou.jpg](https://commons.wikimedia.org/wiki/File:Louis-I-Anjou.jpg) · Q348961 · v178
 - [ ] **Louis Ier d'Étrurie** (1773–1803 ; Bourbon-Parme · Roi d'Étrurie) `b933c7de` — image (peinture, miniature ou photo) · PD · [Luis_de_Etruria.jpg](https://commons.wikimedia.org/wiki/File:Luis_de_Etruria.jpg) · Q444290 · v178
 - [ ] **Louis Ier de Monaco** (1642–1701 ; Grimaldi · Prince de Monaco (1662-1701)) `2c9ab53e` — image (peinture, miniature ou photo) · PD · [Portrait_Louis_I,_Prince_of_Monaco_by_an_unknown_artist.jpg](https://commons.wikimedia.org/wiki/File:Portrait_Louis_I%2C_Prince_of_Monaco_by_an_unknown_artist.jpg) · Q878282 · v178
@@ -1184,6 +1342,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Louis II de Monaco** (1870–1949 ; Grimaldi · Prince de Monaco (1922-1949)) `84a82748` — image (peinture, miniature ou photo) · PD · [Prince_Louis_II_of_Monaco_05670r.jpg](https://commons.wikimedia.org/wiki/File:Prince_Louis_II_of_Monaco_05670r.jpg) · Q316543 · v178
 - [ ] **Louis II Jagellon** (1506–1526 ; Jagellon · Roi de Bohême et de Hongrie (1516-1526)) `bfee8e31` — image (peinture, miniature ou photo) · PD · [Hans_Krell_001.jpg](https://commons.wikimedia.org/wiki/File:Hans_Krell_001.jpg) · Q157092 · v178
 - [ ] **Louis III** (1845–1921 ; Wittelsbach · Roi de Bavière (dernier roi, abdique en 1918)) `2ba63679` — image (peinture, miniature ou photo) · Public domain · [Photo_-_König_Ludwig_III._von_Bayern_-_Perscheid_-_um_1917.jpg](https://commons.wikimedia.org/wiki/File:Photo_-_K%C3%B6nig_Ludwig_III._von_Bayern_-_Perscheid_-_um_1917.jpg) · Q44393 · v181
+- [ ] **Louis III d'Anjou** (1403–1434 ; Anjou-Naples · Duc d'Anjou, héritier de Jeanne II) `d3202a37` — image (peinture, miniature ou photo) · Public domain · [Armorial_de_Gilles_le_Bouvier_BNF_Fr4985_f74.jpg](https://commons.wikimedia.org/wiki/File:Armorial_de_Gilles_le_Bouvier_BNF_Fr4985_f74.jpg) · Q447535 · v183
 - [ ] **Louis III de Gonzague** (1412–1478 ; Gonzague · Marquis de Mantoue) `da0571a0` — image (peinture, miniature ou photo) · Public domain · [Andrea_Mantegna_057.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_057.jpg) · Q969770 · v182
 - [ ] **Louis III du Palatinat** (1378–1436 ; Wittelsbach (Palatinat) · Électeur palatin (1410-1436)) `c7c9aed1` — image (peinture, miniature ou photo) · PD · [Ludwig_III._von_der_Pfalz.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_III._von_der_Pfalz.jpg) · Q64515 · v178
 - [ ] **Louis IV du Palatinat** (1424–1449 ; Wittelsbach (Palatinat) · Électeur palatin (1436-1449)) `26829c4f` — image (peinture, miniature ou photo) · Public domain · [Ludwig_IV._Hans_Wertinger.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_IV._Hans_Wertinger.jpg) · Q66918 · v182
@@ -1231,13 +1390,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Louise-Julienne d'Orange-Nassau** (1576–1644 ; Orange-Nassau · Électrice palatine) `976e2f0b` — image (peinture, miniature ou photo) · Public domain · [Louise_Juliana_van_oranje.jpg](https://commons.wikimedia.org/wiki/File:Louise_Juliana_van_oranje.jpg) · Q265243 · v182
 - [ ] **Louise-Ulrique de Prusse** (1720–1782 ; Hohenzollern · Reine de Suède) `d98c9fc0` — image (peinture, miniature ou photo) · PD · [Luise_Ulrika_of_Prussia_by_Antoine_Pesne-_1744_ca.jpg](https://commons.wikimedia.org/wiki/File:Luise_Ulrika_of_Prussia_by_Antoine_Pesne-_1744_ca.jpg) · Q234251 · v178
 - [ ] **Luchino Visconti** (1292–1349 ; Visconti · Seigneur de Milan) `958f4f9f` — image (peinture, miniature ou photo) · Public domain · [Visconti,_Luchino_(12.._1349).jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Luchino_%2812.._1349%29.jpg) · Q195825 · v182
+- [ ] **Lucius Caesar** (?–2 ; Julio-Claudiens · Fils d'Agrippa et de Julia l'Aînée) `b60b57e2` — image (peinture, miniature ou photo) · Public domain · [8091_-_Roma_-_Ara_Pacis_-_Lucio_Cesare_-_Foto_Giovanni_Dall'Orto_-_28-Mar-2008.jpg](https://commons.wikimedia.org/wiki/File:8091_-_Roma_-_Ara_Pacis_-_Lucio_Cesare_-_Foto_Giovanni_Dall%27Orto_-_28-Mar-2008.jpg) · Q313735 · v183
 - [ ] **Lucius Verus** (?–169 ; Nerva-Antonins · Empereur romain (161-169)) `eb5bfeed` — image (peinture, miniature ou photo) · CC0 · [Lucius_Verus_-_MET_-_L.2007.26_cropped.jpg](https://commons.wikimedia.org/wiki/File:Lucius_Verus_-_MET_-_L.2007.26_cropped.jpg) · Q1433 · v179
 - [ ] **Lucrèce Borgia** (1480–1519 ; Borgia · Duchesse de Ferrare) `aaadf55b` — image (peinture, miniature ou photo) · PD · [Dosso_DOSSI_,_Battista_DOSSI_(attributed_to)_-_Lucrezia_Borgia,_Duchess_of_Ferrara_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Dosso_DOSSI_%2C_Battista_DOSSI_%28attributed_to%29_-_Lucrezia_Borgia%2C_Duchess_of_Ferrara_-_Google_Art_Project.jpg) · Q191103 · v178
 - [ ] **Lucrezia Tornabuoni** (1425–1482 ; Tornabuoni · Épouse de Piero le Goutteux) `1d12dc56` — image (peinture, miniature ou photo) · Public domain · [Ghirlandaio_-_lucreziatornabuoni.jpg](https://commons.wikimedia.org/wiki/File:Ghirlandaio_-_lucreziatornabuoni.jpg) · Q1113645 · v182
 - [ ] **Ludovic le More** (1452–1508 ; Sforza · Duc de Milan) `5a506475` — image (peinture, miniature ou photo) · PD · [Pala_Sforzesca_-_detail_01.jpg](https://commons.wikimedia.org/wiki/File:Pala_Sforzesca_-_detail_01.jpg) · Q236853 · v178
 - [ ] **Lulach** (1032–1058 ; Moray · Roi d'Écosse (1057-1058)) `ae55af42` — image (peinture, miniature ou photo) · CC0 · [King_Lulach_of_Scotland.png](https://commons.wikimedia.org/wiki/File:King_Lulach_of_Scotland.png) · Q117633 · v182
 - [ ] **Mabel Wisse Smit** (1968–? ; Wisse Smit · Princesse des Pays-Bas) `ea213c82` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Prinses_Mabel_in_2015.jpg](https://commons.wikimedia.org/wiki/File:Prinses_Mabel_in_2015.jpg) · Q269679 · v178
+- [ ] **Macbeth** (1005–1057 ; Moray · Roi d'Écosse (1040-1057)) `c307c9b0` — image (peinture, miniature ou photo) · Public domain · [Jacob_Jacobsz_de_Wet_II_(Haarlem_1641-2_-_Amsterdam_1697)_-_Macbeth,_King_of_Scotland_(1043-60)_-_RCIN_403309_-_Royal_Collection.jpg](https://commons.wikimedia.org/wiki/File:Jacob_Jacobsz_de_Wet_II_%28Haarlem_1641-2_-_Amsterdam_1697%29_-_Macbeth%2C_King_of_Scotland_%281043-60%29_-_RCIN_403309_-_Royal_Collection.jpg) · Q244403 · v183
 - [ ] **Madeleine de France (princesse de Viane)** (1443–1495 ; Valois · Régente de Navarre, fille de Charles VII) `4b6eefcb` — image (peinture, miniature ou photo) · PD · [Madeleine_of_France,_bethroted_of_Ladislaus_the_Posthumous.jpg](https://commons.wikimedia.org/wiki/File:Madeleine_of_France%2C_bethroted_of_Ladislaus_the_Posthumous.jpg) · Q535028 · v178
+- [ ] **Madeleine de Juliers-Clèves-Berg** (sans année ; Clèves-Juliers · Comtesse palatine de Deux-Ponts) `f616c94e` — image (peinture, miniature ou photo) · Public domain · [Magdalena_von_Jüloch-Kleve-Berg.jpg](https://commons.wikimedia.org/wiki/File:Magdalena_von_J%C3%BCloch-Kleve-Berg.jpg) · Q138155 · v183
 - [ ] **Madeleine de La Tour d'Auvergne** (1500–1519 ; La Tour d'Auvergne · Duchesse d'Urbin, mère de Catherine) `ee400799` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_gentildonna_(Madeleine_de_la_Tour_d'Auvergne_?)_-_Uffizi.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_gentildonna_%28Madeleine_de_la_Tour_d%27Auvergne_%3F%29_-_Uffizi.jpg) · Q272509 · v182
 - [ ] **Madeleine de Suède** (1982–? ; Bernadotte · Princesse de Suède, duchesse d'Hälsingland) `8705da32` — image (peinture, miniature ou photo) · CC BY 2.0 · [Princess_Madeleine_of_Sweden_20_2013.jpg](https://commons.wikimedia.org/wiki/File:Princess_Madeleine_of_Sweden_20_2013.jpg) · Q212035 · v178
 - [ ] **Madeleine Karlsdotter** (1445–1495 ; Bonde · Enfant de Charles VIII) `51f11348` — image (peinture, miniature ou photo) · Public domain · [Magdalene_of_Sweden_c_1495_(color).jpg](https://commons.wikimedia.org/wiki/File:Magdalene_of_Sweden_c_1495_%28color%29.jpg) · Q4813065 · v181
@@ -1256,6 +1418,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mahmud de Ghazni** (?–1030 ; Ghaznévides · Sultan ghaznévide (998-1030)) `0e99a082` — image (peinture, miniature ou photo) · Public domain · [Likely_idealized_depiction_of_Sultan_Mahmud_of_Ghazni_in_the_pose_of_a_Sasanian_hero-king._Early_11th_century,_Hermitage_Museum,_St_Petersburg.jpg](https://commons.wikimedia.org/wiki/File:Likely_idealized_depiction_of_Sultan_Mahmud_of_Ghazni_in_the_pose_of_a_Sasanian_hero-king._Early_11th_century%2C_Hermitage_Museum%2C_St_Petersburg.jpg) · Q189271 · v181
 - [ ] **Mahmud Ier** (1696–1754 ; Ottomans · Sultan) `c9fe0838` — image (peinture, miniature ou photo) · PD · [Mahmud1.jpg](https://commons.wikimedia.org/wiki/File:Mahmud1.jpg) · Q199481 · v178
 - [ ] **Mahmud II** (?–1413 ; Sultanat de Delhi · Sultan de Delhi (1394-1413)) `92117617` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Mahmud_Shah_(2).jpg](https://commons.wikimedia.org/wiki/File:Mahmud_Shah_%282%29.jpg) · Q3277857 · v181
+- [ ] **Mahmud II** (1785–1839 ; Ottomans · Sultan) `0af31369` — image (peinture, miniature ou photo) · Public domain · [Mahmud_II.jpg](https://commons.wikimedia.org/wiki/File:Mahmud_II.jpg) · Q174791 · v183
+- [ ] **Malamir** (?–836 ; Krum · Khan de Bulgarie (831-836)) `74d91cf2` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Фрагмент_Маламир_831-836.jpg](https://commons.wikimedia.org/wiki/File:%D0%A4%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82_%D0%9C%D0%B0%D0%BB%D0%B0%D0%BC%D0%B8%D1%80_831-836.jpg) · Q462772 · v183
 - [ ] **Malcolm II** (954–1034 ; Alpin · Roi d'Écosse) `c153f240` — image (peinture, miniature ou photo) · Public domain · [Malcolm_II_of_Scotland.jpg](https://commons.wikimedia.org/wiki/File:Malcolm_II_of_Scotland.jpg) · Q332136 · v181
 - [ ] **Malcolm III Canmore** (1031–1093 ; Dunkeld · Roi d'Écosse) `fbc60e2a` — image (peinture, miniature ou photo) · PD · [Malcolm3Canmore.jpg](https://commons.wikimedia.org/wiki/File:Malcolm3Canmore.jpg) · Q68508 · v178
 - [ ] **Malcolm IV** (1141–1165 ; Dunkeld · Roi d'Écosse) `1f3572af` — image (peinture, miniature ou photo) · Public domain · [Malcolm_IV,_King_of_Scotland,_charter_to_Kelso_Abbey,_1159,_initial_(crop_Malcolm_IV).jpg](https://commons.wikimedia.org/wiki/File:Malcolm_IV%2C_King_of_Scotland%2C_charter_to_Kelso_Abbey%2C_1159%2C_initial_%28crop_Malcolm_IV%29.jpg) · Q122479 · v179
@@ -1263,12 +1427,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Manco Cápac** (?–1230 ; Sapa Inca · Fondateur légendaire de la dynastie inca (c. 1200-1230)) `9840831f` — image (peinture, miniature ou photo) · PD · [Ayarmanco1.JPG](https://commons.wikimedia.org/wiki/File:Ayarmanco1.JPG) · Q165968 · v178
 - [ ] **Manco Inca Yupanqui** (?–1544 ; Sapa Inca · Sapa Inca (1533-1544)) `d59e0d78` — image (peinture, miniature ou photo) · PD · [POMA0400v.jpg](https://commons.wikimedia.org/wiki/File:POMA0400v.jpg) · Q332049 · v178
 - [ ] **Manfred de Sicile** (1232–1266 ; Hohenstaufen · Roi de Sicile) `905b3423` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Manfred_Sizilien_Manfredi_Sicilia_De_Arte_Venandi_cum_Avibus_-_dated_MSS_1258-1266.png](https://commons.wikimedia.org/wiki/File:Manfred_Sizilien_Manfredi_Sicilia_De_Arte_Venandi_cum_Avibus_-_dated_MSS_1258-1266.png) · Q164889 · v181
+- [ ] **Mansur I (Abu Salih)** (sans année ; Samanides · Émir samanide (961-976)) `290c83b2` — image (peinture, miniature ou photo) · Public domain · [MansurISamanidPaintingHistoryofIran.jpg](https://commons.wikimedia.org/wiki/File:MansurISamanidPaintingHistoryofIran.jpg) · Q2717231 · v183
+- [ ] **Mansur II** (sans année ; Samanides · Émir samanide (997-999)) `346b40ee` — pièce/sceau · CC BY-SA 3.0 · [Ghaznavid_coin_citing_the_Samanid_ruler_Mansur_II_as_overlord.jpg](https://commons.wikimedia.org/wiki/File:Ghaznavid_coin_citing_the_Samanid_ruler_Mansur_II_as_overlord.jpg) · Q3178975 · v183
 - [ ] **Manuel Ier Comnène** (1118–1180 ; Comnène · Empereur byzantin) `f7db7760` — image (peinture, miniature ou photo) · PD · [Manuel_I_Comnenus.jpg](https://commons.wikimedia.org/wiki/File:Manuel_I_Comnenus.jpg) · Q41610 · v178
 - [ ] **Manuel II** (1889–1932 ; Maison de Bragance · Dernier roi du Portugal (1908-1910)) `7a11377d` — image (peinture, miniature ou photo) · Public domain · [Manoel_II,_King_of_Portugal_(Nov_1909).png](https://commons.wikimedia.org/wiki/File:Manoel_II%2C_King_of_Portugal_%28Nov_1909%29.png) · Q154308 · v181
 - [ ] **Manuel II Paléologue** (1350–1425 ; Paléologue · Empereur byzantin) `704db582` — image (peinture, miniature ou photo) · PD · [Manuel_II_Paleologus.jpg](https://commons.wikimedia.org/wiki/File:Manuel_II_Paleologus.jpg) · Q37097 · v178
+- [ ] **Marcien** (?–457 ; Théodosiens · Empereur romain d'Orient (450-457)) `6c0802d5` — pièce/sceau · CC BY-SA 2.5 · [Marcian_RIC_X_510_(obverse).jpg](https://commons.wikimedia.org/wiki/File:Marcian_RIC_X_510_%28obverse%29.jpg) · Q178004 · v183
 - [ ] **Marcus Vipsanius Agrippa** (?–-12 ; Julio-Claudiens · Général, père de Gaius, Lucius, Julia la Jeune, Agrippine l'Aînée) `7db3910d` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Marcus_agrippa_louvre_portrait.jpg](https://commons.wikimedia.org/wiki/File:Marcus_agrippa_louvre_portrait.jpg) · Q48174 · v179
 - [ ] **Marfa Sobakina** (?–1571 ; Sobakine (marchands) · Tsarine) `a66b091a` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Marfa_Sobakina.JPG](https://commons.wikimedia.org/wiki/File:Marfa_Sobakina.JPG) · Q151609 · v181
 - [ ] **Margaretha de Luxembourg** (1957–? ; Nassau-Weilburg · Prince(sse) de Luxembourg) `8108ca03` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Margaretha_von_Luxemburg.(2).jpg](https://commons.wikimedia.org/wiki/File:Margaretha_von_Luxemburg.%282%29.jpg) · Q1653603 · v178
+- [ ] **Margrete Skulesdatter** (sans année ; Skule · Reine de Norvège) `8f864222` — image (peinture, miniature ou photo) · Public domain · [HaakonMargreteHaakon268.jpg](https://commons.wikimedia.org/wiki/File:HaakonMargreteHaakon268.jpg) · Q438646 · v183
 - [ ] **Margriet des Pays-Bas** (1943–? ; Orange-Nassau · Princesse des Pays-Bas) `0c5beab9` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Margriet_der_Nederlanden_(2019).JPG](https://commons.wikimedia.org/wiki/File:Margriet_der_Nederlanden_%282019%29.JPG) · Q268821 · v178
 - [ ] **Marguerite Aldobrandini** (1588–1646 ; Aldobrandini · Duchesse de Parme) `a7de4963` — image (peinture, miniature ou photo) · PD · [Margarita_Aldobrandini,_Duchess_of_Parma_by_Bartolome_Gonzalez,_held_in_the_Hermitage_collection.jpg](https://commons.wikimedia.org/wiki/File:Margarita_Aldobrandini%2C_Duchess_of_Parma_by_Bartolome_Gonzalez%2C_held_in_the_Hermitage_collection.jpg) · Q1100436 · v178
 - [ ] **Marguerite d'Angleterre** (1240–1275 ; Plantagenêts · Reine d'Écosse, épouse d'Alexandre III) `69c7a9b9` — image (peinture, miniature ou photo) · PD · [Marketa_engl.jpg](https://commons.wikimedia.org/wiki/File:Marketa_engl.jpg) · Q242317 · v178
@@ -1278,19 +1446,24 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marguerite d'Autriche (fille naturelle de Charles Quint)** (1522–1586 ; Habsbourg · Duchesse de Florence puis de Parme) `60980970` — image (peinture, miniature ou photo) · PD · [MargarethevonParma01.jpg](https://commons.wikimedia.org/wiki/File:MargarethevonParma01.jpg) · Q307815 · v178
 - [ ] **Marguerite d'York** (1446–1503 ; Angleterre · Duchesse de Bourgogne) `604e3419` — image (peinture, miniature ou photo) · PD · [Margaret_of_York.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_York.jpg) · Q465991 · v178
 - [ ] **Marguerite de Babenberg** (1204–1266 ; Babenberg · Reine des Romains, reine de Bohême) `4df9fbcd` — image (peinture, miniature ou photo) · Public domain · [Margarete_von_Babenberg.JPG](https://commons.wikimedia.org/wiki/File:Margarete_von_Babenberg.JPG) · Q253778 · v182
+- [ ] **Marguerite de Bar** (sans année ; Bar · Comtesse de Luxembourg) `fcb9f3c1` — image (peinture, miniature ou photo) · Public domain · [Margaret_of_Bar.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Bar.jpg) · Q1911611 · v183
+- [ ] **Marguerite de Bavière** (sans année ; Valois-Bourgogne · Épouse de Jean sans Peur (m. 1385)) `afbdc73f` — image (peinture, miniature ou photo) · Public domain · [Flemish_School_-_Lille_-_Margaret_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Flemish_School_-_Lille_-_Margaret_of_Bavaria.jpg) · Q271914 · v183
 - [ ] **Marguerite de Bourgogne (reine de France et de Navarre)** (1290–1315 ; Capétiens · Première épouse de Louis X, morte en prison) `b68fcf36` — image (peinture, miniature ou photo) · Public domain · [Marketa_pecet.jpg](https://commons.wikimedia.org/wiki/File:Marketa_pecet.jpg) · Q70590 · v182
-- [ ] **Marguerite de Brabant** (1276–1311 ; Brabant / Luxembourg · Reine de Germanie) `a0bcec6b` — image (peinture, miniature ou photo) · PD · [Margaret_of_Brabant.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Brabant.jpg) · Q271713 · v178
 - [ ] **Marguerite de Brabant** (1276–1311 ; Maison de Brabant (par alliance : Luxembourg) · Impératrice du Saint-Empire) `fdf101fa` — image (peinture, miniature ou photo) · PD · [Margaret_of_Brabant.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Brabant.jpg) · Q271713 · v178
+- [ ] **Marguerite de Brabant** (1276–1311 ; Brabant / Luxembourg · Reine de Germanie) `a0bcec6b` — image (peinture, miniature ou photo) · PD · [Margaret_of_Brabant.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Brabant.jpg) · Q271713 · v178
 - [ ] **Marguerite de Connaught** (1882–1920 ; Saxe-Cobourg et Gotha · Princesse héritière de Suède) `bc586678` — image (peinture, miniature ou photo) · Public domain · [Margaret_of_Connaught.png](https://commons.wikimedia.org/wiki/File:Margaret_of_Connaught.png) · Q158173 · v182
 - [ ] **Marguerite de Durazzo** (1347–1412 ; Anjou-Naples · Reine de Naples, épouse de Charles III, régente) `7de16ff1` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Margherita_regina_di_Napoli.jpg](https://commons.wikimedia.org/wiki/File:Margherita_regina_di_Napoli.jpg) · Q261183 · v178
+- [ ] **Marguerite de France** (1279–1318 ; Capétiens · Reine d'Angleterre, 2e épouse d'Édouard Ier) `2d410458` — image (peinture, miniature ou photo) · Public domain · [Marguerite_of_france.jpg](https://commons.wikimedia.org/wiki/File:Marguerite_of_france.jpg) · Q235480 · v183
 - [ ] **Marguerite de France (duchesse de Berry)** (1523–1574 ; Valois · Duchesse de Savoie) `fd7357ce` — image (peinture, miniature ou photo) · PD · [Margaret_of_France,_Duchess_of_Berry_by_Studio_of_François_Clouet.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_France%2C_Duchess_of_Berry_by_Studio_of_Fran%C3%A7ois_Clouet.jpg) · Q235835 · v178
 - [ ] **Marguerite de France (reine de Hongrie)** (1158–1197 ; Capétiens · Reine de Hongrie) `11f95acb` — image (peinture, miniature ou photo) · PD · [Margaret_of_France_(1197).jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_France_%281197%29.jpg) · Q231723 · v178
+- [ ] **Marguerite de Genève** (sans année ; Genève · Comtesse de Savoie) `b4feb0b9` — image (peinture, miniature ou photo) · Public domain · [Margaret_of_Geneva.png](https://commons.wikimedia.org/wiki/File:Margaret_of_Geneva.png) · Q2359709 · v183
 - [ ] **Marguerite de Lorraine** (1615–1672 ; Lorraine · Duchesse d'Orléans, seconde épouse de Gaston) `f2292393` — image (peinture, miniature ou photo) · PD · [Marguerite_de_Lorraine,_Madame,_duchesse_d'Orléans,_by_Anthony_van_Dyck.jpg](https://commons.wikimedia.org/wiki/File:Marguerite_de_Lorraine%2C_Madame%2C_duchesse_d%27Orl%C3%A9ans%2C_by_Anthony_van_Dyck.jpg) · Q1125417 · v178
 - [ ] **Marguerite de Médicis (Parme)** (1612–1679 ; Médicis · Duchesse de Parme) `08ed8425` — image (peinture, miniature ou photo) · PD · [Margherita_de_Médici.jpeg](https://commons.wikimedia.org/wiki/File:Margherita_de_M%C3%A9dici.jpeg) · Q1100966 · v178
 - [ ] **Marguerite de Norvège (la Vierge de Norvège)** (1283–1290 ; Norvège · Reine d'Écosse, morte en route) `bf5aefec` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Margaret,_Maid_of_Norway.jpg](https://commons.wikimedia.org/wiki/File:Margaret%2C_Maid_of_Norway.jpg) · Q229159 · v178
 - [ ] **Marguerite de Roumanie** (1949–? ; Hohenzollern-Sigmaringen · Gardienne de la Couronne roumaine) `a127df16` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Regina_Margareta_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Regina_Margareta_%28cropped%29.jpg) · Q663875 · v182
 - [ ] **Marguerite de Savoie (électrice palatine)** (1420–1479 ; Savoie · Électrice palatine) `154ef098` — image (peinture, miniature ou photo) · PD · [41Ulrich_vielgeliebt.jpg](https://commons.wikimedia.org/wiki/File:41Ulrich_vielgeliebt.jpg) · Q437440 · v178
 - [ ] **Marguerite de Savoie-Gênes** (1851–1926 ; Maison de Savoie · Reine d'Italie) `6db3ef3a` — image (peinture, miniature ou photo) · Public domain · [Margherita_of_Savoy,_Queen_of_Italy.jpg](https://commons.wikimedia.org/wiki/File:Margherita_of_Savoy%2C_Queen_of_Italy.jpg) · Q135631 · v181
+- [ ] **Marguerite de Saxe (1469-1528)** (1469–1528 ; Wettin · Duchesse de Brunswick-Lunebourg) `c0d1d21e` — image (peinture, miniature ou photo) · Public domain · [MargareteSachsenLüneburg.JPG](https://commons.wikimedia.org/wiki/File:MargareteSachsenL%C3%BCneburg.JPG) · Q527324 · v183
 - [ ] **Marguerite de Thuringe ( Maison de Wettin)** (1449–1501 ; Maison de Wettin · Électrice de Brandebourg) `5c5c47f8` — image (peinture, miniature ou photo) · PD · [Johann_Cicero.jpg](https://commons.wikimedia.org/wiki/File:Johann_Cicero.jpg) · Q454810 · v178
 - [ ] **Marguerite de Valois (reine Margot)** (1553–1615 ; Valois · Reine de France et de Navarre) `be1a1768` — image (peinture, miniature ou photo) · PD · [Marguerite_de_Valois_vers_1574.jpg](https://commons.wikimedia.org/wiki/File:Marguerite_de_Valois_vers_1574.jpg) · Q220845 · v178
 - [ ] **Marguerite II de Danemark** (1940–? ; Glücksbourg · Reine de Danemark) `dc760515` — image (peinture, miniature ou photo) · CC BY 2.5 · [Drottning_Margrethe_av_Danmark_crop.jpg](https://commons.wikimedia.org/wiki/File:Drottning_Margrethe_av_Danmark_crop.jpg) · Q102139 · v178
@@ -1301,6 +1474,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Maria Antonia de Portugal (duchesse de Parme)** (1862–1959 ; Bragance (Portugal) · Duchesse de Parme) `3b4a908a` — image (peinture, miniature ou photo) · PD · [Maria_Antonia,_Duchess_of_Parma.jpg](https://commons.wikimedia.org/wiki/File:Maria_Antonia%2C_Duchess_of_Parma.jpg) · Q237321 · v178
 - [ ] **Maria da Glória d'Orléans-Bragance** (1946–? ; Orléans-Bragance (Brésil) · Princesse héritière de Yougoslavie (1972-1985)) `fd60c1ae` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Princess_Maria_da_Glória_of_Orléans-Braganza,_Duchess_of_Segorbe_(cropped_version).jpg](https://commons.wikimedia.org/wiki/File:Princess_Maria_da_Gl%C3%B3ria_of_Orl%C3%A9ans-Braganza%2C_Duchess_of_Segorbe_%28cropped_version%29.jpg) · Q2312463 · v178
 - [ ] **Maria Draskovich de Trakostjan** (1903–1969 ; Draskovich (Croatie) · Duchesse de Bavière) `2e965584` — image (peinture, miniature ou photo) · Public domain · [Bildarchiv_BSB_–_Albrecht_von_Bayern_und_seine_Gemahlin,_Gräfin_Maria_Draskovic_von_Trakostjan_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Bildarchiv_BSB_%E2%80%93_Albrecht_von_Bayern_und_seine_Gemahlin%2C_Gr%C3%A4fin_Maria_Draskovic_von_Trakostjan_%28cropped%29.jpg) · Q5177067 · v182
+- [ ] **Maria Nagaïa** (sans année ; Nagoï (boyards) · Tsarine, mère de Dimitri d'Ouglitch) `669aac19` — image (peinture, miniature ou photo) · Public domain · [Tsarina_as_nun_-_parsuna.jpg](https://commons.wikimedia.org/wiki/File:Tsarina_as_nun_-_parsuna.jpg) · Q151623 · v183
 - [ ] **Maria Pavlovna de Russie** (1786–1859 ; Romanov · Grande-duchesse de Saxe-Weimar-Eisenach) `55993917` — image (peinture, miniature ou photo) · PD · [Maria_Pavlovna_of_Russia_by_V.Borovikovskiy_(1804,_Gatchina).jpg](https://commons.wikimedia.org/wiki/File:Maria_Pavlovna_of_Russia_by_V.Borovikovskiy_%281804%2C_Gatchina%29.jpg) · Q166198 · v178
 - [ ] **Maria Salviati** (1499–1543 ; Salviati · Épouse de Jean des Bandes Noires) `3cbb56f4` — image (peinture, miniature ou photo) · PD · [Jacopo_Pontormo,_Portrait_of_Maria_Salviati,_c._1543-45,_Uffizi.jpg](https://commons.wikimedia.org/wiki/File:Jacopo_Pontormo%2C_Portrait_of_Maria_Salviati%2C_c._1543-45%2C_Uffizi.jpg) · Q264013 · v178
 - [ ] **Maria Voichița** (?–1511 ; Valachie (Basarab ?) · Voïvodesse de Moldavie) `c7351f07` — image (peinture, miniature ou photo) · Public domain · [Maria_Voichita_Wallachia.jpg](https://commons.wikimedia.org/wiki/File:Maria_Voichita_Wallachia.jpg) · Q4281659 · v182
@@ -1310,6 +1484,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marie d'Orléans** (1813–1839 ; Orléans · Fille de Louis-Philippe) `e3f22240` — image (peinture, miniature ou photo) · PD · [Ary_Scheffer_-_Marie,_prinses_van_Orléans_-_DM-999-773_-_Dordrechts_Museum.jpg](https://commons.wikimedia.org/wiki/File:Ary_Scheffer_-_Marie%2C_prinses_van_Orl%C3%A9ans_-_DM-999-773_-_Dordrechts_Museum.jpg) · Q240277 · v178
 - [ ] **Marie de Bourbon-Montpensier** (1605–1627 ; Montpensier · Duchesse d'Orléans) `4b8b3a17` — image (peinture, miniature ou photo) · PD · [Beaubrun,_workshop_of_-_Marie_de_Bourbon,_Duchess_of_Montpensier_-_Versailles.jpg](https://commons.wikimedia.org/wiki/File:Beaubrun%2C_workshop_of_-_Marie_de_Bourbon%2C_Duchess_of_Montpensier_-_Versailles.jpg) · Q238338 · v178
 - [ ] **Marie de Brabant** (1254–1322 ; de Brabant · Reine de France) `74e6ef51` — image (peinture, miniature ou photo) · Public domain · [MariaofBrabant.jpg](https://commons.wikimedia.org/wiki/File:MariaofBrabant.jpg) · Q230906 · v182
+- [ ] **Marie de Brabant (comtesse de Savoie)** (sans année ; Brabant · Comtesse de Savoie) `3166e4d4` — image (peinture, miniature ou photo) · Public domain · [Marie_of_Brabant_(1278–1338).png](https://commons.wikimedia.org/wiki/File:Marie_of_Brabant_%281278%E2%80%931338%29.png) · Q32408 · v183
 - [ ] **Marie de Brandebourg-Kulmbach** (1519–1567 ; Hohenzollern (Brandebourg-Kulmbach) · Électrice palatine) `12f7dc89` — image (peinture, miniature ou photo) · PD · [MarieBrandKulmPfalz.JPG](https://commons.wikimedia.org/wiki/File:MarieBrandKulmPfalz.JPG) · Q74649 · v178
 - [ ] **Marie de Bytom** (?–1317 ; Piast de Bytom · Reine de Hongrie) `7cdc397c` — image (peinture, miniature ou photo) · Public domain · [Képes_krónika_-_139.oldal_-_Károly_Róbert_első_feleségét,_Máriát_koporsóba_teszik.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A9pes_kr%C3%B3nika_-_139.oldal_-_K%C3%A1roly_R%C3%B3bert_els%C5%91_feles%C3%A9g%C3%A9t%2C_M%C3%A1ri%C3%A1t_kopors%C3%B3ba_teszik.jpg) · Q271503 · v179
 - [ ] **Marie de Hohenzollern-Sigmaringen** (1845–1912 ; Hohenzollern-Sigmaringen · Comtesse de Flandre) `ebf7ef06` — image (peinture, miniature ou photo) · PD · [MariadeHohenzollern.jpg](https://commons.wikimedia.org/wiki/File:MariadeHohenzollern.jpg) · Q237968 · v178
@@ -1321,6 +1496,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marie de Prusse (reine de Bavière)** (1825–1889 ; Hohenzollern · Reine de Bavière) `d1a02d9d` — image (peinture, miniature ou photo) · Public domain · [Hanfstaengl,_Franz_-_Königin_Marie_von_Bayern_(1825-1889)_(Zeno_Fotografie).jpg](https://commons.wikimedia.org/wiki/File:Hanfstaengl%2C_Franz_-_K%C3%B6nigin_Marie_von_Bayern_%281825-1889%29_%28Zeno_Fotografie%29.jpg) · Q234237 · v181
 - [ ] **Marie de Roumanie (Mignon, reine de Yougoslavie)** (1900–1961 ; Hohenzollern-Sigmaringen · Reine de Yougoslavie) `409659a4` — image (peinture, miniature ou photo) · PD · [Maria_di_Jugoslavia.JPG](https://commons.wikimedia.org/wiki/File:Maria_di_Jugoslavia.JPG) · Q167387 · v178
 - [ ] **Marie de Savoie (duchesse de Milan)** (1411–1469 ; Maison de Savoie · Duchesse de Milan) `1b01ac01` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Marie_of_Savoy,_Duchess_of_Milan.png](https://commons.wikimedia.org/wiki/File:Marie_of_Savoy%2C_Duchess_of_Milan.png) · Q3847632 · v182
+- [ ] **Marie de Saxe-Altenbourg** (sans année ; Wettin (Saxe-Altenbourg) · Reine de Hanovre) `804c9b10` — image (peinture, miniature ou photo) · Public domain · [Qeen_Marie_of_Hanover_and_her_daughter_Mary_by_Wilhelm_von_Kaulbach.jpg](https://commons.wikimedia.org/wiki/File:Qeen_Marie_of_Hanover_and_her_daughter_Mary_by_Wilhelm_von_Kaulbach.jpg) · Q61452 · v183
 - [ ] **Marie des Pays-Bas (princesse de Wied)** (1841–1910 ; Orange-Nassau (Pays-Bas) · Princesse de Wied) `4a0c7bc6` — image (peinture, miniature ou photo) · PD · [PrinsesMariederNederlanden.jpg](https://commons.wikimedia.org/wiki/File:PrinsesMariederNederlanden.jpg) · Q2367197 · v178
 - [ ] **Marie Dobroniega de Kiev** (1012–1087 ; Riourikides · Duchesse de Pologne) `48daba6a` — image (peinture, miniature ou photo) · Public domain · [Michał_Stachowicz_-_Maria_Dobroniega_of_Kiev.jpg](https://commons.wikimedia.org/wiki/File:Micha%C5%82_Stachowicz_-_Maria_Dobroniega_of_Kiev.jpg) · Q263296 · v181
 - [ ] **Marie II** (1819–1853 ; Maison de Bragance · Reine du Portugal (1826-1853)) `0f077568` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_D._Maria_II,_Queen_of_Portugal_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_D._Maria_II%2C_Queen_of_Portugal_-_Google_Art_Project.jpg) · Q221145 · v182
@@ -1398,6 +1574,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mathias Corvin** (1443–1490 ; Hunyadi · Roi de Hongrie (1458-1490)) `b658594c` — image (peinture, miniature ou photo) · Public domain · [Andrea_Mantegna_-_King_Matthias_Corvinus_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_King_Matthias_Corvinus_of_Hungary.jpg) · Q188634 · v181
 - [ ] **Mathilde Bonaparte** (1820–1904 ; Bonaparte · Princesse, salonnière) `29d032cf` — image (peinture, miniature ou photo) · PD · [La_princesse_Mathilde_(1820-1904)_par_Dubufe_en_1861.jpg](https://commons.wikimedia.org/wiki/File:La_princesse_Mathilde_%281820-1904%29_par_Dubufe_en_1861.jpg) · Q237700 · v178
 - [ ] **Mathilde de Brandebourg** (1210–1261) `0642bda2` — image (peinture, miniature ou photo) · PD · [Mechtilda.jpg](https://commons.wikimedia.org/wiki/File:Mechtilda.jpg) · Q1309296 · v178
+- [ ] **Mathilde de Savoie (électrice palatine)** (sans année ; Savoie · Électrice palatine, seconde épouse de Louis III) `7a05e6b2` — image (peinture, miniature ou photo) · Public domain · [MatyldaSavoy.jpg](https://commons.wikimedia.org/wiki/File:MatyldaSavoy.jpg) · Q2153473 · v183
 - [ ] **Mathilde II de Boulogne** (1202–1259 ; Maison de Bourgogne (Portugal) · Reine du Portugal, première épouse d'Alphonse III) `f359e4fe` — image (peinture, miniature ou photo) · Public domain · [MatyldaBoulogne.jpg](https://commons.wikimedia.org/wiki/File:MatyldaBoulogne.jpg) · Q257001 · v182
 - [ ] **Mathilde-Louise de Bavière** (1843–1925 ; Wittelsbach · Comtesse de Trani) `4d221f17` — image (peinture, miniature ou photo) · Public domain · [Mathilde_Ludovika,_Countess_of_Trani.jpg](https://commons.wikimedia.org/wiki/File:Mathilde_Ludovika%2C_Countess_of_Trani.jpg) · Q60516 · v182
 - [ ] **Matteo Ier Visconti** (1250–1322 ; Visconti · Seigneur de Milan) `1e3110c1` — image (peinture, miniature ou photo) · Public domain · [Visconti,_Matteo_Magno.jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Matteo_Magno.jpg) · Q715225 · v181
@@ -1422,9 +1599,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Meishō** (1624–1696 ; Famille impériale du Japon · Impératrice régnante du Japon (n° 109)) `89b70422` — image (peinture, miniature ou photo) · PD · [Meisho_of_Japan.jpg](https://commons.wikimedia.org/wiki/File:Meisho_of_Japan.jpg) · Q120564 · v178
 - [ ] **Menelik II** (1844–1913 ; Dynastie salomonide · Empereur d'Éthiopie (1889-1913)) `0321b92e` — image (peinture, miniature ou photo) · PD · [Menelik_II_in_coronation_garb,_Emperor_of_Ethiopia.jpg](https://commons.wikimedia.org/wiki/File:Menelik_II_in_coronation_garb%2C_Emperor_of_Ethiopia.jpg) · Q244748 · v178
 - [ ] **Menen Asfaw** (1889–1962 ; Dynastie salomonide · Impératrice d'Éthiopie, épouse de Haile Selassie) `6da7b938` — image (peinture, miniature ou photo) · Public domain · [Empress_Menen_Asfaw_with_Crown.jpg](https://commons.wikimedia.org/wiki/File:Empress_Menen_Asfaw_with_Crown.jpg) · Q913749 · v182
+- [ ] **Merfyn Frych** (?–844 ; Rois de Gwynedd · Roi de Gwynedd (825-844)) `5e45fc23` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Gwynedd.830.jpg](https://commons.wikimedia.org/wiki/File:Gwynedd.830.jpg) · Q886414 · v183
+- [ ] **Messaline** (sans année ; Julio-Claudiens · Épouse de Claude) `f48360b3` — image (peinture, miniature ou photo) · Public domain · [Messalina_from_Rome_Louvre_Ma1224_n3.jpg](https://commons.wikimedia.org/wiki/File:Messalina_from_Rome_Louvre_Ma1224_n3.jpg) · Q229871 · v183
 - [ ] **Mette-Marit Tjessem Høiby** (1973–? ; Høiby · Princesse héritière de Norvège) `891c90f0` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Mette-Marit_av_Norge.jpg](https://commons.wikimedia.org/wiki/File:Mette-Marit_av_Norge.jpg) · Q470362 · v178
 - [ ] **Michel Alexandrovitch** (1878–1918 ; Holstein-Gottorp-Romanov · Grand-duc, désigné successeur de Nicolas II (1917)) `27571788` — image (peinture, miniature ou photo) · Public domain · [Mihail_II.jpg](https://commons.wikimedia.org/wiki/File:Mihail_II.jpg) · Q154444 · v181
 - [ ] **Michel Asen Ier** (1239–1256 ; Asen · Tsar de Bulgarie (1246-1256)) `ef9c7b74` — image (peinture, miniature ou photo) · Public domain · [Michael-Asen-Kastoria.jpg](https://commons.wikimedia.org/wiki/File:Michael-Asen-Kastoria.jpg) · Q518598 · v182
+- [ ] **Michel Asen IV** (1322–1355 ; Chichman · Co-tsar de Bulgarie) `bed0f6f7` — pièce/sceau · Public domain · [Ivan_Alexander_with_Michael_Asen_IV_(coin).jpg](https://commons.wikimedia.org/wiki/File:Ivan_Alexander_with_Michael_Asen_IV_%28coin%29.jpg) · Q3292310 · v183
 - [ ] **Michel Ier** (1802–1866 ; Maison de Bragance · Roi du Portugal (1828-1834), usurpateur) `c98dc477` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Miguel_I_of_Braganza.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Miguel_I_of_Braganza.jpg) · Q310790 · v181
 - [ ] **Michel Ier de Roumanie** (1921–2017 ; Hohenzollern-Sigmaringen · Roi de Roumanie (1927-1930, 1940-1947)) `539441be` — image (peinture, miniature ou photo) · PD · [Mihai.jpg](https://commons.wikimedia.org/wiki/File:Mihai.jpg) · Q930013 · v178
 - [ ] **Michel Ier Romanov** (1596–1645 ; Romanov · Premier tsar Romanov (1613-1645)) `81585eea` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Mikhail_Fedorovich_Romanov.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Mikhail_Fedorovich_Romanov.jpg) · Q181915 · v181
@@ -1438,6 +1618,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mieszko Ier** (930–992 ; Piast · Duc des Polanes (vers 960-992), premier souverain historique de Pologne) `84d38d53` — image (peinture, miniature ou photo) · PD · [Mieszko_I_(274939)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Mieszko_I_%28274939%29_%28cropped%29.jpg) · Q53435 · v178
 - [ ] **Mieszko II Lambert** (990–1034 ; Piast · Roi de Pologne (1025-1031), puis duc (1032-1034)) `fb208d6f` — image (peinture, miniature ou photo) · PD · [Mieszko_II_(76843463)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Mieszko_II_%2876843463%29_%28cropped%29.jpg) · Q28468 · v178
 - [ ] **Mihnea le Mauvais** (1462–1510 ; Basarab · Voïvode de Valachie (1508-1509)) `4cd91562` — image (peinture, miniature ou photo) · Public domain · [Mihnea_I_cel_Rau.jpg](https://commons.wikimedia.org/wiki/File:Mihnea_I_cel_Rau.jpg) · Q715428 · v181
+- [ ] **Mikhaïl de Tver** (1271–1318 ; Riourikides · Grand-prince de Vladimir (1304-1318)) `0af7d790` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Mikhail_Yaroslavich_of_Tverskoy_and_Xenia_before_Christ.png](https://commons.wikimedia.org/wiki/File:Mikhail_Yaroslavich_of_Tverskoy_and_Xenia_before_Christ.png) · Q380373 · v183
 - [ ] **Milan II Obrenović** (1819–1839 ; Obrenović · Prince de Serbie (1839)) `6ddae49d` — image (peinture, miniature ou photo) · PD · [Milan_Obrenović_II,_Prince_of_Serbia.jpg](https://commons.wikimedia.org/wiki/File:Milan_Obrenovi%C4%87_II%2C_Prince_of_Serbia.jpg) · Q317561 · v178
 - [ ] **Milena Vukotić** (1847–1923 ; Vukotić (Monténégro) · Princesse puis reine du Monténégro) `dcbdbcb3` — image (peinture, miniature ou photo) · PD · [Queen_of_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Queen_of_Montenegro.jpg) · Q257108 · v178
 - [ ] **Milica du Monténégro** (1866–1951 ; Petrović-Njegoš · Grande-duchesse de Russie) `7f8d5183` — image (peinture, miniature ou photo) · Public domain · [Milica_Nikolajevna.jpg](https://commons.wikimedia.org/wiki/File:Milica_Nikolajevna.jpg) · Q233552 · v181
@@ -1448,8 +1629,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mindon** (1808–1878 ; Konbaung · Roi de Birmanie (1853-1878)) `a96062ef` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [-Mindon_Min-2.JPG](https://commons.wikimedia.org/wiki/File:-Mindon_Min-2.JPG) · Q574358 · v178
 - [ ] **Ming de Jin (Sima Shao)** (299–325 ; Sima (Jin) · Empereur de Chine (323 à 325)) `e7758921` — image (peinture, miniature ou photo) · Public domain · [Sima_Shao_(Emperor_Ming_of_Jin).png](https://commons.wikimedia.org/wiki/File:Sima_Shao_%28Emperor_Ming_of_Jin%29.png) · Q7393 · v181
 - [ ] **Ming Taizu (Zhu Yuanzhang, Hongwu)** (1328–1398 ; Ming (Zhu) · Fondateur des Ming (1368-1398)) `6c13ec39` — image (peinture, miniature ou photo) · PD · [Portrait_assis_de_l'empereur_Ming_Taizu.jpg](https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Taizu.jpg) · Q9957 · v178
+- [ ] **Mingyi Nyo** (sans année ; Toungoo · Roi de Toungoo (1485-1530)) `887f4cee` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Mingyi_Nyo.jpg](https://commons.wikimedia.org/wiki/File:Mingyi_Nyo.jpg) · Q1396459 · v183
 - [ ] **Minh Mang** (1791–1841 ; Dynastie des Nguyen · Empereur du Viêt Nam (1820-1841)) `4bdaecc2` — image (peinture, miniature ou photo) · Public domain · [Emperor_Minh_Mang.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Minh_Mang.jpg) · Q434419 · v181
 - [ ] **Mirko du Monténégro** (1879–1918 ; Petrović-Njegoš · Prince) `aaf1b3ff` — image (peinture, miniature ou photo) · Public domain · [Postkarte1902_-_Prinz_Mirko_von_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Postkarte1902_-_Prinz_Mirko_von_Montenegro.jpg) · Q661861 · v181
+- [ ] **Moctezuma II** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1502-1520)) `27608745` — image (peinture, miniature ou photo) · Public domain · [Moctezuma_Mendoza.jpg](https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg) · Q141791 · v183
 - [ ] **Mohamed ben Zayed** (1961–? ; Al Nahyan · Président des Émirats arabes unis (depuis 2022)) `46c5c9b4` — image (peinture, miniature ou photo) · CC BY 4.0 · [Mohamed_bin_Zayed_Al_Nahyan_-_2024_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Mohamed_bin_Zayed_Al_Nahyan_-_2024_%28cropped%29.jpg) · Q1951896 · v181
 - [ ] **Mohammad Afzal Khan** (1815–1867 ; Durrani et Barakzaï · Émir d'Afghanistan (1866-1867), fils de Dost Mohammad) `abe219c2` — image (peinture, miniature ou photo) · Public domain · [Amir-Muhammad-Afzal-Khan.jpg](https://commons.wikimedia.org/wiki/File:Amir-Muhammad-Afzal-Khan.jpg) · Q268600 · v182
 - [ ] **Mohammad Ali Shah** (1872–1925 ; Qajars · Shah (1907-1909), déposé) `bb5df395` — image (peinture, miniature ou photo) · PD · [Abdullah_Mirza_Qajar_-_Muhammad_Ali_Shah_Qajar_in_military_uniform_wearing_the_Kayanid_Crown_-_The_Nelson_Collection.jpg](https://commons.wikimedia.org/wiki/File:Abdullah_Mirza_Qajar_-_Muhammad_Ali_Shah_Qajar_in_military_uniform_wearing_the_Kayanid_Crown_-_The_Nelson_Collection.jpg) · Q355603 · v178
@@ -1464,12 +1647,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mohammed VI du Maroc** (1963–? ; Alaouites · Roi du Maroc (depuis 1999)) `b161abd7` — image (peinture, miniature ou photo) · CC BY 2.0 · [King_Mohammed_VI_(cropped).jpg](https://commons.wikimedia.org/wiki/File:King_Mohammed_VI_%28cropped%29.jpg) · Q57553 · v181
 - [ ] **Momozono** (1741–1762 ; Famille impériale du Japon · Empereur du Japon (n° 116)) `7d680ec4` — image (peinture, miniature ou photo) · PD · [Emperor_Momozono.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Momozono.jpg) · Q313864 · v178
 - [ ] **Möngke** (1209–1259 ; Gengiskhanides · Grand khan (1251-1259)) `53907f89` — image (peinture, miniature ou photo) · CC0 · [Möngke_Khan.jpg](https://commons.wikimedia.org/wiki/File:M%C3%B6ngke_Khan.jpg) · Q7521 · v178
+- [ ] **Monmu** (683–707 ; Famille impériale du Japon · Empereur du Japon (n° 42)) `3c93e701` — image (peinture, miniature ou photo) · Public domain · [Emperor_Monmu_portrait.png](https://commons.wikimedia.org/wiki/File:Emperor_Monmu_portrait.png) · Q357246 · v183
 - [ ] **Montoku** (827–858 ; Famille impériale du Japon · Empereur du Japon (n° 55)) `cdc9443a` — image (peinture, miniature ou photo) · PD · [Emperor_Montoku.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Montoku.jpg) · Q357225 · v178
 - [ ] **Moshoeshoe I** (1786–1870 ; Rois du Lesotho · Fondateur du royaume basotho (1822-1870)) `11e5dc8f` — image (peinture, miniature ou photo) · PD · [Moshoeshoe.jpg](https://commons.wikimedia.org/wiki/File:Moshoeshoe.jpg) · Q469775 · v178
 - [ ] **Moshoeshoe II** (1938–1996 ; Rois du Lesotho · Roi du Lesotho (1960-1990 ; 1995-1996)) `ac06de1e` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Moshoeshoe_II_van_Lesotho.jpg](https://commons.wikimedia.org/wiki/File:Moshoeshoe_II_van_Lesotho.jpg) · Q544951 · v181
 - [ ] **Moulay Abdallah** (1694–1757 ; Alaouites · Sultan du Maroc (plusieurs règnes)) `b23cf403` — image (peinture, miniature ou photo) · PD · [Mouley_Abdallah.png](https://commons.wikimedia.org/wiki/File:Mouley_Abdallah.png) · Q2746037 · v178
 - [ ] **Moulay Chérif ben Ali** (1589–1659 ; Alaouites · Émir du Tafilalet, père de Rachid et d'Ismaïl) `a9281f7a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Le_sultan_marocain_Chérif_ben_Ali.png](https://commons.wikimedia.org/wiki/File:Le_sultan_marocain_Ch%C3%A9rif_ben_Ali.png) · Q3050987 · v182
+- [ ] **Moulay Ismaïl** (1645–1727 ; Alaouites · Sultan du Maroc (1672-1727)) `e39385b1` — image (peinture, miniature ou photo) · Public domain · [Ismail_Ibn_Sharif.jpg](https://commons.wikimedia.org/wiki/File:Ismail_Ibn_Sharif.jpg) · Q276938 · v183
 - [ ] **Moulay Rachid** (1631–1672 ; Alaouites · Sultan du Maroc (1666-1672), fondateur de la dynastie alaouite) `b8fc96cd` — image (peinture, miniature ou photo) · Public domain · [Cherif_Muleÿ-Arxid,_PA07431.jpg](https://commons.wikimedia.org/wiki/File:Cherif_Mule%C3%BF-Arxid%2C_PA07431.jpg) · Q303729 · v181
+- [ ] **Moulay Slimane** (1766–1822 ; Alaouites · Sultan du Maroc (1792-1822)) `6dccf8a4` — image (peinture, miniature ou photo) · Public domain · [Slimane_of_Morocco_-_Al-Alam,_V_3,_P_228.jpg](https://commons.wikimedia.org/wiki/File:Slimane_of_Morocco_-_Al-Alam%2C_V_3%2C_P_228.jpg) · Q1355038 · v183
 - [ ] **Moulay Youssef** (1881–1927 ; Alaouites · Sultan du Maroc (1912-1927)) `1768c948` — image (peinture, miniature ou photo) · Public domain · [24-7-26,_Sa_Majesté_le_sultan_Moulai_Youssef_-_btv1b53166526t_(cropped).jpg](https://commons.wikimedia.org/wiki/File:24-7-26%2C_Sa_Majest%C3%A9_le_sultan_Moulai_Youssef_-_btv1b53166526t_%28cropped%29.jpg) · Q276937 · v182
 - [ ] **Mourad Ier** (1326–1389 ; Ottomans · Sultan) `46db7c56` — image (peinture, miniature ou photo) · Public domain · [Paolo_Veronese_(Nachfolger)_-_Bildnis_des_Sultans_Murad_I._(1359-1389)_-_2245_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Paolo_Veronese_%28Nachfolger%29_-_Bildnis_des_Sultans_Murad_I._%281359-1389%29_-_2245_-_Bavarian_State_Painting_Collections.jpg) · Q96261 · v181
 - [ ] **Mourad II** (1404–1451 ; Ottomans · Sultan) `4daa3092` — image (peinture, miniature ou photo) · Public domain · [Paolo_Veronese_(Nachfolger)_-_Sultan_Murad_II._-_2237_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Paolo_Veronese_%28Nachfolger%29_-_Sultan_Murad_II._-_2237_-_Bavarian_State_Painting_Collections.jpg) · Q131394 · v182
@@ -1484,12 +1670,20 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Muhammad Ier (Ibn al-Ahmar)** (?–1273 ; Nasrides · Émir de Grenade (1232-1273)) `ac7d2d3f` — image (peinture, miniature ou photo) · Public domain · [Muhammad_I_Granada_cropped_CSM_185_(187).jpg](https://commons.wikimedia.org/wiki/File:Muhammad_I_Granada_cropped_CSM_185_%28187%29.jpg) · Q510879 · v181
 - [ ] **Muhammad II (Muhammad bin Tughluq)** (1290–1351 ; Sultanat de Delhi · Sultan de Delhi (1325-1351)) `30c3dfc5` — image (peinture, miniature ou photo) · Public domain · [Muhammad_bin_Tughlaq_crop.jpg](https://commons.wikimedia.org/wiki/File:Muhammad_bin_Tughlaq_crop.jpg) · Q381830 · v181
 - [ ] **Muhammad III** (1352–1394 ; Sultanat de Delhi · Sultan de Delhi (1390-1394)) `59e14108` — pièce/sceau · CC BY-SA 4.0 · [5-6_Billon_Tanka_of_Muhammad_bin_Firoz.jpg](https://commons.wikimedia.org/wiki/File:5-6_Billon_Tanka_of_Muhammad_bin_Firoz.jpg) · Q3028975 · v179
+- [ ] **Muhammad IV al-Hadi** (1855–1906 ; Husseinites · Bey de Tunis (1902-1906)) `b890fb38` — image (peinture, miniature ou photo) · No restrictions · [Muhammad_IV_al-Hadi_(1905).jpg](https://commons.wikimedia.org/wiki/File:Muhammad_IV_al-Hadi_%281905%29.jpg) · Q2551816 · v183
 - [ ] **Muhammad Jamalul Alam II** (1889–1924 ; Maison de Bolkiah · Sultan de Brunéi (1906-1924)) `27b61b15` — image (peinture, miniature ou photo) · PD · [Sultan_Muhammad_Jamalul_Alam_II(Brunei).jpg](https://commons.wikimedia.org/wiki/File:Sultan_Muhammad_Jamalul_Alam_II%28Brunei%29.jpg) · Q40110 · v178
+- [ ] **Muhammad V an-Nasir** (1855–1922 ; Husseinites · Bey de Tunis (1906-1922)) `fee87e98` — image (peinture, miniature ou photo) · Public domain · [Naceur_Bey.jpg](https://commons.wikimedia.org/wiki/File:Naceur_Bey.jpg) · Q2551383 · v183
 - [ ] **Muhammad VI al-Habib** (1858–1929 ; Husseinites · Bey de Tunis (1922-1929)) `8cb9d84a` — image (peinture, miniature ou photo) · PD · [Mohammed_el_Habib,_nouveau_bey_de_Tunis_-_btv1b53097062s.jpg](https://commons.wikimedia.org/wiki/File:Mohammed_el_Habib%2C_nouveau_bey_de_Tunis_-_btv1b53097062s.jpg) · Q2722555 · v178
+- [ ] **Muhammad VII al-Munsif** (1881–1948 ; Husseinites · Bey de Tunis (1942-1943)) `78dc3230` — image (peinture, miniature ou photo) · Public domain · [Moncef_bey.jpg](https://commons.wikimedia.org/wiki/File:Moncef_bey.jpg) · Q496706 · v183
 - [ ] **Muhammad VIII al-Amin** (1881–1962 ; Husseinites · Dernier bey de Tunis (1943-1957)) `f77ec2ac` — image (peinture, miniature ou photo) · PD · [Mohamed_Lamine_Bey.jpg](https://commons.wikimedia.org/wiki/File:Mohamed_Lamine_Bey.jpg) · Q943661 · v178
+- [ ] **Muhammad XII (al-Zaghal)** (sans année ; Nasrides · Émir de Grenade) `685a937d` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Muhammad_XII_of_Granada,_17th_century.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Muhammad_XII_of_Granada%2C_17th_century.jpg) · Q312763 · v183
 - [ ] **Muirchertach Ua Briain** (1050–1119 ; Dál gCais · Roi de Munster, grand roi avec opposition) `1597a3e6` — image (peinture, miniature ou photo) · PD · [Muirchertach_Ua_Briain.jpg](https://commons.wikimedia.org/wiki/File:Muirchertach_Ua_Briain.jpg) · Q1588852 · v178
+- [ ] **Mumtaz Mahal** (1593–1631 ; Empire moghol · Impératrice, épouse de Shah Jahan) `2d2dd727` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Mumtaz_Mahal_(Arjumand_Banu_Begum).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Mumtaz_Mahal_%28Arjumand_Banu_Begum%29.jpg) · Q231693 · v183
 - [ ] **Muna al-Hussein** (1941–? ; Hachémites · Princesse, deuxième épouse du roi Hussein) `96b6a91c` — image (peinture, miniature ou photo) · PD · [MunanancynursingConferencecut.JPG](https://commons.wikimedia.org/wiki/File:MunanancynursingConferencecut.JPG) · Q269898 · v178
 - [ ] **Murakami** (924–967 ; Famille impériale du Japon · Empereur du Japon (n° 62)) `fccfb9dc` — image (peinture, miniature ou photo) · Public domain · [Emperor_Murakami.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Murakami.jpg) · Q374015 · v182
+- [ ] **Mustafa Ier** (1591–1639 ; Ottomans · Sultan) `426071c6` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Mustafa_I_portrait.jpg](https://commons.wikimedia.org/wiki/File:Mustafa_I_portrait.jpg) · Q174798 · v183
+- [ ] **Mustafa II** (1664–1703 ; Ottomans · Sultan) `5dbefe08` — image (peinture, miniature ou photo) · Public domain · [II._Mustafa.jpg](https://commons.wikimedia.org/wiki/File:II._Mustafa.jpg) · Q199659 · v183
+- [ ] **Mustafa III** (1717–1774 ; Ottomans · Sultan) `d1fcf9e8` — image (peinture, miniature ou photo) · Public domain · [Mustafa3.jpg](https://commons.wikimedia.org/wiki/File:Mustafa3.jpg) · Q199484 · v183
 - [ ] **Mustafa IV** (1779–1808 ; Ottomans · Sultan) `cb563f38` — image (peinture, miniature ou photo) · Public domain · [IV._Mustafa_(cropped).jpg](https://commons.wikimedia.org/wiki/File:IV._Mustafa_%28cropped%29.jpg) · Q199830 · v181
 - [ ] **Mutara III Rudahigwa** (1911–1959 ; Bami du Rwanda · Mwami du Rwanda (1931-1959)) `d366cd3f` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Tutsi_king_Mutara.jpg](https://commons.wikimedia.org/wiki/File:Tutsi_king_Mutara.jpg) · Q2203166 · v178
 - [ ] **Muzio Attendolo Sforza** (1369–1424 ; Sforza · Condottiere, fondateur des Sforza) `235ca4d3` — image (peinture, miniature ou photo) · PD · [Muzio_Attendolo_(Kunsthistorisches_Museum).jpg](https://commons.wikimedia.org/wiki/File:Muzio_Attendolo_%28Kunsthistorisches_Museum%29.jpg) · Q932356 · v178
@@ -1503,11 +1697,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Narriman Sadek** (1933–2005 ; Dynastie de Méhémet-Ali · Seconde épouse de Farouk Ier) `d8d12233` — image (peinture, miniature ou photo) · PD · [ModernEgypt,_Queen_Nariman,_DHP13655-18-9_01.jpg](https://commons.wikimedia.org/wiki/File:ModernEgypt%2C_Queen_Nariman%2C_DHP13655-18-9_01.jpg) · Q256870 · v178
 - [ ] **Naruhito** (1960–? ; Famille impériale du Japon · Empereur du Japon (n° 126)) `39efbf72` — image (peinture, miniature ou photo) · PD · [Emperor_Naruhito_20250611_(54582524056,_cropped).jpg](https://commons.wikimedia.org/wiki/File:Emperor_Naruhito_20250611_%2854582524056%2C_cropped%29.jpg) · Q217096 · v178
 - [ ] **Nasir ad-Din Mahmud** (?–1234 ; Zengides · Émir de Mossoul (1219-1234)) `9d39883b` — image (peinture, miniature ou photo) · Public domain · [Mahmud_II_mint_of_Mossul_female_with_two_winged_victories_1223.jpg](https://commons.wikimedia.org/wiki/File:Mahmud_II_mint_of_Mossul_female_with_two_winged_victories_1223.jpg) · Q11938421 · v179
+- [ ] **Nasr II** (sans année ; Samanides · Émir samanide (914-943)) `8bd739ed` — pièce/sceau · CC BY-SA 3.0 · [NasrIISamanidCoinHistoryofIran.jpg](https://commons.wikimedia.org/wiki/File:NasrIISamanidCoinHistoryofIran.jpg) · Q693686 · v183
 - [ ] **Nasser ed-Din Shah** (1831–1896 ; Qajars · Shah (1848-1896), assassiné) `90970ffc` — image (peinture, miniature ou photo) · Public domain · [Naser_al-Din_Shah_Qajar,_close_up,_with_slight_smile_by_Nadar.jpg](https://commons.wikimedia.org/wiki/File:Naser_al-Din_Shah_Qajar%2C_close_up%2C_with_slight_smile_by_Nadar.jpg) · Q159416 · v181
+- [ ] **Natalija Konstantinović** (sans année ; Konstantinović (Serbie) · Princesse du Monténégro) `f0b7c909` — image (peinture, miniature ou photo) · Public domain · [PrincesaMirkoDeMontenegro--belgradewhitecit00amesrich.jpg](https://commons.wikimedia.org/wiki/File:PrincesaMirkoDeMontenegro--belgradewhitecit00amesrich.jpg) · Q130119 · v183
 - [ ] **Nathalie Narychkina** (1651–1694 ; Narychkine (noblesse) · Tsarine, mère de Pierre le Grand) `7d5cdc28` — image (peinture, miniature ou photo) · Public domain · [Natalia_Naryshkina_by_anonymous_(17-18_c.,_Yaroslavl_museum).jpg](https://commons.wikimedia.org/wiki/File:Natalia_Naryshkina_by_anonymous_%2817-18_c.%2C_Yaroslavl_museum%29.jpg) · Q241797 · v181
 - [ ] **Nawaf al-Ahmad** (1937–2023 ; Al Sabah · Émir du Koweït (2020-2023)) `c74a7b87` — image (peinture, miniature ou photo) · CC BY 2.0 · [Nawaf_Al-Ahmad_Al-Jaber_Al-Sabah_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Nawaf_Al-Ahmad_Al-Jaber_Al-Sabah_%28cropped%29.jpg) · Q641805 · v181
 - [ ] **Nazli Sabri** (1894–1978 ; Dynastie de Méhémet-Ali · Reine d'Égypte, épouse de Fouad Ier) `4a5d1226` — image (peinture, miniature ou photo) · PD · [Nazlicoronation.jpg](https://commons.wikimedia.org/wiki/File:Nazlicoronation.jpg) · Q2084815 · v178
+- [ ] **Néfertiti** (-1370–-1330 ; Dynastie XVIII · Grande épouse royale d'Akhénaton) `8d94a368` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Nofretete_Neues_Museum.jpg](https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg) · Q40930 · v183
 - [ ] **Néron** (?–68 ; Julio-Claudiens · Empereur romain (54-68)) `d2bfe8b7` — image (peinture, miniature ou photo) · Public domain · [Nero_Palatino_Inv618.jpg](https://commons.wikimedia.org/wiki/File:Nero_Palatino_Inv618.jpg) · Q1413 · v179
+- [ ] **Nerva** (sans année ; Nerva-Antonins · Empereur romain (96-98)) `f1713bbb` — sculpture · CC BY-SA 4.0 · [Head_of_Marcus_Cocceius_Nerva_in_Museo_Nazionale_Romano.jpg](https://commons.wikimedia.org/wiki/File:Head_of_Marcus_Cocceius_Nerva_in_Museo_Nazionale_Romano.jpg) · Q1424 · v183
 - [ ] **Niccolò III d'Este** (1383–1441 ; Este · Marquis de Ferrare) `4571fe56` — image (peinture, miniature ou photo) · PD · [Niccolo_III_d'Este.jpg](https://commons.wikimedia.org/wiki/File:Niccolo_III_d%27Este.jpg) · Q1608381 · v178
 - [ ] **Nicéphore II Phocas** (912–969 ; Macédonienne · Empereur byzantin) `a6d5f4da` — image (peinture, miniature ou photo) · Public domain · [Nikiphoros_Phokas.jpg](https://commons.wikimedia.org/wiki/File:Nikiphoros_Phokas.jpg) · Q41625 · v181
 - [ ] **Nicéphore III Botaniatès** (1001–1081 ; Doukas · Empereur byzantin) `2ce9af56` — image (peinture, miniature ou photo) · PD · [Meister_der_Predigtsammlung_des_Heiligen_Johannes_Chrysostomus_001.jpg](https://commons.wikimedia.org/wiki/File:Meister_der_Predigtsammlung_des_Heiligen_Johannes_Chrysostomus_001.jpg) · Q41689 · v178
@@ -1520,12 +1718,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Nicolas Nikolaïevitch de Russie (l'Ancien)** (1831–1891 ; Romanov · Grand-duc, feld-maréchal) `a7b57d8c` — image (peinture, miniature ou photo) · PD · [Nikolai_Nikolaevich_the_Elder_by_N.Shilder_(1870s,_Museum_of_Artillery_etc).jpg](https://commons.wikimedia.org/wiki/File:Nikolai_Nikolaevich_the_Elder_by_N.Shilder_%281870s%2C_Museum_of_Artillery_etc%29.jpg) · Q163863 · v178
 - [ ] **Niels** (1064–1134 ; Estridsen · Roi de Danemark) `2ecdedea` — image (peinture, miniature ou photo) · Public domain · [Kong_niels.jpg](https://commons.wikimedia.org/wiki/File:Kong_niels.jpg) · Q364751 · v182
 - [ ] **Nijō** (1143–1165 ; Famille impériale du Japon · Empereur du Japon (n° 78)) `6353580b` — image (peinture, miniature ou photo) · Public domain · [Emperor_Nijō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Nij%C5%8D.jpg) · Q440149 · v181
+- [ ] **Ninken** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 24)) `fef58161` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ninken.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ninken.jpg) · Q357266 · v183
 - [ ] **Ninkō** (1800–1846 ; Famille impériale du Japon · Empereur du Japon (n° 120)) `22c8f436` — image (peinture, miniature ou photo) · PD · [Emperor_Ninkō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Nink%C5%8D.jpg) · Q312351 · v178
+- [ ] **Nintoku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 16)) `eba37784` — image (peinture, miniature ou photo) · Public domain · [Azuma_nishiki_chuya_kurabe,_Nintoku_tenno_(detail).jpg](https://commons.wikimedia.org/wiki/File:Azuma_nishiki_chuya_kurabe%2C_Nintoku_tenno_%28detail%29.jpg) · Q313119 · v183
 - [ ] **Norodom** (1834–1904 ; Norodom / Sisowath · Roi du Cambodge (1860-1904)) `fdcce0a4` — image (peinture, miniature ou photo) · PD · [King_Norodom.jpg](https://commons.wikimedia.org/wiki/File:King_Norodom.jpg) · Q559803 · v178
 - [ ] **Norodom Sihamoni** (1953–? ; Norodom / Sisowath · Roi du Cambodge (depuis 2004)) `307326d5` — image (peinture, miniature ou photo) · CC BY 3.0 · [Norodom_Sihamoni_(2007)_(crop).jpg](https://commons.wikimedia.org/wiki/File:Norodom_Sihamoni_%282007%29_%28crop%29.jpg) · Q57319 · v178
 - [ ] **Norodom Sihanouk** (1922–2012 ; Norodom / Sisowath · Roi (1941-1955 ; 1993-2004), chef de l'État) `85d21e15` — image (peinture, miniature ou photo) · PD · [Norodom_Sihanouk_(c._1952).jpg](https://commons.wikimedia.org/wiki/File:Norodom_Sihanouk_%28c._1952%29.jpg) · Q160318 · v178
 - [ ] **Norodom Suramarit** (1896–1960 ; Norodom / Sisowath · Roi du Cambodge (1955-1960)) `58f96a61` — image (peinture, miniature ou photo) · PD · [Family_portrait_of_Norodom_Suramarit_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Family_portrait_of_Norodom_Suramarit_%28cropped%29.jpg) · Q1779614 · v178
+- [ ] **Nuh I** (sans année ; Samanides · Émir samanide (943-954)) `60654d74` — pièce/sceau · CC BY-SA 3.0 · [Coin_of_the_Samanid_ruler_Nuh_I,_minted_at_Nishapur_in_948_or_949.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_the_Samanid_ruler_Nuh_I%2C_minted_at_Nishapur_in_948_or_949.jpg) · Q2717238 · v183
 - [ ] **Nur Jahan** (1577–1645 ; Empire moghol · Impératrice, épouse de Jahangir) `3f376ef2` — image (peinture, miniature ou photo) · PD · [Idealized_Portrait_of_the_Mughal_Empress_Nur_Jahan_(1577-1645)?_LACMA_M.81.271.7.jpg](https://commons.wikimedia.org/wiki/File:Idealized_Portrait_of_the_Mughal_Empress_Nur_Jahan_%281577-1645%29%3F_LACMA_M.81.271.7.jpg) · Q541530 · v178
+- [ ] **Nurhaci (Qing Taizu)** (1559–1626 ; Qing (Aisin Gioro) · Fondateur de la dynastie (khan des Jin postérieurs)) `c2581fba` — image (peinture, miniature ou photo) · Public domain · [清_佚名_《清太祖天命皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E5%A4%AA%E7%A5%96%E5%A4%A9%E5%91%BD%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q311189 · v183
 - [ ] **Octave Farnèse** (1524–1586 ; Farnèse · Duc de Parme) `bbfa580b` — image (peinture, miniature ou photo) · Public domain · [Tommaso_Manzuoli,_called_Maso_da_San_Friano_(1531–1571)_-_Ottavio_Farnese_(1525-86),_2nd_Duke_of_Parma_and_Piacenza_-_CC446_-_Cobbe_Collection.jpg](https://commons.wikimedia.org/wiki/File:Tommaso_Manzuoli%2C_called_Maso_da_San_Friano_%281531%E2%80%931571%29_-_Ottavio_Farnese_%281525-86%29%2C_2nd_Duke_of_Parma_and_Piacenza_-_CC446_-_Cobbe_Collection.jpg) · Q442497 · v181
 - [ ] **Oda Nobuhide** (1510–1551 ; Oda et Toyotomi · Père de Nobunaga, seigneur de Owari) `8eb035db` — sculpture · Public domain · [Statue_of_Oda_Nobuhide_at_Banshō-ji.jpg](https://commons.wikimedia.org/wiki/File:Statue_of_Oda_Nobuhide_at_Bansh%C5%8D-ji.jpg) · Q1153962 · v182
 - [ ] **Oda Nobunaga** (1534–1582 ; Oda et Toyotomi · Seigneur de la guerre, unificateur du Japon) `4d0898d1` — image (peinture, miniature ou photo) · PD · [Odanobunaga.jpg](https://commons.wikimedia.org/wiki/File:Odanobunaga.jpg) · Q171411 · v178
@@ -1533,15 +1735,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ōgimachi** (1517–1593 ; Famille impériale du Japon · Empereur du Japon (n° 106)) `f7fa4628` — image (peinture, miniature ou photo) · PD · [Emperor_Ogimachi_cropped.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ogimachi_cropped.jpg) · Q334076 · v178
 - [ ] **Ögödei** (1186–1241 ; Gengiskhanides · Grand khan (1229-1241)) `7c1bdcb4` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumOgedeiPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumOgedeiPortrait.jpg) · Q7519 · v179
 - [ ] **Olaf Ier la Famine** (1050–1095 ; Estridsen · Roi de Danemark) `6bd780a2` — image (peinture, miniature ou photo) · Public domain · [Oluf_hunger.jpg](https://commons.wikimedia.org/wiki/File:Oluf_hunger.jpg) · Q266495 · v181
+- [ ] **Olaf Magnusson** (1099–1115 ; Norvège · Co-roi de Norvège) `3ccb3f4a` — image (peinture, miniature ou photo) · Public domain · [Ol-Øys-Sig_8.png](https://commons.wikimedia.org/wiki/File:Ol-%C3%98ys-Sig_8.png) · Q350385 · v183
 - [ ] **Olav V** (1903–1991 ; Glücksbourg · Roi de Norvège) `d3e60d35` — image (peinture, miniature ou photo) · PD · [Olav_V_of_Norway_restored.jpg](https://commons.wikimedia.org/wiki/File:Olav_V_of_Norway_restored.jpg) · Q154912 · v178
 - [ ] **Oldřich** (975–1034 ; Přemyslides · Duc de Bohême (1012-1034)) `8756d660` — image (peinture, miniature ou photo) · Public domain · [OLdřich.jpg](https://commons.wikimedia.org/wiki/File:OLd%C5%99ich.jpg) · Q454577 · v182
 - [ ] **Olga de Grèce** (1903–1997 ; Glücksbourg · Princesse de Yougoslavie) `c86850e2` — image (peinture, miniature ou photo) · PD · [Kneginja_Olga.jpg](https://commons.wikimedia.org/wiki/File:Kneginja_Olga.jpg) · Q235432 · v178
 - [ ] **Olga du Monténégro** (1859–1896 ; Petrović-Njegoš · Princesse, fille de Danilo Ier) `1d1a30b5` — image (peinture, miniature ou photo) · PD · [Princess_Olga_of_Montenegro.png](https://commons.wikimedia.org/wiki/File:Princess_Olga_of_Montenegro.png) · Q20434611 · v178
 - [ ] **Omar Ali Saifuddien III** (1914–1986 ; Maison de Bolkiah · Sultan de Brunéi (1950-1967)) `71ae5ec1` — image (peinture, miniature ou photo) · PD · [Omar_Ali_Saifuddien_III.jpg](https://commons.wikimedia.org/wiki/File:Omar_Ali_Saifuddien_III.jpg) · Q40512 · v178
 - [ ] **Omar Ali Saifuddin II** (?–1852 ; Maison de Bolkiah · Sultan de Brunéi (1828-1852)) `4395604b` — image (peinture, miniature ou photo) · Public domain · [Illustration_of_Omar_Ali_Saifuddin_II.jpg](https://commons.wikimedia.org/wiki/File:Illustration_of_Omar_Ali_Saifuddin_II.jpg) · Q40107 · v182
+- [ ] **Omar II** (680–720 ; Omeyyades · Calife omeyyade (717-720)) `27ff14a3` — image (peinture, miniature ou photo) · Public domain · [درهم_أموي_سنة_101هـ.jpg](https://commons.wikimedia.org/wiki/File:%D8%AF%D8%B1%D9%87%D9%85_%D8%A3%D9%85%D9%88%D9%8A_%D8%B3%D9%86%D8%A9_101%D9%87%D9%80.jpg) · Q298403 · v183
 - [ ] **Onfroi de Hauteville** (1010–1057 ; Hauteville · Comte d'Apulie) `5a8ea3eb` — sculpture · CC BY-SA 3.0 · [Statue_cathédrale_Coutances_Onfroi_de_Hauteville.JPG](https://commons.wikimedia.org/wiki/File:Statue_cath%C3%A9drale_Coutances_Onfroi_de_Hauteville.JPG) · Q982697 · v179
 - [ ] **Orhan Ier** (1281–1362 ; Ottomans · Bey (sultan)) `44bd33d8` — image (peinture, miniature ou photo) · Public domain · [Fol._249b._The_religious_dispute_in_the_presence_of_Sultan_Orkhan_(detail),_Iskender-name_by_Ahmedi,_late_15th_century_(National_Library_of_Russia,_C133)_Restoration.jpg](https://commons.wikimedia.org/wiki/File:Fol._249b._The_religious_dispute_in_the_presence_of_Sultan_Orkhan_%28detail%29%2C_Iskender-name_by_Ahmedi%2C_late_15th_century_%28National_Library_of_Russia%2C_C133%29_Restoration.jpg) · Q133168 · v181
 - [ ] **Oscar Bernadotte** (1859–1953 ; Bernadotte · Prince Bernadotte) `e6d321cb` — image (peinture, miniature ou photo) · PD · [Oscar_Bernadotte,_Svenskt_porträttgalleri.jpg](https://commons.wikimedia.org/wiki/File:Oscar_Bernadotte%2C_Svenskt_portr%C3%A4ttgalleri.jpg) · Q1069138 · v178
+- [ ] **Oscar de Suède** (2016–? ; Bernadotte · Prince, duc de Skåne) `42a4cec3` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Prince_Oscar,_Duke_of_Skåne_2023.jpg](https://commons.wikimedia.org/wiki/File:Prince_Oscar%2C_Duke_of_Sk%C3%A5ne_2023.jpg) · Q22997937 · v183
 - [ ] **Oscar Ier** (1799–1859 ; Bernadotte · Roi de Suède et de Norvège) `f5a40b37` — image (peinture, miniature ou photo) · PD · [Erik_(Wahlberg)_Wahlbergson_-_Oscar_I,_King_of_Sweden_and_Norway_1844-1859_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Erik_%28Wahlberg%29_Wahlbergson_-_Oscar_I%2C_King_of_Sweden_and_Norway_1844-1859_-_Google_Art_Project.jpg) · Q52926 · v178
 - [ ] **Oscar II** (1829–1907 ; Bernadotte · Roi de Suède et de Norvège) `368b70cb` — image (peinture, miniature ou photo) · PD · [Porträtt_av_Oscar_II_i_amiralsuniform._1900-1907._Foto_Lars_Larsson.jpg](https://commons.wikimedia.org/wiki/File:Portr%C3%A4tt_av_Oscar_II_i_amiralsuniform._1900-1907._Foto_Lars_Larsson.jpg) · Q52924 · v178
 - [ ] **Osman Ier** (1258–1326 ; Ottomans · Fondateur de la dynastie, bey) `fbfb55f4` — image (peinture, miniature ou photo) · PD · [I_Osman.jpg](https://commons.wikimedia.org/wiki/File:I_Osman.jpg) · Q83100 · v178
@@ -1559,8 +1764,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Paul III (Alexandre Farnèse)** (1468–1549 ; Farnèse · Pape, fondateur de la puissance Farnèse) `90f60e13` — image (peinture, miniature ou photo) · PD · [Portrait_of_Pope_Paul_III_Farnese_(by_Titian)_-_National_Museum_of_Capodimonte.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Paul_III_Farnese_%28by_Titian%29_-_National_Museum_of_Capodimonte.jpg) · Q133001 · v178
 - [ ] **Pauline Bonaparte** (1780–1825 ; Bonaparte · Princesse Borghèse) `ced37b4e` — image (peinture, miniature ou photo) · PD · [Pauline_Bonaparte_princesse_Borghese.jpg](https://commons.wikimedia.org/wiki/File:Pauline_Bonaparte_princesse_Borghese.jpg) · Q152785 · v178
 - [ ] **Paullu Inca** (?–1549 ; Sapa Inca · Sapa Inca (1536-1549)) `199cee29` — image (peinture, miniature ou photo) · PD · [Paullu_1838.jpg](https://commons.wikimedia.org/wiki/File:Paullu_1838.jpg) · Q1396437 · v178
+- [ ] **Perdiccas III** (sans année ; Argéades · Roi de Macédoine (365-360/59 av. J.-C.)) `5b8d91d9` — pièce/sceau · Public domain · [Coin_of_Perdikkas_III._365-359_BCE.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Perdikkas_III._365-359_BCE.jpg) · Q318466 · v183
 - [ ] **Persida Nenadović** (1813–1873 ; Nenadović (Serbie) · Princesse de Serbie) `4183d8d8` — image (peinture, miniature ou photo) · PD · [Кнегиња_Персида_Карађорђевић_(1813-1873).jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BD%D0%B5%D0%B3%D0%B8%D1%9A%D0%B0_%D0%9F%D0%B5%D1%80%D1%81%D0%B8%D0%B4%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0%D1%92%D0%BE%D1%80%D1%92%D0%B5%D0%B2%D0%B8%D1%9B_%281813-1873%29.jpg) · Q2330928 · v178
 - [ ] **Petru Rareș** (1483–1546 ; Mușat · Voïvode de Moldavie (1527-1538, 1541-1546)) `b38eba3b` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Rares.jpg](https://commons.wikimedia.org/wiki/File:Rares.jpg) · Q249558 · v182
+- [ ] **Philarète (Fiodor Romanov)** (1553–1633 ; Romanov · Patriarche de Moscou, père de Michel Ier) `5e818510` — image (peinture, miniature ou photo) · Public domain · [Philaret.jpg](https://commons.wikimedia.org/wiki/File:Philaret.jpg) · Q547759 · v183
 - [ ] **Philibert Ier le Chasseur** (1465–1482 ; Maison de Savoie · Duc de Savoie) `59992324` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_Filiberto_I_il_cacciatore_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Filiberto_I_il_cacciatore_-_Google_Art_Project.jpg) · Q461459 · v181
 - [ ] **Philibert II le Beau** (1480–1504 ; Maison de Savoie · Duc de Savoie) `fdd177aa` — image (peinture, miniature ou photo) · Public domain · [Philibert_II_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Philibert_II_of_Savoy.jpg) · Q221263 · v181
 - [ ] **Philippe de Yougoslavie** (1982–? ; Karađorđević · Prince) `a08f1513` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Philip,_Hereditary_Prince_of_Yugoslavia.png](https://commons.wikimedia.org/wiki/File:Philip%2C_Hereditary_Prince_of_Yugoslavia.png) · Q3268142 · v178
@@ -1570,6 +1777,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Philippe II, duc d'Orléans (le Régent)** (1674–1723 ; Orléans · Régent de France) `f11b51af` — image (peinture, miniature ou photo) · PD · [The_Duke_of_Orléans_future_Regent_of_France_by_Jean_Baptiste_Santerre_(Museo_del_Prado).jpg](https://commons.wikimedia.org/wiki/File:The_Duke_of_Orl%C3%A9ans_future_Regent_of_France_by_Jean_Baptiste_Santerre_%28Museo_del_Prado%29.jpg) · Q155596 · v178
 - [ ] **Philippe III Arrhidée** (?–-317 ; Argéades · Roi de Macédoine (323-317 av. J.-C.)) `0fabf5f9` — image (peinture, miniature ou photo) · PD · [Philip_Arrhidaeus_Pharaoh.jpg](https://commons.wikimedia.org/wiki/File:Philip_Arrhidaeus_Pharaoh.jpg) · Q295530 · v178
 - [ ] **Philippe III d'Évreux** (1306–1343 ; Évreux (Navarre) · Roi de Navarre par mariage (1328-1343)) `65dfcfea` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Philippe_III_de_Navarre.jpg](https://commons.wikimedia.org/wiki/File:Philippe_III_de_Navarre.jpg) · Q505112 · v181
+- [ ] **Philippe le Bon** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1419-1467)) `e7557023` — image (peinture, miniature ou photo) · Public domain · [Philip_the_good.jpg](https://commons.wikimedia.org/wiki/File:Philip_the_good.jpg) · Q239337 · v183
+- [ ] **Philippe le Hardi** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1363-1404)) `3fa88d2c` — image (peinture, miniature ou photo) · Public domain · [Flemish_School_-_Lille_-_Philip_II,_Duke_of_Burgundy.jpg](https://commons.wikimedia.org/wiki/File:Flemish_School_-_Lille_-_Philip_II%2C_Duke_of_Burgundy.jpg) · Q298892 · v183
 - [ ] **Philippe-Érasme de Liechtenstein** (1664–1704 ; Liechtenstein · Prince) `d04a4af7` — image (peinture, miniature ou photo) · PD · [Henri_Gascar_-_Porträt_des_Fürsten_Philipp_Erasmus_von_Liechtenstein_(1664–1704).jpg](https://commons.wikimedia.org/wiki/File:Henri_Gascar_-_Portr%C3%A4t_des_F%C3%BCrsten_Philipp_Erasmus_von_Liechtenstein_%281664%E2%80%931704%29.jpg) · Q749919 · v178
 - [ ] **Philippe-Guillaume** (1554–1618 ; Orange-Nassau · Prince d'Orange) `22e3e097` — image (peinture, miniature ou photo) · PD · [Portret_van_Philips_Willem_(1554-1618),_prins_van_Oranje_Rijksmuseum_SK-A-256.jpeg](https://commons.wikimedia.org/wiki/File:Portret_van_Philips_Willem_%281554-1618%29%2C_prins_van_Oranje_Rijksmuseum_SK-A-256.jpeg) · Q264258 · v178
 - [ ] **Philippe-Louis de Neubourg** (1547–1614 ; Wittelsbach (Neubourg) · Comte palatin de Neubourg) `c03b11ea` — image (peinture, miniature ou photo) · PD · [Philip_Ludwig_von_Pfalz-Neuburg.JPG](https://commons.wikimedia.org/wiki/File:Philip_Ludwig_von_Pfalz-Neuburg.JPG) · Q62885 · v178
@@ -1598,12 +1807,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Polyxène de Hesse-Rheinfels-Rotenburg** (1706–1735 ; Hesse · Reine de Sardaigne) `de195fe7` — image (peinture, miniature ou photo) · Public domain · [Clementi_-_Polyxena_of_Hesse-Rotenburg,_Queen_of_Sardinia_-_Venaria.jpg](https://commons.wikimedia.org/wiki/File:Clementi_-_Polyxena_of_Hesse-Rotenburg%2C_Queen_of_Sardinia_-_Venaria.jpg) · Q262518 · v181
 - [ ] **Pratap Singh Shah** (1751–1777 ; Shah · Roi du Népal (1775-1777)) `d419c740` — image (peinture, miniature ou photo) · PD · [Pratap_Singh_Shah.jpg](https://commons.wikimedia.org/wiki/File:Pratap_Singh_Shah.jpg) · Q2482931 · v178
 - [ ] **Prince héritier Sado** (1735–1762 ; Joseon (Yi) · Père de Jeongjo) `b90f5a99` — image (peinture, miniature ou photo) · Public domain · [사도세자.jpg](https://commons.wikimedia.org/wiki/File:%EC%82%AC%EB%8F%84%EC%84%B8%EC%9E%90.jpg) · Q492998 · v181
+- [ ] **Prince Jeongwon (Wonjong)** (1580–1619 ; Joseon (Yi) · Père d'Injo, roi à titre posthume) `881f06ef` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Wonjong.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Wonjong.jpg) · Q492990 · v183
 - [ ] **Prithvi Bir Bikram Shah** (1875–1911 ; Shah · Roi du Népal (1881-1911)) `4f71be9f` — image (peinture, miniature ou photo) · PD · [Prithvi-bir-bikram-shah.jpg](https://commons.wikimedia.org/wiki/File:Prithvi-bir-bikram-shah.jpg) · Q886987 · v178
 - [ ] **Prithvi Narayan Shah** (1723–1775 ; Shah · Roi du Népal (1743-1775), unificateur du pays) `e7206a92` — image (peinture, miniature ou photo) · PD · [Prithvi_Narayan_Shah_1960_(restoration).png](https://commons.wikimedia.org/wiki/File:Prithvi_Narayan_Shah_1960_%28restoration%29.png) · Q574450 · v178
 - [ ] **Procope de Moravie** (1355–1405 ; Maison de Luxembourg · Margrave de Moravie) `260a33dd` — image (peinture, miniature ou photo) · Public domain · [Prokop_Lucemburský_zajat_bratrancem_Zikmundem_(Česko-moravská_kronika,_1868).png](https://commons.wikimedia.org/wiki/File:Prokop_Lucembursk%C3%BD_zajat_bratrancem_Zikmundem_%28%C4%8Cesko-moravsk%C3%A1_kronika%2C_1868%29.png) · Q474347 · v182
 - [ ] **Przemysł Ier de Grande-Pologne** (1220–1257 ; Piast · Duc de Grande-Pologne) `3ba5725c` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Głowa_Przemysła_I_Poznań_RB1.JPG](https://commons.wikimedia.org/wiki/File:G%C5%82owa_Przemys%C5%82a_I_Pozna%C5%84_RB1.JPG) · Q74609 · v178
 - [ ] **Przemysł II** (1257–1296 ; Piast · Haut-duc (1290-1291), puis roi de Pologne (1295-1296)) `d81a1e6e` — image (peinture, miniature ou photo) · Public domain · [Przemysl_II_(76843358)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Przemysl_II_%2876843358%29_%28cropped%29.jpg) · Q54017 · v181
 - [ ] **Ptolémée II Philadelphe** (-309–-246 ; Ptolémées · Roi d'Égypte (-283 à -246)) `787f4c3c` — image (peinture, miniature ou photo) · CC BY 2.5 · [Ptolemy_II_MAN_Napoli_Inv5600.jpg](https://commons.wikimedia.org/wiki/File:Ptolemy_II_MAN_Napoli_Inv5600.jpg) · Q39576 · v182
+- [ ] **Ptolémée III Évergète** (-280–-222 ; Ptolémées · Roi d'Égypte (-246 à -222)) `379782c2` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ptolomeo_III.JPG](https://commons.wikimedia.org/wiki/File:Ptolomeo_III.JPG) · Q39602 · v183
 - [ ] **Ptolémée IX Sôter II (Lathyros)** (-143–-81 ; Ptolémées · Roi d'Égypte (-116 à -107, -88 à -81)) `991cc390` — sculpture · CC0 · [Head_of_a_Ptolemy_-_Getty_Museum_(83.AA.330).jpg](https://commons.wikimedia.org/wiki/File:Head_of_a_Ptolemy_-_Getty_Museum_%2883.AA.330%29.jpg) · Q3340 · v182
 - [ ] **Ptolémée XIII** (-62–-47 ; Ptolémées · Roi d'Égypte (-51 à -47), frère et époux de Cléopâtre VII) `b4a97179` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Ptolemy_XIII_Theos_Philopator.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Ptolemy_XIII_Theos_Philopator.jpg) · Q39938 · v179
 - [ ] **Ptolémée XIV** (-59–-44 ; Ptolémées · Roi d'Égypte (-47 à -44), frère et époux de Cléopâtre VII) `0c62635b` — image (peinture, miniature ou photo) · PD · [Ptolemy_XIV.jpg](https://commons.wikimedia.org/wiki/File:Ptolemy_XIV.jpg) · Q40017 · v178
@@ -1627,14 +1838,17 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Rama VII (Prajadhipok)** (1893–1941 ; Dynastie Chakri · Roi du Siam (1925-1935)) `07cc93de` — image (peinture, miniature ou photo) · PD · [King_Prajadhipok_portrait_photograph.jpg](https://commons.wikimedia.org/wiki/File:King_Prajadhipok_portrait_photograph.jpg) · Q313124 · v178
 - [ ] **Rama VIII (Ananda Mahidol)** (1925–1946 ; Dynastie Chakri · Roi de Thaïlande (1935-1946)) `9c6b12bf` — image (peinture, miniature ou photo) · PD · [King_Ananda_Mahidol_portrait_photograph.jpg](https://commons.wikimedia.org/wiki/File:King_Ananda_Mahidol_portrait_photograph.jpg) · Q248893 · v178
 - [ ] **Rama X (Vajiralongkorn)** (1952–? ; Dynastie Chakri · Roi de Thaïlande (depuis 2016)) `d48dde00` — image (peinture, miniature ou photo) · CC BY 3.0 th · [King_Rama_X_official_(crop).png](https://commons.wikimedia.org/wiki/File:King_Rama_X_official_%28crop%29.png) · Q548733 · v178
+- [ ] **Ramsès II** (-1303–-1213 ; Dynastie XIX · Pharaon (règne : 1279-1213 av. J.-C.)) `d81941e9` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ramses_II_British_Museum.jpg](https://commons.wikimedia.org/wiki/File:Ramses_II_British_Museum.jpg) · Q1523 · v183
 - [ ] **Rana Bahadur Shah** (1775–1806 ; Shah · Roi du Népal (1777-1799)) `05c8cf67` — image (peinture, miniature ou photo) · PD · [Rana_Bahadur_Shah.jpg](https://commons.wikimedia.org/wiki/File:Rana_Bahadur_Shah.jpg) · Q2714575 · v178
 - [ ] **Ranavalona II** (1829–1883 ; Monarchie merina · Reine de Madagascar (1868-1883)) `8fd856d8` — image (peinture, miniature ou photo) · PD · [Ranavalona_II.jpg](https://commons.wikimedia.org/wiki/File:Ranavalona_II.jpg) · Q240168 · v178
 - [ ] **Ranavalona III** (1861–1917 ; Monarchie merina · Dernière reine de Madagascar (1883-1897)) `c8e1d271` — image (peinture, miniature ou photo) · PD · [Ranavalona.jpg](https://commons.wikimedia.org/wiki/File:Ranavalona.jpg) · Q233326 · v178
 - [ ] **Rania al-Abdullah** (1970–? ; Hachémites · Reine de Jordanie, épouse d'Abdallah II) `1adc035c` — image (peinture, miniature ou photo) · CC BY 2.0 · [2022_-_Centre_Stage_RC1_5109_(52471937166)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:2022_-_Centre_Stage_RC1_5109_%2852471937166%29_%28cropped%29.jpg) · Q200678 · v182
 - [ ] **Ranuce Ier Farnèse** (1569–1622 ; Farnèse · Duc de Parme) `0d0c4fcb` — image (peinture, miniature ou photo) · PD · [Ranuccio_I_Farnese,_Duke_of_Parma_by_Cesare_Aretusi.jpg](https://commons.wikimedia.org/wiki/File:Ranuccio_I_Farnese%2C_Duke_of_Parma_by_Cesare_Aretusi.jpg) · Q544873 · v178
 - [ ] **Ranuce II Farnèse** (1630–1694 ; Farnèse · Duc de Parme) `d2a7e39a` — image (peinture, miniature ou photo) · PD · [Jacob_Denys_-_Portrait_of_Ranuccio_II.jpg](https://commons.wikimedia.org/wiki/File:Jacob_Denys_-_Portrait_of_Ranuccio_II.jpg) · Q555008 · v178
+- [ ] **Ras Makonnen** (1852–1906 ; Dynastie salomonide · Gouverneur du Harar, père de Haile Selassie) `414a8326` — image (peinture, miniature ou photo) · Public domain · [Ras_Mäkonnen_(Wäldä-Mika'él)_(1852-1906).jpg](https://commons.wikimedia.org/wiki/File:Ras_M%C3%A4konnen_%28W%C3%A4ld%C3%A4-Mika%27%C3%A9l%29_%281852-1906%29.jpg) · Q2564998 · v183
 - [ ] **Rasoherina** (1814–1868 ; Monarchie merina · Reine de Madagascar (1863-1868)) `1223b0dc` — image (peinture, miniature ou photo) · Public domain · [Queen_Rasoherina.jpg](https://commons.wikimedia.org/wiki/File:Queen_Rasoherina.jpg) · Q225533 · v179
 - [ ] **Ratsadanay** (1874–1945 ; Maisons royales du Laos · Roi de Champassak (1900-1904)) `edd9f0ae` — image (peinture, miniature ou photo) · PD · [Champassak-Bua_Laphan_Ratsadany.jpg](https://commons.wikimedia.org/wiki/File:Champassak-Bua_Laphan_Ratsadany.jpg) · Q1004893 · v178
+- [ ] **Razia** (1205–1240 ; Sultanat de Delhi · Sultane de Delhi (1236-1240)) `080f94fe` — image (peinture, miniature ou photo) · Public domain · [Equestrian_miniature_painting_of_Razia_Sultana,_circa_18th_century.jpg](https://commons.wikimedia.org/wiki/File:Equestrian_miniature_painting_of_Razia_Sultana%2C_circa_18th_century.jpg) · Q465076 · v183
 - [ ] **Reigen** (1654–1732 ; Famille impériale du Japon · Empereur du Japon (n° 112)) `cc28cf9b` — image (peinture, miniature ou photo) · Public domain · [Emperor_Reigen.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Reigen.jpg) · Q313808 · v182
 - [ ] **Reizei** (949–1011 ; Famille impériale du Japon · Empereur du Japon (n° 63)) `741386c7` — image (peinture, miniature ou photo) · Public domain · [Emperor_reizei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_reizei.jpg) · Q374125 · v182
 - [ ] **René d'Anjou (le bon roi René)** (1409–1480 ; Anjou-Naples · Roi de Naples (1435-1442), duc d'Anjou et de Lorraine) `cdf9f687` — image (peinture, miniature ou photo) · PD · [Renedesanjou.jpg](https://commons.wikimedia.org/wiki/File:Renedesanjou.jpg) · Q170353 · v178
@@ -1644,6 +1858,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Reza Shah** (1878–1944 ; Pahlavi · Fondateur de la dynastie Pahlavi (1925-1941)) `ddfcbf96` — image (peinture, miniature ou photo) · PD · [Reza_shah_uniform.jpg](https://commons.wikimedia.org/wiki/File:Reza_shah_uniform.jpg) · Q182921 · v178
 - [ ] **Richard de Shrewsbury** (1473–1483 ; Angleterre · Prince de la Tour, fils d'Édouard IV) `f16867f0` — image (peinture, miniature ou photo) · PD · [Richard_of_Shrewsbury,_1._Duke_of_York.jpg](https://commons.wikimedia.org/wiki/File:Richard_of_Shrewsbury%2C_1._Duke_of_York.jpg) · Q221367 · v178
 - [ ] **Richeza de Lotharingie** (995–1063 ; Ézzonides (Lotharingie) · Reine de Pologne) `d156f2bd` — image (peinture, miniature ou photo) · Public domain · [Rycheza_Lotarynska_(274975).jpg](https://commons.wikimedia.org/wiki/File:Rycheza_Lotarynska_%28274975%29.jpg) · Q269619 · v181
+- [ ] **Richū** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 17)) `0af4b732` — image (peinture, miniature ou photo) · Public domain · [Emperor_Richū.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Rich%C5%AB.jpg) · Q329704 · v183
+- [ ] **Rinchinbal (Yuan Ningzong)** (1326–1332 ; Gengiskhanides · Empereur Yuan (1332)) `1e09858f` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumIrinchinbalPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumIrinchinbalPortrait.jpg) · Q8664 · v183
 - [ ] **Riourik** (830–879 ; Riourikides · Prince de Novgorod, fondateur de la dynastie) `b41c10da` — image (peinture, miniature ou photo) · PD · [Rurik_titularnik.jpg](https://commons.wikimedia.org/wiki/File:Rurik_titularnik.jpg) · Q7990 · v178
 - [ ] **Robert de Brus, 5e seigneur d'Annandale** (1210–1295 ; Bruce · Le Compétiteur, prétendant au trône) `f6eafac5` — pièce/sceau · Public domain · [Robert_Bruce_V_(seal).png](https://commons.wikimedia.org/wiki/File:Robert_Bruce_V_%28seal%29.png) · Q2526281 · v181
 - [ ] **Robert de Brus, 6e seigneur d'Annandale** (1243–1304 ; Bruce · Père de Robert Ier) `884eea0b` — pièce/sceau · Public domain · [Robert_Bruce_VI_(seal_1).png](https://commons.wikimedia.org/wiki/File:Robert_Bruce_VI_%28seal_1%29.png) · Q1772833 · v181
@@ -1657,6 +1873,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Roger Ier de Sicile** (1031–1101 ; Hauteville · Grand comte de Sicile) `e79e4742` — image (peinture, miniature ou photo) · Public domain · [Blondel,_Roger_Ier_de_Sicile.jpg](https://commons.wikimedia.org/wiki/File:Blondel%2C_Roger_Ier_de_Sicile.jpg) · Q315297 · v179
 - [ ] **Roger II de Sicile** (1095–1154 ; Hauteville · Premier roi de Sicile) `4399d4f0` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Martorana_RogerII2008.jpg](https://commons.wikimedia.org/wiki/File:Martorana_RogerII2008.jpg) · Q193901 · v178
 - [ ] **Rokujō** (1164–1176 ; Famille impériale du Japon · Empereur du Japon (n° 79)) `9ca78520` — image (peinture, miniature ou photo) · PD · [Emperor_Rokujō_by_Kōtarō_Miyake.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Rokuj%C5%8D_by_K%C5%8Dtar%C5%8D_Miyake.jpg) · Q357046 · v178
+- [ ] **Romain Ier Lécapène** (?–948 ; Macédonienne · Empereur byzantin) `6247fa62` — image (peinture, miniature ou photo) · CC0 · [Romanus1.jpg](https://commons.wikimedia.org/wiki/File:Romanus1.jpg) · Q41646 · v183
+- [ ] **Romain II** (938–963 ; Macédonienne · Empereur byzantin) `3951bb06` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Romanos_et_Eudoxie_(cropped2).JPG](https://commons.wikimedia.org/wiki/File:Romanos_et_Eudoxie_%28cropped2%29.JPG) · Q41847 · v183
 - [ ] **Romain IV Diogène** (1032–1072 ; Doukas · Empereur byzantin) `56719fce` — image (peinture, miniature ou photo) · Public domain · [136_-_Romanos_IV_Diogenes_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:136_-_Romanos_IV_Diogenes_%28Mutinensis_-_color%29.png) · Q41834 · v182
 - [ ] **Roman Danilovitch** (1230–1261 ; Riourikides (Galicie-Volhynie) · Prince de Ruthénie noire) `48ae6e20` — image (peinture, miniature ou photo) · PD · [Roman_Danylovych.jpg](https://commons.wikimedia.org/wiki/File:Roman_Danylovych.jpg) · Q1643316 · v178
 - [ ] **Rousoudan de Géorgie** (1194–1245 ; Bagrationi · Reine de Géorgie (1223-1245)) `36e7b5f5` — image (peinture, miniature ou photo) · CC0 · [Rusudan_of_Georgia_(Gelati_Monastery).jpg](https://commons.wikimedia.org/wiki/File:Rusudan_of_Georgia_%28Gelati_Monastery%29.jpg) · Q272443 · v182
@@ -1664,6 +1882,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Saad al-Abdullah** (1930–2008 ; Al Sabah · Émir du Koweït (15-24 janvier 2006)) `7c4298d8` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Saad_Al-Salim_Al-Sabah.jpg](https://commons.wikimedia.org/wiki/File:Saad_Al-Salim_Al-Sabah.jpg) · Q313661 · v178
 - [ ] **Sabah al-Ahmad** (1929–2020 ; Al Sabah · Émir du Koweït (2006-2020)) `9a555cfc` — image (peinture, miniature ou photo) · PD · [Sheikh_Sabah_IV_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Sheikh_Sabah_IV_%28cropped%29.jpg) · Q57555 · v178
 - [ ] **Sabah al-Salim** (1913–1977 ; Al Sabah · Émir du Koweït (1965-1977)) `ddfe0f9f` — image (peinture, miniature ou photo) · Public domain · [Sheikh_Sabah_Al-Salem.png](https://commons.wikimedia.org/wiki/File:Sheikh_Sabah_Al-Salem.png) · Q2074907 · v179
+- [ ] **Sabuktigin** (sans année ; Ghaznévides · Fondateur de la dynastie ghaznévide (977-997)) `75b2e468` — pièce/sceau · Public domain · [Coin_of_the_Ghaznavid_amir_Sabuktigin,_citing_the_Samanid_amir_Nuh_II_as_his_overlord._Date_unknown,_minted_at_Ghazna.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_the_Ghaznavid_amir_Sabuktigin%2C_citing_the_Samanid_amir_Nuh_II_as_his_overlord._Date_unknown%2C_minted_at_Ghazna.jpg) · Q32853 · v183
+- [ ] **Sadije Toptani** (sans année ; Toptani (Albanie) · Mère de Zog Ier) `41dab037` — image (peinture, miniature ou photo) · Public domain · [Sadije_Toptani.jpg](https://commons.wikimedia.org/wiki/File:Sadije_Toptani.jpg) · Q3300254 · v183
 - [ ] **Safi Ier** (1611–1642 ; Safavides · Shah (1629-1642)) `1fd616dd` — image (peinture, miniature ou photo) · Public domain · [Shah_Safi_(1883955).jpg](https://commons.wikimedia.org/wiki/File:Shah_Safi_%281883955%29.jpg) · Q355327 · v181
 - [ ] **Saga** (785–842 ; Famille impériale du Japon · Empereur du Japon (n° 52)) `f44ba8c4` — image (peinture, miniature ou photo) · Public domain · [Emperor_Saga_large.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Saga_large.jpg) · Q316654 · v182
 - [ ] **Sahle Selassie** (1795–1847 ; Dynastie salomonide · Négus du Choa (1813-1847)) `521fe6ae` — image (peinture, miniature ou photo) · PD · [King_Sahla_Sellase_colour.jpg](https://commons.wikimedia.org/wiki/File:King_Sahla_Sellase_colour.jpg) · Q346835 · v178
@@ -1674,23 +1894,31 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Salmane ben Abdelaziz** (1935–? ; Al Saoud · Roi d'Arabie saoudite (depuis 2015)) `363e937d` — image (peinture, miniature ou photo) · PD · [Salman_of_Saudi_Arabia_-_2020_(49563590728)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Salman_of_Saudi_Arabia_-_2020_%2849563590728%29_%28cropped%29.jpg) · Q367825 · v178
 - [ ] **Salomon** (1053–1087 ; Árpád · Roi de Hongrie (1063-1074)) `6347c78d` — image (peinture, miniature ou photo) · Public domain · [Solomon_(Chronica_Hungarorum).jpg](https://commons.wikimedia.org/wiki/File:Solomon_%28Chronica_Hungarorum%29.jpg) · Q318824 · v181
 - [ ] **Sālote Tupou III** (1900–1965 ; Maison Tupou · Reine de Tonga (1918-1965)) `021a1f46` — image (peinture, miniature ou photo) · PD · [Queen_Salote.PNG](https://commons.wikimedia.org/wiki/File:Queen_Salote.PNG) · Q541570 · v178
+- [ ] **Samprati** (sans année ; Maurya · Empereur maurya (224-215 av. J.-C.)) `243e12da` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Emperor_Samprati_Maurya.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Samprati_Maurya.jpg) · Q12455672 · v183
 - [ ] **Sanche Ier le Colonisateur** (1154–1211 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1185-1211)) `4bdc7cf8` — image (peinture, miniature ou photo) · Public domain · [D._Sancho_I_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:D._Sancho_I_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) · Q1058544 · v181
 - [ ] **Sanche IV de Peñalén** (1039–1076 ; Maison Jiménez (Navarre) · Roi de Navarre (1054-1076), assassiné) `30a6b45d` — image (peinture, miniature ou photo) · PD · [Sancho_IV_the_Noble.jpg](https://commons.wikimedia.org/wiki/File:Sancho_IV_the_Noble.jpg) · Q457299 · v178
 - [ ] **Sanche VI le Sage** (1132–1194 ; Maison Jiménez (Navarre) · Roi de Navarre (1150-1194)) `0232cd78` — image (peinture, miniature ou photo) · Public domain · [Sancho_VI_de_Navarra_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:Sancho_VI_de_Navarra_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) · Q318258 · v182
 - [ ] **Sanche VII le Fort** (1157–1234 ; Maison Jiménez (Navarre) · Roi de Navarre (1194-1234), dernier Jiménez) `e30eb3db` — image (peinture, miniature ou photo) · PD · [Sancho_VII_de_Navarra_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:Sancho_VII_de_Navarra_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) · Q318272 · v178
 - [ ] **Sanjō** (975–1017 ; Famille impériale du Japon · Empereur du Japon (n° 67)) `30fd81da` — image (peinture, miniature ou photo) · Public domain · [Emperor_Sanjō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Sanj%C5%8D.jpg) · Q357231 · v182
 - [ ] **Saoud ben Abdelaziz** (1902–1969 ; Al Saoud · Roi d'Arabie saoudite (1953-1964)) `54186eb6` — image (peinture, miniature ou photo) · PD · [Saud_IV_of_Saudi_Arabia_portrait.jpg](https://commons.wikimedia.org/wiki/File:Saud_IV_of_Saudi_Arabia_portrait.jpg) · Q244206 · v178
+- [ ] **Sarah-Théodora** (sans année ; Origine juive convertie · Tsarine de Bulgarie) `2989a941` — image (peinture, miniature ou photo) · Public domain · [Sarah-Theodora_of_Bulgaria.jpg](https://commons.wikimedia.org/wiki/File:Sarah-Theodora_of_Bulgaria.jpg) · Q2915643 · v183
+- [ ] **Sarolt** (sans année ; Gyula (Transylvanie) · Grande-princesse) `6f721d86` — image (peinture, miniature ou photo) · Public domain · [Chronicon_Pictum_P037_Szent_István_születése.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P037_Szent_Istv%C3%A1n_sz%C3%BClet%C3%A9se.JPG) · Q264134 · v183
+- [ ] **Seidou Njimoluh Njoya** (sans année ; Bamoun · Mfon des Bamoun (1933-1992)) `2fe75e77` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Seidou_Njimoluh_Njoya.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Seidou_Njimoluh_Njoya.jpg) · Q1740601 · v183
+- [ ] **Seinei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 22)) `658920f6` — image (peinture, miniature ou photo) · Public domain · [Orekidai_seinei.png](https://commons.wikimedia.org/wiki/File:Orekidai_seinei.png) · Q357273 · v183
 - [ ] **Seiwa** (850–881 ; Famille impériale du Japon · Empereur du Japon (n° 56)) `40010940` — image (peinture, miniature ou photo) · PD · [Emperor_Seiwa.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Seiwa.jpg) · Q349243 · v178
 - [ ] **Sejo (Yi Yu)** (1417–1468 ; Joseon (Yi) · Roi (1455-1468)) `0082a7cc` — image (peinture, miniature ou photo) · PD · [세조_어진_초본.jpg](https://commons.wikimedia.org/wiki/File:%EC%84%B8%EC%A1%B0_%EC%96%B4%EC%A7%84_%EC%B4%88%EB%B3%B8.jpg) · Q334308 · v178
+- [ ] **Séleucos Ier Nicator** (sans année ; Séleucides · Roi séleucide (305-281 av. J.-C.)) `0515333d` — image (peinture, miniature ou photo) · CC BY-SA 2.0 it · [Seleuco_I_Nicatore.JPG](https://commons.wikimedia.org/wiki/File:Seleuco_I_Nicatore.JPG) · Q184176 · v183
 - [ ] **Selim Ier** (1470–1520 ; Ottomans · Sultan) `8ce3b7ed` — image (peinture, miniature ou photo) · PD · [Sultan_Selim_I_enthroned,_in_Istanbul_in_1514._Selīm-nāma,_by_Şūkrī-i_Bitlisī,_1524_(National_Library_of_Israel,_Ms._Yah._Ar._1116).jpg](https://commons.wikimedia.org/wiki/File:Sultan_Selim_I_enthroned%2C_in_Istanbul_in_1514._Sel%C4%ABm-n%C4%81ma%2C_by_%C5%9E%C5%ABkr%C4%AB-i_Bitlis%C4%AB%2C_1524_%28National_Library_of_Israel%2C_Ms._Yah._Ar._1116%29.jpg) · Q494660 · v178
 - [ ] **Selim II** (1524–1574 ; Ottomans · Sultan) `51f9f838` — image (peinture, miniature ou photo) · PD · [Portrait_of_Selim_II_by_Nakkaş_Osman,_Şemâ'ilnâme,_1579,_Istanbul,_Topkapı_Sarayı_Müzesi,_Н._1563.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Selim_II_by_Nakka%C5%9F_Osman%2C_%C5%9Eem%C3%A2%27iln%C3%A2me%2C_1579%2C_Istanbul%2C_Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi%2C_%D0%9D._1563.jpg) · Q161872 · v178
 - [ ] **Selim III** (1761–1808 ; Ottomans · Sultan) `6b8f7878` — image (peinture, miniature ou photo) · PD · [Konstantin_Kapidagli_002.jpg](https://commons.wikimedia.org/wiki/File:Konstantin_Kapidagli_002.jpg) · Q199633 · v178
 - [ ] **Senka** (466–539 ; Famille impériale du Japon · Empereur du Japon (n° 28)) `2c330219` — image (peinture, miniature ou photo) · Public domain · [Emperor_Senka.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Senka.jpg) · Q329728 · v182
 - [ ] **Seonjo (Yi Yeon)** (1552–1608 ; Joseon (Yi) · Roi (1567-1608), guerre d'Imjin) `1c78a768` — image (peinture, miniature ou photo) · PD · [朝鮮宣祖.jpg](https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%AE%AE%E5%AE%A3%E7%A5%96.jpg) · Q484359 · v178
 - [ ] **Septime Sévère** (145–211 ; Sévères · Empereur romain (193-211)) `acabe6e7` — image (peinture, miniature ou photo) · Public domain · [Septimius_Severus_Glyptothek_Munich_357.jpg](https://commons.wikimedia.org/wiki/File:Septimius_Severus_Glyptothek_Munich_357.jpg) · Q1442 · v182
+- [ ] **Séthi Ier** (sans année ; Dynastie XIX · Pharaon (règne : 1290-1279 av. J.-C.)) `febefba8` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Abydos_sethi.jpg](https://commons.wikimedia.org/wiki/File:Abydos_sethi.jpg) · Q157918 · v183
 - [ ] **Sévère Alexandre** (209–235 ; Sévères · Empereur romain (222-235)) `86c8074e` — image (peinture, miniature ou photo) · Public domain · [Alexander_Severus_Musei_Capitolini_MC471.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Severus_Musei_Capitolini_MC471.jpg) · Q1769 · v182
 - [ ] **Shah Alam II** (1728–1806 ; Empire moghol · Empereur moghol (1760-1806)) `8172ce85` — image (peinture, miniature ou photo) · PD · [Shah_Alam_II,_1790s.jpg](https://commons.wikimedia.org/wiki/File:Shah_Alam_II%2C_1790s.jpg) · Q719449 · v178
 - [ ] **Shah Shuja Durrani** (1785–1842 ; Durrani et Barakzaï · Émir de l'Empire durrani (1803-1809, 1839-1842)) `23077383` — image (peinture, miniature ou photo) · PD · [Shah-Shuja-ul-Mulk.png](https://commons.wikimedia.org/wiki/File:Shah-Shuja-ul-Mulk.png) · Q457944 · v178
+- [ ] **Shahrukh Mirza** (1377–1447 ; Timourides · Souverain timouride (1405-1447)) `4d484653` — image (peinture, miniature ou photo) · Public domain · [Contemporary_portrait_of_Shah_Rukh,_painted_in_his_lifetime_in_1435-36,_by_commission_of_his_son_Ibrahim_Sultan.jpg](https://commons.wikimedia.org/wiki/File:Contemporary_portrait_of_Shah_Rukh%2C_painted_in_his_lifetime_in_1435-36%2C_by_commission_of_his_son_Ibrahim_Sultan.jpg) · Q553204 · v183
 - [ ] **Shaka** (1787–1828 ; Rois zoulous · Roi des Zoulous (1816-1828)) `b60ef6b9` — image (peinture, miniature ou photo) · PD · [KingShaka.jpg](https://commons.wikimedia.org/wiki/File:KingShaka.jpg) · Q27695 · v178
 - [ ] **Shakhbut ben Sultan** (1905–1989 ; Al Nahyan · Cheikh d'Abou Dhabi (1928-1966)) `06502976` — image (peinture, miniature ou photo) · Public domain · [الشيخ_سلطان_بن_زايد_19-1-1961.jpg](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A8%D9%86_%D8%B2%D8%A7%D9%8A%D8%AF_19-1-1961.jpg) · Q2661904 · v181
 - [ ] **Shapur Ier** (?–270 ; Sassanides · Roi des rois (240-270), capture l'empereur Valérien) `6ec1cc2c` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [The_triumph_of_Shapur_I_over_the_Roman_emperors_Valerian_and_Philip_the_Arab_(detail),_Naqsh-e_Rostam,_Iran_(48098809022).jpg](https://commons.wikimedia.org/wiki/File:The_triumph_of_Shapur_I_over_the_Roman_emperors_Valerian_and_Philip_the_Arab_%28detail%29%2C_Naqsh-e_Rostam%2C_Iran_%2848098809022%29.jpg) · Q191455 · v181
@@ -1700,6 +1928,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Shirakawa** (1053–1129 ; Famille impériale du Japon · Empereur du Japon (n° 72)) `74584ec3` — image (peinture, miniature ou photo) · Public domain · [Emperor_Shirakawa.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Shirakawa.jpg) · Q60949 · v181
 - [ ] **Shōkō** (1401–1428 ; Famille impériale du Japon · Empereur du Japon (n° 101)) `fe61d964` — image (peinture, miniature ou photo) · PD · [Emperor_Shōkō_by_Kōtarō_Miyake.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Sh%C5%8Dk%C5%8D_by_K%C5%8Dtar%C5%8D_Miyake.jpg) · Q451827 · v178
 - [ ] **Shōmu** (701–756 ; Famille impériale du Japon · Empereur du Japon (n° 45)) `58e1a304` — image (peinture, miniature ou photo) · PD · [Emperor_Shomu.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Shomu.jpg) · Q349263 · v178
+- [ ] **Shōwa (Hirohito)** (1901–1989 ; Famille impériale du Japon · Empereur du Japon (n° 124)) `b92d3713` — image (peinture, miniature ou photo) · Public domain · [Hirohito_in_dress_uniform_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_%28cropped%29.jpg) · Q34479 · v183
 - [ ] **Shunzhi (Fulin)** (1638–1661 ; Qing (Aisin Gioro) · Premier empereur Qing à Pékin (1644-1661)) `4f46fc6d` — image (peinture, miniature ou photo) · PD · [清_佚名_《清世祖顺治皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E4%B8%96%E7%A5%96%E9%A1%BA%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q310453 · v178
 - [ ] **Sibylle de Bavière (électrice palatine)** (1489–1519 ; Wittelsbach (Bavière-Munich) · Électrice palatine) `4de0b3a0` — image (peinture, miniature ou photo) · PD · [Julius_Zimmermann_-_Sibylle_(1489-1519),_Tochter_Herzog_Albrechts_III._von_Bayern,_Gemahlin_Ludwigs_V.,_des_Kurfürsten_von_der_Pfalz_seit_1511_-_4487_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Julius_Zimmermann_-_Sibylle_%281489-1519%29%2C_Tochter_Herzog_Albrechts_III._von_Bayern%2C_Gemahlin_Ludwigs_V.%2C_des_Kurf%C3%BCrsten_von_der_Pfalz_seit_1511_-_4487_-_Bavarian_State_Painting_Collections.jpg) · Q97171 · v178
 - [ ] **Sibylle de Saxe-Cobourg-Gotha** (1908–1972 ; Saxe-Cobourg-Gotha · Princesse de Suède) `879fd82b` — image (peinture, miniature ou photo) · Public domain · [Prinsessan_Sibylla.png](https://commons.wikimedia.org/wiki/File:Prinsessan_Sibylla.png) · Q57626 · v181
@@ -1724,11 +1953,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sixte de Bourbon-Parme** (1886–1934 ; Bourbon-Parme · Prince de Bourbon-Parme) `fef03a5a` — image (peinture, miniature ou photo) · CC BY 4.0 · [Le_prince_Sixte_de_Bourbon-Parme.jpg](https://commons.wikimedia.org/wiki/File:Le_prince_Sixte_de_Bourbon-Parme.jpg) · Q951608 · v178
 - [ ] **Skanderbeg (Gjergj Kastrioti)** (1405–1468 ; Kastrioti · Prince des Albanais, héros national) `c50ef9c7` — image (peinture, miniature ou photo) · PD · [Skanderbeg_by_Antonio_Maria_Crespi.jpg](https://commons.wikimedia.org/wiki/File:Skanderbeg_by_Antonio_Maria_Crespi.jpg) · Q160614 · v178
 - [ ] **Skirgaila** (1354–1397 ; Gediminides · Régent de Lituanie) `d50d4549` — image (peinture, miniature ou photo) · Public domain · [Skirgajła._Скіргайла_(A._Guagnini,_1578).jpg](https://commons.wikimedia.org/wiki/File:Skirgaj%C5%82a._%D0%A1%D0%BA%D1%96%D1%80%D0%B3%D0%B0%D0%B9%D0%BB%D0%B0_%28A._Guagnini%2C_1578%29.jpg) · Q992978 · v182
+- [ ] **Smbat Ier d'Arménie** (?–914 ; Dynasties d'Arménie · Roi d'Arménie (890-914)) `ad17990f` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Smbat_I_of_Armenia_fresco_at_Ateni_Sioni.jpg](https://commons.wikimedia.org/wiki/File:Smbat_I_of_Armenia_fresco_at_Ateni_Sioni.jpg) · Q2299858 · v183
 - [ ] **Soběslav Ier** (1075–1140 ; Přemyslides · Duc de Bohême (1125-1140)) `63781448` — image (peinture, miniature ou photo) · Public domain · [Sobiesław_I.jpg](https://commons.wikimedia.org/wiki/File:Sobies%C5%82aw_I.jpg) · Q506071 · v181
 - [ ] **Sofia Hellqvist** (1984–? ; Hellqvist · Princesse de Suède, duchesse de Värmland) `d260fa64` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Princess_Sofia,_Holocaust_Remembrance_Day_2016_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Princess_Sofia%2C_Holocaust_Remembrance_Day_2016_%28cropped%29.jpg) · Q4988701 · v178
 - [ ] **Soleiman Ier** (1648–1694 ; Safavides · Shah (1666-1694)) `e88ab996` — image (peinture, miniature ou photo) · Public domain · [Suleiman_I_of_Persia,_by_Ali_Culi_Jabbadar_(1670).jpg](https://commons.wikimedia.org/wiki/File:Suleiman_I_of_Persia%2C_by_Ali_Culi_Jabbadar_%281670%29.jpg) · Q210704 · v182
 - [ ] **Soliman Ier le Magnifique** (1494–1566 ; Ottomans · Sultan) `b94a1745` — image (peinture, miniature ou photo) · Public domain · [EmperorSuleiman.jpg](https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg) · Q8474 · v181
 - [ ] **Soliman II** (1642–1691 ; Ottomans · Sultan) `672b0838` — image (peinture, miniature ou photo) · PD · [Süleyman_II.jpg](https://commons.wikimedia.org/wiki/File:S%C3%BCleyman_II.jpg) · Q172061 · v178
+- [ ] **Soltan Hosein** (1668–1727 ; Safavides · Shah (1694-1722), renversé par les Afghans) `d823ed07` — image (peinture, miniature ou photo) · Public domain · [Sultan_Husayn_of_Persia.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Husayn_of_Persia.jpg) · Q446965 · v183
 - [ ] **Song Bing (Zhao Bing)** (1272–1279 ; Song (Zhao) · Dernier empereur Song (1278-1279)) `fae66c94` — image (peinture, miniature ou photo) · PD · [Song_Modi.jpg](https://commons.wikimedia.org/wiki/File:Song_Modi.jpg) · Q7503 · v178
 - [ ] **Song Duanzong (Zhao Shi)** (1270–1278 ; Song (Zhao) · Empereur (1276-1278)) `041202f4` — image (peinture, miniature ou photo) · Public domain · [ZhaoShiDuanzong.png](https://commons.wikimedia.org/wiki/File:ZhaoShiDuanzong.png) · Q7501 · v182
 - [ ] **Song Duzong (Zhao Qi)** (1240–1274 ; Song (Zhao) · Empereur (1264-1274)) `a988b8da` — image (peinture, miniature ou photo) · PD · [Duzong.jpg](https://commons.wikimedia.org/wiki/File:Duzong.jpg) · Q7498 · v178
@@ -1752,16 +1983,19 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sophie de Bavière (archiduchesse)** (1805–1872 ; Wittelsbach · Archiduchesse d'Autriche) `43f54261` — image (peinture, miniature ou photo) · PD · [Stieler_Archduchess_1832.jpg](https://commons.wikimedia.org/wiki/File:Stieler_Archduchess_1832.jpg) · Q57653 · v178
 - [ ] **Sophie de France** (1734–1782 ; Bourbon · Fille de Louis XV (Mesdames)) `64a3d51a` — image (peinture, miniature ou photo) · PD · [Jean-Marc_Nattier,_Madame_Sophie_de_France_(1748)_-_01.jpg](https://commons.wikimedia.org/wiki/File:Jean-Marc_Nattier%2C_Madame_Sophie_de_France_%281748%29_-_01.jpg) · Q1151372 · v178
 - [ ] **Sophie de Liegnitz** (1525–1546 ; Piast de Legnica / Hohenzollern · Électrice de Brandebourg) `5f07d2a7` — image (peinture, miniature ou photo) · Public domain · [Sophia_of_Legnica.jpg](https://commons.wikimedia.org/wiki/File:Sophia_of_Legnica.jpg) · Q274025 · v181
+- [ ] **Sophie de Lituanie (fille de Vytautas)** (sans année ; Gediminides (Lituanie) · Grande-princesse de Moscou) `ba967f1a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Vasily_I_and_Sofia_Vitovtovna_-_sakkos_of_Metropolitan_Photius.jpg](https://commons.wikimedia.org/wiki/File:Vasily_I_and_Sofia_Vitovtovna_-_sakkos_of_Metropolitan_Photius.jpg) · Q2498514 · v183
 - [ ] **Sophie de Luxembourg** (1902–1941 ; Nassau-Weilburg · Princesse de Saxe, épouse d'Ernest-Henri) `2ed75e2b` — image (peinture, miniature ou photo) · PD · [Princess_Sophie_of_Luxembourg_(1907_-_1942).JPG](https://commons.wikimedia.org/wiki/File:Princess_Sophie_of_Luxembourg_%281907_-_1942%29.JPG) · Q2509999 · v178
 - [ ] **Sophie de Mecklembourg-Schwerin** (?–1541 ; Mecklembourg · Duchesse de Brunswick-Lunebourg) `64ffdfd1` — image (peinture, miniature ou photo) · PD · [Sophievonmecklenburglueneburgerbilderchronik1595.jpg](https://commons.wikimedia.org/wiki/File:Sophievonmecklenburglueneburgerbilderchronik1595.jpg) · Q6198423 · v178
 - [ ] **Sophie de Minsk** (1140–1198 ; Minsk (Riourikides) · Reine de Danemark) `c4958146` — sculpture · Public domain · [Sophia_of_Minsk,_portrait_bust_(1855).jpg](https://commons.wikimedia.org/wiki/File:Sophia_of_Minsk%2C_portrait_bust_%281855%29.jpg) · Q2026887 · v182
 - [ ] **Sophie de Nassau** (1836–1913 ; Nassau · Reine de Suède et de Norvège) `2c9c4257` — image (peinture, miniature ou photo) · PD · [Repro_porträttfotografi_drottning_Sofia_-_Livrustkammaren_-_27160.jpg](https://commons.wikimedia.org/wiki/File:Repro_portr%C3%A4ttfotografi_drottning_Sofia_-_Livrustkammaren_-_27160.jpg) · Q130408 · v178
+- [ ] **Sophie de Poméranie** (?–1406 ; Poméranie · Duchesse de Brunswick-Lunebourg) `0daddf1b` — image (peinture, miniature ou photo) · Public domain · [Sophie_of_Pomerania_Duchess_of_Brunswick_Lun.jpg](https://commons.wikimedia.org/wiki/File:Sophie_of_Pomerania_Duchess_of_Brunswick_Lun.jpg) · Q6301142 · v183
 - [ ] **Sophie de Prusse** (1870–1932 ; Hohenzollern · Reine des Hellènes) `3afdcf0a` — image (peinture, miniature ou photo) · PD · [Sophie_of_Greece.jpg](https://commons.wikimedia.org/wiki/File:Sophie_of_Greece.jpg) · Q155822 · v178
 - [ ] **Sophie de Schönburg-Waldenburg** (1885–1936 ; Schönburg-Waldenburg · Princesse d'Albanie) `312270ac` — image (peinture, miniature ou photo) · PD · [Sophie,_Princess_of_Albania.jpg](https://commons.wikimedia.org/wiki/File:Sophie%2C_Princess_of_Albania.jpg) · Q287857 · v178
 - [ ] **Sophie de Suède (1801-1865)** (1801–1865 ; Holstein-Gottorp · Grande-duchesse de Bade) `0d03bf6a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Sophie_Wilhelmine_Großherzogin_von_Baden.jpg](https://commons.wikimedia.org/wiki/File:Sophie_Wilhelmine_Gro%C3%9Fherzogin_von_Baden.jpg) · Q241254 · v178
 - [ ] **Sophie de Wurtemberg** (1818–1877 ; Wurtemberg · Reine des Pays-Bas) `ef619201` — image (peinture, miniature ou photo) · PD · [Koningin_Sophie_Württemberg.jpg](https://commons.wikimedia.org/wiki/File:Koningin_Sophie_W%C3%BCrttemberg.jpg) · Q168674 · v178
 - [ ] **Sophie des Pays-Bas** (1824–1897 ; Orange-Nassau · Grande-duchesse de Saxe-Weimar-Eisenach) `9e01c8b1` — image (peinture, miniature ou photo) · PD · [Sophie_Netherlands.JPG](https://commons.wikimedia.org/wiki/File:Sophie_Netherlands.JPG) · Q242862 · v178
 - [ ] **Sophie Jagellon (duchesse de Brunswick-Lunebourg)** (1522–1575 ; Jagellon · Duchesse de Brunswick-Lunebourg) `454c220f` — image (peinture, miniature ou photo) · Public domain · [Cranach_the_Younger_Sophia_Jagiellon.jpg](https://commons.wikimedia.org/wiki/File:Cranach_the_Younger_Sophia_Jagiellon.jpg) · Q455255 · v182
+- [ ] **Sophie Paléologue** (1455–1503 ; Paléologue (Byzance) · Grande-princesse de Moscou) `d5fa4dd2` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [S.paleolog_reconstruction03.JPG](https://commons.wikimedia.org/wiki/File:S.paleolog_reconstruction03.JPG) · Q234944 · v183
 - [ ] **Sophie-Albertine de Suède** (1753–1829 ; Holstein-Gottorp · Abbesse de Quedlinbourg) `eb8871b0` — image (peinture, miniature ou photo) · PD · [Sophie_Albertine_Sweden.jpg](https://commons.wikimedia.org/wiki/File:Sophie_Albertine_Sweden.jpg) · Q261929 · v178
 - [ ] **Sophie-Antoinette de Brunswick-Wolfenbüttel** (1724–1802 ; Welf · Duchesse de Saxe-Cobourg-Saalfeld) `433ca589` — image (peinture, miniature ou photo) · Public domain · [Sophia_Antonia_of_Brunswick-Wolfenbüttel_-_Royal_Collection.png](https://commons.wikimedia.org/wiki/File:Sophia_Antonia_of_Brunswick-Wolfenb%C3%BCttel_-_Royal_Collection.png) · Q370107 · v181
 - [ ] **Sophie-Frédérique de Mecklembourg-Schwerin** (1758–1794 ; Mecklembourg-Schwerin · Princesse héréditaire de Danemark) `f30a8bc1` — image (peinture, miniature ou photo) · PD · [MatthieuSophieFriederike.jpg](https://commons.wikimedia.org/wiki/File:MatthieuSophieFriederike.jpg) · Q237793 · v178
@@ -1769,15 +2003,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sophie-Louise de Wurtemberg** (?–1702 ; Wurtemberg · Margravine de Brandebourg-Bayreuth, seconde épouse de Christian-Ernst) `e67f4412` — image (peinture, miniature ou photo) · PD · [Sophie_Louise_of_Württemberg-Stuttgart.jpg](https://commons.wikimedia.org/wiki/File:Sophie_Louise_of_W%C3%BCrttemberg-Stuttgart.jpg) · Q3819681 · v178
 - [ ] **Sophie-Madeleine de Brandebourg-Kulmbach** (1700–1770 ; Hohenzollern (Brandebourg-Kulmbach) · Reine de Danemark) `3dd45216` — image (peinture, miniature ou photo) · Public domain · [Dronning-Sophie-Magdalene.jpg](https://commons.wikimedia.org/wiki/File:Dronning-Sophie-Magdalene.jpg) · Q234308 · v181
 - [ ] **Soraya Esfandiary-Bakhtiari** (1932–2001 ; Pahlavi · Deuxième épouse du shah, répudiée) `759e55e7` — image (peinture, miniature ou photo) · PD · [Soraya_Esfandiary-Bakhtiari-045.jpg](https://commons.wikimedia.org/wiki/File:Soraya_Esfandiary-Bakhtiari-045.jpg) · Q225993 · v178
+- [ ] **Sorghaghtani Beki** (1190–1252 ; Kerait · Épouse de Tolui, mère de quatre grands khans) `14b8e74c` — image (peinture, miniature ou photo) · Public domain · [Sorkhagtani_bekhi.jpg](https://commons.wikimedia.org/wiki/File:Sorkhagtani_bekhi.jpg) · Q271016 · v183
 - [ ] **Spytihněv Ier** (875–915 ; Maison Přemyslide · Duc de Bohême) `648f26d3` — image (peinture, miniature ou photo) · PD · [Spitygniew_I.jpg](https://commons.wikimedia.org/wiki/File:Spitygniew_I.jpg) · Q508602 · v178
 - [ ] **Srinagarindra** (1900–1995 ; Dynastie Chakri · Princesse mère, épouse de Mahidol) `6f5e05a5` — image (peinture, miniature ou photo) · PD · [Princess_Mother_Srinagarindra.jpg](https://commons.wikimedia.org/wiki/File:Princess_Mother_Srinagarindra.jpg) · Q449433 · v178
 - [ ] **Stanislas II Auguste Poniatowski** (1732–1798 ; Poniatowski · Dernier roi de Pologne (1764-1795)) `b644d79b` — image (peinture, miniature ou photo) · Public domain · [Stanisław_II_August_Poniatowski_in_coronation_clothes.PNG](https://commons.wikimedia.org/wiki/File:Stanis%C5%82aw_II_August_Poniatowski_in_coronation_clothes.PNG) · Q54019 · v182
 - [ ] **Stefan Branković** (?–1476 ; Branković · Despote de Serbie (1458-1459)) `c9022f6e` — image (peinture, miniature ou photo) · Public domain · [Stefan_Branković,_Esphigmenou_charter_(1429).jpg](https://commons.wikimedia.org/wiki/File:Stefan_Brankovi%C4%87%2C_Esphigmenou_charter_%281429%29.jpg) · Q849017 · v179
 - [ ] **Stefan Dušan** (1308–1355 ; Nemanjić · Roi (1331) puis empereur des Serbes et des Romains (1346-1355)) `4156a461` — image (peinture, miniature ou photo) · PD · [Car_Dušan,_Manastir_Lesnovo,_XIV_vek.jpg](https://commons.wikimedia.org/wiki/File:Car_Du%C5%A1an%2C_Manastir_Lesnovo%2C_XIV_vek.jpg) · Q207303 · v178
 - [ ] **Stefan Lazarević** (1377–1427 ; Lazarević · Prince (1389-1402) puis despote de Serbie (1402-1427)) `76007a97` — image (peinture, miniature ou photo) · Public domain · [Stefan_Lazarevic.jpg](https://commons.wikimedia.org/wiki/File:Stefan_Lazarevic.jpg) · Q336531 · v182
+- [ ] **Stefan Radoslav** (sans année ; Nemanjić · Roi de Serbie (1228-1233)) `24dacdc4` — image (peinture, miniature ou photo) · Public domain · [Stefanradoslav.jpg](https://commons.wikimedia.org/wiki/File:Stefanradoslav.jpg) · Q355911 · v183
 - [ ] **Stefan Uroš Ier** (1223–1277 ; Nemanjić · Roi de Serbie (1243-1276)) `edf4ea64` — image (peinture, miniature ou photo) · Public domain · [King_Stefan_Uroš_I_with_his_son_Stefan_Dragutin.jpg](https://commons.wikimedia.org/wiki/File:King_Stefan_Uro%C5%A1_I_with_his_son_Stefan_Dragutin.jpg) · Q73810 · v182
 - [ ] **Stefan Uroš II Milutin** (1253–1321 ; Nemanjić · Roi de Serbie (1282-1321)) `d46e13f5` — image (peinture, miniature ou photo) · PD · [Ljevis31.jpg](https://commons.wikimedia.org/wiki/File:Ljevis31.jpg) · Q319597 · v178
 - [ ] **Stefan Uroš V** (1336–1371 ; Nemanjić · Empereur des Serbes (1355-1371)) `362d9580` — image (peinture, miniature ou photo) · PD · [UrosV.jpg](https://commons.wikimedia.org/wiki/File:UrosV.jpg) · Q279693 · v178
+- [ ] **Stefan Vladislav II** (sans année ; Nemanjić · Roi de Syrmie (1316-1325)) `d328203e` — image (peinture, miniature ou photo) · Public domain · [Loza_Nemanjica_Decani_d_3_2.jpg](https://commons.wikimedia.org/wiki/File:Loza_Nemanjica_Decani_d_3_2.jpg) · Q661663 · v183
 - [ ] **Stéphanie de Belgique** (1864–1945 ; Saxe-Cobourg (Belgique) · Princesse héritière d'Autriche-Hongrie) `33cdc1df` — image (peinture, miniature ou photo) · PD · [Princess_Stéphanie_of_Belgium.jpg](https://commons.wikimedia.org/wiki/File:Princess_St%C3%A9phanie_of_Belgium.jpg) · Q170197 · v178
 - [ ] **Stéphanie de Monaco** (1965–? ; Grimaldi · Princesse) `ce0f218e` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Міжнародний_фестиваль_у_Монте-Карло_(cropped).JPG](https://commons.wikimedia.org/wiki/File:%D0%9C%D1%96%D0%B6%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D1%83_%D0%9C%D0%BE%D0%BD%D1%82%D0%B5-%D0%9A%D0%B0%D1%80%D0%BB%D0%BE_%28cropped%29.JPG) · Q215012 · v178
 - [ ] **Sui Wendi (Yang Jian)** (541–604 ; Sui (Yang) · Empereur fondateur des Sui (581-604)) `7f0530d7` — image (peinture, miniature ou photo) · PD · [Sui_Wendi_Tang.jpg](https://commons.wikimedia.org/wiki/File:Sui_Wendi_Tang.jpg) · Q7418 · v178
@@ -1796,6 +2033,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Suzanne de Bavière (1502-1543)** (1502–1543 ; Wittelsbach (Bavière-Munich) · Électrice palatine, épouse d'Othon-Henri) `aefb517c` — image (peinture, miniature ou photo) · PD · [Susanna_von_Bayern.jpg](https://commons.wikimedia.org/wiki/File:Susanna_von_Bayern.jpg) · Q71788 · v178
 - [ ] **Sven à la Barbe fourchue** (?–1014 ; Maison de Jelling · Roi du Danemark et Roi d'Angleterre) `1e2890c2` — image (peinture, miniature ou photo) · PD · [Sweyn_Forkbeard_by_L._Frølich_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Sweyn_Forkbeard_by_L._Fr%C3%B8lich_%28cropped%29.jpg) · Q181896 · v178
 - [ ] **Sven II Estridsen** (1019–1076 ; Estridsen · Roi de Danemark) `312ad662` — image (peinture, miniature ou photo) · Public domain · [Svend_Estridsen_mønt_a.jpg](https://commons.wikimedia.org/wiki/File:Svend_Estridsen_m%C3%B8nt_a.jpg) · Q246812 · v182
+- [ ] **Sverker Ier** (1100–1156 ; Suède · Roi de Suède) `0963db0d` — sculpture · Public domain · [Sweartgar_I_of_Sweden_relief_2009_Heda_Ödeshög_(crop).jpg](https://commons.wikimedia.org/wiki/File:Sweartgar_I_of_Sweden_relief_2009_Heda_%C3%96desh%C3%B6g_%28crop%29.jpg) · Q357435 · v183
 - [ ] **Sverre Magnus de Norvège** (2005–? ; Glücksbourg · Prince de Norvège) `e996a384` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Prins_Sverre_Magnus_Kadettangen_(2025).jpg](https://commons.wikimedia.org/wiki/File:Prins_Sverre_Magnus_Kadettangen_%282025%29.jpg) · Q828957 · v178
 - [ ] **Sviatopolk II** (1050–1113 ; Riourikides · Grand-prince de Kiev (1093-1113)) `3948dbfc` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Svyatopolk_II_-_fresco_of_the_Novospassky_Monastery.png](https://commons.wikimedia.org/wiki/File:Svyatopolk_II_-_fresco_of_the_Novospassky_Monastery.png) · Q143099 · v178
 - [ ] **Sviatoslav Ier** (942–972 ; Riourikides · Grand-prince de Kiev (945-972)) `50c64c37` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Святослав_I_Храбрый,_-_Царский_титулярник.png](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D1%81%D0%BB%D0%B0%D0%B2_I_%D0%A5%D1%80%D0%B0%D0%B1%D1%80%D1%8B%D0%B9%2C_-_%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B8%D1%82%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%B8%D0%BA.png) · Q1058572 · v181
@@ -1803,6 +2041,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sviatoslav III de Vladimir** (1196–1252 ; Riourikides · Grand-prince de Vladimir (1246-1247)) `fae09f83` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Предположительное_изображение_князя_Святослава_III_(по_версии_А.В._Столетова),_или_Юрия_II_(М.Р._Морозова,_С.А._Карташова).jpg](https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%B0_III_%28%D0%BF%D0%BE_%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8_%D0%90.%D0%92._%D0%A1%D1%82%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%29%2C_%D0%B8%D0%BB%D0%B8_%D0%AE%D1%80%D0%B8%D1%8F_II_%28%D0%9C.%D0%A0._%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0%2C_%D0%A1.%D0%90._%D0%9A%D0%B0%D1%80%D1%82%D0%B0%D1%88%D0%BE%D0%B2%D0%B0%29.jpg) · Q550646 · v181
 - [ ] **Švitrigaila** (1370–1452 ; Gediminides · Grand-duc de Lituanie) `621634e9` — image (peinture, miniature ou photo) · PD · [Svitrigaila_1578_(99260282).jpg](https://commons.wikimedia.org/wiki/File:Svitrigaila_1578_%2899260282%29.jpg) · Q392792 · v178
 - [ ] **Taejo (Yi Seong-gye)** (1335–1408 ; Joseon (Yi) · Fondateur de Joseon (1392-1398)) `b79acb03` — image (peinture, miniature ou photo) · PD · [King_Taejo_Yi_02.jpg](https://commons.wikimedia.org/wiki/File:King_Taejo_Yi_02.jpg) · Q378483 · v178
+- [ ] **Taejong (Yi Bang-won)** (1367–1422 ; Joseon (Yi) · Roi (1400-1418)) `439dd911` — image (peinture, miniature ou photo) · Public domain · [朝鲜太宗御真.jpg](https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%B2%9C%E5%A4%AA%E5%AE%97%E5%BE%A1%E7%9C%9F.jpg) · Q14304 · v183
 - [ ] **Tahmasp Ier** (1514–1576 ; Safavides · Shah (1524-1576)) `9c4b7bb5` — image (peinture, miniature ou photo) · PD · [Shah_Tahmasp_I_(1514-1576)_in_a_landscape_(painted_circa_1575).jpg](https://commons.wikimedia.org/wiki/File:Shah_Tahmasp_I_%281514-1576%29_in_a_landscape_%28painted_circa_1575%29.jpg) · Q298410 · v178
 - [ ] **Tahmasp II** (1704–1740 ; Safavides · Shah (1722-1732)) `49ffc8f3` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Persia,_scià_thamasp_II,_decuplo_afshari_d'oro,_1722-1732.JPG](https://commons.wikimedia.org/wiki/File:Persia%2C_sci%C3%A0_thamasp_II%2C_decuplo_afshari_d%27oro%2C_1722-1732.JPG) · Q374516 · v179
 - [ ] **Taichang (Zhu Changluo)** (1582–1620 ; Ming (Zhu) · Empereur (1620)) `73377e87` — image (peinture, miniature ou photo) · PD · [明光宗.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E5%85%89%E5%AE%97.jpg) · Q10065 · v178
@@ -1835,6 +2074,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Tenji** (626–672 ; Famille impériale du Japon · Empereur du Japon (n° 38)) `ad76d406` — image (peinture, miniature ou photo) · PD · [Emperor_Tenji_(Kanou_Tanyuu).jpg](https://commons.wikimedia.org/wiki/File:Emperor_Tenji_%28Kanou_Tanyuu%29.jpg) · Q314802 · v178
 - [ ] **Thanh Thai** (1879–1954 ; Dynastie des Nguyen · Empereur du Viêt Nam (1889-1907), déposé) `79cffa3c` — image (peinture, miniature ou photo) · Public domain · [Annam_-_Hué_-_Empereur_d'Annam_en_Costume_de_Ville.jpg](https://commons.wikimedia.org/wiki/File:Annam_-_Hu%C3%A9_-_Empereur_d%27Annam_en_Costume_de_Ville.jpg) · Q465059 · v181
 - [ ] **Théodolinde de Leuchtenberg** (1814–1857 ; Beauharnais · Comtesse de Wurtemberg) `b916cc90` — image (peinture, miniature ou photo) · Public domain · [Friedrich_Dürck_-_Prinzessin_Theodolinde_von_Leuchtenberg.jpg](https://commons.wikimedia.org/wiki/File:Friedrich_D%C3%BCrck_-_Prinzessin_Theodolinde_von_Leuchtenberg.jpg) · Q62261 · v181
+- [ ] **Théodora Ange** (sans année ; Ange (Byzance) · Duchesse d'Autriche) `9a7d79b7` — image (peinture, miniature ou photo) · Public domain · [Herzogin_Theodora_Gemahlin_Leopolds_VI..PNG](https://commons.wikimedia.org/wiki/File:Herzogin_Theodora_Gemahlin_Leopolds_VI..PNG) · Q291880 · v183
 - [ ] **Théodora Porphyrogénète** (984–1056 ; Macédonienne · Impératrice byzantine) `a501d1db` — image (peinture, miniature ou photo) · Public domain · [Theodora_Porphyrogenita_crown-2.jpg](https://commons.wikimedia.org/wiki/File:Theodora_Porphyrogenita_crown-2.jpg) · Q41666 · v179
 - [ ] **Théodore Ier Lascaris** (1174–1221 ; Laskaris · Empereur byzantin) `67e86759` — image (peinture, miniature ou photo) · PD · [Theodore_I_Laskaris_miniature.jpg](https://commons.wikimedia.org/wiki/File:Theodore_I_Laskaris_miniature.jpg) · Q37086 · v178
 - [ ] **Théodore II Lascaris** (1221–1258 ; Laskaris · Empereur byzantin) `7d9a38fd` — image (peinture, miniature ou photo) · PD · [Theodoros_II_Laskaris.jpg](https://commons.wikimedia.org/wiki/File:Theodoros_II_Laskaris.jpg) · Q37082 · v178
@@ -1854,16 +2094,21 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Thomas II de Savoie** (1199–1259 ; Maison de Savoie · Comte de Flandre (par mariage), seigneur de Piémont) `291e3ef5` — image (peinture, miniature ou photo) · PD · [Joan_of_Constantinople_and_Thomas_II_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Joan_of_Constantinople_and_Thomas_II_of_Savoy.jpg) · Q29152 · v178
 - [ ] **Thomas-François de Savoie-Carignan** (1596–1656 ; Maison de Savoie · Prince de Carignan) `5f70f8ed` — image (peinture, miniature ou photo) · Public domain · [Thomas_Francois_de_Carignan,_Prinz_von_Savoyen_(1596-1656)_-_Gemäldegalerie_Berlin_-_5404917.jpg](https://commons.wikimedia.org/wiki/File:Thomas_Francois_de_Carignan%2C_Prinz_von_Savoyen_%281596-1656%29_-_Gem%C3%A4ldegalerie_Berlin_-_5404917.jpg) · Q426677 · v181
 - [ ] **Thoutmôsis Ier** (?–-1493 ; Dynastie XVIII · Pharaon (règne : c. 1505-1493 av. J.-C.)) `1647f7c3` — sculpture · CC BY-SA 3.0 · [ColossalSandstoneHeadOfThutmoseI-BritishMuseum-August19-08.jpg](https://commons.wikimedia.org/wiki/File:ColossalSandstoneHeadOfThutmoseI-BritishMuseum-August19-08.jpg) · Q157962 · v179
+- [ ] **Thoutmôsis III** (sans année ; Dynastie XVIII · Pharaon (règne : 1479-1425 av. J.-C.)) `9073a14a` — image (peinture, miniature ou photo) · Public domain · [TuthmosisIII.JPG](https://commons.wikimedia.org/wiki/File:TuthmosisIII.JPG) · Q157899 · v183
 - [ ] **Thuwaini ben Said** (1821–1866 ; Al Said · Sultan d'Oman (1856-1866)) `0742ea74` — image (peinture, miniature ou photo) · Public domain · [Thuwaini_bin_Said.jpg](https://commons.wikimedia.org/wiki/File:Thuwaini_bin_Said.jpg) · Q888050 · v182
 - [ ] **Thyra de Danemark** (1853–1933 ; Schleswig-Holstein-Glücksbourg · Princesse héritière de Hanovre) `0000157c` — image (peinture, miniature ou photo) · PD · [Princess_Tira_of_Denmark.jpg](https://commons.wikimedia.org/wiki/File:Princess_Tira_of_Denmark.jpg) · Q217504 · v178
 - [ ] **Thyra de Danemark (1880-1945)** (1880–1945 ; Glücksbourg · Princesse de Danemark) `3fcb314c` — image (peinture, miniature ou photo) · PD · [Princess_Thyra_of_Denmark_(1880-1945).jpg](https://commons.wikimedia.org/wiki/File:Princess_Thyra_of_Denmark_%281880-1945%29.jpg) · Q619062 · v178
 - [ ] **Tianqi (Zhu Youjiao)** (1605–1627 ; Ming (Zhu) · Empereur (1620-1627)) `368154fa` — image (peinture, miniature ou photo) · PD · [明熹宗像.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E7%86%B9%E5%AE%97%E5%83%8F.jpg) · Q10066 · v178
 - [ ] **Tibère** (?–37 ; Julio-Claudiens · Empereur romain (14-37)) `be8d604d` — image (peinture, miniature ou photo) · Public domain · [(Venice)_Tiberius_Portrait_of_the_'Imperium_Maius'_type_in_Museo_Archeologico_Nazionale.jpg](https://commons.wikimedia.org/wiki/File:%28Venice%29_Tiberius_Portrait_of_the_%27Imperium_Maius%27_type_in_Museo_Archeologico_Nazionale.jpg) · Q1407 · v179
+- [ ] **Tigrane II le Grand** (-140–-55 ; Dynasties d'Arménie · Roi d'Arménie (-95 à -55)) `f0557681` — image (peinture, miniature ou photo) · Public domain · [Tigran_Mets.jpg](https://commons.wikimedia.org/wiki/File:Tigran_Mets.jpg) · Q201303 · v183
+- [ ] **Timur (Tamerlan)** (?–1405 ; Timourides · Fondateur de l'empire timouride (1370-1405)) `24c676c6` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Timur_reconstruction03.jpg](https://commons.wikimedia.org/wiki/File:Timur_reconstruction03.jpg) · Q8462 · v183
 - [ ] **Timur Shah Durrani** (1746–1793 ; Durrani et Barakzaï · Émir de l'Empire durrani (1772-1793)) `0870a034` — image (peinture, miniature ou photo) · PD · [Temur-Shah.jpg](https://commons.wikimedia.org/wiki/File:Temur-Shah.jpg) · Q167283 · v178
 - [ ] **Titu Cusi** (?–1571 ; Sapa Inca · Sapa Inca (1563-1571)) `89382f76` — image (peinture, miniature ou photo) · PD · [SAHUARAURA_p118_-_TTUPAC_AMARO.jpg](https://commons.wikimedia.org/wiki/File:SAHUARAURA_p118_-_TTUPAC_AMARO.jpg) · Q381752 · v178
 - [ ] **Titus** (39–81 ; Flaviens · Empereur romain (79-81)) `3bafdc8a` — sculpture · Public domain · [Head_Titus_Glyptothek_Munich_338.jpg](https://commons.wikimedia.org/wiki/File:Head_Titus_Glyptothek_Munich_338.jpg) · Q1421 · v182
 - [ ] **Tiyi** (-1398–-1338 ; Dynastie XVIII · Grande épouse royale d'Amenhotep III) `c433bfd4` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ägyptisches_Museum_Berlin_027_detail_01.jpg](https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Berlin_027_detail_01.jpg) · Q152230 · v179
+- [ ] **Tizoc** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1481-1486)) `3637516f` — image (peinture, miniature ou photo) · Public domain · [Tizoc.jpg](https://commons.wikimedia.org/wiki/File:Tizoc.jpg) · Q336816 · v183
 - [ ] **Toba** (1103–1156 ; Famille impériale du Japon · Empereur du Japon (n° 74)) `39d77b97` — image (peinture, miniature ou photo) · Public domain · [Emperor_Toba.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Toba.jpg) · Q349284 · v181
+- [ ] **Toghon Temür (Yuan Huizong)** (1320–1370 ; Gengiskhanides · Dernier empereur Yuan (1333-1368)) `315f0c13` — image (peinture, miniature ou photo) · Public domain · [Toghon_Temur.png](https://commons.wikimedia.org/wiki/File:Toghon_Temur.png) · Q8666 · v183
 - [ ] **Tokugawa Hidetada** (1579–1632 ; Tokugawa · Deuxième shogun) `9c942ec9` — image (peinture, miniature ou photo) · PD · [Hidetada2.jpg](https://commons.wikimedia.org/wiki/File:Hidetada2.jpg) · Q314464 · v178
 - [ ] **Tokugawa Ieharu** (1737–1786 ; Tokugawa · Dixième shogun) `898cc35c` — image (peinture, miniature ou photo) · PD · [Tokugawa_Ieharu.jpg](https://commons.wikimedia.org/wiki/File:Tokugawa_Ieharu.jpg) · Q437518 · v178
 - [ ] **Tokugawa Iemitsu** (1604–1651 ; Tokugawa · Troisième shogun) `f3d2b86e` — image (peinture, miniature ou photo) · PD · [Iemitu.jpg](https://commons.wikimedia.org/wiki/File:Iemitu.jpg) · Q314481 · v178
@@ -1880,36 +2125,48 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Tokugawa Yoshimune** (1684–1751 ; Tokugawa · Huitième shogun (réformes Kyōhō)) `bc91776a` — image (peinture, miniature ou photo) · PD · [Tokugawa_Yoshimune.jpg](https://commons.wikimedia.org/wiki/File:Tokugawa_Yoshimune.jpg) · Q319664 · v178
 - [ ] **Tokugawa Yoshinobu** (1837–1913 ; Tokugawa · Quinzième et dernier shogun) `4cb961c8` — image (peinture, miniature ou photo) · Public domain · [1867_Osaka_Yoshinobu_Tokugawa.jpg](https://commons.wikimedia.org/wiki/File:1867_Osaka_Yoshinobu_Tokugawa.jpg) · Q287657 · v181
 - [ ] **Tolui** (1191–1232 ; Gengiskhanides · Fils cadet de Gengis Khan, régent) `803faf60` — image (peinture, miniature ou photo) · PD · [TuluiWithQueenSorgaqtani.jpg](https://commons.wikimedia.org/wiki/File:TuluiWithQueenSorgaqtani.jpg) · Q7517 · v178
+- [ ] **Tolui** (sans année ; Ilkhans · Père de Houlagou) `f11886d1` — image (peinture, miniature ou photo) · Public domain · [Tolui_Khan.jpg](https://commons.wikimedia.org/wiki/File:Tolui_Khan.jpg) · Q7517 · v183
+- [ ] **Tomasina Morosini** (sans année ; Morosini (Venise) · Duchesse de Slavonie) `bbf1df8c` — image (peinture, miniature ou photo) · Public domain · [(Venice)_Portrait_of_Tommasina_Morosini_-_Museo_Correr.jpg](https://commons.wikimedia.org/wiki/File:%28Venice%29_Portrait_of_Tommasina_Morosini_-_Museo_Correr.jpg) · Q725891 · v183
 - [ ] **Tomislav de Yougoslavie** (1928–2000 ; Karađorđević · Prince) `51283158` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [HRH_Tomislav_Karadjordjevic.jpg](https://commons.wikimedia.org/wiki/File:HRH_Tomislav_Karadjordjevic.jpg) · Q594386 · v181
 - [ ] **Tongzhi (Zaichun)** (1856–1875 ; Qing (Aisin Gioro) · Empereur (1861-1875)) `4f094a07` — image (peinture, miniature ou photo) · PD · [清_佚名_《清穆宗同治皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E7%A9%86%E5%AE%97%E5%90%8C%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q318811 · v178
 - [ ] **Toyotomi Hideyori** (1593–1615 ; Oda et Toyotomi · Fils de Hideyoshi, vaincu à Osaka) `322f5d64` — image (peinture, miniature ou photo) · PD · [Hideyori_Toyotomi.jpg](https://commons.wikimedia.org/wiki/File:Hideyori_Toyotomi.jpg) · Q313641 · v178
+- [ ] **Trajan** (sans année ; Nerva-Antonins · Empereur romain (98-117)) `798d544b` — image (peinture, miniature ou photo) · Public domain · [Traianus_Glyptothek_Munich_336.jpg](https://commons.wikimedia.org/wiki/File:Traianus_Glyptothek_Munich_336.jpg) · Q1425 · v183
 - [ ] **Tribhuvan Bir Bikram Shah** (1906–1955 ; Shah · Roi du Népal (1911-1950 ; 1951-1955)) `bc915970` — image (peinture, miniature ou photo) · PD · [King_Tribhuvan_(cropped).png](https://commons.wikimedia.org/wiki/File:King_Tribhuvan_%28cropped%29.png) · Q381928 · v178
 - [ ] **Trojden Ier de Mazovie** (1284–1341 ; Piast · Duc de Mazovie) `a10da2ba` — image (peinture, miniature ou photo) · Public domain · [Trojden_Książę_Czerski.jpg](https://commons.wikimedia.org/wiki/File:Trojden_Ksi%C4%85%C5%BC%C4%99_Czerski.jpg) · Q2593286 · v181
+- [ ] **Trpimir II** (sans année ; Trpimirović · Roi de Croatie (928-935)) `ca51aa82` — image (peinture, miniature ou photo) · Public domain · [Trpimir_II._Jurkić.png](https://commons.wikimedia.org/wiki/File:Trpimir_II._Jurki%C4%87.png) · Q942280 · v183
 - [ ] **Tsuchimikado** (1196–1231 ; Famille impériale du Japon · Empereur du Japon (n° 83)) `a2fed3cf` — image (peinture, miniature ou photo) · PD · [Emperor_Tsuchimikado.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Tsuchimikado.jpg) · Q357269 · v178
+- [ ] **Tugh Temür (Yuan Wenzong)** (1304–1332 ; Gengiskhanides · Empereur Yuan (1328-1332)) `1461633a` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumTughTemurPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumTughTemurPortrait.jpg) · Q8655 · v183
 - [ ] **Tughluq II** (?–1389 ; Sultanat de Delhi · Sultan de Delhi (1388-1389)) `8525ec7e` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [GS_T_II.jpg](https://commons.wikimedia.org/wiki/File:GS_T_II.jpg) · Q3104923 · v181
+- [ ] **Tughril** (990–1063 ; Seldjoukides · Premier sultan seldjoukide (1037-1063)) `a79b748a` — image (peinture, miniature ou photo) · Public domain · [Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkapı_Sarayı_Müzesi_1653-3_(304_B).jpg](https://commons.wikimedia.org/wiki/File:Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_%28304_B%29.jpg) · Q144565 · v183
 - [ ] **Túpac Amaru** (?–1572 ; Sapa Inca · Dernier Sapa Inca (1571-1572)) `4dce230a` — image (peinture, miniature ou photo) · PD · [TupacamaruI.JPG](https://commons.wikimedia.org/wiki/File:TupacamaruI.JPG) · Q296269 · v178
 - [ ] **Túpac Inca Yupanqui** (?–1493 ; Sapa Inca · Sapa Inca (1471-1493)) `bc166481` — image (peinture, miniature ou photo) · Public domain · [Brooklyn_Museum_-_Tupac_Yupanqui,_Eleventh_Inca,_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Tupac_Yupanqui%2C_Eleventh_Inca%2C_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg) · Q311415 · v181
 - [ ] **Tupou VI** (1959–? ; Maison Tupou · Roi de Tonga (depuis 2012)) `1632dc5b` — image (peinture, miniature ou photo) · CC0 · [Tupou_VI_2025.jpg](https://commons.wikimedia.org/wiki/File:Tupou_VI_2025.jpg) · Q208497 · v178
 - [ ] **Tvrtko Ier de Bosnie** (1338–1391 ; Kotromanić · Ban (1353) puis premier roi de Bosnie (1377-1391)) `2c808656` — image (peinture, miniature ou photo) · Public domain · [Tvrtko_and_his_brother_Vuk.PNG](https://commons.wikimedia.org/wiki/File:Tvrtko_and_his_brother_Vuk.PNG) · Q319605 · v181
 - [ ] **Tvrtko II de Bosnie** (?–1443 ; Kotromanić · Roi de Bosnie (1404-1409, 1420-1443)) `d73a0781` — pièce/sceau · Public domain · [Coin_of_Tvrtko_II.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Tvrtko_II.jpg) · Q965696 · v181
 - [ ] **Ugyen Wangchuck** (1862–1926 ; Wangchuck · Premier roi du Bhoutan (1907-1926)) `1a503a0f` — image (peinture, miniature ou photo) · PD · [Ugyen_Wangchuck,_1905.jpg](https://commons.wikimedia.org/wiki/File:Ugyen_Wangchuck%2C_1905.jpg) · Q333866 · v178
+- [ ] **Ulf Thorgilsson** (?–1026 ; Ulf · Jarl, père de Sven II) `f3414b87` — image (peinture, miniature ou photo) · Public domain · [KingCanute_and_EarlUlf.jpg](https://commons.wikimedia.org/wiki/File:KingCanute_and_EarlUlf.jpg) · Q1710670 · v183
 - [ ] **Ulrique-Éléonore de Danemark** (1656–1693 ; Oldenbourg · Reine de Suède) `e05b47aa` — image (peinture, miniature ou photo) · Public domain · [Ulrikeeleonoredenmarksweden.jpg](https://commons.wikimedia.org/wiki/File:Ulrikeeleonoredenmarksweden.jpg) · Q174256 · v179
 - [ ] **Ulugh Beg Mirza** (1394–1449 ; Timourides · Souverain timouride (1447-1449)) `cd8f4fe1` — image (peinture, miniature ou photo) · Public domain · [Ulugh_Beg,_Timurid_painting_1425-50.jpg](https://commons.wikimedia.org/wiki/File:Ulugh_Beg%2C_Timurid_painting_1425-50.jpg) · Q486088 · v181
+- [ ] **Umar Shaikh Mirza II** (sans année ; Timourides · Souverain de Fergana (1469-1494)) `f77df0f3` — image (peinture, miniature ou photo) · Public domain · [Umar_Shaikh,_in_The_Rulers_of_the_Mughal_Dynasty_from_Babur_to_Awrangzeb,_with_their_Ancestor_Timur_MSS_874,_India,_circa_1707–12._Khalili_Collection.jpg](https://commons.wikimedia.org/wiki/File:Umar_Shaikh%2C_in_The_Rulers_of_the_Mughal_Dynasty_from_Babur_to_Awrangzeb%2C_with_their_Ancestor_Timur_MSS_874%2C_India%2C_circa_1707%E2%80%9312._Khalili_Collection.jpg) · Q3351845 · v183
 - [ ] **Urraque de Castille** (1187–1220 ; Maison d'Ivrée · Reine du Portugal, épouse d'Alphonse II) `ac169a15` — image (peinture, miniature ou photo) · Public domain · [Rainha_D._Urraca_-_Rei_D._Afonso_II_2.jpg](https://commons.wikimedia.org/wiki/File:Rainha_D._Urraca_-_Rei_D._Afonso_II_2.jpg) · Q236990 · v182
+- [ ] **Uzun Hasan** (?–1478 ; Aq Qoyunlu · Souverain Aq Qoyunlu (1452-1478)) `d1b27d13` — image (peinture, miniature ou photo) · Public domain · [Uzun_Hasan_on_horse,_1460s–1470s,_Aq_Qoyunlu_ruler_Uzun_Hasa_hunting_(detail).jpg](https://commons.wikimedia.org/wiki/File:Uzun_Hasan_on_horse%2C_1460s%E2%80%931470s%2C_Aq_Qoyunlu_ruler_Uzun_Hasa_hunting_%28detail%29.jpg) · Q374468 · v183
 - [ ] **Valdemar Birgersson** (1239–1302 ; Folkung · Roi de Suède) `c5f0446b` — sculpture · Public domain · [Waldemar_of_Sweden_(1240s)_bust_2009_Skara_(2).jpg](https://commons.wikimedia.org/wiki/File:Waldemar_of_Sweden_%281240s%29_bust_2009_Skara_%282%29.jpg) · Q357200 · v182
 - [ ] **Valdemar de Danemark** (1858–1939 ; Glücksbourg · Prince de Danemark) `2c0f2040` — image (peinture, miniature ou photo) · PD · [Prince_Valdemar_of_Denmark_(1858_–_1939).jpg](https://commons.wikimedia.org/wiki/File:Prince_Valdemar_of_Denmark_%281858_%E2%80%93_1939%29.jpg) · Q310533 · v178
 - [ ] **Valdemar Ier le Grand** (1131–1182 ; Estridsen · Roi de Danemark) `197964af` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Valdemar_den_Store.jpg](https://commons.wikimedia.org/wiki/File:Valdemar_den_Store.jpg) · Q297194 · v181
 - [ ] **Valdemar II le Victorieux** (1170–1241 ; Estridsen · Roi de Danemark) `c2744b96` — image (peinture, miniature ou photo) · CC BY 3.0 · [Valdemar_Sejr_(kongefrisen).jpg](https://commons.wikimedia.org/wiki/File:Valdemar_Sejr_%28kongefrisen%29.jpg) · Q157799 · v181
 - [ ] **Valdemar IV Atterdag** (1320–1375 ; Estridsen · Roi de Danemark) `59229f89` — image (peinture, miniature ou photo) · PD · [Waldemar_IV_Otherday_of_Denmark_c_1375_crop.jpg](https://commons.wikimedia.org/wiki/File:Waldemar_IV_Otherday_of_Denmark_c_1375_crop.jpg) · Q216630 · v178
 - [ ] **Valdemar le Jeune** (1209–1231 ; Estridsen · Co-roi, fils de Valdemar II) `293e9fb9` — image (peinture, miniature ou photo) · CC BY 3.0 · [Valdemar_den_Unge.jpg](https://commons.wikimedia.org/wiki/File:Valdemar_den_Unge.jpg) · Q481439 · v178
+- [ ] **Valdemar Magnusson** (1282–1318 ; Folkung · Duc de Finlande) `9131bd2e` — image (peinture, miniature ou photo) · Public domain · [Valdemar_Birgersson.JPG](https://commons.wikimedia.org/wiki/File:Valdemar_Birgersson.JPG) · Q1369581 · v183
 - [ ] **Vassili Ier** (1371–1425 ; Riourikides · Grand-prince de Moscou (1389-1425)) `ab2c8210` — image (peinture, miniature ou photo) · PD · [Vasily_Dmitrievich_titularnik.jpg](https://commons.wikimedia.org/wiki/File:Vasily_Dmitrievich_titularnik.jpg) · Q272156 · v178
 - [ ] **Vassili II l'Aveugle** (1415–1462 ; Riourikides · Grand-prince de Moscou (1425-1462)) `af83cf49` — image (peinture, miniature ou photo) · Public domain · [Titulyarnik_-_Vasily_Vasiliyevich.jpg](https://commons.wikimedia.org/wiki/File:Titulyarnik_-_Vasily_Vasiliyevich.jpg) · Q210359 · v181
 - [ ] **Vassili III** (1479–1533 ; Riourikides · Grand-prince de Moscou (1505-1533)) `49f2944a` — image (peinture, miniature ou photo) · PD · [Vasili_III_of_Russia.jpg](https://commons.wikimedia.org/wiki/File:Vasili_III_of_Russia.jpg) · Q49686 · v178
 - [ ] **Vassili IV Chouïski** (1552–1612 ; Riourikides · Tsar de Russie (1606-1610)) `55f21058` — image (peinture, miniature ou photo) · PD · [Vasily_shuysky.jpg](https://commons.wikimedia.org/wiki/File:Vasily_shuysky.jpg) · Q193232 · v178
+- [ ] **Vazul** (sans année ; Árpád · Prince, ancêtre des Árpád postérieurs) `34c736b5` — image (peinture, miniature ou photo) · Public domain · [Vazul_da_Hungria.png](https://commons.wikimedia.org/wiki/File:Vazul_da_Hungria.png) · Q462947 · v183
 - [ ] **Venceslas Ier** (1205–1253 ; Maison Přemyslide · Roi de Bohême) `a8fe33f6` — image (peinture, miniature ou photo) · PD · [VaclavGelnhausenovekodexu.jpg](https://commons.wikimedia.org/wiki/File:VaclavGelnhausenovekodexu.jpg) · Q175833 · v178
 - [ ] **Venceslas Ier « Saint Venceslas »** (907–935 ; Maison Přemyslide · Duc de Bohême (martyrisé en 935, saint patron des terres tchèques)) `083f6562` — image (peinture, miniature ou photo) · Public domain · [Votivni_obraz_Ocko_-_Vaclav.jpg](https://commons.wikimedia.org/wiki/File:Votivni_obraz_Ocko_-_Vaclav.jpg) · Q196527 · v181
 - [ ] **Venceslas II** (1271–1305 ; Maison Přemyslide · Roi de Bohême, également Roi de Pologne) `59b7e461` — image (peinture, miniature ou photo) · PD · [Bacciarelli_-_Vaclav.jpeg](https://commons.wikimedia.org/wiki/File:Bacciarelli_-_Vaclav.jpeg) · Q155581 · v178
 - [ ] **Venceslas III** (1289–1306 ; Maison Přemyslide · Roi de Bohême (dernier Přemyslide, assassiné en 1306)) `ff7a1a6f` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Wenzel3.jpg](https://commons.wikimedia.org/wiki/File:Wenzel3.jpg) · Q54040 · v178
+- [ ] **Vespasien** (?–79 ; Flaviens · Empereur romain (69-79)) `d210c812` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Vespasian_-_Vatikanische_Museen.jpg](https://commons.wikimedia.org/wiki/File:Vespasian_-_Vatikanische_Museen.jpg) · Q1419 · v183
 - [ ] **Victoire de France** (1733–1799 ; Bourbon · Fille de Louis XV (Mesdames)) `978ed2ef` — image (peinture, miniature ou photo) · PD · [Jean-Étienne_Liotard_-_Portrait_de_Marie-Thérèse-Victoire_de_France.jpg](https://commons.wikimedia.org/wiki/File:Jean-%C3%89tienne_Liotard_-_Portrait_de_Marie-Th%C3%A9r%C3%A8se-Victoire_de_France.jpg) · Q1189979 · v178
 - [ ] **Victor-Amédée Ier** (1587–1637 ; Maison de Savoie · Duc de Savoie) `074bdb6b` — image (peinture, miniature ou photo) · PD · [Ritratto_di_Vittorio_Amedeo_I_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Vittorio_Amedeo_I_-_Google_Art_Project.jpg) · Q356145 · v178
 - [ ] **Victor-Amédée II** (1666–1732 ; Maison de Savoie · Duc de Savoie, roi de Sicile puis de Sardaigne) `7d8df69f` — image (peinture, miniature ou photo) · PD · [Vittorio_Amedeo_II_in_Maestà_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Vittorio_Amedeo_II_in_Maest%C3%A0_-_Google_Art_Project.jpg) · Q209579 · v178
@@ -1927,6 +2184,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Vjera du Monténégro** (1887–1927 ; Petrović-Njegoš · Princesse) `dc650c90` — image (peinture, miniature ou photo) · Public domain · [Vjera_Petrović_Njegoš.jpg](https://commons.wikimedia.org/wiki/File:Vjera_Petrovi%C4%87_Njego%C5%A1.jpg) · Q16083598 · v182
 - [ ] **Vlad III l'Empaleur (Dracula)** (1431–1476 ; Basarab · Voïvode de Valachie (1448, 1456-1462, 1476)) `80222dc6` — image (peinture, miniature ou photo) · PD · [Vlad_Ţepeş,_the_Impaler,_Prince_of_Wallachia_(1456-1462)_(died_1477).jpg](https://commons.wikimedia.org/wiki/File:Vlad_%C5%A2epe%C5%9F%2C_the_Impaler%2C_Prince_of_Wallachia_%281456-1462%29_%28died_1477%29.jpg) · Q43715 · v178
 - [ ] **Vladimir Ier le Grand** (958–1015 ; Riourikides · Grand-prince de Kiev (980-1015), baptisé en 988) `2d004442` — image (peinture, miniature ou photo) · Public domain · [Vladimir_I_of_Kiev.PNG](https://commons.wikimedia.org/wiki/File:Vladimir_I_of_Kiev.PNG) · Q14974 · v181
+- [ ] **Vladislav II** (1110–1174 ; Přemyslides · Duc (1140-1158), puis premier roi de Bohême (1158-1172)) `de5d3754` — pièce/sceau · CC BY 3.0 · [Denar_VladislavII_2.jpg](https://commons.wikimedia.org/wiki/File:Denar_VladislavII_2.jpg) · Q367578 · v183
 - [ ] **Vladislav III Henri** (1160–1222 ; Přemyslides · Duc de Bohême (1197), margrave de Moravie) `83aeba6d` — image (peinture, miniature ou photo) · Public domain · [PecetVladislavaJindricha.jpg](https://commons.wikimedia.org/wiki/File:PecetVladislavaJindricha.jpg) · Q506060 · v181
 - [ ] **Vsevolod Ier** (1030–1093 ; Riourikides · Grand-prince de Kiev (1078-1093)) `b2a88d93` — image (peinture, miniature ou photo) · PD · [Vsevolod_yaroslavich.jpg](https://commons.wikimedia.org/wiki/File:Vsevolod_yaroslavich.jpg) · Q318434 · v178
 - [ ] **Vuk Branković** (1345–1397 ; Branković · Seigneur de Kosovo) `a1227e02` — image (peinture, miniature ou photo) · Public domain · [Vuk_Branković.jpg](https://commons.wikimedia.org/wiki/File:Vuk_Brankovi%C4%87.jpg) · Q376360 · v181
@@ -1944,12 +2202,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Xavier de Bourbon-Parme** (1889–1977 ; Bourbon-Parme · Duc de Parme (titulaire), prétendant carliste) `1b48fd38` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Prinses_Madeleine,_prins_Xavier_en_Marie_des_Neiges_van_Bourbon-Parma_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Prinses_Madeleine%2C_prins_Xavier_en_Marie_des_Neiges_van_Bourbon-Parma_%28cropped%29.jpg) · Q179728 · v181
 - [ ] **Xénia du Monténégro** (1881–1960 ; Petrović-Njegoš · Princesse) `4b10f056` — image (peinture, miniature ou photo) · Public domain · [Princess_Xenia_of_Montenegro.JPG](https://commons.wikimedia.org/wiki/File:Princess_Xenia_of_Montenegro.JPG) · Q441042 · v181
 - [ ] **Xianfeng (Yizhu)** (1831–1861 ; Qing (Aisin Gioro) · Empereur (1850-1861)) `46899c09` — image (peinture, miniature ou photo) · PD · [《咸丰皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E3%80%8A%E5%92%B8%E4%B8%B0%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q334452 · v178
+- [ ] **Xuande (Zhu Zhanji)** (1399–1435 ; Ming (Zhu) · Empereur (1425-1435)) `aab34ef2` — image (peinture, miniature ou photo) · Public domain · [Portrait_assis_de_l'empereur_Ming_Xuanzong.jpg](https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Xuanzong.jpg) · Q9977 · v183
 - [ ] **Yahuar Huácac** (?–1410 ; Sapa Inca · Sapa Inca (c. 1380-1410)) `45bd4835` — image (peinture, miniature ou photo) · PD · [Brooklyn_Museum_-_Yahuar_Huacac_Yupanqui,_Seventh_Inca,_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Yahuar_Huacac_Yupanqui%2C_Seventh_Inca%2C_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg) · Q377927 · v178
 - [ ] **Yahya Muhammad Hamid ad-Din** (1869–1948 ; Hamid ad-Din · Imam et roi du Yémen (1918-1948)) `0b41863a` — image (peinture, miniature ou photo) · PD · [Imam_yahya_cropped.png](https://commons.wikimedia.org/wiki/File:Imam_yahya_cropped.png) · Q163945 · v178
 - [ ] **Yanagiwara Naruko** (1855–1943 ; Yanagiwara · Concubine de Meiji, mère de Taishō) `25321fcd` — image (peinture, miniature ou photo) · Public domain · [Naruko_Yanagiwara.png](https://commons.wikimedia.org/wiki/File:Naruko_Yanagiwara.png) · Q8193045 · v182
 - [ ] **Yang Guifei** (719–756 ; Yang · Concubine de Xuanzong) `bc852cba` — image (peinture, miniature ou photo) · Public domain · [Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg](https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_%28Shohaku_Art_Museum%29.jpg) · Q298046 · v179
 - [ ] **Yang Xianrong (impératrice Xianwen)** (?–322 ; Yang · Impératrice de Chine (300)) `cee0fa7d` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Empress_Yang.jpg](https://commons.wikimedia.org/wiki/File:Empress_Yang.jpg) · Q2190729 · v179
 - [ ] **Yazdgard III** (624–651 ; Sassanides · Dernier roi des rois (632-651), vaincu par les Arabes) `c953e913` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Yazdgardiii.jpg](https://commons.wikimedia.org/wiki/File:Yazdgardiii.jpg) · Q208463 · v182
+- [ ] **Yazid Ier** (646–683 ; Omeyyades · Calife omeyyade (680-683)) `7757ff58` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [أمير_المؤمنين_أبي_خالد_يزيد_بن_معاوية_الأموي.png](https://commons.wikimedia.org/wiki/File:%D8%A3%D9%85%D9%8A%D8%B1_%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86%D9%8A%D9%86_%D8%A3%D8%A8%D9%8A_%D8%AE%D8%A7%D9%84%D8%AF_%D9%8A%D8%B2%D9%8A%D8%AF_%D8%A8%D9%86_%D9%85%D8%B9%D8%A7%D9%88%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D9%85%D9%88%D9%8A.png) · Q217442 · v183
 - [ ] **Yazid II** (690–724 ; Omeyyades · Calife omeyyade (720-724)) `38c6b355` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Pashiz_of_Yazid_II,_722-723_AD.jpg](https://commons.wikimedia.org/wiki/File:Pashiz_of_Yazid_II%2C_722-723_AD.jpg) · Q314791 · v182
 - [ ] **Yeongjo (Yi Geum)** (1694–1776 ; Joseon (Yi) · Roi (1724-1776)) `b6ef8974` — image (peinture, miniature ou photo) · PD · [Portrait_of_King_Yeongjo_-_Chae_Yong_Shin_(蔡龍臣_1850-1941)_Cho_Seok-jin_(趙錫晉_1853-1920)_et_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_King_Yeongjo_-_Chae_Yong_Shin_%28%E8%94%A1%E9%BE%8D%E8%87%A3_1850-1941%29_Cho_Seok-jin_%28%E8%B6%99%E9%8C%AB%E6%99%89_1853-1920%29_et_%28cropped%29.jpg) · Q485009 · v178
 - [ ] **Yeonsangun (Yi Yung)** (1476–1506 ; Joseon (Yi) · Roi (1494-1506), détrôné) `5e8a4ffd` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Ёнсан_гун_Ван_Чосона_Yeonsangun_of_Jeoson.jpg](https://commons.wikimedia.org/wiki/File:%D0%81%D0%BD%D1%81%D0%B0%D0%BD_%D0%B3%D1%83%D0%BD_%D0%92%D0%B0%D0%BD_%D0%A7%D0%BE%D1%81%D0%BE%D0%BD%D0%B0_Yeonsangun_of_Jeoson.jpg) · Q470084 · v179
@@ -1958,6 +2218,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Yolande d'Aragon** (1381–1442 ; Maison de Barcelone · Duchesse d'Anjou, belle-mère de Charles VII) `c4cdb47d` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Yolande_of_Aragon.jpg](https://commons.wikimedia.org/wiki/File:Yolande_of_Aragon.jpg) · Q235174 · v182
 - [ ] **Yolande de France (duchesse de Savoie)** (1434–1478 ; Valois · Duchesse de Savoie) `68ba7a14` — image (peinture, miniature ou photo) · Public domain · [Dedication_by_Guillaume_Fichet_of_his_book_Rhetorica_to_Yolande_of_France,_Duchess_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Dedication_by_Guillaume_Fichet_of_his_book_Rhetorica_to_Yolande_of_France%2C_Duchess_of_Savoy.jpg) · Q261082 · v181
 - [ ] **Yolande de Hongrie** (1216–1251 ; Reine d'Aragon) `f66e6467` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [364_Col·legi_de_Sant_Jaume_i_Sant_Maties_(Tortosa),_Jaume_I_i_Violant_d'Hongria.JPG](https://commons.wikimedia.org/wiki/File:364_Col%C2%B7legi_de_Sant_Jaume_i_Sant_Maties_%28Tortosa%29%2C_Jaume_I_i_Violant_d%27Hongria.JPG) · Q51779 · v182
+- [ ] **Yolande de Montferrat** (sans année ; Montferrat · Comtesse de Savoie) `b192b919` — image (peinture, miniature ou photo) · Public domain · [Aimon_Yolanda.jpg](https://commons.wikimedia.org/wiki/File:Aimon_Yolanda.jpg) · Q4013809 · v183
 - [ ] **Yolande de Savoie** (1901–1986 ; Maison de Savoie · Princesse) `df21afa2` — image (peinture, miniature ou photo) · PD · [Princesa_Iolanda_Margatita_di_Savoia.jpg](https://commons.wikimedia.org/wiki/File:Princesa_Iolanda_Margatita_di_Savoia.jpg) · Q2626207 · v178
 - [ ] **Yōmei** (?–587 ; Famille impériale du Japon · Empereur du Japon (n° 31)) `bda5aee9` — image (peinture, miniature ou photo) · PD · [Yomeitenno.jpg](https://commons.wikimedia.org/wiki/File:Yomeitenno.jpg) · Q349281 · v178
 - [ ] **Yongle (Zhu Di)** (1360–1424 ; Ming (Zhu) · Empereur (1402-1424)) `d0af171a` — image (peinture, miniature ou photo) · PD · [Portrait_assis_de_l'empereur_Ming_Chengzu.jpg](https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Chengzu.jpg) · Q9965 · v178
@@ -1965,6 +2226,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Yōzei** (869–949 ; Famille impériale du Japon · Empereur du Japon (n° 57)) `364c78d5` — image (peinture, miniature ou photo) · PD · [Hyakuninisshu_013.jpg](https://commons.wikimedia.org/wiki/File:Hyakuninisshu_013.jpg) · Q349280 · v178
 - [ ] **Yuan de Jin (Sima Rui)** (276–323 ; Sima (Jin) · Empereur de Chine (318 à 323), fondateur des Jin orientaux) `ae7c1e2e` — image (peinture, miniature ou photo) · PD · [Sima_Rui_(Jin_Yuandi).jpg](https://commons.wikimedia.org/wiki/File:Sima_Rui_%28Jin_Yuandi%29.jpg) · Q7392 · v178
 - [ ] **Yuhi V Musinga** (1883–1944 ; Bami du Rwanda · Mwami du Rwanda (1896-1931)) `08aceb50` — image (peinture, miniature ou photo) · PD · [YuhiVMusinga.jpg](https://commons.wikimedia.org/wiki/File:YuhiVMusinga.jpg) · Q2713920 · v178
+- [ ] **Yūryaku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 21)) `8c755fd3` — image (peinture, miniature ou photo) · Public domain · [Tennō_Yūryaku_detail.jpg](https://commons.wikimedia.org/wiki/File:Tenn%C5%8D_Y%C5%ABryaku_detail.jpg) · Q357235 · v183
 - [ ] **Zaifeng, prince Chun** (1883–1951 ; Qing (Aisin Gioro) · Régent, père de Puyi) `e3565c7f` — image (peinture, miniature ou photo) · PD · [2ndPrinceChun1.jpg](https://commons.wikimedia.org/wiki/File:2ndPrinceChun1.jpg) · Q144348 · v178
 - [ ] **Zaman Shah Durrani** (1767–1845 ; Durrani et Barakzaï · Émir de l'Empire durrani (1793-1801)) `812d20d7` — image (peinture, miniature ou photo) · Public domain · [Shah-Zaman-Khan.jpg](https://commons.wikimedia.org/wiki/File:Shah-Zaman-Khan.jpg) · Q145401 · v182
 - [ ] **Zayed ben Sultan** (1918–2004 ; Al Nahyan · Premier président des Émirats arabes unis (1971-2004)) `a0b508f0` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Abdula_latif_Galadari_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Abdula_latif_Galadari_%28cropped%29.jpg) · Q167846 · v178
@@ -1977,6 +2239,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Zhu Biao** (1355–1392 ; Ming (Zhu) · Prince héritier, mort avant son père) `8bb53e04` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Zhu_Biao.jpg](https://commons.wikimedia.org/wiki/File:Zhu_Biao.jpg) · Q1194876 · v178
 - [ ] **Zhu Youyuan, prince de Xing** (1476–1519 ; Ming (Zhu) · Père de Jiajing) `6886691a` — image (peinture, miniature ou photo) · Public domain · [明興獻王坐像_軸_(1).jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E8%88%88%E7%8D%BB%E7%8E%8B%E5%9D%90%E5%83%8F_%E8%BB%B8_%281%29.jpg) · Q912267 · v181
 - [ ] **Zoé Porphyrogénète** (978–1050 ; Macédonienne · Impératrice byzantine) `6725da33` — image (peinture, miniature ou photo) · PD · [Zoe_mosaic_Hagia_Sophia.jpg](https://commons.wikimedia.org/wiki/File:Zoe_mosaic_Hagia_Sophia.jpg) · Q41659 · v178
+- [ ] **Zog Ier d'Albanie** (1895–1961 ; Zogu · Président (1925), puis roi des Albanais (1928-1939)) `51a7fbf3` — image (peinture, miniature ou photo) · Public domain · [King_Zog_I.jpg](https://commons.wikimedia.org/wiki/File:King_Zog_I.jpg) · Q60699 · v183
 - [ ] **Zorka du Monténégro** (1864–1890 ; Petrović-Njegoš · Princesse de Serbie) `59afdc4a` — image (peinture, miniature ou photo) · Public domain · [Princess_Zorka_of_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Princess_Zorka_of_Montenegro.jpg) · Q226738 · v181
 - [ ] **Žygimantas Kęstutaitis** (1365–1440 ; Gediminides · Grand-duc de Lituanie) `00d20cf3` — image (peinture, miniature ou photo) · PD · [Žygimont_Kiejstutavič._Жыгімонт_Кейстутавіч_(XIX).jpg](https://commons.wikimedia.org/wiki/File:%C5%BDygimont_Kiejstutavi%C4%8D._%D0%96%D1%8B%D0%B3%D1%96%D0%BC%D0%BE%D0%BD%D1%82_%D0%9A%D0%B5%D0%B9%D1%81%D1%82%D1%83%D1%82%D0%B0%D0%B2%D1%96%D1%87_%28XIX%29.jpg) · Q1091376 · v178
 
@@ -1984,7 +2247,6 @@ Dernière régénération : voir `git log` de ce fichier.
 
 - [ ] **Abd al-Haqq Ier** (sans année ; Mérinides · Émir mérinide (1215-1217)) `458d574b`
 - [ ] **Abd al-Latif Mirza** (sans année ; Timourides · Souverain timouride (1449-1450)) `cd1aa93a`
-- [ ] **Abd al-Malik I** (sans année ; Samanides · Émir samanide (954-961)) `5cd937c2`
 - [ ] **Abd al-Malik II** (sans année ; Samanides · Émir samanide (999)) `ae26f9b8`
 - [ ] **Abd al-Rashid** (sans année ; Ghaznévides · Sultan ghaznévide (1049-1052)) `3c182b10`
 - [ ] **Abd al-Razzaq** (sans année ; Timourides · Souverain de Kaboul (1502)) `c35cc3ec`
@@ -1996,46 +2258,31 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Abu Bakr** (sans année ; Sultanat de Delhi · Sultan de Delhi (1389-1390)) `87b1b50e`
 - [ ] **Abu Faris Abd al-Aziz Ier** (sans année ; Mérinides · Sultan mérinide (1365-1372)) `effd74da`
 - [ ] **Abu Faris Musa** (sans année ; Mérinides · Sultan mérinide (1384-1386)) `735a917a`
-- [ ] **Abu Inan Faris** (sans année ; Mérinides · Sultan mérinide (1348-1358)) `dc24670b`
 - [ ] **Abu Muhammad Abd al-Haqq II** (sans année ; Mérinides · Dernier sultan mérinide (1420-1465)) `a8b18aea`
 - [ ] **Abu Sa'id Mirza** (sans année ; Timourides · Souverain timouride (1459-1469)) `b9f8fe30`
 - [ ] **Abu Said Uthman II** (sans année ; Mérinides · Sultan mérinide (1310-1331)) `b7562d7e`
 - [ ] **Abu Said Uthman III** (sans année ; Mérinides · Sultan mérinide (1398-1420)) `f0f011e2`
 - [ ] **Abu Salim Ibrahim** (sans année ; Mérinides · Sultan mérinide (1359-1361)) `2102f80e`
 - [ ] **Abu Thabit Amir** (sans année ; Mérinides · Sultan mérinide (1307-1308)) `378ab1e2`
-- [ ] **Abu Yahya ibn Abd al-Haqq** (sans année ; Mérinides · Émir mérinide (1244-1258)) `c482d8c6`
 - [ ] **Abu Yaqub Yusuf an-Nasr** (sans année ; Mérinides · Sultan mérinide (1286-1307)) `7d451cad`
 - [ ] **Abu Yusuf Yaqub** (sans année ; Mérinides · Sultan mérinide (1258-1286)) `32ca17d4`
 - [ ] **Abu Zayyan Muhammad III** (sans année ; Mérinides · Sultan mérinide (1372-1374)) `985d2066`
 - [ ] **Adélaïde d'Alsace** (sans année) `5e77fab0`
 - [ ] **Adélaïde d'Eilenburg** (sans année ; Wettin (Eilenburg) · Margravine d'Autriche) `dfc52cdc`
 - [ ] **Adélaïde de Montferrat** (sans année ; Montferrat · Duchesse de Brunswick-Lunebourg) `5e1c693a`
-- [ ] **Adélaïde de Rheinfelden** (sans année ; Rheinfelden (Souabe) · Reine de Hongrie) `d6b79db2`
-- [ ] **Adélaïde de Suse** (sans année ; Suse · Comtesse de Savoie, marquise de Turin) `f8cf8661`
 - [ ] **Adosinda Gutiérrez** (sans année) `3e376af4`
-- [ ] **Aelia Eudocia** (sans année ; Théodosiens · Épouse de Théodose II) `37be3c5f`
-- [ ] **Aelia Eudoxia** (sans année ; Théodosiens · Épouse d'Arcadius) `a3afdd04`
 - [ ] **Aelia Flaccilla** (sans année ; Théodosiens · Première épouse de Théodose Ier, augusta (379-386)) `9b676ced`
 - [ ] **Aéropos Ier** (sans année ; Argéades · Roi de Macédoine (v. 563 av. J.-C.)) `d11c882a`
-- [ ] **Aéropos II** (sans année ; Argéades · Roi de Macédoine (398/7-395/4 av. J.-C.)) `c4e5f951`
 - [ ] **Æthelflæd** (sans année ; Épouse du roi d'Angleterre) `adb24fff`
 - [ ] **Agnès Birgersdotter** (sans année ; Folkung · Enfant de Birger) `c0f92cda`
 - [ ] **Agnès de Bohême** (sans année) `9c5cdff2`
-- [ ] **Agnès de Méranie** (sans année ; Andechs-Méranie · Duchesse d'Autriche) `0bd2f9fc`
 - [ ] **Agnès de Pologne (princesse de Kiev)** (sans année ; Piast · Princesse de Kiev) `418b7fc3`
 - [ ] **Agnès de Sarrebruck** (sans année ; Duchesse de Souabe) `69724d89`
 - [ ] **Agnès de Thuringe** (sans année ; Ludowingiens (Thuringe) · Duchesse de Mödling) `0c6815b3`
-- [ ] **Agrippa Postumus** (sans année ; Julio-Claudiens · Fils d'Agrippa et de Julia l'Aînée) `062d2ec2`
-- [ ] **Agrippine l'Aînée** (sans année ; Julio-Claudiens · Fille d'Agrippa et de Julia l'Aînée, mère de Caligula) `de62011a`
-- [ ] **Agrippine la Jeune** (sans année ; Julio-Claudiens · Fille de Germanicus, mère de Néron) `3d20e6eb`
 - [ ] **Ahmad Chéhab** (sans année ; Chéhab · Prétendant à l'émirat, fils de Haydar) `9651508a`
 - [ ] **Ahmad ibn Asad** (sans année ; Samanides · Gouverneur samanide de Fergana (819-864/5)) `8c6eba6a`
 - [ ] **Ahmad ibn Buya (Muizz al-Dawla)** (sans année ; Bouyides · Émir d'Irak (945-967)) `cca6517e`
 - [ ] **Ahmad Mirza** (sans année ; Timourides · Souverain de Samarcande (1469-1494)) `e7590f81`
-- [ ] **Ahmès-Néfertary** (sans année ; Dynastie XVIII · Grande épouse royale, épouse de son frère Ahmôsis Ier) `1afd008f`
-- [ ] **Ahmôsis Ier** (sans année ; Dynastie XVIII · Pharaon, fondateur de la XVIIIe dynastie (règne : 1570-1546 av. J.-C., chronologie « haute »)) `0cc944f8`
-- [ ] **Ahuitzotl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1486-1502)) `d66fbdfb`
-- [ ] **Akhénaton** (sans année ; Dynastie XVIII · Pharaon (règne : c. 1353-1336 av. J.-C.)) `f488cc99`
 - [ ] **Al-Afdal al-Abbas** (sans année ; Rasoulides · Sultan rasoulide (1363-1377)) `741aee16`
 - [ ] **Al-Ashraf Ismail I** (sans année ; Rasoulides · Sultan rasoulide (1377-1400)) `401acfdd`
 - [ ] **Al-Ashraf Khalil** (sans année ; Qalawunides · Sultan (1290-1293)) `b6d3a0ff`
@@ -2051,7 +2298,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Alcétas** (sans année ; Argéades · Roi de Macédoine (v. 533 av. J.-C.)) `9bfa5fc4`
 - [ ] **Alexandra de Polotsk** (sans année ; Polotsk (Biélorussie) · Épouse d'Alexandre Nevski) `e8bbceaf`
 - [ ] **Alexandra Veliaminova** (sans année ; Veliaminov (boyards) · Grande-princesse de Moscou) `04376e17`
-- [ ] **Alexandre Ier Balas** (sans année ; Séleucides · Roi séleucide (150-145 av. J.-C.)) `4fb4c33e`
 - [ ] **Alexandre Ier le Philhellène** (sans année ; Argéades · Roi de Macédoine (498/7-454 av. J.-C.)) `56d67a1d`
 - [ ] **Ali (Baha ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1048-1049)) `c3f13c0f`
 - [ ] **Ali ben Khalifa** (sans année ; Al Khalifa · Hakim de Bahreïn (1868-1869)) `87f79390`
@@ -2059,8 +2305,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ali Mirza** (sans année ; Timourides · Souverain de Boukhara (1495-1500)) `8aa2ed90`
 - [ ] **Alix d'Ibelin (épouse d'Hugues IV)** (sans année ; Ibelin · Reine de Chypre) `85f0c63e`
 - [ ] **Amélie de Nassau-Siegen** (sans année ; Nassau-Siegen · Comtesse palatine de Sulzbach) `b0575dee`
-- [ ] **Amélie de Saxe (duchesse de Bavière-Landshut)** (sans année ; Wettin · Duchesse de Bavière-Landshut) `0a7a4c78`
-- [ ] **Amenhotep Ier** (sans année ; Dynastie XVIII · Pharaon (règne : c. 1526-1506 av. J.-C., chronologie « basse »)) `38a89622`
 - [ ] **Amonotoyototsu-hime** (sans année ; Impératrice du Japon) `0634415f`
 - [ ] **Amyntas Ier** (sans année ; Argéades · Roi de Macédoine (v. 512-498/7 av. J.-C.)) `1089a451`
 - [ ] **Amyntas II le Petit** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `64e90236`
@@ -2072,8 +2316,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Anastasia de Smolensk** (sans année ; Rurikides de Smolensk · Princesse de Zvenigorod) `f28a41d8`
 - [ ] **Anaukpetlun** (sans année ; Toungoo · Roi (1605-1628)) `626ffae8`
 - [ ] **Ang Duong** (sans année ; Norodom / Sisowath · Roi du Cambodge, père de Norodom) `d692baab`
-- [ ] **Ankō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 20)) `aef0019f`
-- [ ] **Anna Dandolo** (sans année ; Dandolo (Venise) · Reine de Serbie) `d9bbceb1`
 - [ ] **Anna Maria Šemberová de Boskovice** (sans année ; Boskovice (Moravie) · Princesse de Liechtenstein) `7cf456ac`
 - [ ] **Anna Terter** (sans année ; Terter (Bulgarie) · Reine de Serbie) `90a8b00b`
 - [ ] **Anne de Hesse (comtesse palatine de Deux-Ponts)** (sans année ; Hesse · Comtesse palatine de Deux-Ponts) `f6a15f99`
@@ -2083,20 +2325,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Anne Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4b3fe090`
 - [ ] **Anne-Éléonore de Hesse-Darmstadt** (sans année ; Hesse · Duchesse de Brunswick-Calenberg) `a4ff09d5`
 - [ ] **Anne-Euphrosyne (Anna Angelina)** (sans année ; Ange (Byzance) · Princesse de Galicie-Volhynie) `1e1d4b87`
-- [ ] **Anne-Sophie Reventlow** (sans année ; Reventlow · Reine de Danemark) `645b0578`
 - [ ] **Antiochos (fils d'Antiochos III)** (sans année ; Séleucides · Co-roi (210-193 av. J.-C.)) `1aa8a347`
 - [ ] **Antiochos (fils de Séleucos IV)** (sans année ; Séleucides · Co-roi (175-170 av. J.-C.)) `f32a57e8`
 - [ ] **Antiochos Ier Sôter** (sans année ; Séleucides · Roi séleucide (281-261 av. J.-C.)) `84a2e297`
-- [ ] **Antiochos II Théos** (sans année ; Séleucides · Roi séleucide (261-246 av. J.-C.)) `613758c4`
 - [ ] **Antiochos III le Grand** (sans année ; Séleucides · Roi séleucide (223-187 av. J.-C.)) `369a55ef`
-- [ ] **Antiochos IV Épiphane** (sans année ; Séleucides · Roi séleucide (175-164 av. J.-C.)) `25e261a7`
-- [ ] **Antiochos V Eupator** (sans année ; Séleucides · Roi séleucide (164-162 av. J.-C.)) `3e3d18e8`
 - [ ] **Antiochos VI Dionysos** (sans année ; Séleucides · Roi séleucide (145/144-142/141 av. J.-C.)) `99d00425`
 - [ ] **Antiochos VII Sidétès** (sans année ; Séleucides · Roi séleucide (138-129 av. J.-C.)) `ec2e1d02`
 - [ ] **Antonia la Jeune** (sans année ; Julio-Claudiens · Mère de Germanicus et de Claude) `b9bba75c`
-- [ ] **Antonin le Pieux** (sans année ; Nerva-Antonins · Empereur romain (138-161)) `24f135d0`
 - [ ] **Aq Sunqur al-Hajib** (sans année ; Zengides · Père de Zengi) `6bff64b0`
-- [ ] **Arcadius** (sans année ; Théodosiens · Empereur romain (395-408)) `8d70d834`
 - [ ] **Argaios Ier** (sans année ; Argéades · Roi de Macédoine (v. 623 av. J.-C.)) `25161074`
 - [ ] **Arslan-Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1116-1117)) `19612a5a`
 - [ ] **As-Salih Hajji II** (sans année ; Qalawunides · Sultan (1381-1382 ; 1389-1390)) `b54a851a`
@@ -2106,48 +2342,31 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ashoka** (sans année ; Maurya · Empereur maurya (268-232 av. J.-C.)) `50d1446c`
 - [ ] **Åsta Gudbrandsdatter** (sans année ; Gudbrandsdal · Mère d'Olaf II et de Harald Hardrada) `dbe4c750`
 - [ ] **Atia** (sans année ; Julio-Claudiens · Mère d'Auguste) `36710fe6`
-- [ ] **Axayacatl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1469-1481)) `1a7199f4`
 - [ ] **Bahram Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1117-1157)) `996a0c05`
-- [ ] **Basilina** (sans année ; Constantiniens · Mère de Julien) `17d68feb`
 - [ ] **Bayinnaung** (sans année ; Toungoo · Roi (1550-1581)) `1344c854`
 - [ ] **Baysonqor Mirza** (sans année ; Timourides · Souverain de Samarcande (1495-1497)) `d8e76a19`
-- [ ] **Béatrice d'Este** (sans année ; Maison d'Este · Reine de Hongrie) `4d093e2e`
 - [ ] **Béatrice de Viennois** (sans année ; Viennois · Comtesse de Savoie) `7407a467`
 - [ ] **Béatrice Fieschi** (sans année ; Fieschi · Seconde épouse de Thomas II) `234bb352`
 - [ ] **Beli ap Rhun** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 580-599)) `17ee639f`
 - [ ] **Berkyaruq** (sans année ; Seldjoukides · Sultan seldjoukide) `9f102e32`
 - [ ] **Bethoc** (sans année ; Écosse · Fille de Malcolm II) `e2fc6144`
 - [ ] **Bianca Lancia** (sans année ; Lancia · Épouse de Frédéric II) `595a15cc`
-- [ ] **Bindusara** (sans année ; Maurya · Empereur maurya (v. 298-272 av. J.-C.)) `a3309e34`
-- [ ] **Birutė** (sans année ; Palanga · Épouse de Kęstutis, mère de Vytautas) `56de5db5`
-- [ ] **Blanche de Namur** (sans année ; Namur · Reine de Norvège et de Suède) `1d8f0127`
-- [ ] **Bo Yikao** (sans année ; Zhou (Ji) · Fils aîné du roi Wen) `ff5d5182`
 - [ ] **Boleslaw Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `fbf20ca2`
-- [ ] **Bonne de Luxembourg** (sans année ; Valois-Bourgogne · Épouse de Jean II (m. 1332)) `862c91eb`
 - [ ] **Boril** (sans année ; Asen · Tsar de Bulgarie (1207-1218), neveu de Kaloyan) `0a84240a`
 - [ ] **Božena** (sans année ; Noblesse tchèque · Épouse d'Oldřich, mère de Bretislav Ier) `0e02f0d3`
 - [ ] **Brigitte Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4a656a0e`
-- [ ] **Britannicus** (sans année ; Julio-Claudiens · Fils de Claude) `b24c6da6`
 - [ ] **Budhagupta** (sans année ; Gupta · Empereur gupta (476-495)) `b70ae846`
-- [ ] **Buretsu** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 25)) `95d18171`
 - [ ] **Buya** (sans année ; Bouyides · Père des trois premiers émirs bouyides) `2e224187`
 - [ ] **Cadfan ap Iago** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 616-625)) `76d46c3e`
-- [ ] **Cadwallon ab Ieuaf** (sans année ; Rois de Gwynedd · Roi de Gwynedd (985-986)) `a4ce6bc7`
 - [ ] **Cadwallon Lawhir ap Einion** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 500-534)) `bc2cf851`
 - [ ] **Calinichia (épouse de Radu Ier)** (sans année ; Origine incertaine · Doamna de Valachie) `db120f8a`
 - [ ] **Cao Kai (prince de Rencheng)** (sans année ; Cao (Wei) · Fils de Cao Zhang (selon une hypothèse)) `debdf985`
 - [ ] **Cao Song** (sans année ; Cao (Wei) · Père de Cao Cao) `5bafa790`
 - [ ] **Cao Yu (prince de Yan)** (sans année ; Cao (Wei) · Fils de Cao Cao, père de Cao Huan) `c4366798`
-- [ ] **Cao Zhi** (sans année ; Cao (Wei) · Prince de Chen, poète) `e8224264`
-- [ ] **Caroline de Bade (reine de Bavière)** (sans année ; Zähringen (Bade) · Reine de Bavière, seconde épouse de Maximilien Ier Joseph) `6dfa9c87`
-- [ ] **Caroline de Manderscheid-Blankenheim** (sans année ; Manderscheid-Blankenheim · Princesse de Liechtenstein) `c39e67f9`
-- [ ] **Caroline Gibert de Lametz** (sans année ; Gibert de Lametz (Champagne) · Princesse de Monaco) `6e843258`
 - [ ] **Catherine d'Anhalt-Bernbourg** (sans année ; Anhalt · Duchesse de Brunswick-Lunebourg) `83214f8a`
-- [ ] **Catherine de Hongrie (reine de Serbie)** (sans année ; Árpád · Reine de Serbie et de Syrmie) `b1c0d98f`
 - [ ] **Catherine Eriksdotter** (sans année ; Suède · Fille d'Éric IX) `3e520d0f`
 - [ ] **Catherine Ingesdotter** (sans année ; Suède · Princesse de Suède) `762007e5`
 - [ ] **Catherine Kosača** (sans année ; Kosača (Herzégovine) · Reine de Bosnie) `5c16d26c`
-- [ ] **Catherine Sunesdotter** (sans année ; Sune · Reine de Suède) `feb67048`
 - [ ] **Catherine Telegdi** (sans année ; Telegdi (Hongrie) · Noble hongroise) `8761abaf`
 - [ ] **Catherine Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `9a04a20f`
 - [ ] **Catherine-Agathe de Ribeaupierre (Rappoltstein)** (sans année ; Ribeaupierre · Comtesse palatine de Birkenfeld-Bischwiller) `106e1419`
@@ -2156,15 +2375,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Cennétig mac Lorcáin** (sans année ; Dál gCais · Roi de Thomond, père de Brian Boru) `72f31a68`
 - [ ] **Chandragupta Ier** (sans année ; Gupta · Empereur gupta (319-335)) `dee68bad`
 - [ ] **Chandragupta II** (sans année ; Gupta · Empereur gupta (375-415)) `43643782`
-- [ ] **Chandragupta Maurya** (sans année ; Maurya · Fondateur de l'empire maurya (v. 321-298 av. J.-C.)) `4437c522`
-- [ ] **Charlotte de Saxe-Meiningen** (sans année ; Wettin (Saxe-Meiningen) · Duchesse de Saxe-Gotha-Altenbourg) `7c421be3`
 - [ ] **Chimnechilde des Francs** (sans année ; Mérovingiens · Reine des Francs) `db7389c6`
 - [ ] **Christine Abrahamsdotter** (sans année ; Abrahams · Reine de Suède) `b08ee63e`
 - [ ] **Christine Björnsdotter** (sans année ; Björn · Reine de Suède) `4a37a67f`
 - [ ] **Christine Hvide** (sans année ; Hvide · Reine de Suède) `4abf1fa9`
 - [ ] **Christine Ingesdotter** (sans année ; Suède · Princesse de Suède, épouse de Mstislav Ier) `90de3dcf`
 - [ ] **Christine Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `86891117`
-- [ ] **Christine-Louise d'Oettingen-Oettingen** (sans année ; Oettingen · Duchesse de Brunswick-Wolfenbüttel) `58648c90`
 - [ ] **Christine-Wilhelmine de Hesse-Eschwege** (sans année ; Hesse · Duchesse de Brunswick-Bevern) `6565d969`
 - [ ] **Comte Théodose** (sans année ; Théodosiens · Père de Théodose Ier) `4a853f98`
 - [ ] **Conrad II d'Italie** (sans année ; Saliens · Roi d'Italie) `dba4d024`
@@ -2179,8 +2395,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Constantia (épouse de Gratien)** (sans année ; Constantiniens · Fille de Constance II) `70131c76`
 - [ ] **Contessina de' Bardi** (sans année ; Bardi · Épouse de Cosimo l'Ancien) `2eeccb07`
 - [ ] **Couronne unifiée Maison Stuart Angleterre** (sans année) `f62580a1`
-- [ ] **Cuitlahuac** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1520)) `84018d73`
-- [ ] **Cunedda** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 450-460)) `8c24ea19`
 - [ ] **Cuneglasus** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `7d5cfa2f`
 - [ ] **Dame Bian (impératrice Wuxuan)** (sans année ; Bian · Épouse de Cao Cao, mère de Cao Pi) `27151f5b`
 - [ ] **Dame Ding (épouse de Cao Cao)** (sans année ; Ding · Première épouse de Cao Cao) `8bbd0b22`
@@ -2195,8 +2409,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Dame Wu (impératrice Wulie)** (sans année ; Wu · Épouse de Sun Jian) `ffdc900f`
 - [ ] **Dame Xun (fille de Xun Xu)** (sans année ; Xun · Mère de Min) `78c0bd6e`
 - [ ] **Dasharatha Maurya** (sans année ; Maurya · Empereur maurya (232-224 av. J.-C.)) `42de244f`
-- [ ] **Démétrios Ier Sôter** (sans année ; Séleucides · Roi séleucide (162-150 av. J.-C.)) `b920e777`
-- [ ] **Démétrios II Nicator** (sans année ; Séleucides · Roi séleucide (145-138 puis 129-125 av. J.-C.)) `84d8fe06`
 - [ ] **Demetrius Zvonimir** (sans année ; Trpimirović · Roi de Croatie (1075-1089)) `f29d0341`
 - [ ] **Dong Zhaoyi** (sans année ; Dong · Concubine de Ai) `489c4069`
 - [ ] **Donika Arianiti** (sans année ; Arianiti (Albanie) · Épouse de Skanderbeg) `82a33297`
@@ -2210,16 +2422,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Einion Yrth ap Cunedda** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 470-480)) `6fc4ca46`
 - [ ] **Elena Maria Catargiu** (sans année ; Catargiu (Moldavie) · Mère de Milan Ier) `ba95ff2e`
 - [ ] **Éléonore-Barbara de Thun-Hohenstein** (sans année ; Thun-Hohenstein · Princesse de Liechtenstein) `fe81575b`
-- [ ] **Éléonore-Dorothée d'Anhalt-Dessau** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `443aed46`
 - [ ] **Élisabeth d'Anhalt-Zerbst** (sans année ; Anhalt · Électrice de Brandebourg (troisième épouse de Jean-Georges)) `d13e6a4e`
-- [ ] **Élisabeth de Brandebourg (duchesse de Calenberg)** (sans année ; Hohenzollern · Duchesse de Brunswick-Calenberg-Göttingen) `41d8c65f`
 - [ ] **Élisabeth de Gniewkowo (Couïavie)** (sans année ; Piast (Couïavie-Gniewkowo) · Banesse de Bosnie) `b31007bb`
 - [ ] **Élisabeth de Saxe (duchesse de Gênes)** (sans année ; Wettin · Duchesse de Gênes) `4c112e03`
 - [ ] **Élisabeth de Serbie (épouse d'Étienne Ier Kotromanić)** (sans année ; Nemanjić · Banesse de Bosnie) `83cea2ac`
 - [ ] **Élisabeth de Sicile** (sans année ; Anjou-Sicile · Reine de Hongrie) `ffbadba6`
 - [ ] **Élisabeth Douglas** (sans année ; Douglas · Duchesse en Bavière) `eac6f5a9`
 - [ ] **Élisabeth Szilágyi** (sans année ; Szilágyi (noblesse hongroise) · Épouse de Jean Hunyadi) `38a96846`
-- [ ] **Élisabeth von Gutmann** (sans année ; Gutmann (Autriche) · Princesse de Liechtenstein) `f34fc30f`
 - [ ] **Elvira Mendes** (sans année) `b685f2d9`
 - [ ] **Elvire Menéndez** (sans année) `8285324f`
 - [ ] **Erdmuthe-Marie-Thérèse de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `f437be00`
@@ -2245,35 +2454,29 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Fausta** (sans année ; Constantiniens · Épouse de Constantin Ier) `9e042b24`
 - [ ] **Faustine** (sans année ; Constantiniens · Mère de Constantia) `590306ed`
 - [ ] **Félicie de Sicile** (sans année ; Hauteville (Sicile) · Reine de Hongrie) `3e145ffa`
-- [ ] **Féodora de Saxe-Meiningen** (sans année ; Wettin (Saxe-Meiningen) · Grande-duchesse de Saxe-Weimar-Eisenach (1910-1918)) `654380a2`
 - [ ] **Ferdinand-Albert Ier de Brunswick-Bevern** (sans année ; Welf (Brunswick-Bevern) · Duc de Brunswick-Bevern) `fd805151`
 - [ ] **Filip Eriksson** (sans année ; Suède · Fils d'Éric IX) `a9b4bafe`
 - [ ] **Flavia Thermantia** (sans année ; Théodosiens · Mère de Théodose Ier) `a6b4ea7c`
 - [ ] **Flavius Dalmatius** (sans année ; Constantiniens · Fils de Constance Chlore et de Théodora) `cea79c68`
 - [ ] **Froiluba** (sans année) `efd6acf8`
-- [ ] **Frozza Orseolo** (sans année ; Orseolo (Venise) · Margravine d'Autriche) `69fcafcd`
 - [ ] **Fruela de Cantabrie** (sans année) `63852b8a`
 - [ ] **Futaji Irihime** (sans année ; Impératrice du Japon) `66feba9a`
 - [ ] **Galla** (sans année ; Théodosiens · Seconde épouse de Théodose Ier) `888ca6ab`
 - [ ] **Galla (mère de Gallus)** (sans année ; Constantiniens · Mère de Constance Gallus) `d0465998`
 - [ ] **Gaudiosa** (sans année) `b35ebc7e`
 - [ ] **Ghatotkacha** (sans année ; Gupta · Roi gupta (v. 280/290-319)) `fac4d891`
-- [ ] **Gisèle de Bourgogne (comtesse de Savoie)** (sans année ; Bourgogne · Comtesse de Savoie) `2acdce61`
-- [ ] **Gnaeus Domitius Ahenobarbus (consul 32)** (sans année ; Julio-Claudiens · Père de Néron) `5fe7da82`
 - [ ] **Gojslav** (sans année ; Trpimirović · Roi de Croatie (1000-1020)) `5edae18a`
 - [ ] **Gruffudd ap Llywelyn** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1039-1063)) `25b0f1f8`
 - [ ] **Gytha de Wessex (épouse supposée de Monomaque)** (sans année ; Godwine (Wessex) · Princesse de Wessex (mariage attesté seulement par Saxo Grammaticus)) `ff621278`
-- [ ] **Halfdan le Noir** (sans année ; Norvège · Roi de Vestfold) `f64e0ae9`
 - [ ] **Hannibalianus** (sans année ; Constantiniens · Fils de Flavius Dalmatius) `5a6d5ed9`
-- [ ] **Hanzei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 18)) `d4fbac19`
 - [ ] **Haqnazar Khan** (sans année ; Khanat kazakh · Khan kazakh (1538-1580)) `5ee9c639`
 - [ ] **Harald Grenske** (sans année ; Norvège · Roi de Vestfold) `38f667cf`
 - [ ] **Harima no Inabi no Ōiratsume** (sans année ; Impératrice du Japon) `68c7a220`
 - [ ] **Hasan ibn Buya (Rukn al-Dawla)** (sans année ; Bouyides · Émir de Ray (935-976)) `49feb3b4`
 - [ ] **Hedwige de Cieszyn** (sans année ; Piast de Cieszyn · Épouse d'Étienne Zápolya) `efdb2199`
 - [ ] **Hedwige de Holstein-Rendsbourg** (sans année) `ffa763b8`
-- [ ] **Hélène** (sans année ; Constantiniens · Mère de Constantin Ier) `df8d38be`
 - [ ] **Hélène** (sans année ; Helena · Reine de Suède, épouse d'Inge) `eeb03b59`
+- [ ] **Hélène** (sans année ; Constantiniens · Mère de Constantin Ier) `df8d38be`
 - [ ] **Hélène (épouse d'Iouri Dolgorouki)** (sans année ; Origine incertaine (byzantine ?) · Princesse, mère de Vsevolod III) `3a592ff6`
 - [ ] **Hélène (épouse de Julien)** (sans année ; Constantiniens · Fille de Constantin Ier) `a17fcaae`
 - [ ] **Hélène Branković (Marie de Serbie), reine de Bosnie** (sans année ; Branković · Reine de Bosnie) `309b9e48`
@@ -2289,7 +2492,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Homuda Mawaka** (sans année) `76800d86`
 - [ ] **Hu Ji** (sans année ; Hu (peuples du Nord) · Mère probable de Qin Er Shi) `a7890325`
 - [ ] **Iago ap Beli** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 599-616)) `0b458a42`
-- [ ] **Ibrahim de Ghazni** (sans année ; Ghaznévides · Sultan ghaznévide (1059-1099)) `71ca6eb5`
 - [ ] **Ibrahim ibn Ilyas** (sans année ; Samanides · Gouverneur samanide (856-867)) `a0a69a8d`
 - [ ] **Ibrahim Mbombo Njoya** (sans année ; Bamoun · Mfon des Bamoun (1992-2021)) `de081e73`
 - [ ] **Ida de Formbach-Ratelnberg** (sans année ; Formbach-Ratelnberg (Bavière) · Margravine d'Autriche) `5b393652`
@@ -2308,68 +2510,55 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Impératrice Xiao'ai (Fu Daijun)** (sans année ; Fu · Impératrice de Chine (épouse de Ai)) `83115d14`
 - [ ] **Impératrice Zhang (cadette)** (sans année ; Zhang (Zhang Fei) · Impératrice du Shu Han (238), sœur cadette de Jing'ai) `6fffd7ed`
 - [ ] **Impératrice Zhang (épouse de Cao Fang)** (sans année ; Zhang · Impératrice de Wei, déposée en 254) `ddf4c132`
-- [ ] **Inconnue** (sans année) `fdef35ca`
-- [ ] **Inconnue** (sans année) `ae902d56`
-- [ ] **Inconnue** (sans année) `9cd1be84`
-- [ ] **Inconnue** (sans année) `e803653d`
-- [ ] **Inconnue** (sans année) `4a54452b`
-- [ ] **Inconnue** (sans année) `7f15ddfd`
-- [ ] **Inconnue** (sans année) `82382a3b`
-- [ ] **Inconnue** (sans année) `00152c56`
-- [ ] **Inconnue** (sans année) `3cecbae7`
-- [ ] **Inconnue** (sans année) `f7b600b6`
-- [ ] **Inconnue** (sans année) `c8c1617c`
 - [ ] **Inconnue** (sans année) `14a53378`
-- [ ] **Inconnue** (sans année) `c73bef6d`
+- [ ] **Inconnue** (sans année) `4a54452b`
+- [ ] **Inconnue** (sans année) `c8c1617c`
 - [ ] **Inconnue** (sans année) `b746265f`
 - [ ] **Inconnue** (sans année) `39796b35`
+- [ ] **Inconnue** (sans année) `f7b600b6`
+- [ ] **Inconnue** (sans année) `fdef35ca`
+- [ ] **Inconnue** (sans année) `c73bef6d`
+- [ ] **Inconnue** (sans année) `9cd1be84`
+- [ ] **Inconnue** (sans année) `00152c56`
+- [ ] **Inconnue** (sans année) `3cecbae7`
+- [ ] **Inconnue** (sans année) `82382a3b`
+- [ ] **Inconnue** (sans année) `7f15ddfd`
+- [ ] **Inconnue** (sans année) `e803653d`
+- [ ] **Inconnue** (sans année) `ae902d56`
 - [ ] **Ingamoder** (sans année ; Ingamoder · Reine de Suède) `bbee0ea9`
 - [ ] **Ingeborg de Danemark (fille d'Éric IV)** (sans année ; Estridsen · Reine de Norvège) `3c9c9a65`
 - [ ] **Ingegärd Sverkersdotter** (sans année ; Suède · Fille de Sverker Ier) `ef8ad0a4`
 - [ ] **Ingrid Ragnvaldsdatter** (sans année ; Ragnvald · Reine de Norvège) `b173c685`
 - [ ] **Ingrid Ylva** (sans année ; Ylva · Mère de Birger Jarl) `d2f512a5`
-- [ ] **Ingyō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 19)) `9646ccee`
 - [ ] **Ioki Iribiko** (sans année) `0851ec42`
 - [ ] **Irène Comnène Doukas** (sans année ; Doukas (Épire) · Tsarine de Bulgarie) `8efec647`
 - [ ] **Irène Lécapène (Maria)** (sans année ; Lécapène (Byzance) · Tsarine de Bulgarie) `7a6f0c3c`
-- [ ] **Isabelle de Bourbon** (sans année ; Valois-Bourgogne · Seconde épouse de Charles le Téméraire, mère de Marie) `a68e4485`
 - [ ] **Isabelle de Lusignan (fille d'Hugues Ier)** (sans année ; Lusignan · Princesse d'Antioche) `18ed6f82`
-- [ ] **Isabelle de Portugal** (sans année ; Valois-Bourgogne · Mère de Charles le Téméraire) `666d47aa`
 - [ ] **Ismail de Ghazni** (sans année ; Ghaznévides · Émir ghaznévide (997-998)) `26b2e575`
 - [ ] **Ismail Muntasir** (sans année ; Samanides · Dernier émir samanide (1000-1005)) `be711d97`
-- [ ] **Itzcoatl** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1427-1440)) `237f60e7`
 - [ ] **Ivan Stéphane** (sans année ; Chichman · Tsar de Bulgarie (1330-1331)) `954e6f16`
 - [ ] **Izz al-Din Masud I** (sans année ; Zengides · Émir de Mossoul (1180-1193)) `51c6317b`
 - [ ] **Izz al-Din Masud II** (sans année ; Zengides · Émir de Mossoul (1211-1218)) `d3549e0a`
 - [ ] **Jalal al-Din Mahmud** (sans année ; Zengides · Co-souverain de Sinjar (1219-1220)) `36da28c2`
 - [ ] **Janibek Khan** (sans année ; Khanat kazakh · Khan kazakh (1473-1480)) `2266c751`
 - [ ] **Jean (fils de Théodose Ier)** (sans année ; Théodosiens · Fils de Théodose Ier et de Galla) `74bbdda8`
-- [ ] **Jean II de France** (sans année ; Valois-Bourgogne · Roi de France, duc de Bourgogne (1361-1363)) `797bd2c4`
 - [ ] **Jean sans Peur** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1404-1419)) `4a30e038`
 - [ ] **Jeanne de Croÿ** (sans année ; Croÿ · Comtesse palatine de Deux-Ponts) `8b27a39c`
 - [ ] **Jeanne-Béatrice de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `ac6100fd`
 - [ ] **Jelena Jakšić** (sans année ; Jakšić (Serbie-Hongrie) · Despotesse titulaire de Serbie) `38e2bef4`
 - [ ] **Jelena Jovanović (épouse de Karađorđe)** (sans année ; Jovanović (Serbie) · Épouse de Karađorđe) `74748684`
-- [ ] **Jelena Šubić** (sans année ; Šubić de Bribir (Croatie) · Mère de Tvrtko Ier) `7da602bb`
 - [ ] **Jerina Branković (épouse de Gjon II Kastrioti)** (sans année ; Branković · Princesse, duchesse de Galatina) `7b3fff6d`
-- [ ] **Ji Dan (duc de Zhou)** (sans année ; Zhou (Ji) · Régent sous le roi Cheng) `fe38c392`
 - [ ] **Jimena des Asturies** (sans année) `581b5707`
 - [ ] **Johan Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `7af5ac6f`
-- [ ] **Josépha de Fürstenberg-Weitra** (sans année ; Fürstenberg-Weitra · Princesse de Liechtenstein) `75956b3e`
 - [ ] **Judith von Kärnten** (sans année) `d767b55e`
 - [ ] **Jules César** (sans année ; Julio-Claudiens · Père adoptif d'Auguste) `bc39726d`
 - [ ] **Julia Domna** (sans année ; Sévères · Épouse de Septime Sévère) `b72b1a81`
-- [ ] **Julia Flavia** (sans année ; Flaviens · Fille de Titus (peut-être)) `1780f750`
 - [ ] **Julia l'Aînée** (sans année ; Julio-Claudiens · Fille d'Auguste) `2977dead`
 - [ ] **Julia la Jeune** (sans année ; Julio-Claudiens · Fille d'Agrippa et de Julia l'Aînée) `24adb1b3`
-- [ ] **Julia Maesa** (sans année ; Sévères · Sœur de Julia Domna) `ebe11dea`
-- [ ] **Julia Mamaea** (sans année ; Sévères · Fille de Maesa, mère de Sévère Alexandre) `73f19b1f`
-- [ ] **Julia Soaemias** (sans année ; Sévères · Fille de Maesa, mère d'Élagabal) `c091ec22`
 - [ ] **Julius Constantius** (sans année ; Constantiniens · Père de Gallus et de Julien) `2a13b036`
 - [ ] **Justine** (sans année ; Théodosiens · Mère de Galla) `bd1d04a2`
 - [ ] **Kamuyaimimi** (sans année) `fbf2a896`
 - [ ] **Kasym Khan** (sans année ; Khanat kazakh · Khan kazakh (1511-1518)) `42e65548`
-- [ ] **Kenzō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 23)) `04fb43b3`
 - [ ] **Kerei Khan** (sans année ; Khanat kazakh · Khan kazakh (1456-1473)) `b56b09a9`
 - [ ] **Khalifa ben Salman** (sans année ; Al Khalifa · Co-régent de Bahreïn (1825-1834)) `d4026e55`
 - [ ] **Khalil Mirza** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (quelques mois en 1478)) `c719402d`
@@ -2381,7 +2570,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Kumaragupta Ier** (sans année ; Gupta · Empereur gupta (415-455)) `aca8c433`
 - [ ] **Kusi Oboadum** (sans année ; Asantehene · Asantehene (1750-1764)) `bbea3b88`
 - [ ] **Kuwashi-hime** (sans année ; Impératrice du Japon) `abd0c9e1`
-- [ ] **Léopoldine de Sternberg** (sans année ; Sternberg · Princesse de Liechtenstein) `8bfcd898`
 - [ ] **Letsie I** (sans année ; Rois du Lesotho · Chef suprême des Basotho (1870-1891)) `84e5ba22`
 - [ ] **Liang Lanbi** (sans année ; Liang · Impératrice de Chine (épouse de Huai)) `55586810`
 - [ ] **Licinia Eudoxia** (sans année ; Théodosiens · Épouse de Valentinien III) `bd928960`
@@ -2402,14 +2590,11 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Liu Yi (marquis de Liwu)** (sans année ; Han (Liu) · Père de Huan, fils de Liu Kai) `58bb15f2`
 - [ ] **Liu Yong (prince de Ganling)** (sans année ; Liu (Shu Han) · Fils de Liu Bei) `3d2cbe62`
 - [ ] **Liu Zan** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `78c2e655`
-- [ ] **Livie** (sans année ; Julio-Claudiens · Mère de Tibère et de Drusus) `a0123866`
-- [ ] **Llywelyn ab Iorwerth** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1195-1240)) `f86d2316`
 - [ ] **Louis de Portugal** (sans année) `a35a8ce8`
 - [ ] **Louise d'Aumont (duchesse de Mazarin)** (sans année ; d'Aumont · Princesse de Monaco, duchesse d'Aumont et de Mazarin) `ebd0612b`
 - [ ] **Lü Wen (Lü Gong)** (sans année ; Lü · Père de l'impératrice Lü, roi Xuan de Lü à titre posthume) `9e700097`
 - [ ] **Luitgarde de Holstein-Itzehoe** (sans année) `d2c209b6`
 - [ ] **Maddalena Visconti** (sans année ; Visconti · Duchesse de Bavière-Landshut) `f3c9aa1a`
-- [ ] **Madeleine de Juliers-Clèves-Berg** (sans année ; Clèves-Juliers · Comtesse palatine de Deux-Ponts) `f616c94e`
 - [ ] **Madeleine-Augusta d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Gotha-Altenbourg) `93b3bb1c`
 - [ ] **Maelgwn ab Owain Gwynedd** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1170-1173)) `bc2d8f61`
 - [ ] **Magnus Minniskiöld** (sans année ; Folkung · Noble de Bjälbo) `4ff2c159`
@@ -2420,14 +2605,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mahyu** (sans année ; Mérinides · Père d'Abd al-Haqq Ier) `d44238b5`
 - [ ] **Malouscha** (sans année ; Origine modeste · Intendante, mère de Vladimir Ier) `2a102c05`
 - [ ] **Mansour Chéhab** (sans année ; Chéhab · Émir du Mont-Liban (démission en 1770)) `45fb0f3f`
-- [ ] **Mansur I (Abu Salih)** (sans année ; Samanides · Émir samanide (961-976)) `290c83b2`
-- [ ] **Mansur II** (sans année ; Samanides · Émir samanide (997-999)) `346b40ee`
 - [ ] **Mara Lazarević** (sans année ; Lazarević · Princesse, épouse de Vuk Branković) `e7f6ab6e`
-- [ ] **Margrete Skulesdatter** (sans année ; Skule · Reine de Norvège) `8f864222`
 - [ ] **Marguerite d'Autriche (duchesse de Bavière-Landshut)** (sans année ; Habsbourg · Duchesse de Bavière-Landshut) `770d3a38`
-- [ ] **Marguerite de Bar** (sans année ; Bar · Comtesse de Luxembourg) `fcb9f3c1`
-- [ ] **Marguerite de Bavière** (sans année ; Valois-Bourgogne · Épouse de Jean sans Peur (m. 1385)) `afbdc73f`
-- [ ] **Marguerite de Genève** (sans année ; Genève · Comtesse de Savoie) `b4feb0b9`
 - [ ] **Marguerite de Suède** (sans année ; Suède · Reine de Norvège) `27db1dc0`
 - [ ] **Marguerite Eriksdotter** (sans année ; Suède · Fille d'Éric IX, épouse de Sverre) `f46bd387`
 - [ ] **Marguerite Fredkulla** (sans année ; Stenkil · Reine de Norvège (fille du roi suédois Inge)) `67b19a17`
@@ -2437,13 +2616,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Maria (épouse de Boris Ier)** (sans année ; Origine inconnue · Princesse de Bulgarie) `51083024`
 - [ ] **Maria Gleboevna de Biélozersk** (sans année ; Rurikides de Biélozersk · Princesse de Moscou) `3abe6f9f`
 - [ ] **Maria Iaroslavna de Borovsk** (sans année ; Rurikides de Borovsk-Serpoukhov · Grande-princesse de Moscou) `a28cbb18`
-- [ ] **Maria Nagaïa** (sans année ; Nagoï (boyards) · Tsarine, mère de Dimitri d'Ouglitch) `669aac19`
 - [ ] **Maria Oltea** (sans année ; Origine inconnue · Mère d'Étienne le Grand) `8867d4ac`
 - [ ] **Maria Sursuvoul (épouse de Siméon Ier)** (sans année ; Sursuvoul (noblesse bulgare) · Tsarine de Bulgarie) `70f78979`
 - [ ] **Marie de Bourgogne** (sans année ; Valois-Bourgogne · Duchesse de Bourgogne (1477-1482)) `cab4c411`
-- [ ] **Marie de Brabant (comtesse de Savoie)** (sans année ; Brabant · Comtesse de Savoie) `3166e4d4`
 - [ ] **Marie de Mecklembourg-Schwerin** (sans année ; Mecklembourg-Schwerin · Duchesse de Poméranie) `41194e80`
-- [ ] **Marie de Saxe-Altenbourg** (sans année ; Wettin (Saxe-Altenbourg) · Reine de Hanovre) `804c9b10`
 - [ ] **Marie Paléologue (épouse de Dečanski)** (sans année ; Paléologue (Byzance) · Reine de Serbie) `4e1eb367`
 - [ ] **Marie-Anne d'Oettingen-Spielberg** (sans année ; Oettingen-Spielberg · Princesse de Liechtenstein) `8651c9bb`
 - [ ] **Marie-Henriette de La Tour d'Auvergne** (sans année ; La Tour d'Auvergne · Comtesse palatine de Sulzbach) `077b4bf1`
@@ -2454,22 +2630,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Masud II** (sans année ; Ghaznévides · Sultan ghaznévide (1048)) `f0ec7fd0`
 - [ ] **Masud Mirza** (sans année ; Timourides · Souverain de Hissar (1495-1500)) `1a5f538d`
 - [ ] **Mathilde de Nassau** (sans année) `28ebec86`
-- [ ] **Mathilde de Savoie (électrice palatine)** (sans année ; Savoie · Électrice palatine, seconde épouse de Louis III) `7a05e6b2`
 - [ ] **Mawdud** (sans année ; Ghaznévides · Sultan ghaznévide (1041-1048)) `a95e7f3a`
 - [ ] **Maximilien Ier d'Autriche** (sans année ; Valois-Bourgogne · Époux de Marie (m. 1477)) `4929dab1`
 - [ ] **Mbandzeni** (sans année ; Rois d'Eswatini · Roi d'Eswatini (1875-1889)) `c493e418`
 - [ ] **Mechtilde de Holstein** (sans année ; Holstein · Seconde épouse de Birger Jarl) `e441adc9`
-- [ ] **Messaline** (sans année ; Julio-Claudiens · Épouse de Claude) `f48360b3`
 - [ ] **Michel (fils de Taksony)** (sans année ; Árpád · Prince, père de Vazul) `3bf23b47`
 - [ ] **Michel Krešimir II** (sans année ; Trpimirović · Roi de Croatie (949-969)) `1f3eb346`
 - [ ] **Michel VI Stratiotikos** (sans année ; Macédonienne · Empereur byzantin) `dfbf5c5a`
 - [ ] **Mikail** (sans année ; Seldjoukides · Père de Chaghri Beg) `bd25c5f4`
 - [ ] **Mimaki-hime** (sans année ; Impératrice du Japon) `0bd61aec`
-- [ ] **Mingyi Nyo** (sans année ; Toungoo · Roi de Toungoo (1485-1530)) `887f4cee`
 - [ ] **Miroslav** (sans année ; Trpimirović · Roi de Croatie (945-949)) `f2da9349`
 - [ ] **Miyazu-hime** (sans année) `897cdcdf`
 - [ ] **Moctezuma I** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1440-1468)) `b2759182`
-- [ ] **Moctezuma II** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1502-1520)) `27608745`
 - [ ] **Mstislav Danilovitch** (sans année ; Riourikides (Galicie-Volhynie) · Prince de Loutsk puis de Volhynie (1289-après 1300)) `9833de5c`
 - [ ] **Muayyad al-Dawla** (sans année ; Bouyides · Émir de Ray puis Hamadan (976-983)) `be3bfa22`
 - [ ] **Muhammad (Jalal ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1030 et 1041)) `d62ad4d5`
@@ -2481,7 +2653,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Muhammad III** (sans année ; Nasrides · Émir de Grenade (1302-1309)) `1f0f923c`
 - [ ] **Muhammad VI** (sans année ; Nasrides · Émir de Grenade (1360-1362)) `7f5ec1f9`
 - [ ] **Muhammad XI (Boabdil)** (sans année ; Nasrides · Émir de Grenade (1487-1492)) `3636a294`
-- [ ] **Muhammad XII (al-Zaghal)** (sans année ; Nasrides · Émir de Grenade) `685a937d`
 - [ ] **Muizz al-Din Mahmud** (sans année ; Zengides · Émir de Djézireh (1208-1241)) `93d8321c`
 - [ ] **Muizz al-Din Sanjar Shah** (sans année ; Zengides · Émir de Djézireh (1180-1208)) `698a1c86`
 - [ ] **Muncimir** (sans année ; Trpimirović · Duc de Croatie (892-910)) `3f6e82d1`
@@ -2491,13 +2662,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Nara Bhupal Shah** (sans année ; Shah · Roi de Gorkha, père de Prithvi Narayan Shah) `c2aa78ba`
 - [ ] **Narasimhagupta Baladitya** (sans année ; Gupta · Empereur gupta (495-530)) `56c6ef80`
 - [ ] **Nasr** (sans année ; Nasrides · Émir de Grenade (1309-1314)) `991660fa`
-- [ ] **Nasr II** (sans année ; Samanides · Émir samanide (914-943)) `8bd739ed`
-- [ ] **Natalija Konstantinović** (sans année ; Konstantinović (Serbie) · Princesse du Monténégro) `f0b7c909`
-- [ ] **Nerva** (sans année ; Nerva-Antonins · Empereur romain (96-98)) `f1713bbb`
-- [ ] **Ninken** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 24)) `fef58161`
-- [ ] **Nintoku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 16)) `eba37784`
 - [ ] **Nsangou** (sans année ; Bamoun · Mfon des Bamoun (1865-1884)) `58d4a286`
-- [ ] **Nuh I** (sans année ; Samanides · Émir samanide (943-954)) `60654d74`
 - [ ] **Nuh ibn Asad** (sans année ; Samanides · Gouverneur samanide de Samarcande (819-841/2)) `6b94e1d6`
 - [ ] **Nuh II** (sans année ; Samanides · Émir samanide (976-997)) `203d6196`
 - [ ] **Nuña** (sans année) `b6921179`
@@ -2521,10 +2686,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Pausanias** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `7285afdb`
 - [ ] **Perdiccas Ier** (sans année ; Argéades · Roi de Macédoine (v. 650 av. J.-C.)) `2149a41e`
 - [ ] **Perdiccas II** (sans année ; Argéades · Roi de Macédoine (454-413 av. J.-C.)) `f0180d2b`
-- [ ] **Perdiccas III** (sans année ; Argéades · Roi de Macédoine (365-360/59 av. J.-C.)) `5b8d91d9`
 - [ ] **Philippe Ier** (sans année ; Argéades · Roi de Macédoine (v. 593 av. J.-C.)) `288f37b4`
-- [ ] **Philippe le Bon** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1419-1467)) `e7557023`
-- [ ] **Philippe le Hardi** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1363-1404)) `3fa88d2c`
 - [ ] **Philippe VI de France** (sans année ; Valois-Bourgogne · Roi de France, père de Jean II) `b748a0ed`
 - [ ] **Piccarda Bueri** (sans année ; Bueri · Épouse de Giovanni di Bicci) `94fd6cfc`
 - [ ] **Pierre Krešimir IV** (sans année ; Trpimirović · Roi de Croatie (1058-1074)) `5a43add2`
@@ -2548,7 +2710,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Richeza de Berg** (sans année ; Berg · Duchesse de Bohême) `7741013e`
 - [ ] **Richeza Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `378b20b0`
 - [ ] **Richeza Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `49d4ddb2`
-- [ ] **Richū** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 17)) `0af4b732`
 - [ ] **Rixa de Werle** (sans année ; Werle · Duchesse de Brunswick-Lunebourg) `fd016073`
 - [ ] **Rogneda de Polotsk** (sans année ; Polotsk (Biélorussie) · Princesse de Polotsk, épouse de Vladimir Ier) `eed8ee4f`
 - [ ] **Roi Ai de Zhou (Ji Quji)** (sans année ; Zhou (Ji) · Roi des Zhou (-441, moins d'un an)) `bd110456`
@@ -2590,25 +2751,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Roi Zhending de Zhou (Ji Jie)** (sans année ; Zhou (Ji) · Roi des Zhou (-468 à -442)) `b257896e`
 - [ ] **Roi Zhuang de Zhou (Ji Tuo)** (sans année ; Zhou (Ji) · Roi des Zhou (-696 à -682)) `7bf76e89`
 - [ ] **Rustam** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1493-1497 ou 1478-1490 selon les passages)) `eb970fd0`
-- [ ] **Sabuktigin** (sans année ; Ghaznévides · Fondateur de la dynastie ghaznévide (977-997)) `75b2e468`
-- [ ] **Sadije Toptani** (sans année ; Toptani (Albanie) · Mère de Zog Ier) `41dab037`
 - [ ] **Saho-hime** (sans année ; Impératrice du Japon) `862fdbbf`
 - [ ] **Saint Einion ap Owain** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `5f1c6124`
 - [ ] **Salman ben Ahmad** (sans année ; Al Khalifa · Co-régent de Bahreïn (1795-1825)) `033fcc13`
-- [ ] **Samprati** (sans année ; Maurya · Empereur maurya (224-215 av. J.-C.)) `243e12da`
 - [ ] **Samudragupta** (sans année ; Gupta · Empereur gupta (335-375)) `856539c2`
-- [ ] **Sarah-Théodora** (sans année ; Origine juive convertie · Tsarine de Bulgarie) `2989a941`
-- [ ] **Sarolt** (sans année ; Gyula (Transylvanie) · Grande-princesse) `6f721d86`
 - [ ] **Sayf al-Din Ghazi I** (sans année ; Zengides · Émir de Mossoul (1146-1149)) `b0d9f2f2`
 - [ ] **Sayf al-Din Muhammad** (sans année ; Ghurides · Souverain ghouride (1161-1163)) `a4ea176c`
 - [ ] **Sayf al-Din Suri** (sans année ; Ghurides · Souverain ghouride (1146-1149)) `bb43357a`
-- [ ] **Seidou Njimoluh Njoya** (sans année ; Bamoun · Mfon des Bamoun (1933-1992)) `2fe75e77`
-- [ ] **Seinei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 22)) `658920f6`
-- [ ] **Séleucos Ier Nicator** (sans année ; Séleucides · Roi séleucide (305-281 av. J.-C.)) `0515333d`
 - [ ] **Séleucos II Callinicos** (sans année ; Séleucides · Roi séleucide (246-225 av. J.-C.)) `0c4fd7ca`
 - [ ] **Séleucos IV Philopator** (sans année ; Séleucides · Roi séleucide (187-175 av. J.-C.)) `374fa7a1`
 - [ ] **Senzangakhona** (sans année ; Rois zoulous · Chef zoulou, père de Shaka, Dingane et Mpande) `aab6cab5`
-- [ ] **Séthi Ier** (sans année ; Dynastie XIX · Pharaon (règne : 1290-1279 av. J.-C.)) `febefba8`
 - [ ] **Shakhbut ben Dhiyab** (sans année ; Al Nahyan · Cheikh d'Abou Dhabi (1793-1816)) `19672258`
 - [ ] **Shir-Zad** (sans année ; Ghaznévides · Sultan ghaznévide (1115-1116)) `652d0d2b`
 - [ ] **Shygai Khan** (sans année ; Khanat kazakh · Khan kazakh (1580-1582)) `4609fe4a`
@@ -2625,14 +2777,11 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sophie d'Isenbourg** (sans année ; Isenbourg · Princesse de Prusse) `de579ea8`
 - [ ] **Sophie de Brandebourg-Ansbach** (sans année ; Hohenzollern (Brandebourg-Ansbach) · Princesse héritière de Brandebourg-Bayreuth) `7417c42a`
 - [ ] **Sophie de Danemark** (sans année ; Estridsen · Reine de Suède, épouse de Valdemar) `859daf76`
-- [ ] **Sophie de Lituanie (fille de Vytautas)** (sans année ; Gediminides (Lituanie) · Grande-princesse de Moscou) `ba967f1a`
 - [ ] **Sophie Lascaris (épouse de Frédéric II)** (sans année ; Lascaris (Nicée) · Duchesse d'Autriche) `bef39755`
 - [ ] **Sophie-Auguste d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `ad318328`
 - [ ] **Sri Gupta** (sans année ; Gupta · Fondateur de la dynastie (fin IIIe s.)) `8fbdfc87`
 - [ ] **Stanko Petrović-Njegoš** (sans année ; Petrović-Njegoš · Père de Mirko et de Danilo Ier) `6080420a`
-- [ ] **Stefan Radoslav** (sans année ; Nemanjić · Roi de Serbie (1228-1233)) `24dacdc4`
 - [ ] **Stefan Vladislav Ier** (sans année ; Nemanjić · Roi de Serbie (1233-1243)) `ddaea688`
-- [ ] **Stefan Vladislav II** (sans année ; Nemanjić · Roi de Syrmie (1316-1325)) `d328203e`
 - [ ] **Suite dans l'unification** (sans année) `40bfd979`
 - [ ] **Sun Kuang** (sans année ; Sun (Wu) · Frère cadet de Sun Quan) `502cb618`
 - [ ] **Sun Lü (marquis de Jianchang)** (sans année ; Sun (Wu) · Fils de Sun Quan) `b2315fc2`
@@ -2649,29 +2798,21 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Teresa Ansúrez** (sans année) `58832694`
 - [ ] **Thado Minsaw** (sans année ; Konbaung · Prince, fils de Bodawpaya) `6df6a56f`
 - [ ] **Théodora** (sans année ; Constantiniens · Épouse de Constance Chlore) `a1216a8e`
-- [ ] **Théodora Ange** (sans année ; Ange (Byzance) · Duchesse d'Autriche) `9a7d79b7`
 - [ ] **Théodora de Valachie (Théophane)** (sans année ; Basarab · Tsarine de Bulgarie (répudiée vers 1349)) `ddc60b67`
 - [ ] **Théodora Smilets** (sans année ; Smilets (Bulgarie) · Reine de Serbie) `ff861da7`
 - [ ] **Théodose II** (sans année ; Théodosiens · Empereur romain d'Orient (408-450)) `8cfe4868`
 - [ ] **Théodosie Mstislavna (Rostislava)** (sans année ; Rurikides de Smolensk · Grande-princesse de Vladimir) `732699bc`
-- [ ] **Thoutmôsis III** (sans année ; Dynastie XVIII · Pharaon (règne : 1479-1425 av. J.-C.)) `9073a14a`
 - [ ] **Tiberius Claudius Nero (préteur)** (sans année ; Julio-Claudiens · Père de Tibère et de Drusus) `2ffff5e4`
 - [ ] **Titus Flavius Petro** (sans année ; Flaviens · Père de Titus Flavius Sabinus Ier) `98963d13`
 - [ ] **Titus Flavius Sabinus Ier** (sans année ; Flaviens · Père de Vespasien et de Sabinus II) `0bd79307`
-- [ ] **Tizoc** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1481-1486)) `3637516f`
-- [ ] **Tolui** (sans année ; Ilkhans · Père de Houlagou) `f11886d1`
-- [ ] **Tomasina Morosini** (sans année ; Morosini (Venise) · Duchesse de Slavonie) `bbf1df8c`
 - [ ] **Tomislav** (sans année ; Trpimirović · Premier roi de Croatie (925-928)) `c0b0d36a`
 - [ ] **Tove des Abodrites** (sans année ; Maison de Vizlav · Reine du Danemark) `a5893753`
 - [ ] **Toyosukiirihime** (sans année ; Princesse) `d027be99`
-- [ ] **Trajan** (sans année ; Nerva-Antonins · Empereur romain (98-117)) `798d544b`
 - [ ] **Trpimir Ier** (sans année ; Trpimirović · Duc de Croatie, fondateur de la dynastie (c. 845-864)) `b059c6e2`
-- [ ] **Trpimir II** (sans année ; Trpimirović · Roi de Croatie (928-935)) `ca51aa82`
 - [ ] **Ture Karlsson** (sans année ; Bonde · Enfant de Charles VIII) `18519abd`
 - [ ] **Ughurlu Muhammad** (sans année ; Aq Qoyunlu · Fils aîné d'Uzun Hasan) `9cd1a566`
 - [ ] **Ulugh Mirza** (sans année ; Timourides · Souverain de Kaboul (1469-1502)) `fb048239`
 - [ ] **Ulvhild Håkansdotter** (sans année ; Håkan · Reine de Suède) `c15902b9`
-- [ ] **Umar Shaikh Mirza II** (sans année ; Timourides · Souverain de Fergana (1469-1494)) `f77df0f3`
 - [ ] **Unification de la Couronne de Castille** (sans année) `c0c1ce45`
 - [ ] **Urraca** (sans année) `0e7e2ec3`
 - [ ] **Uthman Ier** (sans année ; Mérinides · Émir mérinide (1217-1240)) `8521cca9`
@@ -2680,7 +2821,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Uzenda Nunilona** (sans année) `51186fe6`
 - [ ] **Vajra** (sans année ; Gupta · Fils de Narasimhagupta) `1e2dc86e`
 - [ ] **Valentinien Ier** (sans année ; Théodosiens · Père de Galla) `340c07a2`
-- [ ] **Vazul** (sans année ; Árpád · Prince, ancêtre des Árpád postérieurs) `34c736b5`
 - [ ] **Violante Gomes** (sans année) `1a2cd499`
 - [ ] **Violet Emily Wegner** (sans année ; Wegner (Royaume-Uni) · Princesse du Monténégro) `3e62e049`
 - [ ] **Vladimir** (sans année ; Krum · Knèze de Bulgarie (889-893)) `8b2ab3fc`
@@ -2698,9 +2838,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Yaqub** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1478-1490)) `8cbf81bf`
 - [ ] **Yaqub ibn Ahmad** (sans année ; Samanides · Fils d'Ahmad ibn Asad) `878a1cc7`
 - [ ] **Yasakairi-hime** (sans année ; Impératrice du Japon) `84f0d93e`
-- [ ] **Yolande de Montferrat** (sans année ; Montferrat · Comtesse de Savoie) `b192b919`
 - [ ] **Yosotarashi-hime** (sans année ; Impératrice du Japon) `0bdaac32`
-- [ ] **Yūryaku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 21)) `8c755fd3`
 - [ ] **Zhang Chunhua (impératrice Xuanmu)** (sans année ; Zhang · Épouse de Sima Yi) `a17b890e`
 - [ ] **Zhao Chengjiao** (sans année ; Qin (Ying) · Demi-frère de Qin Shi Huang (infobox)) `ec18b519`
 - [ ] **Zuo Xiao'e** (sans année ; Zuo · Mère de An) `5413286b`
@@ -2709,38 +2847,26 @@ Dernière régénération : voir `git log` de ce fichier.
 ## B2. Sans photo — pas encore cherchée en profondeur
 
 - [ ] **Abdallah ibn Abbas** (619–687 ; Abbassides · Compagnon du prophète, ancêtre des Abbassides) `c7986fa9`
-- [ ] **Abdallah II de Jordanie** (1962–? ; Hachémites · Roi de Jordanie (depuis 1999)) `f9f39d38`
 - [ ] **Abdulaziz ibn Mohammed** (1720–1803 ; Al Saoud · Imam du premier État saoudien (1765-1803)) `76863e99`
 - [ ] **Abdulaziz ibn Saoud (Ibn Saoud)** (1876–1953 ; Al Saoud · Fondateur et premier roi d'Arabie saoudite (1932-1953)) `0ec63e72`
 - [ ] **Abdullah ben Jassim** (1880–1957 ; Al Thani · Cheikh du Qatar (1913-1949)) `1d1ad90d`
 - [ ] **Abdullah II** (1814–1892 ; Al Sabah · Cheikh du Koweït (1866-1892)) `d27915dd`
-- [ ] **Abdülmecid Ier** (1823–1861 ; Ottomans · Sultan) `fd96c722`
-- [ ] **Abdülmecid II** (1868–1944 ; Ottomans · Dernier calife) `c5a69aab`
 - [ ] **Abou Soufyane ibn Harb** (560–653 ; Omeyyades · Chef de La Mecque, père de Muawiya Ier) `a1431b8d`
 - [ ] **Abu'l Hasan** (?–1485 ; Nasrides · Émir de Grenade) `30326743`
 - [ ] **Ada de Warenne** (1120–1178 ; Warenne · Comtesse de Huntingdon, mère de Malcolm IV et de Guillaume) `9b48a946`
-- [ ] **Adélaïde del Vasto** (1075–1118 ; Aleramici · Comtesse de Sicile, reine de Jérusalem) `faf8d9f2`
 - [ ] **Adolphe « l'Idiot » I** (1300–1327 ; Wittelsbach (branche du Palatinat) · Comte palatin du Rhin) `2b7e17a7`
 - [ ] **Ælfgifu d'York** (?–1002) `627262cf`
 - [ ] **Ælfgifu de Northampton** (?–1036 ; Régente de Norvège) `671dac42`
 - [ ] **Ælfgifu de Shaftesbury** (?–944 ; Femme du roi d'Angleterre) `6461fc0c`
 - [ ] **Agathe** (1030–1070) `2d42f36b`
-- [ ] **Agnès d'Autriche (reine de Hongrie)** (1154–1182 ; Babenberg · Reine de Hongrie) `b77b3cfa`
 - [ ] **Agnès de Brunswick-Lunebourg** (?–1432 ; Brunswick-Lunebourg · Reine de Suède) `c461da12`
-- [ ] **Agnès de Hohenstaufen** (1176–1204 ; Comptesse palatin du Rhin) `d114d8de`
 - [ ] **Agnès de Hohenstaufen (1179-1184)** (1179–1184 ; Hohenstaufen) `891e9923`
 - [ ] **Ahmad ben Muhammad (al-Fateh)** (?–1795 ; Al Khalifa · Premier hakim de Bahreïn (1783-1795)) `62d7794c`
 - [ ] **Ahmad ben Said** (1694–1783 ; Al Said · Fondateur de la dynastie, imam puis sultan (1749-1783)) `49a4c64f`
 - [ ] **Ahmad Ier** (1806–1855 ; Husseinites · Bey de Tunis (1837-1855)) `2ec57b64`
-- [ ] **Ahmad II** (1862–1942 ; Husseinites · Bey de Tunis (1929-1942)) `66e4d1f9`
 - [ ] **Ahmad Tegüder** (1233–1284 ; Ilkhans · Ilkhan (1282-1284)) `0b3281d5`
-- [ ] **Ahmed II** (1643–1695 ; Ottomans · Sultan) `2cb15bf5`
-- [ ] **Ahmed III** (1673–1736 ; Ottomans · Sultan) `2f877346`
 - [ ] **Ai de Jin (Sima Pi)** (341–365 ; Sima (Jin) · Empereur de Chine (361 à 365)) `c6f897b9`
 - [ ] **Al-Adil Ier** (1145–1218 ; Ayyoubides · Sultan d'Égypte (1200-1218), frère de Saladin) `9b41e15d`
-- [ ] **Al-Hakim bi-Amr Allah** (985–1021 ; Fatimides · Calife fatimide (996-1021)) `b6364da9`
-- [ ] **Al-Kamil** (1177–1238 ; Ayyoubides · Sultan d'Égypte (1218-1238)) `dbe42d24`
-- [ ] **Al-Mamoun** (786–833 ; Abbassides · Calife abbasside (813-833)) `3fcb50fe`
 - [ ] **Al-Mansour** (714–775 ; Abbassides · Calife abbasside (754-775), fondateur de Bagdad) `fc49cc3e`
 - [ ] **Al-Mansur Umar I** (?–1249 ; Rasoulides · Premier sultan rasoulide du Yémen (1229-1249)) `5a82856f`
 - [ ] **Al-Moustansir Billah** (1029–1094 ; Fatimides · Calife fatimide (1036-1094)) `84b6db81`
@@ -2748,27 +2874,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Al-Moutawakkil** (822–861 ; Abbassides · Calife abbasside (847-861)) `6b88bac5`
 - [ ] **Al-Muzaffar Yusuf I** (?–1295 ; Rasoulides · Sultan rasoulide (1249-1295)) `fdafb7a7`
 - [ ] **Al-Walid Ier** (674–715 ; Omeyyades · Calife omeyyade (705-715)) `042a56c9`
-- [ ] **Al-Wathiq** (812–847 ; Abbassides · Calife abbasside (842-847)) `222a3cc7`
 - [ ] **Alain Ier d'Albret** (1440–1522 ; Albret (Navarre) · Sire d'Albret, père de Jean III) `9a644975`
 - [ ] **Alam Shah** (?–1478 ; Sultanat de Delhi · Sultan de Delhi (1445-1451)) `0c26d07f`
 - [ ] **Albert I** (1339–1383 ; Welf · Duc de Brunswick-Lunebourg) `82ca0815`
 - [ ] **Albert II le Gros** (1268–1318 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `c39739d9`
-- [ ] **Albert V de Mecklembourg** (?–1423 ; Mecklembourg · Duc de Mecklembourg) `da8eda4f`
-- [ ] **Aldona de Lituanie** (1309–1339 ; Gediminides (Lituanie) · Reine de Pologne) `dc0ad3f1`
 - [ ] **Alexandra la Jeune** (?–-28 ; Hasmonéens et Hérodiens · Fille d'Hyrcan II, mère de Mariamne) `349159e8`
-- [ ] **Alexandra Salomé** (-141–-67 ; Hasmonéens et Hérodiens · Reine de Judée (-76 à -67)) `436989cb`
 - [ ] **Alexandre** (870–913 ; Macédonienne · Empereur byzantin) `521b8ec7`
 - [ ] **Alexandre de Deux-Ponts** (1462–1514 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `e4cb298d`
-- [ ] **Alexandre des Pays-Bas** (1818–1848 ; Orange-Nassau · Prince d'Orange) `9423204a`
-- [ ] **Alexandre Ier** (1078–1124 ; Dunkeld · Roi d'Écosse) `92290c04`
 - [ ] **Alexandre Ier Aldea** (?–1436 ; Basarab · Voïvode de Valachie (1431-1436)) `684a5f1a`
-- [ ] **Alexandre Ier le Bon** (1375–1432 ; Mușat · Voïvode de Moldavie (1400-1432)) `aa27450e`
-- [ ] **Alexandre III** (1241–1286 ; Dunkeld · Roi d'Écosse) `940d22f6`
 - [ ] **Alexandre IV** (?–-310 ; Argéades · Roi de Macédoine (323-310 av. J.-C.)) `eb5c3906`
 - [ ] **Alexandre Jannée** (-130–-76 ; Hasmonéens et Hérodiens · Roi de Judée (-103 à -76)) `d85696be`
 - [ ] **Alexis Ier Comnène** (1056–1118 ; Comnène · Empereur byzantin) `00d742cb`
 - [ ] **Alexis Ier le Très-Doux** (1629–1676 ; Romanov · Tsar de Russie (1645-1676)) `7024001c`
-- [ ] **Algirdas** (1296–1377 ; Gediminides · Grand-duc de Lituanie) `36883efb`
 - [ ] **Ali ben Abdullah** (1895–1974 ; Al Thani · Cheikh du Qatar (1949-1960)) `df58dfbc`
 - [ ] **Ali ibn Abdallah ibn Abbas** (661–736 ; Abbassides · Ancêtre des califes abbassides) `9bf3b001`
 - [ ] **Ali Ier** (1688–1756 ; Husseinites · Bey de Tunis (1735-1756)) `dfe53496`
@@ -2786,11 +2903,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **André Ier Bogoliouvski** (1111–1174 ; Riourikides · Grand-prince de Vladimir et de Kiev (1157-1174)) `23a94b8d`
 - [ ] **André III de Gorodets** (1255–1304 ; Riourikides · Grand-prince de Vladimir (1294-1304)) `856fc689`
 - [ ] **André III le Vénitien** (1265–1301 ; Árpád · Roi de Hongrie (1290-1301), dernier Árpád) `8a956586`
-- [ ] **Andronic II Paléologue** (1259–1332 ; Paléologue · Empereur byzantin) `303f3172`
 - [ ] **Andronic IV Paléologue** (1348–1385 ; Paléologue · Empereur byzantin) `343ffe50`
 - [ ] **Anjong (Wang Uk, fils de Taejo)** (?–996 ; Goryeo (Wang) · Père de Hyeonjong, roi à titre posthume) `75fd5df1`
-- [ ] **Ânkhesenamon** (-1348–? ; Dynastie XVIII · Grande épouse royale de Toutânkhamon) `c4e8c6dc`
-- [ ] **Anne de Bohême** (1201–1265 ; Přemyslides · Duchesse de Silésie) `b91542c6`
 - [ ] **Anne de Clèves-Juliers** (1552–1632 ; Clèves-Juliers · Comtesse palatine de Neubourg) `6e01b8d0`
 - [ ] **Anne de Pologne (comtesse de Celje)** (1366–1425 ; Piast · Comtesse de Celje) `0b23ccfe`
 - [ ] **Anne de Savoie (impératrice byzantine)** (?–1359 ; Maison de Savoie · Impératrice byzantine, épouse d'Andronic III) `ce4ae1ef`
@@ -2800,40 +2914,26 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Antigone Mattathias** (?–-37 ; Hasmonéens et Hérodiens · Dernier roi hasmonéen (-40 à -37)) `f66a8fd0`
 - [ ] **Archélaos** (?–-399 ; Argéades · Roi de Macédoine (413-399 av. J.-C.)) `e767bcf8`
 - [ ] **Archie de Sussex** (2019–? ; Maison Windsor · Prince du Royaume-Uni) `06a1581f`
-- [ ] **Ardachîr Ier** (180–242 ; Sassanides · Fondateur de l'Empire sassanide (224-242)) `cb95d341`
 - [ ] **Arghun** (?–1292 ; Ilkhans · Ilkhan (1284-1291)) `317a8426`
-- [ ] **Aristobule Ier** (?–-103 ; Hasmonéens et Hérodiens · Roi de Judée (-104 à -103)) `6929441f`
-- [ ] **Aristobule II** (?–-49 ; Hasmonéens et Hérodiens · Roi de Judée (-66 à -63)) `405eb31c`
-- [ ] **Árpád** (845–907 ; Árpád · Grand-prince des Hongrois) `71c7c081`
 - [ ] **Arsène Karađorđević** (1859–1938 ; Karađorđević · Prince) `7e921a3d`
-- [ ] **Arsinoé IV** (-68–-41 ; Ptolémées · Sœur de Cléopâtre VII, reine rivale (-48 à -47)) `d7f3f108`
 - [ ] **Artavazde II d'Arménie** (?–-31 ; Dynasties d'Arménie · Roi d'Arménie (-55 à -34)) `d4a10536`
 - [ ] **Artaxerxès II** (-436–-358 ; Achéménides · Roi des rois (-404 à -358)) `5eda482f`
 - [ ] **Ashikaga Takauji** (1305–1358 ; Ashikaga · Premier shogun Ashikaga) `c3d667b7`
 - [ ] **Ashot II d'Arménie** (?–929 ; Dynasties d'Arménie · Roi d'Arménie (914-928)) `07ed656c`
 - [ ] **Auguste de Sulzbach** (1582–1632 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `06e36e43`
-- [ ] **Ayurbarwada (Yuan Renzong)** (1285–1320 ; Gengiskhanides · Empereur Yuan (1311-1320)) `87050386`
 - [ ] **Bagyidaw** (1784–1846 ; Konbaung · Roi de Birmanie (1819-1837)) `a993c349`
 - [ ] **Baha al-Din Sam Ier** (?–1149 ; Ghurides · Souverain ghouride (1149)) `1e51d643`
 - [ ] **Bahlul Lodi** (1420–1489 ; Sultanat de Delhi · Sultan de Delhi (1451-1489), dynastie Lodi) `84bfb1ea`
-- [ ] **Balthazar-Charles d'Autriche** (1629–1646 ; Maison de Habsbourg · Prince des Asturies, héritier de Philippe IV) `9ff77bce`
-- [ ] **Ban Jieyu** (-48–-6 ; Ban · Concubine de Cheng, poétesse) `4f2a61f0`
 - [ ] **Bao Dai** (1913–1997 ; Dynastie des Nguyen · Dernier empereur du Viêt Nam (1926-1945)) `a32a312f`
 - [ ] **Barbe de Bragance** (1711–1758 ; Maison de Bragance · Reine d'Espagne, épouse de Ferdinand VI) `ed5cfad0`
 - [ ] **Barbe Radziwiłł** (1520–1551 ; Radziwiłł (Lituanie) · Reine de Pologne) `3b8a49be`
-- [ ] **Basile Ier** (811–886 ; Macédonienne · Empereur byzantin) `b0e457c7`
 - [ ] **Bayezid Ier** (1360–1403 ; Ottomans · Sultan) `95cba0fc`
 - [ ] **Baysungur** (?–1493 ; Aq Qoyunlu · Souverain Aq Qoyunlu (détrôné en 1491)) `40bcbdfa`
 - [ ] **Béatrice d'Avesnes** (?–1321 ; Avesnes / Luxembourg · Comtesse de Luxembourg) `ed3da273`
 - [ ] **Béatrice de Bade** (1492–1535 ; Zähringen (Bade) · Comtesse palatine de Simmern) `cb6b92de`
-- [ ] **Béatrice de Castille (reine du Portugal)** (1242–1303 ; Maison d'Ivrée · Reine du Portugal, épouse d'Alphonse III) `f8591703`
 - [ ] **Béatrice de Luxembourg (reine de Hongrie)** (1305–1319 ; Luxembourg · Reine de Hongrie) `2c746f13`
 - [ ] **Béatrice de Portugal (reine de Castille)** (1373–1420 ; Maison de Bourgogne (Portugal) · Héritière du Portugal, épouse de Jean Ier de Castille) `20bac5b0`
-- [ ] **Béatrice de Provence** (1229–1267 ; Anjou-Naples · Reine de Sicile, épouse de Charles Ier) `7ff8e15d`
 - [ ] **Béatrix des Pays-Bas** (1938–? ; Orange-Nassau · Reine des Pays-Bas) `8c9706ce`
-- [ ] **Bengt Birgersson** (1254–? ; Folkung · Fils de Birger Jarl) `a34acdd1`
-- [ ] **Bérengère de Navarre** (?–1230 ; Navarre · Reine d'Angleterre, épouse de Richard Cœur de Lion) `5b5ddf13`
-- [ ] **Bérénice II** (-267–-221 ; Ptolémées · Reine, épouse de Ptolémée III) `430b2a40`
 - [ ] **Berke** (1207–1266 ; Gengiskhanides · Khan de la Horde d'Or (1257-1266)) `1685d2bc`
 - [ ] **Berthe de Germanie** (?–877 ; Carolingiens · Abbesse du Fraumünster) `06dcab2d`
 - [ ] **Bhunu (Ngwane V)** (1876–1899 ; Rois d'Eswatini · Roi d'Eswatini (1895-1899)) `dccb04bd`
@@ -2842,14 +2942,11 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Blanche de Lancastre** (1392–1409 ; Lancastre · Électrice palatine, première épouse de Louis III) `039d495b`
 - [ ] **Blanche de Savoie** (1336–1387 ; Savoie · Dame de Milan) `f8ca7d06`
 - [ ] **Bogdan II** (?–1451 ; Mușat · Voïvode de Moldavie (1449-1451)) `8625ae96`
-- [ ] **Bohémond II d'Antioche** (1108–1130 ; Hauteville · Prince d'Antioche) `6c08352a`
 - [ ] **Boleslas Ier « le Cruel »** (915–972 ; Maison Přemyslide · Duc de Bohême) `4ef7904b`
 - [ ] **Boleslas II « le Pieux »** (920–999 ; Maison Přemyslide · Duc de Bohême) `a73a4282`
 - [ ] **Boleslas III « le Roux »** (965–1037 ; Maison Přemyslide · Duc de Bohême (déposé)) `6a885dbe`
 - [ ] **Borso d'Este** (1413–1471 ; Este · Premier duc de Ferrare) `c276b670`
-- [ ] **Börte** (1161–1230 ; Khongirad · Première épouse de Gengis Khan) `527bd60c`
 - [ ] **Cadwallon ap Cadfan** (?–633 ; Rois de Gwynedd · Roi de Gwynedd (625-634)) `1c4bd36d`
-- [ ] **Cambyse II** (?–-522 ; Achéménides · Roi des rois (-530 à -522), conquiert l'Égypte) `6e87c29c`
 - [ ] **Cao Ang** (?–197 ; Cao (Wei) · Fils aîné de Cao Cao, tué à Wancheng) `c7776778`
 - [ ] **Cao Cao** (155–220 ; Cao (Wei) · Roi de Wei, fondateur de fait des Wei (empereur Wu à titre posthume)) `bf55fded`
 - [ ] **Cao Fang (Wei Shaodi)** (232–274 ; Cao (Wei) · Troisième empereur de Wei (239 à 254), déposé) `6588a9b3`
@@ -2857,32 +2954,24 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Cao Jie (impératrice Xianmu)** (197–260 ; Cao (Wei) · Impératrice de Han, épouse de Xian) `5775cad5`
 - [ ] **Cao Lin (prince de Donghai)** (?–251 ; Cao (Wei) · Fils de Cao Pi, père de Cao Mao) `d4459b4a`
 - [ ] **Cao Mao (Wei Gaoguixiang gong)** (241–260 ; Cao (Wei) · Quatrième empereur de Wei (254 à 260), tué lors d'un coup d'État) `90b70692`
-- [ ] **Carol Ier** (1839–1914 ; Hohenzollern-Sigmaringen · Prince (1866) puis premier roi de Roumanie (1881-1914)) `c824615b`
 - [ ] **Casimir Ier de Couïavie** (1211–1267 ; Piast · Duc de Couïavie) `703674ec`
 - [ ] **Catherine Birgersdotter** (1245–? ; Folkung · Fille de Birger Jarl) `c2c9e945`
-- [ ] **Catherine de Poděbrady** (1449–1464 ; Poděbrady · Reine de Hongrie (épouse de Matthias Corvin)) `3130abdd`
-- [ ] **Catherine de Saxe** (1421–1476 ; Maison de Wettin · Électrice de Brandebourg) `a2271b95`
 - [ ] **Catherine Gumsehuvud** (?–1450 ; Gumsehuvud · Reine de Suède) `ec749efb`
 - [ ] **Catherine Kotromanić (comtesse de Celje)** (1336–1385 ; Kotromanić · Comtesse de Celje) `6a412b67`
 - [ ] **Catherine Swynford** (1350–1403 ; Swynford · Duchesse de Lancastre, 3e épouse de Jean de Gand) `41acb651`
 - [ ] **Cetshwayo** (1834–1884 ; Rois zoulous · Roi des Zoulous (1872-1879 ; 1883-1884)) `8994678c`
 - [ ] **Chang (Goryeo)** (1380–1389 ; Goryeo (Wang) · Roi (1388-1389), détrôné) `d2ae0aa7`
 - [ ] **Charles de Durazzo** (1323–1348 ; Anjou-Naples · Duc de Durazzo, exécuté par le roi de Hongrie) `31466b8c`
-- [ ] **Charles Ier d'Anjou** (1226–1285 ; Anjou-Naples · Roi de Sicile puis de Naples, comte de Provence) `82828df6`
 - [ ] **Charles II le Bon** (1489–1496 ; Maison de Savoie · Duc de Savoie) `c626fba6`
-- [ ] **Charles VII (Karl Sverkersson)** (1130–1167 ; Suède · Roi de Suède) `aedc2bfa`
 - [ ] **Charles-Auguste, grand-duc héritier de Saxe-Weimar-Eisenach** (1844–1894 ; Wettin (Saxe-Weimar) · Grand-duc héritier) `66165922`
-- [ ] **Charles-Gustave de Suède** (1782–1783 ; Holstein-Gottorp · Duc de Småland) `87ac2cd5`
 - [ ] **Charles-Gustave de Suède (1802-1805)** (1802–1805 ; Holstein-Gottorp · Grand-duc de Finlande) `40f3be2c`
 - [ ] **Chen Guinü (impératrice douairière Ande)** (362–390 ; Chen · Concubine de Xiaowu, mère d'An et de Gong) `31a9ed42`
 - [ ] **Cheng de Jin (Sima Yan)** (321–342 ; Sima (Jin) · Empereur de Chine (325 à 342)) `ea2dc4ea`
-- [ ] **Chongzhen (Zhu Youjian)** (1611–1644 ; Ming (Zhu) · Dernier empereur Ming (1627-1644)) `f33790e3`
 - [ ] **Christian de Danemark** (2005–? ; Glücksbourg · Prince / princesse de Danemark) `9459e08a`
 - [ ] **Christian-Ernest II de Saxe-Cobourg-Saalfeld** (1683–1745 ; Maison de Wettin · Duc de Saxe-Cobourg-Saalfeld (1729-1745)) `de952b87`
 - [ ] **Christian-Oscar de Hanovre** (1919–1981 ; Welf (Hanovre) · Prince de Hanovre) `c8b3daf5`
 - [ ] **Christine de Norvège** (1234–1262 ; Norvège · Infante de Castille) `3c0c7e2d`
 - [ ] **Christine de Suède** (?–1122 ; Stenkil (Suède) · Grande-princesse de Kiev) `808a9dea`
-- [ ] **Christine-Élisabeth de Schleswig-Holstein-Sonderbourg** (1638–1679 ; Schleswig-Holstein-Sonderbourg · Duchesse de Saxe-Weimar) `5c81f376`
 - [ ] **Chu Lingyuan (impératrice Gongsi)** (384–436 ; Chu · Impératrice de Chine) `2e109a15`
 - [ ] **Chu Suanzi (impératrice Kangxian)** (324–384 ; Chu · Impératrice de Chine) `209759c2`
 - [ ] **Chunghye (Goryeo)** (1315–1344 ; Goryeo (Wang) · Roi (1330-1332, 1339-1344)) `67455130`
@@ -2892,39 +2981,31 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Chungseon (Goryeo)** (1275–1325 ; Goryeo (Wang) · Roi (1298, 1308-1313)) `57933a30`
 - [ ] **Chungsuk (Goryeo)** (1294–1339 ; Goryeo (Wang) · Roi (1313-1330, 1332-1339)) `ba381500`
 - [ ] **Cléopâtre Ire** (-204–-176 ; Ptolémées · Reine, régente (-180 à -176)) `1eebc7b4`
-- [ ] **Cléopâtre Séléné II** (-40–-5 ; Ptolémées · Fille de Cléopâtre VII et d'Antoine, reine de Maurétanie) `c114f332`
-- [ ] **Cléopâtre VII** (-69–-30 ; Ptolémées · Dernière reine d'Égypte (-51 à -30)) `c0fcc188`
 - [ ] **Clotilde des Francs** (651–690 ; Mérovingiens · Reine des Francs) `06cefe26`
 - [ ] **Coloman le Savant** (1070–1116 ; Árpád · Roi de Hongrie (1095-1116)) `2a89ac1d`
-- [ ] **Commode** (?–192 ; Nerva-Antonins · Empereur romain (177-192)) `f3237645`
 - [ ] **Conrad (Frédéric VI) de Souabe** (1167–1191 ; Hohenstaufen · Duc de Souabe) `82cdc93d`
 - [ ] **Conrad Ier du Palatinat** (1134–1195 ; Hohenstaufen · Comte palatin du Rhin) `098e50f3`
 - [ ] **Consort Liang (Gonghuai)** (61–83 ; Liang · Concubine de Zhang, mère de He) `b73809b9`
 - [ ] **Consort Song (Jingyin)** (58–78 ; Song · Concubine de Zhang, mère de Liu Qing) `45cdaf25`
 - [ ] **Consort Zhou (mère d'Ai et de Fei)** (?–363 ; Zhou · Concubine de Cheng) `813a714b`
 - [ ] **Constance Czartoryska** (1700–1759 ; Czartoryski · Princesse Czartoryska) `2ef619b9`
-- [ ] **Constance de Hongrie** (1180–1240 ; Árpád · Reine de Bohême) `75981043`
 - [ ] **Constance de Wrocław** (1224–1255 ; Piast · Duchesse de Couïavie) `db05ecfc`
 - [ ] **Constance III** (?–421 ; Théodosiens · Empereur romain d'Occident (421)) `3b5ac67c`
 - [ ] **Constance Manuel** (1318–1349 ; Maison de Bourgogne (Portugal) · Première épouse de Pierre Ier) `57dc85a8`
 - [ ] **Constantin II** (?–952 ; Maison d'Alpin · Roi des Écossais) `75fb4234`
 - [ ] **Constantin XI Paléologue** (1405–1453 ; Paléologue · Empereur byzantin) `961697f9`
-- [ ] **Cosme III** (1642–1723 ; Médicis · Grand-duc de Toscane) `29b7c014`
 - [ ] **Crínán de Dunkeld** (?–1045 ; Crínán · Abbé laïc de Dunkeld) `fe411ba1`
 - [ ] **Cunégonde de Halicz** (1245–1285 ; Rurikides (Halicz) · Reine de Bohême) `32566c6e`
 - [ ] **Cunégonde de Hongrie (sainte Kinga)** (1224–1292 ; Árpád · Haute-duchesse de Pologne, sainte) `6b02edd7`
 - [ ] **Cyrus II le Grand** (-600–-530 ; Achéménides · Fondateur de l'Empire achéménide (-559 à -530)) `a743eefc`
 - [ ] **Daejong (Wang Uk, fils de Taejo)** (?–969 ; Goryeo (Wang) · Père de Seongjong, roi à titre posthume) `ceb5fa47`
-- [ ] **Dafydd ap Gruffydd** (?–1283 ; Rois de Gwynedd · Roi de Gwynedd (1282-1283)) `113f0ab3`
 - [ ] **Dame Gouyi (Zhao Jieyu)** (-113–-88 ; Zhao · Concubine de Wu, mère de Zhao) `7c10397d`
 - [ ] **Dame Li (Li Ji)** (?–-150 ; Li · Concubine de Jing, mère de Liu Rong) `ebe2bab3`
 - [ ] **Dame Qi** (-224–-194 ; Qi · Concubine de Gaozu, mère de Liu Ruyi) `63379fff`
 - [ ] **Dame Wang Rong (Impératrice Linghuai)** (?–181 ; Wang · Concubine de Ling, mère de Xian) `39ca59f0`
 - [ ] **Dame Yu (meiren)** (?–179 ; Yu · Concubine de Shun, mère de Chong) `2bf46cde`
-- [ ] **Darius III** (-380–-330 ; Achéménides · Dernier roi des rois (-336 à -330), vaincu par Alexandre) `35ca6a39`
 - [ ] **Darmabala** (1264–1292 ; Gengiskhanides · Petit-fils de Kubilaï) `01402455`
 - [ ] **David de Huntingdon** (1144–1219 ; Dunkeld · Comte de Huntingdon, frère de Guillaume le Lion) `25bc46b9`
-- [ ] **David Ier** (1084–1153 ; Dunkeld · Roi d'Écosse) `f1844f54`
 - [ ] **Deokjong (Goryeo)** (1016–1034 ; Goryeo (Wang) · Roi (1031-1034)) `d2491634`
 - [ ] **Deokjong (prince héritier Uigyeong)** (1438–1457 ; Joseon (Yi) · Père de Seongjong, roi à titre posthume) `b717dd02`
 - [ ] **Dhiyab ben Isa** (1700–1793 ; Al Nahyan · Cheikh d'Abou Dhabi (1761-1793)) `0387d6e4`
@@ -2932,7 +3013,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Dmitri de Tver** (1299–1326 ; Riourikides · Prince de Tver (« aux yeux terribles »)) `d118f056`
 - [ ] **Dobrawa de Bohême** (940–977 ; Přemyslides · Duchesse des Polanes) `a267afda`
 - [ ] **Donata de Castell-Rüdenhausen** (1950–2015 ; Castell-Rüdenhausen · Princesse de Prusse) `08a602ac`
-- [ ] **Donnchad mac Briain** (?–1064 ; Dál gCais · Roi de Munster, fils de Brian Boru) `ce6db3fd`
 - [ ] **Dorothée de Brunswick-Lunebourg (1570-1649)** (1570–1649 ; Welf (Brunswick-Lunebourg) · Comtesse palatine de Deux-Ponts-Birkenfeld) `04832037`
 - [ ] **Du Lingyang (impératrice Chenggong)** (321–341 ; Du · Impératrice de Chine) `7fb88f8a`
 - [ ] **Duc Duc** (1852–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1883, trois jours)) `0e458220`
@@ -2942,7 +3022,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Édith d'Angleterre** (910–946 ; Wessex · Reine de Germanie) `0b83dc74`
 - [ ] **Edmond, comte de Rutland** (1443–1460 ; Angleterre · Frère d'Édouard IV) `c549fe7f`
 - [ ] **Édouard de Portugal, duc de Guimarães** (1515–1540 ; Aviz · Fils de Manuel Ier) `f1118947`
-- [ ] **Élagabal** (203–222 ; Sévères · Empereur romain (218-222)) `c5aef3a6`
 - [ ] **Éléonore d'Aragon (reine de Chypre)** (1333–1417 ; Aragon (Gandie) · Reine de Chypre) `c0ba29bc`
 - [ ] **Éléonore de Belgique** (2008–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `3e0e0d24`
 - [ ] **Éléonore de Castille (reine de Navarre)** (?–1415 ; Maison d'Ivrée · Reine de Navarre, épouse de Charles III) `f2467a25`
@@ -2968,7 +3047,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Eochaid** (?–889 ; Maison d'Alpin · Roi d'Écosse) `54590cb6`
 - [ ] **Erembourg du Maine** (1096–1126 ; Comtesse du Maine) `4bd5fe88`
 - [ ] **Éric** (1380–1427 ; Welf · Duc de Brunswick-Lunebourg) `c580c6a4`
-- [ ] **Éric Birgersson** (1250–? ; Folkung · Fils de Birger Jarl) `bd0ee1fc`
 - [ ] **Éric Valdemarsson** (1272–1330 ; Folkung · Enfant de Valdemar) `cfcf9845`
 - [ ] **Éric X Knutsson** (1180–1216 ; Suède · Roi de Suède) `312d517a`
 - [ ] **Ernest I** (1297–1361 ; Welf · Duc de Brunswick-Lunebourg) `332da284`
@@ -2988,9 +3066,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Euphémie de Kiev** (1096–1139 ; Riourikides · Reine de Hongrie) `0f7efd69`
 - [ ] **Euphrosyne d'Opole** (1229–1292 ; Piast · Duchesse de Couïavie) `8e601284`
 - [ ] **Euphrosyne de Kiev** (1130–1193 ; Riourikides · Reine de Hongrie) `2c462983`
-- [ ] **Eystein II** (1125–1157 ; Norvège · Roi de Norvège) `c874ce63`
 - [ ] **Farida Zulfikar** (1921–1988 ; Dynastie de Méhémet-Ali · Première épouse de Farouk Ier) `18667d75`
-- [ ] **Fayçal ben Abdelaziz** (1906–1975 ; Al Saoud · Roi d'Arabie saoudite (1964-1975)) `8ba9ea6a`
 - [ ] **Fayçal ben Turki** (1864–1913 ; Al Said · Sultan d'Oman (1888-1913)) `dc42d437`
 - [ ] **Fayçal ibn Turki** (1785–1865 ; Al Saoud · Émir du Nejd (1834-1865)) `cef19b63`
 - [ ] **Fei de Jin (Sima Yi)** (342–386 ; Sima (Jin) · Empereur de Chine (365 à 371), déposé) `8224a3e3`
@@ -3000,19 +3076,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ferdinand II de Saxe-Cobourg-Kohary** (1816–1885 ; Saxe-Cobourg-Kohary · Roi consort du Portugal) `0c74db53`
 - [ ] **Fiodor Ier le Bienheureux** (1557–1598 ; Riourikides · Tsar de Russie (1584-1598), dernier Riourikide) `16c0ee72`
 - [ ] **Fiodor II Godounov** (1589–1605 ; Godounov · Tsar de Russie (1605)) `533c6524`
-- [ ] **Fiodor III** (1661–1682 ; Romanov · Tsar de Russie (1676-1682)) `d1c3f032`
 - [ ] **François-Josef-Venceslas de Liechtenstein** (1962–1991 ; Liechtenstein · Prince) `c8c80075`
 - [ ] **François-Joseph II de Liechtenstein** (1906–1989 ; Liechtenstein · Prince de Liechtenstein (1938-1989)) `aeb20806`
-- [ ] **Françoise d'Aubigné (Mme de Maintenon)** (1635–1719 ; Aubigné · Seconde épouse secrète de Louis XIV (1683)) `e6ed6a59`
-- [ ] **Françoise-Athénaïs de Rochechouart (Mme de Montespan)** (1640–1707 ; Rochechouart-Mortemart · Maîtresse de Louis XIV) `2b8dc265`
 - [ ] **Frédéric de Bavière-Landshut** (1339–1393 ; Wittelsbach (Bavière-Landshut) · Duc de Bavière (Landshut)) `f6d19d81`
 - [ ] **Frédéric de Hesse-Cassel** (1676–1751 ; Maison de Hesse-Cassel (par alliance : Palatinat-Deux-Ponts) · Roi de Suède par mariage (Frédéric Ier)) `5a1d09ee`
 - [ ] **Frédéric de Saxe-Altenbourg** (1763–1834 ; Wettin (Saxe-Altenbourg) · Duc de Saxe-Hildburghausen puis de Saxe-Altenbourg) `505d0832`
 - [ ] **Frédéric des Pays-Bas** (1797–1881 ; Orange-Nassau · Prince des Pays-Bas) `838fcf43`
 - [ ] **Frédéric Ier de Gonzague** (1441–1484 ; Gonzague · Marquis de Mantoue) `634453f2`
 - [ ] **Frédéric Ier de Palatinat-Simmern** (1417–1480 ; Wittelsbach (Simmern) · Comte palatin de Simmern) `65e691eb`
-- [ ] **Frédéric V** (1723–1766 ; Oldenbourg · Roi de Danemark et de Norvège) `2c0726f0`
-- [ ] **Frédéric V de Nuremberg** (1332–1398 ; Maison de Hohenzollern · Burgrave de Nuremberg) `b5beebc9`
 - [ ] **Fu Zhaoyi** (?–-2 ; Fu · Concubine de Yuan, mère de Liu Kang) `bec653cb`
 - [ ] **Fusu** (?–-210 ; Qin (Ying) · Fils aîné et prince héritier de Qin Shi Huang) `1bce2220`
 - [ ] **Gabriella de Monaco** (2014–? ; Grimaldi · Comtesse de Carladès) `29d176a5`
@@ -3020,22 +3091,17 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Gangjong (Goryeo)** (1152–1213 ; Goryeo (Wang) · Roi (1211-1213)) `bc06060b`
 - [ ] **García Sánchez III le Trembleur** (1012–1054 ; Maison Jiménez (Navarre) · Roi de Navarre (1035-1054)) `4ffdd30f`
 - [ ] **Gaston de Foix, prince de Viane** (1445–1470 ; Foix (Navarre) · Père de François Fébus et de Catherine) `e8697ed5`
-- [ ] **Gaykhatu** (?–1295 ; Ilkhans · Ilkhan (1291-1295)) `89a77283`
 - [ ] **Geoffroy Stammegna** (1000–2000) `79d36fbc`
-- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `9ca79a93`
 - [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `cb4194a5`
+- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `9ca79a93`
 - [ ] **Ghislaine Dommanget** (1900–1991 ; Dommanget · Princesse de Monaco (épouse de Louis II, 1946)) `d863c053`
 - [ ] **Ghiyath al-Din Muhammad** (?–1203 ; Ghurides · Souverain ghouride (1163-1203)) `bdeb705e`
 - [ ] **Ghiyath al-Din Tughluq (Tughluq Ier)** (?–1325 ; Sultanat de Delhi · Sultan de Delhi (1320-1325), dynastie Tughluq) `69d1fcc8`
-- [ ] **Giovanni di Cosimo** (1421–1463 ; Médicis · Fils de Cosimo l'Ancien) `487ed0a7`
-- [ ] **Giric Ier** (?–890 ; Maison d'Alpin · Roi d'Écosse) `d7102346`
-- [ ] **Gjon II Kastrioti** (1456–1514 ; Kastrioti · Duc de San Pietro in Galatina) `7e33a8e0`
 - [ ] **Go-En'yū (Cour du Nord)** (1359–1393 ; Famille impériale du Japon · Empereur du Japon de la Cour du Nord (Nord 5)) `e86a8dd6`
 - [ ] **Go-Sai** (1638–1685 ; Famille impériale du Japon · Empereur du Japon (n° 111)) `eff53390`
 - [ ] **Go-Uda** (1267–1324 ; Famille impériale du Japon · Empereur du Japon (n° 91)) `7c8df56c`
 - [ ] **Godwin de Wessex** (?–1053 ; Maison de Godwin · Comte de Wessex) `a2f92b69`
 - [ ] **Gojong (Goryeo)** (1192–1259 ; Goryeo (Wang) · Roi (1213-1259), invasions mongoles) `37e3248d`
-- [ ] **Gojong (Yi Myeong-bok)** (1852–1919 ; Joseon (Yi) · Roi (1864-1897) puis premier empereur coréen (1897-1907)) `f5f17bd0`
 - [ ] **Gong de Jin (Sima Dewen)** (386–421 ; Sima (Jin) · Dernier empereur des Jin (419 à 420)) `3c1b6772`
 - [ ] **Gongdi de Sui (Yang You)** (605–619 ; Sui (Yang) · Empereur des Sui (617-618), déposé) `a5d4102f`
 - [ ] **Gongyang (Goryeo)** (1345–1394 ; Goryeo (Wang) · Dernier roi de Goryeo (1389-1392)) `4d0776e3`
@@ -3045,7 +3111,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Gryzelda Constance Zamoyska** (1623–1672 ; Zamoyski · Princesse Wiśniowiecka) `4b44cb88`
 - [ ] **Guillaume de Gonzague** (1538–1587 ; Gonzague · Duc de Mantoue) `625226bb`
 - [ ] **Guillaume II de Brunswick-Calenberg** (1425–1503 ; Welf (Brunswick-Calenberg) · Duc de Brunswick-Calenberg-Göttingen) `43966718`
-- [ ] **Guillaume, duc de Nassau** (1792–1839 ; Nassau-Weilburg · Duc de Nassau (1816-1839)) `47d9c703`
 - [ ] **Guillaume, prince d'Orange (1840-1879)** (1840–1879 ; Orange-Nassau · Prince d'Orange) `44158720`
 - [ ] **Gustave de Danemark** (1887–1944 ; Glücksbourg · Prince de Danemark) `9596bd24`
 - [ ] **Gustave, duc d'Uppland** (1827–1852 ; Bernadotte · Duc d'Uppland) `5daea2d5`
@@ -3055,9 +3120,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Gyeongjong (Goryeo)** (955–981 ; Goryeo (Wang) · Roi (975-981)) `bb891b55`
 - [ ] **Gyeongjong (Yi Yun)** (1688–1724 ; Joseon (Yi) · Roi (1720-1724)) `c533c415`
 - [ ] **Haakon III Sverresson** (1182–1204 ; Norvège · Roi de Norvège) `e68635b5`
-- [ ] **Haakon IV Haakonsson** (1204–1263 ; Norvège · Roi de Norvège) `ca01447f`
-- [ ] **Haakon V Magnusson** (1270–1319 ; Norvège · Roi de Norvège) `dced1082`
-- [ ] **Haakon VI** (1340–1380 ; Folkung · Roi de Norvège (1343-1380), de Suède (1362-1364)) `1a5046e9`
 - [ ] **Haïtham ben Tariq** (1955–? ; Al Said · Sultan d'Oman (depuis 2020)) `245b1c91`
 - [ ] **Hamad ben Isa** (1872–1942 ; Al Khalifa · Hakim de Bahreïn (1923-1942)) `59182298`
 - [ ] **Hamad ben Said** (?–1792 ; Al Said · Dirigeant d'Oman (1786-1792)) `70b36867`
@@ -3070,14 +3132,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Han He (Liu Zhao)** (79–106 ; Han (Liu) · Empereur de Chine (88 à 106)) `6874dc49`
 - [ ] **Han Houshao (Liu Hong)** (-196–-180 ; Han (Liu) · Empereur de Chine (-184 à -180)) `d8261864`
 - [ ] **Han Huan (Liu Zhi)** (132–168 ; Han (Liu) · Empereur de Chine (146 à 168)) `dbeda8c9`
-- [ ] **Han Ping (Liu Kan)** (-9–6 ; Han (Liu) · Empereur de Chine (-1 à 6)) `34f5f0bd`
 - [ ] **Han Qianshao (Liu Gong)** (-193–-184 ; Han (Liu) · Empereur de Chine (-188 à -184)) `76867f11`
 - [ ] **Han Shang (Liu Long)** (105–106 ; Han (Liu) · Empereur de Chine (106), mort à 8 mois) `531cc305`
 - [ ] **Han Shao (Liu Bian)** (176–190 ; Han (Liu) · Empereur de Chine (189, quelques mois)) `2f0be145`
 - [ ] **Han Shun (Liu Bao)** (115–144 ; Han (Liu) · Empereur de Chine (125 à 144)) `f1e208b6`
 - [ ] **Han Wen (Liu Heng)** (-203–-157 ; Han (Liu) · Empereur de Chine (-180 à -157)) `b4de90a2`
 - [ ] **Han Wu (Liu Che)** (-156–-87 ; Han (Liu) · Empereur de Chine (-141 à -87)) `2a7e43b4`
-- [ ] **Han Yuan (Liu Shi)** (-75–-33 ; Han (Liu) · Empereur de Chine (-48 à -33)) `5e07b8f6`
 - [ ] **Han Zhi (Liu Zuan)** (138–146 ; Han (Liu) · Empereur de Chine (145-146), mort à 7-8 ans) `5780f503`
 - [ ] **Hans-Adam II de Liechtenstein** (1945–? ; Liechtenstein · Prince de Liechtenstein (depuis 1989)) `b0077813`
 - [ ] **Harald Ier à la Belle Chevelure** (850–932 ; Norvège · Premier roi de Norvège) `9744febc`
@@ -3105,23 +3165,17 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Heonjong (Goryeo)** (1084–1097 ; Goryeo (Wang) · Roi (1094-1095)) `e313f9af`
 - [ ] **Hérode Archélaüs** (-23–18 ; Hasmonéens et Hérodiens · Ethnarque de Judée (-4 à 6)) `450f329d`
 - [ ] **Hérode Philippe II** (-26–34 ; Hasmonéens et Hérodiens · Tétrarque d'Iturée et de Trachonitide) `338264bc`
-- [ ] **Hippolyte de Médicis** (1511–1535 ; Médicis · Cardinal, maître de Florence (1523-1529)) `35efa46f`
 - [ ] **Hippolyte Marie Sforza** (1445–1488 ; Sforza · Duchesse de Calabre, épouse d'Alphonse II) `ec58da77`
-- [ ] **Honorius** (384–423 ; Théodosiens · Empereur romain (395-423)) `b0785320`
-- [ ] **Hormizd II** (?–309 ; Sassanides · Roi des rois (302-309)) `ff8be811`
-- [ ] **Hormizd IV** (540–590 ; Sassanides · Roi des rois (579-590)) `a0a835c5`
 - [ ] **Huai de Jin (Sima Chi)** (284–313 ; Sima (Jin) · Empereur de Chine (307 à 311), empoisonné en captivité) `8eed68a4`
 - [ ] **Hui de Jin (Sima Zhong)** (259–307 ; Sima (Jin) · Empereur de Chine (290 à 307)) `607392d3`
 - [ ] **Huijong (Goryeo)** (1181–1237 ; Goryeo (Wang) · Roi (1204-1211)) `4ec631df`
 - [ ] **Huiwen de Qin** (-356–-311 ; Qin (Ying) · Roi de Qin (-338 à -311)) `c9380484`
 - [ ] **Humbert Ier aux Blanches Mains** (980–1047 ; Maison de Savoie · Comte de Savoie) `22d74280`
-- [ ] **Hürrem Sultan (Roxelane)** (1502–1558 ; Ottomans · Épouse de Soliman Ier, mère de Selim II) `fce27cde`
 - [ ] **Husayn Ier ben Ali** (1669–1740 ; Husseinites · Fondateur de la dynastie husseinite, bey de Tunis (1705-1735)) `f567d487`
 - [ ] **Husayn II** (1784–1835 ; Husseinites · Bey de Tunis (1824-1835)) `c892ae99`
 - [ ] **Hyejong (Goryeo)** (912–945 ; Goryeo (Wang) · Roi (943-945)) `0ec04876`
 - [ ] **Hyeonjong (Goryeo)** (992–1031 ; Goryeo (Wang) · Roi (1009-1031)) `1136f18e`
 - [ ] **Hyeonjong (Yi Yeon)** (1641–1674 ; Joseon (Yi) · Roi (1659-1674)) `053f749d`
-- [ ] **Hyojong (Yi Ho)** (1619–1659 ; Joseon (Yi) · Roi (1649-1659)) `89badc38`
 - [ ] **Iaropolk Ier** (950–980 ; Riourikides · Grand-prince de Kiev (972-980)) `8df14201`
 - [ ] **Iaroslavna de Tver** (?–1286 ; Riourikides (Tver) · Première épouse d'Iouri Ier) `2ac205f3`
 - [ ] **Ibrahim de Johor** (1873–1959 ; Sultans de Johor · Sultan de Johor (1895-1959)) `3ccb13bd`
@@ -3152,7 +3206,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Impératrice Mingdao (clan Mao)** (?–237 ; Mao · Impératrice de Wei) `51da498b`
 - [ ] **Impératrice Mingde (Ma)** (?–79 ; Ma · Impératrice de Chine, mère adoptive de Zhang) `1c022c74`
 - [ ] **Impératrice Mingyuan (clan Guo)** (?–264 ; Guo · Impératrice de Wei) `5d4f74ab`
-- [ ] **Impératrice Myeongseong (reine Min)** (1851–1895 ; Joseon (Yi) · Épouse de Gojong, assassinée) `1015791d`
 - [ ] **Impératrice Pan (mère de Sun Liang)** (?–252 ; Pan · Concubine de Sun Quan, impératrice en 251) `b93e54c7`
 - [ ] **Impératrice Shangguan (Xiaozhao)** (-89–-37 ; Shangguan · Impératrice de Chine (épouse de Zhao)) `e6203d1f`
 - [ ] **Impératrice Shunlie (Liang Na)** (116–150 ; Liang · Impératrice de Chine, régente) `5a1dff7d`
@@ -3179,18 +3232,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Impératrice Zhao Feiyan** (-45–-1 ; Zhao · Impératrice de Chine (épouse de Cheng)) `bc54a20e`
 - [ ] **Inge l'Ancien** (1040–1105 ; Suède · Roi de Suède) `7898c9b4`
 - [ ] **Ingeborg Birgersdotter** (1254–1302 ; Folkung · Fille de Birger Jarl) `0b9e33a5`
-- [ ] **Ingeborg Eriksdotter** (?–1254 ; Suède · Épouse de Birger Jarl) `d3afd589`
-- [ ] **Ingeborg Magnusdotter** (1277–1319 ; Folkung · Fille de Magnus Ladulås) `9b163e34`
 - [ ] **Ingeborg Valdemarsdotter** (1263–1292 ; Folkung · Enfant de Valdemar) `cd273ee1`
 - [ ] **Ingegerd Haraldsdatter** (1050–1120 ; Norvège · Princesse de Norvège) `7237e1d8`
 - [ ] **Injo (Yi Jong)** (1595–1649 ; Joseon (Yi) · Roi (1623-1649)) `36256d80`
-- [ ] **Injong (Goryeo)** (1109–1146 ; Goryeo (Wang) · Roi (1122-1146)) `aea4d6bf`
 - [ ] **Injong (Yi Ho)** (1515–1545 ; Joseon (Yi) · Roi (1544-1545)) `40184ea8`
 - [ ] **Iouri Dolgorouki** (1099–1157 ; Riourikides · Prince de Souzdal, grand-prince de Kiev (1149-1157), fondateur de Moscou (légende)) `44ee3b9e`
 - [ ] **Iouri Ier de Galicie** (1252–1308 ; Riourikides (Galicie-Volhynie) · Roi de Ruthénie (1301-1308)) `7809a224`
 - [ ] **Iouri II Boleslas** (1308–1340 ; Riourikides (Galicie-Volhynie) · Prince de Galicie-Volhynie (1323-1340), empoisonné par les boyards) `2da2402f`
 - [ ] **Irène Lascaris** (1196–1239 ; Laskaris · Impératrice de Nicée, épouse de Jean III) `17a586e0`
-- [ ] **Irmengarde de Chiemsee** (?–866 ; Carolingiens · Abbesse de Chiemsee) `5c31d956`
 - [ ] **Isa ben Ali** (1848–1932 ; Al Khalifa · Hakim de Bahreïn (1869-1923)) `ea70964c`
 - [ ] **Isaac Ier Comnène** (1005–1061 ; Comnène · Empereur byzantin) `3d896278`
 - [ ] **Isabelle d'Aragon (Naples)** (1470–1524 ; Aragon-Naples · Duchesse de Milan) `90cd1f76`
@@ -3199,16 +3248,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Iskandar de Johor** (1932–2010 ; Sultans de Johor · Sultan de Johor (1981-2010)) `3a253d3f`
 - [ ] **Isma'il II** (?–1360 ; Nasrides · Émir de Grenade (1359-1360)) `88d75cea`
 - [ ] **Ismail de Johor** (1894–1981 ; Sultans de Johor · Sultan de Johor (1959-1981)) `5502aa70`
-- [ ] **Ismail Samani** (?–907 ; Samanides · Émir samanide (892-907)) `cd63d971`
 - [ ] **Ivan II le Beau** (1326–1359 ; Riourikides · Grand-prince de Moscou (1353-1359)) `6a89677e`
 - [ ] **Jaber Ier** (1775–1859 ; Al Sabah · Cheikh du Koweït (1814-1859)) `323806f0`
-- [ ] **Jacques Ier de Chypre** (1334–1398 ; Lusignan · Roi de Chypre (1382-1398)) `4c86b19e`
 - [ ] **Jacques III de Chypre** (1473–1474 ; Lusignan · Roi de Chypre (1473-1474), mort en bas âge) `9042f1f9`
 - [ ] **Jaromír** (970–1038 ; Přemyslides · Duc de Bohême (1004-1012, 1034-1035)) `c84c9bc3`
 - [ ] **Jassim ben Mohammed** (1825–1913 ; Al Thani · Fondateur de l'État du Qatar (1878-1913)) `cc2fab66`
 - [ ] **Jean de Balliol (père)** (1208–1268 ; Balliol · Fondateur du Balliol College, époux de Devorguilla) `d862c102`
 - [ ] **Jean de Brunswick-Lunebourg** (1242–1277 ; Welf · Duc de Brunswick-Lunebourg, Prince de Lunebourg) `44ff7a36`
-- [ ] **Jean de Durazzo (de Gravina)** (1294–1336 ; Anjou-Naples · Duc de Durazzo, frère de Robert) `8f963624`
 - [ ] **Jean de Görlitz** (1370–1396 ; Luxembourg · Duc de Görlitz) `32ab620c`
 - [ ] **Jean Hyrcan Ier** (-164–-104 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque de Judée (-134 à -104)) `b1d62dcf`
 - [ ] **Jean Ier de Chypre** (1259–1285 ; Lusignan · Roi de Chypre (1284-1285)) `23b049c1`
@@ -3216,12 +3262,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jean II Casimir de Deux-Ponts-Kleebourg** (1589–1652 ; Wittelsbach (branche du Palatinat-Deux-Ponts) · Comte Palatin de Deux-Ponts-Kleebourg) `5feee699`
 - [ ] **Jean III d'Albret** (1469–1516 ; Albret (Navarre) · Roi de Navarre par mariage (1484-1516)) `ca7c0a13`
 - [ ] **Jean le Popolain** (1467–1498 ; Médicis · Fils de Pierfrancesco) `57f560f5`
-- [ ] **Jean V Paléologue** (1332–1391 ; Paléologue · Empereur byzantin) `72e522c8`
-- [ ] **Jean VII Paléologue** (1370–1408 ; Paléologue · Empereur byzantin) `4075d6d2`
 - [ ] **Jean-François Ier de Gonzague** (1395–1444 ; Gonzague · Premier marquis de Mantoue) `0a27277d`
 - [ ] **Jean-Henri Bernadotte** (1711–1780 ; Bernadotte · Procureur à Pau) `2de62e4d`
-- [ ] **Jeanne d'Angleterre (1165-1199)** (1165–1199 ; Plantagenêts · Reine de Sicile, comtesse de Toulouse) `d2bc229d`
-- [ ] **Jeanne d'Aragon (reine de Naples)** (1455–1517 ; Aragon-Naples · Seconde épouse de Ferrante Ier) `7eeb0730`
 - [ ] **Jeanne de Nassau-Sarrebruck** (1464–1521 ; Nassau-Sarrebruck · Comtesse palatine de Simmern) `654e05f3`
 - [ ] **Jeanne de Saint-Jean** (1728–1809 ; Saint-Jean · Mère de Bernadotte) `98283ee5`
 - [ ] **Jelena Branković** (1502–1552 ; Branković · Voïvodesse de Moldavie) `4df951d7`
@@ -3231,7 +3273,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jeongjong II (Goryeo)** (1018–1046 ; Goryeo (Wang) · Roi (1034-1046)) `c2781eae`
 - [ ] **Jianwen de Jin (Sima Yu)** (320–372 ; Sima (Jin) · Empereur de Chine (371 à 372)) `91931bdf`
 - [ ] **Jigme Namgyal** (1825–1881 ; Wangchuck · Dru Desi, père du premier roi) `4db1d4f7`
-- [ ] **Jingtai (Zhu Qiyu)** (1428–1457 ; Ming (Zhu) · Empereur (1449-1457)) `dc2eaa1e`
 - [ ] **Joseph de Bourbon-Parme, duc de Parme** (1875–1950 ; Bourbon-Parme · Duc de Parme (titulaire)) `7927c3b8`
 - [ ] **Joseph-Venceslas de Liechtenstein** (1995–? ; Liechtenstein · Prince(sse) de Liechtenstein) `385403bb`
 - [ ] **Joseph-Venceslas Ier de Liechtenstein** (1696–1772 ; Liechtenstein · Prince de Liechtenstein (1712-1718, 1748-1772)) `5b9179a3`
@@ -3248,14 +3289,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Kayqabad** (?–1290 ; Sultanat de Delhi · Sultan de Delhi (1287-1290)) `02887bba`
 - [ ] **Khalifa ben Shakhbut** (?–1845 ; Al Nahyan · Cheikh d'Abou Dhabi (1833-1845)) `5e9c05e2`
 - [ ] **Khalil Sultan** (1384–1411 ; Timourides · Souverain timouride (1405-1409)) `f94210d9`
-- [ ] **Kham Souk (Luang Prabang)** (1840–1904 ; Maisons royales du Laos · Roi de Luang Prabang (1895-1904)) `f4c058c3`
 - [ ] **Khosro Ier Anushirvan** (512–579 ; Sassanides · Roi des rois (531-579)) `9b201f58`
-- [ ] **Khusrau Malik** (?–1191 ; Ghaznévides · Dernier sultan ghaznévide (1160-1186)) `1bd1304a`
-- [ ] **Kinmei** (509–571 ; Famille impériale du Japon · Empereur du Japon (n° 29)) `8182b1a3`
 - [ ] **Knud IV le Saint** (1042–1086 ; Estridsen · Roi de Danemark) `aaa520dd`
-- [ ] **Knud VI** (1162–1202 ; Estridsen · Roi de Danemark) `45ab789d`
-- [ ] **Krum** (?–814 ; Krum · Khan de Bulgarie (v. 803-814)) `442d8814`
-- [ ] **Kusala (Yuan Mingzong)** (1300–1329 ; Gengiskhanides · Empereur Yuan (1329)) `83beb51f`
 - [ ] **Ladislas Ier (saint Ladislas)** (1040–1095 ; Árpád · Roi de Hongrie (1077-1095)) `98734619`
 - [ ] **Ladislas II Jagellon** (1362–1434 ; Jagellon · Grand-duc de Lituanie, roi de Pologne (1386-1434)) `f0684304`
 - [ ] **Ladislas IV le Coumain** (1262–1290 ; Árpád · Roi de Hongrie (1272-1290)) `48ab95bb`
@@ -3288,16 +3323,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Liutgarde de Saxe** (?–953 ; Ottoniens · Duchesse de Lotharingie) `8b022100`
 - [ ] **Liutswind de Bavières** (830–891 ; Concubine) `156c9d0c`
 - [ ] **Louis de Duras (comte de Gravina)** (1324–1362 ; Maison d'Anjou-Naples · Comte de Gravina, père de Charles III de Naples) `b8b1f778`
-- [ ] **Louis Ier** (1838–1889 ; Maison de Bragance · Roi du Portugal (1861-1889)) `cfcd2a61`
 - [ ] **Louis Ier de Deux-Ponts** (1424–1489 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `8313160f`
 - [ ] **Louis II de Deux-Ponts** (1502–1532 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `268433ac`
-- [ ] **Louis III d'Anjou** (1403–1434 ; Anjou-Naples · Duc d'Anjou, héritier de Jeanne II) `d3202a37`
 - [ ] **Louis-Philippe Ier d'Orléans (le Gros)** (1725–1785 ; Orléans · Duc d'Orléans) `8e8ad4d2`
 - [ ] **Louis, duc de Bourgogne** (1751–1761 ; Bourbon · Fils du Dauphin) `271b30aa`
 - [ ] **Louise de Naples et de Sicile** (1773–1802 ; Bourbon-Siciles · Grande-duchesse de Toscane) `05377808`
 - [ ] **Luana de Orange-Nassau** (2005–? ; Orange-Nassau · Comtesse) `790c9b5d`
-- [ ] **Lucius Caesar** (?–2 ; Julio-Claudiens · Fils d'Agrippa et de Julia l'Aînée) `b60b57e2`
-- [ ] **Macbeth** (1005–1057 ; Moray · Roi d'Écosse (1040-1057)) `c307c9b0`
 - [ ] **Madeleine de Brandebourg** (1412–1454 ; Hohenzollern · Duchesse de Brunswick-Lunebourg) `e335819c`
 - [ ] **Madeleine-Catherine de Deux-Ponts** (1607–1648 ; Wittelsbach (Deux-Ponts) · Comtesse palatine de Birkenfeld-Bischwiller) `6a426ce7`
 - [ ] **Mafalda de Savoie (reine du Portugal)** (1125–1157 ; Maison de Savoie · Reine du Portugal, épouse d'Alphonse Ier) `c1ad72f5`
@@ -3307,10 +3338,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Magnus VI le Législateur** (1238–1280 ; Norvège · Roi de Norvège) `e69e8657`
 - [ ] **Mahmoud ben Muhammad** (1757–1824 ; Husseinites · Bey de Tunis (1814-1824)) `029f41ca`
 - [ ] **Mahmud Ier** (?–1266 ; Sultanat de Delhi · Sultan de Delhi (1246-1266)) `b6f4514e`
-- [ ] **Mahmud II** (1785–1839 ; Ottomans · Sultan) `0af31369`
-- [ ] **Malamir** (?–836 ; Krum · Khan de Bulgarie (831-836)) `74d91cf2`
 - [ ] **Marc Aurèle** (?–180 ; Nerva-Antonins · Empereur romain (161-180)) `ae059a85`
-- [ ] **Marcien** (?–457 ; Théodosiens · Empereur romain d'Orient (450-457)) `6c0802d5`
 - [ ] **Marguerite Beauchamp de Bletso** (1410–1482 ; Beauchamp · Mère de Marguerite Beaufort) `dc972240`
 - [ ] **Marguerite d'Écosse (sainte Marguerite)** (1045–1093 ; Wessex · Reine d'Écosse) `157d9a44`
 - [ ] **Marguerite d'Écosse, reine de Norvège** (1261–1283 ; Dunkeld · Reine de Norvège, fille d'Alexandre III) `50fcc5a9`
@@ -3319,20 +3347,16 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marguerite de Bavière-Landshut** (1456–1501 ; Wittelsbach (Bavière-Landshut) · Électrice palatine) `ffc921e3`
 - [ ] **Marguerite de Bohême (burgravine de Nuremberg)** (1373–1410 ; Luxembourg · Burgravine de Nuremberg) `18fc01e8`
 - [ ] **Marguerite de Bohême (reine de Hongrie)** (1335–1349 ; Luxembourg · Reine de Hongrie) `008667ae`
-- [ ] **Marguerite de Bourbon (duchesse de Savoie)** (1438–1483 ; Bourbon · Duchesse de Savoie) `f8c8bef2`
 - [ ] **Marguerite de Bourbon-Parme** (1847–1893 ; Bourbon-Parme · Duchesse de Madrid) `84a905a5`
 - [ ] **Marguerite de Brzeg** (1342–1386 ; Piast · Duchesse de Bavière) `142ffe90`
-- [ ] **Marguerite de France** (1279–1318 ; Capétiens · Reine d'Angleterre, 2e épouse d'Édouard Ier) `2d410458`
 - [ ] **Marguerite de Gueldre** (1436–1486 ; Gueldre · Comtesse palatine de Simmern) `685a8d8a`
 - [ ] **Marguerite de Hohenlohe-Neuenstein** (1480–1522 ; Hohenlohe · Comtesse palatine de Deux-Ponts) `1415ae9b`
 - [ ] **Marguerite de Huntingdon** (1194–1228 ; Dunkeld · Fille de David de Huntingdon, mère de Devorguilla) `5101a699`
 - [ ] **Marguerite de Navarre** (1128–1183 ; Navarre · Reine de Sicile, régente) `1ea528ad`
-- [ ] **Marguerite de Saxe (1469-1528)** (1469–1528 ; Wettin · Duchesse de Brunswick-Lunebourg) `c0d1d21e`
 - [ ] **Marguerite de Saxe-Wittenberg** (?–1429 ; Ascanie (Saxe-Wittenberg) · Duchesse de Brunswick-Lunebourg) `d4953097`
 - [ ] **Marguerite Karlsdotter** (1442–1462 ; Bonde · Enfant de Charles VIII) `9700f792`
 - [ ] **Maria Chvarnovna** (?–1206 ; Jotvingiens (Yatvag/Tchèque ?) · Grande-princesse de Vladimir) `e12fafad`
 - [ ] **Maria Skouratova-Bielskaïa** (?–1605 ; Skouratov-Bielski (boyards) · Tsarine) `90eb2d16`
-- [ ] **Maria Temrioukovna** (?–1569 ; Kabardes (Caucase) · Tsarine) `39da8009`
 - [ ] **Mariamne l'Hasmonéenne** (?–-29 ; Hasmonéens et Hérodiens · Épouse d'Hérode le Grand) `baf684e4`
 - [ ] **Marie d'Autriche (reine de Hongrie et de Bohême)** (1505–1558 ; Habsbourg · Reine de Hongrie et de Bohême, gouvernante des Pays-Bas) `ac6fa6c3`
 - [ ] **Marie de Bourgogne (duchesse de Savoie)** (1386–1428 ; Valois-Bourgogne · Duchesse de Savoie) `a94d698d`
@@ -3362,13 +3386,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Maurice, prince d'Orange (1843-1850)** (1843–1850 ; Orange-Nassau · Prince d'Orange) `b44cf5c8`
 - [ ] **Max, duc en Bavière** (1937–? ; Wittelsbach · Duc en Bavière) `941815b0`
 - [ ] **Mérenptah** (-1263–-1203 ; Dynastie XIX · Pharaon (règne : 1213-1203 av. J.-C.)) `c095fd4a`
-- [ ] **Merfyn Frych** (?–844 ; Rois de Gwynedd · Roi de Gwynedd (825-844)) `5e45fc23`
 - [ ] **Mibambwe IV Rutarindwa** (?–1896 ; Bami du Rwanda · Mwami du Rwanda (1895-1896)) `04dece44`
 - [ ] **Michel Asen II** (1270–? ; Asen · Tsar de Bulgarie (1277-1279)) `24a47649`
-- [ ] **Michel Asen IV** (1322–1355 ; Chichman · Co-tsar de Bulgarie) `bed0f6f7`
 - [ ] **Michel du Monténégro** (1908–1986 ; Petrović-Njegoš · Prince, fils de Mirko) `ba4afddc`
 - [ ] **Michel IX Paléologue** (1277–1320 ; Paléologue · Empereur byzantin) `c1acb5ac`
-- [ ] **Mikhaïl de Tver** (1271–1318 ; Riourikides · Grand-prince de Vladimir (1304-1318)) `0af7d790`
 - [ ] **Miloš Obrenović (fils de Jevrem)** (1829–1861 ; Obrenović · Père de Milan Ier) `cf2fd00e`
 - [ ] **Min de Jin (Sima Ye)** (300–318 ; Sima (Jin) · Dernier empereur des Jin occidentaux (313 à 316)) `e12b64a4`
 - [ ] **Mircea II** (1428–1446 ; Basarab · Voïvode de Valachie (1442, 1443)) `1c53c87c`
@@ -3381,14 +3402,11 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mohammed ibn Ali as-Senoussi** (1787–1859 ; Senoussi · Fondateur de la confrérie senoussie) `13fb03af`
 - [ ] **Mohammed ibn Saoud** (1687–1765 ; Al Saoud · Émir de Diriyya, fondateur du premier État saoudien) `cc802f41`
 - [ ] **Mokjong (Goryeo)** (980–1009 ; Goryeo (Wang) · Roi (997-1009)) `c994cfb5`
-- [ ] **Monmu** (683–707 ; Famille impériale du Japon · Empereur du Japon (n° 42)) `3c93e701`
 - [ ] **Moubarak Ier** (1299–1320 ; Sultanat de Delhi · Sultan de Delhi (1316-1320)) `da330ff7`
 - [ ] **Moubarak II** (?–1434 ; Sultanat de Delhi · Sultan de Delhi (1421-1434)) `90fee3e0`
 - [ ] **Moubarak le Grand** (1837–1915 ; Al Sabah · Cheikh du Koweït (1896-1915)) `52d898fa`
 - [ ] **Moulay Hassan (prince héritier)** (2003–? ; Alaouites · Prince héritier du Maroc) `20fcdb6d`
 - [ ] **Moulay Hicham ben Mohammed** (1748–1798 ; Alaouites · Fils de Mohammed III, père d'Abd al-Rahman) `771a32bc`
-- [ ] **Moulay Ismaïl** (1645–1727 ; Alaouites · Sultan du Maroc (1672-1727)) `e39385b1`
-- [ ] **Moulay Slimane** (1766–1822 ; Alaouites · Sultan du Maroc (1792-1822)) `6dccf8a4`
 - [ ] **Moulay Yazid** (1750–1792 ; Alaouites · Sultan du Maroc (1790-1792)) `99db75ed`
 - [ ] **Mu de Jin (Sima Dan)** (343–361 ; Sima (Jin) · Empereur de Chine (344 à 361)) `471059f2`
 - [ ] **Muawiya Ier** (597–680 ; Omeyyades · Premier calife omeyyade (661-680)) `9f64afb1`
@@ -3400,20 +3418,13 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Muhammad II** (?–1302 ; Nasrides · Émir de Grenade (1273-1302)) `28783954`
 - [ ] **Muhammad III as-Sadiq** (1813–1882 ; Husseinites · Bey de Tunis (1859-1882)) `8b1cb4b5`
 - [ ] **Muhammad IV** (?–1333 ; Nasrides · Émir de Grenade (1325-1333)) `0f604033`
-- [ ] **Muhammad IV al-Hadi** (1855–1906 ; Husseinites · Bey de Tunis (1902-1906)) `b890fb38`
 - [ ] **Muhammad V** (?–1391 ; Nasrides · Émir de Grenade) `de95c3c4`
-- [ ] **Muhammad V an-Nasir** (1855–1922 ; Husseinites · Bey de Tunis (1906-1922)) `fee87e98`
-- [ ] **Muhammad VII al-Munsif** (1881–1948 ; Husseinites · Bey de Tunis (1942-1943)) `78dc3230`
 - [ ] **Mulhim Chéhab** (?–1759 ; Chéhab · Émir du Mont-Liban (1732-1753)) `7277f9d0`
-- [ ] **Mumtaz Mahal** (1593–1631 ; Empire moghol · Impératrice, épouse de Shah Jahan) `2d2dd727`
 - [ ] **Munia Mayor de Castille** (995–1067 ; Jiménez · Comtesse d'Aragon) `b1a652ce`
 - [ ] **Munjong (Goryeo)** (1019–1083 ; Goryeo (Wang) · Roi (1046-1083)) `22250824`
 - [ ] **Munjong (Yi Hyang)** (1414–1452 ; Joseon (Yi) · Roi (1450-1452)) `8124b59c`
 - [ ] **Musbah bint Nasser** (1884–1961 ; Hachémites · Épouse de Abdallah Ier) `3ada60d6`
 - [ ] **Mustafa ben Mahmoud** (1786–1837 ; Husseinites · Bey de Tunis (1835-1837)) `744d8ad1`
-- [ ] **Mustafa Ier** (1591–1639 ; Ottomans · Sultan) `426071c6`
-- [ ] **Mustafa II** (1664–1703 ; Ottomans · Sultan) `5dbefe08`
-- [ ] **Mustafa III** (1717–1774 ; Ottomans · Sultan) `d1fcf9e8`
 - [ ] **Mutara II Rwogera** (?–1867 ; Bami du Rwanda · Mwami du Rwanda (1845-1867)) `396fe252`
 - [ ] **Myeongjong (Goryeo)** (1131–1202 ; Goryeo (Wang) · Roi (1170-1197), mis sur le trône par les généraux) `c0b1db24`
 - [ ] **Myeongjong (Yi Hwan)** (1534–1567 ; Joseon (Yi) · Roi (1545-1567)) `76897351`
@@ -3421,21 +3432,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Nasr I** (?–892 ; Samanides · Émir samanide (864-892)) `37a12ac7`
 - [ ] **Naungdawgyi** (1734–1763 ; Konbaung · Roi de Birmanie (1760-1763)) `65892269`
 - [ ] **Néfertari** (?–-1255 ; Dynastie XIX · Grande épouse royale de Ramsès II) `25299975`
-- [ ] **Néfertiti** (-1370–-1330 ; Dynastie XVIII · Grande épouse royale d'Akhénaton) `8d94a368`
 - [ ] **Ninmyō** (808–850 ; Famille impériale du Japon · Empereur du Japon (n° 54)) `2d883569`
 - [ ] **Nur al-Din (Nur ad-Din Mahmud)** (?–1174 ; Zengides · Émir d'Alep puis de Damas (1146-1174)) `9339d509`
-- [ ] **Nurbanu Sultan** (1525–1583 ; Ottomans · Épouse de Selim II, mère de Mourad III) `d2909b59`
-- [ ] **Nurhaci (Qing Taizu)** (1559–1626 ; Qing (Aisin Gioro) · Fondateur de la dynastie (khan des Jin postérieurs)) `c2581fba`
 - [ ] **Oda de Haldensleben** (955–1023 ; Haldensleben (marche du Nord) · Duchesse des Polanes) `aec9bfc0`
 - [ ] **Oda de Hesse** (870–903 ; Conradiens / Carolingiens · Impératrice d'Occident) `8a60705c`
-- [ ] **Olaf Magnusson** (1099–1115 ; Norvège · Co-roi de Norvège) `3ccb3f4a`
 - [ ] **Olav IV** (1370–1387 ; Folkung · Roi de Norvège et de Danemark) `cafe94f6`
-- [ ] **Öljaitü** (1280–1316 ; Ilkhans · Ilkhan (1304-1316)) `715b5577`
-- [ ] **Omar II** (680–720 ; Omeyyades · Calife omeyyade (717-720)) `27ff14a3`
 - [ ] **Omar Shah** (?–1316 ; Sultanat de Delhi · Sultan de Delhi (1316)) `4bb7e521`
 - [ ] **On est en direct ?** (1200–1400 ; Roi du monde) `491d0109`
 - [ ] **Ortrud de Schleswig-Holstein-Sonderbourg-Glücksbourg** (1925–1980 ; Schleswig-Holstein-Glücksbourg · Princesse de Hanovre) `0f6e1faa`
-- [ ] **Oscar de Suède** (2016–? ; Bernadotte · Prince, duc de Skåne) `42a4cec3`
 - [ ] **Othon de Savoie** (?–1057 ; Maison de Savoie · Comte de Savoie) `1e1cbf2e`
 - [ ] **Otton** (1848–1916 ; Wittelsbach · Roi de Bavière (titulaire, incapacité)) `7eacf259`
 - [ ] **Otton V le Victorieux** (1439–1471 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `f8fb1fe4`
@@ -3447,8 +3451,6 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Pedro Theon** (?–867 ; Comte galicien) `44aa745d`
 - [ ] **Pereïaslava Danilovna** (?–1283 ; Riourikides (Galicie-Volhynie) · Princesse, duchesse de Mazovie) `44e3657b`
 - [ ] **Petru Aron** (?–1470 ; Mușat · Voïvode de Moldavie (1451-1457)) `b75b56d0`
-- [ ] **Philarète (Fiodor Romanov)** (1553–1633 ; Romanov · Patriarche de Moscou, père de Michel Ier) `5e818510`
-- [ ] **Philipp de Liechtenstein** (1946–? ; Liechtenstein · Prince) `5b1a76f0`
 - [ ] **Philippe d'Angleterre** (1394–1430 ; Lancastre · Reine de Danemark, de Norvège et de Suède) `44773957`
 - [ ] **Philippe II** (?–-336 ; Argéades · Roi de Macédoine (360/59-336 av. J.-C.)) `0c175805`
 - [ ] **Pierre de Cantabrie** (680–710) `65dbc2a8`
@@ -3459,11 +3461,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Prijezda Ier** (?–1287 ; Kotromanić · Ban de Bosnie (v. 1250-1287)) `5724efa0`
 - [ ] **Prince Deokheung** (1530–1559 ; Joseon (Yi) · Père de Seonjo) `b045d3b5`
 - [ ] **Prince héritier Hyomyeong** (1809–1830 ; Joseon (Yi) · Père de Heonjong) `4c6a1522`
-- [ ] **Prince Jeongwon (Wonjong)** (1580–1619 ; Joseon (Yi) · Père d'Injo, roi à titre posthume) `881f06ef`
 - [ ] **Princesse byzantine (1re épouse de Vsevolod Ier)** (?–1067 ; Byzance (Monomaque ?) · Grande-princesse de Kiev) `208e92c2`
 - [ ] **Princesse Yuan de Lu** (?–-187 ; Han (Liu) · Fille de Gaozu et de l'impératrice Lü) `e6587c65`
 - [ ] **Ptolémée Ier Sôter** (-369–-282 ; Ptolémées · Fondateur de la dynastie lagide, roi d'Égypte (-305 à -283)) `aff5643c`
-- [ ] **Ptolémée III Évergète** (-280–-222 ; Ptolémées · Roi d'Égypte (-246 à -222)) `379782c2`
 - [ ] **Ptolémée IV Philopator** (-244–-204 ; Ptolémées · Roi d'Égypte (-221 à -204)) `ec3bbbf4`
 - [ ] **Ptolémée V Épiphane** (-210–-180 ; Ptolémées · Roi d'Égypte (-204 à -180)) `38c18d87`
 - [ ] **Ptolémée VI Philométor** (-186–-145 ; Ptolémées · Roi d'Égypte (-180 à -145)) `3687ecaf`
@@ -3475,13 +3475,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Qutb al-Din Aibak** (1150–1210 ; Sultanat de Delhi · Sultan de Delhi (1206-1210), dynastie des Mamelouks) `ebf84f47`
 - [ ] **Qutb al-Din Muhammad** (?–1149 ; Ghurides · Frère de Sayf al-Din Suri) `e6d2f555`
 - [ ] **Ramire Sánchez de Monzón** (1070–1130 ; Maison Jiménez (Navarre) · Seigneur de Monzón, petit-fils de García III) `40a576f3`
-- [ ] **Ramsès Ier** (?–-1290 ; Dynastie XIX · Pharaon, fondateur de la XIXe dynastie (règne : 1292-1290 ou 1295-1294 av. J.-C.)) `0b3840f4`
-- [ ] **Ramsès II** (-1303–-1213 ; Dynastie XIX · Pharaon (règne : 1279-1213 av. J.-C.)) `d81941e9`
 - [ ] **Ranavalona I** (1778–1861 ; Monarchie merina · Reine de Madagascar (1828-1861)) `517edffc`
 - [ ] **Raphaël Leszczyński** (1650–1703 ; Leszczyński · Grand trésorier de la Couronne) `621766b1`
-- [ ] **Ras Makonnen** (1852–1906 ; Dynastie salomonide · Gouverneur du Harar, père de Haile Selassie) `414a8326`
 - [ ] **Rastko Nemanjić (saint Sava)** (1171–1236 ; Nemanjić · Premier archevêque de Serbie, saint) `def1dd6a`
-- [ ] **Razia** (1205–1240 ; Sultanat de Delhi · Sultane de Delhi (1236-1240)) `080f94fe`
 - [ ] **Reine douairière Xuan (Lady Mi)** (?–-265 ; Mi (Chu) · Reine douairière de Qin, régente) `b92d0cb0`
 - [ ] **Reine Huiwen (de Wei)** (?–-305 ; Wei · Reine de Qin) `f10905fb`
 - [ ] **Rhodri ab Owain Gwynedd** (?–1195 ; Rois de Gwynedd · Roi de Gwynedd (1175-1195)) `a3cc1e79`
@@ -3493,18 +3489,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Richeza de Pologne (reine de Hongrie)** (1013–1075 ; Piast · Reine de Hongrie) `fb5bf6d6`
 - [ ] **Rikissa Birgersdotter** (1238–? ; Folkung · Fille de Birger Jarl) `3117824b`
 - [ ] **Rikissa Magnusdotter** (1285–1347 ; Folkung · Fille de Magnus Ladulås) `48692c36`
-- [ ] **Rinchinbal (Yuan Ningzong)** (1326–1332 ; Gengiskhanides · Empereur Yuan (1332)) `1e09858f`
 - [ ] **Robert-Hugues de Bourbon-Parme** (1909–1974 ; Bourbon-Parme · Duc de Parme (titulaire)) `ebf25ee3`
 - [ ] **Roger, duc de Pouille** (1118–1148 ; Hauteville · Fils de Roger II) `1592762d`
 - [ ] **Roi Wen de Zhou (Ji Chang)** (-1152–-1050 ; Zhou (Ji) · Seigneur de l'Ouest, fondateur de la puissance des Zhou) `b3404d93`
-- [ ] **Romain Ier Lécapène** (?–948 ; Macédonienne · Empereur byzantin) `6247fa62`
-- [ ] **Romain II** (938–963 ; Macédonienne · Empereur byzantin) `3951bb06`
 - [ ] **Romain III Argyre** (968–1034 ; Macédonienne · Empereur byzantin) `8bd16c09`
 - [ ] **Roman** (930–997 ; Krum · Tsar de Bulgarie (977-997)) `b79f29e6`
 - [ ] **Roman Iourievitch Zakharine-Iouriev** (?–1543 ; Romanov · Boyard, ancêtre des Romanov) `5f86a171`
 - [ ] **Rupert du Palatinat (1481-1504)** (1481–1504 ; Wittelsbach (Palatinat) · Comte palatin) `c212fba2`
-- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `0b08be0d`
 - [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `31bbe0c2`
+- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `0b08be0d`
 - [ ] **Ruzi Ying (Liu Ying)** (5–25 ; Han (Liu) · Prince héritier, régent nominal (6-9), arrière-arrière-petit-fils de Xuan) `ed9f8fe6`
 - [ ] **Sabah Ier ben Jaber** (1700–1762 ; Al Sabah · Premier cheikh du Koweït (1752-1762)) `4f567e32`
 - [ ] **Sabah II** (1784–1866 ; Al Sabah · Cheikh du Koweït (1859-1866)) `c1574d25`
@@ -3523,13 +3516,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Saqr ben Zayed** (?–1928 ; Al Nahyan · Cheikh d'Abou Dhabi (1926-1928)) `fdfb024f`
 - [ ] **Sayf al-Din Ghazi II** (?–1181 ; Zengides · Émir de Mossoul (1170-1180)) `929ffe28`
 - [ ] **Sayri Túpac** (?–1560 ; Sapa Inca · Sapa Inca (1544-1560)) `98de2f2e`
-- [ ] **Sejong le Grand (Yi Do)** (1397–1450 ; Joseon (Yi) · Roi (1418-1450), inventeur du hangeul) `a2363b5a`
 - [ ] **Seongjong (Goryeo)** (961–997 ; Goryeo (Wang) · Roi (981-997)) `c905c044`
 - [ ] **Seongjong (Yi Hyeol)** (1457–1494 ; Joseon (Yi) · Roi (1469-1494)) `8f10ab82`
 - [ ] **Seonjong (Goryeo)** (1049–1094 ; Goryeo (Wang) · Roi (1083-1094)) `cf19ef77`
-- [ ] **Shah Jahan** (1592–1666 ; Empire moghol · Empereur moghol (1628-1658), bâtisseur du Taj Mahal) `961c8ff8`
-- [ ] **Shahrukh Mirza** (1377–1447 ; Timourides · Souverain timouride (1405-1447)) `4d484653`
-- [ ] **Shōwa (Hirohito)** (1901–1989 ; Famille impériale du Japon · Empereur du Japon (n° 124)) `b92d3713`
 - [ ] **Sikandar Ier** (?–1394 ; Sultanat de Delhi · Sultan de Delhi (1394)) `f49f797e`
 - [ ] **Sikandar II (Sikandar Lodi)** (1458–1517 ; Sultanat de Delhi · Sultan de Delhi (1489-1517)) `018d89c0`
 - [ ] **Sima Chong (prince de Donghai)** (311–341 ; Sima (Jin) · Fils de Yuan) `1fd16fbf`
@@ -3540,17 +3529,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sima Yan (prince Xiao de Wu)** (281–311 ; Sima (Jin) · Fils de Wu, père de Min) `3c5235e2`
 - [ ] **Simon Maccabée** (-184–-135 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque (-142 à -135)) `f796998a`
 - [ ] **Sinjong (Goryeo)** (1144–1204 ; Goryeo (Wang) · Roi (1197-1204)) `b5e99dc0`
-- [ ] **Smbat Ier d'Arménie** (?–914 ; Dynasties d'Arménie · Roi d'Arménie (890-914)) `ad17990f`
 - [ ] **Sobhuza II** (1899–1982 ; Rois d'Eswatini · Roi d'Eswatini (1921-1982)) `e3ef42f6`
-- [ ] **Soltan Hosein** (1668–1727 ; Safavides · Shah (1694-1722), renversé par les Afghans) `d823ed07`
 - [ ] **Sophie de Brandebourg-Stendal** (?–1356 ; Ascanie (Brandebourg) · Duchesse de Brunswick-Lunebourg) `70d53858`
 - [ ] **Sophie de Halchany** (1405–1461 ; Halchany (Lituanie) · Reine de Pologne) `c7aacf47`
-- [ ] **Sophie de Poméranie** (?–1406 ; Poméranie · Duchesse de Brunswick-Lunebourg) `0daddf1b`
-- [ ] **Sophie Paléologue** (1455–1503 ; Paléologue (Byzance) · Grande-princesse de Moscou) `d5fa4dd2`
 - [ ] **Sophie-Charlotte de Brandebourg-Bayreuth** (?–1747 ; Hohenzollern (Brandebourg-Bayreuth) · Duchesse de Saxe-Weimar-Eisenach) `1e3cec19`
 - [ ] **Sophie-Hedwige de Saxe-Mersebourg** (1660–1686 ; Wettin (branche albertine de Saxe-Mersebourg) · Duchesse de Saxe-Saalfeld) `8234afbb`
 - [ ] **Sophie-Madeleine de Danemark** (1746–1813 ; Oldenbourg · Reine de Suède) `59349703`
-- [ ] **Sorghaghtani Beki** (1190–1252 ; Kerait · Épouse de Tolui, mère de quatre grands khans) `14b8e74c`
 - [ ] **Stanislas Poniatowski** (1676–1762 ; Poniatowski · Castellan de Cracovie) `3379d8fd`
 - [ ] **Stefan Uroš III Dečanski** (1285–1331 ; Nemanjić · Roi de Serbie (1322-1331)) `a5c822ee`
 - [ ] **Stenkil** (?–1066 ; Suède · Roi de Suède) `91f842db`
@@ -3569,10 +3553,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Susan Cullen-Ward** (?–2004 ; Cullen-Ward (Australie) · Épouse de Leka Ier) `20ed403d`
 - [ ] **Svarn Danilovitch** (?–1269 ; Riourikides (Galicie-Volhynie) · Prince de Chełm, grand-prince de Lituanie (1264-1267)) `611a870a`
 - [ ] **Sven Knutsson** (1016–1035 ; Maison de Jelling · Roi de Norvège et Prince du Danemark) `b587bb6e`
-- [ ] **Sverker Ier** (1100–1156 ; Suède · Roi de Suède) `0963db0d`
 - [ ] **Sverre Sigurdsson** (1151–1202 ; Norvège · Roi de Norvège) `2818c634`
 - [ ] **Taejo (Wang Geon)** (877–943 ; Goryeo (Wang) · Fondateur de Goryeo (918-943)) `61cc1040`
-- [ ] **Taejong (Yi Bang-won)** (1367–1422 ; Joseon (Yi) · Roi (1400-1418)) `439dd911`
 - [ ] **Tahnoun ben Zayed** (1857–1912 ; Al Nahyan · Cheikh d'Abou Dhabi (1909-1912)) `ef3660c4`
 - [ ] **Tahnun ben Shakhbut** (?–1833 ; Al Nahyan · Cheikh d'Abou Dhabi (1818-1833)) `cf0958fb`
 - [ ] **Taimur ben Fayçal** (1886–1965 ; Al Said · Sultan d'Oman (1913-1932)) `68bf9709`
@@ -3585,19 +3567,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Tenmu** (622–686 ; Famille impériale du Japon · Empereur du Japon (n° 40)) `70066139`
 - [ ] **tesq** (1200–3000 ; Roi de France) `b3714680`
 - [ ] **Tewfik Pacha** (1852–1892 ; Dynastie de Méhémet-Ali · Khédive d'Égypte (1879-1892)) `46ff9fe1`
-- [ ] **Tharrawaddy** (1787–1846 ; Konbaung · Roi de Birmanie (1837-1846)) `c81fd4be`
 - [ ] **Théodora Comnène** (1134–1184 ; Comnène (Byzance) · Duchesse d'Autriche) `3e4593e0`
 - [ ] **Théodore Svetoslav** (?–1322 ; Terter · Tsar de Bulgarie (1300-1322)) `83920605`
 - [ ] **Thérèse d'Entença** (1300–1327 ; Comtesse d'Urgell) `4d7e8b7d`
 - [ ] **Thérèse Lourenço** (1330–? ; Maison de Bourgogne (Portugal) · Mère de Jean Ier d'Aviz) `15907b86`
 - [ ] **Thibaut** (535–555 ; Mérovingiens · Roi de Reims) `b6decbfd`
-- [ ] **Thieu Tri** (1807–1847 ; Dynastie des Nguyen · Empereur du Viêt Nam (1841-1847)) `2602e809`
 - [ ] **Thoutmôsis II** (?–-1479 ; Dynastie XVIII · Pharaon (règne : 1493-1479 av. J.-C.)) `6fcfb05d`
 - [ ] **Thoutmôsis IV** (?–-1391 ; Dynastie XVIII · Pharaon) `0c954b62`
-- [ ] **Tigrane II le Grand** (-140–-55 ; Dynasties d'Arménie · Roi d'Arménie (-95 à -55)) `f0557681`
-- [ ] **Timur (Tamerlan)** (?–1405 ; Timourides · Fondateur de l'empire timouride (1370-1405)) `24c676c6`
 - [ ] **Titus Flavius Sabinus II** (?–69 ; Flaviens · Exécuté le 19 décembre 69) `b57ad69f`
-- [ ] **Toghon Temür (Yuan Huizong)** (1320–1370 ; Gengiskhanides · Dernier empereur Yuan (1333-1368)) `315f0c13`
 - [ ] **Toirdelbach Ua Briain** (1009–1086 ; Dál gCais · Roi de Munster, grand roi avec opposition) `26c0d1f7`
 - [ ] **Tora Torbergsdatter** (1025–? ; Torberg · Reine de Norvège) `f2088c12`
 - [ ] **Toussoun Pacha** (1794–1816 ; Dynastie de Méhémet-Ali · Fils de Méhémet-Ali, père d'Abbas Ier) `4eb2d6bf`
@@ -3605,30 +3582,22 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Touya** (?–-1257 ; Dynastie XIX · Grande épouse royale de Séthi Ier, mère de Ramsès II) `9d8353ab`
 - [ ] **Toyotomi Hideyoshi** (1537–1598 ; Oda et Toyotomi · Régent (kanpaku), unificateur du Japon) `5b8a9dd4`
 - [ ] **Tu Duc** (1829–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1847-1883)) `ea6c09ca`
-- [ ] **Tugh Temür (Yuan Wenzong)** (1304–1332 ; Gengiskhanides · Empereur Yuan (1328-1332)) `1461633a`
-- [ ] **Tughril** (990–1063 ; Seldjoukides · Premier sultan seldjoukide (1037-1063)) `a79b748a`
 - [ ] **Túpac Huallpa** (?–1533 ; Sapa Inca · Sapa Inca (1533)) `183a7ccd`
 - [ ] **Turki ben Said** (1832–1888 ; Al Said · Sultan d'Oman (1871-1888)) `4401f34e`
 - [ ] **Turki ibn Abdallah** (1755–1834 ; Al Saoud · Fondateur du second État saoudien (1824-1834)) `72b05d89`
 - [ ] **U (Goryeo)** (1365–1389 ; Goryeo (Wang) · Roi (1374-1388), détrôné) `9d981fb7`
 - [ ] **Uda** (866–931 ; Famille impériale du Japon · Empereur du Japon (n° 59)) `e556b2c8`
 - [ ] **Uijong (Goryeo)** (1127–1173 ; Goryeo (Wang) · Roi (1146-1170), détrôné) `18dbd929`
-- [ ] **Ulf Thorgilsson** (?–1026 ; Ulf · Jarl, père de Sven II) `f3414b87`
 - [ ] **Ulrique-Éléonore** (1688–1741 ; Maison du Palatinat-Deux-Ponts · Reine de Suède (abdique en 1720)) `36ca6e33`
 - [ ] **Ursule de Saxe-Lauenbourg** (1545–1620 ; Saxe-Lauenbourg · Duchesse de Brunswick-Dannenberg) `f6412c5d`
 - [ ] **Uthman ben Ali** (1763–1814 ; Husseinites · Bey de Tunis (sept.-déc. 1814)) `f56cd046`
-- [ ] **Uzun Hasan** (?–1478 ; Aq Qoyunlu · Souverain Aq Qoyunlu (1452-1478)) `d1b27d13`
-- [ ] **Valdemar Magnusson** (1282–1318 ; Folkung · Duc de Finlande) `9131bd2e`
 - [ ] **Valentinien III** (?–455 ; Théodosiens · Empereur romain d'Occident (425-455)) `9209a634`
 - [ ] **Vassili le Louche** (1421–1448 ; Riourikides · Grand-prince de Moscou (1434)) `363a7d67`
-- [ ] **Vespasien** (?–79 ; Flaviens · Empereur romain (69-79)) `d210c812`
-- [ ] **Viatcheslav Ier** (1083–1154 ; Riourikides · Grand-prince de Kiev (1139, 1150)) `5687b5b8`
 - [ ] **Victoire della Rovere** (1622–1694 ; Della Rovere · Grande-duchesse de Toscane) `34cf979b`
 - [ ] **Victorin de Poděbrady** (1443–1500 ; Poděbrady · Duc de Münsterberg) `e50cd7ef`
 - [ ] **Viracocha** (?–1438 ; Sapa Inca · Sapa Inca (c. 1410-1438)) `4220ec94`
 - [ ] **Vlad IV le Moine** (?–1496 ; Basarab · Voïvode de Valachie (1481-1495)) `d0088211`
 - [ ] **Vladislas II Jagellon** (1456–1516 ; Jagellon · Roi de Bohême (1471-1516) et de Hongrie (1490-1516)) `6f8d901c`
-- [ ] **Vladislav II** (1110–1174 ; Přemyslides · Duc (1140-1158), puis premier roi de Bohême (1158-1172)) `de5d3754`
 - [ ] **Vsevolod III « Gros-Nid »** (1154–1212 ; Riourikides · Grand-prince de Vladimir (1176-1212)) `a4776680`
 - [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `09184115`
 - [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `f27dc05d`
@@ -3645,18 +3614,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Wu de Qin (prince Dang)** (-329–-307 ; Qin (Ying) · Roi de Qin (-310 à -307)) `4e486737`
 - [ ] **Xavier, duc d'Aquitaine** (1753–1754 ; Bourbon · Fils du Dauphin) `9204233b`
 - [ ] **Xénia Chestova (Marfa)** (1560–1631 ; Chestov (boyards) · Mère de Michel Ier) `f3f378a8`
-- [ ] **Xerxès Ier** (-518–-465 ; Achéménides · Roi des rois (-486 à -465), guerres médiques) `30326bb6`
 - [ ] **Xhemal Pacha Zogolli** (?–1911 ; Zogu · Père de Zog Ier) `f72c159a`
 - [ ] **Xiahou Hui (impératrice Jinghuai)** (211–234 ; Xiahou · Première épouse de Sima Shi) `ceeacadd`
 - [ ] **Xiaowen de Qin (Lord Anguo)** (-302–-250 ; Qin (Ying) · Roi de Qin (-250, trois jours)) `c502f99f`
 - [ ] **Xiaowu de Jin (Sima Yao)** (362–396 ; Sima (Jin) · Empereur de Chine (372 à 396)) `e8ec80d1`
 - [ ] **Xie Jiu (Shuyuan)** (?–300 ; Xie · Concubine de Wu puis de Hui, mère du prince héritier) `4d01e923`
-- [ ] **Xuande (Zhu Zhanji)** (1399–1435 ; Ming (Zhu) · Empereur (1425-1435)) `aab34ef2`
 - [ ] **Yahya ibn Asad** (?–855 ; Samanides · Gouverneur samanide de Chach (819-855)) `b136c62b`
 - [ ] **Yang Huiyu (impératrice Jingxian)** (214–278 ; Yang · Épouse de Sima Shi) `50145c6b`
-- [ ] **Yazid Ier** (646–683 ; Omeyyades · Calife omeyyade (680-683)) `7757ff58`
 - [ ] **Yejong (Goryeo)** (1079–1122 ; Goryeo (Wang) · Roi (1105-1122)) `4e6fa8bc`
-- [ ] **Yejong (Yi Hwang)** (1450–1469 ; Joseon (Yi) · Roi (1468-1469)) `cc4ed8e3`
 - [ ] **Yolande de Courtenay** (1200–1233 ; Courtenay · Reine de Hongrie) `5f7f6f8b`
 - [ ] **Yolande de Hongrie (duchesse de Grande-Pologne)** (1235–1298 ; Árpád · Duchesse de Grande-Pologne) `d0faa107`
 - [ ] **Yu Daolian (impératrice Xiao)** (?–366 ; Yu · Impératrice de Chine) `d19bfc6c`
@@ -3674,29 +3639,64 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Zhenjin** (1243–1286 ; Gengiskhanides · Prince héritier, fils de Kubilaï) `b0bae3f2`
 - [ ] **Zhuangxiang de Qin (Zichu)** (-281–-247 ; Qin (Ying) · Roi de Qin (-250 à -247)) `1d792b8b`
 - [ ] **Ziying** (?–-206 ; Qin (Ying) · Dernier souverain de Qin (-207), tué par Xiang Yu) `5b44e1ea`
-- [ ] **Zog Ier d'Albanie** (1895–1961 ; Zogu · Président (1925), puis roi des Albanais (1928-1939)) `51a7fbf3`
 - [ ] **Zoltán** (880–947 ; Árpád · Grand-prince des Hongrois) `734cb1d9`
 - [ ] **Zubayda bint Jafar** (765–831 ; Abbassides · Épouse de Haroun al-Rachid, mère d'al-Amin) `db9e0dab`
 - [ ] **Zwentibold** (870–900 ; Carolingiens · Roi de Lotharingie) `5213b631`
 
 ## B3. Sans photo — cherchée, rien de libre trouvé
 
+- [ ] **Adélaïde del Vasto** (1075–1118 ; Aleramici · Comtesse de Sicile, reine de Jérusalem) `faf8d9f2` — image trouvée mais écartée (pas un portrait)
+- [ ] **Agnès de Hohenstaufen** (1176–1204 ; Comptesse palatin du Rhin) `d114d8de` — image trouvée mais écartée (pas un portrait)
 - [ ] **Al-Abbas ibn Abd al-Muttalib** (566–653 ; Abbassides · Oncle du prophète Mahomet, ancêtre des Abbassides) `98325c62` — image trouvée mais écartée (pas un portrait)
+- [ ] **Al-Hakim bi-Amr Allah** (985–1021 ; Fatimides · Calife fatimide (996-1021)) `b6364da9` — image trouvée mais écartée (pas un portrait)
+- [ ] **Al-Kamil** (1177–1238 ; Ayyoubides · Sultan d'Égypte (1218-1238)) `dbe42d24` — image trouvée mais écartée (pas un portrait)
+- [ ] **Albert V de Mecklembourg** (?–1423 ; Mecklembourg · Duc de Mecklembourg) `da8eda4f` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ânkhesenamon** (-1348–? ; Dynastie XVIII · Grande épouse royale de Toutânkhamon) `c4e8c6dc` — image trouvée mais écartée (pas un portrait)
+- [ ] **Arsinoé IV** (-68–-41 ; Ptolémées · Sœur de Cléopâtre VII, reine rivale (-48 à -47)) `d7f3f108` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ban Jieyu** (-48–-6 ; Ban · Concubine de Cheng, poétesse) `4f2a61f0` — image trouvée mais écartée (pas un portrait)
+- [ ] **Bérengère de Navarre** (?–1230 ; Navarre · Reine d'Angleterre, épouse de Richard Cœur de Lion) `5b5ddf13` — image trouvée mais écartée (pas un portrait)
+- [ ] **Bohémond II d'Antioche** (1108–1130 ; Hauteville · Prince d'Antioche) `6c08352a` — image trouvée mais écartée (pas un portrait)
+- [ ] **Cambyse II** (?–-522 ; Achéménides · Roi des rois (-530 à -522), conquiert l'Égypte) `6e87c29c` — image trouvée mais écartée (pas un portrait)
+- [ ] **Catherine de Poděbrady** (1449–1464 ; Poděbrady · Reine de Hongrie (épouse de Matthias Corvin)) `3130abdd` — image trouvée mais écartée (pas un portrait)
+- [ ] **Christine-Élisabeth de Schleswig-Holstein-Sonderbourg** (1638–1679 ; Schleswig-Holstein-Sonderbourg · Duchesse de Saxe-Weimar) `5c81f376` — image trouvée mais écartée (pas un portrait)
 - [ ] **Cunégonde de Hohenstaufen** (1202–1248 ; Hohenstaufen · Reine de Bohême) `5d2ba58e` — image trouvée mais écartée (pas un portrait)
+- [ ] **David Ier** (1084–1153 ; Dunkeld · Roi d'Écosse) `f1844f54` — image trouvée mais écartée (pas un portrait)
+- [ ] **Donnchad mac Briain** (?–1064 ; Dál gCais · Roi de Munster, fils de Brian Boru) `ce6db3fd` — image trouvée mais écartée (pas un portrait)
 - [ ] **Éric de Mecklembourg** (?–1397 ; Mecklembourg · Prince de Suède) `1ff060bd` — image trouvée mais écartée (pas un portrait)
 - [ ] **Étienne VI Rareș** (1532–1552 ; Mușat · Voïvode de Moldavie (1551-1552)) `1a1a6633` — image trouvée mais écartée (pas un portrait)
+- [ ] **Eystein II** (1125–1157 ; Norvège · Roi de Norvège) `c874ce63` — image trouvée mais écartée (pas un portrait)
 - [ ] **Frédéric Ier de Brandebourg** (1371–1440 ; Maison de Hohenzollern · Burgrave de Nuremberg (Frédéric VI), électeur de Brandebourg (1415)) `cc4d49c8` — image trouvée mais écartée (pas un portrait)
+- [ ] **Gaykhatu** (?–1295 ; Ilkhans · Ilkhan (1291-1295)) `89a77283` — image trouvée mais écartée (pas un portrait)
 - [ ] **Hildegarde de Germanie** (828–856 ; Carolingiens · Abbesse du Fraumünster) `ee857847` — image trouvée mais écartée (pas un portrait)
+- [ ] **Hyojong (Yi Ho)** (1619–1659 ; Joseon (Yi) · Roi (1649-1659)) `89badc38` — image trouvée mais écartée (pas un portrait)
 - [ ] **Inge Ier** (1135–1161 ; Norvège · Roi de Norvège) `9bfdbc46` — image trouvée mais écartée (pas un portrait)
+- [ ] **Irmengarde de Chiemsee** (?–866 ; Carolingiens · Abbesse de Chiemsee) `5c31d956` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ismail Samani** (?–907 ; Samanides · Émir samanide (892-907)) `cd63d971` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jacques Ier de Chypre** (1334–1398 ; Lusignan · Roi de Chypre (1382-1398)) `4c86b19e` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jean de Durazzo (de Gravina)** (1294–1336 ; Anjou-Naples · Duc de Durazzo, frère de Robert) `8f963624` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jeanne d'Angleterre (1165-1199)** (1165–1199 ; Plantagenêts · Reine de Sicile, comtesse de Toulouse) `d2bc229d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Marguerite de Bourbon (duchesse de Savoie)** (1438–1483 ; Bourbon · Duchesse de Savoie) `f8c8bef2` — image trouvée mais écartée (pas un portrait)
 - [ ] **Maria Miloslavskaïa** (1625–1669 ; Miloslavski (boyards) · Tsarine) `0a9222c3` — image trouvée mais écartée (pas un portrait)
+- [ ] **Maria Temrioukovna** (?–1569 ; Kabardes (Caucase) · Tsarine) `39da8009` — image trouvée mais écartée (pas un portrait)
 - [ ] **María Teresa Mestre y Batista** (1956–? ; Mestre (Cuba) · Grande-duchesse de Luxembourg) `b1738020` — image trouvée mais écartée (pas un portrait)
 - [ ] **Muhammad IV** (?–1445 ; Sultanat de Delhi · Sultan de Delhi (1434-1445)) `38effc62` — image trouvée mais écartée (pas un portrait)
 - [ ] **Nikita Romanovitch** (1522–1586 ; Romanov · Boyard, grand-père de Michel Ier) `736d7bde` — image trouvée mais écartée (pas un portrait)
+- [ ] **Nurbanu Sultan** (1525–1583 ; Ottomans · Épouse de Selim II, mère de Mourad III) `d2909b59` — image trouvée mais écartée (pas un portrait)
 - [ ] **Olaf III Kyrre** (1050–1093 ; Norvège · Roi de Norvège) `e7413b8d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Öljaitü** (1280–1316 ; Ilkhans · Ilkhan (1304-1316)) `715b5577` — image trouvée mais écartée (pas un portrait)
+- [ ] **Philipp de Liechtenstein** (1946–? ; Liechtenstein · Prince) `5b1a76f0` — image trouvée mais écartée (pas un portrait)
 - [ ] **Pierre Ier le Justicier** (1320–1367 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1357-1367)) `a061896a` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ramsès Ier** (?–-1290 ; Dynastie XIX · Pharaon, fondateur de la XIXe dynastie (règne : 1292-1290 ou 1295-1294 av. J.-C.)) `0b3840f4` — image trouvée mais écartée (pas un portrait)
+- [ ] **Sejong le Grand (Yi Do)** (1397–1450 ; Joseon (Yi) · Roi (1418-1450), inventeur du hangeul) `a2363b5a` — image trouvée mais écartée (pas un portrait)
+- [ ] **Shah Jahan** (1592–1666 ; Empire moghol · Empereur moghol (1628-1658), bâtisseur du Taj Mahal) `961c8ff8` — image trouvée mais écartée (pas un portrait)
 - [ ] **Sidonie de Poděbrady** (1449–1510 ; Poděbrady · Duchesse de Saxe) `b5ddfd0d` — image trouvée mais écartée (pas un portrait)
 - [ ] **Sigurd II Munn** (1133–1155 ; Norvège · Roi de Norvège) `9517bc67` — image trouvée mais écartée (pas un portrait)
 - [ ] **Siméon Ier le Grand** (864–927 ; Krum · Knèze puis premier tsar de Bulgarie (893-927)) `9c7ad2d4` — image trouvée mais écartée (pas un portrait)
 - [ ] **Solomon kaDinuzulu (Phumuzuzulu)** (1891–1933 ; Rois zoulous · Roi des Zoulous (1913-1933)) `3039f221` — image trouvée mais écartée (pas un portrait)
 - [ ] **Sybille de Bâgé** (?–1294 ; Bâgé · Comtesse de Savoie) `50455cff` — image trouvée mais écartée (pas un portrait)
+- [ ] **Tharrawaddy** (1787–1846 ; Konbaung · Roi de Birmanie (1837-1846)) `c81fd4be` — image trouvée mais écartée (pas un portrait)
+- [ ] **Thieu Tri** (1807–1847 ; Dynastie des Nguyen · Empereur du Viêt Nam (1841-1847)) `2602e809` — image trouvée mais écartée (pas un portrait)
 - [ ] **Vassili de Kostroma** (1241–1276 ; Riourikides · Grand-prince de Vladimir (1272-1276)) `0836af5d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Viatcheslav Ier** (1083–1154 ; Riourikides · Grand-prince de Kiev (1139, 1150)) `5687b5b8` — image trouvée mais écartée (pas un portrait)
+- [ ] **Xerxès Ier** (-518–-465 ; Achéménides · Roi des rois (-486 à -465), guerres médiques) `30326bb6` — image trouvée mais écartée (pas un portrait)
+- [ ] **Yejong (Yi Hwang)** (1450–1469 ; Joseon (Yi) · Roi (1468-1469)) `cc4ed8e3` — image trouvée mais écartée (pas un portrait)

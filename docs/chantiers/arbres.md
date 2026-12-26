@@ -2,6 +2,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-26 — arbres_v183 livrée et exécutée : 263 photos libres de plus (vague 4), cadrées, 0 lien cassé ; fiches sans année incluses (contrôle dynastie/titre, à revoir en priorité).
 - 2026-12-26 — arbres_v182 livrée et exécutée : 298 photos libres de plus (vague 3 bis, relues, cadrées). Fiche de suivi mise à jour (`arbres-photos-suivi.md`).
 - 2026-12-26 — arbres_v181 livrée et exécutée : 457 photos libres de plus (vague 3, Wikipédia/Wikidata + année concordante), déjà cadrées ; 457 liens testés OK. Bilan : voir `docs/chantiers/arbres-photos-suivi.md`.
 - 2026-12-26 — arbres_v180 : cadrage automatique (selon la forme de l’image) des 1 209 photos posées ; nouveau module `src/photoFraming.ts`. Fiche de suivi vivante : `docs/chantiers/arbres-photos-suivi.md` (cases à cocher par Martin, régénérée par `scripts/photos/suivi.py`).
@@ -233,7 +234,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v183** (`supabase/arbres/arbres_v183.sql`).  (v182 livrée et exécutée.)
+Prochaine migration : **arbres_v184** (`supabase/arbres/arbres_v184.sql`).  (v183 livrée et exécutée.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays
