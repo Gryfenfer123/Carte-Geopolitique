@@ -26,7 +26,7 @@ import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
 import { createGroupFiche } from "./groupFiche";
-import { initGroupBackLink } from "./groupBackLink";
+import { initGroupBackLink, armBackLink } from "./groupBackLink";
 import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
 import { ensureLabelsLayer, heaviestCluster, renderLabels, type LabelBox, type Spot } from "./groupLabels";
@@ -688,6 +688,10 @@ export function initGroupsSystem(deps: {
       if (gr) deps.openGroupDossier(id, gr.name || id, gr.color);
     },
     openCountry: (iso3) => deps.openCountryFiche?.(iso3),
+    openMemberCountry: (orgId, iso3) => {
+      armBackLink(orgId, () => ficheOrg.open(orgId));
+      deps.openCountryFiche?.(iso3);
+    },
   });
 
   function renderGroupsPanel() {

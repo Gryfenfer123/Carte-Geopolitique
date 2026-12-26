@@ -35,6 +35,17 @@ export interface BackLinkApi {
 
 const BAR_ID = "fiche-back-to-org";
 
+/** Retour armé par la petite fiche d'organisation : « on vient de cliquer un membre dans cette fiche ». */
+let armed: { orgId: string; reopen: () => void; at: number } | null = null;
+
+/** Appelé juste avant d'ouvrir la fiche d'un pays depuis la petite fiche d'une organisation. */
+export function armBackLink(orgId: string, reopen: () => void): void {
+  armed = { orgId, reopen, at: Date.now() };
+}
+
+/** Un retour armé ne vaut que pour l'ouverture de fiche qui suit immédiatement le clic. */
+export const ARMED_WINDOW_MS = 1500;
+
 export function initGroupBackLink(api: BackLinkApi): void {
   const groupsPanel = document.getElementById("groups-panel");
   const fichePanel = document.getElementById("fiche-panel");
@@ -46,7 +57,7 @@ export function initGroupBackLink(api: BackLinkApi): void {
     document.getElementById(BAR_ID)?.remove();
   }
 
-  function showBar(orgId: string) {
+  function showBar(orgId: string, reopen?: () => void) {
     const name = api.orgName(orgId);
     if (!name || !fichePanel) return;
     removeBar();
@@ -58,7 +69,8 @@ export function initGroupBackLink(api: BackLinkApi): void {
     bar.addEventListener("click", () => {
       removeBar();
       fichePanel.classList.remove("open");
-      api.reopenOrg(orgId);
+      if (reopen) reopen();
+      else api.reopenOrg(orgId);
     });
     const close = document.getElementById("fiche-close");
     // Juste après la croix de fermeture, avant le titre du pays.
@@ -87,7 +99,10 @@ export function initGroupBackLink(api: BackLinkApi): void {
     const open = fichePanel.classList.contains("open");
     if (!ficheWasOpen && open) {
       const target = decideBackTarget(state, Date.now());
-      if (target) showBar(target);
+      const arm = armed && Date.now() - armed.at <= ARMED_WINDOW_MS ? armed : null;
+      armed = null;
+      if (arm) showBar(arm.orgId, arm.reopen);
+      else if (target) showBar(target);
       else removeBar();
       state.orgAtClose = null;
     }

@@ -16,6 +16,8 @@ export type GroupFicheApi = {
   focus(id: string): void;
   openDossier(id: string): void;
   openCountry(iso3: string): void;
+  /** Clic sur un membre de la liste : ouvre sa fiche en gardant un « ← Retour à <organisation> ». */
+  openMemberCountry?(orgId: string, iso3: string): void;
 };
 
 const PANEL_ID = "group-fiche-panel";
@@ -106,7 +108,8 @@ export function createGroupFiche(api: GroupFicheApi) {
     const members = el("div", "gh-members");
     renderMemberBuckets(members, buckets, org.color || "#999", api.country, (iso3) => {
       close();
-      api.openCountry(iso3);
+      if (api.openMemberCountry) api.openMemberCountry(org.id, iso3);
+      else api.openCountry(iso3);
     });
     p.appendChild(members);
     p.classList.add("open");
