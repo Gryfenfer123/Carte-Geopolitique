@@ -33,3 +33,9 @@ export function suggestFraming(width: number, height: number, fileName: string):
   const y = r < 0.5 ? 0 : r < 0.65 ? 8 : r < 0.85 ? 15 : 20;
   return "#cadre=50," + y;
 }
+
+/** Balise <img> d'une photo avec son cadrage (même rendu pour la carte et l'aperçu de la fiche). */
+export function photoImgHtml(url: string, esc: (s: string) => string): string {
+  const f = parsePhotoFraming(url);
+  return '<img src="' + esc(f.src) + '" alt=""' + (f.style ? ' style="' + f.style + '"' : "") + ">";
+}

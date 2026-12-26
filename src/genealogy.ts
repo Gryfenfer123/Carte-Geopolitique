@@ -46,7 +46,10 @@ import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
-import { parsePhotoFraming } from "./photoFraming";
+import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
+
+// Aperçu de la fiche = même image, même cadrage que la carte (sinon décalage).
+const photoPreviewHtml = (url: string): string => photoImgHtml(url, escapeHtml);
 import { OPTIONS_ENVOI, prechargerPortraits } from "./imagesDossiers";
 import { GEN_MAX_ZOOM, GEN_MIN_ZOOM, lodForScale } from "./genealogyLod";
 import "./genealogyLod.css";
@@ -1794,7 +1797,7 @@ export function initGenealogySystem(deps: {
     ($("gen-m-dynasty") as HTMLInputElement).value = m?.dynasty || "";
     ($("gen-m-leader") as HTMLInputElement).checked = m?.is_leader || false;
     ($("gen-m-bio") as HTMLTextAreaElement).value = m?.bio || "";
-    $("gen-m-photo-preview").innerHTML = m?.photo_url ? '<img src="' + escapeHtml(m.photo_url) + '" alt="">' : "";
+    $("gen-m-photo-preview").innerHTML = m?.photo_url ? photoPreviewHtml(m.photo_url) : "";
     refreshPhotoRecropVisibility();
     renderMemberStatusChips();
     $("gen-m-save-status").textContent = "";
@@ -1828,7 +1831,7 @@ export function initGenealogySystem(deps: {
     ($("gen-m-leader") as HTMLInputElement).checked = foreignStates.get(m.id)?.is_leader || false;
     ($("gen-m-leader") as HTMLInputElement).disabled = !isAdmin();
     ($("gen-m-bio") as HTMLTextAreaElement).value = m.bio || "";
-    $("gen-m-photo-preview").innerHTML = m.photo_url ? '<img src="' + escapeHtml(m.photo_url) + '" alt="">' : "";
+    $("gen-m-photo-preview").innerHTML = m.photo_url ? photoPreviewHtml(m.photo_url) : "";
     ($("gen-m-photo-btn") as HTMLButtonElement).style.display = "none";
     ($("gen-m-photo-recrop-btn") as HTMLButtonElement).style.display = "none";
     // Statuts (anneaux cumulés) d'un membre étranger (demande de Martin) :
