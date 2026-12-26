@@ -84,13 +84,21 @@ header.app-header,
 /* ---------- Menu de gauche ---------- */
 #rail {
   position: absolute; left: 16px; top: 68px; z-index: 23; width: 92px;
-  max-height: calc(100% - 68px - 76px); overflow-y: auto; overflow-x: hidden;
+  /* s'arrête au-dessus des boutons de zoom (bas gauche, ~114 px + marge) : plus de chevauchement */
+  max-height: calc(100% - 68px - 190px); overflow-y: auto; overflow-x: hidden;
   padding: 6px; display: flex; flex-direction: column; gap: 4px;
   background: var(--d-paper); border-radius: var(--d-r-m);
   box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim);
   scrollbar-width: none;
 }
 #rail::-webkit-scrollbar { display: none; }
+/* Écrans peu hauts : entrées plus compactes pour que TOUT le menu (Paramètres compris) reste visible sans défiler */
+@media (max-height: 960px) {
+  #rail { gap: 2px; }
+  #rail .rail-item { min-height: 46px; padding: 5px 2px 4px; gap: 2px; }
+  #rail .rail-item .icon-svg { width: 20px; height: 20px; }
+}
+@media (max-height: 700px) { #rail { scrollbar-width: thin; } }
 #rail .rail-group { display: flex; flex-direction: column; gap: 2px; }
 #rail .rail-group-tools { margin-top: 4px; padding-top: 6px; border-top: 1.5px dashed var(--d-line); }
 #rail .rail-item {
@@ -198,7 +206,7 @@ header.app-header,
   /* Le compte ne montre que l'icône : le texte (« Se connecter » ou le nom) reste dans l'infobulle */
   #auth-trigger { width: 40px; padding: 0; font-size: 0; justify-content: center; }
   #rail { width: 64px; }
-  #rail .rail-item { min-height: 50px; font-size: 10.5px; }
+  #rail .rail-item { min-height: 46px; font-size: 10.5px; }
   #bottom-panel { left: 16px; width: calc(100% - 32px); bottom: 68px; }
   /* Les panneaux et la carte du pays passent par-dessus le menu et prennent toute la largeur */
   .panel.side-panel, #sources-panel, .auth-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
