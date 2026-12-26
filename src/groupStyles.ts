@@ -1,5 +1,3 @@
-import { flagSvgSpan } from "./countryNames";
-
 // ---------------------------------------------------------------------------
 // Aspects du surlignage des organisations sur la carte (choix de Martin en cours de test).
 // Logique pure + mémorisation du choix. Les styles eux-mêmes sont dans src/design/groups.css
@@ -99,59 +97,4 @@ export function hueOf(hex: string): number {
   else h = (r - g) / d + 4;
   h *= 60;
   return h < 0 ? h + 360 : h;
-}
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-/**
- * Motif « drapeau » d'un pays (id gd-flag-ISO3), créé une fois dans le SVG de la carte puis recalé à chaque dessin
- * sur le cadre (en pixels) du plus grand morceau du pays : le drapeau entier tient dans ce cadre, déformé si besoin,
- * au lieu d'être étiré sur tout le territoire (la France métropolitaine ne se retrouvait pas réduite à sa bande blanche
- * à cause de la Guyane et de la Réunion). Retourne false s'il n'y a pas de drapeau pour ce pays.
- */
-export function ensureFlagPattern(
-  svg: SVGSVGElement | null,
-  iso3: string,
-  slug: string,
-  iso2: string | null,
-  box: { x: number; y: number; w: number; h: number },
-): boolean {
-  if (!svg) return false;
-  const id = "gd-flag-" + iso3;
-  let pat = svg.querySelector<SVGPatternElement>("#" + CSS.escape(id));
-  if (!pat) {
-    const holder = flagSvgSpan(slug, iso2);
-    const flag = holder?.querySelector("svg");
-    if (!flag) return false;
-    let defs = svg.querySelector("defs");
-    if (!defs) {
-      defs = document.createElementNS(SVG_NS, "defs");
-      svg.insertBefore(defs, svg.firstChild);
-    }
-    pat = document.createElementNS(SVG_NS, "pattern");
-    pat.setAttribute("id", id);
-    pat.setAttribute("patternUnits", "userSpaceOnUse");
-    if (!flag.getAttribute("viewBox")) {
-      const w0 = parseFloat(flag.getAttribute("width") || "0");
-      const h0 = parseFloat(flag.getAttribute("height") || "0");
-      if (w0 > 0 && h0 > 0) flag.setAttribute("viewBox", `0 0 ${w0} ${h0}`);
-    }
-    flag.setAttribute("x", "0");
-    flag.setAttribute("y", "0");
-    flag.setAttribute("preserveAspectRatio", "none");
-    pat.appendChild(flag);
-    defs.appendChild(pat);
-  }
-  const w = Math.max(1, box.w);
-  const h = Math.max(1, box.h);
-  pat.setAttribute("x", String(box.x));
-  pat.setAttribute("y", String(box.y));
-  pat.setAttribute("width", String(w));
-  pat.setAttribute("height", String(h));
-  const flag = pat.firstElementChild;
-  if (flag) {
-    flag.setAttribute("width", String(w));
-    flag.setAttribute("height", String(h));
-  }
-  return true;
 }

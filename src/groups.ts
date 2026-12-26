@@ -25,6 +25,7 @@ import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
 import { initGroupBackLink } from "./groupBackLink";
+import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
 import { mainPolygon } from "./groupMarkers";
 import {
@@ -32,7 +33,6 @@ import {
   GROUP_STYLES,
   applyBackdrop,
   applyGroupStyle,
-  ensureFlagPattern,
   hasBackdropChoice,
   hueOf,
   readBackdrop,
@@ -798,20 +798,39 @@ export function initGroupsSystem(deps: {
     legend.render(visibleOrgs);
     // Aspect « Duotone » : le fond prend la teinte de la première organisation surlignée.
     if (items.length) document.body.style.setProperty("--gc-hue", String(Math.round(hueOf(items[0].color))));
-    // Aspect « Drapeaux » : chaque pays est rempli par son drapeau, cadré sur son plus grand morceau.
-    // Le contour porte la couleur de l'organisation ; un pays dans plusieurs organisations a un contour par organisation (bandes).
-    const flagFill = new Map<string, string>();
-    if (style === "drapeaux") {
-      const svg = deps.gGroupsLayer.node()?.ownerSVGElement ?? null;
-      items.forEach((it) => {
-        if (flagFill.has(it.iso3)) return;
-        const info = countryInfo(it.iso3);
-        if (!info) return;
-        const b = deps.geoPathBounds?.(mainPolygon(it.feature, it.iso3) as unknown as GeoJSON.GeoJSON);
-        if (!b) return;
-        const box = { x: b[0][0], y: b[0][1], w: b[1][0] - b[0][0], h: b[1][1] - b[0][1] };
-        if (ensureFlagPattern(svg, it.iso3, info.slug, info.iso2, box)) flagFill.set(it.iso3, "url(#gd-flag-" + it.iso3 + ")");
-      });
+    // Aspect « Drapeaux » : chaque pays est rempli par son drapeau, cadré sur son plus grand morceau (src/groupFlags.ts).
+    // Le contour (dessiné ensuite) a la couleur de l'organisation ; un pays dans plusieurs organisations a un contour par organisation.
+    const outlines = deps.gGroupsLayer.node();
+    if (outlines) {
+      const flagsLayer = ensureFlagsLayer(outlines);
+      if (style === "drapeaux") {
+        const entries: FlagEntry[] = [];
+        const seen = new Set<string>();
+        // Si un pays est à la fois membre et partenaire (cas rare), le statut le plus central l'emporte.
+        const best = new Map<string, Item>();
+        items.forEach((it) => {
+          const cur = best.get(it.iso3);
+          if (!cur || it.rank < cur.rank) best.set(it.iso3, it);
+        });
+        best.forEach((it) => {
+          if (seen.has(it.iso3)) return;
+          seen.add(it.iso3);
+          const info = countryInfo(it.iso3);
+          const b = deps.geoPathBounds?.(mainPolygon(it.feature, it.iso3) as unknown as GeoJSON.GeoJSON);
+          if (!info || !b) return;
+          entries.push({
+            iso3: it.iso3,
+            slug: info.slug,
+            iso2: info.iso2,
+            d: deps.geoPath(it.feature as unknown as GeoJSON.GeoJSON) || "",
+            box: { x: b[0][0], y: b[0][1], w: b[1][0] - b[0][0], h: b[1][1] - b[0][1] },
+            faded: it.rank > 0,
+          });
+        });
+        renderFlags(flagsLayer, entries);
+      } else {
+        clearFlags(flagsLayer);
+      }
     }
     deps.gGroupsLayer
       .selectAll<SVGPathElement, Item>("path")
@@ -828,8 +847,7 @@ export function initGroupsSystem(deps: {
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
       .style("--gc", (d) => d.color)
       // Largeur de la bande de contour (drapeaux) : la première organisation est la plus large, la dernière la plus fine.
-      .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6))
-      .style("fill", (d) => (d.slot === 0 ? flagFill.get(d.iso3) ?? null : null));
+      .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6));
   }
 
   // -------------------------------------------------------------------------
