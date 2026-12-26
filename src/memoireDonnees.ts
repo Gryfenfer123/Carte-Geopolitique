@@ -134,9 +134,14 @@ export function avecMemoire(suite: typeof fetch): typeof fetch {
 }
 
 /** Sur ordinateur et connexion correcte seulement (sur téléphone, on ne consomme pas le forfait). */
-export function demarrerPrechargement() {
+/** Ordinateur avec une bonne connexion : on peut charger à l'avance sans coûter de forfait mobile. */
+export function connexionConfortable(): boolean {
   const connexion = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (window.matchMedia("(pointer: coarse)").matches || connexion?.saveData || /2g|3g/.test(connexion?.effectiveType ?? "")) return;
+  return !(window.matchMedia("(pointer: coarse)").matches || connexion?.saveData || /2g|3g/.test(connexion?.effectiveType ?? ""));
+}
+
+export function demarrerPrechargement() {
+  if (!connexionConfortable()) return;
   window.addEventListener("load", () => {
     actif = true;
     programmer(2_000);

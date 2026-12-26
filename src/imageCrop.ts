@@ -149,6 +149,8 @@ function ensureInjected() {
     currentOutW = outW;
     const img = $("img-crop-img") as HTMLImageElement;
     img.crossOrigin = "anonymous";
+    // Sans cela, recadrer une image déjà en ligne échoue : le navigateur interdit de l'exporter.
+    img.crossOrigin = "anonymous";
     img.src = dataUrl;
     img.onload = () => {
       cropNaturalW = img.naturalWidth;

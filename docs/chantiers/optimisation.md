@@ -69,3 +69,17 @@ Sauvegarde avant : branche `sauvegarde-avant-prechargement`.
 - **Nouvelle table lue par le site : l'ajouter à `TABLES`** pour qu'elle profite de la mémoire.
 - Vérifié avant publication sur les vraies données : 110 demandes des écrans, aucune différence de contenu ;
   arbres Wittelsbach et Capétiens dessinés à l'identique avec l'ordre de la mémoire. Tests : `npm run test:memoire`.
+
+## 2026-12-26 — Images des dossiers à la première ouverture
+
+- **Constat** : 40 images envoyées (bannières et photos, environ 11 Mo), demandées au moment de
+  l'affichage, donc dessinées petit à petit. La bannière « Politique » pèse 3,4 Mo à elle seule.
+- **Fait** (`src/imagesDossiers.ts`) : bannières de catégorie préparées quelques secondes après
+  l'ouverture du site, bannières de sous-catégorie dès l'ouverture du dossier (ordinateur et bonne
+  connexion seulement) ; couleur unie jusqu'à ce que l'image soit prête ; photos de plus de 400 Ko
+  réduites avant envoi (2000 px, WebP) ; fichiers envoyés gardés un an par le navigateur.
+- **Bug corrigé** : « Recadrer » une image déjà en ligne ne pouvait pas enregistrer
+  (`imageCrop.ts`, export interdit sans `crossOrigin`).
+- **Non fait** : les images lourdes déjà en ligne ne sont pas modifiées. Recadrer puis valider
+  les remet à 960 px (Politique, Cinéma, Géographie ; France : Valois, Dynastie, Chronologie).
+- Retour en arrière : branche `sauvegarde-avant-images`.

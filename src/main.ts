@@ -19,6 +19,7 @@ import { initPoiSystem } from "./poi";
 import { initCompareSystem, exportWorldAsPng } from "./compareExport";
 import "./stylesDifferes";
 import { demarrerPrechargement } from "./memoireDonnees";
+import { demarrerPrechargementBannieres } from "./imagesDossiers";
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
@@ -2177,3 +2178,4 @@ document.getElementById("export-png-btn")!.addEventListener("click", () => {
 
 prechargerEcransDifferes();
 demarrerPrechargement(); // contenus en mémoire (src/memoireDonnees.ts)
+demarrerPrechargementBannieres(supabase);

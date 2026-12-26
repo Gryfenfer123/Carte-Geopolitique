@@ -35,6 +35,7 @@ import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
 import { buildMatcher } from "./autoLinkMatcher";
 import { openImageCropModal, readFileAsDataUrl } from "./imageCrop";
+import { allegerImage, appliquerBanniere, OPTIONS_ENVOI, prechargerImages } from "./imagesDossiers";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -897,6 +898,7 @@ export function initFicheDossierSystem(deps: {
       cover_image_url: (row.cover_image_url as string) ?? null,
       image_position: (row.image_position as string) || "50% 50%",
     }));
+    void prechargerImages(currentSections.map((s) => s.cover_image_url));
   }
   async function addSection(name: string, categoryId: string, parentSectionId: string | null): Promise<string | null> {
     if (!currentOwner || !isAdmin()) return null;
@@ -1445,6 +1447,7 @@ export function initFicheDossierSystem(deps: {
       if (entry.photo_url) {
         const cover = document.createElement("img");
         cover.className = "entry-cover";
+        cover.decoding = "async";
         cover.src = entry.photo_url;
         cover.alt = "";
         div.appendChild(cover);
@@ -1466,6 +1469,7 @@ export function initFicheDossierSystem(deps: {
       // total agrégé de la page (ligne ~2038), juste plus sur cette carte.
     } else if (entry.type === "photo") {
       const img = document.createElement("img");
+      img.decoding = "async";
       img.src = entry.photo_url || "";
       img.alt = entry.title || entry.caption || "";
       div.appendChild(img);
@@ -1690,10 +1694,7 @@ export function initFicheDossierSystem(deps: {
     banner.className = "dsc-banner";
     banner.style.backgroundImage = categoryBannerGradient(sec.id);
     if (sec.cover_image_url) {
-      banner.classList.add("has-image");
-      banner.style.backgroundImage = "url('" + sec.cover_image_url + "')";
-      banner.style.backgroundSize = "cover";
-      banner.style.backgroundPosition = sec.image_position || "50% 50%";
+      appliquerBanniere(banner, sec.cover_image_url, sec.image_position);
     }
     const pattern = document.createElement("div");
     pattern.className = "dsc-banner-pattern";
@@ -2034,10 +2035,7 @@ export function initFicheDossierSystem(deps: {
     banner.className = "dsc-banner";
     banner.style.backgroundImage = categoryBannerGradient(id);
     if (cat.image_url) {
-      banner.classList.add("has-image");
-      banner.style.backgroundImage = "url('" + cat.image_url + "')";
-      banner.style.backgroundSize = "cover";
-      banner.style.backgroundPosition = cat.image_position || "50% 50%";
+      appliquerBanniere(banner, cat.image_url, cat.image_position);
     }
     const pattern = document.createElement("div");
     pattern.className = "dsc-banner-pattern";
@@ -3692,8 +3690,9 @@ export function initFicheDossierSystem(deps: {
     if (!currentOwner || !isAdmin()) return null;
     const session = deps.getSession();
     if (!session) return null;
-    const path = currentOwner.type + "-" + currentOwner.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, { upsert: false });
+    const envoi = await allegerImage(file);
+    const path = currentOwner.type + "-" + currentOwner.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + envoi.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, envoi, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;
@@ -3754,7 +3753,7 @@ export function initFicheDossierSystem(deps: {
     if (!isAdmin()) return null;
     const path =
       "category-" + categoryId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, { upsert: false });
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;
@@ -3773,7 +3772,7 @@ export function initFicheDossierSystem(deps: {
       Math.random().toString(36).slice(2, 8) +
       "-" +
       file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, { upsert: false });
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;
