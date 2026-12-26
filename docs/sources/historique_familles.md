@@ -10,7 +10,7 @@
 
 **Comment les couleurs sont données** — chaque famille a une teinte de base ; chaque État (ou ensemble) de la famille reçoit une variante proche (teinte à ± 10°, clarté et intensité légèrement décalées), choisie pour que deux régimes qui se suivent ou qui se touchent se distinguent. Une colonie, un protectorat ou un vassal prend la nuance de **l'ensemble auquel Cliopatria le rattache au moment affiché** (ex. les colonies de l'Empire britannique) : ce rattachement est celui de la source de données (Cliopatria), pas une affirmation de notre part. Un nom précédé de « = » dans la liste des États ne désigne que l'État de ce nom, pas l'ensemble Cliopatria du même nom.
 
-**Bilan** — 14 familles actives (77 sources ouvertes et contrôlées) ; 29 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
+**Bilan** — 19 familles actives (108 sources ouvertes et contrôlées) ; 24 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
 
 ## rome — « Rome et Byzance »
 
@@ -158,6 +158,23 @@
 | 2026-12-26 | L'union de la Castille et de l'Aragon vient du mariage de 1469 des héritiers des deux royaumes ; cette union est purement dynastique : chaque royaume garde ses institutions et son droit. | Université d'Arkansas centrale (domaine uca.edu) — « The Making of Spain », chap. 3 (auteur et ouvrage non indiqués sur la page) — universitaire (page hébergée par une université) | https://libro.uca.edu/herr/ms03.htm | citation (lien) | moyenne |
 | 2026-12-26 | République proclamée en avril 1931 (constitution de la Seconde République : 9 décembre 1931) ; régime de Franco jusqu'à sa mort le 20 novembre 1975 ; monarchie restaurée avec Juan Carlos. | EBSCO Research Starters — Spain Becomes a Republic — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/politics-and-government/spain-becomes-republic/ | citation (lien) | moyenne-haute |
 
+## portugal — « Portugal »
+
+**États regroupés (6)** — noms Cliopatria : County of Portugal, Kingdom of Portugal, Portuguese Empire, Portuguese Republic, Estado Novo, Portugal.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Afonso Henriques, « roi de Portugal » autoproclamé (lettre de décembre 1143), voit son titre royal reconnu par Alphonse VII dans le traité de Zamora ; la papauté ne le reconnaît comme roi qu'en 1179 (jusque-là elle l'appelle « dux Portugalensis », duc de Portugal). | UCL — B. G. E. Wiedemann, « The Kingdom of Portugal, Homage, and Papal “fiefdom” in the second half of the twelfth century », Journal of Medieval History (manuscrit accepté) — universitaire (revue) | https://discovery.ucl.ac.uk/id/eprint/1498618/4/Wiedemann_BGE%20Wiedemann%20-%20Papacy%20and%20Portugal%20AAM.pdf | citation (lien) | haute |
+| 2026-12-26 | Comte de Portugal (il prend le contrôle du comté en 1128), il adopte le titre de roi après Ourique (1139) ; Alphonse VII le reconnaît roi à Zamora en 1143 ; il « crée la monarchie indépendante du Portugal » et en est le premier roi. | EBSCO Research Starters — « Afonso I of Portugal » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/biography/afonso-i-portugal/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Alphonse Ier (1109 ?-1185) est le premier roi du Portugal ; son père Henri de Bourgogne était comte de Portugal (mort en 1112) ; le roi de León ne reconnaît l'indépendance du Portugal qu'en 1143 (traité de Zamora). | Encyclopedia of World Biography (via Encyclopedia.com) — « Alfonso I (Portugal) » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/people/history/spanish-and-portuguese-history-biographies/alfonso-i-portugal | citation (lien) | moyenne-haute |
+| 2026-12-26 | L'âge des explorations commence à la fin des années 1400 avec le Portugal et l'Espagne, qui « prennent la tête » ; la frise du chapitre date de 1139 l'accession d'Alfonso Henriques au trône du Portugal. | OpenStax — World History II : From 1400, § 5.1 « Introduction » (Humanities LibreTexts) — universitaire (cours) | https://human.libretexts.org/Bookshelves/History/World_History/World_History_II%3A_From_1400_(OpenStax)/01%3A_Connections_Across_Continents_15001800/05%3A_Foundations_of_the_Atlantic_World/5.01%3A_Introduction | CC BY 4.0 (OpenStax / LibreTexts) | moyenne-haute |
+| 2026-12-26 | En 1910, le Portugal devient une république après que le roi Manuel II a quitté le trône au milieu d'une révolution (chronologie 1910–2012 ; page signalée comme n'étant plus mise à jour). | Michigan State University — globalEDGE, « Portugal : History » — universitaire (page hébergée par une université) | https://globaledge.msu.edu/countries/portugal/history | citation (lien) | moyenne |
+| 2026-12-26 | Indépendance datée du début du XIIe siècle sous le roi Afonso Ier (sans année précise) ; fondation de la République en 1910 (5 octobre) ; chute de la République par un coup d'État militaire en 1926 ; Salazar, au pouvoir de 1932 à 1968, transforme la dictature en « Estado Novo » en 1933 ; la révolution des Œillets renverse le « New State » en 1974. | EBSCO Research Starters — « Portugal » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/geography-and-cartography/portugal/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Président du Conseil de 1932 à 1968, Salazar dirige l'Estado Novo (« New State ») ; un triumvirat militaire a renversé la Première République en 1926 ; l'Estado Novo est démantelé pendant la révolution des Œillets de 1974. | EBSCO Research Starters — « António de Oliveira Salazar » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/antonio-de-oliveira-salazar/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La République du Portugal est proclamée le 5 octobre 1910 après que des groupes ont forcé Manuel II à l'exil, ce qui met fin à la monarchie. | EBSCO Research Starters — « Republic of Portugal Is Proclaimed » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/politics-and-government/republic-portugal-proclaimed/ | citation (lien) | moyenne-haute |
+
+**Remarque** — « Portuguese Empire » = nom Cliopatria de l'empire d'outre-mer (et de l'ensemble de ses colonies) : membre pour que les colonies prennent la nuance de la lignée. « County of Portugal » puis « Kingdom of Portugal » sont rangés ensemble parce que les sources lues font du comté d'Afonso Henriques le royaume dont il devient le premier roi.
+
 ## allemagne — « Prusse et Allemagne »
 
 **États regroupés (10)** — noms Cliopatria : Duchy of Prussia, Electorate of Brandenburg, Brandenburg-Prussia, Kingdom of Prussia, North German Confederation, German Empire, Weimar Republic, Nazi Germany, Federal Republic of Germany, Federated Republic of Germany.
@@ -232,12 +249,73 @@
 
 **Remarque** — Les sources ne s'accordent pas sur le point de départ du mot « khédivat » (1805 pour UCL ; premier khédive = Ismaïl pour Encyclopedia.com) : sans effet sur la couleur, qui ne dépend pas des dates.
 
-## Familles du brouillon encore à sourcer (29)
+## suede — « Suède »
+
+**États regroupés (2)** — noms Cliopatria : Kingdom of Sweden, Swedish Empire.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Gustave II Adolphe, roi de Suède de 1611 à 1632, est présenté comme le fondateur de l'Empire suédois, qui « prend fin en 1721 ». | Lumen (SUNY) — World History, § 20.2.4 « Swedish Intervention » — universitaire (cours) | https://courses.lumenlearning.com/suny-worldhistory/chapter/20-2-4-swedish-intervention/ | CC (LibreTexts/Lumen) | moyenne-haute |
+| 2026-12-26 | Charles XII est roi de Suède de 1697 à sa mort en 1718 ; le traité de Nystad (1721) fait perdre à la Suède des territoires (dont l'Ingrie) et marque le déclin de son statut de grande puissance. | EBSCO Research Starters — « Charles XII » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/charles-xii/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Vasa règnent sur la Suède de 1523 à 1654 ; sous leur règne la Suède quitte l'Union de Kalmar, devient un État indépendant et bâtit un empire baltique. | Europe, 1450 to 1789 : Encyclopedia of the Early Modern World (via Encyclopedia.com) — « Vasa Dynasty (Sweden) » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/vasa-dynasty-sweden | citation (lien) | moyenne-haute |
+| 2026-12-26 | La Suède est une grande puissance européenne au XVIIe siècle (territoires : Finlande, parties de l'Allemagne, pays baltes) ; l'expansion des XVIe–XVIIe siècles s'achève par la défaite face à la Russie en 1709 ; la Norvège est unie à la Suède de 1814 à 1905. | Worldmark Encyclopedia of Cultures and Daily Life (via Encyclopedia.com) — « Swedes » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/swedes-0 | citation (lien) | moyenne-haute |
+| 2026-12-26 | Gustave Vasa est élu roi en 1523 ; ses successeurs incorporent l'Estonie et d'autres régions d'Europe orientale (sans date) ; la Finlande est perdue lors du conflit russo-suédois de 1808–1809 ; Bernadotte est invité à devenir héritier du trône en 1810. | Gale (via Encyclopedia.com) — « Sweden », histoire — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/scandinavian-political-geography/sweden | citation (lien) | moyenne |
+| 2026-12-26 | Union de 1397 sous Marguerite Ire de Danemark ; Gustave Vasa devient roi de Suède en 1523, ce qui met fin à l'union ; au traité de Kiel (janvier 1814) le roi du Danemark cède la Norvège au roi de Suède ; un référendum de 1905 soutient la dissolution de l'union et la Suède l'accepte. | EBSCO Research Starters — « Scandinavia (region) » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/social-sciences-and-humanities/scandinavia-region/ | citation (lien) | moyenne-haute |
+
+**Remarque** — « Swedish Empire » (1611–1813 dans Cliopatria) est rangé avec « Kingdom of Sweden » : les sources lues décrivent l'empire comme la Suède elle-même à son apogée de grande puissance. L'Union de Kalmar reste à part (voir la famille danemark).
+
+## danemark — « Danemark »
+
+**États regroupés (3)** — noms Cliopatria : Kingdom of Denmark, Denmark-Norway, Denmark.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le royaume du Danemark est présenté comme « la plus ancienne monarchie d'Europe » (Gorm l'Ancien unit les clans du Jutland au début du Xe siècle) ; Marguerite unit Danemark, Norvège et Suède dans l'Union de Kalmar en 1397 ; la monarchie devient constitutionnelle en 1849 (révision en 1953, accession de Marguerite II en 1972). | EBSCO Research Starters — « Denmark » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/geography-and-cartography/denmark/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Union de 1397 sous Marguerite Ire de Danemark ; après la fin de l'union avec la Suède (1523), la Norvège passe sous la domination du Danemark (la page ne donne pas d'année) ; au traité de Kiel (janvier 1814) le roi du Danemark cède la Norvège au roi de Suède. | EBSCO Research Starters — « Scandinavia (region) » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/social-sciences-and-humanities/scandinavia-region/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La Norvège, royaume indépendant au Moyen Âge, entre en 1397 dans une union avec le Danemark qui dure jusqu'en 1814 ; le traité de Kiel (1814) la transfère du Danemark à la Suède. | NTNU — LearnNoW, « Norwegian » (histoire de la langue) — universitaire (page hébergée par une université) | https://www.ntnu.edu/learnnow/info/norwegian | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le Danemark est une monarchie absolue à partir de 1660 ; après les troubles de 1848, le roi accepte des changements constitutionnels qui donnent la démocratie parlementaire à partir de 1849. | UCL Constitution Unit — « The British Monarchy : FAQs » — universitaire (page hébergée par une université) | https://www.ucl.ac.uk/social-historical-sciences/constitution-unit/constitution-unit-research-areas/monarchy-church-and-state/british-monarchy-faqs | citation (lien) | moyenne-haute |
+| 2026-12-26 | L'union dynastique de la Norvège avec le Danemark commence en 1380 (selon cette page) et dure jusqu'en 1814. | EBSCO Research Starters — « Norway Becomes Independent » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/diplomacy-and-international-relations/norway-becomes-independent/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Union de Kalmar (1397–1523) entre Danemark, Norvège et Suède en union personnelle ; après la sécession de la Suède (Gustave Vasa), la Norvège reste en union personnelle avec le Danemark jusqu'aux guerres napoléoniennes. | Harvard Business School — S. A. Reinert, « Northern Lights : Even Hammer and the Norwegian Enlightenment » (document de travail 17-054, 2016) — universitaire (document de travail) | https://www.hbs.edu/ris/Publication%20Files/17-054_f5f905fb-1ab6-4c73-a7fe-457b760ff364.pdf | citation (lien) | moyenne-haute |
+
+**Non regroupés** (couleur propre) :
+- Kalmar Union — union de trois royaumes (Danemark, Norvège, Suède) sous une même couronne, 1397–1523 : aucune source lue ne la range dans la lignée d'un seul des trois ; couleur propre (même choix pour les familles suede et norvege).
+
+**Remarque** — « Denmark-Norway » (1526–1940 dans Cliopatria) est le nom que Cliopatria donne à l'État danois pendant l'union avec la Norvège et après son départ (1814) ; il est rangé avec « Kingdom of Denmark » (936–1406) et « Denmark » (depuis 1945). L'ensemble « (Kingdom of Denmark) » (avec « Danish Magnates », 1333–1351) prend la nuance de la lignée.
+
+## norvege — « Norvège »
+
+**États regroupés (2)** — noms Cliopatria : Old Kingdom of Norway, Kingdom of Norway.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | La Norvège était un royaume indépendant au Moyen Âge ; elle entre en 1397 dans une union avec le Danemark qui dure jusqu'en 1814 ; le traité de Kiel (1814) la transfère à la Suède ; elle proclame son indépendance le 17 mai 1814 puis entre dans une union personnelle avec le roi de Suède. | NTNU — LearnNoW, « Norwegian » (histoire de la langue) — universitaire (page hébergée par une université) | https://www.ntnu.edu/learnnow/info/norwegian | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les petits royaumes de Norvège sont unifiés après la bataille de Hafrsfjord (872), selon Snorri Sturluson ; Union de Kalmar 1397–1523 ; la Norvège reste ensuite en union personnelle avec le Danemark ; elle adopte sa propre constitution le 17 mai 1814, mais une invasion suédoise la même année ouvre une union avec la Suède qui prend fin en 1905. | Harvard Business School — S. A. Reinert, « Northern Lights : Even Hammer and the Norwegian Enlightenment » (document de travail 17-054, 2016) — universitaire (document de travail) | https://www.hbs.edu/ris/Publication%20Files/17-054_f5f905fb-1ab6-4c73-a7fe-457b760ff364.pdf | citation (lien) | moyenne-haute |
+| 2026-12-26 | L'union avec la Suède commence en 1814 et prend fin en 1905 (plébiscite du 13 août, traité signé le 26 octobre 1905) ; l'union précédente avec le Danemark a duré de 1380 à 1814. | EBSCO Research Starters — « Norway Becomes Independent » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/diplomacy-and-international-relations/norway-becomes-independent/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La Norvège passe sous la domination du Danemark ; au traité de Kiel (janvier 1814) le roi du Danemark cède la Norvège au roi de Suède ; la Norvège résiste et écrit sa propre constitution ; un référendum de 1905 soutient la dissolution de l'union et la Suède l'accepte. | EBSCO Research Starters — « Scandinavia (region) » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/social-sciences-and-humanities/scandinavia-region/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | L'union de la Suède et de la Norvège, formée en 1814, prend fin le 7 juin 1905 ; la Suède avait acquis la Norvège du Danemark ; après 1905 les deux États sont des monarchies constitutionnelles séparées, Håkon VII (r. 1905–1957) régnant sur la Norvège. | Encyclopedia of Modern Europe (Europe 1789-1914), J. Åhr (via Encyclopedia.com) — « Sweden and Norway » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/sweden-and-norway | citation (lien) | moyenne-haute |
+
+**Remarque** — « Old Kingdom of Norway » (866–1396 dans Cliopatria) et « Kingdom of Norway » (depuis 1814) sont rangés ensemble : les sources lues décrivent un royaume indépendant au Moyen Âge, puis les unions avec le Danemark et la Suède, puis l'indépendance de 1905 comme celle du même royaume. L'Union de Kalmar reste à part (voir la famille danemark).
+
+## pays-bas — « Pays-Bas »
+
+**États regroupés (4)** — noms Cliopatria : Dutch Republic, Batavian Republic, Napoleonic Batavia Republic, Netherlands.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le cours traite la République néerlandaise sur 1581–1806 ; en 1795 le pays est rebaptisé République batave ; il est annexé à la France en 1810 ; « le 16 mars 1815, le Royaume-Uni des Pays-Bas est établi ». | UC San Diego — B. L. Slantchev, « War and Society : The Dutch Republic, 1581–1806 » (cours de science politique) — universitaire (cours) | https://slantchev.ucsd.edu/courses/ps143a/09%20The%20Dutch%20Republic.pdf | citation (lien) | moyenne-haute |
+| 2026-12-26 | République batave : nom des Pays-Bas en 1795–1806 après la conquête française ; les Provinces-Unies sont « reconstituées » en République batave en 1795, sous occupation et tutelle françaises ; en 1801 Napoléon impose une nouvelle constitution ; en 1806 il la transforme en royaume de Hollande sous son frère Louis Bonaparte. | The Columbia Encyclopedia, 6e éd. (via Encyclopedia.com) — « Batavian Republic » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/batavian-republic | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les sept provinces du Nord forment l'Union d'Utrecht en 1579 ; l'Union (aussi appelée Provinces-Unies ou République néerlandaise) déclare son indépendance en 1581. | EBSCO Research Starters — « Dutch Wars of Independence » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/dutch-wars-independence/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La révolution batave de 1795 met fin à la République néerlandaise ; le royaume de Hollande remplace la République batave en 1806 ; il est annexé à l'Empire napoléonien en 1810 ; les Français partent en 1813 et Guillaume d'Orange devient, après le congrès de Vienne (1815), le premier roi des Pays-Bas unis. | Encyclopaedia Judaica (via Encyclopedia.com) — « Netherlands, The (Holland) », période 1795–1815 — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/netherlands-holland | citation (lien) | moyenne-haute |
+| 2026-12-26 | La République batave est « l'ancienne République néerlandaise / Provinces-Unies », créée en 1795 ; elle devient en 1806 le royaume de Hollande sous Louis, frère cadet de Napoléon ; en 1810 elle est transformée en départements français. | Encyclopedia of Modern Europe (Europe 1789-1914), M. Broers (via Encyclopedia.com) — « Sister Republics » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/sister-republics | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le congrès de Vienne (1814–1815) installe un nouveau royaume des Pays-Bas formé des anciennes Provinces-Unies et des anciens Pays-Bas espagnols/autrichiens, avec un prince d'Orange comme roi Guillaume Ier ; en 1830 la révolte des provinces du Sud établit le royaume de Belgique. | Gale (via Encyclopedia.com) — « Netherlands » (rubrique Benelux, histoire) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/benelux-political-geography/netherlands | citation (lien) | moyenne |
+
+**Remarque** — « Batavian Republic » couvre 1795–1810 dans Cliopatria, donc aussi le royaume de Hollande (1806–1810) que les sources lues présentent comme le remplaçant de la République batave. « Napoleonic Batavia Republic » (1803–1805, nom Cliopatria) est rangée avec elle : mêmes dates, et la Columbia dit que la république subsiste sous la constitution imposée par Napoléon en 1801. Les ensembles « (Dutch Republic) », « (Batavian Republic) » et « (Netherlands) » (colonies) prennent la nuance de la lignée.
+
+## Familles du brouillon encore à sourcer (24)
 
 Aucune n'est utilisée : tant qu'elles n'ont pas leurs sources, chaque État de ces lignées garde sa couleur individuelle. Ordre de travail proposé : celles que Martin consulte le plus (Portugal, Corée, Brésil, Mexique, Pologne…), une famille à la fois.
 
 - `horde-or` — Horde d'Or et héritiers (9 États)
-- `portugal` — Portugal (5 États)
 - `coree` — Corée (6 États)
 - `khmer` — Khmers et Cambodge (3 États)
 - `thai` — Siam et Thaïlande (5 États)
@@ -253,11 +331,7 @@ Aucune n'est utilisée : tant qu'elles n'ont pas leurs sources, chaque État de 
 - `seldjoukides` — Seldjoukides (3 États)
 - `ethiopie` — Éthiopie (4 États)
 - `afrique-ouest` — Ghana, Mali, Songhaï (4 États)
-- `suede` — Suède (2 États)
-- `danemark` — Danemark (3 États)
-- `norvege` — Norvège (2 États)
 - `pologne` — Pologne (5 États)
-- `pays-bas` — Pays-Bas (4 États)
 - `bulgarie` — Bulgarie (5 États)
 - `grece` — Grèce moderne (4 États)
 - `roumanie` — Roumanie (6 États)
