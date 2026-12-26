@@ -29,7 +29,7 @@ import { createGroupFiche } from "./groupFiche";
 import { initGroupBackLink, armBackLink } from "./groupBackLink";
 import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
-import { ensureLabelsLayer, heaviestCluster, renderLabels, type LabelBox, type Spot } from "./groupLabels";
+import { ensureLabelsLayer, heaviestCluster, renderLabels, type Area, type LabelBox, type Spot } from "./groupLabels";
 import { mainPolygon } from "./groupMarkers";
 import {
   BACKDROPS,
@@ -177,6 +177,16 @@ export function initGroupsSystem(deps: {
   let expandedGroupId: string | null = null;
   // Statut donné aux pays que l'on ajoute à une organisation (choisi dans l'éditeur ; par défaut le premier statut).
   const newMemberStatus = new Map<string, MemberStatus>();
+
+  /** Zone de carte réellement visible : hors menu de gauche, hors panneau ouvert à droite, hors barre du haut. */
+  function visibleMapArea(): Area {
+    let right = window.innerWidth;
+    document.querySelectorAll<HTMLElement>(".side-panel.open").forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.width > 100 && r.left > window.innerWidth / 3) right = Math.min(right, r.left);
+    });
+    return { left: 140, right, top: 80, bottom: window.innerHeight - 70 };
+  }
 
   // -------------------------------------------------------------------------
   // Mode "Ajouter pays sur la carte" (édition d'un groupe) — porté de
@@ -699,6 +709,15 @@ export function initGroupsSystem(deps: {
   }
 
   // Fiche d'un pays ouverte depuis une organisation : bouton « ← Retour à <organisation> » (src/groupBackLink.ts).
+  // Les noms sur la carte se replacent quand un panneau latéral s'ouvre ou se ferme (zone visible différente).
+  let labelsRaf = 0;
+  const relayoutLabels = () => {
+    cancelAnimationFrame(labelsRaf);
+    labelsRaf = requestAnimationFrame(() => renderGroupHighlights());
+  };
+  document.querySelectorAll(".side-panel").forEach((p) => new MutationObserver(relayoutLabels).observe(p, { attributes: true, attributeFilter: ["class"] }));
+  window.addEventListener("resize", relayoutLabels);
+
   initGroupBackLink({
     selectedOrg: () => directory.selected(),
     orgName: (id) => groupDocs.get(id)?.name || null,
@@ -907,7 +926,7 @@ export function initGroupsSystem(deps: {
           });
           if (isFinite(x0)) boxes.push({ id: o.id, name: o.name, color: o.color, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 });
         });
-        renderLabels(labelLayer, boxes);
+        renderLabels(labelLayer, boxes, visibleMapArea());
       }
     }
   }

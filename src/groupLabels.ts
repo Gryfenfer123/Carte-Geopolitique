@@ -42,8 +42,35 @@ export type LabelBox = { id: string; name: string; color: string; x: number; y: 
 
 /** Taille de police (px) selon la largeur occupée par le groupe de pays à l'écran et la longueur du nom. Pure. */
 export function labelFontSize(widthPx: number, name: string): number {
-  const fit = (widthPx * 0.9) / Math.max(4, name.length * 0.62);
-  return Math.max(11, Math.min(30, fit));
+  const fit = (widthPx * 0.9) / Math.max(4, name.length * CHAR_EM);
+  return Math.max(MIN_FONT, Math.min(MAX_FONT, fit));
+}
+
+/** Largeur d'un caractère en « em » (majuscules + léger espacement) : sert à estimer la largeur d'un nom. */
+export const CHAR_EM = 0.8;
+/** Bornes de la taille des noms : discrets, jamais en grandes lettres. */
+export const MIN_FONT = 10;
+export const MAX_FONT = 16;
+
+export type Area = { left: number; right: number; top: number; bottom: number };
+
+/**
+ * Ramène un nom dans la zone de carte réellement visible (hors menu à gauche, hors panneau ouvert à droite).
+ * Si le nom est trop large pour la zone, on réduit sa taille (jusqu'à 8 px). Pure.
+ */
+export function fitInArea(x: number, y: number, size: number, name: string, area: Area): { x: number; y: number; size: number } {
+  const room = Math.max(40, area.right - area.left - 16);
+  let s = size;
+  let w = name.length * CHAR_EM * s;
+  if (w > room) {
+    s = Math.max(8, room / (name.length * CHAR_EM));
+    w = name.length * CHAR_EM * s;
+  }
+  const minX = area.left + w / 2 + 8;
+  const maxX = area.right - w / 2 - 8;
+  const cx = minX > maxX ? (area.left + area.right) / 2 : Math.min(maxX, Math.max(minX, x));
+  const cy = Math.min(area.bottom - s, Math.max(area.top + s, y));
+  return { x: cx, y: cy, size: s };
 }
 
 /** Décale vers le bas les étiquettes qui se chevaucheraient. Pure ; renvoie les ordonnées corrigées dans le même ordre. */
@@ -78,13 +105,17 @@ export function ensureLabelsLayer(outlines: SVGGElement): SVGGElement {
   return layer;
 }
 
-export function renderLabels(layer: SVGGElement, labels: LabelBox[]) {
+export function renderLabels(layer: SVGGElement, labels: LabelBox[], area?: Area) {
   layer.replaceChildren();
-  const metrics = labels.map((l) => ({ x: l.x, y: l.y, size: labelFontSize(l.w, l.name), width: l.name.length * 0.62 * labelFontSize(l.w, l.name) }));
+  const metrics = labels.map((l) => {
+    const size = labelFontSize(l.w, l.name);
+    const f = area ? fitInArea(l.x, l.y, size, l.name, area) : { x: l.x, y: l.y, size };
+    return { x: f.x, y: f.y, size: f.size, width: l.name.length * CHAR_EM * f.size };
+  });
   const ys = spreadLabels(metrics);
   labels.forEach((l, i) => {
     const t = document.createElementNS(SVG_NS, "text");
-    t.setAttribute("x", String(l.x));
+    t.setAttribute("x", String(metrics[i].x));
     t.setAttribute("y", String(ys[i]));
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("dominant-baseline", "central");

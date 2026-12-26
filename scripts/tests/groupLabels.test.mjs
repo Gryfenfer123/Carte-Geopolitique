@@ -1,6 +1,6 @@
 // Test des choix « où poser le nom d'une organisation » (src/groupLabels.ts, partie sans DOM).
 import assert from "node:assert/strict";
-import { distanceKm, heaviestCluster, labelFontSize, spreadLabels } from "../../node_modules/.cache/grouplabels/groupLabels.js";
+import { distanceKm, fitInArea, heaviestCluster, labelFontSize, spreadLabels } from "../../node_modules/.cache/grouplabels/groupLabels.js";
 
 // Paris–Berlin ≈ 880 km ; Paris–New York ≈ 5840 km
 const paris = { lon: 2.35, lat: 48.85 };
@@ -22,9 +22,20 @@ const spots2 = spots.map((s) => (["USA", "CAN"].includes(s.iso3) ? { ...s, weigh
 assert.deepEqual(heaviestCluster(spots2).sort(), ["DEU", "ESP", "FRA", "ITA"], "Europe plus lourde : le nom va sur l'Europe");
 assert.deepEqual(heaviestCluster([{ iso3: "ARG", lon: -64, lat: -34, weight: 1 }]), ["ARG"], "un seul pays");
 
-// Taille : bornée entre 11 et 30 px
-assert.equal(labelFontSize(10, "Mercosur"), 11);
-assert.equal(labelFontSize(5000, "UE"), 30);
+// Taille : discrète, bornée entre 10 et 16 px
+assert.equal(labelFontSize(10, "Mercosur"), 10);
+assert.equal(labelFontSize(5000, "UE"), 16);
+assert.ok(labelFontSize(5000, "Union européenne") <= 16, "jamais de grandes lettres");
+
+// Le nom reste dans la zone visible : décalé s'il déborde, réduit s'il est trop large
+const area = { left: 140, right: 700, top: 80, bottom: 800 };
+const f1 = fitInArea(690, 300, 16, "Union européenne", area);
+assert.ok(f1.x + (16 * 0.8 * 16) / 2 <= 700, "ne dépasse pas à droite");
+const f2 = fitInArea(150, 300, 16, "OTAN", area);
+assert.ok(f2.x - (4 * 0.8 * 16) / 2 >= 140, "ne dépasse pas à gauche");
+const f3 = fitInArea(400, 300, 16, "Union européenne", { left: 140, right: 300, top: 80, bottom: 800 });
+assert.ok(f3.size < 16 && 16 * 0.8 * f3.size <= 160, "réduit si la zone est étroite");
+assert.ok(fitInArea(400, 10, 16, "OTAN", area).y >= 96, "ne passe pas sous la barre du haut");
 
 // Deux étiquettes au même endroit : la seconde est décalée vers le bas
 const ys = spreadLabels([
