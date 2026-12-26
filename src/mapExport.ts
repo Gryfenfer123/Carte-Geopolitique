@@ -392,6 +392,27 @@ export function initMapExport(deps: MapExportDeps) {
   title.className = "export-menu-title";
   title.textContent = "Exporter en image";
   menu.appendChild(title);
+  // « Monde » exporte tout de suite ; « Régions » déplie la liste des régions.
+  const list = document.createElement("div");
+  list.className = "export-menu-regions";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.textContent = "Régions ▸";
+  const setOpen = (open: boolean) => {
+    list.hidden = !open;
+    toggle.textContent = open ? "Régions ▾" : "Régions ▸";
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  // À droite du bouton (il est dans le menu de gauche), sans sortir de l'écran.
+  const place = () => {
+    const r = deps.button.getBoundingClientRect();
+    menu.style.left = Math.min(r.right + 8, window.innerWidth - menu.offsetWidth - 8) + "px";
+    menu.style.top = Math.max(8, Math.min(r.top, window.innerHeight - menu.offsetHeight - 8)) + "px";
+  };
+  toggle.addEventListener("click", () => {
+    setOpen(list.hidden === true);
+    place();
+  });
   for (const region of REGIONS) {
     const b = document.createElement("button");
     b.type = "button";
@@ -401,17 +422,17 @@ export function initMapExport(deps: MapExportDeps) {
       menu.hidden = true;
       void exportImage(deps, region);
     });
-    menu.appendChild(b);
+    (region.id === "monde" ? menu : list).appendChild(b);
   }
+  menu.append(toggle, list);
+  setOpen(false);
   document.body.appendChild(menu);
   deps.button.addEventListener("click", (e) => {
     e.stopPropagation();
     menu.hidden = !menu.hidden;
     if (menu.hidden) return;
-    const r = deps.button.getBoundingClientRect();
-    // À droite du bouton (il est dans le menu de gauche), sans sortir de l'écran.
-    menu.style.left = Math.min(r.right + 8, window.innerWidth - menu.offsetWidth - 8) + "px";
-    menu.style.top = Math.min(r.top, window.innerHeight - menu.offsetHeight - 8) + "px";
+    setOpen(false);
+    place();
   });
   document.addEventListener("click", (e) => {
     if (!menu.contains(e.target as Node)) menu.hidden = true;
