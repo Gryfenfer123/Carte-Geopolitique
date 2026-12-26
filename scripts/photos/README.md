@@ -7,3 +7,12 @@
   d'où est tiré `supabase/schema_v60.sql`.
 Pour une nouvelle vague : relancer le script, trier, puis écrire une migration `arbres_vN.sql` du même modèle que v60
 (`update … where photo_url is null`, jamais d'écrasement).
+
+# Deuxième récolte (v178, 2026-12)
+Faite depuis le navigateur du site (le shell n'atteint pas Wikimedia). Pour chaque fiche sans photo ayant au moins une année :
+recherche Wikidata (fr puis en) → on garde l'entité seulement si humain, avec image (P18), année de naissance/décès concordante
+et aucune année contradictoire, et un mot du nom dans le libellé. Licence lue sur Commons (domaine public, CC0, CC BY, CC BY-SA
+seulement). Tri manuel : monnaies, sceaux, statues, bustes, scènes, bâtiments écartés.
+`portraits-v178.txt` : `id|chemin|licence|auteur|Wikidata` (`O:` devant le chemin = fichier original, sans miniature).
+La migration `supabase/arbres/arbres_v178.sql` construit le lien (miniature 500 px) à partir du chemin ; les 723 fiches sans
+aucune année ne peuvent pas être identifiées automatiquement.

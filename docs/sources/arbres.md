@@ -75,6 +75,7 @@ Chaque fiche sourcée porte aussi l'adresse de sa page dans « Notes / biographi
 | 2026-10-28 | v175 — Belgique : Valois-Bourgogne (13) | Wikipédia anglais : House_of_Valois-Burgundy | https://en.wikipedia.org/wiki/House_of_Valois-Burgundy | CC BY-SA 4.0 | tertiaire / à recouper ; voir les notes de l'arbre |
 | 2026-10-28 | v176 — Royaume-Uni : Rois de Gwynedd (34) | Wikipédia anglais : List_of_kings_of_Gwynedd | https://en.wikipedia.org/wiki/List_of_kings_of_Gwynedd | CC BY-SA 4.0 | tertiaire / à recouper ; voir les notes de l'arbre |
 | 2026-10-28 | v177 — Inde : Sultanat de Delhi (30) | Wikipédia anglais : List_of_sultans_of_Delhi | https://en.wikipedia.org/wiki/List_of_sultans_of_Delhi | CC BY-SA 4.0 | tertiaire / à recouper ; voir les notes de l'arbre |
+| 2026-12-26 | v178 — Photos des fiches (1 101 portraits) | Wikimedia Commons (fichier par fichier) ; piste d'identification : Wikidata P18 | voir docs/sources/arbres-photos.md | domaine public / CC0 / CC BY / CC BY-SA | image : libre, licence contrôlée ; identité : piste Wikidata non recoupée → à relire |
 
 ## Lots NON sourcés (à reprendre) — SOURCE MANQUANTE
 Dates saisies de mémoire, sans page consultée ; en cours de reprise, une ligne ci-dessus remplace la ligne ici au fur et à mesure.

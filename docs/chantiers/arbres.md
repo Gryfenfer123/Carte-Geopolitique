@@ -2,6 +2,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-26 — arbres_v178 livrée et exécutée : 1 101 photos libres (Commons) ajoutées aux fiches sans photo (306 → 1 407 photos Wikimedia ; 2 575 fiches encore sans photo, listées dans `docs/chantiers/arbres-photos-a-trouver.csv`). Sources/licences : `docs/sources/arbres-photos.md`. Identité = piste Wikidata + année concordante : à relire.
 - 2026-10-23 — v174-v177 : Nasrides (13), Valois-Bourgogne (13), Gwynedd (34), Sultanat de Delhi (30). Omeyyades de Cordoue, Trần, Majapahit, Ayutthaya non faits (pages sans parenté exploitable).
 
 - 2026-10-23 — v173 : Toungoo (5).
@@ -228,7 +229,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v178** (`supabase/arbres/arbres_v178.sql`) — générateur : `Gen(178, "…")`.  (v177 livrée, à exécuter par Martin si ce n'est pas déjà fait.)
+Prochaine migration : **arbres_v179** (`supabase/arbres/arbres_v179.sql`) — générateur : `Gen(179, "…")`.  (v178 livrée et exécutée.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays
