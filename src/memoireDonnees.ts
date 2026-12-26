@@ -3,7 +3,10 @@
 // servie d'ici (src/memoireRequetes.ts). Sécurités : toute écriture oublie la table concernée (tout,
 // pour une suppression) ; une autre identité de connexion oublie tout ; au bout de 10 minutes les
 // données sont relues. Dans tous les cas douteux, la demande part à la base comme avant.
+// Les tables sont aussi gardées sur l'appareil (memoireDisque.ts) : une table n'est retéléchargée que
+// si la base (fonction etat_contenu, migration optimisation_v1) dit qu'elle a changé.
 import { repondre, type Ligne } from "./memoireRequetes";
+import { ecrireCopie, lireCopie, oublierCopies } from "./memoireDisque";
 
 const TABLES = [
   "dossier_sections", "dossier_entries", "dossier_categories", "genealogy_members", "genealogy_relations",
@@ -14,6 +17,9 @@ const TABLES = [
 ];
 const DUREE_MAX = 10 * 60_000;
 const CALME_APRES_ECRITURE = 5_000;
+// Filet de sécurité : au-delà, on retélécharge même si rien n'a été signalé (restauration de la base…).
+const AGE_MAX_COPIE = 7 * 24 * 3600_000;
+const TEMOIN = "atlas-copie"; // « une copie existe » : on peut la relire dès l'ouverture
 
 const memoire = new Map<string, { lignes: Ligne[]; lu: number }>();
 const versions = new Map<string, number>(); // augmente à chaque oubli : une lecture plus ancienne est jetée
@@ -36,18 +42,65 @@ function programmer(delai: number) {
   minuterie = setTimeout(() => void remplir(), delai);
 }
 
-async function lireTable(table: string) {
-  const version = versions.get(table) ?? 0;
-  const lignes: Ligne[] = [];
+async function lireTable(table: string, etat: string | undefined) {
+  const version = versions.get(table) ?? 0, qui = identite;
+  const lignes: Ligne[] = [], pages: string[] = [];
   for (let debut = 0; ; debut += 1000) {
     // order=ctid : l'ordre de rangement, celui que la base suit quand on ne demande pas de tri.
     const reponse = await reseau(`${base}${table}?select=*&order=ctid&offset=${debut}&limit=1000`, { headers: entetes! });
     if (!reponse.ok) return;
-    const page = (await reponse.json()) as Ligne[];
+    const texte = await reponse.text();
+    const page = JSON.parse(texte) as Ligne[];
+    pages.push(texte);
     lignes.push(...page);
     if (page.length < 1000) break;
   }
-  if (!ecritures && version === (versions.get(table) ?? 0)) memoire.set(table, { lignes, lu: Date.now() });
+  if (ecritures || version !== (versions.get(table) ?? 0)) return;
+  memoire.set(table, { lignes, lu: Date.now() });
+  // « etat » a été demandé avant la lecture : si la table change entre les deux, la copie sera
+  // simplement jugée périmée la prochaine fois.
+  if (etat) void ecrireCopie(`${qui}|${table}`, { etat, pages, ecrit: Date.now() }).then((ok) => { if (ok !== null) noterTemoin(); });
+}
+
+/** Version actuelle de chaque table, ou rien (migration absente, panne) : la copie est alors ignorée. */
+async function lireEtats(): Promise<Map<string, string>> {
+  try {
+    const reponse = await reseau(`${base}rpc/etat_contenu`, { headers: entetes! });
+    if (!reponse.ok) return new Map();
+    return new Map(((await reponse.json()) as { nom: string; etat: string }[]).map((l) => [l.nom, l.etat]));
+  } catch {
+    return new Map();
+  }
+}
+
+const momentLibre = () =>
+  new Promise<void>((ok) => (typeof requestIdleCallback === "function" ? requestIdleCallback(() => ok(), { timeout: 1_000 }) : setTimeout(ok, 0)));
+
+/** Reprend la copie de l'appareil si elle est à jour. « avant » : la version relevée avant de demander
+ *  l'état à la base — une écriture survenue depuis rend cet état douteux. */
+async function reprendreCopie(table: string, etat: string, avant: number) {
+  const qui = identite;
+  const copie = await lireCopie(`${qui}|${table}`);
+  if (!copie || copie.etat !== etat || Date.now() - copie.ecrit > AGE_MAX_COPIE) return false;
+  const lignes: Ligne[] = [];
+  try {
+    for (const page of copie.pages) {
+      await momentLibre();
+      lignes.push(...(JSON.parse(page) as Ligne[]));
+    }
+  } catch {
+    return false; // copie abîmée : on retélécharge
+  }
+  if (ecritures || qui !== identite || avant !== (versions.get(table) ?? 0)) return false;
+  memoire.set(table, { lignes, lu: Date.now() });
+  return true;
+}
+
+function noterTemoin() {
+  try { localStorage.setItem(TEMOIN, "1"); } catch { /* stockage refusé */ }
+}
+function temoinPresent() {
+  try { return localStorage.getItem(TEMOIN) === "1"; } catch { return false; }
 }
 
 let auRemplissage: (() => void) | null = null;
@@ -72,10 +125,19 @@ async function remplir() {
   if (ecritures || !entetes) return;
   enCours = true;
   const file = TABLES.filter((t) => !memoire.has(t));
+  const avant = new Map(versions);
+  let etats = new Map<string, string>();
   const ouvrier = async () => {
-    for (let t = file.shift(); t; t = file.shift()) await lireTable(t).catch(() => {});
+    for (let t = file.shift(); t; t = file.shift()) {
+      const etat = etats.get(t);
+      try {
+        if (etat && (await reprendreCopie(t, etat, avant.get(t) ?? 0))) continue;
+        await lireTable(t, etat);
+      } catch { /* cette table sera demandée à la base comme d'habitude */ }
+    }
   };
   try {
+    if (file.length) etats = await lireEtats();
     await Promise.all([ouvrier(), ouvrier(), ouvrier()]);
   } finally {
     enCours = false;
@@ -134,7 +196,11 @@ export function avecMemoire(suite: typeof fetch): typeof fetch {
     base = adresse.slice(0, debut + 9);
     entetes = new Headers({ apikey: h.get("apikey") ?? "", Authorization: h.get("Authorization") ?? "" });
     if (qui !== identite) {
-      if (identite) { oublier(null); programmer(1_000); }
+      if (identite) {
+        oublier(null);
+        programmer(1_000);
+        if (qui.startsWith("anon")) void oublierCopies();
+      }
       identite = qui;
     }
 
@@ -165,7 +231,7 @@ export function demarrerPrechargement() {
   if (!connexionConfortable()) return;
   window.addEventListener("load", () => {
     actif = true;
-    programmer(2_000);
+    programmer(temoinPresent() ? 300 : 2_000); // un premier visiteur charge d'abord sa carte
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && [...memoire.values()].some((c) => Date.now() - c.lu > DUREE_MAX)) {
