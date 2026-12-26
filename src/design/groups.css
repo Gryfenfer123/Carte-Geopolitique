@@ -217,4 +217,5 @@ body[data-group-style] path.group-highlight-extra { fill-opacity: .95; }
 body.groups-focus #legend-pill,
 body.groups-focus #legend,
 body.groups-focus #style-switch,
+body.groups-focus #theme-toggle,
 body.groups-focus #readonly-toggle-btn { display: none !important; }
