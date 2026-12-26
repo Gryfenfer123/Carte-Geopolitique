@@ -30,4 +30,4 @@ Code : `groups.ts`, `links.ts`, `linkIndex.ts` (+ le mode groupe de `dossier.ts`
 
 ### 2026-12-26 (8) — Test en ligne de la petite fiche, des rayures et des noms
 - **Vérifié sur le site déployé** : annuaire (OTAN = 67 pays, 4 statuts de partenaires dans la légende) ; OTAN + UE : 35 pays rayés (rayures bleues UE sur le rouge OTAN, légende à jour) ; noms « OTAN » et « Union européenne » affichés sur la carte, case à cocher présente ; fiche France → pastille « Union européenne » → petite fiche (27 membres + 9 candidats, boutons « Retour à France », « Ouvrir le dossier complet », « Voir sur la carte ») ; clic sur « Allemagne » → fiche de l'Allemagne.
-- **Manque trouvé et corrigé** : depuis la petite fiche, la fiche du pays n'avait pas de « ← Retour à Union européenne ». Ajouté (`armBackLink` dans `groupBackLink.ts`), vérification en ligne à faire après déploiement.
+- **Manque trouvé et corrigé** : depuis la petite fiche, la fiche du pays n'avait pas de « ← Retour à Union européenne ». Ajouté (`armBackLink` dans `groupBackLink.ts`), vérifié en ligne : France → UE → Allemagne affiche « ← Retour à Union européenne », qui rouvre la petite fiche de l'UE.
