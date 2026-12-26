@@ -16,7 +16,8 @@ import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
 import { initPoiSystem } from "./poi";
-import { initCompareSystem, exportWorldAsPng } from "./compareExport";
+import { initCompareSystem } from "./compareExport";
+import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement } from "./memoireDonnees";
 import { demarrerPrechargementBannieres } from "./imagesDossiers";
@@ -90,8 +91,8 @@ function announcePlaceholder(label: string) {
 }
 // poi-add-btn/export-png-btn/compare-btn : câblés plus bas,
 // une fois la carte/les calques/les systèmes groupes-indicateurs créés (voir
-// initPoiSystem/initCompareSystem/exportMapAsPng, importés de
-// src/poi.ts et src/compareExport.ts). `announcePlaceholder` reste utilisé ailleurs (aucun
+// initPoiSystem/initCompareSystem/initMapExport, importés de
+// src/poi.ts, src/compareExport.ts et src/mapExport.ts). `announcePlaceholder` reste utilisé ailleurs (aucun
 // bouton ne l'utilise plus directement, mais la fonction est conservée pour
 // signaler une éventuelle future fonctionnalité non portée).
 void announcePlaceholder;
@@ -392,7 +393,7 @@ const map = L.map("map", {
 // troisième mode "Auto" — bascule satellite automatique au-delà d'un
 // certain zoom — a été retiré à la demande de Martin, 2026-10-02).
 // `crossOrigin: "anonymous"` : nécessaire pour que l'export PNG de la carte
-// (#export-png-btn, voir compareExport.ts::exportMapAsPng) puisse lire les
+// (#export-png-btn, voir mapExport.ts) puisse lire les
 // pixels de #map sans que le canvas ne soit "tainted" par ces tuiles
 // cross-origin — ça ne fonctionne que si Esri répond avec un en-tête
 // Access-Control-Allow-Origin permissif sur ces tuiles (ce qui est
@@ -400,7 +401,7 @@ const map = L.map("map", {
 // dans un navigateur réel ici — voir PORT_STATUS.md).
 // Couture visible entre tuiles à l'export PNG (demande de Martin,
 // 2026-10-03 : "quand on exporte la carte en image c'est bug", voir
-// compareExport.ts/exportMapAsPng ; l'export ne passe plus par html2canvas
+// mapExport.ts ; l'export ne passe plus par html2canvas
 // depuis le 2026-10-21, la couture est gérée à l'assemblage) : l'export rastérise chaque tuile
 // <img> séparément, et leur positionnement en sous-pixel par Leaflet
 // (translate3d non entier) laisse un fin liseré/grille visible entre
@@ -2119,7 +2120,7 @@ document.getElementById("favorites-toggle-btn")!.addEventListener("click", () =>
 });
 
 // ---------------------------------------------------------------------------
-// Comparateur de pays + export PNG (src/compareExport.ts) —
+// Comparateur de pays (src/compareExport.ts) —
 // câblés en tout dernier : le comparateur réutilise getAllCountryRefs() et
 // les indicateurs déjà chargés par indicatorsSystem ; les deux exports n'ont
 // besoin de rien d'autre que la carte/le SVG déjà créés et le client
@@ -2144,36 +2145,15 @@ function showTransientBanner(text: string) {
   setTimeout(() => banner.classList.remove("open"), 4000);
 }
 
-document.getElementById("export-png-btn")!.addEventListener("click", () => {
-  showTransientBanner("Export du planisphère complet…");
-  const fills = new Map<string, string>();
-  gIndicatorLayer.selectAll<SVGPathElement, SovFeature>("path").each(function (d) {
-    const f = this.getAttribute("fill");
-    if (f && !this.classList.contains("no-data")) fills.set(d.properties.iso_a3, f);
-  });
-  const indicatorActive = gIndicatorLayer.style("display") !== "none";
-  const legendEl = document.getElementById("indicator-legend");
-  let legend = null as null | { title: string; gradient: string[]; min: string; max: string };
-  if (indicatorActive && legendEl && legendEl.style.display !== "none") {
-    const grad = document.getElementById("indicator-legend-gradient")!.style.background;
-    const ticks = document.querySelectorAll("#indicator-legend-ticks span");
-    legend = {
-      title: document.getElementById("indicator-legend-title")!.textContent || "",
-      gradient: grad.match(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/gi) || [],
-      min: ticks[0]?.textContent || "",
-      max: ticks[1]?.textContent || "",
-    };
-  }
-  const cs = getComputedStyle(document.getElementById("map")!);
-  void exportWorldAsPng({
-    features: sovFeatures as unknown as GeoJSON.Feature[],
-    isoOf: (f) => (f.properties as { iso_a3: string }).iso_a3,
-    indicatorFill: (iso) => fills.get(iso) ?? null,
-    indicatorActive,
-    land: { fill: LAND_FILL, opacity: currentLandFillOpacity(), border: LAND_BORDER, background: cs.backgroundColor, text: getComputedStyle(document.body).color },
-    legend,
-    showBanner: showTransientBanner,
-  });
+// Export de la carte en image, avec légende (src/mapExport.ts).
+initMapExport({
+  button: document.getElementById("export-png-btn")!,
+  mapEl: document.getElementById("map")!,
+  svgEl: overlaySvg.node()!,
+  getFeatures: () => sovFeatures as unknown as GeoJSON.Feature[],
+  getCountries: getAllCountryRefs,
+  getSelectedIndicator: () => indicatorsSystem.getSelected(),
+  showBanner: showTransientBanner,
 });
 
 prechargerEcransDifferes();

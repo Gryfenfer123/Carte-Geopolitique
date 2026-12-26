@@ -19,6 +19,7 @@
 // ---------------------------------------------------------------------------
 
 import * as d3 from "d3";
+import { indicatorSource } from "./mapLegendModel";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number };
@@ -399,7 +400,7 @@ export function initIndicatorsSystem(deps: {
     $("indicator-legend-ticks").innerHTML =
       "<span>" + formatOwidNumber(min, meta.decimals) + "</span><span>" + formatOwidNumber(max, meta.decimals) + "</span>";
     $("indicator-legend-note").textContent =
-      "Unité : " + meta.unit + " · dernière année disponible par pays (source : Our World in Data) · zones grisées = pas de donnée.";
+      "Unité : " + meta.unit + " · dernière année disponible par pays · source : " + indicatorSource(meta.id) + " · zones grisées = pas de donnée.";
     legend.style.display = "block";
   }
 

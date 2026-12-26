@@ -87,7 +87,8 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `src/styles/*.css` (importées par `style.css`), `*Gabarit.ts` | Feuille de style découpée par zones ; structures HTML fixes des grands écrans | |
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
-| `compareExport.ts` | Comparateur de pays, export PNG de la carte, export JSON complet | 466 |
+| `compareExport.ts` | Comparateur de pays, export JSON complet | 196 |
+| `mapExport.ts` (+ `.css`), `mapLegendModel.ts` | Export PNG de la carte avec légende ; contenu et sources des légendes | 450 |
 | `countryNames.ts` | Noms français des pays et drapeaux | 74 |
 | `imageCrop.ts` | Outil de recadrage d'image | 195 |
 
