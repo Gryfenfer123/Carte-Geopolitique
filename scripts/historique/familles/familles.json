@@ -1514,13 +1514,111 @@
    "nom": "Pologne",
    "membres": [
     "Kingdom of Poland",
+    "House of Jagiellon",
     "Polish-Lithuanian Commonwealth",
     "Duchy of Warsaw",
     "Second Polish Republic",
     "Republic of Poland"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Ohio State University — « Exploring Poland », page « History »",
+     "url": "https://u.osu.edu/poland/history/",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Origines au Xe siècle : un État unifié sous la dynastie des Piast et la christianisation de 966 ; la République des Deux Nations (Pologne-Lituanie) se forme au XVIe siècle ; les partages de la fin du XVIIIe siècle effacent la Pologne de la carte jusqu'en 1918.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Ohio State University — « Exploring Poland », page « Independent Poland : 20th Century and Beyond »",
+     "url": "https://u.osu.edu/poland/history/independent-poland-20th-century-and-beyond/",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Deuxième République polonaise (Druga Rzeczpospolita) est officiellement créée en novembre 1918 ; après 1945 la Pologne devient un État satellite soviétique, la République populaire (PRL) étant formée en 1952 avec une nouvelle constitution ; après la table ronde de 1989 et des élections partiellement libres, l'État est rebaptisé Troisième République à la fin de 1989.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Europe, 1450 to 1789 : Encyclopedia of the Early Modern World (via Encyclopedia.com) — « Poland to 1569 »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/poland-1569",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Un État sous la domination héréditaire de la dynastie des Piast est fondé au Xe siècle (Mieszko Ier est le premier Piast attesté) ; « Bolesław fut couronné roi en 1025 ».",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Modern Europe (Europe 1789-1914), B. Porter (via Encyclopedia.com) — « Polish National Movement »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/polish-national-movement",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'État nommé officiellement « République du Royaume de Pologne et du Grand-Duché de Lituanie » (parfois « Polish-Lithuanian Commonwealth » en anglais) est partagé en 1772, 1793 et 1795, après quoi il n'y a plus d'État polonais ; Napoléon crée en 1807 le duché de Varsovie, petit État dépendant qui ne couvre qu'une fraction du territoire de l'ancienne république.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale (via Encyclopedia.com) — « Poland » (notice signée H. H. Ben-Sasson)",
+     "url": "https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/polish-political-geography/poland",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "L'Union de Lublin (1569) formalise l'unité de la Pologne-Lituanie (la couronne et le grand-duché gardent des lois distinctes) ; les partages commencent en 1772 ; le duché de Varsovie est créé en 1807 ; la Pologne est reconstituée comme État souverain après la Première Guerre mondiale (frontières définitives fixées en 1921).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Partitioning of Poland »",
+     "url": "https://www.ebsco.com/research-starters/history/partitioning-poland/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les trois partages (1772, 1793, 1795) entraînent la désintégration de la République des Deux Nations ; le troisième partage « efface la Pologne de la carte de l'Europe jusqu'en 1918 ».",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Ohio State University — « Exploring Poland », page « Polish-Lithuanian Commonwealth »",
+     "url": "https://u.osu.edu/poland/history/polish-lithuanian-commonwealth/",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le mariage de Jadwiga et de Władysław Jagiełło (1386) ouvre la dynastie des Jagellons et une union polono-lituanienne ; l'union est « formalisée légalement comme République des Deux Nations en 1569 » (la page ne donne ni la date de fin de la dynastie ni l'Union de Lublin).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Europe, 1450 to 1789 : Encyclopedia of the Early Modern World, M. Kamler (via Encyclopedia.com) — « Jagiellon Dynasty (Poland-Lithuania) »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/jagiellon-dynasty-poland-lithuania",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La dynastie des Jagellons règne sur la Pologne de 1386 à 1572 et sur le grand-duché de Lituanie (1377–1401, 1440–1572) ; l'accord de Krewo (14 août 1385) prévoit la christianisation de la Lituanie et son union avec la Pologne ; la diète de Lublin entérine l'union de 1569 ; la dynastie s'éteint avec la mort de Sigismond II Auguste en 1572.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Europe, 1450 to 1789 : Encyclopedia of the Early Modern World, D. Frick (via Encyclopedia.com) — « Lithuania, Grand Duchy of, to 1569 »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/lithuania-grand-duchy-1569",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'acte d'union de Krėva (Krewo, 1385) marque le début d'une fédération entre le grand-duché et la couronne polonaise qui dure jusqu'au troisième partage de la Pologne-Lituanie en 1795 ; l'Union de Lublin (1er juillet 1569) inscrit dans la loi une République des Deux Nations avec un souverain, un parlement et une politique étrangère uniques.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Grand Duchy of Lithuania",
+     "raison": "État distinct, uni à la couronne de Pologne (Union de Lublin, 1569) tout en gardant ses propres lois : couleur propre."
+    },
+    {
+     "nom": "Duchies of Poland",
+     "raison": "duchés piasts de la période de morcellement : aucune source lue ne les range dans la lignée ; couleur propre."
+    },
+    {
+     "nom": "Duchy of Greater Poland",
+     "raison": "duché piast de la période de morcellement (1138–1304 dans Cliopatria) : aucune source lue ne le range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "« Republic of Poland » (depuis 1953 dans Cliopatria) couvre la République populaire (formée en 1952) et la Troisième République (fin 1989) d'après les sources lues. « House of Jagiellon » (1450–1568 dans Cliopatria) est l'union de la couronne polonaise et de la Lituanie sous la dynastie (union de Krewo 1385–1386, fédération jusqu'en 1795 selon les sources lues) : elle comble l'intervalle entre le royaume (jusqu'en 1449) et la République des Deux Nations (1569), sous la couleur de la lignée polonaise. « Duchy of Warsaw » : État dépendant créé par Napoléon en 1807 sur une partie du territoire polonais, rangé comme État polonais d'après les notices lues. L'ensemble « (Kingdom of Poland) » prend la nuance de la lignée ; celui de « Polish-Lithuania Kingdom » (union Pologne-Lituanie, 1395–1449) reste à part."
   },
   {
    "id": "pays-bas",
@@ -1597,23 +1695,127 @@
     "First Bulgarian Empire",
     "Second Bulgarian Empire",
     "Principality of Bulgaria",
-    "Republic of Bulgaria",
-    "People's Republic of Bulgaria"
+    "People's Republic of Bulgaria",
+    "Republic of Bulgaria"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "University of Louisville Libraries — « Bulgaria » (Government Resources and International Information), rubrique « About Bulgaria »",
+     "url": "https://library.louisville.edu/ekstrom/gov_intl/bulgaria",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Les Bulgares et les Slaves fusionnent à la fin du VIIe siècle pour former le premier État bulgare ; à la fin du XIVe siècle le pays est submergé par les Ottomans ; la Bulgarie du Nord obtient l'autonomie en 1878 et toute la Bulgarie devient indépendante en 1908 ; République populaire en 1946 ; fin de la domination communiste en 1990.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale (via Encyclopedia.com) — « Bulgaria », histoire",
+     "url": "https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/bulgarian-political-geography/bulgaria",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "« L'État bulgare fut restauré » à la suite de la guerre russo-turque de 1877–1878 ; au congrès de Berlin (1878) la Bulgarie du Nord devient une principauté sous suzeraineté turque, capitale Sofia ; en 1908 la Bulgarie se déclare royaume entièrement indépendant ; un plébiscite de septembre 1946 remplace la monarchie par la République populaire ; élections multipartites en juin 1990, nouvelle constitution en juillet 1991.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale Encyclopedia of World History : Governments (via Encyclopedia.com) — « Republic of Bulgaria »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/republic-bulgaria",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Domination byzantine à partir de 1018 ; le Second Empire bulgare suit une rébellion de 1186 qui rétablit l'autonomie ; domination ottomane de 1396 à 1878 ; monarchie constitutionnelle indépendante en 1908 ; un plébiscite de 1946 abolit la monarchie ; Jivkov démissionne en 1989, élections multipartites en 1990, constitution de 1991. (La page date le Premier Empire de 839 à 927 : cette datation n'est pas retenue.)",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Bulgarian Language »",
+     "url": "https://www.ebsco.com/research-starters/language-and-linguistics/bulgarian-language/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le Premier Empire bulgare prend fin sous les coups de l'Empire byzantin (en 1014 selon cette page, 1018 selon l'autre ouvrage) ; le Second Empire bulgare correspond à la période du moyen bulgare (environ XIIe–XVIe siècle) ; vers la fin du XIVe siècle l'empire est submergé par les Ottomans, et la Bulgarie reste sous domination ottomane environ cinq siècles ; indépendance en 1908.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Old Great Bulgaria",
+     "raison": "État distinct (VIIe siècle) : aucune source lue ne le range dans la lignée ; couleur propre."
+    },
+    {
+     "nom": "Volga Bulgaria",
+     "raison": "État distinct de la Volga : aucune source lue ne le range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "« Principality of Bulgaria » (1878–1944 dans Cliopatria) couvre aussi le royaume proclamé en 1908 (sources lues). Le pays est sous domination ottomane de 1396 à 1878 (aucune entité bulgare dans Cliopatria sur cette période) ; les sources lues parlent de l'État bulgare « restauré » en 1878."
   },
   {
    "id": "grece",
    "nom": "Grèce moderne",
    "membres": [
-    "Kingdom of Greece",
     "First Hellenic Republic",
-    "Third Hellenic Republic",
-    "Greek junta"
+    "Kingdom of Greece",
+    "Greek junta",
+    "Third Hellenic Republic"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Ulster University — G. Tridimas, « Political economy perspectives of the fall of the Greek monarchy », in Bitros & Kyriazis (éd.), Democracy and an Open-Economy World Order, Springer, 2017",
+     "url": "https://pure.ulster.ac.uk/ws/portalfiles/portal/11610582/G%20Tridimas.%20Political%20Economy%20Perspectives%20of%20the%20End%20of%20the%20Greek%20Monarchy.pdf",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "« La Grèce a été reconnue comme État indépendant en 1832 » ; l'étude liste une république de 1924 à 1935 et une dictature militaire de 1967 à 1974 ; le régime militaire a aboli la monarchie en 1973 et le référendum de décembre 1974 (69 % pour une république) a confirmé la république.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "LSE Hellenic Observatory — G. Alogoskoufis, « Before and After the Political Transition of 1974 : Institutions, Politics, and the Economy of Post-War Greece » (GreeSE Paper n° 198)",
+     "url": "https://www.lse.ac.uk/Hellenic-Observatory/Assets/Documents/Publications/GreeSE-Papers/GreeSE-No198.pdf",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "haute",
+     "constat": "Un groupe d'officiers prend le pouvoir par un coup d'État le 21 avril 1967 ; la dictature s'effondre le 23 juillet 1974, ce qui ouvre la transition vers la démocratie ; la « République hellénique » est établie par la Constitution de 1975.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "A. Makrydemetres, P. D. Zervopoulos, M.-E. Pravita, « Evaluating Structural Reform of Central Government Departments in Greece : Application of the DEA Methodology » (rapport hébergé par l'Observatoire hellénique de la LSE)",
+     "url": "https://www.lse.ac.uk/Hellenic-Observatory/Assets/Documents/Research/External-Research-Projects/Anthony-Makrydemetres-Project-Report.pdf",
+     "type": "universitaire (rapport)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "L'État grec moderne naît de la lutte pour l'indépendance (environ 1821–1829) ; le règne d'Otton (1833–1862) commence en monarchie absolue, une révolte de 1843 amenant une constitution libérale ; la dictature de Metaxas (1936–1940), l'occupation allemande (1940–1944) et la dictature des « colonels » (1967–1974) interrompent les élections ; la Troisième République hellénique est introduite après le référendum de 1974.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale (via Encyclopedia.com) — « Greece », histoire",
+     "url": "https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/greek-political-geography/greece",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Les trois puissances protectrices trouvent un roi pour la Grèce en la personne d'Otton Ier de Bavière ; la junte prend le pouvoir le 21 avril 1967 et tombe en juillet 1974 ; au référendum du 8 décembre 1974, 69 % des électeurs votent pour mettre fin à la monarchie. (Les dates de règne d'Otton données par cette page ne sont pas retenues.)",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Greek junta »",
+     "url": "https://www.ebsco.com/research-starters/politics-and-government/greek-junta/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Régime militaire du 21 avril 1967 au 24 juillet 1974 ; en 1975, la Grèce est déclarée république parlementaire.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Greece Under the Glücksburg Dynasty »",
+     "url": "https://www.ebsco.com/research-starters/history/greece-under-glucksburg-dynasty/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Grèce obtient son indépendance de l'Empire ottoman au début des années 1830 ; Otton Ier est le premier roi de Grèce (r. 1832–1862) ; la période de la dynastie Glücksburg court de 1863 à 1913.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les noms Cliopatria (« First Hellenic Republic » de 1822 à 1940, « Kingdom of Greece » de 1945 à 1966) ne suivent pas exactement les régimes réels (royaume dès 1832, république 1924–1935, d'après les sources lues) : ici seule compte l'appartenance à l'État grec moderne, reconnu en 1832 et issu de la guerre d'indépendance."
   },
   {
    "id": "roumanie",
@@ -1626,8 +1828,46 @@
     "Socialist Republic of Romania",
     "Romania"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Origins (Ohio State University) — W. Zadeskey, « Moldova and Romania : A Long and Complicated Relationship » (juillet 2023)",
+     "url": "https://origins.osu.edu/read/moldova-and-romania-long-and-complicated-relationship",
+     "type": "universitaire (revue en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'article compte « la création du premier État-nation roumain en 1859 » parmi les événements qui ont forgé la nation roumaine ; légende d'image : « Proclamation de la “Petite Union” entre la Valachie et la Moldavie, 1859 ».",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale (via Encyclopedia.com) — « Romania », histoire",
+     "url": "https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/romanian-political-geography/romania",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Les principautés de Valachie et de Moldavie sont établies à la fin du XIIIe et au début du XIVe siècle ; elles forment une union en 1859 avec Alexandru Ioan Cuza comme premier prince ; en 1866 Carol Ier de Hohenzollern-Sigmaringen le remplace sous un nouveau texte qui fait de la Roumanie une monarchie constitutionnelle ; le roi Michel est forcé d'abdiquer le 30 décembre 1947 et la République populaire roumaine est proclamée ; la révolution de décembre 1989 s'achève par l'exécution de Ceaușescu le 25 décembre.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — « Romanians » (notice d'encyclopédie des cultures, révisée par M. Ionescu-Heroiu)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/romanians-0",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "En 1859 la Valachie et la Moldavie sont unies en un seul pays sous Alexandru Ioan Cuza ; en 1881 la Roumanie devient une monarchie sous Carol Ier ; les événements de décembre 1989 (Timișoara le 16, exécution de Ceaușescu le 25) sont rapportés.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Russian History, R. R. Florescu (via Encyclopedia.com) — « Romania, Relations with »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/romania-relations",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Roumains élisent en 1859 Alexandre Jean Cuza prince des « Principautés unies » (nom alors donné à la Moldavie et à la Valachie) ; après l'abdication forcée du roi Michel en décembre 1947, la République populaire est organisée sur le modèle soviétique.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les deux principautés (« Principality of Moldavia », « Principality of Wallachia », jusqu'en 1858) sont rangées avec l'État qui naît de leur union en 1859 (« premier État-nation roumain » selon l'article de l'université d'État de l'Ohio). « Kingdom of Romania » (1919–1947), « Socialist Republic of Romania » (1948–1988) et « Romania » (depuis 1989) : noms Cliopatria."
   },
   {
    "id": "hongrie",
@@ -1639,8 +1879,78 @@
     "Hungarian People's Republic",
     "Hungary"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "University of Pittsburgh (UCIS, Center for Russian and East European Studies) — « Hungary : A Curriculum Guide for Secondary School Teachers » (2004)",
+     "url": "https://www.ucis.pitt.edu/outreach/sites/default/files/Hungary.pdf",
+     "type": "universitaire (cours)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Étienne Ier (règne 997–1038) est couronné roi par le pape Sylvestre II (année non donnée) ; Autriche-Hongrie de 1867 à 1918 ; après un gouvernement communiste en 1919 et une contre-révolution, une régence de 25 ans sous l'amiral Horthy ; la constitution d'origine date de 1949 ; la Hongrie est une république parlementaire depuis 1989.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Glasgow (CRCEES) — R. Berry, « Hungarian History » (lecture d'école d'été)",
+     "url": "https://www.gla.ac.uk/0t4/crcees/files/summerschool/readings/school10/reading_list/hungarian_history_long.pdf",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Étienne, fils du duc Géza, est couronné premier roi de Hongrie en l'an 1000 ; sous Horthy (régent) la Hongrie « reste techniquement un royaume » ; en 1989 le parti au pouvoir cède la place après des tables rondes, des élections libres suivant en 1990. (Seules ces affirmations sont retenues.)",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Stephen I »",
+     "url": "https://www.ebsco.com/research-starters/biography/stephen-i/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Étienne devient duc à la mort de son père Géza (997) et est couronné roi le 15 août 1000 par le pape Sylvestre II, fondant le royaume chrétien de Hongrie.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "New Catholic Encyclopedia (via Encyclopedia.com) — « Stephen I, King of Hungary, St. »",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/stephen-i-king-hungary-st",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Étienne succède en 997 à son père Géza, chef (dux) de Hongrie, et est couronné à Noël de l'an 1000 avec une couronne envoyée à sa demande par Sylvestre II ; il est « généralement considéré comme le véritable fondateur de l'État de Hongrie » (le jour du couronnement diffère d'EBSCO, l'année 1000 concorde).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Gale (via Encyclopedia.com) — « Hungary », histoire",
+     "url": "https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/hungarian-political-geography/hungary",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Après la Première Guerre mondiale la monarchie duale s'effondre et une république démocratique est instaurée sous Károlyi ; remplacée en mars 1919 par un régime communiste (Béla Kun) ; en 1920 la Hongrie devient « un royaume sans roi », Horthy étant régent pendant 25 ans ; une constitution républicaine est promulguée en 1946, une constitution de modèle soviétique en 1949 ; en octobre 1989 la constitution est amendée pour instaurer le multipartisme.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "New Catholic Encyclopedia (via Encyclopedia.com) — « Hungary, The Catholic Church in »",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hungary-catholic-church",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La Hongrie devient un royaume indépendant en 1000 ; gouvernée par les Habsbourg jusqu'en 1918 ; république proclamée en 1946 ; une République populaire communiste est proclamée en 1949 et reste sous contrôle soviétique jusqu'en 1991.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Eastern Hungarian Kingdom",
+     "raison": "royaume de 1526 à 1569 dans Cliopatria : aucune source lue ne le range dans la lignée ; couleur propre."
+    },
+    {
+     "nom": "Principality of Upper Hungary",
+     "raison": "État éphémère (1682–1684) : aucune source lue ne le range dans la lignée ; couleur propre."
+    },
+    {
+     "nom": "Hungarian Nationalists",
+     "raison": "insurgés (1849–1957 dans Cliopatria) : aucune source lue ne les range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "Le nom Cliopatria « Hungarian Republic » (1919–1943) ne suit pas exactement les régimes : d'après les sources lues, république démocratique de 1918, régime communiste de mars à août 1919, puis « royaume sans roi » sous la régence de Horthy à partir de 1920 ; seule compte ici l'appartenance à l'État hongrois. Entre 1546 et 1867 la Hongrie habsbourgeoise n'a pas d'entité de ce nom dans Cliopatria. « Hungary » (depuis 1947) et « Hungarian People's Republic » (1949–1989) : noms Cliopatria."
   },
   {
    "id": "yougoslavie",
@@ -1680,6 +1990,162 @@
    ],
    "statut": "a_sourcer",
    "sources": []
+  },
+  {
+   "id": "italie",
+   "nom": "Italie (Savoie-Sardaigne, royaume d'Italie, République)",
+   "membres": [
+    "Kingdom of Sardinia",
+    "Kingdom of Italy",
+    "Republic of Italy"
+   ],
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Portland Community College — C. Brooks, Western Civilization : A Concise History III, § 4.4 « National Unifications » (Humanities LibreTexts)",
+     "url": "https://human.libretexts.org/Bookshelves/History/World_History/Western_Civilization_-_A_Concise_History_III_(Brooks)/04%3A_The_Politics_of_the_Nineteenth_Century/4.04%3A_National_Unifications",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le royaume de Piémont-Sardaigne est « le noyau de l'unification italienne » ; son roi Victor-Emmanuel II est de la maison de Savoie ; Garibaldi lui cède ses conquêtes et l'Italie s'étend à la Sicile et au Sud.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "OpenStax — World History II : From 1400, § 7.5 « Nationalism, Liberalism, Conservatism, and the Political Order » (Humanities LibreTexts)",
+     "url": "https://human.libretexts.org/Bookshelves/History/World_History/World_History_II:_From_1400_(OpenStax)/02:_An_Age_of_Revolution_17501914/07:_Revolutions_in_Europe_and_North_America/7.05:_Nationalism_Liberalism_Conservatism_and_the_Political_Order",
+     "type": "universitaire (cours)",
+     "licence": "CC BY 4.0 (OpenStax / LibreTexts)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les luttes révolutionnaires culminent avec Garibaldi déclarant Victor-Emmanuel II roi de l'Italie unifiée en 1861 ; l'unification s'est faite « sous un système monarchique ».",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Victor Emmanuel Is Proclaimed King of Italy »",
+     "url": "https://www.ebsco.com/research-starters/history/victor-emmanuel-proclaimed-king-italy/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Victor-Emmanuel, ancien roi de Sardaigne, est proclamé roi d'Italie par le parlement italien le 18 février 1861 ; le royaume d'Italie est officiellement proclamé le 17 mars 1861.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Modern Europe (Europe 1789-1914) (via Encyclopedia.com) — « Victor Emmanuel II »",
+     "url": "https://www.encyclopedia.com/people/history/italian-history-biographies/victor-emmanuel-ii",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Victor-Emmanuel II est roi de Sardaigne de 1849 à 1861, puis premier roi d'Italie jusqu'en 1878 ; il accepte le titre de roi d'Italie le 17 mars 1861.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Modern Europe (Europe 1789-1914), R. Sarti (via Encyclopedia.com) — « Charles Albert »",
+     "url": "https://www.encyclopedia.com/people/history/italian-history-biographies/charles-albert",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le Statut (Statuto) octroyé en 1848 par Charles-Albert, roi de Sardaigne, « a servi de constitution au royaume d'Italie à partir de 1861 » jusqu'en 1946, quand un vote populaire abolit la monarchie et fit de l'Italie une république.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Victor Emmanuel III of Italy Abdicates »",
+     "url": "https://www.ebsco.com/research-starters/history/victor-emmanuel-iii-italy-abdicates/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Victor-Emmanuel III abdique le 9 mai 1946 ; son fils Humbert II abdique le 13 juin 1946 après que l'électorat a voté pour une forme républicaine de gouvernement (référendum de juin 1946).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Modern Europe (Europe Since 1914) (via Encyclopedia.com) — « Rome »",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/rome-0",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Italiens votent en 1946, par référendum national, l'abolition de la monarchie ; une nouvelle constitution instituant la République italienne entre en vigueur le 1er janvier 1948.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Italian Republic",
+     "raison": "entité de 1803 à 1813 dans Cliopatria : aucune source lue ne la range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "« Kingdom of Italy » est dans Cliopatria une seule entité de 587 à 1946 : elle couvre aussi des périodes antérieures à 1861 ; elle est rangée avec le royaume de Sardaigne (dont le roi devient roi d'Italie et dont le Statut sert de constitution jusqu'en 1946, d'après les sources lues) et avec la République italienne (1946)."
+  },
+  {
+   "id": "tchequie",
+   "nom": "Bohême, Tchécoslovaquie et Tchéquie",
+   "membres": [
+    "Duchy of Bohemia",
+    "Kingdom of Bohemia",
+    "Czechoslovakia",
+    "Czech Republic"
+   ],
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Karolinum Press (Université Charles), distribué par University of Chicago Press — J. Pánek, O. Tůma et al., A History of the Czech Lands (2e éd.), notice de l'éditeur",
+     "url": "https://press.uchicago.edu/ucp/books/book/distributed/H/bo18116116.html",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "La notice décrit une histoire qui suit « le développement de l'État » devenu royaume de Bohême, puis Tchécoslovaquie après la Première Guerre mondiale, puis République tchèque. (La notice date le royaume de Bohême du IXe siècle, ce qui ne concorde pas avec les ouvrages de référence ci-dessous — 1198 — : cette datation n'est pas retenue.)",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of Birmingham — M. Filipová, « The creation of Czechoslovakia and its identity politics »",
+     "url": "https://www.birmingham.ac.uk/research/perspective/creating-czechoslovakia",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Un État naît le 28 octobre 1918 en se détachant de la monarchie des Habsbourg et réunit la Bohême, la Moravie, la Silésie tchécophone, la Slovaquie et la Ruthénie subcarpatique.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com — « Bohemia » (World Encyclopedia, Oxford ; Encyclopaedia Judaica)",
+     "url": "https://www.encyclopedia.com/places/germany-scandinavia-and-central-europe/czech-political-geography/bohemia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "En 1198 Ottokar Ier forme un royaume indépendant (World Encyclopedia) ; à partir de 1918 la Bohême fait partie de la Tchécoslovaquie (protectorat nazi de Bohême-Moravie en 1939–1945), puis de la République tchèque ; la dissolution de la Tchécoslovaquie en 1993 voit la Bohême et la Moravie former la République tchèque (Encyclopaedia Judaica pour 1918–1945).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "The Columbia Encyclopedia, 6e éd. (via Encyclopedia.com) — « Ottocar I »",
+     "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ottocar-i",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Přemysl Ottokar Ier est duc (1197–1198) puis roi (1198–1230) de Bohême ; il obtient en 1198 de Philippe de Souabe le titre royal, que Frédéric II confirme en 1212.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopaedia Judaica (via Encyclopedia.com) — « Czechoslovakia »",
+     "url": "https://www.encyclopedia.com/history/modern-europe/czech-and-slovak-history/czechoslovakia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'État « fondé en 1918 » réunit les « pays historiques » (Bohême, Moravie, partie de la Silésie), la Slovaquie et la Russie subcarpatique ; au 1er janvier 1993 la Tchécoslovaquie « cesse d'exister » en tant qu'entité distincte.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Czechoslovakia Splits into Two Republics »",
+     "url": "https://www.ebsco.com/research-starters/history/czechoslovakia-splits-two-republics/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les terres tchèques de Bohême et de Moravie sont jointes à la Slovaquie ; la Tchécoslovaquie se dissout en ses deux républiques successeurs le 1er janvier 1993.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Great Moravia",
+     "raison": "État du IXe siècle : aucune source lue ne le range dans la lignée ; couleur propre."
+    }
+   ],
+   "note": "« Czechoslovakia » (1918–1991 dans Cliopatria) couvre aussi la Slovaquie : elle prend la nuance tchèque par convention de couleur (sans position sur la continuité juridique) ; la Slovaquie, État distinct depuis 1993, garde une couleur propre. Entre 1002 et 1198 aucune entité de ce nom n'existe dans Cliopatria ; après 1528 la Bohême est dans la monarchie des Habsbourg (famille habsbourg)."
   }
  ]
 }
