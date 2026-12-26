@@ -47,6 +47,7 @@ import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
 import { parsePhotoFraming } from "./photoFraming";
+import { OPTIONS_ENVOI, prechargerPortraits } from "./imagesDossiers";
 import { GEN_MAX_ZOOM, GEN_MIN_ZOOM, lodForScale } from "./genealogyLod";
 import "./genealogyLod.css";
 import { planBuses, type BusEdge } from "./genealogyBus";
@@ -1122,6 +1123,7 @@ export function initGenealogySystem(deps: {
       nodesLayer.appendChild(card);
       attachCardInteractions(card, m, isForeign);
     });
+    prechargerPortraits([...known.values()].flatMap((m) => (m.photo_url && displayPos.has(m.id) ? [parsePhotoFraming(m.photo_url).src] : [])));
   }
 
   // "custom" (demande de Martin, 2026-10-06) : couleur venant de la
@@ -2116,7 +2118,7 @@ export function initGenealogySystem(deps: {
     if (!currentOwner) return null;
     const path =
       "genealogy/" + currentOwner.type + "-" + currentOwner.id + "/" + memberId + "-" + Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, { upsert: false });
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;

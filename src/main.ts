@@ -20,7 +20,7 @@ import { initCompareSystem } from "./compareExport";
 import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
-import { demarrerPrechargementBannieres } from "./imagesDossiers";
+import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossiers";
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
@@ -2174,3 +2174,4 @@ prechargerEcransDifferes();
 demarrerPrechargement(); // contenus en mémoire (src/memoireDonnees.ts)
 surMemoirePrete(() => void searchSystem.preparer());
 demarrerPrechargementBannieres(supabase);
+garderLesImages();

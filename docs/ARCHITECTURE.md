@@ -84,6 +84,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `autoLinkMatcher.ts` | Repérage des noms à transformer en liens (logique pure) | 67 |
 | `ecransDifferes.ts`, `chargementDiffere.ts`, `stylesDifferes.ts` | Arbres, frises et carte historique chargés à la première ouverture ; leurs styles restent chargés au démarrage, dans l'ordre | |
 | `memoireDonnees.ts`, `memoireRequetes.ts` | Contenus gardés en mémoire (lectures sans attendre la base) ; `npm run test:memoire`. `memoireDisque.ts` garde une copie sur l'appareil, réutilisée seulement si `etat_contenu()` (optimisation_v1) dit que la table n'a pas changé ; copie jetée au bout de 7 jours et à la déconnexion | |
+| `imagesDossiers.ts`, `public/sw-images.js` | Images : préparées à l'avance, puis gardées sur l'appareil (images seulement). Tout envoi doit avoir un nom de fichier **unique** (jamais de remplacement au même nom) | |
 | `src/styles/*.css` (importées par `style.css`), `*Gabarit.ts` | Feuille de style découpée par zones ; structures HTML fixes des grands écrans | |
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |

@@ -48,6 +48,31 @@ export async function prechargerImages(urls: (string | null)[]) {
   for (const url of urls) if (url) await charger(url, "low");
 }
 
+/** Portraits d'un arbre : préparés quatre par quatre en arrière-plan, pour qu'ils soient déjà là quand
+ *  on se déplace. Un nouvel appel (autre arbre) arrête le précédent ; des refus répétés aussi. */
+let serie = 0;
+export function prechargerPortraits(urls: string[]) {
+  if (!connexionConfortable()) return;
+  const mienne = ++serie;
+  const file = [...new Set(urls)].filter((u) => !pretes.has(u));
+  let echecs = 0;
+  const ouvrier = async () => {
+    for (let url = file.shift(); url && mienne === serie && echecs < 8; url = file.shift()) {
+      await charger(url, "low");
+      if (!pretes.has(url)) echecs++;
+    }
+  };
+  for (let i = 0; i < 4; i++) void ouvrier();
+}
+
+/** Enregistre le service qui garde les images vues (public/sw-images.js). */
+export function garderLesImages() {
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw-images.js").catch(() => {});
+  });
+}
+
 /** Les bannières de catégorie servent à tous les dossiers : on les prépare quelques secondes
  *  après l'ouverture du site, pour qu'elles soient déjà là au premier dossier. */
 export function demarrerPrechargementBannieres(client: SupabaseClient) {
