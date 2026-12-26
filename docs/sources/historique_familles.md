@@ -10,7 +10,7 @@
 
 **Comment les couleurs sont données** — chaque famille a une teinte de base ; chaque État (ou ensemble) de la famille reçoit une variante proche (teinte à ± 10°, clarté et intensité légèrement décalées), choisie pour que deux régimes qui se suivent ou qui se touchent se distinguent. Une colonie, un protectorat ou un vassal prend la nuance de **l'ensemble auquel Cliopatria le rattache au moment affiché** (ex. les colonies de l'Empire britannique) : ce rattachement est celui de la source de données (Cliopatria), pas une affirmation de notre part. Un nom précédé de « = » dans la liste des États ne désigne que l'État de ce nom, pas l'ensemble Cliopatria du même nom.
 
-**Bilan** — 26 familles actives (150 sources ouvertes et contrôlées) ; 19 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
+**Bilan** — 35 familles actives (189 sources ouvertes et contrôlées) ; 10 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
 
 ## rome — « Rome et Byzance »
 
@@ -72,6 +72,24 @@
 - Northern Yuan — non lu : couleur propre.
 - Eastern Chagatai Khanate — non lu : couleur propre.
 - Golden Horde — reste hors famille pour l'instant (famille « horde-or » à sourcer).
+
+## horde-or — « Horde d'Or et héritiers »
+
+**États regroupés (6)** — noms Cliopatria : Golden Horde, Khanate of Kazan, Crimean Khanate, Astrakhan Khanate, Khanate of Sibir, Nogai Horde.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | L'effondrement de la Horde d'Or, à la fin du XVe siècle, laisse la Horde nogaï et les khanats de Crimée, de Kasım, de Sibir, de Kazan et d'Astrakhan ; l'article qualifie les Nogaïs d'un des États tatars successeurs de la Horde d'Or (avec des différences : leurs chefs descendent d'Edige, non de Gengis Khan). | Harvard Ukrainian Studies 36 (2019), n° 1–2, p. 105–122 — A. Başer, « Conflicting Legitimacies in the Triangle of the Noghay Hordes, Crimean Khanate, and Ottoman Empire » — universitaire (revue) | https://www.husj.harvard.edu/uploads/files/HUS%2036%201-2_Baser.pdf | citation (lien) | haute |
+| 2026-12-26 | Le khanat de Crimée se sépare de la Horde d'Or en 1430, Kazan en 1436 et Astrakhan en 1462 ; la Horde se fragmente au début du XVIe siècle et est absorbée dans des territoires russes, son effondrement final datant de 1502. | EBSCO Research Starters — « Golden Horde » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/golden-horde/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Au milieu du XVe siècle le khanat kiptchak (Horde d'Or) commence à se disloquer, les khanats de Crimée et de Kazan s'en détachant ; en 1502 Mengli Girey de Crimée bat le dernier khan, absorbe la partie occidentale et laisse le khanat d'Astrakhan gouverner le reste. | Encyclopedia of Russian History, notice « Empire of the Golden Horde » de D. Ostrowski (via Encyclopedia.com) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/modern-europe/russian-soviet-and-cis-history/empire-golden-horde | citation (lien) | moyenne-haute |
+| 2026-12-26 | La thèse traditionnelle d'une sécession de la Grande Horde en 1466 est contestée par une étude récente qui place la formation du khanat après 1502 ; Ivan IV l'incorpore à la Moscovie en 1556 ; le khanat a survécu à l'effondrement de la Grande Horde en 1502 comme son héritier. | Encyclopedia of Russian History, notice « Astrakhan, Khanate of » de R. K. Kovalev (via Encyclopedia.com) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/astrakhan-khanate | citation (lien) | moyenne-haute |
+
+**Non regroupés** (couleur propre) :
+- White Horde — division de la Horde d'Or dans Cliopatria (1363–1384) : aucune source lue ne précise son rattachement ; couleur propre (dans le doute, on n'écrit pas).
+- Blue Horde — division de la Horde d'Or dans Cliopatria (1363–1440) : aucune source lue ne précise son rattachement ; couleur propre (dans le doute, on n'écrit pas).
+- Kazakh Khanate — aucune source lue ne le range parmi les États successeurs de la Horde d'Or ; couleur propre.
+
+**Remarque** — Les khanats de Crimée, de Kazan, d'Astrakhan et de Sibir et la Horde nogaï sont rangés comme États successeurs de la Horde d'Or (Başer 2019 ; Encyclopedia of Russian History). Sibir et la Horde nogaï ne sont cités que par l'article de Başer. L'origine d'Astrakhan est discutée (1466 selon la tradition, après 1502 selon une étude récente) : on ne tranche pas, seule la filiation avec la Horde est retenue.
 
 ## russie — « Russie »
 
@@ -233,6 +251,99 @@
 
 **Remarque** — Les dates de fin des périodes varient selon les sources (Ashikaga : 1568 pour Pittsburgh, 1573 pour Columbia et Colorado) : sans effet sur la couleur, qui ne dépend pas des dates.
 
+## coree — « Corée »
+
+**États regroupés (7)** — noms Cliopatria : Silla, Unified Silla, Goryeo, Joseon, Korean Empire, Republic of Korea, Democratic People's Republic of Korea.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Plan d'unité qui enchaîne Silla unifié (668–935), Koryo (918–1392) et Choson (1392–1910) ; la colonisation japonaise couvre 1910–1945 ; les zones d'occupation américaine et soviétique deviennent la République de Corée et la RPDC en 1948. | Columbia University (Asia for Educators) — « Central Themes for a Unit on Korea » — universitaire | https://afe.easia.columbia.edu/main_pop/kpct/ct_korea.htm | citation (lien) | haute |
+| 2026-12-26 | Silla unifie la Corée en 668 ; Koryo renverse Silla au début des années 900 et règne plus de quatre siècles ; la dynastie Yi renverse Koryo en 1392, puis vient le royaume de Choson ; la Corée est divisée entre la RPDC et la République de Corée depuis 1948. La page ne mentionne pas l'Empire coréen de 1897. | EBSCO Research Starters — « Korea (historical state in Northeast Asia) » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/korea-historical-state-northeast-asia/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le royaume de Silla unifie la péninsule sous son contrôle en conquérant Baekje et Goguryeo vers 668 ; affaibli au IXe siècle, il laisse la place à Koryŏ, fondé par Wang Kŏn en 918. | EBSCO Research Starters — « Silla Unification of Korea » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/silla-unification-korea/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Unification de Silla (668–900) ; Koryo fondé en 918, réunification en 936 par Wang Kon ; Yi Song-gye devient roi T'aejo en 1392 et adopte le nom de Choson ; la dynastie Yi dure de 1392 à 1910 ; le Japon annexe la Corée en 1910 ; la RPDC est établie le 9 septembre 1948. L'Empire coréen de 1897 n'y est pas traité. | Gale, Worldmark Encyclopedia of Nations (via Encyclopedia.com) — « Korea, Democratic People's Republic of (DPRK) », histoire — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/korea-democratic-peoples-republic-dprk | citation (lien) | moyenne |
+
+**Remarque** — « Silla » (378–667) et « Unified Silla » (668–935) sont un seul royaume d'après EBSCO (Silla unifie la péninsule en 668). Aucune source lue ne nomme l'Empire coréen (1897) ; toutes datent la dynastie Yi / Choson de 1392 à 1910, période qui contient l'entité « Korean Empire » (1897–1909) de Cliopatria : elle est rangée dans la lignée par recoupement des dates. La République de Corée et la RPDC (1948) sont deux États issus de la division : même couleur de base (convention, comme la République de Chine et la République populaire).
+
+## khmer — « Khmers et Cambodge »
+
+**États regroupés (3)** — noms Cliopatria : Khmer Empire, Cambodia, Kingdom of Cambodia.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Les Siamois pillent Angkor Thom en 1431 et le roi khmer se déplace vers le sud, en direction de Phnom Penh ; en 1794 une monarchie khmère affaiblie cède des provinces du nord-ouest au Siam ; en 1863 le roi Norodom demande le statut de protectorat français. | Stanford SPICE (Freeman Spogli Institute) — J. D. Ciorciari (University of Michigan), « Thailand and Cambodia : The Battle for Preah Vihear » — universitaire | https://spice.fsi.stanford.edu/docs/thailand_and_cambodia_the_battle_for_preah_vihear | citation (lien) | moyenne-haute |
+| 2026-12-26 | Empire khmer de 802 à 1431 ; un royaume thaï conquiert Angkor en 1431 ; Angkor se trouve près de Siem Reap, au Cambodge. | Humanities LibreTexts (Evergreen Valley College, Asian Art History) — § 8.5 « Khmer Empire (802 CE – 1431 CE) » — universitaire (cours) | https://human.libretexts.org/Courses/Evergreen_Valley_College/Asian_Art_History_(Gustlin_and_Gustlin)/08:_Shifting_Cultures_and_Population_Explosion_(1000_CE__1500_CE)/8.05:_Khmer_Empire_(802_CE__1431_CE) | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Jayavarman II en 802 ; la période angkorienne dure jusqu'en 1431, quand le Siam bat les Khmers. La page ne dit rien des royaumes qui suivent. | EBSCO Research Starters — « Khmer Empire » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/khmer-empire/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La France fait du Cambodge un protectorat en 1863 et l'incorpore à l'Indochine française en 1887 ; Sihanouk crée un royaume indépendant en mars 1945 ; la pleine indépendance date du 9 novembre 1953. | EBSCO Research Starters — « Cambodia Gains Independence from France » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/cambodia-gains-independence-france/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Thaïs prennent Angkor en 1431 ; en 1863 le roi place le Cambodge sous protectorat français. (Seules ces deux dates sont retenues : la page date l'indépendance autrement que EBSCO et place Angkor au « VIe siècle ».) | Gale (via Encyclopedia.com) — « Cambodia », histoire — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/asia/cambodian-political-geography/cambodia | citation (lien) | moyenne |
+
+**Non regroupés** (couleur propre) :
+- Khmer Rouge — Kampuchéa démocratique (1976–1978) : régime d'exception que les sources lues ne traitent pas ; couleur propre.
+- Funan — royaume antérieur à l'empire khmer dont la continuité avec celui-ci n'est pas établie par les sources lues ; couleur propre.
+- Chenla — royaume antérieur à l'empire khmer dont la continuité avec celui-ci n'est pas établie par les sources lues ; couleur propre.
+- Land Chenla — royaume antérieur à l'empire khmer dont la continuité avec celui-ci n'est pas établie par les sources lues ; couleur propre.
+- Water Chenla — royaume antérieur à l'empire khmer dont la continuité avec celui-ci n'est pas établie par les sources lues ; couleur propre.
+
+**Remarque** — Cliopatria superpose « Khmer Empire » (800–1867, qui inclut le royaume khmer d'après Angkor) et « Cambodia » (1700–1802) : les deux sont rangées dans la lignée khmère. « Kingdom of Cambodia » (depuis 1956) est le royaume indépendant après le protectorat français (1863–1953).
+
+## thai — « Siam et Thaïlande »
+
+**États regroupés (5)** — noms Cliopatria : Sukhothai Kingdom, Ayutthaya Kingdom, Thonburi Kingdom, Rattanakosin Kingdom, Kingdom of Thailand.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Sukhothai 1238–1438 ; Ayutthaya 1351–1767, suivi du royaume de Thonburi 1767–1782 ; Ratchawong Chakkri fonde la dynastie Chakkri et le royaume de Rattanakosin, qui se poursuit aujourd'hui (aucune année de fondation donnée). | Indian Hills Community College — cours HIS 141 « History of Asia », support de l'unité 4 — universitaire (cours) | https://webcontent.indianhills.edu/_myhills/courses/HIS141/documents/lu04_handout_3.pdf | citation (lien) | moyenne |
+| 2026-12-26 | Situe Sukhothai en 1238–1438 et Ayutthaya en 1351–1767 (tombé aux mains des Birmans) ; Taksin fonde ensuite le royaume de Thonburi (14 ans) ; en 1782 le général Chao Phraya Chakri devient Rama Ier et fonde la dynastie Chakri ; le glossaire date de 1939 le changement de nom du Siam. (Le corps du texte donne 1784 pour 1782 : on ne retient que 1782, confirmé par EBSCO.) | University of Washington — mémoire de master de T. Laucirica (2023), « The Emerald Buddha : Legend, Myth, and the Bedazzlement of History and Nation-Creation » — universitaire (mémoire de master) | https://digital.lib.washington.edu/server/api/core/bitstreams/57dc9f15-fc9d-4c0b-90cb-9f8a450a23ed/content | citation (lien) | moyenne-haute |
+| 2026-12-26 | La dynastie actuelle date de 1782 (sans nommer les Chakri) ; le pays s'appelle Siam jusqu'en 1939 ; le royaume est unifié depuis le XIVe siècle ; le gouvernement moderne est lié au coup d'État militaire de 1932. | EBSCO Research Starters — « Thailand » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/geography-and-cartography/thailand/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La dynastie Chakri, fondée en 1782 par le général Chakri (Rama Ier), règne depuis 1782 ; en 1932 le pays devient une monarchie constitutionnelle. (Taksin et Thonburi n'y sont pas mentionnés.) | EBSCO Research Starters — « Chakri Day (Thailand) » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/chakri-day-thailand/ | citation (lien) | moyenne-haute |
+
+**Remarque** — Les entités de Cliopatria suivent les quatre périodes classiques : Sukhothai, Ayutthaya, Thonburi, Rattanakosin (jusqu'en 1931), puis « Kingdom of Thailand » (depuis 1932). Les sources lues donnent 1438 pour la fin de Sukhothai, Cliopatria prolonge l'entité jusqu'en 1458 : écart de données, non corrigé ici.
+
+## birmanie — « Birmanie »
+
+**États regroupés (6)** — noms Cliopatria : Pagan Kingdom, Ava Kingdom, First Toungoo Empire, Konbaung Dynasty, Burma, Union of Myanmar.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Range Pagan, Ava, Toungoo et Konbaung comme les dynasties successives de la Birmanie (environ trois siècles et demi pour Pagan, un siècle et demi pour Ava, deux siècles pour Toungoo, un siècle et quart pour Konbaung) ; les rois de Toungoo font remonter leur généalogie aux rois de Pagan, de Pañya et d'Ava. La page ne nomme pas l'auteur. | University of Hawaii Press — « Pagan : The Origins of Modern Burma » (1985), chap. 9 « The Decline of Pagan » — presse universitaire | https://manifold.uhpress.hawaii.edu/read/pagan-the-origins-of-modern-burma/section/31224025-d468-461c-a87b-cc5579dd5241 | citation (lien) | moyenne-haute |
+| 2026-12-26 | Frise de 1824 à 2021 : en 1885–1886 la Grande-Bretagne fait de la Birmanie une province de l'Inde britannique ; 1937 colonie de la Couronne ; 1948 indépendance ; 1962 coup d'État ; en 1989 le régime militaire rebaptise Burma en Myanmar. (Site qui n'est plus mis à jour.) | Michigan State University (International Business Center, globalEDGE) — « Burma : History » — universitaire (page hébergée par une université) | https://globaledge.msu.edu/countries/burma/history | citation (lien) | moyenne |
+| 2026-12-26 | La Birmanie est une possession coloniale britannique jusqu'à l'indépendance en 1948 ; le roi birman est déposé en 1885 ; la dynastie Konbaung a pris le trône en 1752. | EBSCO Research Starters — « Anglo-Burmese Wars » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/military-history-and-science/anglo-burmese-wars/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | La conquête britannique va de 1824 à l'annexion totale proclamée le 1er janvier 1886 ; la Birmanie est une province de l'Inde britannique jusqu'en 1937, puis une colonie séparée ; indépendance en 1948 ; le 18 juin 1989 le régime de Saw Maung rebaptise le pays « Myanmar ». | Gale (via Encyclopedia.com) — « Myanmar », histoire — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/asia/myanmar-political-geography/myanmar | citation (lien) | moyenne |
+
+**Non regroupés** (couleur propre) :
+- Hanthawaddy Kingdom — royaume môn : lignée distincte des dynasties birmanes ; les sources lues n'en font pas partie de la suite Pagan–Ava–Toungoo–Konbaung ; couleur propre.
+
+**Remarque** — « Burma » (1820–1989) garde dans Cliopatria la période coloniale britannique (annexion de 1885–1886, indépendance de 1948) : les entités sont suivies sans être corrigées. « Ava Kingdom » est rangé avec Pagan et Toungoo parce que la source universitaire la cite dans la suite des dynasties.
+
+## delhi — « Sultanat de Delhi »
+
+**États regroupés (5)** — noms Cliopatria : Mamluk Dynasty, Khalji Dynasty, Tughlaq Dynasty, Sayyid Dynasty, Lodi Dynasty.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Présente le sultanat de Delhi comme cinq royaumes musulmans de courte durée régnant depuis Delhi de 1206 à 1526 : mamelouks (« esclaves »), Khilji, Tughlaq, Sayyid, puis Lodi afghans (1451–1526) ; les Moghols renversent le dernier. | Humanities LibreTexts (Boundless Art History) — § 22.4 « Sultanate of Delhi » — universitaire (cours) | https://human.libretexts.org/Bookshelves/Art/Art_History_(Boundless)/22:_South_and_Southeast_Asia_After_1200_CE/22.04:_Sultanate_of_Delhi | CC (LibreTexts/Lumen) | moyenne-haute |
+| 2026-12-26 | Plan de cours daté « Delhi Sultanate 1206-1526 » qui range sous ce titre les dynasties Slave (mamelouks), Khalji, Tughlaq, Sayyid (interrègne vers 1400–1450) et Lodi (1451–1526), et s'arrête avec Babur à Panipat (1526). | Northern Arizona University — cours HIS 249 « Pre Modern India », plan n° 6 « Delhi Sultanate 1206-1526 » (page sans auteur nommé) — universitaire (page hébergée par une université) | https://jan.ucc.nau.edu/~sj6/premoindoutline06.htm | citation (lien) | moyenne |
+| 2026-12-26 | Décrit le sultanat de Delhi comme un ensemble de dynasties musulmanes, fondé après la conquête de Muhammad de Ghor (1192) ; dynastie des Esclaves de Qutb ud-Din en 1206 ; dynastie Khalji de 1290 à 1320. La fin (1526) n'apparaît que dans la fourchette « 1210–1526 ». | Columbia Encyclopedia, 6e éd. (via Encyclopedia.com) — « Delhi Sultanate » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/delhi-sultanate | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Lodi sont les derniers des sultans de Delhi ; la page donne les dynasties précédentes (Esclaves jusqu'en 1290, Khaljis 1290–1320, Tughluqs 1320–1413, Sayyids 1414–1451) et la défaite d'Ibrahim Lodi devant Babur à Panipat le 21 avril 1526. | EBSCO Research Starters — « Lodi Dynasty » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/lodi-dynasty/ | citation (lien) | moyenne-haute |
+
+**Remarque** — Une seule couleur de base pour le sultanat, une nuance par dynastie. Les dates de Cliopatria (mamelouks 1206–1289, Khalji 1290–1319, Tughlaq 1320–1412, Sayyid 1413–1450, Lodi 1451–1525) diffèrent d'un an ou deux de celles des sources (1206–1526 pour l'ensemble) : écart de données, non corrigé ici.
+
+## magadha — « Dynasties du Magadha »
+
+**États regroupés (5)** — noms Cliopatria : Magadha - Haryanka dynasty, Magadha - Shaishunaga dynasty, Nanda Empire, Maurya Empire, Shunga Empire.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le Magadha est l'État le plus puissant de l'Inde quand la dynastie Nanda prend le pouvoir en 364 av. J.-C. ; les Nanda sont renversés par Chandragupta Maurya (321 av. J.-C.), qui ouvre l'empire maurya (321–184). La page ne parle ni des Shunga ni des Haryanka / Shishunaga. | Humanities LibreTexts — Berger et al., « World History : Cultures, States, and Societies to 1500 », chap. 3 « Ancient and Medieval India » (G. Israel, Middle Georgia State University) — universitaire (cours) | https://human.libretexts.org/Bookshelves/History/World_History/Book%3A_World_History_-_Cultures_States_and_Societies_to_1500_(Berger_et_al.)/03%3A_Ancient_and_Medieval_India | CC (LibreTexts/Lumen) | moyenne-haute |
+| 2026-12-26 | L'empire maurya naît dans le Magadha (capitale Pataliputra, aujourd'hui Patna) et dure de 322 à 185 av. J.-C. ; Chandragupta conquiert vers 321 l'empire Nanda de Dhana Nanda ; l'empire se dissout en 185 av. J.-C. avec la fondation de la dynastie Shunga dans le Magadha. | Lumen Learning (Boundless World History) — « The Maurya Empire » — universitaire (cours) | https://courses.lumenlearning.com/boundless-worldhistory/chapter/the-maurya-empire/ | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Le Magadha « devient le centre d'une succession de royaumes puissants » vers le VIe siècle av. J.-C. ; la page donne les règnes de Bimbisara (544–493 av. J.-C.), d'Ajatasatru (493–462) et de Chandragupta Maurya (vers 321–298), puis cite les Gupta. Elle ne nomme ni Haryanka, ni Shishunaga, ni Nanda, ni Shunga. | UCLA (projet MANAS) — « Bihar » — universitaire (page hébergée par une université) | https://southasia.ucla.edu/landscapes/indian-states/bihar/ | citation (lien) | moyenne |
+| 2026-12-26 | Bimbisara règne vers 543–491 av. J.-C. (vers 555–493 selon l'autre notice) puis son fils Ajatasatru ; Sisunaga fonde une dynastie que les Nanda évincent ensuite ; la dynastie maurya date de vers 321 à vers 185 av. J.-C. ; la capitale est Pataliputra ; les fondateurs des dynasties Maurya et Gupta, rois du Magadha, bâtissent des empires. Les Shunga et Kanva n'y figurent pas. | Gale, Encyclopedia of India et Concise Oxford Dictionary of World Religions (via Encyclopedia.com) — « Magadha » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/asia-and-africa/south-asian-history/magadha | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le Magadha, basé à Pataliputra, est le plus puissant des royaumes ; en 321 av. J.-C. Chandragupta prend Pataliputra, Dhanananda est tué, la dynastie Nanda prend fin et il fonde la dynastie maurya. | EBSCO Research Starters — « Chandragupta Maurya » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/chandragupta-maurya/ | citation (lien) | moyenne-haute |
+
+**Non regroupés** (couleur propre) :
+- Kanva Dynasty — aucune source lue ne mentionne la dynastie Kanva ; couleur propre (dans le doute, on n'écrit pas).
+
+**Remarque** — Seul le fil dynastique du Magadha est regroupé : le royaume, puis l'empire maurya qui en sort et la dynastie Shunga fondée dans le Magadha. L'empire maurya est bien plus vaste que le royaume : la couleur de base signale la filiation, pas l'étendue.
+
 ## egypte — « Égypte moderne »
 
 **États regroupés (6)** — noms Cliopatria : Muhammad Ali dynasty, Khedivate of Egypt, Kingdom of Egypt, Republic of Egypt, United Arab Republic, Arab Republic of Egypt.
@@ -248,6 +359,36 @@
 | 2026-12-26 | Sadate propose en 1971 de changer le nom du pays : de « République arabe unie » à « République arabe d'Égypte ». | American University in Cairo — A. E. Hillal Dessouki, « Shifting Tides: Egypt's Unexpected Path After the 1973 War », The Cairo Review of Global Affairs (2023) — universitaire (revue) | https://fount.aucegypt.edu/cgi/viewcontent.cgi?article=6143&context=faculty_journal_articles | citation (lien) | moyenne-haute |
 
 **Remarque** — Les sources ne s'accordent pas sur le point de départ du mot « khédivat » (1805 pour UCL ; premier khédive = Ismaïl pour Encyclopedia.com) : sans effet sur la couleur, qui ne dépend pas des dates.
+
+## califats — « Califats »
+
+**États regroupés (3)** — noms Cliopatria : Rashidun Caliphate, Umayyad Caliphate, Abbasid Caliphate.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Quatre califes « bien guidés » (Abu Bakr 632–634, Umar 634–644, Uthman 644–656, Ali 656–661) ; Mu'awiya installe le pouvoir à Damas en 661 et la dynastie dure près d'un siècle, jusqu'en 750 ; les Abbassides prennent le pouvoir en 750 et bâtissent Bagdad, déclinent après 945 et sont submergés par les Mongols en 1258. | University of California Press — M. Kamrava, « The Modern Middle East : A Political History since the First World War » (2005), chap. 1 « From Islam to the Great War » — presse universitaire | https://content.ucpress.edu/pages/10207/10207.ch01.pdf | citation (lien) | haute |
+| 2026-12-26 | Chronologie : 632–661 Rashidun, 661–750 Omeyyades, 750–1258 Abbassides ; en 750 les Abbassides battent Marwan II à la bataille du Zab et Damas tombe peu après ; le texte dit aussi que l'autorité abbasside prend fin en 945 sous les Bouyides (page tronquée à la lecture). | Lumen Learning (World History to 1700), chap. 8 « Islam to the Mamluks » (LibreTexts) — universitaire (cours) | https://socialsci.libretexts.org/Courses/Lumen_Learning/Book:_World_History_to_1700_(Lumen)/05:_Middle_Ages/05.1:_Chapter_8:_Islam_to_the_Mamluks | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Abu Bakr est nommé calife en 632, suivi d'Umar, d'Uthman et d'Ali ; le califat omeyyade dure de 661 à 750 et est renversé par les Abbassides ; de 1258 à 1261 le califat est en désordre, puis les sultans ottomans en revendiquent la succession. Les Mongols n'y sont pas cités. | EBSCO Research Starters — « Caliphate » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/caliphate/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | En 750 les Abbassides saisissent la charge de calife détenue auparavant par les Omeyyades et règnent à Bagdad jusqu'en 1258. | New Catholic Encyclopedia (via Encyclopedia.com) — « 'Abbāsids » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/abbasids-0 | citation (lien) | moyenne-haute |
+| 2026-12-26 | Dynastie de califes abbassides (750–1258) arrivée au pouvoir en battant les Omeyyades ; après la chute de Bagdad devant les Mongols, un membre de la famille est invité au Caire par le sultan mamelouk et la dynastie y est reconnue jusqu'au XVIe siècle. (La description de la page donne 749.) | Oxford, World Encyclopedia (via Encyclopedia.com) — « Abbasid » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/people/history/middle-eastern-history-biographies/abbasid | citation (lien) | moyenne |
+
+**Non regroupés** (couleur propre) :
+- Abbasid Caliphate/Buyid Dynasty — entité mixte Abbassides / Bouyides (947–969) : les sources lues disent le pouvoir abbasside réduit dès 945 sous les Bouyides ; statut non tranché, couleur propre.
+
+**Remarque** — Rashidun (632–665), Omeyyades (656–755) et Abbassides (750–1259) se chevauchent de quelques années dans Cliopatria : écart de données, non corrigé ici. Les autres califats (Fatimides, Cordoue, Almohades) sont d'autres lignées.
+
+## seldjoukides — « Seldjoukides »
+
+**États regroupés (3)** — noms Cliopatria : Seljuk Dynasty, Great Seljuk Empire, Sultanate of Rum.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le sultanat d'Anatolie a émergé « à la suite de la victoire des Grands Seldjoukides à Manzikert contre les Byzantins en 1071 », a été fortement affaibli à Köse Dağ en 1243 face aux Mongols et a duré jusqu'à la fin du XIIIe siècle. | American University in Cairo — mémoire de master de Salma Moustafa Azzam (M.A. in Arabic Studies, 2017), résumé en ligne — universitaire (mémoire de master) | https://fount.aucegypt.edu/etds/656/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Toghrïl prend Bagdad en 1055 ; Alp Arslan bat les Byzantins à Manzikert en 1071 ; Süleyman, général de Malik Shāh (qui règne sur le royaume des Grands Seldjoukides en Asie centrale), déclare le sultanat de Rum à Konya (daté de 1077) ; ce sultanat dure environ 150 ans avant que les Mongols ne le morcellent. | EBSCO Research Starters — « Seljuk Dynasty » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/seljuk-dynasty/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | En 1055 les Seldjoukides prennent le contrôle de Bagdad aux Bouyides ; Toghril Beg se déclare sultan en 1060 ; Alp Arslan bat les Byzantins à Manzikert en 1071, d'où le « sultanat de Rum » seldjoukide en Asie Mineure ; les Mongols battent les Seldjoukides en 1243. | Middle Ages Reference Library (via Encyclopedia.com) — « The Turks » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/turks | citation (lien) | moyenne |
+| 2026-12-26 | Les Oghuz fondent l'empire turc seldjoukide en 1037 et prennent Bagdad aux Bouyides en 1055 ; après Manzikert (1071), des Turkmènes migrent en Anatolie, dont le plateau est, au début du XIIe siècle, en grande partie une principauté seldjoukide appelée Rum (capitale Konya) ; l'invasion mongole du XIIIe siècle met fin à la domination seldjoukide en Anatolie. | Encyclopedia of World Cultures, notice « Turks » d'A. Bartholomew (via Encyclopedia.com) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/asia/turkey-political-geography/turks | citation (lien) | moyenne |
+
+**Remarque** — « Seljuk Dynasty » (990–1036) est la phase d'avant l'empire (les sources placent la fondation de l'empire en 1037). « Sultanate of Rum » (1077–1306) est la branche d'Anatolie, rattachée aux Grands Seldjoukides par les sources lues : une couleur de base, une nuance par entité.
 
 ## suede — « Suède »
 
@@ -436,24 +577,15 @@
 
 **Remarque** — « Czechoslovakia » (1918–1991 dans Cliopatria) couvre aussi la Slovaquie : elle prend la nuance tchèque par convention de couleur (sans position sur la continuité juridique) ; la Slovaquie, État distinct depuis 1993, garde une couleur propre. Entre 1002 et 1198 aucune entité de ce nom n'existe dans Cliopatria ; après 1528 la Bohême est dans la monarchie des Habsbourg (famille habsbourg).
 
-## Familles du brouillon encore à sourcer (19)
+## Familles du brouillon encore à sourcer (10)
 
 Aucune n'est utilisée : tant qu'elles n'ont pas leurs sources, chaque État de ces lignées garde sa couleur individuelle. Ordre de travail proposé : celles que Martin consulte le plus (Portugal, Corée, Brésil, Mexique, Pologne…), une famille à la fois.
 
-- `horde-or` — Horde d'Or et héritiers (9 États)
-- `coree` — Corée (6 États)
-- `khmer` — Khmers et Cambodge (3 États)
-- `thai` — Siam et Thaïlande (5 États)
-- `birmanie` — Birmanie (5 États)
-- `delhi` — Sultanat de Delhi (5 États)
-- `magadha` — Dynasties du Magadha (6 États)
 - `bresil` — Brésil (5 États)
 - `colombie` — Colombie (6 États)
 - `argentine` — Argentine (4 États)
 - `mexique` — Mexique (5 États)
-- `califats` — Califats (3 États)
 - `gokturks` — Khaganats turcs (4 États)
-- `seldjoukides` — Seldjoukides (3 États)
 - `ethiopie` — Éthiopie (4 États)
 - `afrique-ouest` — Ghana, Mali, Songhaï (4 États)
 - `yougoslavie` — Serbie et Yougoslavie (5 États)

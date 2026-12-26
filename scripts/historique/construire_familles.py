@@ -55,6 +55,8 @@ CIBLE_VOISIN = 0.16       # distance voulue avec un voisin d'une autre unité
 CIBLE_MEME_FAMILLE = 0.07  # distance voulue entre deux États de la même famille qui se touchent au même moment
 MARGE_FAMILLE = 0.03      # une famille « mange » un peu de distance : ses variantes s'écartent de sa couleur de base
 DISTANCE_DOUBLON = 0.025  # deux États d'une même famille plus proches que ça sont vus comme « de la même nuance »
+MAX_ECART_TEINTE_RENDUE = 13   # degrés : la teinte AFFICHÉE d'une variante reste à ≤ 13° de celle de la base (donc ≤ 26° entre deux États
+                               # d'une famille ; le test en tolère 30). Sans cela, une couleur hors gamut écrêtée par hex_de peut dériver.
 
 
 def charger(nom, fichier):
@@ -100,6 +102,16 @@ def lab_rendu(L, C, h):
     return (0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
             1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
             0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s)
+
+
+def teinte_rendue(lab):
+    """Teinte (degrés) d'une couleur OKLab telle qu'elle s'affiche."""
+    return math.degrees(math.atan2(lab[2], lab[1])) % 360
+
+
+def ecart_angle(a, b):
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
 
 
 def arrondi(c):
@@ -332,6 +344,9 @@ def main():
 
     def score(k, v, voisins, autour, autres):
         lab = lab_rendu(*coul_cle(k, v))
+        ub = unite_de_cle(k)
+        if ecart_angle(teinte_rendue(lab), teinte_rendue(lab_rendu(*coul_base(ub, attribue[ub])))) > MAX_ECART_TEINTE_RENDUE:
+            return -9.0   # la teinte affichée dériverait hors de la bande de la famille (couleur écrêtée) : variante écartée
         r = []
         for (labv, w, meme) in voisins:
             cible = CIBLE_MEME_FAMILLE if meme else CIBLE_VOISIN
