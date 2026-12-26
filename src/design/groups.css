@@ -146,38 +146,13 @@ body[data-group-style] path.group-highlight-near { fill-opacity: .4; stroke-dash
 body.groups-active[data-group-style="aplat"] .leaflet-tile-pane,
 body.groups-active[data-group-style="drapeaux"] .leaflet-tile-pane { filter: grayscale(1) brightness(.8) contrast(.9); }
 
-/* Aplat en couleurs : le fond garde ses couleurs (à peine assombri) */
-body.groups-active[data-group-style="couleurs"] .leaflet-tile-pane { filter: brightness(.88); }
-
 /* Aplat relief : contour plus foncé de la couleur de l'organisation */
 body.groups-active[data-group-style="relief"] .leaflet-tile-pane { filter: grayscale(.9) brightness(.85); }
 body[data-group-style="relief"] path.group-highlight { fill-opacity: .86; stroke: color-mix(in srgb, var(--gc) 45%, #000); stroke-width: 1.5; }
 
-/* Lavis : couleur translucide qui se mêle au terrain */
-body.groups-active[data-group-style="lavis"] .leaflet-tile-pane { filter: grayscale(.35) brightness(1.02); }
-body[data-group-style="lavis"] path.group-highlight { fill-opacity: .62; mix-blend-mode: multiply; stroke: var(--gc); stroke-width: 1; }
-body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .3; }
-
 /* Papier : fond d'atlas imprimé */
 body.groups-active[data-group-style="papier"] .leaflet-tile-pane { filter: sepia(.6) saturate(.6) brightness(1.12) contrast(.8) grayscale(.2); }
 body[data-group-style="papier"] path.group-highlight { fill-opacity: .9; stroke: rgba(60, 40, 20, .55); stroke-width: .9; }
-
-/* Carte claire : fond presque blanc (cartes de situation) */
-body.groups-active[data-group-style="claire"] #map { background: #eceff1; }
-body.groups-active[data-group-style="claire"] .leaflet-tile-pane { filter: grayscale(1); opacity: .16; }
-body[data-group-style="claire"] path.group-highlight { fill-opacity: .95; stroke: rgba(0, 0, 0, .3); stroke-width: .8; }
-body[data-group-style="claire"] path.group-highlight-near { fill-opacity: .5; }
-
-/* Carte sombre : fond presque noir, pays en couleur vive */
-body.groups-active[data-group-style="sombre"] .leaflet-tile-pane { filter: grayscale(1) brightness(.3) contrast(1.1); }
-body[data-group-style="sombre"] path.group-highlight { fill-opacity: .96; stroke: rgba(0, 0, 0, .55); stroke-width: .8; filter: saturate(1.25) brightness(1.1); }
-body[data-group-style="sombre"] path.group-highlight-near { fill-opacity: .5; }
-
-/* Duotone : le fond prend la teinte de l'organisation (--gc-hue, calculée depuis sa couleur) */
-body.groups-active[data-group-style="duotone"] .leaflet-tile-pane {
-  filter: grayscale(1) sepia(1) saturate(2.4) hue-rotate(calc(var(--gc-hue, 38) * 1deg - 38deg)) brightness(.78) contrast(.95);
-}
-body[data-group-style="duotone"] path.group-highlight { fill-opacity: .95; stroke: rgba(255, 255, 255, .9); stroke-width: 1; filter: brightness(1.2) saturate(1.2); }
 
 /* Drapeaux : le remplissage (le drapeau du pays) est posé par le code ; le contour a la couleur de l'organisation
    (--band = largeur de la bande, une bande par organisation quand un pays est dans plusieurs). */
@@ -195,8 +170,6 @@ body.groups-active[data-group-style="drapeaux"][data-group-backdrop="classique"]
    de la couleur de l'organisation. Rang 2 et plus (ex. « partenaire dans le monde ») : encore plus clair, pointillés fins. */
 body[data-group-style] path.group-highlight-near { fill-opacity: .3; stroke: var(--gc); stroke-width: 1.8; stroke-dasharray: 6 3; mix-blend-mode: normal; }
 body[data-group-style] path.group-highlight-near2 { fill-opacity: .17; stroke-dasharray: 2 4; }
-body[data-group-style="lavis"] path.group-highlight-near { fill-opacity: .24; mix-blend-mode: multiply; }
-body[data-group-style="lavis"] path.group-highlight-near2 { fill-opacity: .13; }
 body[data-group-style="drapeaux"] path.group-highlight-near { stroke-width: calc(var(--band, 2.6px) * .8); }
 body[data-group-style="drapeaux"] path.group-highlight-near2 { stroke-dasharray: 2 4; }
 

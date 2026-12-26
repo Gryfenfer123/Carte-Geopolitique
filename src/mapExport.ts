@@ -285,7 +285,7 @@ async function renderWorld(deps: MapExportDeps): Promise<HTMLCanvasElement> {
   const items = groupItems();
   const style = document.body.dataset.groupStyle || "aplat";
   const backdrop = document.body.dataset.groupBackdrop || "sombre";
-  const dark = items.length > 0 && (style === "sombre" || ((style === "aplat" || style === "drapeaux") && backdrop === "sombre"));
+  const dark = items.length > 0 && ((style === "aplat" || style === "drapeaux") && backdrop === "sombre");
   const indicator = indicatorVisible();
   const sea = dark ? "#2b2f36" : "#cfe0ee";
   const land = dark ? "#565c66" : indicator ? "#d9d9d9" : items.length ? "#e6e2d8" : "#aebcd4";

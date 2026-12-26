@@ -34,7 +34,6 @@ import {
   applyBackdrop,
   applyGroupStyle,
   hasBackdropChoice,
-  hueOf,
   readBackdrop,
   readGroupStyle,
   setGroupsActive,
@@ -796,8 +795,6 @@ export function initGroupsSystem(deps: {
     items.forEach((it) => (it.slots = perCountry.get(it.iso3) ?? 1));
     setGroupsActive(items.length > 0);
     legend.render(visibleOrgs);
-    // Aspect « Duotone » : le fond prend la teinte de la première organisation surlignée.
-    if (items.length) document.body.style.setProperty("--gc-hue", String(Math.round(hueOf(items[0].color))));
     // Aspect « Drapeaux » : chaque pays est rempli par son drapeau, cadré sur son plus grand morceau (src/groupFlags.ts).
     // Le contour (dessiné ensuite) a la couleur de l'organisation ; un pays dans plusieurs organisations a un contour par organisation.
     const outlines = deps.gGroupsLayer.node();
