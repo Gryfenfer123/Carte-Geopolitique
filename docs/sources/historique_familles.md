@@ -10,7 +10,7 @@
 
 **Comment les couleurs sont données** — chaque famille a une teinte de base ; chaque État (ou ensemble) de la famille reçoit une variante proche (teinte à ± 10°, clarté et intensité légèrement décalées), choisie pour que deux régimes qui se suivent ou qui se touchent se distinguent. Une colonie, un protectorat ou un vassal prend la nuance de **l'ensemble auquel Cliopatria le rattache au moment affiché** (ex. les colonies de l'Empire britannique) : ce rattachement est celui de la source de données (Cliopatria), pas une affirmation de notre part. Un nom précédé de « = » dans la liste des États ne désigne que l'État de ce nom, pas l'ensemble Cliopatria du même nom.
 
-**Bilan** — 47 familles actives (246 sources ouvertes et contrôlées) ; 3 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
+**Bilan** — 49 familles actives (254 sources ouvertes et contrôlées) ; 1 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
 
 ## rome — « Rome et Byzance »
 
@@ -633,6 +633,39 @@
 
 **Remarque** — Le nom Cliopatria « Hungarian Republic » (1919–1943) ne suit pas exactement les régimes : d'après les sources lues, république démocratique de 1918, régime communiste de mars à août 1919, puis « royaume sans roi » sous la régence de Horthy à partir de 1920 ; seule compte ici l'appartenance à l'État hongrois. Entre 1546 et 1867 la Hongrie habsbourgeoise n'a pas d'entité de ce nom dans Cliopatria. « Hungary » (depuis 1947) et « Hungarian People's Republic » (1949–1989) : noms Cliopatria.
 
+## yougoslavie — « Yougoslavie »
+
+**États regroupés (3)** — noms Cliopatria : Yugoslavia, Socialist Federal Republic of Yugoslavia, Serbia-Montenegro.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | La description du livre présente trois États yougoslaves au XXe siècle : le royaume de l'entre-deux-guerres (1918–1941), la Yougoslavie socialiste (1945–1991) et l'État yougoslave résiduel créé en 1992, formé de la Serbie et du Monténégro. | Indiana University Press (page du livre, iupress.indiana.edu) — Sabrina P. Ramet, « The Three Yugoslavias: State-Building and Legitimation, 1918-2005 » (2006) — presse universitaire | http://www.iupress.indiana.edu/product_info.php?products_id=22588 | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le Royaume des Serbes, Croates et Slovènes est proclamé en 1918 (Monténégro compris) et devient le Royaume de Yougoslavie en 1929 ; en 1945, les communistes de Tito proclament la République fédérative populaire de Yougoslavie, avec la Serbie et le Monténégro comme républiques ; en 1991-1992, la Slovénie, la Croatie, la Macédoine puis la Bosnie déclarent leur indépendance et la Serbie et le Monténégro se proclament République fédérale de Yougoslavie, ce que la communauté internationale ne reconnaît pas ; les États-Unis appellent cette fédération « Serbie-et-Monténégro ». | Worldmark Encyclopedia of National Economies (via Encyclopedia.com) — « Yugoslavia » (Valentin Hadjiyski ; page mise à jour en 2018) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/former-yugoslavian-political-geography/yugoslavia | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le Royaume des Serbes, Croates et Slovènes (1918) est rebaptisé Royaume de Yougoslavie en 1929 ; après la Seconde Guerre mondiale la Yougoslavie devient communiste (Tito de 1945 à 1980) ; la République fédérale de Yougoslavie devient une nation indépendante en 1992 ; une charte constitutionnelle de 2003 la rebaptise Serbie-et-Monténégro ; un référendum de 2006 refait du Monténégro et de la Serbie deux pays distincts, le gouvernement serbe se proclamant successeur de la Serbie-et-Monténégro. | EBSCO Research Starters — « Serbia » (Christina Healey, 2023) — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/geography-and-cartography/serbia/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le Royaume des Serbes, Croates et Slovènes, formé après la Première Guerre mondiale, est ensuite appelé Royaume de Yougoslavie ou « Première Yougoslavie » ; après la libération, le Parti communiste réorganise le pays en républiques fédérales (Serbie, Croatie, Bosnie-Herzégovine, Slovénie, Macédoine, Monténégro) ; la guerre fait partie de la dissolution de la République fédérative socialiste de Yougoslavie (1991-1992). | Lumen Learning (Tompkins Cortland Community College, Boundless World History) — « The Yugoslav War » — universitaire (cours) | https://courses.lumenlearning.com/tc3-boundless-worldhistory/chapter/the-yugoslav-war/ | CC (LibreTexts/Lumen) | moyenne |
+
+**Non regroupés** (couleur propre) :
+- Kingdom of Serbia — entité de 1188 à 1884 dans Cliopatria : aucune source lue ne la rattache aux États yougoslaves ; couleur propre.
+- Republic of Serbia — entité de 2006 à 2024 : la page lue dit seulement que le gouvernement serbe s'est proclamé en 2006 successeur de la Serbie-et-Monténégro ; la lignée des « trois Yougoslavies » de la source universitaire s'arrête en 2005 ; couleur propre.
+
+**Remarque** — Regroupement par convention : les « trois Yougoslavies » du XXe siècle — le royaume (1918-1941), la Yougoslavie socialiste (1945-1991) et l'État résiduel de 1992, devenu Serbie-et-Monténégro en 2003 — tels qu'un livre de presse universitaire les présente ; les autres sources lues décrivent les mêmes étapes et les mêmes noms. Ne sont pas rangés ici : le « Kingdom of Serbia » de Cliopatria (1188–1884, sans lien lu avec la Yougoslavie) et la Serbie à partir de 2006 (la page lue dit seulement que son gouvernement s'est proclamé successeur de la Serbie-et-Monténégro ; aucune source lue ne prolonge la lignée yougoslave jusque-là). Cliopatria dessine « Yugoslavia » de 1919 à 1940 puis en 1945 (rien sous ce nom de 1941 à 1944), « Socialist Federal Republic of Yugoslavia » de 1946 à 1991 et « Serbia-Montenegro » de 1992 à 2005 — nom officiel de l'État à partir de 2003 seulement d'après la page EBSCO lue (avant : République fédérale de Yougoslavie) ; le livre lu date le royaume de 1918 à 1941 et la Yougoslavie socialiste de 1945 : écarts de données, non corrigés ici.
+
+## congo — « Congo (RDC) »
+
+**États regroupés (2)** — noms Cliopatria : Democratic Republic of the Congo, Zaire.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le pays est connu comme République (démocratique) du Congo de 1960 à 1971 et comme Zaïre de 1971 à 1996 ; Laurent Kabila le rebaptise République démocratique du Congo en mai 1997 ; colonie belge jusqu'en juin 1960 (indépendance le 30 juin 1960). L'article suit la même entité depuis 1885 (État indépendant du Congo, puis Congo belge) à travers l'indépendance et les changements de nom. | Governments of the World: A Global Guide to Citizens' Rights and Responsibilities (via Encyclopedia.com) — « Congo, Democratic Republic of (Zaire) » (Kisangani N. F. Emizet) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/international/legal-and-political-magazines/congo-democratic-republic-zaire | citation (lien) | moyenne-haute |
+| 2026-12-26 | La République du Congo indépendante est inaugurée le 30 juin 1960 ; le général Mobutu prend le pouvoir par un coup d'État en novembre 1965 ; en 1971 il change le nom du pays, du fleuve et de la monnaie en Zaïre ; en mai 1997, les forces de Laurent-Désiré Kabila entrent à Kinshasa et le pays reprend le nom de République démocratique du Congo qu'il portait de 1960 à 1970 : la page présente ce changement comme un retour de nom, non comme un nouvel État. | Encyclopedia.com (Gale) — « Congo, Democratic Republic of the (DROC) » (page mise à jour en 2018) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/africa/democratic-republic-congo-political-geography/democratic-republic-congo | citation (lien) | moyenne-haute |
+| 2026-12-26 | Pendant la crise du Congo, Mobutu évince le gouvernement de Lumumba puis prend un contrôle autoritaire du pays, qu'il rebaptise Zaïre en 1971 ; un référendum constitutionnel après le coup d'État de 1965 avait fixé le nom officiel « République démocratique du Congo » ; les rebelles de Laurent-Désiré Kabila l'expulsent en 1997. | Lumen Learning (SUNY World History) — « Mobutu and Zaire » (§ 33.2.3, texte adapté de Boundless) — universitaire (cours) | https://courses.lumenlearning.com/suny-worldhistory/chapter/33-2-3-mobutu-and-zaire/ | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Le texte suit un seul « État congolais » après l'indépendance de 1960 (formation de 1960 à 1964-1965, construction sous la deuxième république de 1966 à 1974, effondrement dans les années 1990, guerres de 1996-1997 et de 1998-2002) et emploie « Congo », « Zaïre » et « RDC » sans voir dans le changement de nom une rupture ; il décrit l'État colonial belge comme une forme distincte dont l'État indépendant reprend les structures. | London School of Economics, Crisis States Research Centre — Gabi Hesselbein (2007), « The Rise and Decline of the Congolese State: An Analytical Narrative on State-Making » (document de travail n° 21) — universitaire (document de travail) | https://www.lse.ac.uk/international-development/Assets/Documents/PDFs/csrc-working-papers-phase-two/wp21.2-rise-and-decline-of-the-congolese-state.pdf | citation (lien) | moyenne-haute |
+
+**Non regroupés** (couleur propre) :
+- Belgian Congo — colonie belge (1890–1961 dans Cliopatria) : la source universitaire lue décrit l'État colonial comme une forme distincte, dont l'État indépendant de 1960 reprend les structures ; couleur propre.
+
+**Remarque** — Regroupement par convention : une seule lignée pour l'État indépendant de 1960, qui change de nom — République (démocratique) du Congo, Zaïre en 1971, puis de nouveau République démocratique du Congo en mai 1997 : les sources lues le traitent comme un même État. Cliopatria ferme « Zaire » en 1995 et rouvre « Democratic Republic of the Congo » en 1996, alors que les sources lues datent le changement de nom de mai 1997 (l'une écrit « Zaïre de 1971 à 1996 ») : écart de données, non corrigé ici. La colonie belge (Congo belge) n'est pas rangée dans la lignée : couleur propre.
+
 ## maroc — « Maroc »
 
 **États regroupés (7)** — noms Cliopatria : Idrisids, Almoravid Dynasty, Almohad Caliphate, Marinid Sultanate, Wattasid dynasty, Saadi Sultanate, Morocco.
@@ -761,13 +794,11 @@
 
 **Remarque** — Regroupement par convention : seulement l'État mongol moderne — indépendance de 1911 sous le Bogdo Khan, République populaire proclamée en 1924, Constitution de 1992 qui maintient l'État indépendant. « Great Mongol State » est, dans Cliopatria, le nom de l'État de 1912 à 1923 ; il est rangé ici d'après ses dates et son territoire (environ 1,57 million de km², comme la République populaire qui lui succède) et non d'après son nom ; ses liens Wikipédia et Wikidata dans Cliopatria renvoient à la dynastie Yuan : erreur probable de Cliopatria, non corrigée ici. Les empires mongols du Moyen Âge (famille « Empire mongol ») ont leur propre couleur. Cliopatria n'a aucune entité mongole pour 1920–1921 : selon les sources lues, la Chine réoccupe le pays en 1919 et l'indépendance est rétablie en 1921 avec l'aide soviétique.
 
-## Familles du brouillon encore à sourcer (3)
+## Familles du brouillon encore à sourcer (1)
 
 Aucune n'est utilisée : tant qu'elles n'ont pas leurs sources, chaque État de ces lignées garde sa couleur individuelle. Ordre de travail proposé : celles que Martin consulte le plus (Portugal, Corée, Brésil, Mexique, Pologne…), une famille à la fois.
 
 - `afrique-ouest` — Ghana, Mali, Songhaï (4 États)
-- `yougoslavie` — Serbie et Yougoslavie (5 États)
-- `congo` — Congo (RDC) (3 États)
 
 ## Fond de carte
 

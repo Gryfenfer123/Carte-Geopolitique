@@ -2666,27 +2666,116 @@
   },
   {
    "id": "yougoslavie",
-   "nom": "Serbie et Yougoslavie",
+   "nom": "Yougoslavie",
    "membres": [
-    "Kingdom of Serbia",
     "Yugoslavia",
     "Socialist Federal Republic of Yugoslavia",
-    "Serbia-Montenegro",
-    "Republic of Serbia"
+    "Serbia-Montenegro"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Indiana University Press (page du livre, iupress.indiana.edu) — Sabrina P. Ramet, « The Three Yugoslavias: State-Building and Legitimation, 1918-2005 » (2006)",
+     "url": "http://www.iupress.indiana.edu/product_info.php?products_id=22588",
+     "type": "presse universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La description du livre présente trois États yougoslaves au XXe siècle : le royaume de l'entre-deux-guerres (1918–1941), la Yougoslavie socialiste (1945–1991) et l'État yougoslave résiduel créé en 1992, formé de la Serbie et du Monténégro.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Worldmark Encyclopedia of National Economies (via Encyclopedia.com) — « Yugoslavia » (Valentin Hadjiyski ; page mise à jour en 2018)",
+     "url": "https://www.encyclopedia.com/places/spain-portugal-italy-greece-and-balkans/former-yugoslavian-political-geography/yugoslavia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le Royaume des Serbes, Croates et Slovènes est proclamé en 1918 (Monténégro compris) et devient le Royaume de Yougoslavie en 1929 ; en 1945, les communistes de Tito proclament la République fédérative populaire de Yougoslavie, avec la Serbie et le Monténégro comme républiques ; en 1991-1992, la Slovénie, la Croatie, la Macédoine puis la Bosnie déclarent leur indépendance et la Serbie et le Monténégro se proclament République fédérale de Yougoslavie, ce que la communauté internationale ne reconnaît pas ; les États-Unis appellent cette fédération « Serbie-et-Monténégro ».",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Serbia » (Christina Healey, 2023)",
+     "url": "https://www.ebsco.com/research-starters/geography-and-cartography/serbia/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le Royaume des Serbes, Croates et Slovènes (1918) est rebaptisé Royaume de Yougoslavie en 1929 ; après la Seconde Guerre mondiale la Yougoslavie devient communiste (Tito de 1945 à 1980) ; la République fédérale de Yougoslavie devient une nation indépendante en 1992 ; une charte constitutionnelle de 2003 la rebaptise Serbie-et-Monténégro ; un référendum de 2006 refait du Monténégro et de la Serbie deux pays distincts, le gouvernement serbe se proclamant successeur de la Serbie-et-Monténégro.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen Learning (Tompkins Cortland Community College, Boundless World History) — « The Yugoslav War »",
+     "url": "https://courses.lumenlearning.com/tc3-boundless-worldhistory/chapter/the-yugoslav-war/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "Le Royaume des Serbes, Croates et Slovènes, formé après la Première Guerre mondiale, est ensuite appelé Royaume de Yougoslavie ou « Première Yougoslavie » ; après la libération, le Parti communiste réorganise le pays en républiques fédérales (Serbie, Croatie, Bosnie-Herzégovine, Slovénie, Macédoine, Monténégro) ; la guerre fait partie de la dissolution de la République fédérative socialiste de Yougoslavie (1991-1992).",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Kingdom of Serbia",
+     "raison": "entité de 1188 à 1884 dans Cliopatria : aucune source lue ne la rattache aux États yougoslaves ; couleur propre."
+    },
+    {
+     "nom": "Republic of Serbia",
+     "raison": "entité de 2006 à 2024 : la page lue dit seulement que le gouvernement serbe s'est proclamé en 2006 successeur de la Serbie-et-Monténégro ; la lignée des « trois Yougoslavies » de la source universitaire s'arrête en 2005 ; couleur propre."
+    }
+   ],
+   "note": "Regroupement par convention : les « trois Yougoslavies » du XXe siècle — le royaume (1918-1941), la Yougoslavie socialiste (1945-1991) et l'État résiduel de 1992, devenu Serbie-et-Monténégro en 2003 — tels qu'un livre de presse universitaire les présente ; les autres sources lues décrivent les mêmes étapes et les mêmes noms. Ne sont pas rangés ici : le « Kingdom of Serbia » de Cliopatria (1188–1884, sans lien lu avec la Yougoslavie) et la Serbie à partir de 2006 (la page lue dit seulement que son gouvernement s'est proclamé successeur de la Serbie-et-Monténégro ; aucune source lue ne prolonge la lignée yougoslave jusque-là). Cliopatria dessine « Yugoslavia » de 1919 à 1940 puis en 1945 (rien sous ce nom de 1941 à 1944), « Socialist Federal Republic of Yugoslavia » de 1946 à 1991 et « Serbia-Montenegro » de 1992 à 2005 — nom officiel de l'État à partir de 2003 seulement d'après la page EBSCO lue (avant : République fédérale de Yougoslavie) ; le livre lu date le royaume de 1918 à 1941 et la Yougoslavie socialiste de 1945 : écarts de données, non corrigés ici."
   },
   {
    "id": "congo",
    "nom": "Congo (RDC)",
    "membres": [
-    "Belgian Congo",
     "Democratic Republic of the Congo",
     "Zaire"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Governments of the World: A Global Guide to Citizens' Rights and Responsibilities (via Encyclopedia.com) — « Congo, Democratic Republic of (Zaire) » (Kisangani N. F. Emizet)",
+     "url": "https://www.encyclopedia.com/international/legal-and-political-magazines/congo-democratic-republic-zaire",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le pays est connu comme République (démocratique) du Congo de 1960 à 1971 et comme Zaïre de 1971 à 1996 ; Laurent Kabila le rebaptise République démocratique du Congo en mai 1997 ; colonie belge jusqu'en juin 1960 (indépendance le 30 juin 1960). L'article suit la même entité depuis 1885 (État indépendant du Congo, puis Congo belge) à travers l'indépendance et les changements de nom.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia.com (Gale) — « Congo, Democratic Republic of the (DROC) » (page mise à jour en 2018)",
+     "url": "https://www.encyclopedia.com/places/africa/democratic-republic-congo-political-geography/democratic-republic-congo",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La République du Congo indépendante est inaugurée le 30 juin 1960 ; le général Mobutu prend le pouvoir par un coup d'État en novembre 1965 ; en 1971 il change le nom du pays, du fleuve et de la monnaie en Zaïre ; en mai 1997, les forces de Laurent-Désiré Kabila entrent à Kinshasa et le pays reprend le nom de République démocratique du Congo qu'il portait de 1960 à 1970 : la page présente ce changement comme un retour de nom, non comme un nouvel État.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen Learning (SUNY World History) — « Mobutu and Zaire » (§ 33.2.3, texte adapté de Boundless)",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/33-2-3-mobutu-and-zaire/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "Pendant la crise du Congo, Mobutu évince le gouvernement de Lumumba puis prend un contrôle autoritaire du pays, qu'il rebaptise Zaïre en 1971 ; un référendum constitutionnel après le coup d'État de 1965 avait fixé le nom officiel « République démocratique du Congo » ; les rebelles de Laurent-Désiré Kabila l'expulsent en 1997.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "London School of Economics, Crisis States Research Centre — Gabi Hesselbein (2007), « The Rise and Decline of the Congolese State: An Analytical Narrative on State-Making » (document de travail n° 21)",
+     "url": "https://www.lse.ac.uk/international-development/Assets/Documents/PDFs/csrc-working-papers-phase-two/wp21.2-rise-and-decline-of-the-congolese-state.pdf",
+     "type": "universitaire (document de travail)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le texte suit un seul « État congolais » après l'indépendance de 1960 (formation de 1960 à 1964-1965, construction sous la deuxième république de 1966 à 1974, effondrement dans les années 1990, guerres de 1996-1997 et de 1998-2002) et emploie « Congo », « Zaïre » et « RDC » sans voir dans le changement de nom une rupture ; il décrit l'État colonial belge comme une forme distincte dont l'État indépendant reprend les structures.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "Belgian Congo",
+     "raison": "colonie belge (1890–1961 dans Cliopatria) : la source universitaire lue décrit l'État colonial comme une forme distincte, dont l'État indépendant de 1960 reprend les structures ; couleur propre."
+    }
+   ],
+   "note": "Regroupement par convention : une seule lignée pour l'État indépendant de 1960, qui change de nom — République (démocratique) du Congo, Zaïre en 1971, puis de nouveau République démocratique du Congo en mai 1997 : les sources lues le traitent comme un même État. Cliopatria ferme « Zaire » en 1995 et rouvre « Democratic Republic of the Congo » en 1996, alors que les sources lues datent le changement de nom de mai 1997 (l'une écrit « Zaïre de 1971 à 1996 ») : écart de données, non corrigé ici. La colonie belge (Congo belge) n'est pas rangée dans la lignée : couleur propre."
   },
   {
    "id": "maroc",
