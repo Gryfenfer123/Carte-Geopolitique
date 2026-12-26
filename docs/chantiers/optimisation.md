@@ -103,3 +103,22 @@ Banc d'essai ajouté (`scripts/mesure/`), sur les vraies données. Sauvegardes :
   dessin des frontières par la bibliothèque de carte). Le corriger demanderait de simplifier le
   tracé ou de changer de mode de dessin : effet visible, à décider avec Martin.
 - Non fait : `public/data/countries.geojson` (inutilisé) toujours en attente de l'accord de Martin.
+
+## 2026-12-26 — Troisième passe, sans rien simplifier à l'écran
+
+Sauvegarde : branche `sauvegarde-avant-reoptimisation-4`.
+
+| Geste (petit ordinateur simulé, ×4) | Avant | Après |
+| --- | --- | --- |
+| Première recherche, plus long blocage | 223 ms | aucun |
+| Dézoom complet de la carte | 321 ms | 145 ms |
+| Zoom avant ×4 | 211 ms | 178 ms |
+
+- `geobridge.ts` : même calcul que Leaflet sans objets intermédiaires (300 000 points comparés, 0 écart).
+- `main.ts` : un changement de vue ne redessine plus deux fois.
+- Recherche et index des liens préparés une fois la mémoire remplie ; reconstruits seulement si le
+  contenu a changé (`tamponMemoire`), y compris à l'ouverture des Favoris.
+- Vérifié : l'arbre Wittelsbach n'est dessiné qu'une fois ; son temps restant est le dessin des fiches
+  par le navigateur.
+- Piège de mesure : le tracé après un dézoom animé varie d'un essai à l'autre (ne pas comparer par
+  empreinte) ; le volet du navigateur intégré masqué ne donne qu'une image par seconde.

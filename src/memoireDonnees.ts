@@ -50,6 +50,23 @@ async function lireTable(table: string) {
   if (!ecritures && version === (versions.get(table) ?? 0)) memoire.set(table, { lignes, lu: Date.now() });
 }
 
+let auRemplissage: (() => void) | null = null;
+
+/** Prévient une fois, quand la mémoire vient d'être remplie pour la première fois. */
+export function surMemoirePrete(action: () => void) {
+  auRemplissage = action;
+}
+
+/** Empreinte des tables en mémoire : tant qu'elle ne change pas, leur contenu n'a pas changé.
+ *  null si l'une d'elles n'est pas (ou n'est plus) en mémoire. */
+export function tamponMemoire(tables: string[]): string | null {
+  const parties = tables.map((t) => {
+    const c = memoire.get(t);
+    return c && Date.now() - c.lu <= DUREE_MAX ? `${versions.get(t) ?? 0}.${c.lu}` : null;
+  });
+  return parties.includes(null) ? null : parties.join("/");
+}
+
 async function remplir() {
   if (enCours) { relancer = true; return; } // un oubli pendant la lecture : on repassera
   if (ecritures || !entetes) return;
@@ -63,6 +80,10 @@ async function remplir() {
   } finally {
     enCours = false;
     if (relancer) { relancer = false; programmer(1_000); }
+    else {
+      auRemplissage?.();
+      auRemplissage = null;
+    }
   }
 }
 

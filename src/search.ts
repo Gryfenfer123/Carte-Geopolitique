@@ -25,7 +25,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind, MiniDossierKind } from "./dossier";
 import { LINK_CATEGORY_META } from "./indicators";
 import { fetchAll } from "./fetchAll";
-import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexLoaded } from "./linkIndex";
+import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
+import { tamponMemoire } from "./memoireDonnees";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -176,6 +177,9 @@ export type UnifiedSearchResult =
       memberId: string;
     };
 
+const auCalme = (action: () => unknown) =>
+  "requestIdleCallback" in window ? window.requestIdleCallback(() => action(), { timeout: 4000 }) : setTimeout(action, 500);
+
 export function initSearchSystem(deps: {
   supabase: SupabaseClient;
   getSession: () => { user: { id: string } } | null;
@@ -228,10 +232,15 @@ export function initSearchSystem(deps: {
   // voir runTopSearch), mais une page Favoris ouverte exprès par l'usager
   // doit refléter les favoris/retraits tout juste faits (ex. on vient de
   // cliquer l'étoile d'une entrée puis on ouvre directement la page Favoris).
+  const TABLES_RECHERCHE = ["dossier_entries", "dossier_sections", "dossier_categories", "country_links"];
+  let tamponIndex: string | null = null;
   async function ensureDossierIndexLoaded(force = false) {
-    if (force) dossierIndexCache = null;
+    // La mémoire sait si le contenu a changé depuis la lecture ; sans elle, « force » relit.
+    const tampon = tamponMemoire(TABLES_RECHERCHE);
+    if (tampon ? tampon !== tamponIndex : force) dossierIndexCache = null;
     if (dossierIndexCache) return dossierIndexCache;
     if (dossierIndexLoading) return dossierIndexLoading;
+    tamponIndex = tampon;
     dossierIndexLoading = (async () => {
       const [entriesRes, sectionsRes, categoriesRes, linksRes] = await Promise.all([
         fetchAll<DossierEntryRow>((a, b) =>
@@ -761,5 +770,11 @@ export function initSearchSystem(deps: {
     void renderSourcesPanel();
   });
 
-  return { openFavoritesPanel, renderSourcesPanel };
+  /** Prépare la recherche pendant un moment calme, pour que la première frappe ne fige rien. */
+  async function preparer() {
+    await Promise.all([ensureDossierIndexLoaded(), ensureLinkIndexLoaded(supabase, !isLinkIndexFresh())]);
+    auCalme(() => searchIndexAll());
+  }
+
+  return { openFavoritesPanel, renderSourcesPanel, preparer };
 }

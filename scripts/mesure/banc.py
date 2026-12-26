@@ -99,6 +99,21 @@ window.__id=(i)=>{const e=document.getElementById(i); if(e)e.click(); return !!e
 window.__cherche=(t)=>{const s=document.getElementById('search-input'); s.focus(); s.value=t; s.dispatchEvent(new Event('input',{bubbles:true}))};
 """
 
+def resume_profil(cdp):
+    """Affiche les fonctions les plus coûteuses du profil en cours."""
+    prof = cdp.send("Profiler.stop")["profile"]
+    par = {n["id"]: n for n in prof["nodes"]}
+    total = {}
+    for s, dt in zip(prof["samples"], prof["timeDeltas"]):
+        f = par[s]["callFrame"]
+        k = (f["functionName"] or "(anonyme)", f["url"].split("/")[-1], f["lineNumber"], f["columnNumber"])
+        total[k] = total.get(k, 0) + dt
+    for k, v in sorted(total.items(), key=lambda x: -x[1])[:18]:
+        print(f"      {v/1000:7.0f} ms  {k}")
+
+def demarrer_profil(cdp):
+    cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 200}); cdp.send("Profiler.start")
+
 def scenarios(pg):
     """(nom, code JavaScript). Le code renvoie false s'il n'a pas trouvé son bouton."""
     carte = "document.querySelector('.rail-item').click()"
@@ -146,30 +161,24 @@ with sync_playwright() as p:
     cdp = pg.context.new_cdp_session(pg)
     if args.lent > 1: cdp.send("Emulation.setCPUThrottlingRate", {"rate": args.lent})
     pg.add_init_script(OUTILS)
+    if args.profil == "démarrage": demarrer_profil(cdp)
     pg.goto(args.url, wait_until="load")
     pg.wait_for_selector("#land-layer path", state="attached", timeout=60000)
     pg.wait_for_timeout(12000)
     demarrage = pg.evaluate("({load:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd), bloque:__lt.map(e=>Math.round(e.duration)), noeuds:document.getElementsByTagName('*').length, memoireMo:Math.round(performance.memory.usedJSHeapSize/1e6)})")
     print("démarrage", demarrage, "| demandes à la base :", len(demandes))
+    if args.profil == "démarrage": resume_profil(cdp)
     for nom, code in scenarios(pg):
         avant = len(demandes)
         profiler = args.profil == nom
         if profiler:
-            cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 200}); cdp.send("Profiler.start")
+            demarrer_profil(cdp)
         if code is None:
             pg.reload(wait_until="load"); pg.wait_for_selector("#land-layer path", state="attached"); pg.wait_for_timeout(8000); continue
         r = pg.evaluate("c => __m(c)", code)
         r["base"] = len(demandes) - avant
         print(f"{nom:24} {r}")
         if profiler:
-            prof = cdp.send("Profiler.stop")["profile"]
-            par = {n["id"]: n for n in prof["nodes"]}
-            total = {}
-            for s, dt in zip(prof["samples"], prof["timeDeltas"]):
-                f = par[s]["callFrame"]
-                k = (f["functionName"] or "(anonyme)", f["url"].split("/")[-1], f["lineNumber"], f["columnNumber"])
-                total[k] = total.get(k, 0) + dt
-            for k, v in sorted(total.items(), key=lambda x: -x[1])[:15]:
-                print(f"      {v/1000:7.0f} ms  {k}")
+            resume_profil(cdp)
     print("erreurs :", erreurs[:5])
     b.close()

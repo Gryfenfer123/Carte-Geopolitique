@@ -14,6 +14,21 @@
 import * as d3 from "d3";
 import type L from "leaflet";
 
+const RAYON = 6378137;
+const LATITUDE_MAX = 85.0511287798;
+const ECHELLE = 0.5 / (Math.PI * RAYON);
+const RADIAN = Math.PI / 180;
+
+/** Position en pixels (arrondie) d'un point à un niveau de zoom : mêmes formules que L.CRS.EPSG3857. */
+function pixelMercator(lon: number, lat: number, zoom: number): [number, number] {
+  const sin = Math.sin(Math.max(Math.min(LATITUDE_MAX, lat), -LATITUDE_MAX) * RADIAN);
+  const taille = 256 * Math.pow(2, zoom);
+  return [
+    Math.round(taille * (ECHELLE * (RAYON * lon * RADIAN) + 0.5)),
+    Math.round(taille * (-ECHELLE * ((RAYON * Math.log((1 + sin) / (1 - sin))) / 2) + 0.5)),
+  ];
+}
+
 export function createGeoBridge(map: L.Map) {
   // Fonction "point" appelable directement — couvre tous les appels du code
   // source du type `projection([lon, lat])` (ports, câbles, villes, POI...).
@@ -24,10 +39,19 @@ export function createGeoBridge(map: L.Map) {
 
   // Version "stream" pour d3.geoPath (tracés de polygones/lignes : frontières,
   // territoires contestés, contours de groupes...).
+  // Un zoom recalcule des dizaines de milliers de sommets : on fait ici le calcul de Leaflet
+  // (Web Mercator, arrondi au pixel) sans créer trois objets à chaque sommet. Résultat identique.
+  const mercator = (map.options.crs?.code ?? "EPSG:3857") === "EPSG:3857";
   const transform = d3.geoTransform({
     point(lon: number, lat: number) {
-      const p = map.latLngToLayerPoint([lat, lon] as L.LatLngTuple);
-      this.stream.point(p.x, p.y);
+      if (!mercator) {
+        const p = map.latLngToLayerPoint([lat, lon] as L.LatLngTuple);
+        this.stream.point(p.x, p.y);
+        return;
+      }
+      const origine = map.getPixelOrigin();
+      const [x, y] = pixelMercator(lon, lat, map.getZoom());
+      this.stream.point(x - origine.x, y - origine.y);
     },
   });
   const path = d3.geoPath(transform as unknown as d3.GeoProjection);

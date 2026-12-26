@@ -19,7 +19,7 @@ import { initPoiSystem } from "./poi";
 import { initCompareSystem } from "./compareExport";
 import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
-import { demarrerPrechargement } from "./memoireDonnees";
+import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
 import { demarrerPrechargementBannieres } from "./imagesDossiers";
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
@@ -883,7 +883,15 @@ function resetOverlay() {
 }
 
 map.on("move", placerOverlay);
-map.on("zoom viewreset", resetOverlay);
+// Un changement de vue sans animation émet « viewreset » puis « zoom » : un seul redessin suffit.
+let dernierRepere = "";
+map.on("zoom viewreset", () => {
+  const origine = map.getPixelOrigin();
+  const repere = map.getZoom() + "|" + origine.x + "|" + origine.y;
+  if (repere === dernierRepere) return;
+  dernierRepere = repere;
+  resetOverlay();
+});
 
 // Chargé en parallèle avec les frontières : les libellés de pays (dessinés
 // dès le premier resetOverlay() ci-dessous) ont besoin de FR_NAMES.json
@@ -2158,4 +2166,5 @@ initMapExport({
 
 prechargerEcransDifferes();
 demarrerPrechargement(); // contenus en mémoire (src/memoireDonnees.ts)
+surMemoirePrete(() => void searchSystem.preparer());
 demarrerPrechargementBannieres(supabase);

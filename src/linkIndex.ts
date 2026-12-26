@@ -30,6 +30,7 @@
 // ---------------------------------------------------------------------------
 
 import { fetchAll } from "./fetchAll";
+import { tamponMemoire } from "./memoireDonnees";
 import { findMatches, type Matcher } from "./autoLinkMatcher";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind } from "./dossier";
@@ -51,14 +52,20 @@ type RawCache = { sections: SectionRow[]; entries: TextEntryRow[]; members: Memb
 let cache: RawCache | null = null;
 let loading: Promise<RawCache> | null = null;
 let loadedAt = 0;
+let tamponLu: string | null = null;
+const TABLES_INDEX = ["dossier_sections", "dossier_entries", "genealogy_members"];
 /** L'index a-t-il été lu il y a moins d'une minute ? (évite de tout relire à chaque dossier ouvert) */
 export function isLinkIndexFresh(): boolean {
-  return cache !== null && Date.now() - loadedAt < 60_000;
+  if (cache === null) return false;
+  // Si la mémoire sait que rien n'a changé, inutile de reconstruire l'index.
+  const tampon = tamponMemoire(TABLES_INDEX);
+  return tampon ? tampon === tamponLu : Date.now() - loadedAt < 60_000;
 }
 
 export async function ensureLinkIndexLoaded(supabase: SupabaseClient, force = false): Promise<RawCache> {
   if (cache && !force) return cache;
   if (loading) return loading;
+  const tampon = tamponMemoire(TABLES_INDEX);
   loading = (async () => {
     const [secRes, entRes, memRes] = await Promise.all([
       fetchAll<SectionRow>((a, b) => supabase.from("dossier_sections").select("id, owner_type, owner_id, category_id, title").order("id").range(a, b)),
@@ -70,6 +77,7 @@ export async function ensureLinkIndexLoaded(supabase: SupabaseClient, force = fa
     const next: RawCache = { sections: secRes.data, entries: entRes.data, members: memRes.data };
     cache = next;
     loadedAt = Date.now();
+    tamponLu = tampon;
     return next;
   })();
   try {
