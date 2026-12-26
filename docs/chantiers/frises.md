@@ -3,6 +3,11 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Frises de la Pologne (`frises_v18.sql`) et du Brésil (`frises_v19.sql`)**, exécutées par Claude, création seulement.
+  **Points à reprendre avec Martin** :
+  1. Pologne : événements dont les sources sont surtout officielles/institutionnelles et peu universitaires : Union de Lublin 1569 (polishhistory.pl, archives AGAD, bpb), 1918 (PAP, polishhistory.pl, Eurydice), invasion de 1939 (gov.pl, Eurydice). Baptême 966 : année seule (Górecki hésite sur le lieu et la date exacte). Bornes 1572 (bpb) et 1385 (Eurydice) : conventions usuelles, pas de manuel universitaire cité. Potsdam : mois seulement (juillet-août 1945).
+  2. Brésil : périodes d'après le plan des chapitres de Brown University ; Brown date « l'expérience démocratique » 1946-1964, j'ai pris 1945 pour la continuité avec l'ère Vargas (à valider). 1500 : date du jour sourcée par deux sites non universitaires (UNAM ne confirme que l'année). Estado Novo 1937 : deux pages d'une même université (Brown). Coup de 1964 : mois seul (mars), jour non retenu.
+  3. Inde : recherche commencée, pas encore assez de sources croisées : pas de frise pour l'instant.
 - 2026-12-26 (nuit) — **Frises du Japon (`frises_v16.sql`) et de la Turquie (`frises_v17.sql`)**, exécutées par Claude, création seulement.
   **Points à reprendre avec Martin** :
   1. Japon : Edo commence en 1603 (Columbia, Pittsburgh) alors que Hawai'i Press donne 1600 ; Sekigahara est donc dans « Unification ». Kamakura = 1185 (1192 = nomination de shōgun, débat savant). Taishō/Shōwa/Heisei : peu de sources croisées (Hawai'i Press, Columbia). Sekigahara : mois seul (octobre 1600), le jour varie selon les sources. Tokugawa 1603 : année seule. Constitution Meiji : sources officielles japonaises, peu d'universitaires.

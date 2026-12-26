@@ -249,3 +249,11 @@ Les sources de chaque événement sont dans sa fiche. Wikipédia : pistes seulem
 **Japon — périodes** : Columbia (A. V. Heinrich), outline AFE (copie Univ. d'Ankara), Univ. of Pittsburgh, Univ. of Hawai'i Press (Project MUSE). **Événements** : 1185 (Ankara/Columbia, MUSE, EBSCO) ; 1600 (Pittsburgh, NPS, PBS) ; 1603 (Pittsburgh, Ankara/Columbia, PBS) ; 1854 (MIT, Dép. d'État US, UMass Boston/Bill of Rights Inst.) ; 1868 (Ohio State, EBSCO/Stanlaw, Univ. of Delaware) ; 1889 (Archives nationales du Japon, MEXT, NDL) ; 1945 (NDL, EBSCO/Matray, USC) ; 1946-1947 (Univ. of Minnesota, NDL, Gutenberg).
 
 **Turquie — périodes** : Univ. 29 Mayıs (classique jusqu'en 1839), Univ. Charles, METU (S. Akgün). **Événements** : 1453 (Koç, Royal Holloway, EBSCO) ; 1839 (METU, Collège de France, Univ. Charles) ; 1876 (TDV, Project MUSE, AJIL/Cambridge) ; 1922 (York St John/Göl, Lumen, NZHistory) ; 1923 (Leiden/Yenen, Lumen, History Today) ; 1924 (York St John/Göl, Univ. d'Istanbul/Livaoğlu Mengüç, Middle East Eye).
+
+## Pologne (frises_v18) et Brésil (frises_v19), 2026-12-26
+
+Les sources de chaque événement sont dans sa fiche. Wikipédia : pistes seulement.
+
+**Pologne — périodes** : Eurydice (Commission européenne), Ohio State Univ., bpb, Cambridge UP (A Concise History of Poland). **Événements** : 966 (KUL/Górecki, Univ. de Poznań/Dobosz, Eurydice) ; 1569 (polishhistory.pl, AGAD, bpb) ; 1791 (UCL/Butterwick, Sénat polonais, gov.pl) ; 1795 (EBSCO ×2, Univ. de Łódź) ; 1918 (PAP, polishhistory.pl, Eurydice) ; 1939 (gov.pl, Eurydice) ; 1945 (Institut des affaires occidentales de Poznań, USHMM, Univ. d'Essex) ; 1989 Table ronde et élections (GMU/CHNM, IPN, New Eastern Europe, RFE/RL).
+
+**Brésil — périodes** : Brown Univ. (Five Centuries of Change, Center for Digital Scholarship), UNAM (Contreras). **Événements** : 1500 (UNAM, História do Mundo, World History Encyclopedia) ; 1822 (SUNY/Lumen, Library of Congress, Core Knowledge) ; 1888 et 1889 (Taylor & Francis, Lumen, LoC) ; 1937 (Brown ×2) ; 1964 (OUP/Skidmore, UMass, Princeton UP) ; 1985 (EBSCO, OUP/Skidmore).
