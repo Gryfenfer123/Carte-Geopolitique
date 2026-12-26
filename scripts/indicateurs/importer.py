@@ -16,6 +16,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sources as s  # noqa: E402
+import tiers as t  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CONSULTE = "2026-12-26"
@@ -179,6 +180,41 @@ VERIFIES = {
 
 ZERO_SUSPECT = {"energie_par_habitant", "depenses_education_pct_pib", "ide_entrant_pct_pib"}
 
+# Sources indépendantes en plus : (nom, adresse, lecteur, tolérance absolue, tolérance relative, série à comparer).
+CENSUS = ("Bureau du recensement des États-Unis, base internationale", t.IDB_URL)
+EUROSTAT = ("Eurostat", "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind")
+CW = "https://www.climatewatchdata.org/ghg-emissions"
+TIERS = {
+    "population": [(*CENSUS, t.idb("POP"), 20000, .05, None)],
+    "esperance_vie": [(*CENSUS, t.idb("E0"), 3, 0, None)],
+    "fecondite": [(*CENSUS, t.idb("TFR"), .25, .1, None)],
+    "age_median": [(*CENSUS, t.idb("MEDAGE"), 2, .08, None)],
+    "taux_natalite": [(*CENSUS, t.idb("CBR"), 2, .1, None)],
+    "taux_mortalite": [(*CENSUS, t.idb("CDR"), 1.5, .15, None)],
+    "mortalite_infantile": [],
+    "densite_population": [(*CENSUS, t.idb("POP_DENS"), 5, .1, None)],
+    "pop_moins_15": [(*CENSUS, t.idb_part(t.JEUNES), 2, .1, None), (*EUROSTAT, t.eurostat("PC_Y0_14"), 1.5, .1, None)],
+    "pop_plus_65": [(*CENSUS, t.idb_part(t.AGES), 2, .1, None), (*EUROSTAT, t.eurostat("PC_Y65_MAX"), 1.5, .1, None)],
+    "ges_par_habitant": [("Climate Watch (World Resources Institute)", CW, t.climatewatch(274, 3208, 553), .5, .15, None),
+                         ("Institut de Potsdam (PRIMAP), via Climate Watch", CW, t.climatewatch(275, 3223, 558), .5, .15, None)],
+    "mil_depenses": [("OTAN", "https://www.nato.int/cps/en/natohq/topics_49198.htm", t.otan_defense, .3, .15, "part"),
+                     ("FMI, dépenses publiques par fonction", "https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG", t.fmi_defense, .3, .2, "part")],
+    "mil_pct_pib": [("OTAN", "https://www.nato.int/cps/en/natohq/topics_49198.htm", t.otan_defense, .3, .15, None),
+                    ("FMI, dépenses publiques par fonction", "https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG", t.fmi_defense, .3, .2, None)],
+    "ide_entrant_pct_pib": [("ONU Commerce et développement (CNUCED)", "https://unctadstat.unctad.org/datacentre/", t.cnuced_ide, 1.5, .25, None)],
+}
+# Indicateurs qui n'avaient qu'une source : une autre source qui contredit suffit à retirer le chiffre.
+# Pour les autres, la source en plus ne fait que compter : elle ne retire rien.
+# Dépenses militaires : le SIPRI est la référence enseignée et les autres définitions sont plus étroites ;
+# un désaccord ne retire donc pas le chiffre (il reste marqué « source unique »).
+ETAIENT_SEULS = {"pop_moins_15", "pop_plus_65", "ges_par_habitant", "ide_entrant_pct_pib"}
+
+# Listes de membres recopiées à la main puis comparées à une publication d'un autre éditeur.
+LISTES = {
+    "membre_otan": ("l'université Laval", "https://axl.cefan.ulaval.ca/europe/OTAN-membres.htm"),
+    "membre_ue": ("l'administration autrichienne", "https://www.oesterreich.gv.at/themen/eu_und_international/recht_in_der_eu/die-eu/Seite.2393003.html"),
+}
+
 UNITES = {
     "pib": "$ international (PPA, prix constants 2021)",
     "pib_par_habitant": "$ international / hab. (PPA, prix constants 2021)",
@@ -220,6 +256,10 @@ def calculer(ind):
                 autre = {i: {y: sum(x[i][y] for x in t) for y in d if all(y in x.get(i, {}) for x in t)} for i, d in t[0].items()}
 
     valeurs, ecarts, stats = {}, [], Counter()
+    plus = []
+    for nom_t, url_t, lire_t, abs_t, rel_t, cmp_t in TIERS.get(ind, []):
+        base = PLAN["mil_pct_pib"][0][2]() if cmp_t == "part" else serie
+        plus.append((nom_t, url_t, lire_t(), abs_t, rel_t, base))
     for iso, d in serie.items():
         annees = [y for y in d if AN_MIN <= y <= plafond]
         if not annees:
@@ -242,8 +282,29 @@ def calculer(ind):
                     stats["écartés"] += 1
                     continue
                 statut = "contrôlé"
+        # Nombre de sources qui disent la même chose (la source affichée compte pour une ; une recopie ne compte pas).
+        n = 1 + (statut == "contrôlé" and nature == IND and (ind, iso) not in VERIFIES)
+        contredit = None
+        for nom_t, _, autre_t, abs_t, rel_t, base in plus:
+            communes = [y for y in base.get(iso, {}) if y in autre_t.get(iso, {}) and an - 3 <= y <= an]
+            if not communes:
+                continue
+            y = max(communes)
+            a, b = base[iso][y], autre_t[iso][y]
+            if abs(a - b) > abs_t and abs(a - b) > rel_t * max(abs(a), abs(b)):
+                contredit = (ind, iso, y, round(a, 4), round(b, 4), "contredit par " + nom_t)
+            else:
+                n += 1
+        if contredit and ind in ETAIENT_SEULS:
+            ecarts.append(contredit)
+            stats["écartés"] += 1
+            stats[statut] += 0
+            continue
+        if ind in ("membre_otan", "membre_ue"):
+            n = 2  # listes comparées le 2026-12-26 à une autre publication (voir LISTES)
         stats[statut] += 1
-        valeurs[iso] = (an, d[an])
+        stats[f"n{min(n, 3)}"] += 1
+        valeurs[iso] = (an, d[an], n)
     return valeurs, ecarts, stats, (nom, url, ctrl_nom, ctrl_url, nature)
 
 
@@ -257,11 +318,11 @@ def main():
         meta = next(i for c in cats for i in c["indicators"] if i["id"] == ind)
         valeurs, ec, stats, src = calculer(ind)
         print(f"{ind:32s} {len(valeurs):4d} pays  {dict(stats)}", file=sys.stderr)
-        for iso, (an, v) in valeurs.items():
+        for iso, (an, v, n_src) in valeurs.items():
             v = round(v, meta["decimals"] + 1)
-            data.setdefault(iso, {})[ind] = {"v": int(v) if v == int(v) else v, "y": an}
+            data.setdefault(iso, {})[ind] = {"v": int(v) if v == int(v) else v, "y": an, "n": n_src}
         ecarts += ec
-        fiches[ind] = (len(valeurs), sorted({a for a, _ in valeurs.values()}), stats, src)
+        fiches[ind] = (len(valeurs), sorted({a for a, _, _ in valeurs.values()}), stats, src)
 
     for cat in cats:
         cat["indicators"] = [i for i in cat["indicators"] if i["id"] in fiches]
@@ -271,6 +332,12 @@ def main():
             i["unit"] = UNITES.get(i["id"], i["unit"])
             i["source"] = nom
             i["url"] = url
+            if i["id"] in LISTES:
+                i["controle"] = "liste comparée à " + LISTES[i["id"]][0]
+                continue
+            if i["id"] in ETAIENT_SEULS or i["id"] == "mil_depenses":
+                i["controle"] = "comparé à " + " et ".join(x[0] for x in TIERS[i["id"]])
+                continue
             i["controle"] = ("non contrôlé par une seconde source" if not controle else
                              f"recoupé avec {ctrl_nom}" if nature == IND else
                              f"recopie vérifiée avec {ctrl_nom}")
@@ -293,15 +360,18 @@ def main():
             continue
         n, ans, st, (nom, url, ctrl_nom, ctrl_url, nature) = fiches[ind]
         ctrl = f"[{ctrl_nom}]({ctrl_url}) ({nature})" if ctrl_nom else "aucune"
-        lignes.append(f"| `{ind}` | [{nom}]({url}) | {ctrl} | {n} | {min(ans)}–{max(ans)} | "
-                      f"{st['contrôlé']} | {st['sans contrôle']} | {st['écartés']} |")
+        plus = [f"[{x[0]}]({x[1]})" for x in TIERS.get(ind, [])]
+        if ind in LISTES:
+            plus = [f"[{LISTES[ind][0]}]({LISTES[ind][1]})"]
+        lignes.append(f"| `{ind}` | [{nom}]({url}) | {ctrl} | {'<br>'.join(plus) or '—'} | {n} | {min(ans)}–{max(ans)} | "
+                      f"{st['n1']} / {st['n2']} / {st['n3']} | {st['écartés']} |")
     with open(os.path.join(RACINE, "docs/sources/indicateurs.md"), "w", encoding="utf-8") as f:
         f.write(f"""# Sources — chantier indicateurs
 
 Consultées le {CONSULTE}. Fichier **généré** par `scripts/indicateurs/importer.py` (ne pas l'éditer à la main).
 
-**Règle (Martin, 2026-12-26, propre aux indicateurs)** : organisme officiel, puis contrôle par une autre source ;
-si l'écart est trop important, le chiffre n'est pas affiché tant qu'il n'est pas revérifié. La liste des chiffres
+**Règle (Martin, 2026-12-26)** : une source de référence qui fait autorité suffit ; on la contrôle avec d'autres
+quand il en existe ; si l'écart est trop important, le chiffre n'est pas affiché tant qu'il n'est pas revérifié. La liste des chiffres
 écartés est dans `indicateurs-ecarts.csv`. Les tolérances sont écrites dans le programme (tableau `PLAN`),
 les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 
@@ -311,7 +381,9 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - Droits de réutilisation : **à vérifier source par source avant toute ouverture au public ou offre payante**.
 - Retiré : `nb_ambassades` (Lowy Institute) — aucun fichier source récupérable.
 
-| Indicateur | Source officielle | Contrôle | Pays | Années | Contrôlés | Sans contrôle | Écartés |
+« Concordance » : nombre de chiffres confirmés par 1, 2 ou 3 sources indépendantes (la source affichée compte).
+
+| Indicateur | Source affichée | Contrôle | Sources en plus | Pays | Années | Concordance 1 / 2 / 3+ | Écartés |
 |---|---|---|---|---|---|---|---|
 """ + "\n".join(lignes) + "\n")
 

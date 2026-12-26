@@ -4,7 +4,7 @@
 // POURQUOI un chargeur à part : avant, la carte et le panneau Indicateurs lisaient chacun le fichier de leur côté
 // (deux téléchargements, deux analyses du même JSON). Ici : une promesse mémorisée, aucune donnée nouvelle.
 
-export type OwidEntry = { v: number; y: number };
+export type OwidEntry = { v: number; y: number; n?: number }; // n : sources concordantes
 export type OwidData = Record<string, Record<string, OwidEntry>>;
 export type OwidIndicator = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 export type OwidCategory = { id: string; label: string; indicators: OwidIndicator[] };

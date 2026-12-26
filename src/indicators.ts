@@ -24,7 +24,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 type OwidCategory = { id: string; label: string; indicators: OwidIndicatorMeta[] };
-type OwidEntry = { v: number; y: number };
+type OwidEntry = { v: number; y: number; n?: number }; // n : sources concordantes
 type OwidCountryData = Record<string, OwidEntry>;
 
 type MapColorMeta = { id: string; label: string; cssVar: string };

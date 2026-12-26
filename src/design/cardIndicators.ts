@@ -60,7 +60,7 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       an.textContent = String(e.y);
       sous.appendChild(an);
       const src = el("span", "ci-source");
-      src.textContent = ind.source;
+      src.textContent = ind.source + ((e.n ?? 1) > 1 ? ` · ${e.n} sources concordantes` : "");
       sous.appendChild(src);
       b.appendChild(sous);
       b.title = `Source : ${ind.source} (${ind.controle}).`;
