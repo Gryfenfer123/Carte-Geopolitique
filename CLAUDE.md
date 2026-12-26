@@ -30,7 +30,7 @@ Martin **ne programme pas** : il décrit en français, tu fais, tu expliques sim
    **tu l'exécutes toi-même** via le connecteur Supabase (décision de Martin, 2026-11-02), tu contrôles le résultat
    dans la base, puis tu pousses sur GitHub. Martin ne copie plus rien. Les anciennes `schema_v1…v60` ne se renomment pas.
 7. **Aucun secret** (`service_role`) dans le dépôt. Texte riche = toujours via `sanitize.ts`.
-8. **Données — niveau de preuve maximal** : uniquement des **faits non contestés**, **recoupés par au moins deux sources fiables et
+8. **Données — niveau de preuve maximal** : uniquement des **faits non contestés**, **recoupés par au moins TROIS sources fiables et
    indépendantes** (universitaire, organisme officiel, institution ou presse sérieuse : peu importe le type, seule compte la fiabilité ; voir `docs/sources/README.md`, § « Barème de preuve »). Wikipédia/Wikidata = pistes, jamais preuve.
    Désaccord entre spécialistes : on suit la **convention enseignée** (en la notant) ; énorme désaccord sans convention = on n'écrit rien et on demande à Martin. Jamais de valeur inventée ou approximative : **dans le doute, on n'écrit pas** (ni en base, ni sur GitHub). Tout est sourcé dans
    `docs/sources/<chantier>.md` au moment du travail ; **rien n'est pris s'il n'est pas sourcé**.

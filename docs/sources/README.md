@@ -12,7 +12,7 @@ chaque ligne soit utilisable seule, des mois plus tard.
 Martin veut des données **sursourcées, surrecoupées, uniquement des faits non contestés, issus de la littérature
 universitaire**. Il est inconcevable de publier quelque chose de faux ou d'approximatif.
 
-1. **Pour être écrit (base ou dépôt), un fait doit avoir au moins DEUX sources fiables et indépendantes.**
+1. **Pour être écrit (base ou dépôt), un fait doit avoir au moins TROIS sources fiables et indépendantes** (décision de Martin le 2026-12-26 : « ça ne coûte pas grand-chose et ça évite la gaffe ; deux seulement = on cherche la troisième »).**
    **Précision de Martin (2026-12-26) : le type de source n'a pas d'importance, seule compte la fiabilité** — ce qu'il veut,
    c'est une information très vérifiée. Sont valables : universitaire, organisme officiel ou institution, presse sérieuse
    dont l'information est recoupée. Exemples de sources très fiables : livre ou article scientifique (presses universitaires, revue à comité de lecture),
@@ -32,7 +32,7 @@ universitaire**. Il est inconcevable de publier quelque chose de faux ou d'appro
 4. **Les sources qui se contredisent** ou qui se recopient (une seule source d'origine répétée) comptent pour une seule.
 5. **Aucune valeur de mémoire.** Une connaissance « générale » de l'IA n'est jamais une source.
 6. **Dans le doute, on ne pousse pas** (ni GitHub ni Supabase) : on le signale à Martin comme « non vérifié ».
-7. Chaque ligne du registre indique : quelle donnée, quelles sources (≥ 2, précisées), laquelle est la plus fiable (et de quel type), et le
+7. Chaque ligne du registre indique : quelle donnée, quelles sources (≥ 3, précisées), laquelle est la plus fiable (et de quel type), et le
    résultat du recoupement (« concordantes » / « divergence : … »). Le niveau de fiabilité est celui de la meilleure source
    *indépendante*, pas de la plus nombreuse.
 
