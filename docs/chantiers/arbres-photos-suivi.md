@@ -5,10 +5,10 @@ Tout est sourcé dans `docs/sources/arbres-photos.md`. Cadrage : `#cadre=…` à
 
 | Catégorie | Fiches |
 |---|---|
-| A. Photos posées par Claude — à vérifier | 2227 (dont 0 vérifiées) |
-| B1. Sans photo, sans aucune année (recherche stricte à faire) | 598 |
-| B2. Sans photo, pas encore cherchée en profondeur | 796 |
-| B3. Sans photo, cherchée sans résultat libre | 56 |
+| A. Photos posées par Claude — à vérifier | 2283 (dont 0 vérifiées) |
+| B1. Sans photo, sans aucune année (cherchée par nom, aucune correspondance sûre ; à reprendre à la main ou avec d'autres sources) | 569 |
+| B2. Sans photo, pas encore cherchée en profondeur | 0 |
+| B3. Sans photo, cherchée sans résultat libre | 825 |
 | C. Photo déjà là avant mon travail (non revue ici) | 1140 |
 
 Dernière régénération : voir `git log` de ce fichier.
@@ -43,7 +43,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Abu Bakar de Johor** (1833–1895 ; Sultans de Johor · Maharaja puis sultan de Johor (sultan 1886-1895)) `1156c637` — image (peinture, miniature ou photo) · Public domain · [Johor-AbuBakar.jpg](https://commons.wikimedia.org/wiki/File:Johor-AbuBakar.jpg) · Q2637695 · v181
 - [ ] **Abu Inan Faris** (sans année ; Mérinides · Sultan mérinide (1348-1358)) `dc24670b` — image (peinture, miniature ou photo) · Public domain · [Abu_'Inaniya.jpg](https://commons.wikimedia.org/wiki/File:Abu_%27Inaniya.jpg) · Q336990 · v183
 - [ ] **Abu Saïd** (1305–1335 ; Ilkhans · Ilkhan (1316-1335)) `b1f3cca4` — image (peinture, miniature ou photo) · Public domain · [In_the_Court_of_Abu_Saʿid,_folio_from_a_manuscript_of_Nigaristan,_Iran,_probably_Shiraz,_dated_1573-74_(Abu_Saʿid_detail).jpg](https://commons.wikimedia.org/wiki/File:In_the_Court_of_Abu_Sa%CA%BFid%2C_folio_from_a_manuscript_of_Nigaristan%2C_Iran%2C_probably_Shiraz%2C_dated_1573-74_%28Abu_Sa%CA%BFid_detail%29.jpg) · Q335301 · v181
+- [ ] **Abu Said Uthman III** (sans année ; Mérinides · Sultan mérinide (1398-1420)) `f0f011e2` — pièce/sceau · CC BY-SA 4.0 · [Abusaiduthmaniiicoin.jpg](https://commons.wikimedia.org/wiki/File:Abusaiduthmaniiicoin.jpg) · wp:fr · v185
 - [ ] **Abu Yahya ibn Abd al-Haqq** (sans année ; Mérinides · Émir mérinide (1244-1258)) `c482d8c6` — pièce/sceau · CC BY-SA 4.0 · [Abu_Bakr_Abu_Yahya_Marinid_gold_coin.jpg](https://commons.wikimedia.org/wiki/File:Abu_Bakr_Abu_Yahya_Marinid_gold_coin.jpg) · Q335461 · v183
+- [ ] **Abu Yaqub Yusuf an-Nasr** (sans année ; Mérinides · Sultan mérinide (1286-1307)) `7d451cad` — pièce/sceau · CC BY-SA 2.5 · [Abu_Ya'qub_Yusuf,_Marinid_dinar.png](https://commons.wikimedia.org/wiki/File:Abu_Ya%27qub_Yusuf%2C_Marinid_dinar.png) · wp:fr · v185
 - [ ] **Adalbert Ier le Victorieux** (985–1055 ; Babenberg · Margrave d'Autriche (1018-1055)) `cfbdfba6` — image (peinture, miniature ou photo) · Public domain · [Adalbert_der_Siegreiche.jpg](https://commons.wikimedia.org/wiki/File:Adalbert_der_Siegreiche.jpg) · Q75692 · v181
 - [ ] **Adélaïde d'Autriche** (1822–1855 ; Habsbourg-Lorraine · Reine de Sardaigne) `cf87d333` — image (peinture, miniature ou photo) · Public domain · [Maria_Adelaide.jpg](https://commons.wikimedia.org/wiki/File:Maria_Adelaide.jpg) · Q231856 · v181
 - [ ] **Adélaïde de France** (1732–1800 ; Bourbon · Fille de Louis XV (Mesdames)) `16f64c01` — image (peinture, miniature ou photo) · PD · [Madame_adelaide_de_France.jpg](https://commons.wikimedia.org/wiki/File:Madame_adelaide_de_France.jpg) · Q237832 · v178
@@ -132,8 +134,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Alexandre Ier le Bon** (1375–1432 ; Mușat · Voïvode de Moldavie (1400-1432)) `aa27450e` — image (peinture, miniature ou photo) · CC0 · [Alexander_the_good.jpg](https://commons.wikimedia.org/wiki/File:Alexander_the_good.jpg) · Q435994 · v183
 - [ ] **Alexandre Ier Obrenović** (1876–1903 ; Obrenović · Roi de Serbie (1889-1903), assassiné) `30ba3616` — image (peinture, miniature ou photo) · Public domain · [AlejandroIDeSerbiaEn1900.jpg](https://commons.wikimedia.org/wiki/File:AlejandroIDeSerbiaEn1900.jpg) · Q297547 · v182
 - [ ] **Alexandre II** (1198–1249 ; Dunkeld · Roi d'Écosse) `0074ddea` — image (peinture, miniature ou photo) · PD · [Alexander_II_(Alba)_ii.JPG](https://commons.wikimedia.org/wiki/File:Alexander_II_%28Alba%29_ii.JPG) · Q237889 · v178
-- [ ] **Alexandre II** (1818–1881 ; Holstein-Gottorp-Romanov · Empereur de Russie (1855-1881)) `41951938` — image (peinture, miniature ou photo) · PD · [Zar_Alexander_II_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Zar_Alexander_II_%28cropped%29.jpg) · Q83171 · v178
 - [ ] **Alexandre II** (?–-368 ; Argéades · Roi de Macédoine (369-368 av. J.-C.)) `d462fef3` — pièce/sceau · CC BY-SA 2.5 · [Alexander_II_of_Macedon_bronze_coin.jpg](https://commons.wikimedia.org/wiki/File:Alexander_II_of_Macedon_bronze_coin.jpg) · Q313883 · v179
+- [ ] **Alexandre II** (1818–1881 ; Holstein-Gottorp-Romanov · Empereur de Russie (1855-1881)) `41951938` — image (peinture, miniature ou photo) · PD · [Zar_Alexander_II_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Zar_Alexander_II_%28cropped%29.jpg) · Q83171 · v178
 - [ ] **Alexandre III** (1241–1286 ; Dunkeld · Roi d'Écosse) `940d22f6` — image (peinture, miniature ou photo) · Public domain · [Alexander_III_and_Ollamh_Rígh.JPG](https://commons.wikimedia.org/wiki/File:Alexander_III_and_Ollamh_R%C3%ADgh.JPG) · Q211109 · v183
 - [ ] **Alexandre III** (1845–1894 ; Holstein-Gottorp-Romanov · Empereur de Russie (1881-1894)) `b460f60b` — image (peinture, miniature ou photo) · PD · [Tsar_Alexander_III_c._1885.jpg](https://commons.wikimedia.org/wiki/File:Tsar_Alexander_III_c._1885.jpg) · Q120180 · v178
 - [ ] **Alexandre III le Grand** (?–-323 ; Argéades · Roi de Macédoine (336-323 av. J.-C.)) `1b70b86a` — image (peinture, miniature ou photo) · CC BY 2.0 · [Alexander_the_Great,_from_Alexandria,_Egypt,_3rd_cent._BCE,_Ny_Carlsberg_Glyptotek,_Copenhagen_(5)_(36375553176).jpg](https://commons.wikimedia.org/wiki/File:Alexander_the_Great%2C_from_Alexandria%2C_Egypt%2C_3rd_cent._BCE%2C_Ny_Carlsberg_Glyptotek%2C_Copenhagen_%285%29_%2836375553176%29.jpg) · Q8409 · v181
@@ -203,6 +205,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Andronic Ier Comnène** (1118–1185 ; Comnène · Empereur byzantin) `7f04927c` — image (peinture, miniature ou photo) · PD · [143_-_Andronikos_I_Komnenos_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:143_-_Andronikos_I_Komnenos_%28Mutinensis_-_color%29.png) · Q41830 · v178
 - [ ] **Andronic II Paléologue** (1259–1332 ; Paléologue · Empereur byzantin) `303f3172` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Miniature_of_Andronikos_II.png](https://commons.wikimedia.org/wiki/File:Miniature_of_Andronikos_II.png) · Q37067 · v183
 - [ ] **Andronic III Paléologue** (1297–1341 ; Paléologue · Empereur byzantin) `8513a0be` — image (peinture, miniature ou photo) · PD · [Андроник_III_Палеолог.jpg](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BD%D0%B8%D0%BA_III_%D0%9F%D0%B0%D0%BB%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3.jpg) · Q37063 · v178
+- [ ] **Ang Duong** (sans année ; Norodom / Sisowath · Roi du Cambodge, père de Norodom) `d692baab` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Ang_Duong_Chedey.jpg](https://commons.wikimedia.org/wiki/File:Ang_Duong_Chedey.jpg) · wp:fr · v185
 - [ ] **Angelina Arianiti** (?–1520 ; Arianiti (Albanie) · Despotesse de Serbie, sainte) `567a4b54` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Krušedol_monastery_49.JPG](https://commons.wikimedia.org/wiki/File:Kru%C5%A1edol_monastery_49.JPG) · Q447704 · v178
 - [ ] **Ankan** (466–536 ; Famille impériale du Japon · Empereur du Japon (n° 27)) `377985f9` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ankan.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ankan.jpg) · Q241765 · v181
 - [ ] **Ankō** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 20)) `aef0019f` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ankō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ank%C5%8D.jpg) · Q361010 · v183
@@ -268,6 +271,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Arthur Ier de Bretagne** (1187–1203 ; Angleterre · Duc de Bretagne, rival de Jean sans Terre) `7df34bc2` — image (peinture, miniature ou photo) · PD · [Artur_of_Brittany.jpg](https://commons.wikimedia.org/wiki/File:Artur_of_Brittany.jpg) · Q363800 · v178
 - [ ] **As-Salih Ayyub** (1205–1249 ; Ayyoubides · Sultan d'Égypte (1240-1249)) `63871a15` — image (peinture, miniature ou photo) · Public domain · [Malik_Salih_Ayyub_(detail),_Prince_of_Damascus_and_great-nephew_of_Saladin,_conversing_with_Dervishes_he_has_met_at_the_Mosque._(The_Pleasure_Garden,_by_Sadi_of_Shiraz._Bokhara,_1555._Bib._Nat.,_Paris.).jpg](https://commons.wikimedia.org/wiki/File:Malik_Salih_Ayyub_%28detail%29%2C_Prince_of_Damascus_and_great-nephew_of_Saladin%2C_conversing_with_Dervishes_he_has_met_at_the_Mosque._%28The_Pleasure_Garden%2C_by_Sadi_of_Shiraz._Bokhara%2C_1555._Bib._Nat.%2C_Paris.%29.jpg) · Q293559 · v181
 - [ ] **As-Salih Ismail al-Malik** (?–1181 ; Zengides · Émir d'Alep (1174-1181)) `288ea464` — image (peinture, miniature ou photo) · CC0 · [Al-Salih_Isma`il,_Halab,_571_H_Zengid.jpg](https://commons.wikimedia.org/wiki/File:Al-Salih_Isma%60il%2C_Halab%2C_571_H_Zengid.jpg) · Q285519 · v179
+- [ ] **Ashikaga Takauji** (1305–1358 ; Ashikaga · Premier shogun Ashikaga) `c3d667b7` — image (peinture, miniature ou photo) · Public domain · [Ashikaga_Takauji_Jōdo-ji.jpg](https://commons.wikimedia.org/wiki/File:Ashikaga_Takauji_J%C5%8Ddo-ji.jpg) · wp:fr · v185
 - [ ] **Ashikaga Yoshiaki** (1537–1597 ; Ashikaga · Quinzième et dernier shogun Ashikaga) `d54bf37a` — image (peinture, miniature ou photo) · PD · [Ashikaga_Yoshiaki2.jpg](https://commons.wikimedia.org/wiki/File:Ashikaga_Yoshiaki2.jpg) · Q434415 · v178
 - [ ] **Ashikaga Yoshiakira** (1330–1367 ; Ashikaga · Deuxième shogun) `2d414260` — image (peinture, miniature ou photo) · PD · [Ashikaga_Yoshiakira.jpg](https://commons.wikimedia.org/wiki/File:Ashikaga_Yoshiakira.jpg) · Q466321 · v178
 - [ ] **Ashikaga Yoshiharu** (1511–1550 ; Ashikaga · Douzième shogun) `9dfbcd48` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Ashikaga_Yoshiharu.jpg](https://commons.wikimedia.org/wiki/File:Ashikaga_Yoshiharu.jpg) · Q536313 · v178
@@ -315,7 +319,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Basilina** (sans année ; Constantiniens · Mère de Julien) `17d68feb` — image (peinture, miniature ou photo) · CC BY 2.0 · [Ostia_antica-09.jpg](https://commons.wikimedia.org/wiki/File:Ostia_antica-09.jpg) · Q260258 · v183
 - [ ] **Batu Khan** (1205–1255 ; Gengiskhanides · Fondateur de la Horde d'Or) `f0ec3282` — image (peinture, miniature ou photo) · PD · [Batu_Khan_on_the_Throne_by_Rashid_al-Din_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Batu_Khan_on_the_Throne_by_Rashid_al-Din_%28cropped%29.jpg) · Q175138 · v178
 - [ ] **Baudouin de Belgique, prince de Belgique** (1869–1891 ; Saxe-Cobourg (Belgique) · Prince) `ee3d8009` — image (peinture, miniature ou photo) · Public domain · [Prince_Baudouin_(1869-1891)-nb-crop.jpg](https://commons.wikimedia.org/wiki/File:Prince_Baudouin_%281869-1891%29-nb-crop.jpg) · Q635716 · v182
+- [ ] **Bayezid Ier** (1360–1403 ; Ottomans · Sultan) `95cba0fc` — image (peinture, miniature ou photo) · Public domain · [The_accession_of_Sultan_Bayezid_I_(enthroned)._Ahmedî,_Iskendername,_VBNM,_circa_1460.,_Cod._Or._XC_(57),_y._240b.jpg](https://commons.wikimedia.org/wiki/File:The_accession_of_Sultan_Bayezid_I_%28enthroned%29._Ahmed%C3%AE%2C_Iskendername%2C_VBNM%2C_circa_1460.%2C_Cod._Or._XC_%2857%29%2C_y._240b.jpg) · wp:fr · v185
 - [ ] **Bayezid II** (1447–1512 ; Ottomans · Sultan) `82e03574` — image (peinture, miniature ou photo) · PD · [Sultan_Gazi_Bayezid_Han_II_-_السلطان_الغازي_بايزيد_خان_الثاني.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Gazi_Bayezid_Han_II_-_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%D9%8A_%D8%A8%D8%A7%D9%8A%D8%B2%D9%8A%D8%AF_%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg) · Q165983 · v178
+- [ ] **Bayinnaung** (sans année ; Toungoo · Roi (1550-1581)) `1344c854` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Bayinnaung.JPG](https://commons.wikimedia.org/wiki/File:Bayinnaung.JPG) · wp:en · v185
 - [ ] **Béatrice d'Este** (sans année ; Maison d'Este · Reine de Hongrie) `4d093e2e` — image (peinture, miniature ou photo) · Public domain · [Beatrice_d'Este,_Queen_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Beatrice_d%27Este%2C_Queen_of_Hungary.jpg) · Q269315 · v183
 - [ ] **Béatrice d'Este** (1475–1497 ; Este · Duchesse de Milan) `f388aa57` — image (peinture, miniature ou photo) · PD · [Miniatura_di_Beatrice_d'Este_contorno_ritagliato.jpg](https://commons.wikimedia.org/wiki/File:Miniatura_di_Beatrice_d%27Este_contorno_ritagliato.jpg) · Q813280 · v178
 - [ ] **Béatrice de Castille (reine du Portugal)** (1242–1303 ; Maison d'Ivrée · Reine du Portugal, épouse d'Alphonse III) `f8591703` — image (peinture, miniature ou photo) · Public domain · [Rainha_D._Beatriz_de_Castela_I.jpg](https://commons.wikimedia.org/wiki/File:Rainha_D._Beatriz_de_Castela_I.jpg) · Q236970 · v183
@@ -379,6 +385,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Britannicus** (sans année ; Julio-Claudiens · Fils de Claude) `b24c6da6` — image (peinture, miniature ou photo) · CC BY 2.0 · [Britannicus-Louvre.jpg](https://commons.wikimedia.org/wiki/File:Britannicus-Louvre.jpg) · Q313115 · v183
 - [ ] **Buretsu** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 25)) `95d18171` — image (peinture, miniature ou photo) · Public domain · [Emperor_Buretsu.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Buretsu.jpg) · Q334644 · v183
 - [ ] **Cadwallon ab Ieuaf** (sans année ; Rois de Gwynedd · Roi de Gwynedd (985-986)) `a4ce6bc7` — image (peinture, miniature ou photo) · Public domain · [CawdallonabIeuaf_historieofcambria.png](https://commons.wikimedia.org/wiki/File:CawdallonabIeuaf_historieofcambria.png) · Q2178315 · v183
+- [ ] **Cadwallon ap Cadfan** (?–633 ; Rois de Gwynedd · Roi de Gwynedd (625-634)) `1c4bd36d` — image (peinture, miniature ou photo) · Public domain · [Cadwallon_ap_Cadfan_Peniarth_MS_23C_(f.99.v)_transparency.png](https://commons.wikimedia.org/wiki/File:Cadwallon_ap_Cadfan_Peniarth_MS_23C_%28f.99.v%29_transparency.png) · wp:fr · v185
 - [ ] **Caligula** (?–41 ; Julio-Claudiens · Empereur romain (37-41)) `47ba6475` — sculpture · CC0 · [Portrait_Head_of_Caligula_-_Getty_Museum_(72.AA.155).jpg](https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Caligula_-_Getty_Museum_%2872.AA.155%29.jpg) · Q1409 · v181
 - [ ] **Cao Zhi** (sans année ; Cao (Wei) · Prince de Chen, poète) `e8224264` — image (peinture, miniature ou photo) · Public domain · [Portrait_Cao_Zhi.jpg](https://commons.wikimedia.org/wiki/File:Portrait_Cao_Zhi.jpg) · Q698890 · v183
 - [ ] **Cápac Yupanqui** (?–1350 ; Sapa Inca · Sapa Inca (c. 1320-1350)) `242d9fc6` — image (peinture, miniature ou photo) · PD · [Cápac_Yupanqui_(cropped).jpg](https://commons.wikimedia.org/wiki/File:C%C3%A1pac_Yupanqui_%28cropped%29.jpg) · Q166029 · v178
@@ -419,6 +426,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Catherine Stenbock** (1535–1621 ; Stenbock · Reine de Suède) `8cd6dfb7` — image (peinture, miniature ou photo) · PD · [Catherine_of_Sweden_(1552)_c_1565.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_Sweden_%281552%29_c_1565.jpg) · Q256139 · v178
 - [ ] **Catherine Sunesdotter** (sans année ; Sune · Reine de Suède) `feb67048` — sculpture · Public domain · [Catherine_of_Sweden_(1244)_effigy_1905.jpg](https://commons.wikimedia.org/wiki/File:Catherine_of_Sweden_%281244%29_effigy_1905.jpg) · Q2721477 · v183
 - [ ] **Catherine Visconti** (1360–1404 ; Visconti · Duchesse de Milan, régente) `9f0603ed` — image (peinture, miniature ou photo) · PD · [Caterina_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Caterina_Visconti.jpg) · Q2464997 · v178
+- [ ] **Catherine-Agathe de Ribeaupierre (Rappoltstein)** (sans année ; Ribeaupierre · Comtesse palatine de Birkenfeld-Bischwiller) `106e1419` — image (peinture, miniature ou photo) · Public domain · [Rappoltstein,_Katharina_Agatha_Gräfin_von.jpg](https://commons.wikimedia.org/wiki/File:Rappoltstein%2C_Katharina_Agatha_Gr%C3%A4fin_von.jpg) · wp:fr · v185
 - [ ] **Catherine-Belgica de Nassau** (1578–1648 ; Orange-Nassau · Comtesse de Hanau) `c9deb849` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_a_Woman,_Jan_Anthonisz._van_Ravesteyn_(1617).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Woman%2C_Jan_Anthonisz._van_Ravesteyn_%281617%29.jpg) · Q447766 · v181
 - [ ] **Catherine-Michelle d'Espagne** (1567–1597 ; Habsbourg d'Espagne · Duchesse de Savoie) `d7dfca49` — image (peinture, miniature ou photo) · PD · [Catalina_Micaela_of_Spain_by_Alonso_Sánchez_Coello.jpg](https://commons.wikimedia.org/wiki/File:Catalina_Micaela_of_Spain_by_Alonso_S%C3%A1nchez_Coello.jpg) · Q233187 · v178
 - [ ] **Cécile de Suède** (1807–1844 ; Holstein-Gottorp · Grande-duchesse d'Oldenbourg) `e4aa64c7` — image (peinture, miniature ou photo) · PD · [1807_Cacilie.JPG](https://commons.wikimedia.org/wiki/File:1807_Cacilie.JPG) · Q268382 · v178
@@ -519,8 +527,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Christian-Auguste de Sulzbach** (1622–1708 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `7125a7c9` — image (peinture, miniature ou photo) · Public domain · [ChristianAugustPfalzSulz.jpg](https://commons.wikimedia.org/wiki/File:ChristianAugustPfalzSulz.jpg) · Q63539 · v181
 - [ ] **Christian-Ernst de Brandebourg-Bayreuth** (1644–1712 ; Hohenzollern (Brandebourg-Bayreuth) · Margrave de Brandebourg-Bayreuth) `d1559260` — image (peinture, miniature ou photo) · Public domain · [Christian_Ernst_Brandenburg-Bayreuth_um_1685_001.JPG](https://commons.wikimedia.org/wiki/File:Christian_Ernst_Brandenburg-Bayreuth_um_1685_001.JPG) · Q538128 · v181
 - [ ] **Christina des Pays-Bas** (1947–2019 ; Orange-Nassau · Princesse des Pays-Bas) `a14df6df` — image (peinture, miniature ou photo) · CC BY-SA 3.0 nl · [Princess_Christina_of_the_Netherlands_1968.jpg](https://commons.wikimedia.org/wiki/File:Princess_Christina_of_the_Netherlands_1968.jpg) · Q435324 · v181
-- [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `20b55b44` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
 - [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `dcf3193f` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
+- [ ] **Christine de France** (1606–1663 ; Bourbon · Duchesse de Savoie, régente) `20b55b44` — image (peinture, miniature ou photo) · PD · [Christine_of_France_-_Bayerische_Staatsgemäldesammlungen.jpg](https://commons.wikimedia.org/wiki/File:Christine_of_France_-_Bayerische_Staatsgem%C3%A4ldesammlungen.jpg) · Q1083398 · v178
 - [ ] **Christine de Hesse** (1543–1604 ; Hesse · Duchesse de Holstein-Gottorp) `b42f9b16` — image (peinture, miniature ou photo) · PD · [Christine_von_Hessen_painting.jpg](https://commons.wikimedia.org/wiki/File:Christine_von_Hessen_painting.jpg) · Q264709 · v178
 - [ ] **Christine de Holstein-Gottorp (1573-1625)** (1573–1625 ; Oldenbourg (Holstein-Gottorp) · Reine de Suède) `b36cbc6a` — image (peinture, miniature ou photo) · PD · [Christina_of_Sweden_(1573)_c_1610.jpg](https://commons.wikimedia.org/wiki/File:Christina_of_Sweden_%281573%29_c_1610.jpg) · Q233496 · v178
 - [ ] **Christine de Lorraine** (1565–1637 ; Lorraine · Grande-duchesse de Toscane) `b68e21d4` — image (peinture, miniature ou photo) · Public domain · [Pulzone,_Scipione_-_Cristina_di_Lorena,_granduchessa_di_Toscana_-_1590.jpg](https://commons.wikimedia.org/wiki/File:Pulzone%2C_Scipione_-_Cristina_di_Lorena%2C_granduchessa_di_Toscana_-_1590.jpg) · Q257579 · v182
@@ -553,6 +561,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Constance de Bretagne** (1161–1201 ; Bretagne · Duchesse de Bretagne) `37b2cdf2` — image (peinture, miniature ou photo) · PD · [Portrait_of_Mrs_Siddons_as_Constance_in_King_John_(4673471).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Mrs_Siddons_as_Constance_in_King_John_%284673471%29.jpg) · Q234317 · v178
 - [ ] **Constance de Hongrie** (1180–1240 ; Árpád · Reine de Bohême) `75981043` — image (peinture, miniature ou photo) · CC0 · [Konstancie_Uherska_Porta_Coeli.jpg](https://commons.wikimedia.org/wiki/File:Konstancie_Uherska_Porta_Coeli.jpg) · Q240860 · v183
 - [ ] **Constance II** (?–361 ; Constantiniens · Empereur romain) `7f0c1f74` — sculpture · CC BY 2.0 · [Statua_di_Costanzo_II_-_San_Giovanni_in_Laterano.jpg](https://commons.wikimedia.org/wiki/File:Statua_di_Costanzo_II_-_San_Giovanni_in_Laterano.jpg) · Q46418 · v179
+- [ ] **Constance III** (?–421 ; Théodosiens · Empereur romain d'Occident (421)) `3b5ac67c` — pièce/sceau · CC BY-SA 3.0 · [Solidus_Constantius_III-RIC_1325_(obverse).jpg](https://commons.wikimedia.org/wiki/File:Solidus_Constantius_III-RIC_1325_%28obverse%29.jpg) · wp:fr · v185
 - [ ] **Constant** (?–350 ; Constantiniens · Empereur romain d'Occident) `1418d70f` — image (peinture, miniature ou photo) · Public domain · [Emperor_Constans_Louvre_Ma1021.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Constans_Louvre_Ma1021.jpg) · Q185538 · v181
 - [ ] **Constantijn des Pays-Bas** (1969–? ; Orange-Nassau · Prince des Pays-Bas) `61cc619d` — image (peinture, miniature ou photo) · CC BY-SA 2.0 · [Prince_Constantijn_2013_cropped.jpg](https://commons.wikimedia.org/wiki/File:Prince_Constantijn_2013_cropped.jpg) · Q355254 · v178
 - [ ] **Constantin Ier** (?–337 ; Constantiniens · Empereur romain (306-337)) `42e23d84` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [0_Constantinus_I_-_Palazzo_dei_Conservatori_(2).JPG](https://commons.wikimedia.org/wiki/File:0_Constantinus_I_-_Palazzo_dei_Conservatori_%282%29.JPG) · Q8413 · v181
@@ -564,6 +573,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Constantin VII Porphyrogénète** (905–959 ; Macédonienne · Empereur byzantin) `ad5778d8` — image (peinture, miniature ou photo) · PD · [Porphyrogenetus.jpg](https://commons.wikimedia.org/wiki/File:Porphyrogenetus.jpg) · Q41608 · v178
 - [ ] **Constantin VIII** (960–1028 ; Macédonienne · Empereur byzantin) `df0f37d8` — image (peinture, miniature ou photo) · Public domain · [Constantine_VIII_in_the_Exultet_roll_(2).jpg](https://commons.wikimedia.org/wiki/File:Constantine_VIII_in_the_Exultet_roll_%282%29.jpg) · Q41663 · v179
 - [ ] **Constantin X Doukas** (1006–1067 ; Doukas · Empereur byzantin) `cfff8cbd` — image (peinture, miniature ou photo) · CC0 · [Constantine_X_full_portrait.jpg](https://commons.wikimedia.org/wiki/File:Constantine_X_full_portrait.jpg) · Q41660 · v179
+- [ ] **Contessina de' Bardi** (sans année ; Bardi · Épouse de Cosimo l'Ancien) `2eeccb07` — image (peinture, miniature ou photo) · Public domain · [Cristofano_dell'Altissimo_(attr.),_Contessina_de'_Bardi.jpg](https://commons.wikimedia.org/wiki/File:Cristofano_dell%27Altissimo_%28attr.%29%2C_Contessina_de%27_Bardi.jpg) · wp:en · v185
 - [ ] **Cosimo l'Ancien** (1389–1464 ; Médicis · Maître de Florence (1434-1464)) `0daae3a4` — image (peinture, miniature ou photo) · Public domain · [Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg) · Q48544 · v181
 - [ ] **Cosme Ier** (1519–1574 ; Médicis · Duc de Florence, premier grand-duc de Toscane) `38414dbd` — image (peinture, miniature ou photo) · PD · [Agnolo_Bronzino_-_Cosimo_I_de'_Medici_in_armour_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg) · Q48547 · v178
 - [ ] **Cosme II** (1590–1621 ; Médicis · Grand-duc de Toscane) `507c3d51` — image (peinture, miniature ou photo) · Public domain · [Cristofano_Allori_-_Cosimo_II_(1608-1618).jpg](https://commons.wikimedia.org/wiki/File:Cristofano_Allori_-_Cosimo_II_%281608-1618%29.jpg) · Q312297 · v181
@@ -596,6 +606,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Delphine de Saxe-Cobourg** (1968–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `88753087` — image (peinture, miniature ou photo) · CC0 · [Delphine_van_Saksen-Coburg_(2024).png](https://commons.wikimedia.org/wiki/File:Delphine_van_Saksen-Coburg_%282024%29.png) · Q432537 · v181
 - [ ] **Démétrios Ier Sôter** (sans année ; Séleucides · Roi séleucide (162-150 av. J.-C.)) `b920e777` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Demetrius_I.png](https://commons.wikimedia.org/wiki/File:Demetrius_I.png) · Q296304 · v183
 - [ ] **Démétrios II Nicator** (sans année ; Séleucides · Roi séleucide (145-138 puis 129-125 av. J.-C.)) `84d8fe06` — image (peinture, miniature ou photo) · Public domain · [DemetriusII.jpg](https://commons.wikimedia.org/wiki/File:DemetriusII.jpg) · Q309719 · v183
+- [ ] **Demetrius Zvonimir** (sans année ; Trpimirović · Roi de Croatie (1075-1089)) `f29d0341` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [SplitBaptistryKing.jpg](https://commons.wikimedia.org/wiki/File:SplitBaptistryKing.jpg) · wp:en · v185
 - [ ] **Denis le Laboureur** (1261–1325 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1279-1325)) `ddbc82a2` — image (peinture, miniature ou photo) · Public domain · [D._Dinis_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:D._Dinis_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) · Q212890 · v181
 - [ ] **Désirée Clary** (1777–1860 ; Clary · Reine de Suède et de Norvège) `40288793` — image (peinture, miniature ou photo) · PD · [Désirée_Clary1807-Robert_Lefèvre.jpg](https://commons.wikimedia.org/wiki/File:D%C3%A9sir%C3%A9e_Clary1807-Robert_Lef%C3%A8vre.jpg) · Q211749 · v178
 - [ ] **Devorguilla de Galloway** (1210–1290 ; Galloway · Dame de Galloway, mère de Jean Balliol) `5a61115e` — image (peinture, miniature ou photo) · PD · [Dervorguilla_of_Galloway_(d.1290),_Lady_of_Balliol.jpg](https://commons.wikimedia.org/wiki/File:Dervorguilla_of_Galloway_%28d.1290%29%2C_Lady_of_Balliol.jpg) · Q2004866 · v178
@@ -636,6 +647,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Éléonore de Sicile** (1325–1375 ; Maison de Barcelone · Reine d'Aragon) `a3f7becc` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Eleanor_of_Sicily_(crop)_-_Monastery_of_Poblet_-_Catalonia_2014.JPG](https://commons.wikimedia.org/wiki/File:Eleanor_of_Sicily_%28crop%29_-_Monastery_of_Poblet_-_Catalonia_2014.JPG) · Q241635 · v178
 - [ ] **Éléonore de Tolède** (1522–1562 ; Tolède · Duchesse de Florence) `8974197c` — image (peinture, miniature ou photo) · PD · [Bronzino,_Agnolo_-_Eleonora_of_Toledo_-_National_Gallery_in_Prague.jpg](https://commons.wikimedia.org/wiki/File:Bronzino%2C_Agnolo_-_Eleonora_of_Toledo_-_National_Gallery_in_Prague.jpg) · Q237717 · v178
 - [ ] **Éléonore Reuss de Köstritz** (1860–1917 ; Reuss · Tsarine de Bulgarie) `ae405441` — image (peinture, miniature ou photo) · PD · [Елеонора_Българска.jpg](https://commons.wikimedia.org/wiki/File:%D0%95%D0%BB%D0%B5%D0%BE%D0%BD%D0%BE%D1%80%D0%B0_%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B0.jpg) · Q239948 · v178
+- [ ] **Éléonore-Barbara de Thun-Hohenstein** (sans année ; Thun-Hohenstein · Princesse de Liechtenstein) `fe81575b` — image (peinture, miniature ou photo) · Public domain · [Eleonora_Barbara_Liechtenstein,_roz._Thun-Hohenstein.jpg](https://commons.wikimedia.org/wiki/File:Eleonora_Barbara_Liechtenstein%2C_roz._Thun-Hohenstein.jpg) · wp:fr · v185
 - [ ] **Éléonore-Dorothée d'Anhalt-Dessau** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `443aed46` — image (peinture, miniature ou photo) · Public domain · [Eleonora_Dorothea_of_Anhalt-Dessau_duchess_of_Saxe-Weimar1.JPG](https://commons.wikimedia.org/wiki/File:Eleonora_Dorothea_of_Anhalt-Dessau_duchess_of_Saxe-Weimar1.JPG) · Q456864 · v183
 - [ ] **Élie de Bourbon-Parme** (1880–1959 ; Bourbon-Parme · Duc de Parme (titulaire)) `2781a0f2` — image (peinture, miniature ou photo) · Public domain · [ELIAS_OF_BORBON,_DUKE_OF_PARMA.jpg](https://commons.wikimedia.org/wiki/File:ELIAS_OF_BORBON%2C_DUKE_OF_PARMA.jpg) · Q526028 · v181
 - [ ] **Élisa Bonaparte** (1777–1820 ; Bonaparte · Grande-duchesse de Toscane) `471645f5` — image (peinture, miniature ou photo) · Public domain · [Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg](https://commons.wikimedia.org/wiki/File:Marie_Guilhelmine_Benoist_-_Portrait_of_Elisa_Bonaparte.jpg) · Q151083 · v181
@@ -673,6 +685,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Eloïse d'Orange-Nassau** (2002–? ; Orange-Nassau · Comte/comtesse) `dcc22acd` — image (peinture, miniature ou photo) · CC BY 3.0 · [2019_Annual_winter_photocall_with_the_Dutch_Royal_Family_in_Lech,_Austria_-_06.jpg](https://commons.wikimedia.org/wiki/File:2019_Annual_winter_photocall_with_the_Dutch_Royal_Family_in_Lech%2C_Austria_-_06.jpg) · Q1772615 · v178
 - [ ] **Elvire de Castille** (1100–1135 ; Castille-León · Reine de Sicile) `7f1aa5df` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Elvira_Alfonsez.jpg](https://commons.wikimedia.org/wiki/File:Elvira_Alfonsez.jpg) · Q272111 · v182
 - [ ] **Émilie de Nassau** (1569–1629 ; Orange-Nassau · Comtesse de Nassau) `21f1ba30` — image (peinture, miniature ou photo) · PD · [Emilia_van_Oranje-Nassau,_after_Daniël_van_den_Queborn.jpg](https://commons.wikimedia.org/wiki/File:Emilia_van_Oranje-Nassau%2C_after_Dani%C3%ABl_van_den_Queborn.jpg) · Q445880 · v178
+- [ ] **Émilie-Antwerpiana de Nassau** (1581–1657 ; Orange-Nassau · Princesse palatine) `a498c6a5` — image (peinture, miniature ou photo) · Public domain · [Emilia_Antwerpiana.jpg](https://commons.wikimedia.org/wiki/File:Emilia_Antwerpiana.jpg) · wp:fr · v185
 - [ ] **Emma de Waldeck-Pyrmont** (1858–1934 ; Waldeck · Reine des Pays-Bas) `3f8285ba` — image (peinture, miniature ou photo) · PD · [Emma_van_Waldeck-Pyrmont_(1882)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Emma_van_Waldeck-Pyrmont_%281882%29_%28cropped%29.jpg) · Q57664 · v178
 - [ ] **Emmanuel de Liechtenstein** (1700–1771 ; Liechtenstein · Prince, père de François-Joseph Ier) `a1c2fc8c` — image (peinture, miniature ou photo) · Public domain · [Reiterbildnis_des_Fürsten_Emanuel_von_Liechtenstein_(1700–1771).jpg](https://commons.wikimedia.org/wiki/File:Reiterbildnis_des_F%C3%BCrsten_Emanuel_von_Liechtenstein_%281700%E2%80%931771%29.jpg) · Q3052915 · v182
 - [ ] **Emmanuel-Philibert** (1528–1580 ; Maison de Savoie · Duc de Savoie (Tête de Fer)) `4b3784d2` — image (peinture, miniature ou photo) · PD · [Ritratto_di_Emanuele_Filiberto_di_Savoia.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Emanuele_Filiberto_di_Savoia.jpg) · Q76508 · v178
@@ -704,11 +717,12 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ernest-Auguste II Constantin de Saxe-Weimar-Eisenach** (1737–1758 ; Wettin (Saxe-Weimar) · Duc de Saxe-Weimar-Eisenach (1748-1758)) `1484517a` — image (peinture, miniature ou photo) · Public domain · [Ernst_August_II._(Sachsen-Weimar-Eisenach)@Schloss_Tiefurt.JPG](https://commons.wikimedia.org/wiki/File:Ernst_August_II._%28Sachsen-Weimar-Eisenach%29%40Schloss_Tiefurt.JPG) · Q64169 · v181
 - [ ] **Ernest-Henri de Saxe** (1896–1971 ; Wettin (Saxe) · Prince de Saxe) `a3d2591f` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Ernest_Henryk_Saski.jpg](https://commons.wikimedia.org/wiki/File:Ernest_Henryk_Saski.jpg) · Q73637 · v178
 - [ ] **Estelle de Suède** (2012–? ; Bernadotte · Princesse, duchesse d'Östergötland) `1cd3783a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Princess_Estelle,_Duchess_of_Östergötland_2023.jpg](https://commons.wikimedia.org/wiki/File:Princess_Estelle%2C_Duchess_of_%C3%96sterg%C3%B6tland_2023.jpg) · Q214025 · v178
+- [ ] **Estrid Svendsdatter** (990–1057 ; Jelling · Fille de Sven à la Barbe fourchue, mère de Sven II) `d99f255b` — image (peinture, miniature ou photo) · CC BY 3.0 · [Dronning_Margrethe-Estrid.JPG](https://commons.wikimedia.org/wiki/File:Dronning_Margrethe-Estrid.JPG) · wp:en · v185
 - [ ] **Étienne Báthory** (1533–1586 ; Báthory · Prince de Transylvanie, roi de Pologne (1576-1586)) `c532b5c7` — image (peinture, miniature ou photo) · PD · [Stefan_Batory._Стэфан_Баторы_(1576).jpg](https://commons.wikimedia.org/wiki/File:Stefan_Batory._%D0%A1%D1%82%D1%8D%D1%84%D0%B0%D0%BD_%D0%91%D0%B0%D1%82%D0%BE%D1%80%D1%8B_%281576%29.jpg) · Q54030 · v178
 - [ ] **Étienne Dabiša** (?–1395 ; Kotromanić · Roi de Bosnie (1391-1395)) `6498720a` — pièce/sceau · Public domain · [Seal_of_King_Dabiša.jpg](https://commons.wikimedia.org/wiki/File:Seal_of_King_Dabi%C5%A1a.jpg) · Q474769 · v181
 - [ ] **Étienne de Hongrie, duc de Slavonie** (1332–1354 ; Anjou-Hongrie (Capétiens d'Anjou) · Duc de Slavonie) `4fb5d53b` — pièce/sceau · Public domain · [Stephen_of_Anjou_seal_1351.jpg](https://commons.wikimedia.org/wiki/File:Stephen_of_Anjou_seal_1351.jpg) · Q896959 · v181
-- [ ] **Étienne II** (1101–1131 ; Árpád · Roi de Hongrie (1116-1131)) `ecc0199c` — image (peinture, miniature ou photo) · Public domain · [Stephen_II_(Chronica_Hungarorum).jpg](https://commons.wikimedia.org/wiki/File:Stephen_II_%28Chronica_Hungarorum%29.jpg) · Q82448 · v181
 - [ ] **Étienne II** (?–1091 ; Trpimirović · Dernier roi de la dynastie (1089-1091)) `ea8998c6` — image (peinture, miniature ou photo) · Public domain · [Kralj_Stjepan_II._Danica,_1940.jpg](https://commons.wikimedia.org/wiki/File:Kralj_Stjepan_II._Danica%2C_1940.jpg) · Q1060057 · v181
+- [ ] **Étienne II** (1101–1131 ; Árpád · Roi de Hongrie (1116-1131)) `ecc0199c` — image (peinture, miniature ou photo) · Public domain · [Stephen_II_(Chronica_Hungarorum).jpg](https://commons.wikimedia.org/wiki/File:Stephen_II_%28Chronica_Hungarorum%29.jpg) · Q82448 · v181
 - [ ] **Étienne III** (1147–1172 ; Árpád · Roi de Hongrie (1162-1172)) `f2af0350` — image (peinture, miniature ou photo) · Public domain · [Chronicon_Pictum_P121_III._István_koronázása.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P121_III._Istv%C3%A1n_koron%C3%A1z%C3%A1sa.JPG) · Q87051 · v181
 - [ ] **Étienne III le Grand** (?–1504 ; Mușat · Voïvode de Moldavie (1457-1504)) `3392d875` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Humorstefan.jpg](https://commons.wikimedia.org/wiki/File:Humorstefan.jpg) · Q218134 · v178
 - [ ] **Étienne IV** (1133–1165 ; Árpád · Roi de Hongrie (1163)) `0d2fd6cf` — image (peinture, miniature ou photo) · PD · [Stephen_IV_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Stephen_IV_of_Hungary.jpg) · Q86946 · v178
@@ -724,6 +738,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Farah Diba** (1938–? ; Pahlavi · Impératrice d'Iran, troisième épouse du shah) `370776ae` — image (peinture, miniature ou photo) · PD · [Shahbanu_of_Iran.jpg](https://commons.wikimedia.org/wiki/File:Shahbanu_of_Iran.jpg) · Q164111 · v178
 - [ ] **Farouk Ier** (1920–1965 ; Dynastie de Méhémet-Ali · Roi d'Égypte (1936-1952), déposé) `706b8da7` — image (peinture, miniature ou photo) · PD · [Farouk-King-.jpg](https://commons.wikimedia.org/wiki/File:Farouk-King-.jpg) · Q213001 · v178
 - [ ] **Fath Ali Shah** (1772–1834 ; Qajars · Shah (1797-1834)) `233f297d` — image (peinture, miniature ou photo) · PD · [Portrait_of_Fath_Ali_Shah_Standing.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Fath_Ali_Shah_Standing.jpg) · Q175299 · v178
+- [ ] **Fausta** (sans année ; Constantiniens · Épouse de Constantin Ier) `9e042b24` — image (peinture, miniature ou photo) · CC BY 3.0 · [P1070865_Louvre_tête_de_Fausta_Ma4881_rwk.JPG](https://commons.wikimedia.org/wiki/File:P1070865_Louvre_t%C3%AAte_de_Fausta_Ma4881_rwk.JPG) · wp:fr · v185
 - [ ] **Fawzia d'Égypte** (1921–2013 ; Pahlavi · Première épouse du shah, princesse d'Égypte) `155cbcc0` — image (peinture, miniature ou photo) · Public domain · [Princess_Fawzia_Fuad_of_Egypt_by_Armand.jpg](https://commons.wikimedia.org/wiki/File:Princess_Fawzia_Fuad_of_Egypt_by_Armand.jpg) · Q238539 · v181
 - [ ] **Fayçal ben Abdelaziz** (1906–1975 ; Al Saoud · Roi d'Arabie saoudite (1964-1975)) `8ba9ea6a` — image (peinture, miniature ou photo) · Public domain · [King_Faisal_bin_Abdulaziz.jpg](https://commons.wikimedia.org/wiki/File:King_Faisal_bin_Abdulaziz.jpg) · Q217167 · v183
 - [ ] **Fayçal Ier d'Irak** (1885–1933 ; Hachémites (Irak) · Roi de Syrie (1920) puis d'Irak (1921-1933)) `0bfd44a4` — image (peinture, miniature ou photo) · PD · [Faisal_I,_King_of_Syria_and_King_of_Iraq.jpg](https://commons.wikimedia.org/wiki/File:Faisal_I%2C_King_of_Syria_and_King_of_Iraq.jpg) · Q212486 · v178
@@ -752,6 +767,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Firuz Ier (Rukn al-Din)** (1211–1236 ; Sultanat de Delhi · Sultan de Delhi (1236)) `3a91264a` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Rukn_al-Din_Firoz_(3).jpg](https://commons.wikimedia.org/wiki/File:Rukn_al-Din_Firoz_%283%29.jpg) · Q2360374 · v181
 - [ ] **Firuz II (Jalal al-Din Khalji)** (1220–1296 ; Sultanat de Delhi · Sultan de Delhi (1290-1296), dynastie Khalji) `0d8e93c1` — image (peinture, miniature ou photo) · Public domain · [Imaginary_portrait_of_Sultan_Firuz_Khalji.jpg](https://commons.wikimedia.org/wiki/File:Imaginary_portrait_of_Sultan_Firuz_Khalji.jpg) · Q2691885 · v181
 - [ ] **Firuz III (Firuz Shah Tughluq)** (1309–1388 ; Sultanat de Delhi · Sultan de Delhi (1351-1388)) `f11c5885` — image (peinture, miniature ou photo) · Public domain · [Firoz_Shah_Taghlak.jpg](https://commons.wikimedia.org/wiki/File:Firoz_Shah_Taghlak.jpg) · Q455442 · v181
+- [ ] **Flavius Dalmatius** (sans année ; Constantiniens · Fils de Constance Chlore et de Théodora) `cea79c68` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [DELMATIUS_RIC_VII_142-2410628.jpg](https://commons.wikimedia.org/wiki/File:DELMATIUS_RIC_VII_142-2410628.jpg) · wp:fr · v185
 - [ ] **Florestan Ier de Monaco** (1785–1856 ; Grimaldi · Prince de Monaco (1841-1856)) `f7ed76ef` — image (peinture, miniature ou photo) · PD · [FlorestanI-1-.png](https://commons.wikimedia.org/wiki/File:FlorestanI-1-.png) · Q464971 · v178
 - [ ] **Florestine de Monaco (duchesse d'Urach)** (1833–1897 ; Grimaldi · Princesse de Monaco, duchesse d'Urach) `fcc01840` — image (peinture, miniature ou photo) · PD · [Florestine_Herzogin_von_Urach_Gräfin_von_Württemberg,_geborene_Prinzessin_von_Monaco.jpg](https://commons.wikimedia.org/wiki/File:Florestine_Herzogin_von_Urach_Gr%C3%A4fin_von_W%C3%BCrttemberg%2C_geborene_Prinzessin_von_Monaco.jpg) · Q222089 · v178
 - [ ] **Fouad Ier** (1868–1936 ; Dynastie de Méhémet-Ali · Sultan puis premier roi d'Égypte (1917-1936)) `f37d770a` — image (peinture, miniature ou photo) · PD · [Fuad_I_of_Egypt.jpg](https://commons.wikimedia.org/wiki/File:Fuad_I_of_Egypt.jpg) · Q311839 · v178
@@ -824,6 +840,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **García IV Ramírez le Restaurateur** (1112–1150 ; Maison Jiménez (Navarre) · Roi de Navarre (1134-1150)) `167db292` — image (peinture, miniature ou photo) · Public domain · [King_of_Navarre_GarciaIV.JPG](https://commons.wikimedia.org/wiki/File:King_of_Navarre_GarciaIV.JPG) · Q431172 · v182
 - [ ] **Gaston d'Orléans** (1608–1660 ; Bourbon · Duc d'Orléans, frère de Louis XIII) `52ed7330` — image (peinture, miniature ou photo) · Public domain · [Full_length_portrait_painting_of_Gaston_of_France,_Duke_of_Orléans_in_1634_by_Anthony_van_Dyck_(Musée_Condé).jpg](https://commons.wikimedia.org/wiki/File:Full_length_portrait_painting_of_Gaston_of_France%2C_Duke_of_Orl%C3%A9ans_in_1634_by_Anthony_van_Dyck_%28Mus%C3%A9e_Cond%C3%A9%29.jpg) · Q644635 · v181
 - [ ] **Gaston IV de Foix** (1422–1472 ; Foix (Navarre) · Comte de Foix, époux d'Éléonore) `fa89a476` — image (peinture, miniature ou photo) · Public domain · [Armorial_de_Gilles_Le_Bouvier_-_BNF_Fr._4985_f_119v_-_Gaston_IV_de_Foix-Bearn.jpg](https://commons.wikimedia.org/wiki/File:Armorial_de_Gilles_Le_Bouvier_-_BNF_Fr._4985_f_119v_-_Gaston_IV_de_Foix-Bearn.jpg) · Q372977 · v182
+- [ ] **Gaykhatu** (?–1295 ; Ilkhans · Ilkhan (1291-1295)) `89a77283` — image (peinture, miniature ou photo) · Public domain · [GeikhatuEnthroned_(cropped).png](https://commons.wikimedia.org/wiki/File:GeikhatuEnthroned_%28cropped%29.png) · wp:en · v185
 - [ ] **Gediminas** (1275–1341 ; Gediminides · Grand-duc de Lituanie) `afb72856` — image (peinture, miniature ou photo) · PD · [Gediminas_1581_(118503418).jpg](https://commons.wikimedia.org/wiki/File:Gediminas_1581_%28118503418%29.jpg) · Q244852 · v178
 - [ ] **Gegeen Khan (Yuan Yingzong)** (1303–1323 ; Gengiskhanides · Empereur Yuan (1320-1323)) `e9d2bdea` — image (peinture, miniature ou photo) · Public domain · [Gegeen_Khan.png](https://commons.wikimedia.org/wiki/File:Gegeen_Khan.png) · Q8549 · v182
 - [ ] **Gengis Khan (Temüjin)** (1162–1227 ; Gengiskhanides · Fondateur de l'Empire mongol) `4ee3faef` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumGenghisPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg) · Q720 · v179
@@ -861,6 +878,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Géza II** (1130–1162 ; Árpád · Roi de Hongrie (1141-1162)) `d7e03ffd` — image (peinture, miniature ou photo) · PD · [Géza_II.jpg](https://commons.wikimedia.org/wiki/File:G%C3%A9za_II.jpg) · Q86940 · v178
 - [ ] **Ghazan** (1271–1304 ; Ilkhans · Ilkhan (1295-1304)) `58cd0499` — image (peinture, miniature ou photo) · Public domain · [Ghazan_with_wife_at_his_court.jpg](https://commons.wikimedia.org/wiki/File:Ghazan_with_wife_at_his_court.jpg) · Q334496 · v181
 - [ ] **Ghazi d'Irak** (1912–1939 ; Hachémites (Irak) · Roi d'Irak (1933-1939)) `8ea9a09f` — image (peinture, miniature ou photo) · Public domain · [Ghazi3.jpg](https://commons.wikimedia.org/wiki/File:Ghazi3.jpg) · Q314784 · v181
+- [ ] **Ghiyath al-Din Muhammad** (?–1203 ; Ghurides · Souverain ghouride (1163-1203)) `bdeb705e` — image (peinture, miniature ou photo) · CC BY 2.0 · [Ghiyath_al-Din_Muhammad.jpg](https://commons.wikimedia.org/wiki/File:Ghiyath_al-Din_Muhammad.jpg) · wp:fr · v185
 - [ ] **Gia Long** (1762–1820 ; Dynastie des Nguyen · Empereur du Viêt Nam (1802-1820), fondateur des Nguyen) `4a2e4d6b` — image (peinture, miniature ou photo) · PD · [Emperor_Gia_Long.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Gia_Long.jpg) · Q210417 · v178
 - [ ] **Giovanni di Bicci de' Medici** (1360–1429 ; Médicis · Fondateur de la banque Médicis) `15974c82` — image (peinture, miniature ou photo) · PD · [Giovanni_di_Bicci_de'_Medici_Portrait_by_Agnolo_Bronzino.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_di_Bicci_de%27_Medici_Portrait_by_Agnolo_Bronzino.jpg) · Q333393 · v178
 - [ ] **Giovanni di Cosimo** (1421–1463 ; Médicis · Fils de Cosimo l'Ancien) `487ed0a7` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Giovanni_Medici_by_Mina_Fiesole_(casting_in_Pushkin_museum)_01_by_shakko.jpg](https://commons.wikimedia.org/wiki/File:Giovanni_Medici_by_Mina_Fiesole_%28casting_in_Pushkin_museum%29_01_by_shakko.jpg) · Q981561 · v183
@@ -903,6 +921,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Grace Kelly** (1929–1982 ; Kelly (États-Unis) · Princesse de Monaco, actrice) `8004c1e2` — image (peinture, miniature ou photo) · CC0 · [Gracia_van_Monaco_(1972).jpg](https://commons.wikimedia.org/wiki/File:Gracia_van_Monaco_%281972%29.jpg) · Q3925 · v178
 - [ ] **Grgur Branković** (?–1459 ; Branković · Fils aîné d'Đurađ, aveuglé par les Ottomans) `6f6c3e0a` — image (peinture, miniature ou photo) · Public domain · [Grgur_Branković,_Esphigmenou_charter_(1429).jpg](https://commons.wikimedia.org/wiki/File:Grgur_Brankovi%C4%87%2C_Esphigmenou_charter_%281429%29.jpg) · Q2745464 · v179
 - [ ] **Gruffudd ap Cynan** (1055–1137 ; Rois de Gwynedd · Roi de Gwynedd (1081-1137)) `33d7f0a4` — image (peinture, miniature ou photo) · PD · [Gruffydd_ap_Cynan.jpg](https://commons.wikimedia.org/wiki/File:Gruffydd_ap_Cynan.jpg) · Q687930 · v178
+- [ ] **Gruffudd ap Llywelyn** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1039-1063)) `25b0f1f8` — image (peinture, miniature ou photo) · Public domain · [GruffuddapLlywelyn_historieofcambria.png](https://commons.wikimedia.org/wiki/File:GruffuddapLlywelyn_historieofcambria.png) · wp:fr · v185
 - [ ] **Grzymisława de Loutsk** (1190–1258 ; Rurikides (Loutsk) · Haute-duchesse de Pologne) `fcf034b9` — image (peinture, miniature ou photo) · Public domain · [Grzymislawa1.jpg](https://commons.wikimedia.org/wiki/File:Grzymislawa1.jpg) · Q3331104 · v182
 - [ ] **Guangxu (Zaitian)** (1871–1908 ; Qing (Aisin Gioro) · Empereur (1875-1908)) `5ef532fa` — image (peinture, miniature ou photo) · PD · [The_Imperial_Portrait_of_Emperor_Guangxu2.jpg](https://commons.wikimedia.org/wiki/File:The_Imperial_Portrait_of_Emperor_Guangxu2.jpg) · Q299710 · v178
 - [ ] **Guillaume Bras-de-Fer** (1010–1046 ; Hauteville · Premier comte d'Apulie) `0c33dd90` — sculpture · CC BY-SA 3.0 · [Statue_cathédrale_Coutances_Guillaume_Bras-de-fer.JPG](https://commons.wikimedia.org/wiki/File:Statue_cath%C3%A9drale_Coutances_Guillaume_Bras-de-fer.JPG) · Q559539 · v179
@@ -967,6 +986,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Hamengkubuwono VI** (1821–1877 ; Sultans de Yogyakarta · Sultan de Yogyakarta (1855-1877)) `410873ac` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [COLLECTIE_TROPENMUSEUM_Sultan_Hamangkoe_Boewono_VI_van_Jogjakarta_(1855-1877)._TMnr_60002136.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Sultan_Hamangkoe_Boewono_VI_van_Jogjakarta_%281855-1877%29._TMnr_60002136.jpg) · Q2249484 · v178
 - [ ] **Hamengkubuwono VII** (1839–1921 ; Sultans de Yogyakarta · Sultan de Yogyakarta (1877-1921)) `c8f009e7` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [COLLECTIE_TROPENMUSEUM_Studioportret_van_Hamengku_Buwana_VII_Sultan_van_Jogjakarta_TMnr_60001455b.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Studioportret_van_Hamengku_Buwana_VII_Sultan_van_Jogjakarta_TMnr_60001455b.jpg) · Q2584101 · v178
 - [ ] **Hamengkubuwono VIII** (1880–1939 ; Sultans de Yogyakarta · Sultan de Yogyakarta (1921-1939)) `5acef504` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [COLLECTIE_TROPENMUSEUM_Studioportret_van_Hamengkoe_Boewono_VIII_Sultan_van_Jogjakarta_TMnr_10018700.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Studioportret_van_Hamengkoe_Boewono_VIII_Sultan_van_Jogjakarta_TMnr_10018700.jpg) · Q661401 · v178
+- [ ] **Hamengkubuwono X** (1946–? ; Sultans de Yogyakarta · Sultan de Yogyakarta (depuis 1989)) `2c9fee96` — image (peinture, miniature ou photo) · Public domain · [Hamengkubuwono_x.jpg](https://commons.wikimedia.org/wiki/File:Hamengkubuwono_x.jpg) · wp:fr · v185
 - [ ] **Han Jing (Liu Qi)** (-188–-141 ; Han (Liu) · Empereur de Chine (-157 à -141)) `bab1048d` — image (peinture, miniature ou photo) · PD · [Liu_Qi_(Emperor_Jing_of_Han).png](https://commons.wikimedia.org/wiki/File:Liu_Qi_%28Emperor_Jing_of_Han%29.png) · Q7224 · v178
 - [ ] **Han Ling (Liu Hong)** (156–189 ; Han (Liu) · Empereur de Chine (168 à 189)) `497d72c9` — image (peinture, miniature ou photo) · PD · [汉灵帝_(cropped).png](https://commons.wikimedia.org/wiki/File:%E6%B1%89%E7%81%B5%E5%B8%9D_%28cropped%29.png) · Q7299 · v178
 - [ ] **Han Ming (Liu Zhuang)** (28–75 ; Han (Liu) · Empereur de Chine (57 à 75)) `717bbc0b` — image (peinture, miniature ou photo) · PD · [Liu_Zhuang_(Emperor_Ming_of_Han).png](https://commons.wikimedia.org/wiki/File:Liu_Zhuang_%28Emperor_Ming_of_Han%29.png) · Q7271 · v178
@@ -978,6 +998,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Hans-Adam Ier de Liechtenstein** (1662–1712 ; Liechtenstein · Prince de Liechtenstein (1684-1712), acquiert Schellenberg et Vaduz) `2c368b8d` — image (peinture, miniature ou photo) · Public domain · [Johann_Adam_Andreas_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Johann_Adam_Andreas_v_Liechtenstein.jpg) · Q581481 · v182
 - [ ] **Hanzei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 18)) `d4fbac19` — image (peinture, miniature ou photo) · Public domain · [Emperor_Hanzei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Hanzei.jpg) · Q329769 · v183
 - [ ] **Harald de Danemark** (1876–1949 ; Glücksbourg · Prince de Danemark) `7774af7a` — image (peinture, miniature ou photo) · Public domain · [Prince_Harald_of_Denmark.jpg](https://commons.wikimedia.org/wiki/File:Prince_Harald_of_Denmark.jpg) · Q1799886 · v181
+- [ ] **Harald Ier à la Belle Chevelure** (850–932 ; Norvège · Premier roi de Norvège) `9744febc` — image (peinture, miniature ou photo) · Public domain · [Flateyjarbok_Haraldr_Halfdan.jpg](https://commons.wikimedia.org/wiki/File:Flateyjarbok_Haraldr_Halfdan.jpg) · wp:fr · v185
 - [ ] **Harald III Hardrada** (1015–1066 ; Norvège · Roi de Norvège) `2fec23e3` — image (peinture, miniature ou photo) · Public domain · [Harald_III_of_Norway.jpg](https://commons.wikimedia.org/wiki/File:Harald_III_of_Norway.jpg) · Q203647 · v181
 - [ ] **Harald III Hen** (1041–1080 ; Estridsen · Roi de Danemark) `b762c0ba` — image (peinture, miniature ou photo) · PD · [Harald_3._Hen.jpg](https://commons.wikimedia.org/wiki/File:Harald_3._Hen.jpg) · Q225212 · v178
 - [ ] **Harald IV Gille** (1102–1136 ; Norvège · Roi de Norvège) `3ce2d4c3` — image (peinture, miniature ou photo) · PD · [Magnussonnenes_saga_9_-_G._Munthe.jpg](https://commons.wikimedia.org/wiki/File:Magnussonnenes_saga_9_-_G._Munthe.jpg) · Q260543 · v178
@@ -1057,6 +1078,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Houlagou** (1217–1265 ; Ilkhans · Premier ilkhan (1256-1265)) `2dfe81d7` — image (peinture, miniature ou photo) · PD · [Ğāmi‛_al-tavārīḫ._Rašīd_al-Dīn_Fazl-ullāh_Hamadānī_-_btv1b8427170s_(360_of_597)_-_Hulegu_Khan_detail.jpg](https://commons.wikimedia.org/wiki/File:%C4%9E%C4%81mi%E2%80%9B_al-tav%C4%81r%C4%AB%E1%B8%AB._Ra%C5%A1%C4%ABd_al-D%C4%ABn_Fazl-ull%C4%81h_Hamad%C4%81n%C4%AB_-_btv1b8427170s_%28360_of_597%29_-_Hulegu_Khan_detail.jpg) · Q177320 · v178
 - [ ] **Houlagou** (1217–1265 ; Gengiskhanides · Fondateur de l'Ilkhanat) `b001eb0f` — image (peinture, miniature ou photo) · PD · [Ğāmi‛_al-tavārīḫ._Rašīd_al-Dīn_Fazl-ullāh_Hamadānī_-_btv1b8427170s_(360_of_597)_-_Hulegu_Khan_detail.jpg](https://commons.wikimedia.org/wiki/File:%C4%9E%C4%81mi%E2%80%9B_al-tav%C4%81r%C4%AB%E1%B8%AB._Ra%C5%A1%C4%ABd_al-D%C4%ABn_Fazl-ull%C4%81h_Hamad%C4%81n%C4%AB_-_btv1b8427170s_%28360_of_597%29_-_Hulegu_Khan_detail.jpg) · Q177320 · v178
 - [ ] **Hsinbyushin** (1736–1776 ; Konbaung · Roi de Birmanie (1763-1776)) `5157210f` — image (peinture, miniature ou photo) · Public domain · [Aung_Pinle_Hsinbyushin.jpg](https://commons.wikimedia.org/wiki/File:Aung_Pinle_Hsinbyushin.jpg) · Q1395046 · v179
+- [ ] **Huai de Jin (Sima Chi)** (284–313 ; Sima (Jin) · Empereur de Chine (307 à 311), empoisonné en captivité) `8eed68a4` — image (peinture, miniature ou photo) · Public domain · [Harvard_drs_49802792_繡像三國演義續編_v.1_(晉懷帝).jpg](https://commons.wikimedia.org/wiki/File:Harvard_drs_49802792_%E7%B9%A1%E5%83%8F%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9%E7%BA%8C%E7%B7%A8_v.1_%28%E6%99%89%E6%87%B7%E5%B8%9D%29.jpg) · wp:fr · v185
 - [ ] **Huáscar** (?–1533 ; Sapa Inca · Sapa Inca (1527-1532)) `6f0f7abf` — image (peinture, miniature ou photo) · Public domain · [Brooklyn_Museum_-_Huascar,_Thirteenth_Inca,_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Huascar%2C_Thirteenth_Inca%2C_1_of_14_Portraits_of_Inca_Kings_-_overall.jpg) · Q213749 · v181
 - [ ] **Huayna Cápac** (?–1527 ; Sapa Inca · Sapa Inca (1493-1527)) `72adf4c4` — image (peinture, miniature ou photo) · PD · [Brooklyn_Museum_-_Huayna_Capac,_Twelfth_Inca.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Huayna_Capac%2C_Twelfth_Inca.jpg) · Q311433 · v178
 - [ ] **Hugues Ier de Chypre** (1194–1218 ; Lusignan · Roi de Chypre (1205-1218)) `addc4169` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [GoldBezantHughIOfCyprus1205-1218.jpg](https://commons.wikimedia.org/wiki/File:GoldBezantHughIOfCyprus1205-1218.jpg) · Q552405 · v182
@@ -1081,6 +1103,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ibrahim de Ghazni** (sans année ; Ghaznévides · Sultan ghaznévide (1059-1099)) `71ca6eb5` — pièce/sceau · CC BY-SA 3.0 · [IbrahimGhaznavidCoin.jpg](https://commons.wikimedia.org/wiki/File:IbrahimGhaznavidCoin.jpg) · Q141055 · v183
 - [ ] **Ibrahim Ier** (1615–1648 ; Ottomans · Sultan) `be64783e` — image (peinture, miniature ou photo) · PD · [Ibrahim_I.jpg](https://commons.wikimedia.org/wiki/File:Ibrahim_I.jpg) · Q168776 · v178
 - [ ] **Ibrahim Ismail de Johor** (1958–? ; Sultans de Johor · Sultan de Johor (depuis 2010)) `aa654db8` — image (peinture, miniature ou photo) · CC BY 4.0 · [King_Ibrahim_of_Malaysia_August_2025.jpg](https://commons.wikimedia.org/wiki/File:King_Ibrahim_of_Malaysia_August_2025.jpg) · Q2657043 · v178
+- [ ] **Ibrahim Mbombo Njoya** (sans année ; Bamoun · Mfon des Bamoun (1992-2021)) `de081e73` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [KdfsultanNjoya.JPG](https://commons.wikimedia.org/wiki/File:KdfsultanNjoya.JPG) · wp:fr · v185
+- [ ] **Ibrahim Njoya** (1860–1933 ; Bamoun · Mfon des Bamoun (1889-1931/33)) `6d9c1612` — image (peinture, miniature ou photo) · Public domain · [Njoya_of_Bamun.jpg](https://commons.wikimedia.org/wiki/File:Njoya_of_Bamun.jpg) · wp:en · v185
 - [ ] **Ibrahim Pacha** (1789–1848 ; Dynastie de Méhémet-Ali · Wali d'Égypte (1848), conquérant de la Syrie) `f28e5ef2` — image (peinture, miniature ou photo) · PD · [Portrait_d'Ibrahim_Pacha_2.JPG](https://commons.wikimedia.org/wiki/File:Portrait_d%27Ibrahim_Pacha_2.JPG) · Q311789 · v178
 - [ ] **Ichijō** (980–1011 ; Famille impériale du Japon · Empereur du Japon (n° 66)) `3c7e8993` — image (peinture, miniature ou photo) · PD · [Tennō_Ichijō.jpg](https://commons.wikimedia.org/wiki/File:Tenn%C5%8D_Ichij%C5%8D.jpg) · Q449540 · v178
 - [ ] **Idris Ier de Libye** (1890–1983 ; Senoussi · Roi de Libye (1951-1969)) `039f860f` — image (peinture, miniature ou photo) · CC0 · [Koning_van_Lybie_Mohammed_Sayed_el_Idriss,_Bestanddeelnr_905-4130.jpg](https://commons.wikimedia.org/wiki/File:Koning_van_Lybie_Mohammed_Sayed_el_Idriss%2C_Bestanddeelnr_905-4130.jpg) · Q116430 · v182
@@ -1158,6 +1182,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jean Ier Albert** (1459–1501 ; Jagellon · Roi de Pologne) `410bd4ed` — image (peinture, miniature ou photo) · PD · [Johann_Albrecht_von_Polen.jpg](https://commons.wikimedia.org/wiki/File:Johann_Albrecht_von_Polen.jpg) · Q53451 · v178
 - [ ] **Jean Ier de Deux-Ponts** (1550–1604 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `8bbb9afd` — image (peinture, miniature ou photo) · Public domain · [Julius_Zimmermann_-_Johann_I._(geb._1550,_reg._1569-1604),_Pfalzgraf_bei_Rhein,_Herzog_von_Zweibrücken_-_4489_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Julius_Zimmermann_-_Johann_I._%28geb._1550%2C_reg._1569-1604%29%2C_Pfalzgraf_bei_Rhein%2C_Herzog_von_Zweibr%C3%BCcken_-_4489_-_Bavarian_State_Painting_Collections.jpg) · Q657636 · v181
 - [ ] **Jean Ier de Palatinat-Simmern** (1459–1509 ; Wittelsbach (Simmern) · Comte palatin de Simmern) `c0c08e96` — image (peinture, miniature ou photo) · Public domain · [Fragment_of_an_altarpiece,_thought_to_depict_Johan_I,_count_palatine_of_Simmern.jpg](https://commons.wikimedia.org/wiki/File:Fragment_of_an_altarpiece%2C_thought_to_depict_Johan_I%2C_count_palatine_of_Simmern.jpg) · Q67199 · v181
+- [ ] **Jean Ier Tzimiskès** (925–976 ; Macédonienne · Empereur byzantin) `96ffef2c` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Histamenon_nomisma-John_I-sb1776.jpg](https://commons.wikimedia.org/wiki/File:Histamenon_nomisma-John_I-sb1776.jpg) · wp:fr · v185
 - [ ] **Jean II Casimir** (1609–1672 ; Vasa · Roi de Pologne (1648-1668)) `bfe49031` — image (peinture, miniature ou photo) · PD · [Schultz_John_II_Casimir_Vasa.jpg](https://commons.wikimedia.org/wiki/File:Schultz_John_II_Casimir_Vasa.jpg) · Q53452 · v178
 - [ ] **Jean II Comnène** (1087–1143 ; Comnène · Empereur byzantin) `6f0e73ad` — image (peinture, miniature ou photo) · Public domain · [Jean_II_Comnene.jpg](https://commons.wikimedia.org/wiki/File:Jean_II_Comnene.jpg) · Q41628 · v181
 - [ ] **Jean II de Chypre** (1418–1458 ; Lusignan · Roi de Chypre (1432-1458)) `70663dcd` — image (peinture, miniature ou photo) · CC0 · [Portret_van_Janus_II_van_Cyprus_Iohannes_Del_Gratia_Cipri_etc_Rex_(titel_op_object),_RP-P-OB-5821.jpg](https://commons.wikimedia.org/wiki/File:Portret_van_Janus_II_van_Cyprus_Iohannes_Del_Gratia_Cipri_etc_Rex_%28titel_op_object%29%2C_RP-P-OB-5821.jpg) · Q878962 · v178
@@ -1225,6 +1250,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Jovan Branković** (?–1502 ; Branković · Despote titulaire de Serbie (1493-1502)) `84cdfb2f` — image (peinture, miniature ou photo) · PD · [Jovan_Branković,_by_Andreja_Raičević.jpg](https://commons.wikimedia.org/wiki/File:Jovan_Brankovi%C4%87%2C_by_Andreja_Rai%C4%8Devi%C4%87.jpg) · Q1959796 · v178
 - [ ] **Judith de Bohême** (1056–1086 ; Přemyslides · Duchesse de Pologne) `6ed2ddce` — image (peinture, miniature ou photo) · Public domain · [Michał_Stachowicz_-_Judith_of_Bohemia.jpg](https://commons.wikimedia.org/wiki/File:Micha%C5%82_Stachowicz_-_Judith_of_Bohemia.jpg) · Q2418631 · v181
 - [ ] **Judith de Schweinfurt** (1003–1058 ; Schweinfurt (Bavière) · Duchesse de Bohême) `7a23b3e1` — image (peinture, miniature ou photo) · PD · [Jitka_od_Břetislava.jpg](https://commons.wikimedia.org/wiki/File:Jitka_od_B%C5%99etislava.jpg) · Q61978 · v178
+- [ ] **Julia Domna** (sans année ; Sévères · Épouse de Septime Sévère) `b72b1a81` — image (peinture, miniature ou photo) · Public domain · [P1110655_Römisch-Germanisches_museum_Köln_Julia_Domna_rwk.JPG](https://commons.wikimedia.org/wiki/File:P1110655_R%C3%B6misch-Germanisches_museum_K%C3%B6ln_Julia_Domna_rwk.JPG) · wp:fr · v185
 - [ ] **Julia Flavia** (sans année ; Flaviens · Fille de Titus (peut-être)) `1780f750` — sculpture · CC0 · [Portrait_Head_of_Julia_Titi,_front_-_Getty_Museum_(58.AA.1).jpg](https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Julia_Titi%2C_front_-_Getty_Museum_%2858.AA.1%29.jpg) · Q239314 · v183
 - [ ] **Júlia Hunyady de Kéthely** (1831–1919 ; Hunyady (Hongrie) · Princesse de Serbie) `76a6f8d2` — image (peinture, miniature ou photo) · PD · [Hunyady_Júlia_szerb_fejedelemné.jpg](https://commons.wikimedia.org/wiki/File:Hunyady_J%C3%BAlia_szerb_fejedelemn%C3%A9.jpg) · Q2330944 · v178
 - [ ] **Julia Maesa** (sans année ; Sévères · Sœur de Julia Domna) `ebe11dea` — image (peinture, miniature ou photo) · CC BY 3.0 · [Woman_from_Severan_dinasty_(casting_in_Pushkin_museum)_01_by_shakko.jpg](https://commons.wikimedia.org/wiki/File:Woman_from_Severan_dinasty_%28casting_in_Pushkin_museum%29_01_by_shakko.jpg) · Q231258 · v183
@@ -1286,6 +1312,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Kubilaï Khan (Yuan Shizu)** (1215–1294 ; Gengiskhanides · Grand khan, fondateur de la dynastie Yuan (1271-1294)) `7ca95b8a` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumKhubilaiPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg) · Q7523 · v179
 - [ ] **Külüg Khan (Yuan Wuzong)** (1281–1311 ; Gengiskhanides · Empereur Yuan (1307-1311)) `b0713b53` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumQaishanKulugPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumQaishanKulugPortrait.jpg) · Q8532 · v179
 - [ ] **Kusala (Yuan Mingzong)** (1300–1329 ; Gengiskhanides · Empereur Yuan (1329)) `83beb51f` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Khutughtu_Khan_Kusala.jpg](https://commons.wikimedia.org/wiki/File:Khutughtu_Khan_Kusala.jpg) · Q8659 · v183
+- [ ] **Ladislas Ier (saint Ladislas)** (1040–1095 ; Árpád · Roi de Hongrie (1077-1095)) `98734619` — image (peinture, miniature ou photo) · CC BY-SA 2.5 · [Nte-kir-sztlaszlo.jpg](https://commons.wikimedia.org/wiki/File:Nte-kir-sztlaszlo.jpg) · wp:fr · v185
 - [ ] **Ladislas Ier de Naples** (1377–1414 ; Anjou-Naples · Roi de Naples (1386-1414)) `4263c204` — image (peinture, miniature ou photo) · PD · [Ladislao_d'Angiò_re_di_Napoli.jpg](https://commons.wikimedia.org/wiki/File:Ladislao_d%27Angi%C3%B2_re_di_Napoli.jpg) · Q317593 · v178
 - [ ] **Ladislas II** (1131–1163 ; Árpád · Roi de Hongrie (1162-1163)) `03b0b8c9` — image (peinture, miniature ou photo) · PD · [Chronicon_Pictum_P121_A_korona_elrablása.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P121_A_korona_elrabl%C3%A1sa.JPG) · Q87044 · v178
 - [ ] **Ladislas II l'Exilé** (1105–1159 ; Piast · Haut-duc de Pologne (1138-1146)) `522c29e7` — image (peinture, miniature ou photo) · Public domain · [Wladyslaw_II_Wygnaniec_(275008).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_II_Wygnaniec_%28275008%29.jpg) · Q54051 · v181
@@ -1331,8 +1358,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Louis de Bourbon-Siciles, comte de Trani** (1838–1886 ; Bourbon-Siciles · Comte de Trani) `210bfcdf` — image (peinture, miniature ou photo) · Public domain · [Prince_Louis_of_the_Two_Sicilies,_Count_of_Trani_circa_1870_(anonymous_photographer).jpg](https://commons.wikimedia.org/wiki/File:Prince_Louis_of_the_Two_Sicilies%2C_Count_of_Trani_circa_1870_%28anonymous_photographer%29.jpg) · Q1477174 · v181
 - [ ] **Louis de Savoie (roi consort de Chypre)** (1436–1482 ; Savoie · Comte de Genève, roi consort de Chypre) `5a3f6300` — image (peinture, miniature ou photo) · PD · [Louisdesavoyeroidechypre.jpg](https://commons.wikimedia.org/wiki/File:Louisdesavoyeroidechypre.jpg) · Q672446 · v178
 - [ ] **Louis de Tarente** (1320–1362 ; Anjou-Naples · Prince de Tarente, roi de Naples par mariage (1352-1362)) `878dfa74` — image (peinture, miniature ou photo) · PD · [Louis_of_Taranto.jpg](https://commons.wikimedia.org/wiki/File:Louis_of_Taranto.jpg) · Q738040 · v178
-- [ ] **Louis Ier** (1786–1868 ; Wittelsbach · Roi de Bavière) `e62118c0` — image (peinture, miniature ou photo) · PD · [Ludwig_I_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_I_of_Bavaria.jpg) · Q44361 · v178
 - [ ] **Louis Ier** (1838–1889 ; Maison de Bragance · Roi du Portugal (1861-1889)) `cfcd2a61` — image (peinture, miniature ou photo) · Public domain · [Louis_I,_Koning_van_Portugal_(1838_-_1889)_(1).jpg](https://commons.wikimedia.org/wiki/File:Louis_I%2C_Koning_van_Portugal_%281838_-_1889%29_%281%29.jpg) · Q156175 · v183
+- [ ] **Louis Ier** (1786–1868 ; Wittelsbach · Roi de Bavière) `e62118c0` — image (peinture, miniature ou photo) · PD · [Ludwig_I_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_I_of_Bavaria.jpg) · Q44361 · v178
 - [ ] **Louis Ier d'Anjou** (1339–1384 ; Anjou-Naples · Duc d'Anjou, héritier désigné de Jeanne Ire) `3b7347e4` — image (peinture, miniature ou photo) · PD · [Louis-I-Anjou.jpg](https://commons.wikimedia.org/wiki/File:Louis-I-Anjou.jpg) · Q348961 · v178
 - [ ] **Louis Ier d'Étrurie** (1773–1803 ; Bourbon-Parme · Roi d'Étrurie) `b933c7de` — image (peinture, miniature ou photo) · PD · [Luis_de_Etruria.jpg](https://commons.wikimedia.org/wiki/File:Luis_de_Etruria.jpg) · Q444290 · v178
 - [ ] **Louis Ier de Monaco** (1642–1701 ; Grimaldi · Prince de Monaco (1662-1701)) `2c9ab53e` — image (peinture, miniature ou photo) · PD · [Portrait_Louis_I,_Prince_of_Monaco_by_an_unknown_artist.jpg](https://commons.wikimedia.org/wiki/File:Portrait_Louis_I%2C_Prince_of_Monaco_by_an_unknown_artist.jpg) · Q878282 · v178
@@ -1361,6 +1388,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Louis, duc de Bretagne** (1707–1712 ; Bourbon · Dauphin, frère aîné de Louis XV) `40b45146` — image (peinture, miniature ou photo) · Public domain · [Nicolas_de_Largillière_-_Portrait_of_a_Young_Nobleman_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_of_a_Young_Nobleman_-_Google_Art_Project.jpg) · Q2072550 · v181
 - [ ] **Louis, duc de Nemours** (1814–1896 ; Orléans · Fils de Louis-Philippe) `183314e0` — image (peinture, miniature ou photo) · Public domain · [Louis_d'Orléans,_pai_do_Conde_D'Eu,_16º._Duque_de_Nemours.jpg](https://commons.wikimedia.org/wiki/File:Louis_d%27Orl%C3%A9ans%2C_pai_do_Conde_D%27Eu%2C_16%C2%BA._Duque_de_Nemours.jpg) · Q454297 · v181
 - [ ] **Louise d'Artois** (1819–1864 ; Bourbon (France) · Duchesse de Parme) `c732d411` — image (peinture, miniature ou photo) · Public domain · [Louise-Marie-Thérèse_de_Bourbon,_Princesse_de_France)_-_Luigi_Rossi_dis_dal_vero_;_Léon-Noël_litog_LCCN2006676677.jpg](https://commons.wikimedia.org/wiki/File:Louise-Marie-Th%C3%A9r%C3%A8se_de_Bourbon%2C_Princesse_de_France%29_-_Luigi_Rossi_dis_dal_vero_%3B_L%C3%A9on-No%C3%ABl_litog_LCCN2006676677.jpg) · Q236566 · v181
+- [ ] **Louise d'Aumont (duchesse de Mazarin)** (sans année ; d'Aumont · Princesse de Monaco, duchesse d'Aumont et de Mazarin) `ebd0612b` — image (peinture, miniature ou photo) · Public domain · [Princess_Louise_of_Monaco,_wife_of_Honoré_IV_of_Monaco_by_an_unknown_artist.jpg](https://commons.wikimedia.org/wiki/File:Princess_Louise_of_Monaco%2C_wife_of_Honor%C3%A9_IV_of_Monaco_by_an_unknown_artist.jpg) · wp:fr · v185
 - [ ] **Louise d'Orange-Nassau (1770-1819)** (1770–1819 ; Orange-Nassau · Princesse héritière de Brunswick-Wolfenbüttel) `0f7c69b3` — image (peinture, miniature ou photo) · Public domain · [Princesslouiseorange_ofnetherlands.jpg](https://commons.wikimedia.org/wiki/File:Princesslouiseorange_ofnetherlands.jpg) · Q2423476 · v182
 - [ ] **Louise de Bavière (duchesse en Bavière)** (1808–1892 ; Wittelsbach · Duchesse en Bavière, mère de Sissi) `58271324` — image (peinture, miniature ou photo) · Public domain · [Joseph_Karl_Stieler_(attribuito)_-_Portrait_of_Ludovica_Princess_of_Bavaria,_Duchess_in_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler_%28attribuito%29_-_Portrait_of_Ludovica_Princess_of_Bavaria%2C_Duchess_in_Bavaria.jpg) · Q57531 · v181
 - [ ] **Louise de Belgique** (1858–1924 ; Saxe-Cobourg (Belgique) · Princesse de Saxe-Cobourg et Gotha) `c7ba4ff3` — image (peinture, miniature ou photo) · PD · [Louise_of_Belgium,_Princess_of_Coburg.jpg](https://commons.wikimedia.org/wiki/File:Louise_of_Belgium%2C_Princess_of_Coburg.jpg) · Q237318 · v178
@@ -1403,6 +1431,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Madeleine de La Tour d'Auvergne** (1500–1519 ; La Tour d'Auvergne · Duchesse d'Urbin, mère de Catherine) `ee400799` — image (peinture, miniature ou photo) · Public domain · [Ritratto_di_gentildonna_(Madeleine_de_la_Tour_d'Auvergne_?)_-_Uffizi.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_gentildonna_%28Madeleine_de_la_Tour_d%27Auvergne_%3F%29_-_Uffizi.jpg) · Q272509 · v182
 - [ ] **Madeleine de Suède** (1982–? ; Bernadotte · Princesse de Suède, duchesse d'Hälsingland) `8705da32` — image (peinture, miniature ou photo) · CC BY 2.0 · [Princess_Madeleine_of_Sweden_20_2013.jpg](https://commons.wikimedia.org/wiki/File:Princess_Madeleine_of_Sweden_20_2013.jpg) · Q212035 · v178
 - [ ] **Madeleine Karlsdotter** (1445–1495 ; Bonde · Enfant de Charles VIII) `51f11348` — image (peinture, miniature ou photo) · Public domain · [Magdalene_of_Sweden_c_1495_(color).jpg](https://commons.wikimedia.org/wiki/File:Magdalene_of_Sweden_c_1495_%28color%29.jpg) · Q4813065 · v181
+- [ ] **Madeleine-Augusta d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Gotha-Altenbourg) `93b3bb1c` — image (peinture, miniature ou photo) · Public domain · [Magdalena_Augusta_von_Anhalt-Zerbst.jpg](https://commons.wikimedia.org/wiki/File:Magdalena_Augusta_von_Anhalt-Zerbst.jpg) · wp:fr · v185
 - [ ] **Madeleine-Sibylle de Saxe-Weissenfels** (?–1681 ; Wettin (Saxe-Weissenfels) · Duchesse de Saxe-Gotha-Altenbourg) `84150245` — image (peinture, miniature ou photo) · PD · [Magdalena_Sibylle_of_Saxe-Weissenfels.jpg](https://commons.wikimedia.org/wiki/File:Magdalena_Sibylle_of_Saxe-Weissenfels.jpg) · Q67187 · v178
 - [ ] **Maelgwn Gwynedd** (?–547 ; Rois de Gwynedd · Roi de Gwynedd (vers 520-547)) `0cf606aa` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [History_of_the_Kings_(f.96.v)_Maelgwn_Gwynedd_Detail.jpg](https://commons.wikimedia.org/wiki/File:History_of_the_Kings_%28f.96.v%29_Maelgwn_Gwynedd_Detail.jpg) · Q886399 · v178
 - [ ] **Mafalda de Savoie** (1902–1944 ; Maison de Savoie · Princesse de Hesse) `9ae0cb4d` — image (peinture, miniature ou photo) · PD · [Princess_Mafalda_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Princess_Mafalda_of_Savoy.jpg) · Q235832 · v178
@@ -1441,8 +1470,9 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marguerite Aldobrandini** (1588–1646 ; Aldobrandini · Duchesse de Parme) `a7de4963` — image (peinture, miniature ou photo) · PD · [Margarita_Aldobrandini,_Duchess_of_Parma_by_Bartolome_Gonzalez,_held_in_the_Hermitage_collection.jpg](https://commons.wikimedia.org/wiki/File:Margarita_Aldobrandini%2C_Duchess_of_Parma_by_Bartolome_Gonzalez%2C_held_in_the_Hermitage_collection.jpg) · Q1100436 · v178
 - [ ] **Marguerite d'Angleterre** (1240–1275 ; Plantagenêts · Reine d'Écosse, épouse d'Alexandre III) `69c7a9b9` — image (peinture, miniature ou photo) · PD · [Marketa_engl.jpg](https://commons.wikimedia.org/wiki/File:Marketa_engl.jpg) · Q242317 · v178
 - [ ] **Marguerite d'Angoulême (reine de Navarre)** (1492–1549 ; Valois · Reine de Navarre, sœur de François Ier, écrivaine) `414d38be` — image (peinture, miniature ou photo) · PD · [Jean_Clouet_(Attributed)_-_Portrait_of_Marguerite_of_Navarre_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Jean_Clouet_%28Attributed%29_-_Portrait_of_Marguerite_of_Navarre_-_Google_Art_Project.jpg) · Q190058 · v178
-- [ ] **Marguerite d'Anjou** (1430–1482 ; Anjou · Reine d'Angleterre, épouse de Henri VI) `6fb37332` — image (peinture, miniature ou photo) · PD · [Margaret_of_Anjou.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Anjou.jpg) · Q231145 · v178
 - [ ] **Marguerite d'Anjou** (1273–1299 ; Maison capétienne d'Anjou-Sicile · Comtesse d'Anjou et du Maine) `e268c95a` — image (peinture, miniature ou photo) · Public domain · [Marie_karel2_(cropped,_five_daughters).jpg](https://commons.wikimedia.org/wiki/File:Marie_karel2_%28cropped%2C_five_daughters%29.jpg) · Q241350 · v181
+- [ ] **Marguerite d'Anjou** (1430–1482 ; Anjou · Reine d'Angleterre, épouse de Henri VI) `6fb37332` — image (peinture, miniature ou photo) · PD · [Margaret_of_Anjou.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Anjou.jpg) · Q231145 · v178
+- [ ] **Marguerite d'Autriche (duchesse de Bavière-Landshut)** (sans année ; Habsbourg · Duchesse de Bavière-Landshut) `770d3a38` — image (peinture, miniature ou photo) · Public domain · [Margaret_of_Austria_(1480-1530)_by_Lucas_Cranach_(I).jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Austria_%281480-1530%29_by_Lucas_Cranach_%28I%29.jpg) · wp:fr · v185
 - [ ] **Marguerite d'Autriche (fille naturelle de Charles Quint)** (1522–1586 ; Habsbourg · Duchesse de Florence puis de Parme) `60980970` — image (peinture, miniature ou photo) · PD · [MargarethevonParma01.jpg](https://commons.wikimedia.org/wiki/File:MargarethevonParma01.jpg) · Q307815 · v178
 - [ ] **Marguerite d'York** (1446–1503 ; Angleterre · Duchesse de Bourgogne) `604e3419` — image (peinture, miniature ou photo) · PD · [Margaret_of_York.jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_York.jpg) · Q465991 · v178
 - [ ] **Marguerite de Babenberg** (1204–1266 ; Babenberg · Reine des Romains, reine de Bohême) `4df9fbcd` — image (peinture, miniature ou photo) · Public domain · [Margarete_von_Babenberg.JPG](https://commons.wikimedia.org/wiki/File:Margarete_von_Babenberg.JPG) · Q253778 · v182
@@ -1467,6 +1497,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marguerite de Thuringe ( Maison de Wettin)** (1449–1501 ; Maison de Wettin · Électrice de Brandebourg) `5c5c47f8` — image (peinture, miniature ou photo) · PD · [Johann_Cicero.jpg](https://commons.wikimedia.org/wiki/File:Johann_Cicero.jpg) · Q454810 · v178
 - [ ] **Marguerite de Valois (reine Margot)** (1553–1615 ; Valois · Reine de France et de Navarre) `be1a1768` — image (peinture, miniature ou photo) · PD · [Marguerite_de_Valois_vers_1574.jpg](https://commons.wikimedia.org/wiki/File:Marguerite_de_Valois_vers_1574.jpg) · Q220845 · v178
 - [ ] **Marguerite II de Danemark** (1940–? ; Glücksbourg · Reine de Danemark) `dc760515` — image (peinture, miniature ou photo) · CC BY 2.5 · [Drottning_Margrethe_av_Danmark_crop.jpg](https://commons.wikimedia.org/wiki/File:Drottning_Margrethe_av_Danmark_crop.jpg) · Q102139 · v178
+- [ ] **Marguerite III de Flandre** (sans année ; Valois-Bourgogne · Épouse de Philippe le Hardi (m. 1369)) `5fd64f13` — image (peinture, miniature ou photo) · Public domain · [Flemish_School_-_Lille_-_Margaret_of_Dampierre.jpg](https://commons.wikimedia.org/wiki/File:Flemish_School_-_Lille_-_Margaret_of_Dampierre.jpg) · wp:fr · v185
 - [ ] **Marguerite Ire de Danemark** (1353–1412 ; Estridsen · Reine de Danemark, de Norvège et de Suède) `ef4df279` — sculpture · Public domain · [Margaret_of_Denmark,_Norway_&_Sweden_(1389)_effigy_2010_(2).jpg](https://commons.wikimedia.org/wiki/File:Margaret_of_Denmark%2C_Norway_%26_Sweden_%281389%29_effigy_2010_%282%29.jpg) · Q202266 · v179
 - [ ] **Marguerite Leijonhufvud** (1514–1551 ; Leijonhufvud · Reine de Suède) `b87cf92a` — image (peinture, miniature ou photo) · Public domain · [Margareta_Leijonhufvud.jpg](https://commons.wikimedia.org/wiki/File:Margareta_Leijonhufvud.jpg) · Q239443 · v182
 - [ ] **Marguerite-Louise d'Orléans** (1645–1721 ; Orléans · Grande-duchesse de Toscane) `895a4460` — image (peinture, miniature ou photo) · PD · [Justus_Sustermans_-_Marguerite_Louise_d'Orléans_-_Museo_de'Medici.jpg](https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Marguerite_Louise_d%27Orl%C3%A9ans_-_Museo_de%27Medici.jpg) · Q268349 · v178
@@ -1483,6 +1514,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Marie d'Édimbourg (reine de Roumanie)** (1875–1938 ; Saxe-Cobourg et Gotha / Windsor · Reine de Roumanie) `6b1c17b8` — image (peinture, miniature ou photo) · PD · [Queen_Mary_of_Romania_2.jpg](https://commons.wikimedia.org/wiki/File:Queen_Mary_of_Romania_2.jpg) · Q57666 · v178
 - [ ] **Marie d'Orléans** (1813–1839 ; Orléans · Fille de Louis-Philippe) `e3f22240` — image (peinture, miniature ou photo) · PD · [Ary_Scheffer_-_Marie,_prinses_van_Orléans_-_DM-999-773_-_Dordrechts_Museum.jpg](https://commons.wikimedia.org/wiki/File:Ary_Scheffer_-_Marie%2C_prinses_van_Orl%C3%A9ans_-_DM-999-773_-_Dordrechts_Museum.jpg) · Q240277 · v178
 - [ ] **Marie de Bourbon-Montpensier** (1605–1627 ; Montpensier · Duchesse d'Orléans) `4b8b3a17` — image (peinture, miniature ou photo) · PD · [Beaubrun,_workshop_of_-_Marie_de_Bourbon,_Duchess_of_Montpensier_-_Versailles.jpg](https://commons.wikimedia.org/wiki/File:Beaubrun%2C_workshop_of_-_Marie_de_Bourbon%2C_Duchess_of_Montpensier_-_Versailles.jpg) · Q238338 · v178
+- [ ] **Marie de Bourgogne** (sans année ; Valois-Bourgogne · Duchesse de Bourgogne (1477-1482)) `cab4c411` — image (peinture, miniature ou photo) · Public domain · [Mary_of_burgundy_pocher.jpg](https://commons.wikimedia.org/wiki/File:Mary_of_burgundy_pocher.jpg) · wp:fr · v185
 - [ ] **Marie de Brabant** (1254–1322 ; de Brabant · Reine de France) `74e6ef51` — image (peinture, miniature ou photo) · Public domain · [MariaofBrabant.jpg](https://commons.wikimedia.org/wiki/File:MariaofBrabant.jpg) · Q230906 · v182
 - [ ] **Marie de Brabant (comtesse de Savoie)** (sans année ; Brabant · Comtesse de Savoie) `3166e4d4` — image (peinture, miniature ou photo) · Public domain · [Marie_of_Brabant_(1278–1338).png](https://commons.wikimedia.org/wiki/File:Marie_of_Brabant_%281278%E2%80%931338%29.png) · Q32408 · v183
 - [ ] **Marie de Brandebourg-Kulmbach** (1519–1567 ; Hohenzollern (Brandebourg-Kulmbach) · Électrice palatine) `12f7dc89` — image (peinture, miniature ou photo) · PD · [MarieBrandKulmPfalz.JPG](https://commons.wikimedia.org/wiki/File:MarieBrandKulmPfalz.JPG) · Q74649 · v178
@@ -1632,15 +1664,18 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Mingyi Nyo** (sans année ; Toungoo · Roi de Toungoo (1485-1530)) `887f4cee` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Mingyi_Nyo.jpg](https://commons.wikimedia.org/wiki/File:Mingyi_Nyo.jpg) · Q1396459 · v183
 - [ ] **Minh Mang** (1791–1841 ; Dynastie des Nguyen · Empereur du Viêt Nam (1820-1841)) `4bdaecc2` — image (peinture, miniature ou photo) · Public domain · [Emperor_Minh_Mang.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Minh_Mang.jpg) · Q434419 · v181
 - [ ] **Mirko du Monténégro** (1879–1918 ; Petrović-Njegoš · Prince) `aaf1b3ff` — image (peinture, miniature ou photo) · Public domain · [Postkarte1902_-_Prinz_Mirko_von_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Postkarte1902_-_Prinz_Mirko_von_Montenegro.jpg) · Q661861 · v181
+- [ ] **Moctezuma I** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1440-1468)) `b2759182` — image (peinture, miniature ou photo) · Public domain · [Huehuemoteuczoma_mendoza.jpg](https://commons.wikimedia.org/wiki/File:Huehuemoteuczoma_mendoza.jpg) · wp:en · v185
 - [ ] **Moctezuma II** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1502-1520)) `27608745` — image (peinture, miniature ou photo) · Public domain · [Moctezuma_Mendoza.jpg](https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg) · Q141791 · v183
 - [ ] **Mohamed ben Zayed** (1961–? ; Al Nahyan · Président des Émirats arabes unis (depuis 2022)) `46c5c9b4` — image (peinture, miniature ou photo) · CC BY 4.0 · [Mohamed_bin_Zayed_Al_Nahyan_-_2024_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Mohamed_bin_Zayed_Al_Nahyan_-_2024_%28cropped%29.jpg) · Q1951896 · v181
 - [ ] **Mohammad Afzal Khan** (1815–1867 ; Durrani et Barakzaï · Émir d'Afghanistan (1866-1867), fils de Dost Mohammad) `abe219c2` — image (peinture, miniature ou photo) · Public domain · [Amir-Muhammad-Afzal-Khan.jpg](https://commons.wikimedia.org/wiki/File:Amir-Muhammad-Afzal-Khan.jpg) · Q268600 · v182
 - [ ] **Mohammad Ali Shah** (1872–1925 ; Qajars · Shah (1907-1909), déposé) `bb5df395` — image (peinture, miniature ou photo) · PD · [Abdullah_Mirza_Qajar_-_Muhammad_Ali_Shah_Qajar_in_military_uniform_wearing_the_Kayanid_Crown_-_The_Nelson_Collection.jpg](https://commons.wikimedia.org/wiki/File:Abdullah_Mirza_Qajar_-_Muhammad_Ali_Shah_Qajar_in_military_uniform_wearing_the_Kayanid_Crown_-_The_Nelson_Collection.jpg) · Q355603 · v178
+- [ ] **Mohammad Hasan Khan Qajar** (1715–1759 ; Qajars · Chef qajar, père d'Agha Mohammad Khan) `ebb3f8e6` — image (peinture, miniature ou photo) · Public domain · [Mohammad_Hasan_Khan_Qajar_by_unknown_artist.jpg](https://commons.wikimedia.org/wiki/File:Mohammad_Hasan_Khan_Qajar_by_unknown_artist.jpg) · wp:en · v185
 - [ ] **Mohammad Khodabanda** (1532–1595 ; Safavides · Shah (1578-1587)) `58edca92` — image (peinture, miniature ou photo) · Public domain · [Illustration_of_the_Safavid_shah_Mohammad_Khodabandeh.jpg](https://commons.wikimedia.org/wiki/File:Illustration_of_the_Safavid_shah_Mohammad_Khodabandeh.jpg) · Q353091 · v182
 - [ ] **Mohammad Reza Pahlavi** (1919–1980 ; Pahlavi · Shah d'Iran (1941-1979), renversé par la révolution) `55884d5e` — image (peinture, miniature ou photo) · PD · [Shah_Mohammad_Reza_Pahlavi,_1973.jpg](https://commons.wikimedia.org/wiki/File:Shah_Mohammad_Reza_Pahlavi%2C_1973.jpg) · Q128245 · v178
 - [ ] **Mohammad Shah** (1808–1848 ; Qajars · Shah (1834-1848)) `ada2492b` — image (peinture, miniature ou photo) · PD · [Portrait_of_Muhammad_Shah_Qadjar_-_MV_6700_-_v1.JPG](https://commons.wikimedia.org/wiki/File:Portrait_of_Muhammad_Shah_Qadjar_-_MV_6700_-_v1.JPG) · Q558231 · v178
 - [ ] **Mohammad Zaher Shah** (1914–2007 ; Durrani et Barakzaï · Roi d'Afghanistan (1933-1973)) `27a865a9` — image (peinture, miniature ou photo) · PD · [King_Zahir_Shah_of_Afghanistan_in_1963.jpg](https://commons.wikimedia.org/wiki/File:King_Zahir_Shah_of_Afghanistan_in_1963.jpg) · Q152265 · v178
 - [ ] **Mohammed ben Salmane** (1985–? ; Al Saoud · Prince héritier, Premier ministre (depuis 2022)) `7cab3deb` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [الصورة_الرسمية_للأمير_محمد_بن_سلمان_بن_عبدالعزيز_آل_سعود_(مقصوصة).jpg](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B3%D9%84%D9%85%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_%28%D9%85%D9%82%D8%B5%D9%88%D8%B5%D8%A9%29.jpg) · Q6892571 · v178
+- [ ] **Mohammed ibn Ali as-Senoussi** (1787–1859 ; Senoussi · Fondateur de la confrérie senoussie) `13fb03af` — image (peinture, miniature ou photo) · Public domain · [Muhammad_Ibn_Ali_Al-Senussi.jpg](https://commons.wikimedia.org/wiki/File:Muhammad_Ibn_Ali_Al-Senussi.jpg) · wp:fr · v185
 - [ ] **Mohammed III ben Abdallah** (1710–1790 ; Alaouites · Sultan du Maroc (1757-1790)) `7ffc5af2` — image (peinture, miniature ou photo) · Public domain · [Mohammed_3_maroc.jpg](https://commons.wikimedia.org/wiki/File:Mohammed_3_maroc.jpg) · Q548563 · v181
 - [ ] **Mohammed IV du Maroc** (1803–1873 ; Alaouites · Sultan du Maroc (1859-1873)) `176fa183` — image (peinture, miniature ou photo) · PD · [السلطان_محمد_الرابع_يستقبل_السفير_البريطاني_عام_1868.jpg](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9_%D9%8A%D8%B3%D8%AA%D9%82%D8%A8%D9%84_%D8%A7%D9%84%D8%B3%D9%81%D9%8A%D8%B1_%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A_%D8%B9%D8%A7%D9%85_1868.jpg) · Q962860 · v178
 - [ ] **Mohammed V du Maroc** (1909–1961 ; Alaouites · Sultan puis roi du Maroc (1927-1961)) `f6172e39` — image (peinture, miniature ou photo) · PD · [Mohammed_v_of_morocco_1927.jpg](https://commons.wikimedia.org/wiki/File:Mohammed_v_of_morocco_1927.jpg) · Q193874 · v178
@@ -1720,6 +1755,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Nijō** (1143–1165 ; Famille impériale du Japon · Empereur du Japon (n° 78)) `6353580b` — image (peinture, miniature ou photo) · Public domain · [Emperor_Nijō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Nij%C5%8D.jpg) · Q440149 · v181
 - [ ] **Ninken** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 24)) `fef58161` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ninken.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ninken.jpg) · Q357266 · v183
 - [ ] **Ninkō** (1800–1846 ; Famille impériale du Japon · Empereur du Japon (n° 120)) `22c8f436` — image (peinture, miniature ou photo) · PD · [Emperor_Ninkō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Nink%C5%8D.jpg) · Q312351 · v178
+- [ ] **Ninmyō** (808–850 ; Famille impériale du Japon · Empereur du Japon (n° 54)) `2d883569` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [仁明天皇_日本の第54代天皇.jpg](https://commons.wikimedia.org/wiki/File:%E4%BB%81%E6%98%8E%E5%A4%A9%E7%9A%87_%E6%97%A5%E6%9C%AC%E3%81%AE%E7%AC%AC54%E4%BB%A3%E5%A4%A9%E7%9A%87.jpg) · wp:fr · v185
 - [ ] **Nintoku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 16)) `eba37784` — image (peinture, miniature ou photo) · Public domain · [Azuma_nishiki_chuya_kurabe,_Nintoku_tenno_(detail).jpg](https://commons.wikimedia.org/wiki/File:Azuma_nishiki_chuya_kurabe%2C_Nintoku_tenno_%28detail%29.jpg) · Q313119 · v183
 - [ ] **Norodom** (1834–1904 ; Norodom / Sisowath · Roi du Cambodge (1860-1904)) `fdcce0a4` — image (peinture, miniature ou photo) · PD · [King_Norodom.jpg](https://commons.wikimedia.org/wiki/File:King_Norodom.jpg) · Q559803 · v178
 - [ ] **Norodom Sihamoni** (1953–? ; Norodom / Sisowath · Roi du Cambodge (depuis 2004)) `307326d5` — image (peinture, miniature ou photo) · CC BY 3.0 · [Norodom_Sihamoni_(2007)_(crop).jpg](https://commons.wikimedia.org/wiki/File:Norodom_Sihamoni_%282007%29_%28crop%29.jpg) · Q57319 · v178
@@ -1734,6 +1770,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Oda Nobutada** (1557–1582 ; Oda et Toyotomi · Fils aîné de Nobunaga) `012c713c` — image (peinture, miniature ou photo) · PD · [Oda_Nobutada3_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Oda_Nobutada3_%28cropped%29.jpg) · Q2446917 · v178
 - [ ] **Ōgimachi** (1517–1593 ; Famille impériale du Japon · Empereur du Japon (n° 106)) `f7fa4628` — image (peinture, miniature ou photo) · PD · [Emperor_Ogimachi_cropped.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Ogimachi_cropped.jpg) · Q334076 · v178
 - [ ] **Ögödei** (1186–1241 ; Gengiskhanides · Grand khan (1229-1241)) `7c1bdcb4` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumOgedeiPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumOgedeiPortrait.jpg) · Q7519 · v179
+- [ ] **Ōjin** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 15)) `71483e16` — image (peinture, miniature ou photo) · Public domain · [Emperor_Ōjin2.jpg](https://commons.wikimedia.org/wiki/File:Emperor_%C5%8Cjin2.jpg) · wp:fr · v185
 - [ ] **Olaf Ier la Famine** (1050–1095 ; Estridsen · Roi de Danemark) `6bd780a2` — image (peinture, miniature ou photo) · Public domain · [Oluf_hunger.jpg](https://commons.wikimedia.org/wiki/File:Oluf_hunger.jpg) · Q266495 · v181
 - [ ] **Olaf Magnusson** (1099–1115 ; Norvège · Co-roi de Norvège) `3ccb3f4a` — image (peinture, miniature ou photo) · Public domain · [Ol-Øys-Sig_8.png](https://commons.wikimedia.org/wiki/File:Ol-%C3%98ys-Sig_8.png) · Q350385 · v183
 - [ ] **Olav V** (1903–1991 ; Glücksbourg · Roi de Norvège) `d3e60d35` — image (peinture, miniature ou photo) · PD · [Olav_V_of_Norway_restored.jpg](https://commons.wikimedia.org/wiki/File:Olav_V_of_Norway_restored.jpg) · Q154912 · v178
@@ -1758,12 +1795,15 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Otton Ier de Bourgogne** (1170–1200 ; Hohenstaufen · Comte de Bourgogne) `92ffb5db` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Othon_Ier_de_Bourgogne.jpg](https://commons.wikimedia.org/wiki/File:Othon_Ier_de_Bourgogne.jpg) · Q544114 · v178
 - [ ] **Otton III de Basse-Bavière (Béla V)** (1261–1312 ; Wittelsbach · Duc de Basse-Bavière, roi de Hongrie (1305-1307), prétendant) `d74bc2e8` — image (peinture, miniature ou photo) · Public domain · [Ota3_Thurocsi.jpg](https://commons.wikimedia.org/wiki/File:Ota3_Thurocsi.jpg) · Q57323 · v182
 - [ ] **Owain Gwynedd** (1100–1170 ; Rois de Gwynedd · Roi de Gwynedd (1137-1170)) `8085e611` — image (peinture, miniature ou photo) · PD · [Owain_Gwynedd_(PB02299).jpg](https://commons.wikimedia.org/wiki/File:Owain_Gwynedd_%28PB02299%29.jpg) · Q2618807 · v178
+- [ ] **Pachacútec (Pachacuti)** (?–1471 ; Sapa Inca · Sapa Inca (1438-1471)) `d0e2d061` — image (peinture, miniature ou photo) · Public domain · [PachacutecIXinca.jpg](https://commons.wikimedia.org/wiki/File:PachacutecIXinca.jpg) · wp:fr · v185
 - [ ] **Pascal de Bourbon-Siciles, comte de Bari** (1852–1904 ; Bourbon-Siciles · Comte de Bari) `5798e197` — image (peinture, miniature ou photo) · Public domain · [Pasquale,_Conte_di_Bari.jpg](https://commons.wikimedia.org/wiki/File:Pasquale%2C_Conte_di_Bari.jpg) · Q3897173 · v181
 - [ ] **Paul de Yougoslavie** (1893–1976 ; Karađorđević · Prince-régent de Yougoslavie (1934-1941)) `a723c99c` — image (peinture, miniature ou photo) · PD · [Prince_Paul_of_Yugoslavia.jpg](https://commons.wikimedia.org/wiki/File:Prince_Paul_of_Yugoslavia.jpg) · Q313128 · v178
 - [ ] **Paul Ier** (1754–1801 ; Holstein-Gottorp-Romanov · Empereur de Russie (1796-1801)) `57d16fba` — image (peinture, miniature ou photo) · PD · [Borovikovskiy_PtPavla1GRM.jpg](https://commons.wikimedia.org/wiki/File:Borovikovskiy_PtPavla1GRM.jpg) · Q15189 · v178
 - [ ] **Paul III (Alexandre Farnèse)** (1468–1549 ; Farnèse · Pape, fondateur de la puissance Farnèse) `90f60e13` — image (peinture, miniature ou photo) · PD · [Portrait_of_Pope_Paul_III_Farnese_(by_Titian)_-_National_Museum_of_Capodimonte.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Paul_III_Farnese_%28by_Titian%29_-_National_Museum_of_Capodimonte.jpg) · Q133001 · v178
 - [ ] **Pauline Bonaparte** (1780–1825 ; Bonaparte · Princesse Borghèse) `ced37b4e` — image (peinture, miniature ou photo) · PD · [Pauline_Bonaparte_princesse_Borghese.jpg](https://commons.wikimedia.org/wiki/File:Pauline_Bonaparte_princesse_Borghese.jpg) · Q152785 · v178
 - [ ] **Paullu Inca** (?–1549 ; Sapa Inca · Sapa Inca (1536-1549)) `199cee29` — image (peinture, miniature ou photo) · PD · [Paullu_1838.jpg](https://commons.wikimedia.org/wiki/File:Paullu_1838.jpg) · Q1396437 · v178
+- [ ] **Pausanias** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `7285afdb` — pièce/sceau · Public domain · [Pausanias_AR_Stater._Circa_395-4-393_BCE.jpg](https://commons.wikimedia.org/wiki/File:Pausanias_AR_Stater._Circa_395-4-393_BCE.jpg) · wp:fr · v185
+- [ ] **Perdiccas II** (sans année ; Argéades · Roi de Macédoine (454-413 av. J.-C.)) `f0180d2b` — pièce/sceau · Public domain · [Coin_of_Perdikas_II_-_451-413_BCE.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Perdikas_II_-_451-413_BCE.jpg) · wp:fr · v185
 - [ ] **Perdiccas III** (sans année ; Argéades · Roi de Macédoine (365-360/59 av. J.-C.)) `5b8d91d9` — pièce/sceau · Public domain · [Coin_of_Perdikkas_III._365-359_BCE.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Perdikkas_III._365-359_BCE.jpg) · Q318466 · v183
 - [ ] **Persida Nenadović** (1813–1873 ; Nenadović (Serbie) · Princesse de Serbie) `4183d8d8` — image (peinture, miniature ou photo) · PD · [Кнегиња_Персида_Карађорђевић_(1813-1873).jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BD%D0%B5%D0%B3%D0%B8%D1%9A%D0%B0_%D0%9F%D0%B5%D1%80%D1%81%D0%B8%D0%B4%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0%D1%92%D0%BE%D1%80%D1%92%D0%B5%D0%B2%D0%B8%D1%9B_%281813-1873%29.jpg) · Q2330928 · v178
 - [ ] **Petru Rareș** (1483–1546 ; Mușat · Voïvode de Moldavie (1527-1538, 1541-1546)) `b38eba3b` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Rares.jpg](https://commons.wikimedia.org/wiki/File:Rares.jpg) · Q249558 · v182
@@ -1786,6 +1826,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Philippe, comte de Paris** (1838–1894 ; Orléans · Prétendant orléaniste (« Philippe VII »)) `1fcbccbb` — image (peinture, miniature ou photo) · PD · [Philippe_d'Orléans,_comte_de_Paris.jpg](https://commons.wikimedia.org/wiki/File:Philippe_d%27Orl%C3%A9ans%2C_comte_de_Paris.jpg) · Q354477 · v178
 - [ ] **Philippe, duc d'Anjou** (1730–1733 ; Bourbon · Fils de Louis XV) `af6ee6d3` — image (peinture, miniature ou photo) · PD · [Charles-Philippe_de_France,_comte_d'Artois_by_Barrière.jpg](https://commons.wikimedia.org/wiki/File:Charles-Philippe_de_France%2C_comte_d%27Artois_by_Barri%C3%A8re.jpg) · Q2432279 · v178
 - [ ] **Philippine-Charlotte de Prusse** (1716–1801 ; Hohenzollern · Duchesse de Brunswick-Wolfenbüttel) `da866a7c` — image (peinture, miniature ou photo) · PD · [Herzogin_Philippine_Charlotte_von_Braunschweig_(Rusca).jpg](https://commons.wikimedia.org/wiki/File:Herzogin_Philippine_Charlotte_von_Braunschweig_%28Rusca%29.jpg) · Q62043 · v178
+- [ ] **Piccarda Bueri** (sans année ; Bueri · Épouse de Giovanni di Bicci) `94fd6cfc` — image (peinture, miniature ou photo) · Public domain · [Allegrini_after_Zocchi_-_Piccarda_Bueri.jpg](https://commons.wikimedia.org/wiki/File:Allegrini_after_Zocchi_-_Piccarda_Bueri.jpg) · wp:en · v185
 - [ ] **Pierfrancesco de Médicis** (1430–1476 ; Médicis · Fils de Lorenzo l'Ancien) `84f2ab55` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Pierfrancesco_de'_Medici_il_Vecchio_(by_Cristofano_dell'Altissimo).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Pierfrancesco_de%27_Medici_il_Vecchio_%28by_Cristofano_dell%27Altissimo%29.jpg) · Q256359 · v182
 - [ ] **Piero Ier le Goutteux** (1416–1469 ; Médicis · Maître de Florence (1464-1469)) `f110cd83` — image (peinture, miniature ou photo) · Public domain · [Piero_di_Cosimo_de'_Medici.jpg](https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo_de%27_Medici.jpg) · Q299663 · v181
 - [ ] **Pierre de Coimbra, duc de Coimbra** (1392–1449 ; Dynastie d'Aviz · Infant, régent du Portugal (1439-1446)) `c61aa744` — image (peinture, miniature ou photo) · Public domain · [Peter_of_Coimbra_(St._Vincent_Panels).jpg](https://commons.wikimedia.org/wiki/File:Peter_of_Coimbra_%28St._Vincent_Panels%29.jpg) · Q552417 · v181
@@ -1903,6 +1944,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Saoud ben Abdelaziz** (1902–1969 ; Al Saoud · Roi d'Arabie saoudite (1953-1964)) `54186eb6` — image (peinture, miniature ou photo) · PD · [Saud_IV_of_Saudi_Arabia_portrait.jpg](https://commons.wikimedia.org/wiki/File:Saud_IV_of_Saudi_Arabia_portrait.jpg) · Q244206 · v178
 - [ ] **Sarah-Théodora** (sans année ; Origine juive convertie · Tsarine de Bulgarie) `2989a941` — image (peinture, miniature ou photo) · Public domain · [Sarah-Theodora_of_Bulgaria.jpg](https://commons.wikimedia.org/wiki/File:Sarah-Theodora_of_Bulgaria.jpg) · Q2915643 · v183
 - [ ] **Sarolt** (sans année ; Gyula (Transylvanie) · Grande-princesse) `6f721d86` — image (peinture, miniature ou photo) · Public domain · [Chronicon_Pictum_P037_Szent_István_születése.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P037_Szent_Istv%C3%A1n_sz%C3%BClet%C3%A9se.JPG) · Q264134 · v183
+- [ ] **Sayri Túpac** (?–1560 ; Sapa Inca · Sapa Inca (1544-1560)) `98de2f2e` — image (peinture, miniature ou photo) · Public domain · [SAHUARAURA_p115_-_SAYRI_TTUPAC.jpg](https://commons.wikimedia.org/wiki/File:SAHUARAURA_p115_-_SAYRI_TTUPAC.jpg) · wp:en · v185
 - [ ] **Seidou Njimoluh Njoya** (sans année ; Bamoun · Mfon des Bamoun (1933-1992)) `2fe75e77` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Seidou_Njimoluh_Njoya.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Seidou_Njimoluh_Njoya.jpg) · Q1740601 · v183
 - [ ] **Seinei** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 22)) `658920f6` — image (peinture, miniature ou photo) · Public domain · [Orekidai_seinei.png](https://commons.wikimedia.org/wiki/File:Orekidai_seinei.png) · Q357273 · v183
 - [ ] **Seiwa** (850–881 ; Famille impériale du Japon · Empereur du Japon (n° 56)) `40010940` — image (peinture, miniature ou photo) · PD · [Emperor_Seiwa.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Seiwa.jpg) · Q349243 · v178
@@ -1930,12 +1972,14 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Shōmu** (701–756 ; Famille impériale du Japon · Empereur du Japon (n° 45)) `58e1a304` — image (peinture, miniature ou photo) · PD · [Emperor_Shomu.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Shomu.jpg) · Q349263 · v178
 - [ ] **Shōwa (Hirohito)** (1901–1989 ; Famille impériale du Japon · Empereur du Japon (n° 124)) `b92d3713` — image (peinture, miniature ou photo) · Public domain · [Hirohito_in_dress_uniform_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_%28cropped%29.jpg) · Q34479 · v183
 - [ ] **Shunzhi (Fulin)** (1638–1661 ; Qing (Aisin Gioro) · Premier empereur Qing à Pékin (1644-1661)) `4f46fc6d` — image (peinture, miniature ou photo) · PD · [清_佚名_《清世祖顺治皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E4%B8%96%E7%A5%96%E9%A1%BA%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q310453 · v178
+- [ ] **Sibylle d'Acerra** (sans année ; Acerra · Reine de Sicile, épouse de Tancrède) `1bd74a80` — image (peinture, miniature ou photo) · Public domain · [Sibylla_of_Acerra.jpg](https://commons.wikimedia.org/wiki/File:Sibylla_of_Acerra.jpg) · wp:fr · v185
 - [ ] **Sibylle de Bavière (électrice palatine)** (1489–1519 ; Wittelsbach (Bavière-Munich) · Électrice palatine) `4de0b3a0` — image (peinture, miniature ou photo) · PD · [Julius_Zimmermann_-_Sibylle_(1489-1519),_Tochter_Herzog_Albrechts_III._von_Bayern,_Gemahlin_Ludwigs_V.,_des_Kurfürsten_von_der_Pfalz_seit_1511_-_4487_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Julius_Zimmermann_-_Sibylle_%281489-1519%29%2C_Tochter_Herzog_Albrechts_III._von_Bayern%2C_Gemahlin_Ludwigs_V.%2C_des_Kurf%C3%BCrsten_von_der_Pfalz_seit_1511_-_4487_-_Bavarian_State_Painting_Collections.jpg) · Q97171 · v178
 - [ ] **Sibylle de Saxe-Cobourg-Gotha** (1908–1972 ; Saxe-Cobourg-Gotha · Princesse de Suède) `879fd82b` — image (peinture, miniature ou photo) · Public domain · [Prinsessan_Sibylla.png](https://commons.wikimedia.org/wiki/File:Prinsessan_Sibylla.png) · Q57626 · v181
 - [ ] **Siemovit Ier de Mazovie** (1215–1262 ; Piast · Duc de Mazovie) `b64e6dfb` — image (peinture, miniature ou photo) · Public domain · [Ziemowit_I_Duke_of_Mazovia.PNG](https://commons.wikimedia.org/wiki/File:Ziemowit_I_Duke_of_Mazovia.PNG) · Q2701734 · v181
 - [ ] **Sigebert II** (601–613 ; Mérovingiens · Roi d'Austrasie et de Bourgogne) `b594e2c4` — image (peinture, miniature ou photo) · Public domain · [Trémissis_de_Sigebert_II_frappé_à_Viviers_(Ardèche).png](https://commons.wikimedia.org/wiki/File:Tr%C3%A9missis_de_Sigebert_II_frapp%C3%A9_%C3%A0_Viviers_%28Ard%C3%A8che%29.png) · Q316888 · v182
 - [ ] **Sigismond Ier le Vieux** (1467–1548 ; Jagellon · Roi de Pologne, grand-duc de Lituanie) `5ee04796` — image (peinture, miniature ou photo) · Public domain · [Kulmbach_Sigismund_I_the_Old.jpg](https://commons.wikimedia.org/wiki/File:Kulmbach_Sigismund_I_the_Old.jpg) · Q54056 · v181
 - [ ] **Sigurd Ier Jorsalfar** (1090–1130 ; Norvège · Roi de Norvège) `d9dc312e` — image (peinture, miniature ou photo) · Public domain · [Magnussonnenes_saga_4_-_G._Munthe.jpg](https://commons.wikimedia.org/wiki/File:Magnussonnenes_saga_4_-_G._Munthe.jpg) · Q313005 · v182
+- [ ] **Sigurd Syr** (sans année ; Norvège · Petit roi de Ringerike) `be813550` — image (peinture, miniature ou photo) · Public domain · [Olav_den_helliges_saga_-_Sigurd_Syr,_Aasta,_Olav_og_Rane_-_C._Krohg.jpg](https://commons.wikimedia.org/wiki/File:Olav_den_helliges_saga_-_Sigurd_Syr%2C_Aasta%2C_Olav_og_Rane_-_C._Krohg.jpg) · wp:fr · v185
 - [ ] **Sigvard Bernadotte** (1907–2002 ; Bernadotte · Prince puis comte Bernadotte) `797ae1e5` — image (peinture, miniature ou photo) · Public domain · [LRK-SigvardB.jpg](https://commons.wikimedia.org/wiki/File:LRK-SigvardB.jpg) · Q447209 · v181
 - [ ] **Sikelgaïta de Salerne** (1040–1090 ; Salerne (Lombards) · Seconde épouse de Robert Guiscard) `e47a9c23` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Roberto_il_Guiscardo_Costantino.jpg](https://commons.wikimedia.org/wiki/File:Roberto_il_Guiscardo_Costantino.jpg) · Q640793 · v181
 - [ ] **Silvia Sommerlath** (1943–? ; Sommerlath · Reine de Suède) `e526cf96` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Queen_Silvia_of_Sweden_in_2018.jpg](https://commons.wikimedia.org/wiki/File:Queen_Silvia_of_Sweden_in_2018.jpg) · Q152308 · v178
@@ -2002,6 +2046,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sophie-Hélène-Béatrice de France** (1786–1787 ; Bourbon · Fille de Louis XVI) `df334881` — image (peinture, miniature ou photo) · Public domain · [Sophie_Beatrice_of_France1.jpg](https://commons.wikimedia.org/wiki/File:Sophie_Beatrice_of_France1.jpg) · Q1897565 · v181
 - [ ] **Sophie-Louise de Wurtemberg** (?–1702 ; Wurtemberg · Margravine de Brandebourg-Bayreuth, seconde épouse de Christian-Ernst) `e67f4412` — image (peinture, miniature ou photo) · PD · [Sophie_Louise_of_Württemberg-Stuttgart.jpg](https://commons.wikimedia.org/wiki/File:Sophie_Louise_of_W%C3%BCrttemberg-Stuttgart.jpg) · Q3819681 · v178
 - [ ] **Sophie-Madeleine de Brandebourg-Kulmbach** (1700–1770 ; Hohenzollern (Brandebourg-Kulmbach) · Reine de Danemark) `3dd45216` — image (peinture, miniature ou photo) · Public domain · [Dronning-Sophie-Magdalene.jpg](https://commons.wikimedia.org/wiki/File:Dronning-Sophie-Magdalene.jpg) · Q234308 · v181
+- [ ] **Sophie-Madeleine de Danemark** (1746–1813 ; Oldenbourg · Reine de Suède) `59349703` — image (peinture, miniature ou photo) · Public domain · [Sophia-Magdalena-av-Danmark_Droning-av-Sverige.jpg](https://commons.wikimedia.org/wiki/File:Sophia-Magdalena-av-Danmark_Droning-av-Sverige.jpg) · wp:fr · v185
 - [ ] **Soraya Esfandiary-Bakhtiari** (1932–2001 ; Pahlavi · Deuxième épouse du shah, répudiée) `759e55e7` — image (peinture, miniature ou photo) · PD · [Soraya_Esfandiary-Bakhtiari-045.jpg](https://commons.wikimedia.org/wiki/File:Soraya_Esfandiary-Bakhtiari-045.jpg) · Q225993 · v178
 - [ ] **Sorghaghtani Beki** (1190–1252 ; Kerait · Épouse de Tolui, mère de quatre grands khans) `14b8e74c` — image (peinture, miniature ou photo) · Public domain · [Sorkhagtani_bekhi.jpg](https://commons.wikimedia.org/wiki/File:Sorkhagtani_bekhi.jpg) · Q271016 · v183
 - [ ] **Spytihněv Ier** (875–915 ; Maison Přemyslide · Duc de Bohême) `648f26d3` — image (peinture, miniature ou photo) · PD · [Spitygniew_I.jpg](https://commons.wikimedia.org/wiki/File:Spitygniew_I.jpg) · Q508602 · v178
@@ -2040,6 +2085,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Sviatoslav II** (1027–1076 ; Riourikides · Grand-prince de Kiev (1073-1076)) `110507f4` — image (peinture, miniature ou photo) · PD · [Izbornik.jpg](https://commons.wikimedia.org/wiki/File:Izbornik.jpg) · Q469731 · v178
 - [ ] **Sviatoslav III de Vladimir** (1196–1252 ; Riourikides · Grand-prince de Vladimir (1246-1247)) `fae09f83` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Предположительное_изображение_князя_Святослава_III_(по_версии_А.В._Столетова),_или_Юрия_II_(М.Р._Морозова,_С.А._Карташова).jpg](https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%B0_III_%28%D0%BF%D0%BE_%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8_%D0%90.%D0%92._%D0%A1%D1%82%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%29%2C_%D0%B8%D0%BB%D0%B8_%D0%AE%D1%80%D0%B8%D1%8F_II_%28%D0%9C.%D0%A0._%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0%2C_%D0%A1.%D0%90._%D0%9A%D0%B0%D1%80%D1%82%D0%B0%D1%88%D0%BE%D0%B2%D0%B0%29.jpg) · Q550646 · v181
 - [ ] **Švitrigaila** (1370–1452 ; Gediminides · Grand-duc de Lituanie) `621634e9` — image (peinture, miniature ou photo) · PD · [Svitrigaila_1578_(99260282).jpg](https://commons.wikimedia.org/wiki/File:Svitrigaila_1578_%2899260282%29.jpg) · Q392792 · v178
+- [ ] **Tabinshwehti** (sans année ; Toungoo · Roi (1530-1550)) `76eb0755` — image (peinture, miniature ou photo) · Public domain · [Tabinshwehti_Nat.jpg](https://commons.wikimedia.org/wiki/File:Tabinshwehti_Nat.jpg) · wp:en · v185
 - [ ] **Taejo (Yi Seong-gye)** (1335–1408 ; Joseon (Yi) · Fondateur de Joseon (1392-1398)) `b79acb03` — image (peinture, miniature ou photo) · PD · [King_Taejo_Yi_02.jpg](https://commons.wikimedia.org/wiki/File:King_Taejo_Yi_02.jpg) · Q378483 · v178
 - [ ] **Taejong (Yi Bang-won)** (1367–1422 ; Joseon (Yi) · Roi (1400-1418)) `439dd911` — image (peinture, miniature ou photo) · Public domain · [朝鲜太宗御真.jpg](https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%B2%9C%E5%A4%AA%E5%AE%97%E5%BE%A1%E7%9C%9F.jpg) · Q14304 · v183
 - [ ] **Tahmasp Ier** (1514–1576 ; Safavides · Shah (1524-1576)) `9c4b7bb5` — image (peinture, miniature ou photo) · PD · [Shah_Tahmasp_I_(1514-1576)_in_a_landscape_(painted_circa_1575).jpg](https://commons.wikimedia.org/wiki/File:Shah_Tahmasp_I_%281514-1576%29_in_a_landscape_%28painted_circa_1575%29.jpg) · Q298410 · v178
@@ -2072,19 +2118,23 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Téïmouraz II de Kakhétie** (1695–1762 ; Bagrationi · Roi de Kakhétie puis de Kartli (1744-1762)) `e9bbf6db` — image (peinture, miniature ou photo) · CC0 · [Portrait_of_King_Teimuraz_II_of_Kakheti.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_King_Teimuraz_II_of_Kakheti.jpg) · Q1993853 · v182
 - [ ] **Temür Khan (Yuan Chengzong)** (1265–1307 ; Gengiskhanides · Empereur Yuan (1294-1307)) `15329cbc` — image (peinture, miniature ou photo) · PD · [YuanEmperorAlbumTemurOljeituPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumTemurOljeituPortrait.jpg) · Q8468 · v178
 - [ ] **Tenji** (626–672 ; Famille impériale du Japon · Empereur du Japon (n° 38)) `ad76d406` — image (peinture, miniature ou photo) · PD · [Emperor_Tenji_(Kanou_Tanyuu).jpg](https://commons.wikimedia.org/wiki/File:Emperor_Tenji_%28Kanou_Tanyuu%29.jpg) · Q314802 · v178
+- [ ] **Tenmu** (622–686 ; Famille impériale du Japon · Empereur du Japon (n° 40)) `70066139` — image (peinture, miniature ou photo) · CC0 · [天武天皇御影、金剛山寺所蔵.jpg](https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%AD%A6%E5%A4%A9%E7%9A%87%E5%BE%A1%E5%BD%B1%E3%80%81%E9%87%91%E5%89%9B%E5%B1%B1%E5%AF%BA%E6%89%80%E8%94%B5.jpg) · wp:fr · v185
 - [ ] **Thanh Thai** (1879–1954 ; Dynastie des Nguyen · Empereur du Viêt Nam (1889-1907), déposé) `79cffa3c` — image (peinture, miniature ou photo) · Public domain · [Annam_-_Hué_-_Empereur_d'Annam_en_Costume_de_Ville.jpg](https://commons.wikimedia.org/wiki/File:Annam_-_Hu%C3%A9_-_Empereur_d%27Annam_en_Costume_de_Ville.jpg) · Q465059 · v181
 - [ ] **Théodolinde de Leuchtenberg** (1814–1857 ; Beauharnais · Comtesse de Wurtemberg) `b916cc90` — image (peinture, miniature ou photo) · Public domain · [Friedrich_Dürck_-_Prinzessin_Theodolinde_von_Leuchtenberg.jpg](https://commons.wikimedia.org/wiki/File:Friedrich_D%C3%BCrck_-_Prinzessin_Theodolinde_von_Leuchtenberg.jpg) · Q62261 · v181
 - [ ] **Théodora Ange** (sans année ; Ange (Byzance) · Duchesse d'Autriche) `9a7d79b7` — image (peinture, miniature ou photo) · Public domain · [Herzogin_Theodora_Gemahlin_Leopolds_VI..PNG](https://commons.wikimedia.org/wiki/File:Herzogin_Theodora_Gemahlin_Leopolds_VI..PNG) · Q291880 · v183
 - [ ] **Théodora Porphyrogénète** (984–1056 ; Macédonienne · Impératrice byzantine) `a501d1db` — image (peinture, miniature ou photo) · Public domain · [Theodora_Porphyrogenita_crown-2.jpg](https://commons.wikimedia.org/wiki/File:Theodora_Porphyrogenita_crown-2.jpg) · Q41666 · v179
 - [ ] **Théodore Ier Lascaris** (1174–1221 ; Laskaris · Empereur byzantin) `67e86759` — image (peinture, miniature ou photo) · PD · [Theodore_I_Laskaris_miniature.jpg](https://commons.wikimedia.org/wiki/File:Theodore_I_Laskaris_miniature.jpg) · Q37086 · v178
 - [ ] **Théodore II Lascaris** (1221–1258 ; Laskaris · Empereur byzantin) `7d9a38fd` — image (peinture, miniature ou photo) · PD · [Theodoros_II_Laskaris.jpg](https://commons.wikimedia.org/wiki/File:Theodoros_II_Laskaris.jpg) · Q37082 · v178
+- [ ] **Théodore Svetoslav** (?–1322 ; Terter · Tsar de Bulgarie (1300-1322)) `83920605` — image (peinture, miniature ou photo) · Public domain · [Theodore_Svetoslav_grosh.jpg](https://commons.wikimedia.org/wiki/File:Theodore_Svetoslav_grosh.jpg) · wp:fr · v185
 - [ ] **Théodore-Eustache de Sulzbach** (1659–1732 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `9275fefe` — image (peinture, miniature ou photo) · Public domain · [Theodor,_Pfalzgraf_von_Sulzbach_Hz_von_Bayern.jpg](https://commons.wikimedia.org/wiki/File:Theodor%2C_Pfalzgraf_von_Sulzbach_Hz_von_Bayern.jpg) · Q63534 · v181
 - [ ] **Théodose Ier** (?–395 ; Théodosiens · Empereur romain (379-395)) `b0facf69` — pièce/sceau · CC BY-SA 2.5 · [Theodosius1cng11100822obverse.jpg](https://commons.wikimedia.org/wiki/File:Theodosius1cng11100822obverse.jpg) · Q46696 · v181
+- [ ] **Théodose II** (sans année ; Théodosiens · Empereur romain d'Orient (408-450)) `8cfe4868` — image (peinture, miniature ou photo) · CC BY 2.5 · [Theodosius_II_Louvre_Ma1036_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Theodosius_II_Louvre_Ma1036_%28cropped%29.jpg) · wp:fr · v185
 - [ ] **Thérèse de Bavière** (1850–1925 ; Wittelsbach · Princesse de Bavière, exploratrice et écrivaine) `e22e32dd` — image (peinture, miniature ou photo) · Public domain · [Princess_Theresa_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Princess_Theresa_of_Bavaria.jpg) · Q68918 · v182
 - [ ] **Thérèse de France** (1736–1744 ; Bourbon · Fille de Louis XV) `a2fd4ff4` — image (peinture, miniature ou photo) · PD · [Posthumous_portrait_of_Thérèse,_daughter_of_Louis_XV.jpg](https://commons.wikimedia.org/wiki/File:Posthumous_portrait_of_Th%C3%A9r%C3%A8se%2C_daughter_of_Louis_XV.jpg) · Q1051072 · v178
 - [ ] **Thérèse de León, comtesse de Portugal** (1080–1130 ; Maison d'Ivrée · Comtesse puis régente de Portugal) `c4bf45b3` — image (peinture, miniature ou photo) · Public domain · [Theresa_of_Portugal_(1080-1130)_mini.jpg](https://commons.wikimedia.org/wiki/File:Theresa_of_Portugal_%281080-1130%29_mini.jpg) · Q237987 · v182
 - [ ] **Thérèse de Saxe-Hildburghausen** (1792–1854 ; Wettin (Saxe-Hildburghausen) · Reine de Bavière) `fc032ff4` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [Königin_Therese_von_Bayern_by_Joseph_Karl_Stieler.jpg](https://commons.wikimedia.org/wiki/File:K%C3%B6nigin_Therese_von_Bayern_by_Joseph_Karl_Stieler.jpg) · Q233198 · v178
 - [ ] **Thérèse-Christine de Bourbon-Siciles** (1822–1889 ; Bourbon-Siciles · Impératrice du Brésil) `53be97f4` — image (peinture, miniature ou photo) · PD · [Imperatriz_Teresa_Cristina,_Nadar,_1888.jpg](https://commons.wikimedia.org/wiki/File:Imperatriz_Teresa_Cristina%2C_Nadar%2C_1888.jpg) · Q209353 · v178
+- [ ] **Thibaut** (535–555 ; Mérovingiens · Roi de Reims) `b6decbfd` — image (peinture, miniature ou photo) · Public domain · [Thibaut_I_(Théodebald,_ca._535-555),_roi_d'Austrasie,_rejetant_l'offre_des_ambassadeurs_de_l'empereur_byzantin_Justinien_d'abandonner_la_défense_des_Ostrogoths_et_de_s'allier_avec_l'Empire.jpg](https://commons.wikimedia.org/wiki/File:Thibaut_I_%28Th%C3%A9odebald%2C_ca._535-555%29%2C_roi_d%27Austrasie%2C_rejetant_l%27offre_des_ambassadeurs_de_l%27empereur_byzantin_Justinien_d%27abandonner_la_d%C3%A9fense_des_Ostrogoths_et_de_s%27allier_avec_l%27Empire.jpg) · wp:fr · v185
 - [ ] **Thibaut Ier de Navarre (Thibaut IV de Champagne)** (1201–1253 ; Blois-Champagne (Navarre) · Roi de Navarre (1234-1253), trouvère) `1b1c57b5` — image (peinture, miniature ou photo) · Public domain · [Theobald_I_of_Navarre_2.jpg](https://commons.wikimedia.org/wiki/File:Theobald_I_of_Navarre_2.jpg) · Q314562 · v181
 - [ ] **Thibaut II de Navarre** (1239–1270 ; Blois-Champagne (Navarre) · Roi de Navarre (1253-1270)) `301c4f2f` — image (peinture, miniature ou photo) · Public domain · [Theobald_II_of_Navarre.jpg](https://commons.wikimedia.org/wiki/File:Theobald_II_of_Navarre.jpg) · Q351859 · v181
 - [ ] **Thibaut III de Champagne** (1179–1201 ; Blois-Champagne (Navarre) · Comte de Champagne, père de Thibaut Ier de Navarre) `a5ab3f06` — image (peinture, miniature ou photo) · PD · [Theobald_III,_Count_of_Champagne.jpg](https://commons.wikimedia.org/wiki/File:Theobald_III%2C_Count_of_Champagne.jpg) · Q282436 · v178
@@ -2124,8 +2174,8 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Tokugawa Tsunayoshi** (1646–1709 ; Tokugawa · Cinquième shogun) `9babcb73` — image (peinture, miniature ou photo) · Public domain · [Tsunyaoshi.jpg](https://commons.wikimedia.org/wiki/File:Tsunyaoshi.jpg) · Q313745 · v181
 - [ ] **Tokugawa Yoshimune** (1684–1751 ; Tokugawa · Huitième shogun (réformes Kyōhō)) `bc91776a` — image (peinture, miniature ou photo) · PD · [Tokugawa_Yoshimune.jpg](https://commons.wikimedia.org/wiki/File:Tokugawa_Yoshimune.jpg) · Q319664 · v178
 - [ ] **Tokugawa Yoshinobu** (1837–1913 ; Tokugawa · Quinzième et dernier shogun) `4cb961c8` — image (peinture, miniature ou photo) · Public domain · [1867_Osaka_Yoshinobu_Tokugawa.jpg](https://commons.wikimedia.org/wiki/File:1867_Osaka_Yoshinobu_Tokugawa.jpg) · Q287657 · v181
-- [ ] **Tolui** (1191–1232 ; Gengiskhanides · Fils cadet de Gengis Khan, régent) `803faf60` — image (peinture, miniature ou photo) · PD · [TuluiWithQueenSorgaqtani.jpg](https://commons.wikimedia.org/wiki/File:TuluiWithQueenSorgaqtani.jpg) · Q7517 · v178
 - [ ] **Tolui** (sans année ; Ilkhans · Père de Houlagou) `f11886d1` — image (peinture, miniature ou photo) · Public domain · [Tolui_Khan.jpg](https://commons.wikimedia.org/wiki/File:Tolui_Khan.jpg) · Q7517 · v183
+- [ ] **Tolui** (1191–1232 ; Gengiskhanides · Fils cadet de Gengis Khan, régent) `803faf60` — image (peinture, miniature ou photo) · PD · [TuluiWithQueenSorgaqtani.jpg](https://commons.wikimedia.org/wiki/File:TuluiWithQueenSorgaqtani.jpg) · Q7517 · v178
 - [ ] **Tomasina Morosini** (sans année ; Morosini (Venise) · Duchesse de Slavonie) `bbf1df8c` — image (peinture, miniature ou photo) · Public domain · [(Venice)_Portrait_of_Tommasina_Morosini_-_Museo_Correr.jpg](https://commons.wikimedia.org/wiki/File:%28Venice%29_Portrait_of_Tommasina_Morosini_-_Museo_Correr.jpg) · Q725891 · v183
 - [ ] **Tomislav de Yougoslavie** (1928–2000 ; Karađorđević · Prince) `51283158` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [HRH_Tomislav_Karadjordjevic.jpg](https://commons.wikimedia.org/wiki/File:HRH_Tomislav_Karadjordjevic.jpg) · Q594386 · v181
 - [ ] **Tongzhi (Zaichun)** (1856–1875 ; Qing (Aisin Gioro) · Empereur (1861-1875)) `4f094a07` — image (peinture, miniature ou photo) · PD · [清_佚名_《清穆宗同治皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E7%A9%86%E5%AE%97%E5%90%8C%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) · Q318811 · v178
@@ -2133,6 +2183,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Trajan** (sans année ; Nerva-Antonins · Empereur romain (98-117)) `798d544b` — image (peinture, miniature ou photo) · Public domain · [Traianus_Glyptothek_Munich_336.jpg](https://commons.wikimedia.org/wiki/File:Traianus_Glyptothek_Munich_336.jpg) · Q1425 · v183
 - [ ] **Tribhuvan Bir Bikram Shah** (1906–1955 ; Shah · Roi du Népal (1911-1950 ; 1951-1955)) `bc915970` — image (peinture, miniature ou photo) · PD · [King_Tribhuvan_(cropped).png](https://commons.wikimedia.org/wiki/File:King_Tribhuvan_%28cropped%29.png) · Q381928 · v178
 - [ ] **Trojden Ier de Mazovie** (1284–1341 ; Piast · Duc de Mazovie) `a10da2ba` — image (peinture, miniature ou photo) · Public domain · [Trojden_Książę_Czerski.jpg](https://commons.wikimedia.org/wiki/File:Trojden_Ksi%C4%85%C5%BC%C4%99_Czerski.jpg) · Q2593286 · v181
+- [ ] **Trpimir Ier** (sans année ; Trpimirović · Duc de Croatie, fondateur de la dynastie (c. 845-864)) `b059c6e2` — image (peinture, miniature ou photo) · Public domain · [Duc_Trpimir.jpg](https://commons.wikimedia.org/wiki/File:Duc_Trpimir.jpg) · wp:fr · v185
 - [ ] **Trpimir II** (sans année ; Trpimirović · Roi de Croatie (928-935)) `ca51aa82` — image (peinture, miniature ou photo) · Public domain · [Trpimir_II._Jurkić.png](https://commons.wikimedia.org/wiki/File:Trpimir_II._Jurki%C4%87.png) · Q942280 · v183
 - [ ] **Tsuchimikado** (1196–1231 ; Famille impériale du Japon · Empereur du Japon (n° 83)) `a2fed3cf` — image (peinture, miniature ou photo) · PD · [Emperor_Tsuchimikado.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Tsuchimikado.jpg) · Q357269 · v178
 - [ ] **Tugh Temür (Yuan Wenzong)** (1304–1332 ; Gengiskhanides · Empereur Yuan (1328-1332)) `1461633a` — image (peinture, miniature ou photo) · Public domain · [YuanEmperorAlbumTughTemurPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumTughTemurPortrait.jpg) · Q8655 · v183
@@ -2143,8 +2194,10 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Tupou VI** (1959–? ; Maison Tupou · Roi de Tonga (depuis 2012)) `1632dc5b` — image (peinture, miniature ou photo) · CC0 · [Tupou_VI_2025.jpg](https://commons.wikimedia.org/wiki/File:Tupou_VI_2025.jpg) · Q208497 · v178
 - [ ] **Tvrtko Ier de Bosnie** (1338–1391 ; Kotromanić · Ban (1353) puis premier roi de Bosnie (1377-1391)) `2c808656` — image (peinture, miniature ou photo) · Public domain · [Tvrtko_and_his_brother_Vuk.PNG](https://commons.wikimedia.org/wiki/File:Tvrtko_and_his_brother_Vuk.PNG) · Q319605 · v181
 - [ ] **Tvrtko II de Bosnie** (?–1443 ; Kotromanić · Roi de Bosnie (1404-1409, 1420-1443)) `d73a0781` — pièce/sceau · Public domain · [Coin_of_Tvrtko_II.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Tvrtko_II.jpg) · Q965696 · v181
+- [ ] **Ughurlu Muhammad** (sans année ; Aq Qoyunlu · Fils aîné d'Uzun Hasan) `9cd1a566` — image (peinture, miniature ou photo) · Public domain · [Ughurlu_Muhammed_portrait.jpg](https://commons.wikimedia.org/wiki/File:Ughurlu_Muhammed_portrait.jpg) · wp:en · v185
 - [ ] **Ugyen Wangchuck** (1862–1926 ; Wangchuck · Premier roi du Bhoutan (1907-1926)) `1a503a0f` — image (peinture, miniature ou photo) · PD · [Ugyen_Wangchuck,_1905.jpg](https://commons.wikimedia.org/wiki/File:Ugyen_Wangchuck%2C_1905.jpg) · Q333866 · v178
 - [ ] **Ulf Thorgilsson** (?–1026 ; Ulf · Jarl, père de Sven II) `f3414b87` — image (peinture, miniature ou photo) · Public domain · [KingCanute_and_EarlUlf.jpg](https://commons.wikimedia.org/wiki/File:KingCanute_and_EarlUlf.jpg) · Q1710670 · v183
+- [ ] **Ulrique-Éléonore** (1688–1741 ; Maison du Palatinat-Deux-Ponts · Reine de Suède (abdique en 1720)) `36ca6e33` — image (peinture, miniature ou photo) · Public domain · [Ulrika_Eleonora_d.y.,_1688-1741,_drottning_av_Sverige_(Georg_Engelhard_Schröder)_-_Nationalmuseum_-_16028.png](https://commons.wikimedia.org/wiki/File:Ulrika_Eleonora_d.y.%2C_1688-1741%2C_drottning_av_Sverige_%28Georg_Engelhard_Schr%C3%B6der%29_-_Nationalmuseum_-_16028.png) · wp:fr · v185
 - [ ] **Ulrique-Éléonore de Danemark** (1656–1693 ; Oldenbourg · Reine de Suède) `e05b47aa` — image (peinture, miniature ou photo) · Public domain · [Ulrikeeleonoredenmarksweden.jpg](https://commons.wikimedia.org/wiki/File:Ulrikeeleonoredenmarksweden.jpg) · Q174256 · v179
 - [ ] **Ulugh Beg Mirza** (1394–1449 ; Timourides · Souverain timouride (1447-1449)) `cd8f4fe1` — image (peinture, miniature ou photo) · Public domain · [Ulugh_Beg,_Timurid_painting_1425-50.jpg](https://commons.wikimedia.org/wiki/File:Ulugh_Beg%2C_Timurid_painting_1425-50.jpg) · Q486088 · v181
 - [ ] **Umar Shaikh Mirza II** (sans année ; Timourides · Souverain de Fergana (1469-1494)) `f77df0f3` — image (peinture, miniature ou photo) · Public domain · [Umar_Shaikh,_in_The_Rulers_of_the_Mughal_Dynasty_from_Babur_to_Awrangzeb,_with_their_Ancestor_Timur_MSS_874,_India,_circa_1707–12._Khalili_Collection.jpg](https://commons.wikimedia.org/wiki/File:Umar_Shaikh%2C_in_The_Rulers_of_the_Mughal_Dynasty_from_Babur_to_Awrangzeb%2C_with_their_Ancestor_Timur_MSS_874%2C_India%2C_circa_1707%E2%80%9312._Khalili_Collection.jpg) · Q3351845 · v183
@@ -2181,6 +2234,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Vincent de Danemark** (2011–? ; Glücksbourg · Prince / princesse de Danemark) `1ed430bc` — image (peinture, miniature ou photo) · CC BY-SA 4.0 · [The_Danish_Royal_Family_at_Amalienborg_-_Prince_Vincent.jpg](https://commons.wikimedia.org/wiki/File:The_Danish_Royal_Family_at_Amalienborg_-_Prince_Vincent.jpg) · Q1640126 · v178
 - [ ] **Vincent Ier de Gonzague** (1562–1612 ; Gonzague · Duc de Mantoue) `b915a25d` — image (peinture, miniature ou photo) · Public domain · [Portrait_of_Duke_Vincenzo_I_Gonzaga_with_the_Collar_of_the_Order_of_the_Redeemer.png](https://commons.wikimedia.org/wiki/File:Portrait_of_Duke_Vincenzo_I_Gonzaga_with_the_Collar_of_the_Order_of_the_Redeemer.png) · Q452580 · v182
 - [ ] **Vincent II de Gonzague** (1594–1627 ; Gonzague · Dernier duc de Mantoue de la ligne directe) `e25bcf2d` — image (peinture, miniature ou photo) · Public domain · [Justus_Sustermans_-_Portrait_of_Vincenzo_II_Gonzaga_-_WGA21973.jpg](https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Vincenzo_II_Gonzaga_-_WGA21973.jpg) · Q2142124 · v182
+- [ ] **Viracocha** (?–1438 ; Sapa Inca · Sapa Inca (c. 1410-1438)) `4220ec94` — image (peinture, miniature ou photo) · Public domain · [Hp_inka8.jpg](https://commons.wikimedia.org/wiki/File:Hp_inka8.jpg) · wp:fr · v185
 - [ ] **Vjera du Monténégro** (1887–1927 ; Petrović-Njegoš · Princesse) `dc650c90` — image (peinture, miniature ou photo) · Public domain · [Vjera_Petrović_Njegoš.jpg](https://commons.wikimedia.org/wiki/File:Vjera_Petrovi%C4%87_Njego%C5%A1.jpg) · Q16083598 · v182
 - [ ] **Vlad III l'Empaleur (Dracula)** (1431–1476 ; Basarab · Voïvode de Valachie (1448, 1456-1462, 1476)) `80222dc6` — image (peinture, miniature ou photo) · PD · [Vlad_Ţepeş,_the_Impaler,_Prince_of_Wallachia_(1456-1462)_(died_1477).jpg](https://commons.wikimedia.org/wiki/File:Vlad_%C5%A2epe%C5%9F%2C_the_Impaler%2C_Prince_of_Wallachia_%281456-1462%29_%28died_1477%29.jpg) · Q43715 · v178
 - [ ] **Vladimir Ier le Grand** (958–1015 ; Riourikides · Grand-prince de Kiev (980-1015), baptisé en 988) `2d004442` — image (peinture, miniature ou photo) · Public domain · [Vladimir_I_of_Kiev.PNG](https://commons.wikimedia.org/wiki/File:Vladimir_I_of_Kiev.PNG) · Q14974 · v181
@@ -2227,6 +2281,7 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Yuan de Jin (Sima Rui)** (276–323 ; Sima (Jin) · Empereur de Chine (318 à 323), fondateur des Jin orientaux) `ae7c1e2e` — image (peinture, miniature ou photo) · PD · [Sima_Rui_(Jin_Yuandi).jpg](https://commons.wikimedia.org/wiki/File:Sima_Rui_%28Jin_Yuandi%29.jpg) · Q7392 · v178
 - [ ] **Yuhi V Musinga** (1883–1944 ; Bami du Rwanda · Mwami du Rwanda (1896-1931)) `08aceb50` — image (peinture, miniature ou photo) · PD · [YuhiVMusinga.jpg](https://commons.wikimedia.org/wiki/File:YuhiVMusinga.jpg) · Q2713920 · v178
 - [ ] **Yūryaku** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 21)) `8c755fd3` — image (peinture, miniature ou photo) · Public domain · [Tennō_Yūryaku_detail.jpg](https://commons.wikimedia.org/wiki/File:Tenn%C5%8D_Y%C5%ABryaku_detail.jpg) · Q357235 · v183
+- [ ] **Yusuf Ier** (?–1354 ; Nasrides · Émir de Grenade (1333-1354)) `78cd1d8d` — pièce/sceau · Public domain · [Yusuf_I_Nasrid_gold_coin.jpg](https://commons.wikimedia.org/wiki/File:Yusuf_I_Nasrid_gold_coin.jpg) · wp:fr · v185
 - [ ] **Zaifeng, prince Chun** (1883–1951 ; Qing (Aisin Gioro) · Régent, père de Puyi) `e3565c7f` — image (peinture, miniature ou photo) · PD · [2ndPrinceChun1.jpg](https://commons.wikimedia.org/wiki/File:2ndPrinceChun1.jpg) · Q144348 · v178
 - [ ] **Zaman Shah Durrani** (1767–1845 ; Durrani et Barakzaï · Émir de l'Empire durrani (1793-1801)) `812d20d7` — image (peinture, miniature ou photo) · Public domain · [Shah-Zaman-Khan.jpg](https://commons.wikimedia.org/wiki/File:Shah-Zaman-Khan.jpg) · Q145401 · v182
 - [ ] **Zayed ben Sultan** (1918–2004 ; Al Nahyan · Premier président des Émirats arabes unis (1971-2004)) `a0b508f0` — image (peinture, miniature ou photo) · CC BY-SA 3.0 · [Abdula_latif_Galadari_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Abdula_latif_Galadari_%28cropped%29.jpg) · Q167846 · v178
@@ -2241,1463 +2296,1408 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Zoé Porphyrogénète** (978–1050 ; Macédonienne · Impératrice byzantine) `6725da33` — image (peinture, miniature ou photo) · PD · [Zoe_mosaic_Hagia_Sophia.jpg](https://commons.wikimedia.org/wiki/File:Zoe_mosaic_Hagia_Sophia.jpg) · Q41659 · v178
 - [ ] **Zog Ier d'Albanie** (1895–1961 ; Zogu · Président (1925), puis roi des Albanais (1928-1939)) `51a7fbf3` — image (peinture, miniature ou photo) · Public domain · [King_Zog_I.jpg](https://commons.wikimedia.org/wiki/File:King_Zog_I.jpg) · Q60699 · v183
 - [ ] **Zorka du Monténégro** (1864–1890 ; Petrović-Njegoš · Princesse de Serbie) `59afdc4a` — image (peinture, miniature ou photo) · Public domain · [Princess_Zorka_of_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Princess_Zorka_of_Montenegro.jpg) · Q226738 · v181
+- [ ] **Zwentibold** (870–900 ; Carolingiens · Roi de Lotharingie) `5213b631` — image (peinture, miniature ou photo) · Public domain · [Zwentibold-king.png](https://commons.wikimedia.org/wiki/File:Zwentibold-king.png) · wp:fr · v185
 - [ ] **Žygimantas Kęstutaitis** (1365–1440 ; Gediminides · Grand-duc de Lituanie) `00d20cf3` — image (peinture, miniature ou photo) · PD · [Žygimont_Kiejstutavič._Жыгімонт_Кейстутавіч_(XIX).jpg](https://commons.wikimedia.org/wiki/File:%C5%BDygimont_Kiejstutavi%C4%8D._%D0%96%D1%8B%D0%B3%D1%96%D0%BC%D0%BE%D0%BD%D1%82_%D0%9A%D0%B5%D0%B9%D1%81%D1%82%D1%83%D1%82%D0%B0%D0%B2%D1%96%D1%87_%28XIX%29.jpg) · Q1091376 · v178
 
 ## B1. Sans photo — aucune année connue
 
-- [ ] **Abd al-Haqq Ier** (sans année ; Mérinides · Émir mérinide (1215-1217)) `458d574b`
-- [ ] **Abd al-Latif Mirza** (sans année ; Timourides · Souverain timouride (1449-1450)) `cd1aa93a`
-- [ ] **Abd al-Malik II** (sans année ; Samanides · Émir samanide (999)) `ae26f9b8`
-- [ ] **Abd al-Rashid** (sans année ; Ghaznévides · Sultan ghaznévide (1049-1052)) `3c182b10`
-- [ ] **Abd al-Razzaq** (sans année ; Timourides · Souverain de Kaboul (1502)) `c35cc3ec`
-- [ ] **Abdullah ben Ahmad** (sans année ; Al Khalifa · Co-régent de Bahreïn (1795-1843)) `41f4e967`
-- [ ] **Abdullah Ier ben Sabah** (sans année ; Al Sabah · Cheikh du Koweït (1762-1814)) `db1d66f0`
-- [ ] **Abu al-Hasan Ali** (sans année ; Mérinides · Sultan mérinide (1331-1351)) `a46b2eb5`
-- [ ] **Abu al-Rabi Sulayman** (sans année ; Mérinides · Sultan mérinide (1308-1310)) `56097673`
-- [ ] **Abu Amir Abdallah** (sans année ; Mérinides · Sultan mérinide (1396-1397)) `c2b00a05`
-- [ ] **Abu Bakr** (sans année ; Sultanat de Delhi · Sultan de Delhi (1389-1390)) `87b1b50e`
-- [ ] **Abu Faris Abd al-Aziz Ier** (sans année ; Mérinides · Sultan mérinide (1365-1372)) `effd74da`
-- [ ] **Abu Faris Musa** (sans année ; Mérinides · Sultan mérinide (1384-1386)) `735a917a`
-- [ ] **Abu Muhammad Abd al-Haqq II** (sans année ; Mérinides · Dernier sultan mérinide (1420-1465)) `a8b18aea`
-- [ ] **Abu Sa'id Mirza** (sans année ; Timourides · Souverain timouride (1459-1469)) `b9f8fe30`
-- [ ] **Abu Said Uthman II** (sans année ; Mérinides · Sultan mérinide (1310-1331)) `b7562d7e`
-- [ ] **Abu Said Uthman III** (sans année ; Mérinides · Sultan mérinide (1398-1420)) `f0f011e2`
-- [ ] **Abu Salim Ibrahim** (sans année ; Mérinides · Sultan mérinide (1359-1361)) `2102f80e`
-- [ ] **Abu Thabit Amir** (sans année ; Mérinides · Sultan mérinide (1307-1308)) `378ab1e2`
-- [ ] **Abu Yaqub Yusuf an-Nasr** (sans année ; Mérinides · Sultan mérinide (1286-1307)) `7d451cad`
-- [ ] **Abu Yusuf Yaqub** (sans année ; Mérinides · Sultan mérinide (1258-1286)) `32ca17d4`
-- [ ] **Abu Zayyan Muhammad III** (sans année ; Mérinides · Sultan mérinide (1372-1374)) `985d2066`
-- [ ] **Adélaïde d'Alsace** (sans année) `5e77fab0`
-- [ ] **Adélaïde d'Eilenburg** (sans année ; Wettin (Eilenburg) · Margravine d'Autriche) `dfc52cdc`
-- [ ] **Adélaïde de Montferrat** (sans année ; Montferrat · Duchesse de Brunswick-Lunebourg) `5e1c693a`
-- [ ] **Adosinda Gutiérrez** (sans année) `3e376af4`
-- [ ] **Aelia Flaccilla** (sans année ; Théodosiens · Première épouse de Théodose Ier, augusta (379-386)) `9b676ced`
-- [ ] **Aéropos Ier** (sans année ; Argéades · Roi de Macédoine (v. 563 av. J.-C.)) `d11c882a`
-- [ ] **Æthelflæd** (sans année ; Épouse du roi d'Angleterre) `adb24fff`
-- [ ] **Agnès Birgersdotter** (sans année ; Folkung · Enfant de Birger) `c0f92cda`
-- [ ] **Agnès de Bohême** (sans année) `9c5cdff2`
-- [ ] **Agnès de Pologne (princesse de Kiev)** (sans année ; Piast · Princesse de Kiev) `418b7fc3`
-- [ ] **Agnès de Sarrebruck** (sans année ; Duchesse de Souabe) `69724d89`
-- [ ] **Agnès de Thuringe** (sans année ; Ludowingiens (Thuringe) · Duchesse de Mödling) `0c6815b3`
-- [ ] **Ahmad Chéhab** (sans année ; Chéhab · Prétendant à l'émirat, fils de Haydar) `9651508a`
-- [ ] **Ahmad ibn Asad** (sans année ; Samanides · Gouverneur samanide de Fergana (819-864/5)) `8c6eba6a`
-- [ ] **Ahmad ibn Buya (Muizz al-Dawla)** (sans année ; Bouyides · Émir d'Irak (945-967)) `cca6517e`
-- [ ] **Ahmad Mirza** (sans année ; Timourides · Souverain de Samarcande (1469-1494)) `e7590f81`
-- [ ] **Al-Afdal al-Abbas** (sans année ; Rasoulides · Sultan rasoulide (1363-1377)) `741aee16`
-- [ ] **Al-Ashraf Ismail I** (sans année ; Rasoulides · Sultan rasoulide (1377-1400)) `401acfdd`
-- [ ] **Al-Ashraf Khalil** (sans année ; Qalawunides · Sultan (1290-1293)) `b6d3a0ff`
-- [ ] **Al-Ashraf Kujuk** (sans année ; Qalawunides · Sultan (1341-1342)) `e9c95c36`
-- [ ] **Al-Ashraf Shaban II** (sans année ; Qalawunides · Sultan (1363-1377)) `16e67add`
-- [ ] **Al-Kamil Shaban** (sans année ; Qalawunides · Sultan (1345-1346)) `af9715e3`
-- [ ] **Al-Mansur Abu Bakr** (sans année ; Qalawunides · Sultan (1341)) `94e51ea2`
-- [ ] **Al-Mansur Ali II** (sans année ; Qalawunides · Sultan (1377-1381)) `11fbfde1`
-- [ ] **Al-Mansur Muhammad** (sans année ; Qalawunides · Sultan (1361-1363)) `9e7715e3`
-- [ ] **Al-Muzaffar Hajji** (sans année ; Qalawunides · Sultan (1346-1347)) `fce47f99`
-- [ ] **Ala al-Din Husayn** (sans année ; Ghurides · Souverain ghouride (1149-1161)) `df16c84a`
-- [ ] **Alberade de Buonalbergo** (sans année ; Buonalbergo · Première épouse de Robert Guiscard) `22a95b32`
-- [ ] **Alcétas** (sans année ; Argéades · Roi de Macédoine (v. 533 av. J.-C.)) `9bfa5fc4`
-- [ ] **Alexandra de Polotsk** (sans année ; Polotsk (Biélorussie) · Épouse d'Alexandre Nevski) `e8bbceaf`
-- [ ] **Alexandra Veliaminova** (sans année ; Veliaminov (boyards) · Grande-princesse de Moscou) `04376e17`
-- [ ] **Alexandre Ier le Philhellène** (sans année ; Argéades · Roi de Macédoine (498/7-454 av. J.-C.)) `56d67a1d`
-- [ ] **Ali (Baha ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1048-1049)) `c3f13c0f`
-- [ ] **Ali ben Khalifa** (sans année ; Al Khalifa · Hakim de Bahreïn (1868-1869)) `87f79390`
-- [ ] **Ali ibn Buya (Imad al-Dawla)** (sans année ; Bouyides · Émir de Fars (934-949)) `984e74d0`
-- [ ] **Ali Mirza** (sans année ; Timourides · Souverain de Boukhara (1495-1500)) `8aa2ed90`
-- [ ] **Alix d'Ibelin (épouse d'Hugues IV)** (sans année ; Ibelin · Reine de Chypre) `85f0c63e`
-- [ ] **Amélie de Nassau-Siegen** (sans année ; Nassau-Siegen · Comtesse palatine de Sulzbach) `b0575dee`
-- [ ] **Amonotoyototsu-hime** (sans année ; Impératrice du Japon) `0634415f`
-- [ ] **Amyntas Ier** (sans année ; Argéades · Roi de Macédoine (v. 512-498/7 av. J.-C.)) `1089a451`
-- [ ] **Amyntas II le Petit** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `64e90236`
-- [ ] **Amyntas IV** (sans année ; Argéades · Roi de Macédoine (360/59 av. J.-C., contesté)) `37943dbd`
-- [ ] **An-Nasir Ahmad** (sans année ; Qalawunides · Sultan (1342)) `df25adee`
-- [ ] **An-Nasir Hasan** (sans année ; Qalawunides · Sultan (1347-1351 ; 1354-1361)) `941a9192`
-- [ ] **An-Nasir Muhammad** (sans année ; Qalawunides · Sultan (1293-1294 ; 1299-1309 ; 1310-1341)) `39d2d97d`
-- [ ] **Ana (Anastasia), épouse de Stefan Nemanja** (sans année ; Origine serbe (sans précision) · Grande-župane) `86eb60ee`
-- [ ] **Anastasia de Smolensk** (sans année ; Rurikides de Smolensk · Princesse de Zvenigorod) `f28a41d8`
-- [ ] **Anaukpetlun** (sans année ; Toungoo · Roi (1605-1628)) `626ffae8`
-- [ ] **Ang Duong** (sans année ; Norodom / Sisowath · Roi du Cambodge, père de Norodom) `d692baab`
-- [ ] **Anna Maria Šemberová de Boskovice** (sans année ; Boskovice (Moravie) · Princesse de Liechtenstein) `7cf456ac`
-- [ ] **Anna Terter** (sans année ; Terter (Bulgarie) · Reine de Serbie) `90a8b00b`
-- [ ] **Anne de Hesse (comtesse palatine de Deux-Ponts)** (sans année ; Hesse · Comtesse palatine de Deux-Ponts) `f6a15f99`
-- [ ] **Anne de Nassau-Siegen** (sans année ; Nassau-Siegen · Duchesse de Brunswick-Lunebourg) `41c3994b`
-- [ ] **Anne de Novgorod (Mstislavna)** (sans année ; Riourikides (Galicie-Volhynie) · Princesse de Galicie-Volhynie) `266a37db`
-- [ ] **Anne de Valachie (impératrice des Serbes)** (sans année ; Basarab · Impératrice des Serbes) `d3560121`
-- [ ] **Anne Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4b3fe090`
-- [ ] **Anne-Éléonore de Hesse-Darmstadt** (sans année ; Hesse · Duchesse de Brunswick-Calenberg) `a4ff09d5`
-- [ ] **Anne-Euphrosyne (Anna Angelina)** (sans année ; Ange (Byzance) · Princesse de Galicie-Volhynie) `1e1d4b87`
-- [ ] **Antiochos (fils d'Antiochos III)** (sans année ; Séleucides · Co-roi (210-193 av. J.-C.)) `1aa8a347`
-- [ ] **Antiochos (fils de Séleucos IV)** (sans année ; Séleucides · Co-roi (175-170 av. J.-C.)) `f32a57e8`
-- [ ] **Antiochos Ier Sôter** (sans année ; Séleucides · Roi séleucide (281-261 av. J.-C.)) `84a2e297`
-- [ ] **Antiochos III le Grand** (sans année ; Séleucides · Roi séleucide (223-187 av. J.-C.)) `369a55ef`
-- [ ] **Antiochos VI Dionysos** (sans année ; Séleucides · Roi séleucide (145/144-142/141 av. J.-C.)) `99d00425`
-- [ ] **Antiochos VII Sidétès** (sans année ; Séleucides · Roi séleucide (138-129 av. J.-C.)) `ec2e1d02`
-- [ ] **Antonia la Jeune** (sans année ; Julio-Claudiens · Mère de Germanicus et de Claude) `b9bba75c`
-- [ ] **Aq Sunqur al-Hajib** (sans année ; Zengides · Père de Zengi) `6bff64b0`
-- [ ] **Argaios Ier** (sans année ; Argéades · Roi de Macédoine (v. 623 av. J.-C.)) `25161074`
-- [ ] **Arslan-Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1116-1117)) `19612a5a`
-- [ ] **As-Salih Hajji II** (sans année ; Qalawunides · Sultan (1381-1382 ; 1389-1390)) `b54a851a`
-- [ ] **As-Salih Ismail** (sans année ; Qalawunides · Sultan (1342-1345)) `93be2f2f`
-- [ ] **As-Salih Salih** (sans année ; Qalawunides · Sultan (1351-1354)) `1e196784`
-- [ ] **Asad ibn Saman** (sans année ; Samanides · Ancêtre de la dynastie samanide) `162d8ee2`
-- [ ] **Ashoka** (sans année ; Maurya · Empereur maurya (268-232 av. J.-C.)) `50d1446c`
-- [ ] **Åsta Gudbrandsdatter** (sans année ; Gudbrandsdal · Mère d'Olaf II et de Harald Hardrada) `dbe4c750`
-- [ ] **Atia** (sans année ; Julio-Claudiens · Mère d'Auguste) `36710fe6`
-- [ ] **Bahram Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1117-1157)) `996a0c05`
-- [ ] **Bayinnaung** (sans année ; Toungoo · Roi (1550-1581)) `1344c854`
-- [ ] **Baysonqor Mirza** (sans année ; Timourides · Souverain de Samarcande (1495-1497)) `d8e76a19`
-- [ ] **Béatrice de Viennois** (sans année ; Viennois · Comtesse de Savoie) `7407a467`
-- [ ] **Béatrice Fieschi** (sans année ; Fieschi · Seconde épouse de Thomas II) `234bb352`
-- [ ] **Beli ap Rhun** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 580-599)) `17ee639f`
-- [ ] **Berkyaruq** (sans année ; Seldjoukides · Sultan seldjoukide) `9f102e32`
-- [ ] **Bethoc** (sans année ; Écosse · Fille de Malcolm II) `e2fc6144`
-- [ ] **Bianca Lancia** (sans année ; Lancia · Épouse de Frédéric II) `595a15cc`
-- [ ] **Boleslaw Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `fbf20ca2`
-- [ ] **Boril** (sans année ; Asen · Tsar de Bulgarie (1207-1218), neveu de Kaloyan) `0a84240a`
-- [ ] **Božena** (sans année ; Noblesse tchèque · Épouse d'Oldřich, mère de Bretislav Ier) `0e02f0d3`
-- [ ] **Brigitte Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4a656a0e`
-- [ ] **Budhagupta** (sans année ; Gupta · Empereur gupta (476-495)) `b70ae846`
-- [ ] **Buya** (sans année ; Bouyides · Père des trois premiers émirs bouyides) `2e224187`
-- [ ] **Cadfan ap Iago** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 616-625)) `76d46c3e`
-- [ ] **Cadwallon Lawhir ap Einion** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 500-534)) `bc2cf851`
-- [ ] **Calinichia (épouse de Radu Ier)** (sans année ; Origine incertaine · Doamna de Valachie) `db120f8a`
-- [ ] **Cao Kai (prince de Rencheng)** (sans année ; Cao (Wei) · Fils de Cao Zhang (selon une hypothèse)) `debdf985`
-- [ ] **Cao Song** (sans année ; Cao (Wei) · Père de Cao Cao) `5bafa790`
-- [ ] **Cao Yu (prince de Yan)** (sans année ; Cao (Wei) · Fils de Cao Cao, père de Cao Huan) `c4366798`
-- [ ] **Catherine d'Anhalt-Bernbourg** (sans année ; Anhalt · Duchesse de Brunswick-Lunebourg) `83214f8a`
-- [ ] **Catherine Eriksdotter** (sans année ; Suède · Fille d'Éric IX) `3e520d0f`
-- [ ] **Catherine Ingesdotter** (sans année ; Suède · Princesse de Suède) `762007e5`
-- [ ] **Catherine Kosača** (sans année ; Kosača (Herzégovine) · Reine de Bosnie) `5c16d26c`
-- [ ] **Catherine Telegdi** (sans année ; Telegdi (Hongrie) · Noble hongroise) `8761abaf`
-- [ ] **Catherine Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `9a04a20f`
-- [ ] **Catherine-Agathe de Ribeaupierre (Rappoltstein)** (sans année ; Ribeaupierre · Comtesse palatine de Birkenfeld-Bischwiller) `106e1419`
-- [ ] **Catherine, fille du roi Birger** (sans année ; Folkung · Enfant de Birger) `2efe2976`
-- [ ] **Cécile Månsdotter Eka** (sans année ; Eka · Noble suédoise) `6b076ad8`
-- [ ] **Cennétig mac Lorcáin** (sans année ; Dál gCais · Roi de Thomond, père de Brian Boru) `72f31a68`
-- [ ] **Chandragupta Ier** (sans année ; Gupta · Empereur gupta (319-335)) `dee68bad`
-- [ ] **Chandragupta II** (sans année ; Gupta · Empereur gupta (375-415)) `43643782`
-- [ ] **Chimnechilde des Francs** (sans année ; Mérovingiens · Reine des Francs) `db7389c6`
-- [ ] **Christine Abrahamsdotter** (sans année ; Abrahams · Reine de Suède) `b08ee63e`
-- [ ] **Christine Björnsdotter** (sans année ; Björn · Reine de Suède) `4a37a67f`
-- [ ] **Christine Hvide** (sans année ; Hvide · Reine de Suède) `4abf1fa9`
-- [ ] **Christine Ingesdotter** (sans année ; Suède · Princesse de Suède, épouse de Mstislav Ier) `90de3dcf`
-- [ ] **Christine Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `86891117`
-- [ ] **Christine-Wilhelmine de Hesse-Eschwege** (sans année ; Hesse · Duchesse de Brunswick-Bevern) `6565d969`
-- [ ] **Comte Théodose** (sans année ; Théodosiens · Père de Théodose Ier) `4a853f98`
-- [ ] **Conrad II d'Italie** (sans année ; Saliens · Roi d'Italie) `dba4d024`
-- [ ] **Consort Chen (mère de Zhi)** (sans année ; Chen · Mère de Zhi) `0b0121be`
-- [ ] **Consort Ding (mère de Ai)** (sans année ; Ding · Concubine de Liu Kang) `6db4ee50`
-- [ ] **Consort Jia** (sans année ; Jia · Concubine de Ming, mère de Zhang) `0d347272`
-- [ ] **Consort Shi (épouse de Liu Ju)** (sans année ; Shi · Épouse du prince héritier Liu Ju) `51b0959e`
-- [ ] **Consort Wei (mère de Ping)** (sans année ; Wei · Concubine de Liu Xing) `3b59fe6c`
-- [ ] **Constance de Hongrie (princesse de Galicie)** (sans année ; Árpád · Princesse de Galicie) `37cfa2d6`
-- [ ] **Constance Gallus** (sans année ; Constantiniens · César) `42f08ae4`
-- [ ] **Constance Morosini** (sans année ; Morosini (Venise) · Reine de Syrmie) `affd856c`
-- [ ] **Constantia (épouse de Gratien)** (sans année ; Constantiniens · Fille de Constance II) `70131c76`
-- [ ] **Contessina de' Bardi** (sans année ; Bardi · Épouse de Cosimo l'Ancien) `2eeccb07`
-- [ ] **Couronne unifiée Maison Stuart Angleterre** (sans année) `f62580a1`
-- [ ] **Cuneglasus** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `7d5cfa2f`
-- [ ] **Dame Bian (impératrice Wuxuan)** (sans année ; Bian · Épouse de Cao Cao, mère de Cao Pi) `27151f5b`
-- [ ] **Dame Ding (épouse de Cao Cao)** (sans année ; Ding · Première épouse de Cao Cao) `8bbd0b22`
-- [ ] **Dame Dong (impératrice douairière Xiaoren)** (sans année ; Dong · Mère de Ling) `731e2e91`
-- [ ] **Dame Gan** (sans année ; Gan · Concubine de Liu Bei, mère de Liu Shan (selon le texte)) `444a6124`
-- [ ] **Dame He (mère de Sun Hao)** (sans année ; He · Concubine de Sun He, impératrice douairière He) `92bbb805`
-- [ ] **Dame Li (Li Zhaoyi)** (sans année ; Li · Concubine de Liu Shan, mère de Liu Xuan) `8e36fe89`
-- [ ] **Dame Mi** (sans année ; Mi · Épouse de Liu Bei) `31b6aa9e`
-- [ ] **Dame Qu** (sans année ; Qu · Mère de Wang Mang) `b8d018f8`
-- [ ] **Dame Sun (Sun Shangxiang)** (sans année ; Sun (Wu) · Sœur cadette de Sun Quan, épouse de Liu Bei) `28d04a60`
-- [ ] **Dame Wang Yuanji (王媛姬, mère de Huai)** (sans année ; Wang · Concubine de Wu, mère de Huai) `3bc3bb84`
-- [ ] **Dame Wu (impératrice Wulie)** (sans année ; Wu · Épouse de Sun Jian) `ffdc900f`
-- [ ] **Dame Xun (fille de Xun Xu)** (sans année ; Xun · Mère de Min) `78c0bd6e`
-- [ ] **Dasharatha Maurya** (sans année ; Maurya · Empereur maurya (232-224 av. J.-C.)) `42de244f`
-- [ ] **Demetrius Zvonimir** (sans année ; Trpimirović · Roi de Croatie (1075-1089)) `f29d0341`
-- [ ] **Dong Zhaoyi** (sans année ; Dong · Concubine de Ai) `489c4069`
-- [ ] **Donika Arianiti** (sans année ; Arianiti (Albanie) · Épouse de Skanderbeg) `82a33297`
-- [ ] **Dorothée de Bulgarie (reine de Bosnie)** (sans année ; Chichman · Reine de Bosnie) `21d8f861`
-- [ ] **Dragana Lazarević** (sans année ; Lazarević · Tsarine de Bulgarie) `4db92756`
-- [ ] **Drahomíra** (sans année ; Stodorans (Hévelles) · Duchesse de Bohême, régente) `7d37afc8`
-- [ ] **Échive d'Ibelin** (sans année ; Ibelin · Reine de Chypre) `34cd8af1`
-- [ ] **Édouard de Guimarães** (sans année) `2eda0e54`
-- [ ] **Edwige de Kybourg** (sans année) `ee7a15a9`
-- [ ] **Ehenmihen** (sans année ; Oba du Bénin · Oba du Bénin) `1d30a1ae`
-- [ ] **Einion Yrth ap Cunedda** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 470-480)) `6fc4ca46`
-- [ ] **Elena Maria Catargiu** (sans année ; Catargiu (Moldavie) · Mère de Milan Ier) `ba95ff2e`
-- [ ] **Éléonore-Barbara de Thun-Hohenstein** (sans année ; Thun-Hohenstein · Princesse de Liechtenstein) `fe81575b`
-- [ ] **Élisabeth d'Anhalt-Zerbst** (sans année ; Anhalt · Électrice de Brandebourg (troisième épouse de Jean-Georges)) `d13e6a4e`
-- [ ] **Élisabeth de Gniewkowo (Couïavie)** (sans année ; Piast (Couïavie-Gniewkowo) · Banesse de Bosnie) `b31007bb`
-- [ ] **Élisabeth de Saxe (duchesse de Gênes)** (sans année ; Wettin · Duchesse de Gênes) `4c112e03`
-- [ ] **Élisabeth de Serbie (épouse d'Étienne Ier Kotromanić)** (sans année ; Nemanjić · Banesse de Bosnie) `83cea2ac`
-- [ ] **Élisabeth de Sicile** (sans année ; Anjou-Sicile · Reine de Hongrie) `ffbadba6`
-- [ ] **Élisabeth Douglas** (sans année ; Douglas · Duchesse en Bavière) `eac6f5a9`
-- [ ] **Élisabeth Szilágyi** (sans année ; Szilágyi (noblesse hongroise) · Épouse de Jean Hunyadi) `38a96846`
-- [ ] **Elvira Mendes** (sans année) `b685f2d9`
-- [ ] **Elvire Menéndez** (sans année) `8285324f`
-- [ ] **Erdmuthe-Marie-Thérèse de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `f437be00`
-- [ ] **Ermenberge** (sans année ; Mérovingiens · Reine des Francs) `f751b1e1`
-- [ ] **Ermengarde d'Oettingen** (sans année) `a9751a8d`
-- [ ] **Ermengarde de Henneberg** (sans année ; Comptesse palatin du Rhin) `3fd08c3e`
-- [ ] **Ernest-Frédéric III Charles de Saxe-Hildburghausen** (sans année ; Wettin (Saxe-Hildburghausen) · Duc de Saxe-Hildburghausen) `f7f2a6fe`
-- [ ] **Esim Khan** (sans année ; Khanat kazakh · Khan kazakh (1598-1628)) `d50d5a92`
-- [ ] **Étienne Držislav** (sans année ; Trpimirović · Roi de Croatie (969-997)) `173d7fbf`
-- [ ] **Étienne Ier** (sans année ; Trpimirović · Roi de Croatie (1030-1058)) `9df7815f`
-- [ ] **Étienne Ier Kotromanić** (sans année ; Kotromanić · Ban de Bosnie) `5756e926`
-- [ ] **Eudokia Angelina** (sans année ; Ange (Byzance) · Reine de Serbie) `1f5179b4`
-- [ ] **Eudoxie de Souzdal** (sans année ; Rurikides de Souzdal-Nijni-Novgorod · Grande-princesse de Moscou) `8b43e638`
-- [ ] **Euphémie de Rügen** (sans année ; Rügen · Reine de Norvège) `5eb0d76f`
-- [ ] **Euphémie de Suède** (sans année ; Folkung · Duchesse de Mecklembourg) `ca3e86c8`
-- [ ] **Eupraxie (Cneajna) de Moldavie** (sans année ; Mușat · Épouse de Vlad II Dracul) `162c799a`
-- [ ] **Eweka I** (sans année ; Oba du Bénin · Premier Oba de la dynastie d'Edo (couronné vers 1200)) `602f9127`
-- [ ] **Fakhr al-Dawla** (sans année ; Bouyides · Émir de Ray (976-980 ; 984-997)) `a88f522f`
-- [ ] **Fakhr al-Din Masud** (sans année ; Ghurides · Souverain à Bamiyan (1152-1163)) `1c98386d`
-- [ ] **Fan Xiandou** (sans année ; Fan · Mère de Guangwu) `db5179f0`
-- [ ] **Farrukh-Zad** (sans année ; Ghaznévides · Sultan ghaznévide (1053-1059)) `0d2902a8`
-- [ ] **Fath al-Din Umar** (sans année ; Zengides · Co-souverain de Sinjar (1219-1220)) `f7ac5722`
-- [ ] **Fausta** (sans année ; Constantiniens · Épouse de Constantin Ier) `9e042b24`
-- [ ] **Faustine** (sans année ; Constantiniens · Mère de Constantia) `590306ed`
-- [ ] **Félicie de Sicile** (sans année ; Hauteville (Sicile) · Reine de Hongrie) `3e145ffa`
-- [ ] **Ferdinand-Albert Ier de Brunswick-Bevern** (sans année ; Welf (Brunswick-Bevern) · Duc de Brunswick-Bevern) `fd805151`
-- [ ] **Filip Eriksson** (sans année ; Suède · Fils d'Éric IX) `a9b4bafe`
-- [ ] **Flavia Thermantia** (sans année ; Théodosiens · Mère de Théodose Ier) `a6b4ea7c`
-- [ ] **Flavius Dalmatius** (sans année ; Constantiniens · Fils de Constance Chlore et de Théodora) `cea79c68`
-- [ ] **Froiluba** (sans année) `efd6acf8`
-- [ ] **Fruela de Cantabrie** (sans année) `63852b8a`
-- [ ] **Futaji Irihime** (sans année ; Impératrice du Japon) `66feba9a`
-- [ ] **Galla** (sans année ; Théodosiens · Seconde épouse de Théodose Ier) `888ca6ab`
-- [ ] **Galla (mère de Gallus)** (sans année ; Constantiniens · Mère de Constance Gallus) `d0465998`
-- [ ] **Gaudiosa** (sans année) `b35ebc7e`
-- [ ] **Ghatotkacha** (sans année ; Gupta · Roi gupta (v. 280/290-319)) `fac4d891`
-- [ ] **Gojslav** (sans année ; Trpimirović · Roi de Croatie (1000-1020)) `5edae18a`
-- [ ] **Gruffudd ap Llywelyn** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1039-1063)) `25b0f1f8`
-- [ ] **Gytha de Wessex (épouse supposée de Monomaque)** (sans année ; Godwine (Wessex) · Princesse de Wessex (mariage attesté seulement par Saxo Grammaticus)) `ff621278`
-- [ ] **Hannibalianus** (sans année ; Constantiniens · Fils de Flavius Dalmatius) `5a6d5ed9`
-- [ ] **Haqnazar Khan** (sans année ; Khanat kazakh · Khan kazakh (1538-1580)) `5ee9c639`
-- [ ] **Harald Grenske** (sans année ; Norvège · Roi de Vestfold) `38f667cf`
-- [ ] **Harima no Inabi no Ōiratsume** (sans année ; Impératrice du Japon) `68c7a220`
-- [ ] **Hasan ibn Buya (Rukn al-Dawla)** (sans année ; Bouyides · Émir de Ray (935-976)) `49feb3b4`
-- [ ] **Hedwige de Cieszyn** (sans année ; Piast de Cieszyn · Épouse d'Étienne Zápolya) `efdb2199`
-- [ ] **Hedwige de Holstein-Rendsbourg** (sans année) `ffa763b8`
-- [ ] **Hélène** (sans année ; Helena · Reine de Suède, épouse d'Inge) `eeb03b59`
-- [ ] **Hélène** (sans année ; Constantiniens · Mère de Constantin Ier) `df8d38be`
-- [ ] **Hélène (épouse d'Iouri Dolgorouki)** (sans année ; Origine incertaine (byzantine ?) · Princesse, mère de Vsevolod III) `3a592ff6`
-- [ ] **Hélène (épouse de Julien)** (sans année ; Constantiniens · Fille de Constantin Ier) `a17fcaae`
-- [ ] **Hélène Branković (Marie de Serbie), reine de Bosnie** (sans année ; Branković · Reine de Bosnie) `309b9e48`
-- [ ] **Hélène de Bulgarie (impératrice des Serbes)** (sans année ; Chichman (Bulgarie) · Impératrice des Serbes) `047dd9dd`
-- [ ] **Hélène de Rascie** (sans année ; Maison de Rascie (Serbie) · Reine de Hongrie, régente) `a8d3dfcd`
-- [ ] **Hélène Gattilusio** (sans année ; Gattilusio (Lesbos) · Despotesse de Serbie) `7d9c0c48`
-- [ ] **Hélène Sverkersdotter** (sans année ; Suède · Fille de Sverker Ier) `61bee87a`
-- [ ] **Helvig de Holstein** (sans année ; Holstein · Reine de Suède) `61f11011`
-- [ ] **Helvis de Brunswick-Grubenhagen** (sans année ; Welf (Brunswick-Grubenhagen) · Reine de Chypre) `ba201d68`
-- [ ] **Henri d'Antioche** (sans année ; Poitiers-Antioche · Prince d'Antioche, père d'Hugues III) `16d612db`
-- [ ] **Hermann Ier de Celje** (sans année ; Comtes de Celje · Comte de Celje) `d6cc8771`
-- [ ] **Hibasu-hime** (sans année ; Impératrice du Japon) `8af3201f`
-- [ ] **Homuda Mawaka** (sans année) `76800d86`
-- [ ] **Hu Ji** (sans année ; Hu (peuples du Nord) · Mère probable de Qin Er Shi) `a7890325`
-- [ ] **Iago ap Beli** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 599-616)) `0b458a42`
-- [ ] **Ibrahim ibn Ilyas** (sans année ; Samanides · Gouverneur samanide (856-867)) `a0a69a8d`
-- [ ] **Ibrahim Mbombo Njoya** (sans année ; Bamoun · Mfon des Bamoun (1992-2021)) `de081e73`
-- [ ] **Ida de Formbach-Ratelnberg** (sans année ; Formbach-Ratelnberg (Bavière) · Margravine d'Autriche) `5b393652`
-- [ ] **Ikagashikome** (sans année ; Impératrice du Japon) `26ae8e93`
-- [ ] **Imad al-Din Shahanshah** (sans année ; Zengides · Émir de Sinjar (1219-1220)) `31d853ae`
-- [ ] **Imad al-Din Zengi II** (sans année ; Zengides · Émir de Sinjar et d'Alep (1171-1197)) `551b0d8d`
-- [ ] **Impératrice Bian (épouse de Cao Huan)** (sans année ; Bian · Impératrice de Wei (263)) `f9c6a41b`
-- [ ] **Impératrice Bian (épouse de Cao Mao)** (sans année ; Bian · Impératrice de Wei) `fd911d79`
-- [ ] **Impératrice Dayi (Wang)** (sans année ; Wang · Concubine de Sun Quan, mère de Sun He et de Sun Ba) `8370c23c`
-- [ ] **Impératrice Jing (dame Zhu)** (sans année ; Zhu · Impératrice du Wu, épouse de Sun Xiu) `d49dca3c`
-- [ ] **Impératrice Jinghuai (Wang)** (sans année ; Wang · Concubine de Sun Quan (mère de Sun Xiu selon l'infobox)) `3c01666a`
-- [ ] **Impératrice Quan (épouse de Sun Liang)** (sans année ; Quan · Impératrice du Wu (253)) `944b8b5c`
-- [ ] **Impératrice Teng (épouse de Sun Hao)** (sans année ; Teng · Impératrice du Wu) `44ee93fc`
-- [ ] **Impératrice Wang (épouse de Cao Fang)** (sans année ; Wang · Impératrice de Wei (254)) `d256faf8`
-- [ ] **Impératrice Wu (Mu)** (sans année ; Wu · Épouse de Liu Bei (impératrice douairière Mu)) `5436a5be`
-- [ ] **Impératrice Xiao'ai (Fu Daijun)** (sans année ; Fu · Impératrice de Chine (épouse de Ai)) `83115d14`
-- [ ] **Impératrice Zhang (cadette)** (sans année ; Zhang (Zhang Fei) · Impératrice du Shu Han (238), sœur cadette de Jing'ai) `6fffd7ed`
-- [ ] **Impératrice Zhang (épouse de Cao Fang)** (sans année ; Zhang · Impératrice de Wei, déposée en 254) `ddf4c132`
-- [ ] **Inconnue** (sans année) `14a53378`
-- [ ] **Inconnue** (sans année) `4a54452b`
-- [ ] **Inconnue** (sans année) `c8c1617c`
-- [ ] **Inconnue** (sans année) `b746265f`
-- [ ] **Inconnue** (sans année) `39796b35`
-- [ ] **Inconnue** (sans année) `f7b600b6`
-- [ ] **Inconnue** (sans année) `fdef35ca`
-- [ ] **Inconnue** (sans année) `c73bef6d`
-- [ ] **Inconnue** (sans année) `9cd1be84`
-- [ ] **Inconnue** (sans année) `00152c56`
-- [ ] **Inconnue** (sans année) `3cecbae7`
-- [ ] **Inconnue** (sans année) `82382a3b`
-- [ ] **Inconnue** (sans année) `7f15ddfd`
-- [ ] **Inconnue** (sans année) `e803653d`
-- [ ] **Inconnue** (sans année) `ae902d56`
-- [ ] **Ingamoder** (sans année ; Ingamoder · Reine de Suède) `bbee0ea9`
-- [ ] **Ingeborg de Danemark (fille d'Éric IV)** (sans année ; Estridsen · Reine de Norvège) `3c9c9a65`
-- [ ] **Ingegärd Sverkersdotter** (sans année ; Suède · Fille de Sverker Ier) `ef8ad0a4`
-- [ ] **Ingrid Ragnvaldsdatter** (sans année ; Ragnvald · Reine de Norvège) `b173c685`
-- [ ] **Ingrid Ylva** (sans année ; Ylva · Mère de Birger Jarl) `d2f512a5`
-- [ ] **Ioki Iribiko** (sans année) `0851ec42`
-- [ ] **Irène Comnène Doukas** (sans année ; Doukas (Épire) · Tsarine de Bulgarie) `8efec647`
-- [ ] **Irène Lécapène (Maria)** (sans année ; Lécapène (Byzance) · Tsarine de Bulgarie) `7a6f0c3c`
-- [ ] **Isabelle de Lusignan (fille d'Hugues Ier)** (sans année ; Lusignan · Princesse d'Antioche) `18ed6f82`
-- [ ] **Ismail de Ghazni** (sans année ; Ghaznévides · Émir ghaznévide (997-998)) `26b2e575`
-- [ ] **Ismail Muntasir** (sans année ; Samanides · Dernier émir samanide (1000-1005)) `be711d97`
-- [ ] **Ivan Stéphane** (sans année ; Chichman · Tsar de Bulgarie (1330-1331)) `954e6f16`
-- [ ] **Izz al-Din Masud I** (sans année ; Zengides · Émir de Mossoul (1180-1193)) `51c6317b`
-- [ ] **Izz al-Din Masud II** (sans année ; Zengides · Émir de Mossoul (1211-1218)) `d3549e0a`
-- [ ] **Jalal al-Din Mahmud** (sans année ; Zengides · Co-souverain de Sinjar (1219-1220)) `36da28c2`
-- [ ] **Janibek Khan** (sans année ; Khanat kazakh · Khan kazakh (1473-1480)) `2266c751`
-- [ ] **Jean (fils de Théodose Ier)** (sans année ; Théodosiens · Fils de Théodose Ier et de Galla) `74bbdda8`
-- [ ] **Jean sans Peur** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1404-1419)) `4a30e038`
-- [ ] **Jeanne de Croÿ** (sans année ; Croÿ · Comtesse palatine de Deux-Ponts) `8b27a39c`
-- [ ] **Jeanne-Béatrice de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `ac6100fd`
-- [ ] **Jelena Jakšić** (sans année ; Jakšić (Serbie-Hongrie) · Despotesse titulaire de Serbie) `38e2bef4`
-- [ ] **Jelena Jovanović (épouse de Karađorđe)** (sans année ; Jovanović (Serbie) · Épouse de Karađorđe) `74748684`
-- [ ] **Jerina Branković (épouse de Gjon II Kastrioti)** (sans année ; Branković · Princesse, duchesse de Galatina) `7b3fff6d`
-- [ ] **Jimena des Asturies** (sans année) `581b5707`
-- [ ] **Johan Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `7af5ac6f`
-- [ ] **Judith von Kärnten** (sans année) `d767b55e`
-- [ ] **Jules César** (sans année ; Julio-Claudiens · Père adoptif d'Auguste) `bc39726d`
-- [ ] **Julia Domna** (sans année ; Sévères · Épouse de Septime Sévère) `b72b1a81`
-- [ ] **Julia l'Aînée** (sans année ; Julio-Claudiens · Fille d'Auguste) `2977dead`
-- [ ] **Julia la Jeune** (sans année ; Julio-Claudiens · Fille d'Agrippa et de Julia l'Aînée) `24adb1b3`
-- [ ] **Julius Constantius** (sans année ; Constantiniens · Père de Gallus et de Julien) `2a13b036`
-- [ ] **Justine** (sans année ; Théodosiens · Mère de Galla) `bd1d04a2`
-- [ ] **Kamuyaimimi** (sans année) `fbf2a896`
-- [ ] **Kasym Khan** (sans année ; Khanat kazakh · Khan kazakh (1511-1518)) `42e65548`
-- [ ] **Kerei Khan** (sans année ; Khanat kazakh · Khan kazakh (1456-1473)) `b56b09a9`
-- [ ] **Khalifa ben Salman** (sans année ; Al Khalifa · Co-régent de Bahreïn (1825-1834)) `d4026e55`
-- [ ] **Khalil Mirza** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (quelques mois en 1478)) `c719402d`
-- [ ] **Khusrau Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1157-1160)) `e8b43994`
-- [ ] **Kira Maria (épouse d'Ivan Chichman)** (sans année ; Origine bulgare · Tsarine de Bulgarie) `340ddfac`
-- [ ] **Krešimir Ier** (sans année ; Trpimirović · Roi de Croatie (935-945)) `8581d7d8`
-- [ ] **Krešimir III** (sans année ; Trpimirović · Roi de Croatie (1000-1030)) `d4c21f52`
-- [ ] **Krstinja Vrbica** (sans année ; Vrbica (Monténégro) · Mère de Mirko et de Danilo Ier) `2f0311ac`
-- [ ] **Kumaragupta Ier** (sans année ; Gupta · Empereur gupta (415-455)) `aca8c433`
-- [ ] **Kusi Oboadum** (sans année ; Asantehene · Asantehene (1750-1764)) `bbea3b88`
-- [ ] **Kuwashi-hime** (sans année ; Impératrice du Japon) `abd0c9e1`
-- [ ] **Letsie I** (sans année ; Rois du Lesotho · Chef suprême des Basotho (1870-1891)) `84e5ba22`
-- [ ] **Liang Lanbi** (sans année ; Liang · Impératrice de Chine (épouse de Huai)) `55586810`
-- [ ] **Licinia Eudoxia** (sans année ; Théodosiens · Épouse de Valentinien III) `bd928960`
-- [ ] **Lioubava Zavidich** (sans année ; Zavidich (Novgorod) · Grande-princesse de Kiev) `abcaf421`
-- [ ] **Liu Ao (Wang Hanshi), mère de Gaozu** (sans année ; Wang / Liu · Mère de Gaozu) `bf71591c`
-- [ ] **Liu Chang (père de Ling)** (sans année ; Han (Liu) · Père de Ling) `7e9f29a0`
-- [ ] **Liu Hong (père de Liu Bei)** (sans année ; Liu (Shu Han) · Père de Liu Bei) `8dccff3c`
-- [ ] **Liu Hong (prince de Le'an)** (sans année ; Han (Liu) · Père de Zhi) `110159ed`
-- [ ] **Liu Hui (grand-père de Guangwu)** (sans année ; Han (Liu) · Descendant de Liu Fa, grand-père de Guangwu) `1a3a930b`
-- [ ] **Liu Jin (père de Xuan)** (sans année ; Han (Liu) · Petit-fils de Wu, père de Xuan) `75e295f0`
-- [ ] **Liu Li (prince de Anping)** (sans année ; Liu (Shu Han) · Fils de Liu Bei) `06a385c9`
-- [ ] **Liu Qian** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `30943622`
-- [ ] **Liu Qin (père de Guangwu)** (sans année ; Han (Liu) · Père de Guangwu) `61f72879`
-- [ ] **Liu Shu (prince de Jieduo)** (sans année ; Han (Liu) · Petit-fils de Liu Kai, père de Liu Chang) `6f028e6c`
-- [ ] **Liu Taigong (Liu Tuan)** (sans année ; Han (Liu) · Père de Gaozu) `b3121df1`
-- [ ] **Liu Xun (prince de Xinxing)** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `389b8cc9`
-- [ ] **Liu Yao (prince d'Anding)** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `51831785`
-- [ ] **Liu Yi (marquis de Liwu)** (sans année ; Han (Liu) · Père de Huan, fils de Liu Kai) `58bb15f2`
-- [ ] **Liu Yong (prince de Ganling)** (sans année ; Liu (Shu Han) · Fils de Liu Bei) `3d2cbe62`
-- [ ] **Liu Zan** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `78c2e655`
-- [ ] **Louis de Portugal** (sans année) `a35a8ce8`
-- [ ] **Louise d'Aumont (duchesse de Mazarin)** (sans année ; d'Aumont · Princesse de Monaco, duchesse d'Aumont et de Mazarin) `ebd0612b`
-- [ ] **Lü Wen (Lü Gong)** (sans année ; Lü · Père de l'impératrice Lü, roi Xuan de Lü à titre posthume) `9e700097`
-- [ ] **Luitgarde de Holstein-Itzehoe** (sans année) `d2c209b6`
-- [ ] **Maddalena Visconti** (sans année ; Visconti · Duchesse de Bavière-Landshut) `f3c9aa1a`
-- [ ] **Madeleine-Augusta d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Gotha-Altenbourg) `93b3bb1c`
-- [ ] **Maelgwn ab Owain Gwynedd** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1170-1173)) `bc2d8f61`
-- [ ] **Magnus Minniskiöld** (sans année ; Folkung · Noble de Bjälbo) `4ff2c159`
-- [ ] **Mahaut d'Albon** (sans année ; Albon · Comtesse de Savoie) `3c9c5be3`
-- [ ] **Mahmud al-Malik al-Zahir** (sans année ; Zengides · Émir de Djézireh (1241-1250)) `bca4d415`
-- [ ] **Mahmud I** (sans année ; Seldjoukides · Sultan seldjoukide, proclamé après 1092) `6c659f05`
-- [ ] **Mahmud Mirza** (sans année ; Timourides · Souverain timouride (1469-1495)) `2d3a1b4c`
-- [ ] **Mahyu** (sans année ; Mérinides · Père d'Abd al-Haqq Ier) `d44238b5`
-- [ ] **Malouscha** (sans année ; Origine modeste · Intendante, mère de Vladimir Ier) `2a102c05`
-- [ ] **Mansour Chéhab** (sans année ; Chéhab · Émir du Mont-Liban (démission en 1770)) `45fb0f3f`
-- [ ] **Mara Lazarević** (sans année ; Lazarević · Princesse, épouse de Vuk Branković) `e7f6ab6e`
-- [ ] **Marguerite d'Autriche (duchesse de Bavière-Landshut)** (sans année ; Habsbourg · Duchesse de Bavière-Landshut) `770d3a38`
-- [ ] **Marguerite de Suède** (sans année ; Suède · Reine de Norvège) `27db1dc0`
-- [ ] **Marguerite Eriksdotter** (sans année ; Suède · Fille d'Éric IX, épouse de Sverre) `f46bd387`
-- [ ] **Marguerite Fredkulla** (sans année ; Stenkil · Reine de Norvège (fille du roi suédois Inge)) `67b19a17`
-- [ ] **Marguerite III de Flandre** (sans année ; Valois-Bourgogne · Épouse de Philippe le Hardi (m. 1369)) `5fd64f13`
-- [ ] **Marguerite Ingesdotter** (sans année ; Suède · Princesse de Suède, épouse de Magnus III de Norvège) `75901500`
-- [ ] **Marguerite Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `e9ce6c7e`
-- [ ] **Maria (épouse de Boris Ier)** (sans année ; Origine inconnue · Princesse de Bulgarie) `51083024`
-- [ ] **Maria Gleboevna de Biélozersk** (sans année ; Rurikides de Biélozersk · Princesse de Moscou) `3abe6f9f`
-- [ ] **Maria Iaroslavna de Borovsk** (sans année ; Rurikides de Borovsk-Serpoukhov · Grande-princesse de Moscou) `a28cbb18`
-- [ ] **Maria Oltea** (sans année ; Origine inconnue · Mère d'Étienne le Grand) `8867d4ac`
-- [ ] **Maria Sursuvoul (épouse de Siméon Ier)** (sans année ; Sursuvoul (noblesse bulgare) · Tsarine de Bulgarie) `70f78979`
-- [ ] **Marie de Bourgogne** (sans année ; Valois-Bourgogne · Duchesse de Bourgogne (1477-1482)) `cab4c411`
-- [ ] **Marie de Mecklembourg-Schwerin** (sans année ; Mecklembourg-Schwerin · Duchesse de Poméranie) `41194e80`
-- [ ] **Marie Paléologue (épouse de Dečanski)** (sans année ; Paléologue (Byzance) · Reine de Serbie) `4e1eb367`
-- [ ] **Marie-Anne d'Oettingen-Spielberg** (sans année ; Oettingen-Spielberg · Princesse de Liechtenstein) `8651c9bb`
-- [ ] **Marie-Henriette de La Tour d'Auvergne** (sans année ; La Tour d'Auvergne · Comtesse palatine de Sulzbach) `077b4bf1`
-- [ ] **Marie-Josepha de Harrach** (sans année ; Harrach · Princesse de Liechtenstein) `67c455b9`
-- [ ] **Marietta de Patras** (sans année ; Origine : Patras · Mère de Jacques II) `061af3a4`
-- [ ] **Marina Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `971e418e`
-- [ ] **Märta de Danemark** (sans année ; Estridsen · Reine de Suède, épouse de Birger) `345d74b4`
-- [ ] **Masud II** (sans année ; Ghaznévides · Sultan ghaznévide (1048)) `f0ec7fd0`
-- [ ] **Masud Mirza** (sans année ; Timourides · Souverain de Hissar (1495-1500)) `1a5f538d`
-- [ ] **Mathilde de Nassau** (sans année) `28ebec86`
-- [ ] **Mawdud** (sans année ; Ghaznévides · Sultan ghaznévide (1041-1048)) `a95e7f3a`
-- [ ] **Maximilien Ier d'Autriche** (sans année ; Valois-Bourgogne · Époux de Marie (m. 1477)) `4929dab1`
-- [ ] **Mbandzeni** (sans année ; Rois d'Eswatini · Roi d'Eswatini (1875-1889)) `c493e418`
-- [ ] **Mechtilde de Holstein** (sans année ; Holstein · Seconde épouse de Birger Jarl) `e441adc9`
-- [ ] **Michel (fils de Taksony)** (sans année ; Árpád · Prince, père de Vazul) `3bf23b47`
-- [ ] **Michel Krešimir II** (sans année ; Trpimirović · Roi de Croatie (949-969)) `1f3eb346`
-- [ ] **Michel VI Stratiotikos** (sans année ; Macédonienne · Empereur byzantin) `dfbf5c5a`
-- [ ] **Mikail** (sans année ; Seldjoukides · Père de Chaghri Beg) `bd25c5f4`
-- [ ] **Mimaki-hime** (sans année ; Impératrice du Japon) `0bd61aec`
-- [ ] **Miroslav** (sans année ; Trpimirović · Roi de Croatie (945-949)) `f2da9349`
-- [ ] **Miyazu-hime** (sans année) `897cdcdf`
-- [ ] **Moctezuma I** (sans année ; Tlatoani de Tenochtitlan · Tlatoani de Tenochtitlan (1440-1468)) `b2759182`
-- [ ] **Mstislav Danilovitch** (sans année ; Riourikides (Galicie-Volhynie) · Prince de Loutsk puis de Volhynie (1289-après 1300)) `9833de5c`
-- [ ] **Muayyad al-Dawla** (sans année ; Bouyides · Émir de Ray puis Hamadan (976-983)) `be3bfa22`
-- [ ] **Muhammad (Jalal ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1030 et 1041)) `d62ad4d5`
-- [ ] **Muhammad ben Khalifa** (sans année ; Al Khalifa · Hakim de Bahreïn (1834-1868)) `287543da`
-- [ ] **Muhammad ben Shakhbut** (sans année ; Al Nahyan · Cheikh d'Abou Dhabi (1816-1818)) `db3d5b1a`
-- [ ] **Muhammad ben Yahya Hamid ad-Din (al-Mansour)** (sans année ; Hamid ad-Din · Imam zaydite, père de l'imam Yahya) `aafd12b5`
-- [ ] **Muhammad I Tapar** (sans année ; Seldjoukides · Sultan seldjoukide (jusqu'en 1118)) `41ebb18b`
-- [ ] **Muhammad Ier** (sans année ; Mérinides · Émir mérinide (1240-1244)) `2a6e6b4a`
-- [ ] **Muhammad III** (sans année ; Nasrides · Émir de Grenade (1302-1309)) `1f0f923c`
-- [ ] **Muhammad VI** (sans année ; Nasrides · Émir de Grenade (1360-1362)) `7f5ec1f9`
-- [ ] **Muhammad XI (Boabdil)** (sans année ; Nasrides · Émir de Grenade (1487-1492)) `3636a294`
-- [ ] **Muizz al-Din Mahmud** (sans année ; Zengides · Émir de Djézireh (1208-1241)) `93d8321c`
-- [ ] **Muizz al-Din Sanjar Shah** (sans année ; Zengides · Émir de Djézireh (1180-1208)) `698a1c86`
-- [ ] **Muncimir** (sans année ; Trpimirović · Duc de Croatie (892-910)) `3f6e82d1`
-- [ ] **Munia de Álava** (sans année) `27fbd6a3`
-- [ ] **Murchad mac Briain** (sans année ; Dál gCais · Fils aîné de Brian Boru) `16a66904`
-- [ ] **Nanda Bayin** (sans année ; Toungoo · Roi (1581-1599)) `dcec3d47`
-- [ ] **Nara Bhupal Shah** (sans année ; Shah · Roi de Gorkha, père de Prithvi Narayan Shah) `c2aa78ba`
-- [ ] **Narasimhagupta Baladitya** (sans année ; Gupta · Empereur gupta (495-530)) `56c6ef80`
-- [ ] **Nasr** (sans année ; Nasrides · Émir de Grenade (1309-1314)) `991660fa`
-- [ ] **Nsangou** (sans année ; Bamoun · Mfon des Bamoun (1865-1884)) `58d4a286`
-- [ ] **Nuh ibn Asad** (sans année ; Samanides · Gouverneur samanide de Samarcande (819-841/2)) `6b94e1d6`
-- [ ] **Nuh II** (sans année ; Samanides · Émir samanide (976-997)) `203d6196`
-- [ ] **Nuña** (sans année) `b6921179`
-- [ ] **Nunakiirihime** (sans année ; Princesse) `dd7d4c5d`
-- [ ] **Nunasokonakatsu-hime** (sans année ; Impératrice du Japon) `a94e3fe2`
-- [ ] **Nur al-Din Arslan Shah I** (sans année ; Zengides · Émir de Mossoul (1193-1211)) `1bffdae9`
-- [ ] **Nur al-Din Arslan Shah II** (sans année ; Zengides · Émir de Mossoul (1218-1219)) `d4512a67`
-- [ ] **Octavie (Claudia Octavia)** (sans année ; Julio-Claudiens · Fille de Claude et de Messaline) `2289130f`
-- [ ] **Oda de Saxe** (sans année ; Ottoniens · Reine de Lotharingie) `5f527e41`
-- [ ] **Ōjin** (sans année ; Famille impériale du Japon · Empereur du Japon (n° 15)) `71483e16`
-- [ ] **Onneca Sánchez de Pampelune** (sans année) `a4ac83c8`
-- [ ] **Opoku Ware I** (sans année ; Asantehene · Asantehene (1720-1750)) `b987a523`
-- [ ] **Oreste** (sans année ; Argéades · Roi de Macédoine (399-398/7 av. J.-C.)) `780d8e08`
-- [ ] **Osei Tutu I** (sans année ; Asantehene · Asantehene (1701-vers 1717)) `fbaedbfe`
-- [ ] **Oshihime** (sans année ; Impératrice du Japon) `20b2302c`
-- [ ] **Otoyo no mikoto** (sans année) `4f0e7dce`
-- [ ] **Oustinia Danilovna** (sans année ; Riourikides (Galicie-Volhynie) · Princesse, grande-princesse de Vladimir) `126786a0`
-- [ ] **Owain Danwyn ap Einion** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve s.)) `b7af6671`
-- [ ] **Owain Goch ap Gruffydd** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1246-1255)) `5c032a6e`
-- [ ] **Pauline de Saxe-Weimar-Eisenach** (sans année ; Wettin (Saxe-Weimar) · Grande-duchesse héritière) `26e586b2`
-- [ ] **Pausanias** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `7285afdb`
-- [ ] **Perdiccas Ier** (sans année ; Argéades · Roi de Macédoine (v. 650 av. J.-C.)) `2149a41e`
-- [ ] **Perdiccas II** (sans année ; Argéades · Roi de Macédoine (454-413 av. J.-C.)) `f0180d2b`
-- [ ] **Philippe Ier** (sans année ; Argéades · Roi de Macédoine (v. 593 av. J.-C.)) `288f37b4`
-- [ ] **Philippe VI de France** (sans année ; Valois-Bourgogne · Roi de France, père de Jean II) `b748a0ed`
-- [ ] **Piccarda Bueri** (sans année ; Bueri · Épouse de Giovanni di Bicci) `94fd6cfc`
-- [ ] **Pierre Krešimir IV** (sans année ; Trpimirović · Roi de Croatie (1058-1074)) `5a43add2`
-- [ ] **Predslava de Kiev** (sans année ; Riourikides · Duchesse de Croatie) `63efab91`
-- [ ] **Predslava Rourikovna** (sans année ; Riourikides (Kiev/Smolensk) · Princesse de Volhynie (répudiée)) `35f28ae4`
-- [ ] **Prince Wang Kyun (Jeongwon)** (sans année ; Goryeo (Wang) · Père de Gongyang) `b8f5b49d`
-- [ ] **Pulchérie** (sans année ; Théodosiens · Augusta (414-453)) `e2e58571`
-- [ ] **Purugupta** (sans année ; Gupta · Empereur gupta (467-473)) `7610e77a`
-- [ ] **Qalawun** (sans année ; Qalawunides · Sultan mamelouk d'Égypte (1279-1290)) `2a15e5cc`
-- [ ] **Qasim Chéhab** (sans année ; Chéhab · Émir du Mont-Liban (1760)) `250eff5a`
-- [ ] **qgbhgfyhegf** (sans année ; giuog · igoiug) `4425848d`
-- [ ] **Qutb ad-Din Muhammad** (sans année ; Zengides · Émir de Sinjar (1197-1219)) `4f169bea`
-- [ ] **Qutb al-Din Mawdud** (sans année ; Zengides · Émir de Mossoul (1149-1170)) `99609738`
-- [ ] **Ragnvald Ingesson** (sans année ; Suède · Fils d'Inge) `50638dd5`
-- [ ] **Reine douairière Tang** (sans année ; Tang (Qin) · Reine douairière de Qin) `173f57c7`
-- [ ] **Reine douairière Xia** (sans année ; Xia (Qin) · Reine douairière de Qin) `5754e7c3`
-- [ ] **Reine douairière Zhao** (sans année ; Zhao · Reine douairière de Qin) `ade6871e`
-- [ ] **Rhun Hir ap Maelgwn** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 547-580)) `146cf8b0`
-- [ ] **Richarde de Sualafeld** (sans année ; Sualafeld (Bavière) · Margravine d'Autriche) `415d4931`
-- [ ] **Richeza** (sans année ; Richeza · Reine de Suède) `9cdec33b`
-- [ ] **Richeza de Berg** (sans année ; Berg · Duchesse de Bohême) `7741013e`
-- [ ] **Richeza Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `378b20b0`
-- [ ] **Richeza Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `49d4ddb2`
-- [ ] **Rixa de Werle** (sans année ; Werle · Duchesse de Brunswick-Lunebourg) `fd016073`
-- [ ] **Rogneda de Polotsk** (sans année ; Polotsk (Biélorussie) · Princesse de Polotsk, épouse de Vladimir Ier) `eed8ee4f`
-- [ ] **Roi Ai de Zhou (Ji Quji)** (sans année ; Zhou (Ji) · Roi des Zhou (-441, moins d'un an)) `bd110456`
-- [ ] **Roi An de Zhou (Ji Jiao)** (sans année ; Zhou (Ji) · Roi des Zhou (-401 à -376)) `9dbffd10`
-- [ ] **Roi Cheng de Zhou (Ji Song)** (sans année ; Zhou (Ji) · Roi des Zhou (-1042 à -1021)) `426828da`
-- [ ] **Roi Dao de Zhou (Ji Meng)** (sans année ; Zhou (Ji) · Roi des Zhou (-520, moins d'un an)) `1b74f2e9`
-- [ ] **Roi Ding de Zhou (Ji Yu)** (sans année ; Zhou (Ji) · Roi des Zhou (-606 à -586)) `c4e577ad`
-- [ ] **Roi Gong de Zhou (Ji Yihu)** (sans année ; Zhou (Ji) · Roi des Zhou (-922 à -900)) `b6c1181d`
-- [ ] **Roi Huan de Zhou (Ji Lin)** (sans année ; Zhou (Ji) · Roi des Zhou (-719 à -697)) `dc34c4a5`
-- [ ] **Roi Hui de Zhou (Ji Lang)** (sans année ; Zhou (Ji) · Roi des Zhou (-676 à -652)) `80ecca0a`
-- [ ] **Roi Ji de Zhou (Ji Li)** (sans année ; Zhou (Ji) · Père du roi Wen, titre posthume) `46391e11`
-- [ ] **Roi Jian de Zhou (Ji Yi)** (sans année ; Zhou (Ji) · Roi des Zhou (-585 à -572)) `3a11eb0a`
-- [ ] **Roi Jing de Zhou (Ji Gai)** (sans année ; Zhou (Ji) · Roi des Zhou (-519 à -476)) `0e1759a6`
-- [ ] **Roi Jing de Zhou (Ji Gui)** (sans année ; Zhou (Ji) · Roi des Zhou (-544 à -521)) `aae95fbd`
-- [ ] **Roi Kang de Zhou (Ji Zhao)** (sans année ; Zhou (Ji) · Roi des Zhou (-1020 à -996)) `00e7ba0c`
-- [ ] **Roi Kao de Zhou (Ji Wei)** (sans année ; Zhou (Ji) · Roi des Zhou (-440 à -426)) `56ea6a01`
-- [ ] **Roi Kuang de Zhou (Ji Ban)** (sans année ; Zhou (Ji) · Roi des Zhou (-612 à -607)) `26a2943a`
-- [ ] **Roi Li de Zhou (Ji Hu)** (sans année ; Zhou (Ji) · Roi des Zhou (-877 à -841), chassé par une révolte) `811829a5`
-- [ ] **Roi Lie de Zhou (Ji Xi)** (sans année ; Zhou (Ji) · Roi des Zhou (-375 à -369)) `1f0bcfbf`
-- [ ] **Roi Ling de Zhou (Ji Xiexin)** (sans année ; Zhou (Ji) · Roi des Zhou (-571 à -545)) `027000c5`
-- [ ] **Roi Mu de Zhou (Ji Man)** (sans année ; Zhou (Ji) · Roi des Zhou (-976 à -922)) `e0ef8993`
-- [ ] **Roi Nan de Zhou (Ji Yan)** (sans année ; Zhou (Ji) · Dernier roi des Zhou (-314 à -256), la dynastie s'éteint avec lui) `75c69947`
-- [ ] **Roi Ping de Zhou (Ji Yijiu)** (sans année ; Zhou (Ji) · Roi des Zhou (-770 à -720), déplace la capitale à l'est) `0ea36d9a`
-- [ ] **Roi Qing de Zhou (Ji Renchen)** (sans année ; Zhou (Ji) · Roi des Zhou (-618 à -613)) `26db4e11`
-- [ ] **Roi Shenjing de Zhou (Ji Ding)** (sans année ; Zhou (Ji) · Roi des Zhou (-320 à -315)) `e43ad95b`
-- [ ] **Roi Si de Zhou (Ji Shu)** (sans année ; Zhou (Ji) · Roi des Zhou (-441, moins d'un an)) `7edab006`
-- [ ] **Roi Weilie de Zhou (Ji Wu)** (sans année ; Zhou (Ji) · Roi des Zhou (-425 à -402)) `38346a28`
-- [ ] **Roi Wu de Zhou (Ji Fa)** (sans année ; Zhou (Ji) · Roi des Zhou (-1046 à -1043), renverse les Shang) `ee9b9399`
-- [ ] **Roi Xi de Zhou (Ji Huqi)** (sans année ; Zhou (Ji) · Roi des Zhou (-681 à -677)) `08453f89`
-- [ ] **Roi Xian de Zhou (Ji Bian)** (sans année ; Zhou (Ji) · Roi des Zhou (-368 à -321)) `8fb83e46`
-- [ ] **Roi Xiang de Zhou (Ji Zheng)** (sans année ; Zhou (Ji) · Roi des Zhou (-651 à -619)) `0eaa5a90`
-- [ ] **Roi Xiao de Zhou (Ji Pifang)** (sans année ; Zhou (Ji) · Roi des Zhou (-891 à -886)) `7888ba67`
-- [ ] **Roi Xuan de Zhou (Ji Jing)** (sans année ; Zhou (Ji) · Roi des Zhou (-827 à -782)) `206918a7`
-- [ ] **Roi Yi de Zhou (Ji Jian)** (sans année ; Zhou (Ji) · Roi des Zhou (-899 à -892)) `33f0cbb8`
-- [ ] **Roi Yi de Zhou (Ji Xie)** (sans année ; Zhou (Ji) · Roi des Zhou (-885 à -878)) `2d763827`
-- [ ] **Roi You de Zhou (Ji Gongnie)** (sans année ; Zhou (Ji) · Dernier roi des Zhou occidentaux (-781 à -771), tué par les Quanrong) `1d3db228`
-- [ ] **Roi Yuan de Zhou (Ji Ren)** (sans année ; Zhou (Ji) · Roi des Zhou (-475 à -469)) `15d3b5ad`
-- [ ] **Roi Zhao de Zhou (Ji Xia)** (sans année ; Zhou (Ji) · Roi des Zhou (-995 à -977)) `34f0e0ff`
-- [ ] **Roi Zhending de Zhou (Ji Jie)** (sans année ; Zhou (Ji) · Roi des Zhou (-468 à -442)) `b257896e`
-- [ ] **Roi Zhuang de Zhou (Ji Tuo)** (sans année ; Zhou (Ji) · Roi des Zhou (-696 à -682)) `7bf76e89`
-- [ ] **Rustam** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1493-1497 ou 1478-1490 selon les passages)) `eb970fd0`
-- [ ] **Saho-hime** (sans année ; Impératrice du Japon) `862fdbbf`
-- [ ] **Saint Einion ap Owain** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `5f1c6124`
-- [ ] **Salman ben Ahmad** (sans année ; Al Khalifa · Co-régent de Bahreïn (1795-1825)) `033fcc13`
-- [ ] **Samudragupta** (sans année ; Gupta · Empereur gupta (335-375)) `856539c2`
-- [ ] **Sayf al-Din Ghazi I** (sans année ; Zengides · Émir de Mossoul (1146-1149)) `b0d9f2f2`
-- [ ] **Sayf al-Din Muhammad** (sans année ; Ghurides · Souverain ghouride (1161-1163)) `a4ea176c`
-- [ ] **Sayf al-Din Suri** (sans année ; Ghurides · Souverain ghouride (1146-1149)) `bb43357a`
-- [ ] **Séleucos II Callinicos** (sans année ; Séleucides · Roi séleucide (246-225 av. J.-C.)) `0c4fd7ca`
-- [ ] **Séleucos IV Philopator** (sans année ; Séleucides · Roi séleucide (187-175 av. J.-C.)) `374fa7a1`
-- [ ] **Senzangakhona** (sans année ; Rois zoulous · Chef zoulou, père de Shaka, Dingane et Mpande) `aab6cab5`
-- [ ] **Shakhbut ben Dhiyab** (sans année ; Al Nahyan · Cheikh d'Abou Dhabi (1793-1816)) `19672258`
-- [ ] **Shir-Zad** (sans année ; Ghaznévides · Sultan ghaznévide (1115-1116)) `652d0d2b`
-- [ ] **Shygai Khan** (sans année ; Khanat kazakh · Khan kazakh (1580-1582)) `4609fe4a`
-- [ ] **Sibylle d'Acerra** (sans année ; Acerra · Reine de Sicile, épouse de Tancrède) `1bd74a80`
-- [ ] **Sigurd Syr** (sans année ; Norvège · Petit roi de Ringerike) `be813550`
-- [ ] **Sima Daozi (prince de Kuaiji)** (sans année ; Sima (Jin) · Fils de Jianwen, régent) `121f01e6`
-- [ ] **Sima Fang** (sans année ; Sima (Jin) · Père de Sima Yi) `4b699325`
-- [ ] **Sima Zhou (prince de Langya)** (sans année ; Sima (Jin) · Fils de Sima Yi (avec dame Fu)) `f5295cbf`
-- [ ] **Simon Seeiso Griffith** (sans année ; Rois du Lesotho · Chef suprême des Basotho (1939-1940)) `e442e9d5`
-- [ ] **Simonide Paléologue** (sans année ; Paléologue (Byzance) · Reine de Serbie) `af6bff2d`
-- [ ] **Sisalda** (sans année) `b17a4a1b`
-- [ ] **Skandagupta** (sans année ; Gupta · Empereur gupta (455-467)) `cf1465c8`
-- [ ] **Sophie (épouse de Géza Ier)** (sans année ; Origine inconnue · Reine de Hongrie) `39980f61`
-- [ ] **Sophie d'Isenbourg** (sans année ; Isenbourg · Princesse de Prusse) `de579ea8`
-- [ ] **Sophie de Brandebourg-Ansbach** (sans année ; Hohenzollern (Brandebourg-Ansbach) · Princesse héritière de Brandebourg-Bayreuth) `7417c42a`
-- [ ] **Sophie de Danemark** (sans année ; Estridsen · Reine de Suède, épouse de Valdemar) `859daf76`
-- [ ] **Sophie Lascaris (épouse de Frédéric II)** (sans année ; Lascaris (Nicée) · Duchesse d'Autriche) `bef39755`
-- [ ] **Sophie-Auguste d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `ad318328`
-- [ ] **Sri Gupta** (sans année ; Gupta · Fondateur de la dynastie (fin IIIe s.)) `8fbdfc87`
-- [ ] **Stanko Petrović-Njegoš** (sans année ; Petrović-Njegoš · Père de Mirko et de Danilo Ier) `6080420a`
-- [ ] **Stefan Vladislav Ier** (sans année ; Nemanjić · Roi de Serbie (1233-1243)) `ddaea688`
-- [ ] **Suite dans l'unification** (sans année) `40bfd979`
-- [ ] **Sun Kuang** (sans année ; Sun (Wu) · Frère cadet de Sun Quan) `502cb618`
-- [ ] **Sun Lü (marquis de Jianchang)** (sans année ; Sun (Wu) · Fils de Sun Quan) `b2315fc2`
-- [ ] **Sun Shao** (sans année ; Sun (Wu) · Fils posthume de Sun Ce) `fc2d3cf5`
-- [ ] **Sun Yi** (sans année ; Sun (Wu) · Frère cadet de Sun Quan) `b43a9ced`
-- [ ] **Sverker II** (sans année ; Suède · Roi de Suède (1195-1208)) `276cf853`
-- [ ] **Svetoslav Suronja** (sans année ; Trpimirović · Roi de Croatie (997-1000)) `4847c410`
-- [ ] **Tabinshwehti** (sans année ; Toungoo · Roi (1530-1550)) `76eb0755`
-- [ ] **Tadc mac Briain** (sans année ; Dál gCais · Fils de Brian Boru, père de Toirdelbach) `c7d9906a`
-- [ ] **Tai Ren** (sans année ; Ren (Zhi) · Mère du roi Wen) `2c41e988`
-- [ ] **Tai Si** (sans année ; Si (Sì) · Épouse du roi Wen) `904e4476`
-- [ ] **Takeinadane** (sans année) `753afa85`
-- [ ] **Tauekel Khan** (sans année ; Khanat kazakh · Khan kazakh (1582-1598)) `db7745b8`
-- [ ] **Teresa Ansúrez** (sans année) `58832694`
-- [ ] **Thado Minsaw** (sans année ; Konbaung · Prince, fils de Bodawpaya) `6df6a56f`
-- [ ] **Théodora** (sans année ; Constantiniens · Épouse de Constance Chlore) `a1216a8e`
-- [ ] **Théodora de Valachie (Théophane)** (sans année ; Basarab · Tsarine de Bulgarie (répudiée vers 1349)) `ddc60b67`
-- [ ] **Théodora Smilets** (sans année ; Smilets (Bulgarie) · Reine de Serbie) `ff861da7`
-- [ ] **Théodose II** (sans année ; Théodosiens · Empereur romain d'Orient (408-450)) `8cfe4868`
-- [ ] **Théodosie Mstislavna (Rostislava)** (sans année ; Rurikides de Smolensk · Grande-princesse de Vladimir) `732699bc`
-- [ ] **Tiberius Claudius Nero (préteur)** (sans année ; Julio-Claudiens · Père de Tibère et de Drusus) `2ffff5e4`
-- [ ] **Titus Flavius Petro** (sans année ; Flaviens · Père de Titus Flavius Sabinus Ier) `98963d13`
-- [ ] **Titus Flavius Sabinus Ier** (sans année ; Flaviens · Père de Vespasien et de Sabinus II) `0bd79307`
-- [ ] **Tomislav** (sans année ; Trpimirović · Premier roi de Croatie (925-928)) `c0b0d36a`
-- [ ] **Tove des Abodrites** (sans année ; Maison de Vizlav · Reine du Danemark) `a5893753`
-- [ ] **Toyosukiirihime** (sans année ; Princesse) `d027be99`
-- [ ] **Trpimir Ier** (sans année ; Trpimirović · Duc de Croatie, fondateur de la dynastie (c. 845-864)) `b059c6e2`
-- [ ] **Ture Karlsson** (sans année ; Bonde · Enfant de Charles VIII) `18519abd`
-- [ ] **Ughurlu Muhammad** (sans année ; Aq Qoyunlu · Fils aîné d'Uzun Hasan) `9cd1a566`
-- [ ] **Ulugh Mirza** (sans année ; Timourides · Souverain de Kaboul (1469-1502)) `fb048239`
-- [ ] **Ulvhild Håkansdotter** (sans année ; Håkan · Reine de Suède) `c15902b9`
-- [ ] **Unification de la Couronne de Castille** (sans année) `c0c1ce45`
-- [ ] **Urraca** (sans année) `0e7e2ec3`
-- [ ] **Uthman Ier** (sans année ; Mérinides · Émir mérinide (1217-1240)) `8521cca9`
-- [ ] **Utsushikome** (sans année ; Impératrice du Japon) `078b6fb3`
-- [ ] **Uwakhuahen** (sans année ; Oba du Bénin · Oba du Bénin (vers 1230)) `ad0d939a`
-- [ ] **Uzenda Nunilona** (sans année) `51186fe6`
-- [ ] **Vajra** (sans année ; Gupta · Fils de Narasimhagupta) `1e2dc86e`
-- [ ] **Valentinien Ier** (sans année ; Théodosiens · Père de Galla) `340c07a2`
-- [ ] **Violante Gomes** (sans année) `1a2cd499`
-- [ ] **Violet Emily Wegner** (sans année ; Wegner (Royaume-Uni) · Princesse du Monténégro) `3e62e049`
-- [ ] **Vladimir** (sans année ; Krum · Knèze de Bulgarie (889-893)) `8b2ab3fc`
-- [ ] **Vladislav Kotromanić** (sans année ; Kotromanić · Frère d'Étienne II, régent) `c705793e`
-- [ ] **Voisava** (sans année ; Origine discutée (Polog slave ou Muzaka) · Mère de Skanderbeg) `c921baf0`
-- [ ] **Vojača** (sans année ; Roturière · Première épouse d'Étienne Thomas) `85a0a15b`
-- [ ] **Vukan Nemanjić** (sans année ; Nemanjić · Prince de Dioclée, grand-prince (1202-1204)) `5ffc7908`
-- [ ] **Wang Man** (sans année ; Xin (Wang) · Père de Wang Mang, frère de l'impératrice Wang Zhengjun) `7d3ba28f`
-- [ ] **Wang Wengxu** (sans année ; Wang · Mère de Xuan) `e6e39c9c`
-- [ ] **Wartislaw VII de Poméranie** (sans année ; Poméranie · Duc de Poméranie) `174e763f`
-- [ ] **Wulfhilde de Saxe** (sans année) `fbec3cc0`
-- [ ] **Xiahou Guangji** (sans année ; Xiahou · Princesse consort de Langya, mère de Yuan) `8d37e442`
-- [ ] **Yamatototohimomosohime** (sans année ; Princesse) `dac6e1c0`
-- [ ] **Yan Ming (mère de Huan)** (sans année ; Yan · Mère de Huan) `0d5c0587`
-- [ ] **Yaqub** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1478-1490)) `8cbf81bf`
-- [ ] **Yaqub ibn Ahmad** (sans année ; Samanides · Fils d'Ahmad ibn Asad) `878a1cc7`
-- [ ] **Yasakairi-hime** (sans année ; Impératrice du Japon) `84f0d93e`
-- [ ] **Yosotarashi-hime** (sans année ; Impératrice du Japon) `0bdaac32`
-- [ ] **Zhang Chunhua (impératrice Xuanmu)** (sans année ; Zhang · Épouse de Sima Yi) `a17b890e`
-- [ ] **Zhao Chengjiao** (sans année ; Qin (Ying) · Demi-frère de Qin Shi Huang (infobox)) `ec18b519`
-- [ ] **Zuo Xiao'e** (sans année ; Zuo · Mère de An) `5413286b`
-- [ ] **Zvinitsa** (sans année ; Krum · Père de Presian Ier) `440181e1`
+- [ ] **Abd al-Haqq Ier** (sans année ; Mérinides · Émir mérinide (1215-1217)) `458d574b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abd al-Latif Mirza** (sans année ; Timourides · Souverain timouride (1449-1450)) `cd1aa93a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abd al-Malik II** (sans année ; Samanides · Émir samanide (999)) `ae26f9b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abd al-Rashid** (sans année ; Ghaznévides · Sultan ghaznévide (1049-1052)) `3c182b10` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abd al-Razzaq** (sans année ; Timourides · Souverain de Kaboul (1502)) `c35cc3ec` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdullah ben Ahmad** (sans année ; Al Khalifa · Co-régent de Bahreïn (1795-1843)) `41f4e967` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdullah Ier ben Sabah** (sans année ; Al Sabah · Cheikh du Koweït (1762-1814)) `db1d66f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu al-Hasan Ali** (sans année ; Mérinides · Sultan mérinide (1331-1351)) `a46b2eb5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu al-Rabi Sulayman** (sans année ; Mérinides · Sultan mérinide (1308-1310)) `56097673` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Amir Abdallah** (sans année ; Mérinides · Sultan mérinide (1396-1397)) `c2b00a05` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Bakr** (sans année ; Sultanat de Delhi · Sultan de Delhi (1389-1390)) `87b1b50e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Faris Abd al-Aziz Ier** (sans année ; Mérinides · Sultan mérinide (1365-1372)) `effd74da` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Faris Musa** (sans année ; Mérinides · Sultan mérinide (1384-1386)) `735a917a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Muhammad Abd al-Haqq II** (sans année ; Mérinides · Dernier sultan mérinide (1420-1465)) `a8b18aea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Sa'id Mirza** (sans année ; Timourides · Souverain timouride (1459-1469)) `b9f8fe30` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Said Uthman II** (sans année ; Mérinides · Sultan mérinide (1310-1331)) `b7562d7e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Salim Ibrahim** (sans année ; Mérinides · Sultan mérinide (1359-1361)) `2102f80e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Thabit Amir** (sans année ; Mérinides · Sultan mérinide (1307-1308)) `378ab1e2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Yusuf Yaqub** (sans année ; Mérinides · Sultan mérinide (1258-1286)) `32ca17d4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu Zayyan Muhammad III** (sans année ; Mérinides · Sultan mérinide (1372-1374)) `985d2066` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Adélaïde d'Alsace** (sans année) `5e77fab0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Adélaïde d'Eilenburg** (sans année ; Wettin (Eilenburg) · Margravine d'Autriche) `dfc52cdc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Adélaïde de Montferrat** (sans année ; Montferrat · Duchesse de Brunswick-Lunebourg) `5e1c693a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Adosinda Gutiérrez** (sans année) `3e376af4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Aelia Flaccilla** (sans année ; Théodosiens · Première épouse de Théodose Ier, augusta (379-386)) `9b676ced` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Aéropos Ier** (sans année ; Argéades · Roi de Macédoine (v. 563 av. J.-C.)) `d11c882a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Æthelflæd** (sans année ; Épouse du roi d'Angleterre) `adb24fff` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès Birgersdotter** (sans année ; Folkung · Enfant de Birger) `c0f92cda` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Bohême** (sans année) `9c5cdff2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Pologne (princesse de Kiev)** (sans année ; Piast · Princesse de Kiev) `418b7fc3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Sarrebruck** (sans année ; Duchesse de Souabe) `69724d89` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Thuringe** (sans année ; Ludowingiens (Thuringe) · Duchesse de Mödling) `0c6815b3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad Chéhab** (sans année ; Chéhab · Prétendant à l'émirat, fils de Haydar) `9651508a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad ibn Asad** (sans année ; Samanides · Gouverneur samanide de Fergana (819-864/5)) `8c6eba6a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad ibn Buya (Muizz al-Dawla)** (sans année ; Bouyides · Émir d'Irak (945-967)) `cca6517e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad Mirza** (sans année ; Timourides · Souverain de Samarcande (1469-1494)) `e7590f81` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Afdal al-Abbas** (sans année ; Rasoulides · Sultan rasoulide (1363-1377)) `741aee16` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Ashraf Ismail I** (sans année ; Rasoulides · Sultan rasoulide (1377-1400)) `401acfdd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Ashraf Khalil** (sans année ; Qalawunides · Sultan (1290-1293)) `b6d3a0ff` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Ashraf Kujuk** (sans année ; Qalawunides · Sultan (1341-1342)) `e9c95c36` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Ashraf Shaban II** (sans année ; Qalawunides · Sultan (1363-1377)) `16e67add` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Kamil Shaban** (sans année ; Qalawunides · Sultan (1345-1346)) `af9715e3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Mansur Abu Bakr** (sans année ; Qalawunides · Sultan (1341)) `94e51ea2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Mansur Ali II** (sans année ; Qalawunides · Sultan (1377-1381)) `11fbfde1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Mansur Muhammad** (sans année ; Qalawunides · Sultan (1361-1363)) `9e7715e3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Muzaffar Hajji** (sans année ; Qalawunides · Sultan (1346-1347)) `fce47f99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ala al-Din Husayn** (sans année ; Ghurides · Souverain ghouride (1149-1161)) `df16c84a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alberade de Buonalbergo** (sans année ; Buonalbergo · Première épouse de Robert Guiscard) `22a95b32` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alcétas** (sans année ; Argéades · Roi de Macédoine (v. 533 av. J.-C.)) `9bfa5fc4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandra de Polotsk** (sans année ; Polotsk (Biélorussie) · Épouse d'Alexandre Nevski) `e8bbceaf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandra Veliaminova** (sans année ; Veliaminov (boyards) · Grande-princesse de Moscou) `04376e17` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre Ier le Philhellène** (sans année ; Argéades · Roi de Macédoine (498/7-454 av. J.-C.)) `56d67a1d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali (Baha ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1048-1049)) `c3f13c0f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali ben Khalifa** (sans année ; Al Khalifa · Hakim de Bahreïn (1868-1869)) `87f79390` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali ibn Buya (Imad al-Dawla)** (sans année ; Bouyides · Émir de Fars (934-949)) `984e74d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali Mirza** (sans année ; Timourides · Souverain de Boukhara (1495-1500)) `8aa2ed90` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alix d'Ibelin (épouse d'Hugues IV)** (sans année ; Ibelin · Reine de Chypre) `85f0c63e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amélie de Nassau-Siegen** (sans année ; Nassau-Siegen · Comtesse palatine de Sulzbach) `b0575dee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amonotoyototsu-hime** (sans année ; Impératrice du Japon) `0634415f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amyntas Ier** (sans année ; Argéades · Roi de Macédoine (v. 512-498/7 av. J.-C.)) `1089a451` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amyntas II le Petit** (sans année ; Argéades · Roi de Macédoine (394/3 av. J.-C.)) `64e90236` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amyntas IV** (sans année ; Argéades · Roi de Macédoine (360/59 av. J.-C., contesté)) `37943dbd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **An-Nasir Ahmad** (sans année ; Qalawunides · Sultan (1342)) `df25adee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **An-Nasir Hasan** (sans année ; Qalawunides · Sultan (1347-1351 ; 1354-1361)) `941a9192` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **An-Nasir Muhammad** (sans année ; Qalawunides · Sultan (1293-1294 ; 1299-1309 ; 1310-1341)) `39d2d97d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ana (Anastasia), épouse de Stefan Nemanja** (sans année ; Origine serbe (sans précision) · Grande-župane) `86eb60ee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anastasia de Smolensk** (sans année ; Rurikides de Smolensk · Princesse de Zvenigorod) `f28a41d8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anaukpetlun** (sans année ; Toungoo · Roi (1605-1628)) `626ffae8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anna Maria Šemberová de Boskovice** (sans année ; Boskovice (Moravie) · Princesse de Liechtenstein) `7cf456ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anna Terter** (sans année ; Terter (Bulgarie) · Reine de Serbie) `90a8b00b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Hesse (comtesse palatine de Deux-Ponts)** (sans année ; Hesse · Comtesse palatine de Deux-Ponts) `f6a15f99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Nassau-Siegen** (sans année ; Nassau-Siegen · Duchesse de Brunswick-Lunebourg) `41c3994b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Novgorod (Mstislavna)** (sans année ; Riourikides (Galicie-Volhynie) · Princesse de Galicie-Volhynie) `266a37db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Valachie (impératrice des Serbes)** (sans année ; Basarab · Impératrice des Serbes) `d3560121` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4b3fe090` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne-Éléonore de Hesse-Darmstadt** (sans année ; Hesse · Duchesse de Brunswick-Calenberg) `a4ff09d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne-Euphrosyne (Anna Angelina)** (sans année ; Ange (Byzance) · Princesse de Galicie-Volhynie) `1e1d4b87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos (fils d'Antiochos III)** (sans année ; Séleucides · Co-roi (210-193 av. J.-C.)) `1aa8a347` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos (fils de Séleucos IV)** (sans année ; Séleucides · Co-roi (175-170 av. J.-C.)) `f32a57e8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos Ier Sôter** (sans année ; Séleucides · Roi séleucide (281-261 av. J.-C.)) `84a2e297` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos III le Grand** (sans année ; Séleucides · Roi séleucide (223-187 av. J.-C.)) `369a55ef` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos VI Dionysos** (sans année ; Séleucides · Roi séleucide (145/144-142/141 av. J.-C.)) `99d00425` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antiochos VII Sidétès** (sans année ; Séleucides · Roi séleucide (138-129 av. J.-C.)) `ec2e1d02` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antonia la Jeune** (sans année ; Julio-Claudiens · Mère de Germanicus et de Claude) `b9bba75c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Aq Sunqur al-Hajib** (sans année ; Zengides · Père de Zengi) `6bff64b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Argaios Ier** (sans année ; Argéades · Roi de Macédoine (v. 623 av. J.-C.)) `25161074` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Arslan-Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1116-1117)) `19612a5a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **As-Salih Hajji II** (sans année ; Qalawunides · Sultan (1381-1382 ; 1389-1390)) `b54a851a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **As-Salih Ismail** (sans année ; Qalawunides · Sultan (1342-1345)) `93be2f2f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **As-Salih Salih** (sans année ; Qalawunides · Sultan (1351-1354)) `1e196784` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Asad ibn Saman** (sans année ; Samanides · Ancêtre de la dynastie samanide) `162d8ee2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ashoka** (sans année ; Maurya · Empereur maurya (268-232 av. J.-C.)) `50d1446c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Åsta Gudbrandsdatter** (sans année ; Gudbrandsdal · Mère d'Olaf II et de Harald Hardrada) `dbe4c750` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Atia** (sans année ; Julio-Claudiens · Mère d'Auguste) `36710fe6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bahram Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1117-1157)) `996a0c05` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Baysonqor Mirza** (sans année ; Timourides · Souverain de Samarcande (1495-1497)) `d8e76a19` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice de Viennois** (sans année ; Viennois · Comtesse de Savoie) `7407a467` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice Fieschi** (sans année ; Fieschi · Seconde épouse de Thomas II) `234bb352` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Beli ap Rhun** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 580-599)) `17ee639f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Berkyaruq** (sans année ; Seldjoukides · Sultan seldjoukide) `9f102e32` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bethoc** (sans année ; Écosse · Fille de Malcolm II) `e2fc6144` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bianca Lancia** (sans année ; Lancia · Épouse de Frédéric II) `595a15cc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Boleslaw Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `fbf20ca2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Boril** (sans année ; Asen · Tsar de Bulgarie (1207-1218), neveu de Kaloyan) `0a84240a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Božena** (sans année ; Noblesse tchèque · Épouse d'Oldřich, mère de Bretislav Ier) `0e02f0d3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Brigitte Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `4a656a0e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Budhagupta** (sans année ; Gupta · Empereur gupta (476-495)) `b70ae846` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Buya** (sans année ; Bouyides · Père des trois premiers émirs bouyides) `2e224187` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cadfan ap Iago** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 616-625)) `76d46c3e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cadwallon Lawhir ap Einion** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 500-534)) `bc2cf851` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Calinichia (épouse de Radu Ier)** (sans année ; Origine incertaine · Doamna de Valachie) `db120f8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Kai (prince de Rencheng)** (sans année ; Cao (Wei) · Fils de Cao Zhang (selon une hypothèse)) `debdf985` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Song** (sans année ; Cao (Wei) · Père de Cao Cao) `5bafa790` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Yu (prince de Yan)** (sans année ; Cao (Wei) · Fils de Cao Cao, père de Cao Huan) `c4366798` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine d'Anhalt-Bernbourg** (sans année ; Anhalt · Duchesse de Brunswick-Lunebourg) `83214f8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Eriksdotter** (sans année ; Suède · Fille d'Éric IX) `3e520d0f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Ingesdotter** (sans année ; Suède · Princesse de Suède) `762007e5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Kosača** (sans année ; Kosača (Herzégovine) · Reine de Bosnie) `5c16d26c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Telegdi** (sans année ; Telegdi (Hongrie) · Noble hongroise) `8761abaf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `9a04a20f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine, fille du roi Birger** (sans année ; Folkung · Enfant de Birger) `2efe2976` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cécile Månsdotter Eka** (sans année ; Eka · Noble suédoise) `6b076ad8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cennétig mac Lorcáin** (sans année ; Dál gCais · Roi de Thomond, père de Brian Boru) `72f31a68` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chandragupta Ier** (sans année ; Gupta · Empereur gupta (319-335)) `dee68bad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chandragupta II** (sans année ; Gupta · Empereur gupta (375-415)) `43643782` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chimnechilde des Francs** (sans année ; Mérovingiens · Reine des Francs) `db7389c6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine Abrahamsdotter** (sans année ; Abrahams · Reine de Suède) `b08ee63e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine Björnsdotter** (sans année ; Björn · Reine de Suède) `4a37a67f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine Hvide** (sans année ; Hvide · Reine de Suède) `4abf1fa9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine Ingesdotter** (sans année ; Suède · Princesse de Suède, épouse de Mstislav Ier) `90de3dcf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `86891117` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine-Wilhelmine de Hesse-Eschwege** (sans année ; Hesse · Duchesse de Brunswick-Bevern) `6565d969` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Comte Théodose** (sans année ; Théodosiens · Père de Théodose Ier) `4a853f98` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Conrad II d'Italie** (sans année ; Saliens · Roi d'Italie) `dba4d024` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Chen (mère de Zhi)** (sans année ; Chen · Mère de Zhi) `0b0121be` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Ding (mère de Ai)** (sans année ; Ding · Concubine de Liu Kang) `6db4ee50` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Jia** (sans année ; Jia · Concubine de Ming, mère de Zhang) `0d347272` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Shi (épouse de Liu Ju)** (sans année ; Shi · Épouse du prince héritier Liu Ju) `51b0959e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Wei (mère de Ping)** (sans année ; Wei · Concubine de Liu Xing) `3b59fe6c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance de Hongrie (princesse de Galicie)** (sans année ; Árpád · Princesse de Galicie) `37cfa2d6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance Gallus** (sans année ; Constantiniens · César) `42f08ae4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance Morosini** (sans année ; Morosini (Venise) · Reine de Syrmie) `affd856c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constantia (épouse de Gratien)** (sans année ; Constantiniens · Fille de Constance II) `70131c76` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Couronne unifiée Maison Stuart Angleterre** (sans année) `f62580a1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cuneglasus** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `7d5cfa2f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Bian (impératrice Wuxuan)** (sans année ; Bian · Épouse de Cao Cao, mère de Cao Pi) `27151f5b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Ding (épouse de Cao Cao)** (sans année ; Ding · Première épouse de Cao Cao) `8bbd0b22` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Dong (impératrice douairière Xiaoren)** (sans année ; Dong · Mère de Ling) `731e2e91` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Gan** (sans année ; Gan · Concubine de Liu Bei, mère de Liu Shan (selon le texte)) `444a6124` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame He (mère de Sun Hao)** (sans année ; He · Concubine de Sun He, impératrice douairière He) `92bbb805` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Li (Li Zhaoyi)** (sans année ; Li · Concubine de Liu Shan, mère de Liu Xuan) `8e36fe89` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Mi** (sans année ; Mi · Épouse de Liu Bei) `31b6aa9e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Qu** (sans année ; Qu · Mère de Wang Mang) `b8d018f8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Sun (Sun Shangxiang)** (sans année ; Sun (Wu) · Sœur cadette de Sun Quan, épouse de Liu Bei) `28d04a60` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Wang Yuanji (王媛姬, mère de Huai)** (sans année ; Wang · Concubine de Wu, mère de Huai) `3bc3bb84` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Wu (impératrice Wulie)** (sans année ; Wu · Épouse de Sun Jian) `ffdc900f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Xun (fille de Xun Xu)** (sans année ; Xun · Mère de Min) `78c0bd6e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dasharatha Maurya** (sans année ; Maurya · Empereur maurya (232-224 av. J.-C.)) `42de244f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dong Zhaoyi** (sans année ; Dong · Concubine de Ai) `489c4069` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Donika Arianiti** (sans année ; Arianiti (Albanie) · Épouse de Skanderbeg) `82a33297` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dorothée de Bulgarie (reine de Bosnie)** (sans année ; Chichman · Reine de Bosnie) `21d8f861` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dragana Lazarević** (sans année ; Lazarević · Tsarine de Bulgarie) `4db92756` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Drahomíra** (sans année ; Stodorans (Hévelles) · Duchesse de Bohême, régente) `7d37afc8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Échive d'Ibelin** (sans année ; Ibelin · Reine de Chypre) `34cd8af1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Édouard de Guimarães** (sans année) `2eda0e54` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Edwige de Kybourg** (sans année) `ee7a15a9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ehenmihen** (sans année ; Oba du Bénin · Oba du Bénin) `1d30a1ae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Einion Yrth ap Cunedda** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 470-480)) `6fc4ca46` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Elena Maria Catargiu** (sans année ; Catargiu (Moldavie) · Mère de Milan Ier) `ba95ff2e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth d'Anhalt-Zerbst** (sans année ; Anhalt · Électrice de Brandebourg (troisième épouse de Jean-Georges)) `d13e6a4e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Gniewkowo (Couïavie)** (sans année ; Piast (Couïavie-Gniewkowo) · Banesse de Bosnie) `b31007bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Saxe (duchesse de Gênes)** (sans année ; Wettin · Duchesse de Gênes) `4c112e03` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Serbie (épouse d'Étienne Ier Kotromanić)** (sans année ; Nemanjić · Banesse de Bosnie) `83cea2ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Sicile** (sans année ; Anjou-Sicile · Reine de Hongrie) `ffbadba6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth Douglas** (sans année ; Douglas · Duchesse en Bavière) `eac6f5a9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth Szilágyi** (sans année ; Szilágyi (noblesse hongroise) · Épouse de Jean Hunyadi) `38a96846` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Elvira Mendes** (sans année) `b685f2d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Elvire Menéndez** (sans année) `8285324f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Erdmuthe-Marie-Thérèse de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `f437be00` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ermenberge** (sans année ; Mérovingiens · Reine des Francs) `f751b1e1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ermengarde d'Oettingen** (sans année) `a9751a8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ermengarde de Henneberg** (sans année ; Comptesse palatin du Rhin) `3fd08c3e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ernest-Frédéric III Charles de Saxe-Hildburghausen** (sans année ; Wettin (Saxe-Hildburghausen) · Duc de Saxe-Hildburghausen) `f7f2a6fe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Esim Khan** (sans année ; Khanat kazakh · Khan kazakh (1598-1628)) `d50d5a92` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne Držislav** (sans année ; Trpimirović · Roi de Croatie (969-997)) `173d7fbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne Ier** (sans année ; Trpimirović · Roi de Croatie (1030-1058)) `9df7815f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne Ier Kotromanić** (sans année ; Kotromanić · Ban de Bosnie) `5756e926` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eudokia Angelina** (sans année ; Ange (Byzance) · Reine de Serbie) `1f5179b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eudoxie de Souzdal** (sans année ; Rurikides de Souzdal-Nijni-Novgorod · Grande-princesse de Moscou) `8b43e638` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphémie de Rügen** (sans année ; Rügen · Reine de Norvège) `5eb0d76f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphémie de Suède** (sans année ; Folkung · Duchesse de Mecklembourg) `ca3e86c8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eupraxie (Cneajna) de Moldavie** (sans année ; Mușat · Épouse de Vlad II Dracul) `162c799a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eweka I** (sans année ; Oba du Bénin · Premier Oba de la dynastie d'Edo (couronné vers 1200)) `602f9127` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fakhr al-Dawla** (sans année ; Bouyides · Émir de Ray (976-980 ; 984-997)) `a88f522f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fakhr al-Din Masud** (sans année ; Ghurides · Souverain à Bamiyan (1152-1163)) `1c98386d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fan Xiandou** (sans année ; Fan · Mère de Guangwu) `db5179f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Farrukh-Zad** (sans année ; Ghaznévides · Sultan ghaznévide (1053-1059)) `0d2902a8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fath al-Din Umar** (sans année ; Zengides · Co-souverain de Sinjar (1219-1220)) `f7ac5722` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Faustine** (sans année ; Constantiniens · Mère de Constantia) `590306ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Félicie de Sicile** (sans année ; Hauteville (Sicile) · Reine de Hongrie) `3e145ffa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ferdinand-Albert Ier de Brunswick-Bevern** (sans année ; Welf (Brunswick-Bevern) · Duc de Brunswick-Bevern) `fd805151` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Filip Eriksson** (sans année ; Suède · Fils d'Éric IX) `a9b4bafe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Flavia Thermantia** (sans année ; Théodosiens · Mère de Théodose Ier) `a6b4ea7c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Froiluba** (sans année) `efd6acf8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fruela de Cantabrie** (sans année) `63852b8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Futaji Irihime** (sans année ; Impératrice du Japon) `66feba9a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Galla** (sans année ; Théodosiens · Seconde épouse de Théodose Ier) `888ca6ab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Galla (mère de Gallus)** (sans année ; Constantiniens · Mère de Constance Gallus) `d0465998` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gaudiosa** (sans année) `b35ebc7e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ghatotkacha** (sans année ; Gupta · Roi gupta (v. 280/290-319)) `fac4d891` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gojslav** (sans année ; Trpimirović · Roi de Croatie (1000-1020)) `5edae18a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gytha de Wessex (épouse supposée de Monomaque)** (sans année ; Godwine (Wessex) · Princesse de Wessex (mariage attesté seulement par Saxo Grammaticus)) `ff621278` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hannibalianus** (sans année ; Constantiniens · Fils de Flavius Dalmatius) `5a6d5ed9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Haqnazar Khan** (sans année ; Khanat kazakh · Khan kazakh (1538-1580)) `5ee9c639` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Harald Grenske** (sans année ; Norvège · Roi de Vestfold) `38f667cf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Harima no Inabi no Ōiratsume** (sans année ; Impératrice du Japon) `68c7a220` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hasan ibn Buya (Rukn al-Dawla)** (sans année ; Bouyides · Émir de Ray (935-976)) `49feb3b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hedwige de Cieszyn** (sans année ; Piast de Cieszyn · Épouse d'Étienne Zápolya) `efdb2199` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hedwige de Holstein-Rendsbourg** (sans année) `ffa763b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène** (sans année ; Constantiniens · Mère de Constantin Ier) `df8d38be` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène** (sans année ; Helena · Reine de Suède, épouse d'Inge) `eeb03b59` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène (épouse d'Iouri Dolgorouki)** (sans année ; Origine incertaine (byzantine ?) · Princesse, mère de Vsevolod III) `3a592ff6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène (épouse de Julien)** (sans année ; Constantiniens · Fille de Constantin Ier) `a17fcaae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène Branković (Marie de Serbie), reine de Bosnie** (sans année ; Branković · Reine de Bosnie) `309b9e48` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène de Bulgarie (impératrice des Serbes)** (sans année ; Chichman (Bulgarie) · Impératrice des Serbes) `047dd9dd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène de Rascie** (sans année ; Maison de Rascie (Serbie) · Reine de Hongrie, régente) `a8d3dfcd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène Gattilusio** (sans année ; Gattilusio (Lesbos) · Despotesse de Serbie) `7d9c0c48` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène Sverkersdotter** (sans année ; Suède · Fille de Sverker Ier) `61bee87a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Helvig de Holstein** (sans année ; Holstein · Reine de Suède) `61f11011` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Helvis de Brunswick-Grubenhagen** (sans année ; Welf (Brunswick-Grubenhagen) · Reine de Chypre) `ba201d68` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri d'Antioche** (sans année ; Poitiers-Antioche · Prince d'Antioche, père d'Hugues III) `16d612db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hermann Ier de Celje** (sans année ; Comtes de Celje · Comte de Celje) `d6cc8771` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hibasu-hime** (sans année ; Impératrice du Japon) `8af3201f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Homuda Mawaka** (sans année) `76800d86` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hu Ji** (sans année ; Hu (peuples du Nord) · Mère probable de Qin Er Shi) `a7890325` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iago ap Beli** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 599-616)) `0b458a42` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ibrahim ibn Ilyas** (sans année ; Samanides · Gouverneur samanide (856-867)) `a0a69a8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ida de Formbach-Ratelnberg** (sans année ; Formbach-Ratelnberg (Bavière) · Margravine d'Autriche) `5b393652` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ikagashikome** (sans année ; Impératrice du Japon) `26ae8e93` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Imad al-Din Shahanshah** (sans année ; Zengides · Émir de Sinjar (1219-1220)) `31d853ae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Imad al-Din Zengi II** (sans année ; Zengides · Émir de Sinjar et d'Alep (1171-1197)) `551b0d8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Bian (épouse de Cao Huan)** (sans année ; Bian · Impératrice de Wei (263)) `f9c6a41b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Bian (épouse de Cao Mao)** (sans année ; Bian · Impératrice de Wei) `fd911d79` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Dayi (Wang)** (sans année ; Wang · Concubine de Sun Quan, mère de Sun He et de Sun Ba) `8370c23c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Jing (dame Zhu)** (sans année ; Zhu · Impératrice du Wu, épouse de Sun Xiu) `d49dca3c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Jinghuai (Wang)** (sans année ; Wang · Concubine de Sun Quan (mère de Sun Xiu selon l'infobox)) `3c01666a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Quan (épouse de Sun Liang)** (sans année ; Quan · Impératrice du Wu (253)) `944b8b5c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Teng (épouse de Sun Hao)** (sans année ; Teng · Impératrice du Wu) `44ee93fc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wang (épouse de Cao Fang)** (sans année ; Wang · Impératrice de Wei (254)) `d256faf8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wu (Mu)** (sans année ; Wu · Épouse de Liu Bei (impératrice douairière Mu)) `5436a5be` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiao'ai (Fu Daijun)** (sans année ; Fu · Impératrice de Chine (épouse de Ai)) `83115d14` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Zhang (cadette)** (sans année ; Zhang (Zhang Fei) · Impératrice du Shu Han (238), sœur cadette de Jing'ai) `6fffd7ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Zhang (épouse de Cao Fang)** (sans année ; Zhang · Impératrice de Wei, déposée en 254) `ddf4c132` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `82382a3b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `7f15ddfd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `4a54452b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `e803653d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `9cd1be84` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `3cecbae7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `fdef35ca` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `c73bef6d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `14a53378` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `f7b600b6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `b746265f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `c8c1617c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `00152c56` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `ae902d56` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inconnue** (sans année) `39796b35` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingamoder** (sans année ; Ingamoder · Reine de Suède) `bbee0ea9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingeborg de Danemark (fille d'Éric IV)** (sans année ; Estridsen · Reine de Norvège) `3c9c9a65` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingegärd Sverkersdotter** (sans année ; Suède · Fille de Sverker Ier) `ef8ad0a4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingrid Ragnvaldsdatter** (sans année ; Ragnvald · Reine de Norvège) `b173c685` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingrid Ylva** (sans année ; Ylva · Mère de Birger Jarl) `d2f512a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ioki Iribiko** (sans année) `0851ec42` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Irène Comnène Doukas** (sans année ; Doukas (Épire) · Tsarine de Bulgarie) `8efec647` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Irène Lécapène (Maria)** (sans année ; Lécapène (Byzance) · Tsarine de Bulgarie) `7a6f0c3c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isabelle de Lusignan (fille d'Hugues Ier)** (sans année ; Lusignan · Princesse d'Antioche) `18ed6f82` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ismail de Ghazni** (sans année ; Ghaznévides · Émir ghaznévide (997-998)) `26b2e575` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ismail Muntasir** (sans année ; Samanides · Dernier émir samanide (1000-1005)) `be711d97` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ivan Stéphane** (sans année ; Chichman · Tsar de Bulgarie (1330-1331)) `954e6f16` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Izz al-Din Masud I** (sans année ; Zengides · Émir de Mossoul (1180-1193)) `51c6317b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Izz al-Din Masud II** (sans année ; Zengides · Émir de Mossoul (1211-1218)) `d3549e0a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jalal al-Din Mahmud** (sans année ; Zengides · Co-souverain de Sinjar (1219-1220)) `36da28c2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Janibek Khan** (sans année ; Khanat kazakh · Khan kazakh (1473-1480)) `2266c751` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Jean (fils de Théodose Ier)** (sans année ; Théodosiens · Fils de Théodose Ier et de Galla) `74bbdda8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean sans Peur** (sans année ; Valois-Bourgogne · Duc de Bourgogne (1404-1419)) `4a30e038` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeanne de Croÿ** (sans année ; Croÿ · Comtesse palatine de Deux-Ponts) `8b27a39c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeanne-Béatrice de Dietrichstein** (sans année ; Dietrichstein · Princesse de Liechtenstein) `ac6100fd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jelena Jakšić** (sans année ; Jakšić (Serbie-Hongrie) · Despotesse titulaire de Serbie) `38e2bef4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jelena Jovanović (épouse de Karađorđe)** (sans année ; Jovanović (Serbie) · Épouse de Karađorđe) `74748684` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jerina Branković (épouse de Gjon II Kastrioti)** (sans année ; Branković · Princesse, duchesse de Galatina) `7b3fff6d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jimena des Asturies** (sans année) `581b5707` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Johan Sverkersson** (sans année ; Suède · Fils de Sverker Ier) `7af5ac6f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judith von Kärnten** (sans année) `d767b55e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jules César** (sans année ; Julio-Claudiens · Père adoptif d'Auguste) `bc39726d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Julia l'Aînée** (sans année ; Julio-Claudiens · Fille d'Auguste) `2977dead` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Julia la Jeune** (sans année ; Julio-Claudiens · Fille d'Agrippa et de Julia l'Aînée) `24adb1b3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Julius Constantius** (sans année ; Constantiniens · Père de Gallus et de Julien) `2a13b036` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Justine** (sans année ; Théodosiens · Mère de Galla) `bd1d04a2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kamuyaimimi** (sans année) `fbf2a896` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kasym Khan** (sans année ; Khanat kazakh · Khan kazakh (1511-1518)) `42e65548` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kerei Khan** (sans année ; Khanat kazakh · Khan kazakh (1456-1473)) `b56b09a9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khalifa ben Salman** (sans année ; Al Khalifa · Co-régent de Bahreïn (1825-1834)) `d4026e55` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khalil Mirza** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (quelques mois en 1478)) `c719402d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khusrau Shah** (sans année ; Ghaznévides · Sultan ghaznévide (1157-1160)) `e8b43994` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kira Maria (épouse d'Ivan Chichman)** (sans année ; Origine bulgare · Tsarine de Bulgarie) `340ddfac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Krešimir Ier** (sans année ; Trpimirović · Roi de Croatie (935-945)) `8581d7d8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Krešimir III** (sans année ; Trpimirović · Roi de Croatie (1000-1030)) `d4c21f52` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Krstinja Vrbica** (sans année ; Vrbica (Monténégro) · Mère de Mirko et de Danilo Ier) `2f0311ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kumaragupta Ier** (sans année ; Gupta · Empereur gupta (415-455)) `aca8c433` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kusi Oboadum** (sans année ; Asantehene · Asantehene (1750-1764)) `bbea3b88` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kuwashi-hime** (sans année ; Impératrice du Japon) `abd0c9e1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Letsie I** (sans année ; Rois du Lesotho · Chef suprême des Basotho (1870-1891)) `84e5ba22` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liang Lanbi** (sans année ; Liang · Impératrice de Chine (épouse de Huai)) `55586810` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Licinia Eudoxia** (sans année ; Théodosiens · Épouse de Valentinien III) `bd928960` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Lioubava Zavidich** (sans année ; Zavidich (Novgorod) · Grande-princesse de Kiev) `abcaf421` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Ao (Wang Hanshi), mère de Gaozu** (sans année ; Wang / Liu · Mère de Gaozu) `bf71591c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Chang (père de Ling)** (sans année ; Han (Liu) · Père de Ling) `7e9f29a0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Hong (père de Liu Bei)** (sans année ; Liu (Shu Han) · Père de Liu Bei) `8dccff3c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Hong (prince de Le'an)** (sans année ; Han (Liu) · Père de Zhi) `110159ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Hui (grand-père de Guangwu)** (sans année ; Han (Liu) · Descendant de Liu Fa, grand-père de Guangwu) `1a3a930b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Jin (père de Xuan)** (sans année ; Han (Liu) · Petit-fils de Wu, père de Xuan) `75e295f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Li (prince de Anping)** (sans année ; Liu (Shu Han) · Fils de Liu Bei) `06a385c9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Qian** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `30943622` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Qin (père de Guangwu)** (sans année ; Han (Liu) · Père de Guangwu) `61f72879` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Shu (prince de Jieduo)** (sans année ; Han (Liu) · Petit-fils de Liu Kai, père de Liu Chang) `6f028e6c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Taigong (Liu Tuan)** (sans année ; Han (Liu) · Père de Gaozu) `b3121df1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Xun (prince de Xinxing)** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `389b8cc9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Yao (prince d'Anding)** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `51831785` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Yi (marquis de Liwu)** (sans année ; Han (Liu) · Père de Huan, fils de Liu Kai) `58bb15f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Yong (prince de Ganling)** (sans année ; Liu (Shu Han) · Fils de Liu Bei) `3d2cbe62` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Zan** (sans année ; Liu (Shu Han) · Fils de Liu Shan) `78c2e655` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis de Portugal** (sans année) `a35a8ce8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Lü Wen (Lü Gong)** (sans année ; Lü · Père de l'impératrice Lü, roi Xuan de Lü à titre posthume) `9e700097` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Luitgarde de Holstein-Itzehoe** (sans année) `d2c209b6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maddalena Visconti** (sans année ; Visconti · Duchesse de Bavière-Landshut) `f3c9aa1a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maelgwn ab Owain Gwynedd** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1170-1173)) `bc2d8f61` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Magnus Minniskiöld** (sans année ; Folkung · Noble de Bjälbo) `4ff2c159` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahaut d'Albon** (sans année ; Albon · Comtesse de Savoie) `3c9c5be3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahmud al-Malik al-Zahir** (sans année ; Zengides · Émir de Djézireh (1241-1250)) `bca4d415` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahmud I** (sans année ; Seldjoukides · Sultan seldjoukide, proclamé après 1092) `6c659f05` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahmud Mirza** (sans année ; Timourides · Souverain timouride (1469-1495)) `2d3a1b4c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahyu** (sans année ; Mérinides · Père d'Abd al-Haqq Ier) `d44238b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Malouscha** (sans année ; Origine modeste · Intendante, mère de Vladimir Ier) `2a102c05` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mansour Chéhab** (sans année ; Chéhab · Émir du Mont-Liban (démission en 1770)) `45fb0f3f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mara Lazarević** (sans année ; Lazarević · Princesse, épouse de Vuk Branković) `e7f6ab6e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Suède** (sans année ; Suède · Reine de Norvège) `27db1dc0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Eriksdotter** (sans année ; Suède · Fille d'Éric IX, épouse de Sverre) `f46bd387` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Fredkulla** (sans année ; Stenkil · Reine de Norvège (fille du roi suédois Inge)) `67b19a17` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Ingesdotter** (sans année ; Suède · Princesse de Suède, épouse de Magnus III de Norvège) `75901500` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `e9ce6c7e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria (épouse de Boris Ier)** (sans année ; Origine inconnue · Princesse de Bulgarie) `51083024` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria Gleboevna de Biélozersk** (sans année ; Rurikides de Biélozersk · Princesse de Moscou) `3abe6f9f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria Iaroslavna de Borovsk** (sans année ; Rurikides de Borovsk-Serpoukhov · Grande-princesse de Moscou) `a28cbb18` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria Oltea** (sans année ; Origine inconnue · Mère d'Étienne le Grand) `8867d4ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria Sursuvoul (épouse de Siméon Ier)** (sans année ; Sursuvoul (noblesse bulgare) · Tsarine de Bulgarie) `70f78979` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie de Mecklembourg-Schwerin** (sans année ; Mecklembourg-Schwerin · Duchesse de Poméranie) `41194e80` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie Paléologue (épouse de Dečanski)** (sans année ; Paléologue (Byzance) · Reine de Serbie) `4e1eb367` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Anne d'Oettingen-Spielberg** (sans année ; Oettingen-Spielberg · Princesse de Liechtenstein) `8651c9bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Henriette de La Tour d'Auvergne** (sans année ; La Tour d'Auvergne · Comtesse palatine de Sulzbach) `077b4bf1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Josepha de Harrach** (sans année ; Harrach · Princesse de Liechtenstein) `67c455b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marietta de Patras** (sans année ; Origine : Patras · Mère de Jacques II) `061af3a4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marina Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `971e418e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Märta de Danemark** (sans année ; Estridsen · Reine de Suède, épouse de Birger) `345d74b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Masud II** (sans année ; Ghaznévides · Sultan ghaznévide (1048)) `f0ec7fd0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Masud Mirza** (sans année ; Timourides · Souverain de Hissar (1495-1500)) `1a5f538d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mathilde de Nassau** (sans année) `28ebec86` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mawdud** (sans année ; Ghaznévides · Sultan ghaznévide (1041-1048)) `a95e7f3a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maximilien Ier d'Autriche** (sans année ; Valois-Bourgogne · Époux de Marie (m. 1477)) `4929dab1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mbandzeni** (sans année ; Rois d'Eswatini · Roi d'Eswatini (1875-1889)) `c493e418` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mechtilde de Holstein** (sans année ; Holstein · Seconde épouse de Birger Jarl) `e441adc9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel (fils de Taksony)** (sans année ; Árpád · Prince, père de Vazul) `3bf23b47` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel Krešimir II** (sans année ; Trpimirović · Roi de Croatie (949-969)) `1f3eb346` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel VI Stratiotikos** (sans année ; Macédonienne · Empereur byzantin) `dfbf5c5a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mikail** (sans année ; Seldjoukides · Père de Chaghri Beg) `bd25c5f4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mimaki-hime** (sans année ; Impératrice du Japon) `0bd61aec` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Miroslav** (sans année ; Trpimirović · Roi de Croatie (945-949)) `f2da9349` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Miyazu-hime** (sans année) `897cdcdf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mstislav Danilovitch** (sans année ; Riourikides (Galicie-Volhynie) · Prince de Loutsk puis de Volhynie (1289-après 1300)) `9833de5c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muayyad al-Dawla** (sans année ; Bouyides · Émir de Ray puis Hamadan (976-983)) `be3bfa22` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad (Jalal ad-Dawla)** (sans année ; Ghaznévides · Sultan ghaznévide (1030 et 1041)) `d62ad4d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad ben Khalifa** (sans année ; Al Khalifa · Hakim de Bahreïn (1834-1868)) `287543da` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad ben Shakhbut** (sans année ; Al Nahyan · Cheikh d'Abou Dhabi (1816-1818)) `db3d5b1a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad ben Yahya Hamid ad-Din (al-Mansour)** (sans année ; Hamid ad-Din · Imam zaydite, père de l'imam Yahya) `aafd12b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad I Tapar** (sans année ; Seldjoukides · Sultan seldjoukide (jusqu'en 1118)) `41ebb18b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad Ier** (sans année ; Mérinides · Émir mérinide (1240-1244)) `2a6e6b4a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad III** (sans année ; Nasrides · Émir de Grenade (1302-1309)) `1f0f923c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad VI** (sans année ; Nasrides · Émir de Grenade (1360-1362)) `7f5ec1f9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad XI (Boabdil)** (sans année ; Nasrides · Émir de Grenade (1487-1492)) `3636a294` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muizz al-Din Mahmud** (sans année ; Zengides · Émir de Djézireh (1208-1241)) `93d8321c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muizz al-Din Sanjar Shah** (sans année ; Zengides · Émir de Djézireh (1180-1208)) `698a1c86` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muncimir** (sans année ; Trpimirović · Duc de Croatie (892-910)) `3f6e82d1` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Munia de Álava** (sans année) `27fbd6a3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Murchad mac Briain** (sans année ; Dál gCais · Fils aîné de Brian Boru) `16a66904` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nanda Bayin** (sans année ; Toungoo · Roi (1581-1599)) `dcec3d47` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nara Bhupal Shah** (sans année ; Shah · Roi de Gorkha, père de Prithvi Narayan Shah) `c2aa78ba` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Narasimhagupta Baladitya** (sans année ; Gupta · Empereur gupta (495-530)) `56c6ef80` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nasr** (sans année ; Nasrides · Émir de Grenade (1309-1314)) `991660fa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nsangou** (sans année ; Bamoun · Mfon des Bamoun (1865-1884)) `58d4a286` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nuh ibn Asad** (sans année ; Samanides · Gouverneur samanide de Samarcande (819-841/2)) `6b94e1d6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nuh II** (sans année ; Samanides · Émir samanide (976-997)) `203d6196` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nuña** (sans année) `b6921179` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nunakiirihime** (sans année ; Princesse) `dd7d4c5d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nunasokonakatsu-hime** (sans année ; Impératrice du Japon) `a94e3fe2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nur al-Din Arslan Shah I** (sans année ; Zengides · Émir de Mossoul (1193-1211)) `1bffdae9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nur al-Din Arslan Shah II** (sans année ; Zengides · Émir de Mossoul (1218-1219)) `d4512a67` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Octavie (Claudia Octavia)** (sans année ; Julio-Claudiens · Fille de Claude et de Messaline) `2289130f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oda de Saxe** (sans année ; Ottoniens · Reine de Lotharingie) `5f527e41` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Onneca Sánchez de Pampelune** (sans année) `a4ac83c8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Opoku Ware I** (sans année ; Asantehene · Asantehene (1720-1750)) `b987a523` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oreste** (sans année ; Argéades · Roi de Macédoine (399-398/7 av. J.-C.)) `780d8e08` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Osei Tutu I** (sans année ; Asantehene · Asantehene (1701-vers 1717)) `fbaedbfe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oshihime** (sans année ; Impératrice du Japon) `20b2302c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Otoyo no mikoto** (sans année) `4f0e7dce` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oustinia Danilovna** (sans année ; Riourikides (Galicie-Volhynie) · Princesse, grande-princesse de Vladimir) `126786a0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Owain Danwyn ap Einion** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve s.)) `b7af6671` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Owain Goch ap Gruffydd** (sans année ; Rois de Gwynedd · Roi de Gwynedd (1246-1255)) `5c032a6e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pauline de Saxe-Weimar-Eisenach** (sans année ; Wettin (Saxe-Weimar) · Grande-duchesse héritière) `26e586b2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Perdiccas Ier** (sans année ; Argéades · Roi de Macédoine (v. 650 av. J.-C.)) `2149a41e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Philippe Ier** (sans année ; Argéades · Roi de Macédoine (v. 593 av. J.-C.)) `288f37b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Philippe VI de France** (sans année ; Valois-Bourgogne · Roi de France, père de Jean II) `b748a0ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pierre Krešimir IV** (sans année ; Trpimirović · Roi de Croatie (1058-1074)) `5a43add2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Predslava de Kiev** (sans année ; Riourikides · Duchesse de Croatie) `63efab91` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Predslava Rourikovna** (sans année ; Riourikides (Kiev/Smolensk) · Princesse de Volhynie (répudiée)) `35f28ae4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Prince Wang Kyun (Jeongwon)** (sans année ; Goryeo (Wang) · Père de Gongyang) `b8f5b49d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pulchérie** (sans année ; Théodosiens · Augusta (414-453)) `e2e58571` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Purugupta** (sans année ; Gupta · Empereur gupta (467-473)) `7610e77a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qalawun** (sans année ; Qalawunides · Sultan mamelouk d'Égypte (1279-1290)) `2a15e5cc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qasim Chéhab** (sans année ; Chéhab · Émir du Mont-Liban (1760)) `250eff5a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **qgbhgfyhegf** (sans année ; giuog · igoiug) `4425848d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qutb ad-Din Muhammad** (sans année ; Zengides · Émir de Sinjar (1197-1219)) `4f169bea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qutb al-Din Mawdud** (sans année ; Zengides · Émir de Mossoul (1149-1170)) `99609738` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ragnvald Ingesson** (sans année ; Suède · Fils d'Inge) `50638dd5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Reine douairière Tang** (sans année ; Tang (Qin) · Reine douairière de Qin) `173f57c7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Reine douairière Xia** (sans année ; Xia (Qin) · Reine douairière de Qin) `5754e7c3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Reine douairière Zhao** (sans année ; Zhao · Reine douairière de Qin) `ade6871e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rhun Hir ap Maelgwn** (sans année ; Rois de Gwynedd · Roi de Gwynedd (vers 547-580)) `146cf8b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richarde de Sualafeld** (sans année ; Sualafeld (Bavière) · Margravine d'Autriche) `415d4931` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richeza** (sans année ; Richeza · Reine de Suède) `9cdec33b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richeza de Berg** (sans année ; Berg · Duchesse de Bohême) `7741013e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richeza Karlsdotter** (sans année ; Bonde · Enfant de Charles VIII) `378b20b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richeza Valdemarsdotter** (sans année ; Folkung · Enfant de Valdemar) `49d4ddb2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rixa de Werle** (sans année ; Werle · Duchesse de Brunswick-Lunebourg) `fd016073` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rogneda de Polotsk** (sans année ; Polotsk (Biélorussie) · Princesse de Polotsk, épouse de Vladimir Ier) `eed8ee4f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Ai de Zhou (Ji Quji)** (sans année ; Zhou (Ji) · Roi des Zhou (-441, moins d'un an)) `bd110456` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi An de Zhou (Ji Jiao)** (sans année ; Zhou (Ji) · Roi des Zhou (-401 à -376)) `9dbffd10` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Cheng de Zhou (Ji Song)** (sans année ; Zhou (Ji) · Roi des Zhou (-1042 à -1021)) `426828da` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Dao de Zhou (Ji Meng)** (sans année ; Zhou (Ji) · Roi des Zhou (-520, moins d'un an)) `1b74f2e9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Ding de Zhou (Ji Yu)** (sans année ; Zhou (Ji) · Roi des Zhou (-606 à -586)) `c4e577ad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Gong de Zhou (Ji Yihu)** (sans année ; Zhou (Ji) · Roi des Zhou (-922 à -900)) `b6c1181d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Huan de Zhou (Ji Lin)** (sans année ; Zhou (Ji) · Roi des Zhou (-719 à -697)) `dc34c4a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Hui de Zhou (Ji Lang)** (sans année ; Zhou (Ji) · Roi des Zhou (-676 à -652)) `80ecca0a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Ji de Zhou (Ji Li)** (sans année ; Zhou (Ji) · Père du roi Wen, titre posthume) `46391e11` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Jian de Zhou (Ji Yi)** (sans année ; Zhou (Ji) · Roi des Zhou (-585 à -572)) `3a11eb0a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Jing de Zhou (Ji Gai)** (sans année ; Zhou (Ji) · Roi des Zhou (-519 à -476)) `0e1759a6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Jing de Zhou (Ji Gui)** (sans année ; Zhou (Ji) · Roi des Zhou (-544 à -521)) `aae95fbd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Kang de Zhou (Ji Zhao)** (sans année ; Zhou (Ji) · Roi des Zhou (-1020 à -996)) `00e7ba0c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Kao de Zhou (Ji Wei)** (sans année ; Zhou (Ji) · Roi des Zhou (-440 à -426)) `56ea6a01` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Kuang de Zhou (Ji Ban)** (sans année ; Zhou (Ji) · Roi des Zhou (-612 à -607)) `26a2943a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Li de Zhou (Ji Hu)** (sans année ; Zhou (Ji) · Roi des Zhou (-877 à -841), chassé par une révolte) `811829a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Lie de Zhou (Ji Xi)** (sans année ; Zhou (Ji) · Roi des Zhou (-375 à -369)) `1f0bcfbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Ling de Zhou (Ji Xiexin)** (sans année ; Zhou (Ji) · Roi des Zhou (-571 à -545)) `027000c5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Mu de Zhou (Ji Man)** (sans année ; Zhou (Ji) · Roi des Zhou (-976 à -922)) `e0ef8993` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Nan de Zhou (Ji Yan)** (sans année ; Zhou (Ji) · Dernier roi des Zhou (-314 à -256), la dynastie s'éteint avec lui) `75c69947` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Ping de Zhou (Ji Yijiu)** (sans année ; Zhou (Ji) · Roi des Zhou (-770 à -720), déplace la capitale à l'est) `0ea36d9a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Qing de Zhou (Ji Renchen)** (sans année ; Zhou (Ji) · Roi des Zhou (-618 à -613)) `26db4e11` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Shenjing de Zhou (Ji Ding)** (sans année ; Zhou (Ji) · Roi des Zhou (-320 à -315)) `e43ad95b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Si de Zhou (Ji Shu)** (sans année ; Zhou (Ji) · Roi des Zhou (-441, moins d'un an)) `7edab006` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Weilie de Zhou (Ji Wu)** (sans année ; Zhou (Ji) · Roi des Zhou (-425 à -402)) `38346a28` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Wu de Zhou (Ji Fa)** (sans année ; Zhou (Ji) · Roi des Zhou (-1046 à -1043), renverse les Shang) `ee9b9399` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Xi de Zhou (Ji Huqi)** (sans année ; Zhou (Ji) · Roi des Zhou (-681 à -677)) `08453f89` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Xian de Zhou (Ji Bian)** (sans année ; Zhou (Ji) · Roi des Zhou (-368 à -321)) `8fb83e46` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Xiang de Zhou (Ji Zheng)** (sans année ; Zhou (Ji) · Roi des Zhou (-651 à -619)) `0eaa5a90` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Xiao de Zhou (Ji Pifang)** (sans année ; Zhou (Ji) · Roi des Zhou (-891 à -886)) `7888ba67` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Xuan de Zhou (Ji Jing)** (sans année ; Zhou (Ji) · Roi des Zhou (-827 à -782)) `206918a7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Yi de Zhou (Ji Jian)** (sans année ; Zhou (Ji) · Roi des Zhou (-899 à -892)) `33f0cbb8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Yi de Zhou (Ji Xie)** (sans année ; Zhou (Ji) · Roi des Zhou (-885 à -878)) `2d763827` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi You de Zhou (Ji Gongnie)** (sans année ; Zhou (Ji) · Dernier roi des Zhou occidentaux (-781 à -771), tué par les Quanrong) `1d3db228` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Yuan de Zhou (Ji Ren)** (sans année ; Zhou (Ji) · Roi des Zhou (-475 à -469)) `15d3b5ad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Zhao de Zhou (Ji Xia)** (sans année ; Zhou (Ji) · Roi des Zhou (-995 à -977)) `34f0e0ff` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Zhending de Zhou (Ji Jie)** (sans année ; Zhou (Ji) · Roi des Zhou (-468 à -442)) `b257896e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Zhuang de Zhou (Ji Tuo)** (sans année ; Zhou (Ji) · Roi des Zhou (-696 à -682)) `7bf76e89` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rustam** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1493-1497 ou 1478-1490 selon les passages)) `eb970fd0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saho-hime** (sans année ; Impératrice du Japon) `862fdbbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saint Einion ap Owain** (sans année ; Rois de Gwynedd · Roi de Gwynedd (fin Ve-début VIe s.)) `5f1c6124` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salman ben Ahmad** (sans année ; Al Khalifa · Co-régent de Bahreïn (1795-1825)) `033fcc13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Samudragupta** (sans année ; Gupta · Empereur gupta (335-375)) `856539c2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sayf al-Din Ghazi I** (sans année ; Zengides · Émir de Mossoul (1146-1149)) `b0d9f2f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sayf al-Din Muhammad** (sans année ; Ghurides · Souverain ghouride (1161-1163)) `a4ea176c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sayf al-Din Suri** (sans année ; Ghurides · Souverain ghouride (1146-1149)) `bb43357a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Séleucos II Callinicos** (sans année ; Séleucides · Roi séleucide (246-225 av. J.-C.)) `0c4fd7ca` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Séleucos IV Philopator** (sans année ; Séleucides · Roi séleucide (187-175 av. J.-C.)) `374fa7a1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Senzangakhona** (sans année ; Rois zoulous · Chef zoulou, père de Shaka, Dingane et Mpande) `aab6cab5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Shakhbut ben Dhiyab** (sans année ; Al Nahyan · Cheikh d'Abou Dhabi (1793-1816)) `19672258` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Shir-Zad** (sans année ; Ghaznévides · Sultan ghaznévide (1115-1116)) `652d0d2b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Shygai Khan** (sans année ; Khanat kazakh · Khan kazakh (1580-1582)) `4609fe4a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Daozi (prince de Kuaiji)** (sans année ; Sima (Jin) · Fils de Jianwen, régent) `121f01e6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Fang** (sans année ; Sima (Jin) · Père de Sima Yi) `4b699325` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Zhou (prince de Langya)** (sans année ; Sima (Jin) · Fils de Sima Yi (avec dame Fu)) `f5295cbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Simon Seeiso Griffith** (sans année ; Rois du Lesotho · Chef suprême des Basotho (1939-1940)) `e442e9d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Simonide Paléologue** (sans année ; Paléologue (Byzance) · Reine de Serbie) `af6bff2d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sisalda** (sans année) `b17a4a1b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Skandagupta** (sans année ; Gupta · Empereur gupta (455-467)) `cf1465c8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie (épouse de Géza Ier)** (sans année ; Origine inconnue · Reine de Hongrie) `39980f61` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie d'Isenbourg** (sans année ; Isenbourg · Princesse de Prusse) `de579ea8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie de Brandebourg-Ansbach** (sans année ; Hohenzollern (Brandebourg-Ansbach) · Princesse héritière de Brandebourg-Bayreuth) `7417c42a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie de Danemark** (sans année ; Estridsen · Reine de Suède, épouse de Valdemar) `859daf76` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie Lascaris (épouse de Frédéric II)** (sans année ; Lascaris (Nicée) · Duchesse d'Autriche) `bef39755` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie-Auguste d'Anhalt-Zerbst** (sans année ; Anhalt · Duchesse de Saxe-Weimar) `ad318328` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sri Gupta** (sans année ; Gupta · Fondateur de la dynastie (fin IIIe s.)) `8fbdfc87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Stanko Petrović-Njegoš** (sans année ; Petrović-Njegoš · Père de Mirko et de Danilo Ier) `6080420a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Stefan Vladislav Ier** (sans année ; Nemanjić · Roi de Serbie (1233-1243)) `ddaea688` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Suite dans l'unification** (sans année) `40bfd979` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Kuang** (sans année ; Sun (Wu) · Frère cadet de Sun Quan) `502cb618` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Lü (marquis de Jianchang)** (sans année ; Sun (Wu) · Fils de Sun Quan) `b2315fc2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Shao** (sans année ; Sun (Wu) · Fils posthume de Sun Ce) `fc2d3cf5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Yi** (sans année ; Sun (Wu) · Frère cadet de Sun Quan) `b43a9ced` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sverker II** (sans année ; Suède · Roi de Suède (1195-1208)) `276cf853` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Svetoslav Suronja** (sans année ; Trpimirović · Roi de Croatie (997-1000)) `4847c410` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tadc mac Briain** (sans année ; Dál gCais · Fils de Brian Boru, père de Toirdelbach) `c7d9906a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tai Ren** (sans année ; Ren (Zhi) · Mère du roi Wen) `2c41e988` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tai Si** (sans année ; Si (Sì) · Épouse du roi Wen) `904e4476` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Takeinadane** (sans année) `753afa85` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tauekel Khan** (sans année ; Khanat kazakh · Khan kazakh (1582-1598)) `db7745b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Teresa Ansúrez** (sans année) `58832694` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Thado Minsaw** (sans année ; Konbaung · Prince, fils de Bodawpaya) `6df6a56f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Théodora** (sans année ; Constantiniens · Épouse de Constance Chlore) `a1216a8e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Théodora de Valachie (Théophane)** (sans année ; Basarab · Tsarine de Bulgarie (répudiée vers 1349)) `ddc60b67` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Théodora Smilets** (sans année ; Smilets (Bulgarie) · Reine de Serbie) `ff861da7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Théodosie Mstislavna (Rostislava)** (sans année ; Rurikides de Smolensk · Grande-princesse de Vladimir) `732699bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tiberius Claudius Nero (préteur)** (sans année ; Julio-Claudiens · Père de Tibère et de Drusus) `2ffff5e4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Titus Flavius Petro** (sans année ; Flaviens · Père de Titus Flavius Sabinus Ier) `98963d13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Titus Flavius Sabinus Ier** (sans année ; Flaviens · Père de Vespasien et de Sabinus II) `0bd79307` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tomislav** (sans année ; Trpimirović · Premier roi de Croatie (925-928)) `c0b0d36a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tove des Abodrites** (sans année ; Maison de Vizlav · Reine du Danemark) `a5893753` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Toyosukiirihime** (sans année ; Princesse) `d027be99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ture Karlsson** (sans année ; Bonde · Enfant de Charles VIII) `18519abd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ulugh Mirza** (sans année ; Timourides · Souverain de Kaboul (1469-1502)) `fb048239` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ulvhild Håkansdotter** (sans année ; Håkan · Reine de Suède) `c15902b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Unification de la Couronne de Castille** (sans année) `c0c1ce45` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Urraca** (sans année) `0e7e2ec3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uthman Ier** (sans année ; Mérinides · Émir mérinide (1217-1240)) `8521cca9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Utsushikome** (sans année ; Impératrice du Japon) `078b6fb3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uwakhuahen** (sans année ; Oba du Bénin · Oba du Bénin (vers 1230)) `ad0d939a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uzenda Nunilona** (sans année) `51186fe6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vajra** (sans année ; Gupta · Fils de Narasimhagupta) `1e2dc86e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Valentinien Ier** (sans année ; Théodosiens · Père de Galla) `340c07a2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Violante Gomes** (sans année) `1a2cd499` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Violet Emily Wegner** (sans année ; Wegner (Royaume-Uni) · Princesse du Monténégro) `3e62e049` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vladimir** (sans année ; Krum · Knèze de Bulgarie (889-893)) `8b2ab3fc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vladislav Kotromanić** (sans année ; Kotromanić · Frère d'Étienne II, régent) `c705793e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Voisava** (sans année ; Origine discutée (Polog slave ou Muzaka) · Mère de Skanderbeg) `c921baf0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vojača** (sans année ; Roturière · Première épouse d'Étienne Thomas) `85a0a15b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vukan Nemanjić** (sans année ; Nemanjić · Prince de Dioclée, grand-prince (1202-1204)) `5ffc7908` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Man** (sans année ; Xin (Wang) · Père de Wang Mang, frère de l'impératrice Wang Zhengjun) `7d3ba28f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Wengxu** (sans année ; Wang · Mère de Xuan) `e6e39c9c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wartislaw VII de Poméranie** (sans année ; Poméranie · Duc de Poméranie) `174e763f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wulfhilde de Saxe** (sans année) `fbec3cc0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xiahou Guangji** (sans année ; Xiahou · Princesse consort de Langya, mère de Yuan) `8d37e442` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yamatototohimomosohime** (sans année ; Princesse) `dac6e1c0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yan Ming (mère de Huan)** (sans année ; Yan · Mère de Huan) `0d5c0587` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yaqub** (sans année ; Aq Qoyunlu · Souverain Aq Qoyunlu (1478-1490)) `8cbf81bf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yaqub ibn Ahmad** (sans année ; Samanides · Fils d'Ahmad ibn Asad) `878a1cc7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yasakairi-hime** (sans année ; Impératrice du Japon) `84f0d93e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yosotarashi-hime** (sans année ; Impératrice du Japon) `0bdaac32` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zhang Chunhua (impératrice Xuanmu)** (sans année ; Zhang · Épouse de Sima Yi) `a17b890e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zhao Chengjiao** (sans année ; Qin (Ying) · Demi-frère de Qin Shi Huang (infobox)) `ec18b519` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zuo Xiao'e** (sans année ; Zuo · Mère de An) `5413286b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zvinitsa** (sans année ; Krum · Père de Presian Ier) `440181e1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 
 ## B2. Sans photo — pas encore cherchée en profondeur
 
-- [ ] **Abdallah ibn Abbas** (619–687 ; Abbassides · Compagnon du prophète, ancêtre des Abbassides) `c7986fa9`
-- [ ] **Abdulaziz ibn Mohammed** (1720–1803 ; Al Saoud · Imam du premier État saoudien (1765-1803)) `76863e99`
-- [ ] **Abdulaziz ibn Saoud (Ibn Saoud)** (1876–1953 ; Al Saoud · Fondateur et premier roi d'Arabie saoudite (1932-1953)) `0ec63e72`
-- [ ] **Abdullah ben Jassim** (1880–1957 ; Al Thani · Cheikh du Qatar (1913-1949)) `1d1ad90d`
-- [ ] **Abdullah II** (1814–1892 ; Al Sabah · Cheikh du Koweït (1866-1892)) `d27915dd`
-- [ ] **Abou Soufyane ibn Harb** (560–653 ; Omeyyades · Chef de La Mecque, père de Muawiya Ier) `a1431b8d`
-- [ ] **Abu'l Hasan** (?–1485 ; Nasrides · Émir de Grenade) `30326743`
-- [ ] **Ada de Warenne** (1120–1178 ; Warenne · Comtesse de Huntingdon, mère de Malcolm IV et de Guillaume) `9b48a946`
-- [ ] **Adolphe « l'Idiot » I** (1300–1327 ; Wittelsbach (branche du Palatinat) · Comte palatin du Rhin) `2b7e17a7`
-- [ ] **Ælfgifu d'York** (?–1002) `627262cf`
-- [ ] **Ælfgifu de Northampton** (?–1036 ; Régente de Norvège) `671dac42`
-- [ ] **Ælfgifu de Shaftesbury** (?–944 ; Femme du roi d'Angleterre) `6461fc0c`
-- [ ] **Agathe** (1030–1070) `2d42f36b`
-- [ ] **Agnès de Brunswick-Lunebourg** (?–1432 ; Brunswick-Lunebourg · Reine de Suède) `c461da12`
-- [ ] **Agnès de Hohenstaufen (1179-1184)** (1179–1184 ; Hohenstaufen) `891e9923`
-- [ ] **Ahmad ben Muhammad (al-Fateh)** (?–1795 ; Al Khalifa · Premier hakim de Bahreïn (1783-1795)) `62d7794c`
-- [ ] **Ahmad ben Said** (1694–1783 ; Al Said · Fondateur de la dynastie, imam puis sultan (1749-1783)) `49a4c64f`
-- [ ] **Ahmad Ier** (1806–1855 ; Husseinites · Bey de Tunis (1837-1855)) `2ec57b64`
-- [ ] **Ahmad Tegüder** (1233–1284 ; Ilkhans · Ilkhan (1282-1284)) `0b3281d5`
-- [ ] **Ai de Jin (Sima Pi)** (341–365 ; Sima (Jin) · Empereur de Chine (361 à 365)) `c6f897b9`
-- [ ] **Al-Adil Ier** (1145–1218 ; Ayyoubides · Sultan d'Égypte (1200-1218), frère de Saladin) `9b41e15d`
-- [ ] **Al-Mansour** (714–775 ; Abbassides · Calife abbasside (754-775), fondateur de Bagdad) `fc49cc3e`
-- [ ] **Al-Mansur Umar I** (?–1249 ; Rasoulides · Premier sultan rasoulide du Yémen (1229-1249)) `5a82856f`
-- [ ] **Al-Moustansir Billah** (1029–1094 ; Fatimides · Calife fatimide (1036-1094)) `84b6db81`
-- [ ] **Al-Moutassim** (796–842 ; Abbassides · Calife abbasside (833-842)) `1fe94099`
-- [ ] **Al-Moutawakkil** (822–861 ; Abbassides · Calife abbasside (847-861)) `6b88bac5`
-- [ ] **Al-Muzaffar Yusuf I** (?–1295 ; Rasoulides · Sultan rasoulide (1249-1295)) `fdafb7a7`
-- [ ] **Al-Walid Ier** (674–715 ; Omeyyades · Calife omeyyade (705-715)) `042a56c9`
-- [ ] **Alain Ier d'Albret** (1440–1522 ; Albret (Navarre) · Sire d'Albret, père de Jean III) `9a644975`
-- [ ] **Alam Shah** (?–1478 ; Sultanat de Delhi · Sultan de Delhi (1445-1451)) `0c26d07f`
-- [ ] **Albert I** (1339–1383 ; Welf · Duc de Brunswick-Lunebourg) `82ca0815`
-- [ ] **Albert II le Gros** (1268–1318 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `c39739d9`
-- [ ] **Alexandra la Jeune** (?–-28 ; Hasmonéens et Hérodiens · Fille d'Hyrcan II, mère de Mariamne) `349159e8`
-- [ ] **Alexandre** (870–913 ; Macédonienne · Empereur byzantin) `521b8ec7`
-- [ ] **Alexandre de Deux-Ponts** (1462–1514 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `e4cb298d`
-- [ ] **Alexandre Ier Aldea** (?–1436 ; Basarab · Voïvode de Valachie (1431-1436)) `684a5f1a`
-- [ ] **Alexandre IV** (?–-310 ; Argéades · Roi de Macédoine (323-310 av. J.-C.)) `eb5c3906`
-- [ ] **Alexandre Jannée** (-130–-76 ; Hasmonéens et Hérodiens · Roi de Judée (-103 à -76)) `d85696be`
-- [ ] **Alexis Ier Comnène** (1056–1118 ; Comnène · Empereur byzantin) `00d742cb`
-- [ ] **Alexis Ier le Très-Doux** (1629–1676 ; Romanov · Tsar de Russie (1645-1676)) `7024001c`
-- [ ] **Ali ben Abdullah** (1895–1974 ; Al Thani · Cheikh du Qatar (1949-1960)) `df58dfbc`
-- [ ] **Ali ibn Abdallah ibn Abbas** (661–736 ; Abbassides · Ancêtre des califes abbassides) `9bf3b001`
-- [ ] **Ali Ier** (1688–1756 ; Husseinites · Bey de Tunis (1735-1756)) `dfe53496`
-- [ ] **Ali II** (1712–1782 ; Husseinites · Bey de Tunis (1759-1782)) `863eec54`
-- [ ] **Ali III** (1817–1902 ; Husseinites · Bey de Tunis (1882-1902)) `15d6072a`
-- [ ] **Amadée de Montferrat** (?–1440 ; Paléologue de Montferrat · Reine de Chypre) `6af063d5`
-- [ ] **Amaury de Lusignan (seigneur de Tyr)** (1272–1310 ; Lusignan · Gouverneur de Chypre (1306-1310)) `a395d464`
-- [ ] **Amenhotep II** (-1443–-1401 ; Dynastie XVIII · Pharaon) `92c3fcc0`
-- [ ] **Amenhotep III** (-1401–-1353 ; Dynastie XVIII · Pharaon) `41e65450`
-- [ ] **Amlaíb** (?–977 ; Maison d'Alpin · Roi d'Écosse) `6cc65d8b`
-- [ ] **Amyntas III** (?–-369 ; Argéades · Roi de Macédoine (393 puis 393-369 av. J.-C.)) `383f5881`
-- [ ] **An de Jin (Sima Dezong)** (382–419 ; Sima (Jin) · Empereur de Chine (396 à 419)) `508a00d5`
-- [ ] **Anastasija Martinović** (1824–1895 ; Martinović (Monténégro) · Mère de Nicolas Ier) `a3b46ed1`
-- [ ] **André Ier** (1015–1060 ; Árpád · Roi de Hongrie (1046-1060)) `821834ed`
-- [ ] **André Ier Bogoliouvski** (1111–1174 ; Riourikides · Grand-prince de Vladimir et de Kiev (1157-1174)) `23a94b8d`
-- [ ] **André III de Gorodets** (1255–1304 ; Riourikides · Grand-prince de Vladimir (1294-1304)) `856fc689`
-- [ ] **André III le Vénitien** (1265–1301 ; Árpád · Roi de Hongrie (1290-1301), dernier Árpád) `8a956586`
-- [ ] **Andronic IV Paléologue** (1348–1385 ; Paléologue · Empereur byzantin) `343ffe50`
-- [ ] **Anjong (Wang Uk, fils de Taejo)** (?–996 ; Goryeo (Wang) · Père de Hyeonjong, roi à titre posthume) `75fd5df1`
-- [ ] **Anne de Clèves-Juliers** (1552–1632 ; Clèves-Juliers · Comtesse palatine de Neubourg) `6e01b8d0`
-- [ ] **Anne de Pologne (comtesse de Celje)** (1366–1425 ; Piast · Comtesse de Celje) `0b23ccfe`
-- [ ] **Anne de Savoie (impératrice byzantine)** (?–1359 ; Maison de Savoie · Impératrice byzantine, épouse d'Andronic III) `ce4ae1ef`
-- [ ] **Anne la Polovtsienne** (?–1111 ; Coumans (Polovtses) · Grande-princesse de Kiev) `853cdea5`
-- [ ] **Anne Mortimer** (1390–1411 ; Famille Mortimer) `b2287f99`
-- [ ] **Anne-Marie de Hongrie (impératrice de Bulgarie)** (1203–? ; Árpád · Tsarine de Bulgarie) `f2b2fe73`
-- [ ] **Antigone Mattathias** (?–-37 ; Hasmonéens et Hérodiens · Dernier roi hasmonéen (-40 à -37)) `f66a8fd0`
-- [ ] **Archélaos** (?–-399 ; Argéades · Roi de Macédoine (413-399 av. J.-C.)) `e767bcf8`
-- [ ] **Archie de Sussex** (2019–? ; Maison Windsor · Prince du Royaume-Uni) `06a1581f`
-- [ ] **Arghun** (?–1292 ; Ilkhans · Ilkhan (1284-1291)) `317a8426`
-- [ ] **Arsène Karađorđević** (1859–1938 ; Karađorđević · Prince) `7e921a3d`
-- [ ] **Artavazde II d'Arménie** (?–-31 ; Dynasties d'Arménie · Roi d'Arménie (-55 à -34)) `d4a10536`
-- [ ] **Artaxerxès II** (-436–-358 ; Achéménides · Roi des rois (-404 à -358)) `5eda482f`
-- [ ] **Ashikaga Takauji** (1305–1358 ; Ashikaga · Premier shogun Ashikaga) `c3d667b7`
-- [ ] **Ashot II d'Arménie** (?–929 ; Dynasties d'Arménie · Roi d'Arménie (914-928)) `07ed656c`
-- [ ] **Auguste de Sulzbach** (1582–1632 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `06e36e43`
-- [ ] **Bagyidaw** (1784–1846 ; Konbaung · Roi de Birmanie (1819-1837)) `a993c349`
-- [ ] **Baha al-Din Sam Ier** (?–1149 ; Ghurides · Souverain ghouride (1149)) `1e51d643`
-- [ ] **Bahlul Lodi** (1420–1489 ; Sultanat de Delhi · Sultan de Delhi (1451-1489), dynastie Lodi) `84bfb1ea`
-- [ ] **Bao Dai** (1913–1997 ; Dynastie des Nguyen · Dernier empereur du Viêt Nam (1926-1945)) `a32a312f`
-- [ ] **Barbe de Bragance** (1711–1758 ; Maison de Bragance · Reine d'Espagne, épouse de Ferdinand VI) `ed5cfad0`
-- [ ] **Barbe Radziwiłł** (1520–1551 ; Radziwiłł (Lituanie) · Reine de Pologne) `3b8a49be`
-- [ ] **Bayezid Ier** (1360–1403 ; Ottomans · Sultan) `95cba0fc`
-- [ ] **Baysungur** (?–1493 ; Aq Qoyunlu · Souverain Aq Qoyunlu (détrôné en 1491)) `40bcbdfa`
-- [ ] **Béatrice d'Avesnes** (?–1321 ; Avesnes / Luxembourg · Comtesse de Luxembourg) `ed3da273`
-- [ ] **Béatrice de Bade** (1492–1535 ; Zähringen (Bade) · Comtesse palatine de Simmern) `cb6b92de`
-- [ ] **Béatrice de Luxembourg (reine de Hongrie)** (1305–1319 ; Luxembourg · Reine de Hongrie) `2c746f13`
-- [ ] **Béatrice de Portugal (reine de Castille)** (1373–1420 ; Maison de Bourgogne (Portugal) · Héritière du Portugal, épouse de Jean Ier de Castille) `20bac5b0`
-- [ ] **Béatrix des Pays-Bas** (1938–? ; Orange-Nassau · Reine des Pays-Bas) `8c9706ce`
-- [ ] **Berke** (1207–1266 ; Gengiskhanides · Khan de la Horde d'Or (1257-1266)) `1685d2bc`
-- [ ] **Berthe de Germanie** (?–877 ; Carolingiens · Abbesse du Fraumünster) `06dcab2d`
-- [ ] **Bhunu (Ngwane V)** (1876–1899 ; Rois d'Eswatini · Roi d'Eswatini (1895-1899)) `dccb04bd`
-- [ ] **Bilichilde des Francs** (654–675 ; Mérovingiens) `8f64209f`
-- [ ] **Birgitta Turesdotter** (?–1436 ; Tures · Reine de Suède) `e0b17504`
-- [ ] **Blanche de Lancastre** (1392–1409 ; Lancastre · Électrice palatine, première épouse de Louis III) `039d495b`
-- [ ] **Blanche de Savoie** (1336–1387 ; Savoie · Dame de Milan) `f8ca7d06`
-- [ ] **Bogdan II** (?–1451 ; Mușat · Voïvode de Moldavie (1449-1451)) `8625ae96`
-- [ ] **Boleslas Ier « le Cruel »** (915–972 ; Maison Přemyslide · Duc de Bohême) `4ef7904b`
-- [ ] **Boleslas II « le Pieux »** (920–999 ; Maison Přemyslide · Duc de Bohême) `a73a4282`
-- [ ] **Boleslas III « le Roux »** (965–1037 ; Maison Přemyslide · Duc de Bohême (déposé)) `6a885dbe`
-- [ ] **Borso d'Este** (1413–1471 ; Este · Premier duc de Ferrare) `c276b670`
-- [ ] **Cadwallon ap Cadfan** (?–633 ; Rois de Gwynedd · Roi de Gwynedd (625-634)) `1c4bd36d`
-- [ ] **Cao Ang** (?–197 ; Cao (Wei) · Fils aîné de Cao Cao, tué à Wancheng) `c7776778`
-- [ ] **Cao Cao** (155–220 ; Cao (Wei) · Roi de Wei, fondateur de fait des Wei (empereur Wu à titre posthume)) `bf55fded`
-- [ ] **Cao Fang (Wei Shaodi)** (232–274 ; Cao (Wei) · Troisième empereur de Wei (239 à 254), déposé) `6588a9b3`
-- [ ] **Cao Huan (Wei Yuandi)** (246–302 ; Cao (Wei) · Cinquième et dernier empereur de Wei (260 à 266)) `c94e67b8`
-- [ ] **Cao Jie (impératrice Xianmu)** (197–260 ; Cao (Wei) · Impératrice de Han, épouse de Xian) `5775cad5`
-- [ ] **Cao Lin (prince de Donghai)** (?–251 ; Cao (Wei) · Fils de Cao Pi, père de Cao Mao) `d4459b4a`
-- [ ] **Cao Mao (Wei Gaoguixiang gong)** (241–260 ; Cao (Wei) · Quatrième empereur de Wei (254 à 260), tué lors d'un coup d'État) `90b70692`
-- [ ] **Casimir Ier de Couïavie** (1211–1267 ; Piast · Duc de Couïavie) `703674ec`
-- [ ] **Catherine Birgersdotter** (1245–? ; Folkung · Fille de Birger Jarl) `c2c9e945`
-- [ ] **Catherine Gumsehuvud** (?–1450 ; Gumsehuvud · Reine de Suède) `ec749efb`
-- [ ] **Catherine Kotromanić (comtesse de Celje)** (1336–1385 ; Kotromanić · Comtesse de Celje) `6a412b67`
-- [ ] **Catherine Swynford** (1350–1403 ; Swynford · Duchesse de Lancastre, 3e épouse de Jean de Gand) `41acb651`
-- [ ] **Cetshwayo** (1834–1884 ; Rois zoulous · Roi des Zoulous (1872-1879 ; 1883-1884)) `8994678c`
-- [ ] **Chang (Goryeo)** (1380–1389 ; Goryeo (Wang) · Roi (1388-1389), détrôné) `d2ae0aa7`
-- [ ] **Charles de Durazzo** (1323–1348 ; Anjou-Naples · Duc de Durazzo, exécuté par le roi de Hongrie) `31466b8c`
-- [ ] **Charles II le Bon** (1489–1496 ; Maison de Savoie · Duc de Savoie) `c626fba6`
-- [ ] **Charles-Auguste, grand-duc héritier de Saxe-Weimar-Eisenach** (1844–1894 ; Wettin (Saxe-Weimar) · Grand-duc héritier) `66165922`
-- [ ] **Charles-Gustave de Suède (1802-1805)** (1802–1805 ; Holstein-Gottorp · Grand-duc de Finlande) `40f3be2c`
-- [ ] **Chen Guinü (impératrice douairière Ande)** (362–390 ; Chen · Concubine de Xiaowu, mère d'An et de Gong) `31a9ed42`
-- [ ] **Cheng de Jin (Sima Yan)** (321–342 ; Sima (Jin) · Empereur de Chine (325 à 342)) `ea2dc4ea`
-- [ ] **Christian de Danemark** (2005–? ; Glücksbourg · Prince / princesse de Danemark) `9459e08a`
-- [ ] **Christian-Ernest II de Saxe-Cobourg-Saalfeld** (1683–1745 ; Maison de Wettin · Duc de Saxe-Cobourg-Saalfeld (1729-1745)) `de952b87`
-- [ ] **Christian-Oscar de Hanovre** (1919–1981 ; Welf (Hanovre) · Prince de Hanovre) `c8b3daf5`
-- [ ] **Christine de Norvège** (1234–1262 ; Norvège · Infante de Castille) `3c0c7e2d`
-- [ ] **Christine de Suède** (?–1122 ; Stenkil (Suède) · Grande-princesse de Kiev) `808a9dea`
-- [ ] **Chu Lingyuan (impératrice Gongsi)** (384–436 ; Chu · Impératrice de Chine) `2e109a15`
-- [ ] **Chu Suanzi (impératrice Kangxian)** (324–384 ; Chu · Impératrice de Chine) `209759c2`
-- [ ] **Chunghye (Goryeo)** (1315–1344 ; Goryeo (Wang) · Roi (1330-1332, 1339-1344)) `67455130`
-- [ ] **Chungjeong (Goryeo)** (1338–1352 ; Goryeo (Wang) · Roi (1349-1351)) `b7def91e`
-- [ ] **Chungmok (Goryeo)** (1337–1348 ; Goryeo (Wang) · Roi (1344-1348)) `819d9420`
-- [ ] **Chungnyeol (Goryeo)** (1236–1308 ; Goryeo (Wang) · Roi (1274-1308), gendre de Kubilai) `35cf7abc`
-- [ ] **Chungseon (Goryeo)** (1275–1325 ; Goryeo (Wang) · Roi (1298, 1308-1313)) `57933a30`
-- [ ] **Chungsuk (Goryeo)** (1294–1339 ; Goryeo (Wang) · Roi (1313-1330, 1332-1339)) `ba381500`
-- [ ] **Cléopâtre Ire** (-204–-176 ; Ptolémées · Reine, régente (-180 à -176)) `1eebc7b4`
-- [ ] **Clotilde des Francs** (651–690 ; Mérovingiens · Reine des Francs) `06cefe26`
-- [ ] **Coloman le Savant** (1070–1116 ; Árpád · Roi de Hongrie (1095-1116)) `2a89ac1d`
-- [ ] **Conrad (Frédéric VI) de Souabe** (1167–1191 ; Hohenstaufen · Duc de Souabe) `82cdc93d`
-- [ ] **Conrad Ier du Palatinat** (1134–1195 ; Hohenstaufen · Comte palatin du Rhin) `098e50f3`
-- [ ] **Consort Liang (Gonghuai)** (61–83 ; Liang · Concubine de Zhang, mère de He) `b73809b9`
-- [ ] **Consort Song (Jingyin)** (58–78 ; Song · Concubine de Zhang, mère de Liu Qing) `45cdaf25`
-- [ ] **Consort Zhou (mère d'Ai et de Fei)** (?–363 ; Zhou · Concubine de Cheng) `813a714b`
-- [ ] **Constance Czartoryska** (1700–1759 ; Czartoryski · Princesse Czartoryska) `2ef619b9`
-- [ ] **Constance de Wrocław** (1224–1255 ; Piast · Duchesse de Couïavie) `db05ecfc`
-- [ ] **Constance III** (?–421 ; Théodosiens · Empereur romain d'Occident (421)) `3b5ac67c`
-- [ ] **Constance Manuel** (1318–1349 ; Maison de Bourgogne (Portugal) · Première épouse de Pierre Ier) `57dc85a8`
-- [ ] **Constantin II** (?–952 ; Maison d'Alpin · Roi des Écossais) `75fb4234`
-- [ ] **Constantin XI Paléologue** (1405–1453 ; Paléologue · Empereur byzantin) `961697f9`
-- [ ] **Crínán de Dunkeld** (?–1045 ; Crínán · Abbé laïc de Dunkeld) `fe411ba1`
-- [ ] **Cunégonde de Halicz** (1245–1285 ; Rurikides (Halicz) · Reine de Bohême) `32566c6e`
-- [ ] **Cunégonde de Hongrie (sainte Kinga)** (1224–1292 ; Árpád · Haute-duchesse de Pologne, sainte) `6b02edd7`
-- [ ] **Cyrus II le Grand** (-600–-530 ; Achéménides · Fondateur de l'Empire achéménide (-559 à -530)) `a743eefc`
-- [ ] **Daejong (Wang Uk, fils de Taejo)** (?–969 ; Goryeo (Wang) · Père de Seongjong, roi à titre posthume) `ceb5fa47`
-- [ ] **Dame Gouyi (Zhao Jieyu)** (-113–-88 ; Zhao · Concubine de Wu, mère de Zhao) `7c10397d`
-- [ ] **Dame Li (Li Ji)** (?–-150 ; Li · Concubine de Jing, mère de Liu Rong) `ebe2bab3`
-- [ ] **Dame Qi** (-224–-194 ; Qi · Concubine de Gaozu, mère de Liu Ruyi) `63379fff`
-- [ ] **Dame Wang Rong (Impératrice Linghuai)** (?–181 ; Wang · Concubine de Ling, mère de Xian) `39ca59f0`
-- [ ] **Dame Yu (meiren)** (?–179 ; Yu · Concubine de Shun, mère de Chong) `2bf46cde`
-- [ ] **Darmabala** (1264–1292 ; Gengiskhanides · Petit-fils de Kubilaï) `01402455`
-- [ ] **David de Huntingdon** (1144–1219 ; Dunkeld · Comte de Huntingdon, frère de Guillaume le Lion) `25bc46b9`
-- [ ] **Deokjong (Goryeo)** (1016–1034 ; Goryeo (Wang) · Roi (1031-1034)) `d2491634`
-- [ ] **Deokjong (prince héritier Uigyeong)** (1438–1457 ; Joseon (Yi) · Père de Seongjong, roi à titre posthume) `b717dd02`
-- [ ] **Dhiyab ben Isa** (1700–1793 ; Al Nahyan · Cheikh d'Abou Dhabi (1761-1793)) `0387d6e4`
-- [ ] **Dimitri Ier de Géorgie** (1093–1156 ; Bagrationi · Roi de Géorgie (1125-1156)) `d5d4a021`
-- [ ] **Dmitri de Tver** (1299–1326 ; Riourikides · Prince de Tver (« aux yeux terribles »)) `d118f056`
-- [ ] **Dobrawa de Bohême** (940–977 ; Přemyslides · Duchesse des Polanes) `a267afda`
-- [ ] **Donata de Castell-Rüdenhausen** (1950–2015 ; Castell-Rüdenhausen · Princesse de Prusse) `08a602ac`
-- [ ] **Dorothée de Brunswick-Lunebourg (1570-1649)** (1570–1649 ; Welf (Brunswick-Lunebourg) · Comtesse palatine de Deux-Ponts-Birkenfeld) `04832037`
-- [ ] **Du Lingyang (impératrice Chenggong)** (321–341 ; Du · Impératrice de Chine) `7fb88f8a`
-- [ ] **Duc Duc** (1852–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1883, trois jours)) `0e458220`
-- [ ] **Duy Tan** (1900–1945 ; Dynastie des Nguyen · Empereur du Viêt Nam (1907-1916), déposé) `0a17ee8e`
-- [ ] **Ealdgyth** (?–1016 ; Reine d'Angleterre) `fa67fd06`
-- [ ] **Ecgwynn** (?–901 ; Conjointe du roi des Anglo-Saxons) `0edb0b40`
-- [ ] **Édith d'Angleterre** (910–946 ; Wessex · Reine de Germanie) `0b83dc74`
-- [ ] **Edmond, comte de Rutland** (1443–1460 ; Angleterre · Frère d'Édouard IV) `c549fe7f`
-- [ ] **Édouard de Portugal, duc de Guimarães** (1515–1540 ; Aviz · Fils de Manuel Ier) `f1118947`
-- [ ] **Éléonore d'Aragon (reine de Chypre)** (1333–1417 ; Aragon (Gandie) · Reine de Chypre) `c0ba29bc`
-- [ ] **Éléonore de Belgique** (2008–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `3e0e0d24`
-- [ ] **Éléonore de Castille (reine de Navarre)** (?–1415 ; Maison d'Ivrée · Reine de Navarre, épouse de Charles III) `f2467a25`
-- [ ] **Éléonore Ire de Navarre** (1426–1479 ; Trastamare (Navarre) · Reine de Navarre (1479), comtesse de Foix) `9b47c76f`
-- [ ] **Élisabeth d'Autriche** (1436–1505 ; Habsbourg · Reine de Pologne) `e89eccbf`
-- [ ] **Élisabeth de Bavière-Landshut (1478-1504)** (1478–1504 ; Wittelsbach (Bavière-Landshut) · Duchesse héritière de Bavière-Landshut) `07ceb09f`
-- [ ] **Élisabeth de Celje (épouse de Mathias Corvin)** (?–1455 ; Comtes de Celje · Reine de Hongrie (fiancée/épouse)) `288048db`
-- [ ] **Élisabeth de Hongrie (duchesse de Bavière)** (1236–1271 ; Árpád · Duchesse de Basse-Bavière) `455ec573`
-- [ ] **Élisabeth de Luxembourg** (1922–2011 ; Nassau-Weilburg · Princesse, duchesse de Hohenberg) `1fccc06d`
-- [ ] **Elisabeth de Misinie (Maison de Wettin)** (1329–1375 ; Maison de Wettin · Burgravine de Nuremberg) `c1bff06c`
-- [ ] **Élisabeth de Sicile** (1310–1349 ; Maison de Barcelone · Duchesse de Bavière) `7cc1fb5a`
-- [ ] **Élisabeth de Wrocław** (1228–1265 ; Piast · Duchesse de Grande-Pologne) `23818519`
-- [ ] **Élisabeth Muir** (?–1353 ; Maitresse de Robert II) `eff4d2c9`
-- [ ] **Élisabeth Visconti** (1374–1432 ; Famille Visconti · Duchesse de Bavière-Munich) `bc2cc2ad`
-- [ ] **Émeric (saint Émeric)** (1007–1031 ; Árpád · Prince héritier de Hongrie) `9f663e00`
-- [ ] **Émeric Ier** (1174–1204 ; Árpád · Roi de Hongrie (1196-1204)) `87edcc18`
-- [ ] **Émilie-Antwerpiana de Nassau** (1581–1657 ; Orange-Nassau · Princesse palatine) `a498c6a5`
-- [ ] **Emma de Normandie** (980–1052 ; Reine d'Angleterre) `771ef8f7`
-- [ ] **Emma Tallulah Behn** (2008–? ; Behn · Fille de la princesse Märtha Louise) `8739663c`
-- [ ] **Emmanuel de Belgique** (2005–? ; Saxe-Cobourg (Belgique) · Prince de Belgique) `574cbd79`
-- [ ] **Emnilda de Lusace** (972–1017 ; Lusace (Dobromir) · Duchesse de Pologne) `5774c4e5`
-- [ ] **En'yū** (958–991 ; Famille impériale du Japon · Empereur du Japon (n° 64)) `205dc1f8`
-- [ ] **Eochaid** (?–889 ; Maison d'Alpin · Roi d'Écosse) `54590cb6`
-- [ ] **Erembourg du Maine** (1096–1126 ; Comtesse du Maine) `4bd5fe88`
-- [ ] **Éric** (1380–1427 ; Welf · Duc de Brunswick-Lunebourg) `c580c6a4`
-- [ ] **Éric Valdemarsson** (1272–1330 ; Folkung · Enfant de Valdemar) `cfcf9845`
-- [ ] **Éric X Knutsson** (1180–1216 ; Suède · Roi de Suède) `312d517a`
-- [ ] **Ernest I** (1297–1361 ; Welf · Duc de Brunswick-Lunebourg) `332da284`
-- [ ] **Ernest-Auguste de Hanovre (1845-1923)** (1845–1923 ; Welf (Hanovre) · Prince héritier de Hanovre, duc de Cumberland) `9e9d6897`
-- [ ] **Ernest-Auguste de Hanovre (né en 1954)** (1954–? ; Welf (Hanovre) · Chef actuel de la maison de Hanovre) `9ac9fd09`
-- [ ] **Ernestine-Auguste-Sophie de Saxe-Weimar-Eisenach** (1740–1786 ; Wettin (Saxe-Weimar) · Duchesse de Saxe-Hildburghausen) `da3bb797`
-- [ ] **Estrid Svendsdatter** (990–1057 ; Jelling · Fille de Sven à la Barbe fourchue, mère de Sven II) `d99f255b`
-- [ ] **Étienne de Palatinat-Simmern-Deux-Ponts** (1385–1459 ; Wittelsbach (Simmern-Deux-Ponts) · Comte palatin de Simmern-Deux-Ponts) `929d22f1`
-- [ ] **Étienne Ier (saint Étienne)** (975–1038 ; Árpád · Premier roi de Hongrie (1000/1001-1038)) `3f61ae3b`
-- [ ] **Étienne II de Moldavie** (?–1447 ; Mușat · Voïvode de Moldavie (1434-1447)) `fca81424`
-- [ ] **Étienne le Posthume** (?–1272 ; Árpád · Duc de Slavonie) `55006732`
-- [ ] **Étienne Ostoja** (?–1418 ; Kotromanić · Roi de Bosnie (1398-1404, 1409-1418)) `b710fc51`
-- [ ] **Étienne VIII Báthory** (1477–1534 ; Báthory · Voïvode de Transylvanie) `48c97489`
-- [ ] **Eudocie Macrembolitissa** (1021–1096 ; Doukas · Impératrice byzantine, régente) `406e6488`
-- [ ] **Eudoxie Strechneva** (1608–1645 ; Strechnev (noblesse) · Tsarine) `3c4fc900`
-- [ ] **Euphémie de Couïavie** (?–1308 ; Piast · Épouse d'Iouri Ier) `708c4b94`
-- [ ] **Euphémie de Kiev** (1096–1139 ; Riourikides · Reine de Hongrie) `0f7efd69`
-- [ ] **Euphrosyne d'Opole** (1229–1292 ; Piast · Duchesse de Couïavie) `8e601284`
-- [ ] **Euphrosyne de Kiev** (1130–1193 ; Riourikides · Reine de Hongrie) `2c462983`
-- [ ] **Farida Zulfikar** (1921–1988 ; Dynastie de Méhémet-Ali · Première épouse de Farouk Ier) `18667d75`
-- [ ] **Fayçal ben Turki** (1864–1913 ; Al Said · Sultan d'Oman (1888-1913)) `dc42d437`
-- [ ] **Fayçal ibn Turki** (1785–1865 ; Al Saoud · Émir du Nejd (1834-1865)) `cef19b63`
-- [ ] **Fei de Jin (Sima Yi)** (342–386 ; Sima (Jin) · Empereur de Chine (365 à 371), déposé) `8224a3e3`
-- [ ] **Fenenna de Couïavie** (?–1295 ; Piast de Couïavie · Reine de Hongrie) `e3458d9f`
-- [ ] **Feng Yuan (Zhaoyi)** (?–-6 ; Feng · Concubine de Yuan, mère de Liu Xing) `dc91e175`
-- [ ] **Ferdinand de Gonzague** (1587–1626 ; Gonzague · Duc de Mantoue) `58a2d401`
-- [ ] **Ferdinand II de Saxe-Cobourg-Kohary** (1816–1885 ; Saxe-Cobourg-Kohary · Roi consort du Portugal) `0c74db53`
-- [ ] **Fiodor Ier le Bienheureux** (1557–1598 ; Riourikides · Tsar de Russie (1584-1598), dernier Riourikide) `16c0ee72`
-- [ ] **Fiodor II Godounov** (1589–1605 ; Godounov · Tsar de Russie (1605)) `533c6524`
-- [ ] **François-Josef-Venceslas de Liechtenstein** (1962–1991 ; Liechtenstein · Prince) `c8c80075`
-- [ ] **François-Joseph II de Liechtenstein** (1906–1989 ; Liechtenstein · Prince de Liechtenstein (1938-1989)) `aeb20806`
-- [ ] **Frédéric de Bavière-Landshut** (1339–1393 ; Wittelsbach (Bavière-Landshut) · Duc de Bavière (Landshut)) `f6d19d81`
-- [ ] **Frédéric de Hesse-Cassel** (1676–1751 ; Maison de Hesse-Cassel (par alliance : Palatinat-Deux-Ponts) · Roi de Suède par mariage (Frédéric Ier)) `5a1d09ee`
-- [ ] **Frédéric de Saxe-Altenbourg** (1763–1834 ; Wettin (Saxe-Altenbourg) · Duc de Saxe-Hildburghausen puis de Saxe-Altenbourg) `505d0832`
-- [ ] **Frédéric des Pays-Bas** (1797–1881 ; Orange-Nassau · Prince des Pays-Bas) `838fcf43`
-- [ ] **Frédéric Ier de Gonzague** (1441–1484 ; Gonzague · Marquis de Mantoue) `634453f2`
-- [ ] **Frédéric Ier de Palatinat-Simmern** (1417–1480 ; Wittelsbach (Simmern) · Comte palatin de Simmern) `65e691eb`
-- [ ] **Fu Zhaoyi** (?–-2 ; Fu · Concubine de Yuan, mère de Liu Kang) `bec653cb`
-- [ ] **Fusu** (?–-210 ; Qin (Ying) · Fils aîné et prince héritier de Qin Shi Huang) `1bce2220`
-- [ ] **Gabriella de Monaco** (2014–? ; Grimaldi · Comtesse de Carladès) `29d176a5`
-- [ ] **Gammala** (1263–1302 ; Gengiskhanides · Petit-fils de Kubilaï) `09649f66`
-- [ ] **Gangjong (Goryeo)** (1152–1213 ; Goryeo (Wang) · Roi (1211-1213)) `bc06060b`
-- [ ] **García Sánchez III le Trembleur** (1012–1054 ; Maison Jiménez (Navarre) · Roi de Navarre (1035-1054)) `4ffdd30f`
-- [ ] **Gaston de Foix, prince de Viane** (1445–1470 ; Foix (Navarre) · Père de François Fébus et de Catherine) `e8697ed5`
-- [ ] **Geoffroy Stammegna** (1000–2000) `79d36fbc`
-- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `cb4194a5`
-- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `9ca79a93`
-- [ ] **Ghislaine Dommanget** (1900–1991 ; Dommanget · Princesse de Monaco (épouse de Louis II, 1946)) `d863c053`
-- [ ] **Ghiyath al-Din Muhammad** (?–1203 ; Ghurides · Souverain ghouride (1163-1203)) `bdeb705e`
-- [ ] **Ghiyath al-Din Tughluq (Tughluq Ier)** (?–1325 ; Sultanat de Delhi · Sultan de Delhi (1320-1325), dynastie Tughluq) `69d1fcc8`
-- [ ] **Go-En'yū (Cour du Nord)** (1359–1393 ; Famille impériale du Japon · Empereur du Japon de la Cour du Nord (Nord 5)) `e86a8dd6`
-- [ ] **Go-Sai** (1638–1685 ; Famille impériale du Japon · Empereur du Japon (n° 111)) `eff53390`
-- [ ] **Go-Uda** (1267–1324 ; Famille impériale du Japon · Empereur du Japon (n° 91)) `7c8df56c`
-- [ ] **Godwin de Wessex** (?–1053 ; Maison de Godwin · Comte de Wessex) `a2f92b69`
-- [ ] **Gojong (Goryeo)** (1192–1259 ; Goryeo (Wang) · Roi (1213-1259), invasions mongoles) `37e3248d`
-- [ ] **Gong de Jin (Sima Dewen)** (386–421 ; Sima (Jin) · Dernier empereur des Jin (419 à 420)) `3c1b6772`
-- [ ] **Gongdi de Sui (Yang You)** (605–619 ; Sui (Yang) · Empereur des Sui (617-618), déposé) `a5d4102f`
-- [ ] **Gongyang (Goryeo)** (1345–1394 ; Goryeo (Wang) · Dernier roi de Goryeo (1389-1392)) `4d0776e3`
-- [ ] **Gorm l'Ancien** (890–958 ; Maison de Jelling · Roi du Danemark) `21b10631`
-- [ ] **Gratien (fils de Théodose Ier)** (?–394 ; Théodosiens · Fils de Théodose Ier et de Galla) `e2423707`
-- [ ] **Gruoch** (1015–1058 ; Moray · Reine d'Écosse, épouse de Macbeth) `585b909a`
-- [ ] **Gryzelda Constance Zamoyska** (1623–1672 ; Zamoyski · Princesse Wiśniowiecka) `4b44cb88`
-- [ ] **Guillaume de Gonzague** (1538–1587 ; Gonzague · Duc de Mantoue) `625226bb`
-- [ ] **Guillaume II de Brunswick-Calenberg** (1425–1503 ; Welf (Brunswick-Calenberg) · Duc de Brunswick-Calenberg-Göttingen) `43966718`
-- [ ] **Guillaume, prince d'Orange (1840-1879)** (1840–1879 ; Orange-Nassau · Prince d'Orange) `44158720`
-- [ ] **Gustave de Danemark** (1887–1944 ; Glücksbourg · Prince de Danemark) `9596bd24`
-- [ ] **Gustave, duc d'Uppland** (1827–1852 ; Bernadotte · Duc d'Uppland) `5daea2d5`
-- [ ] **Guy de Lusignan (connétable de Chypre)** (?–1308 ; Lusignan · Connétable de Chypre) `fb34f8b2`
-- [ ] **Gwanghaegun (Yi Hon)** (1575–1641 ; Joseon (Yi) · Roi (1608-1623), détrôné) `7a23b49d`
-- [ ] **Gwangjong (Goryeo)** (925–975 ; Goryeo (Wang) · Roi (949-975)) `f06aad33`
-- [ ] **Gyeongjong (Goryeo)** (955–981 ; Goryeo (Wang) · Roi (975-981)) `bb891b55`
-- [ ] **Gyeongjong (Yi Yun)** (1688–1724 ; Joseon (Yi) · Roi (1720-1724)) `c533c415`
-- [ ] **Haakon III Sverresson** (1182–1204 ; Norvège · Roi de Norvège) `e68635b5`
-- [ ] **Haïtham ben Tariq** (1955–? ; Al Said · Sultan d'Oman (depuis 2020)) `245b1c91`
-- [ ] **Hamad ben Isa** (1872–1942 ; Al Khalifa · Hakim de Bahreïn (1923-1942)) `59182298`
-- [ ] **Hamad ben Said** (?–1792 ; Al Said · Dirigeant d'Oman (1786-1792)) `70b36867`
-- [ ] **Hamdan ben Zayed** (?–1922 ; Al Nahyan · Cheikh d'Abou Dhabi (1912-1922)) `173bef4f`
-- [ ] **Hamengkubuwono X** (1946–? ; Sultans de Yogyakarta · Sultan de Yogyakarta (depuis 1989)) `2c9fee96`
-- [ ] **Hammouda ben Ali** (1759–1814 ; Husseinites · Bey de Tunis (1782-1814)) `661d7a30`
-- [ ] **Han Ai (Liu Xin)** (-25–-1 ; Han (Liu) · Empereur de Chine (-7 à -1)) `a5ce4042`
-- [ ] **Han An (Liu Hu)** (94–125 ; Han (Liu) · Empereur de Chine (106 à 125)) `dec160c0`
-- [ ] **Han Chong (Liu Bing)** (143–145 ; Han (Liu) · Empereur de Chine (144-145), mort à 2 ans) `0741ddfe`
-- [ ] **Han He (Liu Zhao)** (79–106 ; Han (Liu) · Empereur de Chine (88 à 106)) `6874dc49`
-- [ ] **Han Houshao (Liu Hong)** (-196–-180 ; Han (Liu) · Empereur de Chine (-184 à -180)) `d8261864`
-- [ ] **Han Huan (Liu Zhi)** (132–168 ; Han (Liu) · Empereur de Chine (146 à 168)) `dbeda8c9`
-- [ ] **Han Qianshao (Liu Gong)** (-193–-184 ; Han (Liu) · Empereur de Chine (-188 à -184)) `76867f11`
-- [ ] **Han Shang (Liu Long)** (105–106 ; Han (Liu) · Empereur de Chine (106), mort à 8 mois) `531cc305`
-- [ ] **Han Shao (Liu Bian)** (176–190 ; Han (Liu) · Empereur de Chine (189, quelques mois)) `2f0be145`
-- [ ] **Han Shun (Liu Bao)** (115–144 ; Han (Liu) · Empereur de Chine (125 à 144)) `f1e208b6`
-- [ ] **Han Wen (Liu Heng)** (-203–-157 ; Han (Liu) · Empereur de Chine (-180 à -157)) `b4de90a2`
-- [ ] **Han Wu (Liu Che)** (-156–-87 ; Han (Liu) · Empereur de Chine (-141 à -87)) `2a7e43b4`
-- [ ] **Han Zhi (Liu Zuan)** (138–146 ; Han (Liu) · Empereur de Chine (145-146), mort à 7-8 ans) `5780f503`
-- [ ] **Hans-Adam II de Liechtenstein** (1945–? ; Liechtenstein · Prince de Liechtenstein (depuis 1989)) `b0077813`
-- [ ] **Harald Ier à la Belle Chevelure** (850–932 ; Norvège · Premier roi de Norvège) `9744febc`
-- [ ] **Hassa bint Ahmad al-Soudaïri** (1900–1969 ; Al Saoud · Épouse d'Ibn Saoud, mère des « Soudayri ») `a575bb31`
-- [ ] **Haydar Chéhab** (?–1732 ; Chéhab · Émir du Mont-Liban (1711-1732)) `202769b4`
-- [ ] **He Fani (impératrice Muzhang)** (339–404 ; He · Impératrice de Chine) `d7cf24d1`
-- [ ] **Hedwige de Holstein-Gottorp** (1603–1657 ; Holstein-Gottorp · Comtesse palatine de Sulzbach) `e2a0d9c5`
-- [ ] **Hedwige de Żagań** (1348–1390 ; Piast · Reine de Pologne) `6d7f5661`
-- [ ] **Hedwige Jagellon (duchesse de Bavière-Landshut)** (1457–1502 ; Jagellon · Duchesse de Bavière-Landshut) `908bfb27`
-- [ ] **Hélène (1re épouse d'Ivan Ier)** (?–1331 ; Origine inconnue · Grande-princesse de Moscou) `54eb3066`
-- [ ] **Hélène (sainte Hélène de Serbie)** (?–1314 ; Origine incertaine (longtemps dite d'Anjou) · Reine de Serbie) `e1e492b5`
-- [ ] **Hélène de Danemark** (1180–1233 ; Maison d'Estridsen · Duchesse de Lunebourg) `328018bd`
-- [ ] **Hélène Glinskaïa** (1508–1538 ; Glinski (Lituanie) · Grande-princesse de Moscou, régente) `f8c93fb5`
-- [ ] **Helvig de Slesvig** (1327–1375 ; Slesvig · Reine de Danemark) `36ef9b40`
-- [ ] **Henri (VII) de Hohenstaufen** (1211–1242 ; Hohenstaufen · Roi des Romains (1220-1235), corégent) `7d17bc6a`
-- [ ] **Henri de Bourbon-Parme, duc de Parme** (1873–1939 ; Bourbon-Parme · Duc de Parme (titulaire)) `eac85d8c`
-- [ ] **Henri de Brunswick-Dannenberg** (1533–1598 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Dannenberg) `e3b47c83`
-- [ ] **Henri de Laborde de Monpezat** (1934–2018 ; Laborde de Monpezat · Prince consort du Danemark) `e09c8bde`
-- [ ] **Henri des Pays-Bas** (1820–1879 ; Orange-Nassau · Prince des Pays-Bas, lieutenant du Luxembourg) `a3f42152`
-- [ ] **Henri I "le Merveilleux"** (1267–1322 ; Welf · Duc de Brunswick-Lunebourg) `ec0e0857`
-- [ ] **Henri III le Blanc** (1228–1266 ; Piast · Duc de Silésie à Wrocław) `cdf10749`
-- [ ] **Henri l'Ancien de Poděbrady** (1448–1498 ; Poděbrady · Duc de Münsterberg et d'Oels) `e1091712`
-- [ ] **Henri le Moyen** (1468–1532 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `32df9e49`
-- [ ] **Henri le Profane (Henri de Mödling)** (1208–1228 ; Babenberg · Duc de Mödling) `e5201a92`
-- [ ] **Heonjong (Goryeo)** (1084–1097 ; Goryeo (Wang) · Roi (1094-1095)) `e313f9af`
-- [ ] **Hérode Archélaüs** (-23–18 ; Hasmonéens et Hérodiens · Ethnarque de Judée (-4 à 6)) `450f329d`
-- [ ] **Hérode Philippe II** (-26–34 ; Hasmonéens et Hérodiens · Tétrarque d'Iturée et de Trachonitide) `338264bc`
-- [ ] **Hippolyte Marie Sforza** (1445–1488 ; Sforza · Duchesse de Calabre, épouse d'Alphonse II) `ec58da77`
-- [ ] **Huai de Jin (Sima Chi)** (284–313 ; Sima (Jin) · Empereur de Chine (307 à 311), empoisonné en captivité) `8eed68a4`
-- [ ] **Hui de Jin (Sima Zhong)** (259–307 ; Sima (Jin) · Empereur de Chine (290 à 307)) `607392d3`
-- [ ] **Huijong (Goryeo)** (1181–1237 ; Goryeo (Wang) · Roi (1204-1211)) `4ec631df`
-- [ ] **Huiwen de Qin** (-356–-311 ; Qin (Ying) · Roi de Qin (-338 à -311)) `c9380484`
-- [ ] **Humbert Ier aux Blanches Mains** (980–1047 ; Maison de Savoie · Comte de Savoie) `22d74280`
-- [ ] **Husayn Ier ben Ali** (1669–1740 ; Husseinites · Fondateur de la dynastie husseinite, bey de Tunis (1705-1735)) `f567d487`
-- [ ] **Husayn II** (1784–1835 ; Husseinites · Bey de Tunis (1824-1835)) `c892ae99`
-- [ ] **Hyejong (Goryeo)** (912–945 ; Goryeo (Wang) · Roi (943-945)) `0ec04876`
-- [ ] **Hyeonjong (Goryeo)** (992–1031 ; Goryeo (Wang) · Roi (1009-1031)) `1136f18e`
-- [ ] **Hyeonjong (Yi Yeon)** (1641–1674 ; Joseon (Yi) · Roi (1659-1674)) `053f749d`
-- [ ] **Iaropolk Ier** (950–980 ; Riourikides · Grand-prince de Kiev (972-980)) `8df14201`
-- [ ] **Iaroslavna de Tver** (?–1286 ; Riourikides (Tver) · Première épouse d'Iouri Ier) `2ac205f3`
-- [ ] **Ibrahim de Johor** (1873–1959 ; Sultans de Johor · Sultan de Johor (1895-1959)) `3ccb13bd`
-- [ ] **Ibrahim Lodi** (1480–1526 ; Sultanat de Delhi · Sultan de Delhi (1517-1526)) `15f18c19`
-- [ ] **Ibrahim Njoya** (1860–1933 ; Bamoun · Mfon des Bamoun (1889-1931/33)) `6d9c1612`
-- [ ] **Ilyas ibn Asad** (?–856 ; Samanides · Gouverneur samanide d'Hérat (819-856)) `bf1e8336`
-- [ ] **Imagina de Limbourg-Isenburg** (?–1313 ; Maison de Limbourg-Isenburg (par alliance : Nassau) · Reine des Romains) `70d8139a`
-- [ ] **Imagina de Limbourg-Isenburg** (?–1313 ; Maison de Limbourg-Isenburg (par alliance : Nassau) · Reine des Romains) `bf284f14`
-- [ ] **Impératrice Ansi (Yan Ji)** (?–126 ; Yan · Impératrice de Chine) `f94d8b60`
-- [ ] **Impératrice Bo (épouse de Jing)** (?–-147 ; Bo · Impératrice de Chine, déposée en -151) `0eff4ca2`
-- [ ] **Impératrice Chen Jiao** (-166–-110 ; Chen · Impératrice de Chine (épouse de Wu)) `5606e2d0`
-- [ ] **Impératrice Deng Mengnü** (?–165 ; Deng · Impératrice de Chine) `92604bbb`
-- [ ] **Impératrice douairière Bo** (?–-155 ; Bo · Concubine de Gaozu, mère de Wen) `0c141961`
-- [ ] **Impératrice douairière Dou (Dou Yifang)** (-205–-135 ; Dou · Impératrice douairière, épouse de Wen) `6ec7d409`
-- [ ] **Impératrice douairière Liu** (968–1033 ; Liu · Épouse de Zhenzong, régente de Renzong) `ecf39c10`
-- [ ] **Impératrice Dugu Qieluo** (544–602 ; Dugu · Épouse de Sui Wendi) `acfe2e82`
-- [ ] **Impératrice Fu Shou** (?–215 ; Fu · Impératrice de Chine (épouse de Xian)) `f515d1fd`
-- [ ] **Impératrice Gong'ai (Xu Pingjun)** (-89–-71 ; Xu · Impératrice de Chine (empoisonnée)) `d152e4fd`
-- [ ] **Impératrice Gongmin (Li)** (?–115 ; Li · Concubine de An, mère de Shun) `4d36468b`
-- [ ] **Impératrice Guanglie (Yin Lihua)** (5–64 ; Yin · Impératrice de Chine) `a9b84113`
-- [ ] **Impératrice Guo Shengtong** (?–52 ; Guo · Impératrice de Chine, déposée en 41) `56b895d7`
-- [ ] **Impératrice Hexi (Deng Sui)** (81–121 ; Deng · Impératrice de Chine, régente) `50c43a21`
-- [ ] **Impératrice Huai (Zhen, épouse de Cao Fang)** (?–251 ; Zhen · Impératrice de Wei) `1703696d`
-- [ ] **Impératrice Huansi (Dou Miao)** (?–172 ; Dou · Impératrice de Chine) `7abe3346`
-- [ ] **Impératrice Huo (Huo Chengjun)** (-87–-54 ; Huo · Impératrice de Chine (déposée en -66)) `ce596894`
-- [ ] **Impératrice Jing'ai (Zhang)** (?–237 ; Zhang (Zhang Fei) · Impératrice du Shu Han, fille de Zhang Fei) `893990db`
-- [ ] **Impératrice Lingsi (He)** (?–189 ; He · Impératrice de Chine, régente) `cee969cb`
-- [ ] **Impératrice Mingdao (clan Mao)** (?–237 ; Mao · Impératrice de Wei) `51da498b`
-- [ ] **Impératrice Mingde (Ma)** (?–79 ; Ma · Impératrice de Chine, mère adoptive de Zhang) `1c022c74`
-- [ ] **Impératrice Mingyuan (clan Guo)** (?–264 ; Guo · Impératrice de Wei) `5d4f74ab`
-- [ ] **Impératrice Pan (mère de Sun Liang)** (?–252 ; Pan · Concubine de Sun Quan, impératrice en 251) `b93e54c7`
-- [ ] **Impératrice Shangguan (Xiaozhao)** (-89–-37 ; Shangguan · Impératrice de Chine (épouse de Zhao)) `e6203d1f`
-- [ ] **Impératrice Shunlie (Liang Na)** (116–150 ; Liang · Impératrice de Chine, régente) `5a1dff7d`
-- [ ] **Impératrice Song (épouse de Ling)** (?–178 ; Song · Impératrice de Chine) `50b19f10`
-- [ ] **Impératrice Wang Zhengjun (Xiaoyuan)** (-71–13 ; Wang · Impératrice puis grande impératrice douairière, tante de Wang Mang) `06aef6f1`
-- [ ] **Impératrice Wei Zifu** (?–-91 ; Wei · Impératrice de Chine, mère du prince héritier Liu Ju) `8d128249`
-- [ ] **Impératrice Wende (Guo Nüwang)** (184–235 ; Guo · Impératrice de Wei) `8cd747f1`
-- [ ] **Impératrice Wenzhao (dame Zhen)** (183–221 ; Zhen · Impératrice de Wei) `d57f4e3b`
-- [ ] **Impératrice Wudao (Yang Zhi)** (259–292 ; Yang · Impératrice de Chine) `c6f70cef`
-- [ ] **Impératrice Wuyuan (Yang Yan)** (238–274 ; Yang · Impératrice de Chine) `da8f31c7`
-- [ ] **Impératrice Xiaohui (Zhang Yan)** (-202–-163 ; Zhang · Impératrice de Chine, nièce de Hui) `0781a289`
-- [ ] **Impératrice Xiaojing (Wang Zhi)** (?–-126 ; Wang · Impératrice de Chine, mère de Wu) `49cda956`
-- [ ] **Impératrice Xiaomu (Wang)** (?–21 ; Wang · Impératrice de Xin) `2a3f4cda`
-- [ ] **Impératrice Xiaoping (fille de Wang Mang)** (-4–23 ; Wang · Impératrice de Chine (épouse de Ping)) `5593e65b`
-- [ ] **Impératrice Xiaoxuan (Wang)** (?–-16 ; Wang · Impératrice de Chine (depuis -64)) `355a2c40`
-- [ ] **Impératrice Xiaozhuangwen** (1613–1688 ; Borjigit · Épouse de Hong Taiji, mère de Shunzhi) `dc23c6dc`
-- [ ] **Impératrice Xu** (1362–1407 ; Xu · Épouse de Yongle) `8c3e94db`
-- [ ] **Impératrice Xu (épouse de Cheng)** (?–-8 ; Xu · Impératrice de Chine, déposée en -18) `c42e7aae`
-- [ ] **Impératrice Yin (épouse de He)** (80–102 ; Yin · Impératrice de Chine, déposée) `0ef33a13`
-- [ ] **Impératrice Yixian (Liang Nüying)** (?–159 ; Liang · Impératrice de Chine) `5c579248`
-- [ ] **Impératrice Yuanjing (Yu Mengmu)** (277–312 ; Yu · Impératrice de Chine) `f09043b0`
-- [ ] **Impératrice Zhangde (Dou)** (63–97 ; Dou · Impératrice de Chine, mère adoptive de He) `8380389e`
-- [ ] **Impératrice Zhangsun** (601–636 ; Zhangsun · Épouse de Taizong) `c9ef4216`
-- [ ] **Impératrice Zhao Feiyan** (-45–-1 ; Zhao · Impératrice de Chine (épouse de Cheng)) `bc54a20e`
-- [ ] **Inge l'Ancien** (1040–1105 ; Suède · Roi de Suède) `7898c9b4`
-- [ ] **Ingeborg Birgersdotter** (1254–1302 ; Folkung · Fille de Birger Jarl) `0b9e33a5`
-- [ ] **Ingeborg Valdemarsdotter** (1263–1292 ; Folkung · Enfant de Valdemar) `cd273ee1`
-- [ ] **Ingegerd Haraldsdatter** (1050–1120 ; Norvège · Princesse de Norvège) `7237e1d8`
-- [ ] **Injo (Yi Jong)** (1595–1649 ; Joseon (Yi) · Roi (1623-1649)) `36256d80`
-- [ ] **Injong (Yi Ho)** (1515–1545 ; Joseon (Yi) · Roi (1544-1545)) `40184ea8`
-- [ ] **Iouri Dolgorouki** (1099–1157 ; Riourikides · Prince de Souzdal, grand-prince de Kiev (1149-1157), fondateur de Moscou (légende)) `44ee3b9e`
-- [ ] **Iouri Ier de Galicie** (1252–1308 ; Riourikides (Galicie-Volhynie) · Roi de Ruthénie (1301-1308)) `7809a224`
-- [ ] **Iouri II Boleslas** (1308–1340 ; Riourikides (Galicie-Volhynie) · Prince de Galicie-Volhynie (1323-1340), empoisonné par les boyards) `2da2402f`
-- [ ] **Irène Lascaris** (1196–1239 ; Laskaris · Impératrice de Nicée, épouse de Jean III) `17a586e0`
-- [ ] **Isa ben Ali** (1848–1932 ; Al Khalifa · Hakim de Bahreïn (1869-1923)) `ea70964c`
-- [ ] **Isaac Ier Comnène** (1005–1061 ; Comnène · Empereur byzantin) `3d896278`
-- [ ] **Isabelle d'Aragon (Naples)** (1470–1524 ; Aragon-Naples · Duchesse de Milan) `90cd1f76`
-- [ ] **Isabelle d'Urgell** (?–1071 ; Maison d'Urgell · Reine d'Aragon) `536458d1`
-- [ ] **Isabelle de Huntingdon** (1176–1251 ; Dunkeld · Fille de David de Huntingdon) `72b20a0f`
-- [ ] **Iskandar de Johor** (1932–2010 ; Sultans de Johor · Sultan de Johor (1981-2010)) `3a253d3f`
-- [ ] **Isma'il II** (?–1360 ; Nasrides · Émir de Grenade (1359-1360)) `88d75cea`
-- [ ] **Ismail de Johor** (1894–1981 ; Sultans de Johor · Sultan de Johor (1959-1981)) `5502aa70`
-- [ ] **Ivan II le Beau** (1326–1359 ; Riourikides · Grand-prince de Moscou (1353-1359)) `6a89677e`
-- [ ] **Jaber Ier** (1775–1859 ; Al Sabah · Cheikh du Koweït (1814-1859)) `323806f0`
-- [ ] **Jacques III de Chypre** (1473–1474 ; Lusignan · Roi de Chypre (1473-1474), mort en bas âge) `9042f1f9`
-- [ ] **Jaromír** (970–1038 ; Přemyslides · Duc de Bohême (1004-1012, 1034-1035)) `c84c9bc3`
-- [ ] **Jassim ben Mohammed** (1825–1913 ; Al Thani · Fondateur de l'État du Qatar (1878-1913)) `cc2fab66`
-- [ ] **Jean de Balliol (père)** (1208–1268 ; Balliol · Fondateur du Balliol College, époux de Devorguilla) `d862c102`
-- [ ] **Jean de Brunswick-Lunebourg** (1242–1277 ; Welf · Duc de Brunswick-Lunebourg, Prince de Lunebourg) `44ff7a36`
-- [ ] **Jean de Görlitz** (1370–1396 ; Luxembourg · Duc de Görlitz) `32ab620c`
-- [ ] **Jean Hyrcan Ier** (-164–-104 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque de Judée (-134 à -104)) `b1d62dcf`
-- [ ] **Jean Ier de Chypre** (1259–1285 ; Lusignan · Roi de Chypre (1284-1285)) `23b049c1`
-- [ ] **Jean Ier Tzimiskès** (925–976 ; Macédonienne · Empereur byzantin) `96ffef2c`
-- [ ] **Jean II Casimir de Deux-Ponts-Kleebourg** (1589–1652 ; Wittelsbach (branche du Palatinat-Deux-Ponts) · Comte Palatin de Deux-Ponts-Kleebourg) `5feee699`
-- [ ] **Jean III d'Albret** (1469–1516 ; Albret (Navarre) · Roi de Navarre par mariage (1484-1516)) `ca7c0a13`
-- [ ] **Jean le Popolain** (1467–1498 ; Médicis · Fils de Pierfrancesco) `57f560f5`
-- [ ] **Jean-François Ier de Gonzague** (1395–1444 ; Gonzague · Premier marquis de Mantoue) `0a27277d`
-- [ ] **Jean-Henri Bernadotte** (1711–1780 ; Bernadotte · Procureur à Pau) `2de62e4d`
-- [ ] **Jeanne de Nassau-Sarrebruck** (1464–1521 ; Nassau-Sarrebruck · Comtesse palatine de Simmern) `654e05f3`
-- [ ] **Jeanne de Saint-Jean** (1728–1809 ; Saint-Jean · Mère de Bernadotte) `98283ee5`
-- [ ] **Jelena Branković** (1502–1552 ; Branković · Voïvodesse de Moldavie) `4df951d7`
-- [ ] **Jelena Lazarević** (?–1443 ; Lazarević · Princesse, épouse de Đurađ Stracimirović puis de Sandalj Hranić) `3ed18a12`
-- [ ] **Jeongjong (Yi Bang-gwa)** (1357–1419 ; Joseon (Yi) · Roi (1398-1400)) `fd20d656`
-- [ ] **Jeongjong I (Goryeo)** (923–949 ; Goryeo (Wang) · Roi (945-949)) `7dba9dc2`
-- [ ] **Jeongjong II (Goryeo)** (1018–1046 ; Goryeo (Wang) · Roi (1034-1046)) `c2781eae`
-- [ ] **Jianwen de Jin (Sima Yu)** (320–372 ; Sima (Jin) · Empereur de Chine (371 à 372)) `91931bdf`
-- [ ] **Jigme Namgyal** (1825–1881 ; Wangchuck · Dru Desi, père du premier roi) `4db1d4f7`
-- [ ] **Joseph de Bourbon-Parme, duc de Parme** (1875–1950 ; Bourbon-Parme · Duc de Parme (titulaire)) `7927c3b8`
-- [ ] **Joseph-Venceslas de Liechtenstein** (1995–? ; Liechtenstein · Prince(sse) de Liechtenstein) `385403bb`
-- [ ] **Joseph-Venceslas Ier de Liechtenstein** (1696–1772 ; Liechtenstein · Prince de Liechtenstein (1712-1718, 1748-1772)) `5b9179a3`
-- [ ] **Judas Maccabée** (-190–-160 ; Hasmonéens et Hérodiens · Chef de la révolte des Maccabées) `8ecc2e2a`
-- [ ] **Judith de Hohenstaufen** (1168–1184 ; Hohenstaufen) `a12867db`
-- [ ] **Judith de Mazovie** (1224–1261 ; Piast · Duchesse de Silésie) `3d959278`
-- [ ] **Judith de Souabe** (1054–1105 ; Saliens · Reine de Hongrie, puis duchesse de Pologne) `7f0acd64`
-- [ ] **Judith de Thuringe** (1135–1210 ; Ludowingiens (Thuringe) · Reine de Bohême) `5b2d97d6`
-- [ ] **Jungjong (Yi Yeok)** (1488–1544 ; Joseon (Yi) · Roi (1506-1544)) `4ba22a20`
-- [ ] **Kaliman Ier Asen** (1234–1246 ; Asen · Tsar de Bulgarie (1241-1246)) `4a442e40`
-- [ ] **Kang de Jin (Sima Yue)** (322–344 ; Sima (Jin) · Empereur de Chine (342 à 344)) `0c391c74`
-- [ ] **Karl Ier de Liechtenstein** (1569–1627 ; Liechtenstein · Prince de Liechtenstein (1608)) `069ce5a2`
-- [ ] **Karl Karlsson** (1465–1488 ; Bonde · Enfant de Charles VIII) `a6143df4`
-- [ ] **Kayqabad** (?–1290 ; Sultanat de Delhi · Sultan de Delhi (1287-1290)) `02887bba`
-- [ ] **Khalifa ben Shakhbut** (?–1845 ; Al Nahyan · Cheikh d'Abou Dhabi (1833-1845)) `5e9c05e2`
-- [ ] **Khalil Sultan** (1384–1411 ; Timourides · Souverain timouride (1405-1409)) `f94210d9`
-- [ ] **Khosro Ier Anushirvan** (512–579 ; Sassanides · Roi des rois (531-579)) `9b201f58`
-- [ ] **Knud IV le Saint** (1042–1086 ; Estridsen · Roi de Danemark) `aaa520dd`
-- [ ] **Ladislas Ier (saint Ladislas)** (1040–1095 ; Árpád · Roi de Hongrie (1077-1095)) `98734619`
-- [ ] **Ladislas II Jagellon** (1362–1434 ; Jagellon · Grand-duc de Lituanie, roi de Pologne (1386-1434)) `f0684304`
-- [ ] **Ladislas IV le Coumain** (1262–1290 ; Árpád · Roi de Hongrie (1272-1290)) `48ab95bb`
-- [ ] **Leah Isadora Behn** (2005–? ; Behn · Fille de la princesse Märtha Louise) `5ddb2f98`
-- [ ] **Léonor Teles** (1350–1405 ; Maison de Bourgogne (Portugal) · Reine du Portugal, épouse de Ferdinand Ier) `d11da0e4`
-- [ ] **Léonore d'Orange-Nassau** (2006–? ; Orange-Nassau · Comte/comtesse) `59c223d1`
-- [ ] **Li Lingrong (impératrice douairière Xiaowuwen)** (?–400 ; Li · Concubine de Jianwen, mère de Xiaowu) `bbb65bd5`
-- [ ] **Lilibet de Sussex** (2021–? ; Maison Windsor · Princesse du Royaume-Uni) `0ccea165`
-- [ ] **Liu Bei (Shu Han Zhaolie)** (161–223 ; Liu (Shu Han) · Fondateur et empereur du Shu Han (221 à 223)) `dceb9927`
-- [ ] **Liu Chang (roi de Huainan)** (-199–-174 ; Han (Liu) · Fils de Gaozu, roi de Huainan) `2a39dfab`
-- [ ] **Liu Chen (prince de Beidi)** (?–263 ; Liu (Shu Han) · Fils de Liu Shan) `9fbed755`
-- [ ] **Liu Cong (prince de Xihe)** (?–262 ; Liu (Shu Han) · Fils de Liu Shan) `cf544a08`
-- [ ] **Liu Fa (roi de Changsha)** (?–-129 ; Han (Liu) · Fils de Jing, roi de Changsha, ancêtre des Han orientaux) `a541b78f`
-- [ ] **Liu Fei (roi de Qi)** (-221–-189 ; Han (Liu) · Premier fils de Gaozu, roi de Qi) `d3f60045`
-- [ ] **Liu Hong (roi de Qi)** (-123–-110 ; Han (Liu) · Fils de Wu, roi de Qi) `35876c36`
-- [ ] **Liu Ju (prince héritier)** (?–-91 ; Han (Liu) · Prince héritier, fils de Wu et de Wei Zifu) `76071dc1`
-- [ ] **Liu Kai (prince de Hejian)** (?–131 ; Han (Liu) · Fils de Zhang, grand-père de Huan) `c57de35e`
-- [ ] **Liu Kang (roi de Dingtao)** (?–-23 ; Han (Liu) · Fils de Yuan, roi de Dingtao, père de Ai) `e6cfc382`
-- [ ] **Liu Qiang (prince héritier déposé)** (25–? ; Han (Liu) · Fils aîné de Guangwu, prince héritier déposé) `db2e13e7`
-- [ ] **Liu Qing (prince héritier, puis prince de Qinghe)** (78–? ; Han (Liu) · Fils de Zhang, père de An) `53303958`
-- [ ] **Liu Rong (prince héritier de Jing)** (-172–-148 ; Han (Liu) · Prince héritier, déposé) `52bce9fe`
-- [ ] **Liu Ruyi (roi de Zhao)** (-208–-194 ; Han (Liu) · Fils de Gaozu, roi de Zhao, tué par l'impératrice Lü) `9910237b`
-- [ ] **Liu Sheng (prince de Pingyuan)** (?–114 ; Han (Liu) · Fils de He) `bbfbeb0f`
-- [ ] **Liu Shou (prince de Jibei)** (?–120 ; Han (Liu) · Fils de Zhang) `ae87fad3`
-- [ ] **Liu Wu (roi de Liang)** (-184–? ; Han (Liu) · Fils de Wen, roi de Liang) `1af2b1a4`
-- [ ] **Liu Xing (roi de Zhongshan)** (?–-8 ; Han (Liu) · Fils de Yuan, roi de Zhongshan, père de Ping) `70338e77`
-- [ ] **Liu Xuan (prince héritier du Shu Han)** (224–264 ; Liu (Shu Han) · Prince héritier) `d5b8a323`
-- [ ] **Liu Yi (marquis de Beixiang)** (?–125 ; Han (Liu) · Souverain nominal de quelques mois (125)) `15911b9d`
-- [ ] **Liu Ying (roi de Chu)** (?–71 ; Han (Liu) · Fils de Guangwu, roi de Chu) `8bbfc3d2`
-- [ ] **Liutgarde de Saxe** (?–953 ; Ottoniens · Duchesse de Lotharingie) `8b022100`
-- [ ] **Liutswind de Bavières** (830–891 ; Concubine) `156c9d0c`
-- [ ] **Louis de Duras (comte de Gravina)** (1324–1362 ; Maison d'Anjou-Naples · Comte de Gravina, père de Charles III de Naples) `b8b1f778`
-- [ ] **Louis Ier de Deux-Ponts** (1424–1489 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `8313160f`
-- [ ] **Louis II de Deux-Ponts** (1502–1532 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `268433ac`
-- [ ] **Louis-Philippe Ier d'Orléans (le Gros)** (1725–1785 ; Orléans · Duc d'Orléans) `8e8ad4d2`
-- [ ] **Louis, duc de Bourgogne** (1751–1761 ; Bourbon · Fils du Dauphin) `271b30aa`
-- [ ] **Louise de Naples et de Sicile** (1773–1802 ; Bourbon-Siciles · Grande-duchesse de Toscane) `05377808`
-- [ ] **Luana de Orange-Nassau** (2005–? ; Orange-Nassau · Comtesse) `790c9b5d`
-- [ ] **Madeleine de Brandebourg** (1412–1454 ; Hohenzollern · Duchesse de Brunswick-Lunebourg) `e335819c`
-- [ ] **Madeleine-Catherine de Deux-Ponts** (1607–1648 ; Wittelsbach (Deux-Ponts) · Comtesse palatine de Birkenfeld-Bischwiller) `6a426ce7`
-- [ ] **Mafalda de Savoie (reine du Portugal)** (1125–1157 ; Maison de Savoie · Reine du Portugal, épouse d'Alphonse Ier) `c1ad72f5`
-- [ ] **Magnus Birgersson** (1300–1320 ; Folkung · Enfant de Birger) `07740dcc`
-- [ ] **Magnus Ier le Pieux** (1304–1369 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `49f555d0`
-- [ ] **Magnus II** (1048–1069 ; Norvège · Roi de Norvège) `3163c0ab`
-- [ ] **Magnus VI le Législateur** (1238–1280 ; Norvège · Roi de Norvège) `e69e8657`
-- [ ] **Mahmoud ben Muhammad** (1757–1824 ; Husseinites · Bey de Tunis (1814-1824)) `029f41ca`
-- [ ] **Mahmud Ier** (?–1266 ; Sultanat de Delhi · Sultan de Delhi (1246-1266)) `b6f4514e`
-- [ ] **Marc Aurèle** (?–180 ; Nerva-Antonins · Empereur romain (161-180)) `ae059a85`
-- [ ] **Marguerite Beauchamp de Bletso** (1410–1482 ; Beauchamp · Mère de Marguerite Beaufort) `dc972240`
-- [ ] **Marguerite d'Écosse (sainte Marguerite)** (1045–1093 ; Wessex · Reine d'Écosse) `157d9a44`
-- [ ] **Marguerite d'Écosse, reine de Norvège** (1261–1283 ; Dunkeld · Reine de Norvège, fille d'Alexandre III) `50fcc5a9`
-- [ ] **Marguerite d'Opava** (1330–1363 ; Přemyslides d'Opava / Luxembourg · Margravine de Moravie) `c342fef4`
-- [ ] **Marguerite de Bade** (1431–1457 ; Zähringen (Bade) / Hohenzollern · Margravine de Brandebourg-Ansbach) `f9e95fa1`
-- [ ] **Marguerite de Bavière-Landshut** (1456–1501 ; Wittelsbach (Bavière-Landshut) · Électrice palatine) `ffc921e3`
-- [ ] **Marguerite de Bohême (burgravine de Nuremberg)** (1373–1410 ; Luxembourg · Burgravine de Nuremberg) `18fc01e8`
-- [ ] **Marguerite de Bohême (reine de Hongrie)** (1335–1349 ; Luxembourg · Reine de Hongrie) `008667ae`
-- [ ] **Marguerite de Bourbon-Parme** (1847–1893 ; Bourbon-Parme · Duchesse de Madrid) `84a905a5`
-- [ ] **Marguerite de Brzeg** (1342–1386 ; Piast · Duchesse de Bavière) `142ffe90`
-- [ ] **Marguerite de Gueldre** (1436–1486 ; Gueldre · Comtesse palatine de Simmern) `685a8d8a`
-- [ ] **Marguerite de Hohenlohe-Neuenstein** (1480–1522 ; Hohenlohe · Comtesse palatine de Deux-Ponts) `1415ae9b`
-- [ ] **Marguerite de Huntingdon** (1194–1228 ; Dunkeld · Fille de David de Huntingdon, mère de Devorguilla) `5101a699`
-- [ ] **Marguerite de Navarre** (1128–1183 ; Navarre · Reine de Sicile, régente) `1ea528ad`
-- [ ] **Marguerite de Saxe-Wittenberg** (?–1429 ; Ascanie (Saxe-Wittenberg) · Duchesse de Brunswick-Lunebourg) `d4953097`
-- [ ] **Marguerite Karlsdotter** (1442–1462 ; Bonde · Enfant de Charles VIII) `9700f792`
-- [ ] **Maria Chvarnovna** (?–1206 ; Jotvingiens (Yatvag/Tchèque ?) · Grande-princesse de Vladimir) `e12fafad`
-- [ ] **Maria Skouratova-Bielskaïa** (?–1605 ; Skouratov-Bielski (boyards) · Tsarine) `90eb2d16`
-- [ ] **Mariamne l'Hasmonéenne** (?–-29 ; Hasmonéens et Hérodiens · Épouse d'Hérode le Grand) `baf684e4`
-- [ ] **Marie d'Autriche (reine de Hongrie et de Bohême)** (1505–1558 ; Habsbourg · Reine de Hongrie et de Bohême, gouvernante des Pays-Bas) `ac6fa6c3`
-- [ ] **Marie de Bourgogne (duchesse de Savoie)** (1386–1428 ; Valois-Bourgogne · Duchesse de Savoie) `a94d698d`
-- [ ] **Marie de Coucy** (?–1284 ; Coucy · Reine d'Écosse, 2e épouse d'Alexandre II) `180e4769`
-- [ ] **Marie de Galicie (duchesse de Mazovie)** (?–1341 ; Riourikides (Galicie-Volhynie) · Princesse de Ruthénie, duchesse de Mazovie) `74790fdb`
-- [ ] **Marie de Palatinat-Simmern** (1561–1589 ; Wittelsbach · Duchesse de Södermanland) `c788bf4a`
-- [ ] **Marie Haraldsdatter** (?–1066 ; Norvège · Princesse de Norvège) `8b3ced95`
-- [ ] **Marie-Anne d'Autriche (duchesse de Parme)** (1882–1940 ; Habsbourg-Lorraine · Duchesse de Parme) `54f5b1fd`
-- [ ] **Marie-Anne de Saxe (grande-duchesse de Toscane)** (?–1832 ; Wettin · Grande-duchesse de Toscane) `0100d8b8`
-- [ ] **Marie-Antoinette de Bourbon-Siciles** (1784–1806 ; Bourbon-Siciles · Princesse des Asturies) `4c715634`
-- [ ] **Marie-Christine de Belgique** (1951–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `a25ee315`
-- [ ] **Marie-Christine de Bourbon-Siciles (reine de Sardaigne)** (1779–1849 ; Bourbon-Siciles · Reine de Sardaigne) `c1d66452`
-- [ ] **Marie-Éléonore de Hesse-Rotenbourg** (1675–1720 ; Hesse-Rotenbourg · Comtesse palatine de Sulzbach) `bda4215f`
-- [ ] **Marie-Éléonore de Wied** (1909–1956 ; Wied · Princesse) `eb9aaea2`
-- [ ] **Marie-Ludovique d'Autriche-Este** (1787–1816 ; Autriche-Este · Impératrice d'Autriche) `e877d875`
-- [ ] **Marie-Pie de Bourbon-Siciles** (1849–1882 ; Bourbon-Siciles · Duchesse de Parme) `cdc1ba79`
-- [ ] **Marie-Pie de Savoie (née 1934)** (1934–? ; Maison de Savoie · Princesse) `804e1604`
-- [ ] **Marie-Thérèse d'Autriche-Este** (1849–1919 ; Autriche-Este · Reine de Bavière) `dc02a4dd`
-- [ ] **Marija du Monténégro** (1869–1885 ; Petrović-Njegoš · Princesse) `31762edf`
-- [ ] **Marjorie Bruce** (1296–1316 ; Maison de Bruce · Princesse) `afd9632d`
-- [ ] **Marjorie de Carrick** (?–1292 ; Carrick · Comtesse de Carrick, mère de Robert Ier) `98c2f8ce`
-- [ ] **Masud I** (?–1040 ; Ghaznévides · Sultan ghaznévide (1030-1041)) `7f7a3b90`
-- [ ] **Masud Ier** (?–1246 ; Sultanat de Delhi · Sultan de Delhi (1242-1246)) `42c85d3d`
-- [ ] **Masud III** (?–1115 ; Ghaznévides · Sultan ghaznévide (1099-1115)) `58d3fa87`
-- [ ] **Mattathias** (?–-166 ; Hasmonéens et Hérodiens · Prêtre de Modiin, initiateur de la révolte des Maccabées) `d28a77f0`
-- [ ] **Maud de Chester** (?–1233 ; Chester · Comtesse de Huntingdon, épouse de David) `ebece6d0`
-- [ ] **Maurice, prince d'Orange (1843-1850)** (1843–1850 ; Orange-Nassau · Prince d'Orange) `b44cf5c8`
-- [ ] **Max, duc en Bavière** (1937–? ; Wittelsbach · Duc en Bavière) `941815b0`
-- [ ] **Mérenptah** (-1263–-1203 ; Dynastie XIX · Pharaon (règne : 1213-1203 av. J.-C.)) `c095fd4a`
-- [ ] **Mibambwe IV Rutarindwa** (?–1896 ; Bami du Rwanda · Mwami du Rwanda (1895-1896)) `04dece44`
-- [ ] **Michel Asen II** (1270–? ; Asen · Tsar de Bulgarie (1277-1279)) `24a47649`
-- [ ] **Michel du Monténégro** (1908–1986 ; Petrović-Njegoš · Prince, fils de Mirko) `ba4afddc`
-- [ ] **Michel IX Paléologue** (1277–1320 ; Paléologue · Empereur byzantin) `c1acb5ac`
-- [ ] **Miloš Obrenović (fils de Jevrem)** (1829–1861 ; Obrenović · Père de Milan Ier) `cf2fd00e`
-- [ ] **Min de Jin (Sima Ye)** (300–318 ; Sima (Jin) · Dernier empereur des Jin occidentaux (313 à 316)) `e12b64a4`
-- [ ] **Mircea II** (1428–1446 ; Basarab · Voïvode de Valachie (1442, 1443)) `1c53c87c`
-- [ ] **Mishal al-Ahmad** (1940–? ; Al Sabah · Émir du Koweït (depuis 2023)) `c43170c3`
-- [ ] **Misuzulu** (1974–? ; Rois zoulous · Roi des Zoulous (depuis 2021)) `833041cd`
-- [ ] **Mohammad Baqir Mirza** (1587–1615 ; Safavides · Prince héritier, père de Safi Ier) `a5c7676f`
-- [ ] **Mohammad Hasan Khan Qajar** (1715–1759 ; Qajars · Chef qajar, père d'Agha Mohammad Khan) `ebb3f8e6`
-- [ ] **Mohammed al-Mahdi as-Senoussi** (1844–1902 ; Senoussi · Chef de la confrérie senoussie) `58359db6`
-- [ ] **Mohammed ben Thani** (1788–1878 ; Al Thani · Cheikh de Doha, fondateur de la dynastie) `006a975b`
-- [ ] **Mohammed ibn Ali as-Senoussi** (1787–1859 ; Senoussi · Fondateur de la confrérie senoussie) `13fb03af`
-- [ ] **Mohammed ibn Saoud** (1687–1765 ; Al Saoud · Émir de Diriyya, fondateur du premier État saoudien) `cc802f41`
-- [ ] **Mokjong (Goryeo)** (980–1009 ; Goryeo (Wang) · Roi (997-1009)) `c994cfb5`
-- [ ] **Moubarak Ier** (1299–1320 ; Sultanat de Delhi · Sultan de Delhi (1316-1320)) `da330ff7`
-- [ ] **Moubarak II** (?–1434 ; Sultanat de Delhi · Sultan de Delhi (1421-1434)) `90fee3e0`
-- [ ] **Moubarak le Grand** (1837–1915 ; Al Sabah · Cheikh du Koweït (1896-1915)) `52d898fa`
-- [ ] **Moulay Hassan (prince héritier)** (2003–? ; Alaouites · Prince héritier du Maroc) `20fcdb6d`
-- [ ] **Moulay Hicham ben Mohammed** (1748–1798 ; Alaouites · Fils de Mohammed III, père d'Abd al-Rahman) `771a32bc`
-- [ ] **Moulay Yazid** (1750–1792 ; Alaouites · Sultan du Maroc (1790-1792)) `99db75ed`
-- [ ] **Mu de Jin (Sima Dan)** (343–361 ; Sima (Jin) · Empereur de Chine (344 à 361)) `471059f2`
-- [ ] **Muawiya Ier** (597–680 ; Omeyyades · Premier calife omeyyade (661-680)) `9f64afb1`
-- [ ] **Muawiya II** (664–684 ; Omeyyades · Calife omeyyade (683-684)) `ef4b278d`
-- [ ] **Muhammad ben Abdullah** (?–1877 ; Al Khalifa · Hakim de Bahreïn (sept.-déc. 1869)) `505bb7e4`
-- [ ] **Muhammad Ier (Ala al-Din Khalji)** (1266–1316 ; Sultanat de Delhi · Sultan de Delhi (1296-1316)) `1dab34c6`
-- [ ] **Muhammad Ier ar-Rachid** (1710–1759 ; Husseinites · Bey de Tunis (1756-1759)) `33ec4888`
-- [ ] **Muhammad II** (1811–1859 ; Husseinites · Bey de Tunis (1855-1859)) `16db284f`
-- [ ] **Muhammad II** (?–1302 ; Nasrides · Émir de Grenade (1273-1302)) `28783954`
-- [ ] **Muhammad III as-Sadiq** (1813–1882 ; Husseinites · Bey de Tunis (1859-1882)) `8b1cb4b5`
-- [ ] **Muhammad IV** (?–1333 ; Nasrides · Émir de Grenade (1325-1333)) `0f604033`
-- [ ] **Muhammad V** (?–1391 ; Nasrides · Émir de Grenade) `de95c3c4`
-- [ ] **Mulhim Chéhab** (?–1759 ; Chéhab · Émir du Mont-Liban (1732-1753)) `7277f9d0`
-- [ ] **Munia Mayor de Castille** (995–1067 ; Jiménez · Comtesse d'Aragon) `b1a652ce`
-- [ ] **Munjong (Goryeo)** (1019–1083 ; Goryeo (Wang) · Roi (1046-1083)) `22250824`
-- [ ] **Munjong (Yi Hyang)** (1414–1452 ; Joseon (Yi) · Roi (1450-1452)) `8124b59c`
-- [ ] **Musbah bint Nasser** (1884–1961 ; Hachémites · Épouse de Abdallah Ier) `3ada60d6`
-- [ ] **Mustafa ben Mahmoud** (1786–1837 ; Husseinites · Bey de Tunis (1835-1837)) `744d8ad1`
-- [ ] **Mutara II Rwogera** (?–1867 ; Bami du Rwanda · Mwami du Rwanda (1845-1867)) `396fe252`
-- [ ] **Myeongjong (Goryeo)** (1131–1202 ; Goryeo (Wang) · Roi (1170-1197), mis sur le trône par les généraux) `c0b1db24`
-- [ ] **Myeongjong (Yi Hwan)** (1534–1567 ; Joseon (Yi) · Roi (1545-1567)) `76897351`
-- [ ] **Narsès** (?–303 ; Sassanides · Roi des rois (293-302)) `372a762b`
-- [ ] **Nasr I** (?–892 ; Samanides · Émir samanide (864-892)) `37a12ac7`
-- [ ] **Naungdawgyi** (1734–1763 ; Konbaung · Roi de Birmanie (1760-1763)) `65892269`
-- [ ] **Néfertari** (?–-1255 ; Dynastie XIX · Grande épouse royale de Ramsès II) `25299975`
-- [ ] **Ninmyō** (808–850 ; Famille impériale du Japon · Empereur du Japon (n° 54)) `2d883569`
-- [ ] **Nur al-Din (Nur ad-Din Mahmud)** (?–1174 ; Zengides · Émir d'Alep puis de Damas (1146-1174)) `9339d509`
-- [ ] **Oda de Haldensleben** (955–1023 ; Haldensleben (marche du Nord) · Duchesse des Polanes) `aec9bfc0`
-- [ ] **Oda de Hesse** (870–903 ; Conradiens / Carolingiens · Impératrice d'Occident) `8a60705c`
-- [ ] **Olav IV** (1370–1387 ; Folkung · Roi de Norvège et de Danemark) `cafe94f6`
-- [ ] **Omar Shah** (?–1316 ; Sultanat de Delhi · Sultan de Delhi (1316)) `4bb7e521`
-- [ ] **On est en direct ?** (1200–1400 ; Roi du monde) `491d0109`
-- [ ] **Ortrud de Schleswig-Holstein-Sonderbourg-Glücksbourg** (1925–1980 ; Schleswig-Holstein-Glücksbourg · Princesse de Hanovre) `0f6e1faa`
-- [ ] **Othon de Savoie** (?–1057 ; Maison de Savoie · Comte de Savoie) `1e1cbf2e`
-- [ ] **Otton** (1848–1916 ; Wittelsbach · Roi de Bavière (titulaire, incapacité)) `7eacf259`
-- [ ] **Otton V le Victorieux** (1439–1471 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `f8fb1fe4`
-- [ ] **Otton-François d'Autriche** (1865–1906 ; Habsbourg-Lorraine · Archiduc, père de Charles Ier) `3557b1ce`
-- [ ] **Oulyana de Tver** (1325–1392 ; Tver · Seconde épouse d'Algirdas, mère de Jogaila) `f0bcfad1`
-- [ ] **Owen Tudor** (1400–1461 ; Maison Tudor) `00bd720d`
-- [ ] **Pachacútec (Pachacuti)** (?–1471 ; Sapa Inca · Sapa Inca (1438-1471)) `d0e2d061`
-- [ ] **Pagan Min** (1811–1880 ; Konbaung · Roi de Birmanie (1846-1853)) `24157bbb`
-- [ ] **Pedro Theon** (?–867 ; Comte galicien) `44aa745d`
-- [ ] **Pereïaslava Danilovna** (?–1283 ; Riourikides (Galicie-Volhynie) · Princesse, duchesse de Mazovie) `44e3657b`
-- [ ] **Petru Aron** (?–1470 ; Mușat · Voïvode de Moldavie (1451-1457)) `b75b56d0`
-- [ ] **Philippe d'Angleterre** (1394–1430 ; Lancastre · Reine de Danemark, de Norvège et de Suède) `44773957`
-- [ ] **Philippe II** (?–-336 ; Argéades · Roi de Macédoine (360/59-336 av. J.-C.)) `0c175805`
-- [ ] **Pierre de Cantabrie** (680–710) `65dbc2a8`
-- [ ] **Pierre Ier de Bulgarie** (?–970 ; Krum · Tsar de Bulgarie (927-969)) `aafcd9a8`
-- [ ] **Pierre II (Théodore-Pierre)** (?–1197 ; Asen · Tsar de Bulgarie (1185-1197)) `e7e77612`
-- [ ] **Pierre III** (1717–1786 ; Maison de Bragance · Roi consort du Portugal (1777-1786)) `51d981e8`
-- [ ] **Presian Ier** (?–852 ; Krum · Khan de Bulgarie (836-852)) `ae40f5c1`
-- [ ] **Prijezda Ier** (?–1287 ; Kotromanić · Ban de Bosnie (v. 1250-1287)) `5724efa0`
-- [ ] **Prince Deokheung** (1530–1559 ; Joseon (Yi) · Père de Seonjo) `b045d3b5`
-- [ ] **Prince héritier Hyomyeong** (1809–1830 ; Joseon (Yi) · Père de Heonjong) `4c6a1522`
-- [ ] **Princesse byzantine (1re épouse de Vsevolod Ier)** (?–1067 ; Byzance (Monomaque ?) · Grande-princesse de Kiev) `208e92c2`
-- [ ] **Princesse Yuan de Lu** (?–-187 ; Han (Liu) · Fille de Gaozu et de l'impératrice Lü) `e6587c65`
-- [ ] **Ptolémée Ier Sôter** (-369–-282 ; Ptolémées · Fondateur de la dynastie lagide, roi d'Égypte (-305 à -283)) `aff5643c`
-- [ ] **Ptolémée IV Philopator** (-244–-204 ; Ptolémées · Roi d'Égypte (-221 à -204)) `ec3bbbf4`
-- [ ] **Ptolémée V Épiphane** (-210–-180 ; Ptolémées · Roi d'Égypte (-204 à -180)) `38c18d87`
-- [ ] **Ptolémée VI Philométor** (-186–-145 ; Ptolémées · Roi d'Égypte (-180 à -145)) `3687ecaf`
-- [ ] **Ptolémée VIII Évergète II** (-184–-116 ; Ptolémées · Roi d'Égypte (-170 à -116)) `b6c0669e`
-- [ ] **Ptolémée X Alexandre Ier** (-140–-88 ; Ptolémées · Roi d'Égypte (-107 à -88)) `829430a0`
-- [ ] **Ptolémée XII Aulète** (-117–-51 ; Ptolémées · Roi d'Égypte (-80 à -51), fils illégitime de Ptolémée IX) `05cb7344`
-- [ ] **Ptolémée XV Césarion** (-47–-30 ; Ptolémées · Co-roi d'Égypte (-44 à -30), fils de Jules César) `f872691a`
-- [ ] **Qin Er Shi (Huhai)** (-229–-207 ; Qin (Ying) · Second empereur (-210 à -207)) `d6016dac`
-- [ ] **Qutb al-Din Aibak** (1150–1210 ; Sultanat de Delhi · Sultan de Delhi (1206-1210), dynastie des Mamelouks) `ebf84f47`
-- [ ] **Qutb al-Din Muhammad** (?–1149 ; Ghurides · Frère de Sayf al-Din Suri) `e6d2f555`
-- [ ] **Ramire Sánchez de Monzón** (1070–1130 ; Maison Jiménez (Navarre) · Seigneur de Monzón, petit-fils de García III) `40a576f3`
-- [ ] **Ranavalona I** (1778–1861 ; Monarchie merina · Reine de Madagascar (1828-1861)) `517edffc`
-- [ ] **Raphaël Leszczyński** (1650–1703 ; Leszczyński · Grand trésorier de la Couronne) `621766b1`
-- [ ] **Rastko Nemanjić (saint Sava)** (1171–1236 ; Nemanjić · Premier archevêque de Serbie, saint) `def1dd6a`
-- [ ] **Reine douairière Xuan (Lady Mi)** (?–-265 ; Mi (Chu) · Reine douairière de Qin, régente) `b92d0cb0`
-- [ ] **Reine Huiwen (de Wei)** (?–-305 ; Wei · Reine de Qin) `f10905fb`
-- [ ] **Rhodri ab Owain Gwynedd** (?–1195 ; Rois de Gwynedd · Roi de Gwynedd (1175-1195)) `a3cc1e79`
-- [ ] **Rhodri Mawr** (?–877 ; Rois de Gwynedd · Roi de Gwynedd (844-878)) `2cd897ee`
-- [ ] **Richard de Conisburgh** (1385–1415 ; Maison d'York · Comte de Cambridge) `6493182b`
-- [ ] **Richarde de Mecklembourg** (?–1400 ; Mecklembourg · Duchesse de Görlitz) `03bdb010`
-- [ ] **Richardis Catherine de Mecklembourg** (?–1400 ; Mecklembourg · Princesse) `e1f62479`
-- [ ] **Richardis de Schwerin** (?–1377 ; Schwerin · Reine de Suède) `a0a743f0`
-- [ ] **Richeza de Pologne (reine de Hongrie)** (1013–1075 ; Piast · Reine de Hongrie) `fb5bf6d6`
-- [ ] **Rikissa Birgersdotter** (1238–? ; Folkung · Fille de Birger Jarl) `3117824b`
-- [ ] **Rikissa Magnusdotter** (1285–1347 ; Folkung · Fille de Magnus Ladulås) `48692c36`
-- [ ] **Robert-Hugues de Bourbon-Parme** (1909–1974 ; Bourbon-Parme · Duc de Parme (titulaire)) `ebf25ee3`
-- [ ] **Roger, duc de Pouille** (1118–1148 ; Hauteville · Fils de Roger II) `1592762d`
-- [ ] **Roi Wen de Zhou (Ji Chang)** (-1152–-1050 ; Zhou (Ji) · Seigneur de l'Ouest, fondateur de la puissance des Zhou) `b3404d93`
-- [ ] **Romain III Argyre** (968–1034 ; Macédonienne · Empereur byzantin) `8bd16c09`
-- [ ] **Roman** (930–997 ; Krum · Tsar de Bulgarie (977-997)) `b79f29e6`
-- [ ] **Roman Iourievitch Zakharine-Iouriev** (?–1543 ; Romanov · Boyard, ancêtre des Romanov) `5f86a171`
-- [ ] **Rupert du Palatinat (1481-1504)** (1481–1504 ; Wittelsbach (Palatinat) · Comte palatin) `c212fba2`
-- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `31bbe0c2`
-- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `0b08be0d`
-- [ ] **Ruzi Ying (Liu Ying)** (5–25 ; Han (Liu) · Prince héritier, régent nominal (6-9), arrière-arrière-petit-fils de Xuan) `ed9f8fe6`
-- [ ] **Sabah Ier ben Jaber** (1700–1762 ; Al Sabah · Premier cheikh du Koweït (1752-1762)) `4f567e32`
-- [ ] **Sabah II** (1784–1866 ; Al Sabah · Cheikh du Koweït (1859-1866)) `c1574d25`
-- [ ] **Said ben Ahmad** (1741–1811 ; Al Said · Imam d'Oman (1783-1786)) `c76a306f`
-- [ ] **Saïd ben Tahnun** (?–1855 ; Al Nahyan · Cheikh d'Abou Dhabi (1845-1855)) `56c2ec65`
-- [ ] **Saladin** (1137–1193 ; Ayyoubides · Sultan d'Égypte et de Syrie, fondateur des Ayyoubides) `37821184`
-- [ ] **Salim al-Moubarak** (1864–1921 ; Al Sabah · Cheikh du Koweït (1917-1921)) `de39d3a3`
-- [ ] **Salim ben Sultan** (1790–1821 ; Al Said · Co-dirigeant d'Oman (1804-1806)) `c8ae0369`
-- [ ] **Salim ben Thuwaini** (1839–1876 ; Al Said · Sultan d'Oman (1866-1868)) `71004b5a`
-- [ ] **Salman ben Hamad** (1894–1961 ; Al Khalifa · Hakim de Bahreïn (1942-1961)) `bff5b905`
-- [ ] **Salomée de Berg** (1099–1144 ; Berg · Duchesse de Pologne) `c7d0fde3`
-- [ ] **Sanche II le Capelo** (1207–1248 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1223-1247), déposé) `2ac4e6bb`
-- [ ] **Sancie d'Aibar** (995–1070) `caed6cfd`
-- [ ] **Sancie de Majorque** (1281–1345 ; Anjou-Naples · Reine de Naples, épouse de Robert) `b93636e0`
-- [ ] **Saoud ibn Abdulaziz (Saoud le Grand)** (1748–1814 ; Al Saoud · Imam du premier État saoudien (1803-1814)) `f702b852`
-- [ ] **Saqr ben Zayed** (?–1928 ; Al Nahyan · Cheikh d'Abou Dhabi (1926-1928)) `fdfb024f`
-- [ ] **Sayf al-Din Ghazi II** (?–1181 ; Zengides · Émir de Mossoul (1170-1180)) `929ffe28`
-- [ ] **Sayri Túpac** (?–1560 ; Sapa Inca · Sapa Inca (1544-1560)) `98de2f2e`
-- [ ] **Seongjong (Goryeo)** (961–997 ; Goryeo (Wang) · Roi (981-997)) `c905c044`
-- [ ] **Seongjong (Yi Hyeol)** (1457–1494 ; Joseon (Yi) · Roi (1469-1494)) `8f10ab82`
-- [ ] **Seonjong (Goryeo)** (1049–1094 ; Goryeo (Wang) · Roi (1083-1094)) `cf19ef77`
-- [ ] **Sikandar Ier** (?–1394 ; Sultanat de Delhi · Sultan de Delhi (1394)) `f49f797e`
-- [ ] **Sikandar II (Sikandar Lodi)** (1458–1517 ; Sultanat de Delhi · Sultan de Delhi (1489-1517)) `018d89c0`
-- [ ] **Sima Chong (prince de Donghai)** (311–341 ; Sima (Jin) · Fils de Yuan) `1fd16fbf`
-- [ ] **Sima Jian (prince Xian de Qin)** (262–291 ; Sima (Jin) · Fils de Wu) `255ffa8a`
-- [ ] **Sima Jin (prince de Langya)** (?–290 ; Sima (Jin) · Prince de Langya, père de Yuan) `9f6571f7`
-- [ ] **Sima Pou (prince de Langya)** (300–317 ; Sima (Jin) · Fils de Yuan) `fbb63514`
-- [ ] **Sima Xi (prince de Wuling)** (316–381 ; Sima (Jin) · Fils de Yuan) `79a14411`
-- [ ] **Sima Yan (prince Xiao de Wu)** (281–311 ; Sima (Jin) · Fils de Wu, père de Min) `3c5235e2`
-- [ ] **Simon Maccabée** (-184–-135 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque (-142 à -135)) `f796998a`
-- [ ] **Sinjong (Goryeo)** (1144–1204 ; Goryeo (Wang) · Roi (1197-1204)) `b5e99dc0`
-- [ ] **Sobhuza II** (1899–1982 ; Rois d'Eswatini · Roi d'Eswatini (1921-1982)) `e3ef42f6`
-- [ ] **Sophie de Brandebourg-Stendal** (?–1356 ; Ascanie (Brandebourg) · Duchesse de Brunswick-Lunebourg) `70d53858`
-- [ ] **Sophie de Halchany** (1405–1461 ; Halchany (Lituanie) · Reine de Pologne) `c7aacf47`
-- [ ] **Sophie-Charlotte de Brandebourg-Bayreuth** (?–1747 ; Hohenzollern (Brandebourg-Bayreuth) · Duchesse de Saxe-Weimar-Eisenach) `1e3cec19`
-- [ ] **Sophie-Hedwige de Saxe-Mersebourg** (1660–1686 ; Wettin (branche albertine de Saxe-Mersebourg) · Duchesse de Saxe-Saalfeld) `8234afbb`
-- [ ] **Sophie-Madeleine de Danemark** (1746–1813 ; Oldenbourg · Reine de Suède) `59349703`
-- [ ] **Stanislas Poniatowski** (1676–1762 ; Poniatowski · Castellan de Cracovie) `3379d8fd`
-- [ ] **Stefan Uroš III Dečanski** (1285–1331 ; Nemanjić · Roi de Serbie (1322-1331)) `a5c822ee`
-- [ ] **Stenkil** (?–1066 ; Suède · Roi de Suède) `91f842db`
-- [ ] **Suavegothe de Burgondie** (490–550 ; Mérovingiens · Reine des Francs) `b3b74473`
-- [ ] **Sukjong (Goryeo)** (1054–1105 ; Goryeo (Wang) · Roi (1095-1105)) `0a2df13c`
-- [ ] **Sulayman ibn Abd al-Malik** (675–717 ; Omeyyades · Calife omeyyade (715-717)) `e3229409`
-- [ ] **Sultan ben Ahmad** (1755–1804 ; Al Said · Sultan d'Oman (1792-1804)) `65628024`
-- [ ] **Sultan ben Zayed** (?–1926 ; Al Nahyan · Cheikh d'Abou Dhabi (1922-1926)) `a8cb693d`
-- [ ] **Sun Ba (prince de Lu)** (?–250 ; Sun (Wu) · Fils de Sun Quan) `3239e595`
-- [ ] **Sun Deng (prince héritier Xuan)** (209–241 ; Sun (Wu) · Prince héritier du Wu) `f1fad412`
-- [ ] **Sun Fen (prince de Qi)** (?–270 ; Sun (Wu) · Fils de Sun Quan) `9f3532d9`
-- [ ] **Sun He (prince héritier, puis prince de Nanyang)** (224–253 ; Sun (Wu) · Prince héritier du Wu, père de Sun Hao) `af602252`
-- [ ] **Sun Wan (prince héritier)** (?–266 ; Sun (Wu) · Fils aîné de Sun Xiu) `be852441`
-- [ ] **Sun Xiu (Wu Jingdi)** (235–264 ; Sun (Wu) · Troisième empereur du Wu (258 à 264)) `914a6348`
-- [ ] **Sunjong (Goryeo)** (1047–1083 ; Goryeo (Wang) · Roi (1083)) `c9a65d8d`
-- [ ] **Susan Cullen-Ward** (?–2004 ; Cullen-Ward (Australie) · Épouse de Leka Ier) `20ed403d`
-- [ ] **Svarn Danilovitch** (?–1269 ; Riourikides (Galicie-Volhynie) · Prince de Chełm, grand-prince de Lituanie (1264-1267)) `611a870a`
-- [ ] **Sven Knutsson** (1016–1035 ; Maison de Jelling · Roi de Norvège et Prince du Danemark) `b587bb6e`
-- [ ] **Sverre Sigurdsson** (1151–1202 ; Norvège · Roi de Norvège) `2818c634`
-- [ ] **Taejo (Wang Geon)** (877–943 ; Goryeo (Wang) · Fondateur de Goryeo (918-943)) `61cc1040`
-- [ ] **Tahnoun ben Zayed** (1857–1912 ; Al Nahyan · Cheikh d'Abou Dhabi (1909-1912)) `ef3660c4`
-- [ ] **Tahnun ben Shakhbut** (?–1833 ; Al Nahyan · Cheikh d'Abou Dhabi (1818-1833)) `cf0958fb`
-- [ ] **Taimur ben Fayçal** (1886–1965 ; Al Said · Sultan d'Oman (1913-1932)) `68bf9709`
-- [ ] **Tamar de Géorgie** (1160–1213 ; Bagrationi · Reine de Géorgie (1184-1213), âge d'or) `a6588c4b`
-- [ ] **Tang Aidi (Li Zhu)** (892–908 ; Tang (Li) · Dernier empereur Tang (904-907)) `6ab444f2`
-- [ ] **Tang Gaozong (Li Zhi)** (628–683 ; Tang (Li) · Empereur (649-683)) `6fa0c66b`
-- [ ] **Tang Shunzong (Li Song)** (761–806 ; Tang (Li) · Empereur (805)) `9c531355`
-- [ ] **Tariq ben Taimur** (1921–1980 ; Al Said · Premier ministre d'Oman, père du sultan Haïtham) `f893ae13`
-- [ ] **Tāufaʻāhau Tupou IV** (1918–2006 ; Maison Tupou · Roi de Tonga (1965-2006)) `a38e2c9d`
-- [ ] **Tenmu** (622–686 ; Famille impériale du Japon · Empereur du Japon (n° 40)) `70066139`
-- [ ] **tesq** (1200–3000 ; Roi de France) `b3714680`
-- [ ] **Tewfik Pacha** (1852–1892 ; Dynastie de Méhémet-Ali · Khédive d'Égypte (1879-1892)) `46ff9fe1`
-- [ ] **Théodora Comnène** (1134–1184 ; Comnène (Byzance) · Duchesse d'Autriche) `3e4593e0`
-- [ ] **Théodore Svetoslav** (?–1322 ; Terter · Tsar de Bulgarie (1300-1322)) `83920605`
-- [ ] **Thérèse d'Entença** (1300–1327 ; Comtesse d'Urgell) `4d7e8b7d`
-- [ ] **Thérèse Lourenço** (1330–? ; Maison de Bourgogne (Portugal) · Mère de Jean Ier d'Aviz) `15907b86`
-- [ ] **Thibaut** (535–555 ; Mérovingiens · Roi de Reims) `b6decbfd`
-- [ ] **Thoutmôsis II** (?–-1479 ; Dynastie XVIII · Pharaon (règne : 1493-1479 av. J.-C.)) `6fcfb05d`
-- [ ] **Thoutmôsis IV** (?–-1391 ; Dynastie XVIII · Pharaon) `0c954b62`
-- [ ] **Titus Flavius Sabinus II** (?–69 ; Flaviens · Exécuté le 19 décembre 69) `b57ad69f`
-- [ ] **Toirdelbach Ua Briain** (1009–1086 ; Dál gCais · Roi de Munster, grand roi avec opposition) `26c0d1f7`
-- [ ] **Tora Torbergsdatter** (1025–? ; Torberg · Reine de Norvège) `f2088c12`
-- [ ] **Toussoun Pacha** (1794–1816 ; Dynastie de Méhémet-Ali · Fils de Méhémet-Ali, père d'Abbas Ier) `4eb2d6bf`
-- [ ] **Toutânkhamon** (-1342–-1323 ; Dynastie XVIII · Pharaon) `9b4dc3f6`
-- [ ] **Touya** (?–-1257 ; Dynastie XIX · Grande épouse royale de Séthi Ier, mère de Ramsès II) `9d8353ab`
-- [ ] **Toyotomi Hideyoshi** (1537–1598 ; Oda et Toyotomi · Régent (kanpaku), unificateur du Japon) `5b8a9dd4`
-- [ ] **Tu Duc** (1829–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1847-1883)) `ea6c09ca`
-- [ ] **Túpac Huallpa** (?–1533 ; Sapa Inca · Sapa Inca (1533)) `183a7ccd`
-- [ ] **Turki ben Said** (1832–1888 ; Al Said · Sultan d'Oman (1871-1888)) `4401f34e`
-- [ ] **Turki ibn Abdallah** (1755–1834 ; Al Saoud · Fondateur du second État saoudien (1824-1834)) `72b05d89`
-- [ ] **U (Goryeo)** (1365–1389 ; Goryeo (Wang) · Roi (1374-1388), détrôné) `9d981fb7`
-- [ ] **Uda** (866–931 ; Famille impériale du Japon · Empereur du Japon (n° 59)) `e556b2c8`
-- [ ] **Uijong (Goryeo)** (1127–1173 ; Goryeo (Wang) · Roi (1146-1170), détrôné) `18dbd929`
-- [ ] **Ulrique-Éléonore** (1688–1741 ; Maison du Palatinat-Deux-Ponts · Reine de Suède (abdique en 1720)) `36ca6e33`
-- [ ] **Ursule de Saxe-Lauenbourg** (1545–1620 ; Saxe-Lauenbourg · Duchesse de Brunswick-Dannenberg) `f6412c5d`
-- [ ] **Uthman ben Ali** (1763–1814 ; Husseinites · Bey de Tunis (sept.-déc. 1814)) `f56cd046`
-- [ ] **Valentinien III** (?–455 ; Théodosiens · Empereur romain d'Occident (425-455)) `9209a634`
-- [ ] **Vassili le Louche** (1421–1448 ; Riourikides · Grand-prince de Moscou (1434)) `363a7d67`
-- [ ] **Victoire della Rovere** (1622–1694 ; Della Rovere · Grande-duchesse de Toscane) `34cf979b`
-- [ ] **Victorin de Poděbrady** (1443–1500 ; Poděbrady · Duc de Münsterberg) `e50cd7ef`
-- [ ] **Viracocha** (?–1438 ; Sapa Inca · Sapa Inca (c. 1410-1438)) `4220ec94`
-- [ ] **Vlad IV le Moine** (?–1496 ; Basarab · Voïvode de Valachie (1481-1495)) `d0088211`
-- [ ] **Vladislas II Jagellon** (1456–1516 ; Jagellon · Roi de Bohême (1471-1516) et de Hongrie (1490-1516)) `6f8d901c`
-- [ ] **Vsevolod III « Gros-Nid »** (1154–1212 ; Riourikides · Grand-prince de Vladimir (1176-1212)) `a4776680`
-- [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `09184115`
-- [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `f27dc05d`
-- [ ] **Walter Stuart** (1296–1327 ; Maison Stuart · Grand steward d'Écosse) `866505e5`
-- [ ] **Wang Fahui (impératrice Xiaowuding)** (360–380 ; Wang (Taiyuan) · Impératrice de Chine) `47a8a222`
-- [ ] **Wang Jianji (impératrice Jianwenshun)** (?–348 ; Wang (Taiyuan) · Épouse de Jianwen) `cf343971`
-- [ ] **Wang Muzhi (impératrice Aijing)** (?–365 ; Wang (Taiyuan) · Impératrice de Chine) `41a86a85`
-- [ ] **Wang Shen'ai (impératrice Anxi)** (384–412 ; Wang (Langya) · Impératrice de Chine) `1ab6dfd6`
-- [ ] **Wang Yu** (?–3 ; Xin (Wang) · Fils de Wang Mang) `bf0d8573`
-- [ ] **Wang Yuanji (impératrice Wenming)** (217–268 ; Wang (Donghai) · Épouse de Sima Zhao, mère de Sima Yan) `088fd902`
-- [ ] **Wenceslas** (1361–1419 ; Maison de Luxembourg · Roi des Romains (déposé en 1400)) `cb85f437`
-- [ ] **Wonjong (Goryeo)** (1219–1274 ; Goryeo (Wang) · Roi (1259-1274), paix avec les Mongols) `b9422680`
-- [ ] **Wu de Jin (Sima Yan)** (236–290 ; Sima (Jin) · Empereur de Chine (265 à 290), fondateur des Jin occidentaux) `94b80d78`
-- [ ] **Wu de Qin (prince Dang)** (-329–-307 ; Qin (Ying) · Roi de Qin (-310 à -307)) `4e486737`
-- [ ] **Xavier, duc d'Aquitaine** (1753–1754 ; Bourbon · Fils du Dauphin) `9204233b`
-- [ ] **Xénia Chestova (Marfa)** (1560–1631 ; Chestov (boyards) · Mère de Michel Ier) `f3f378a8`
-- [ ] **Xhemal Pacha Zogolli** (?–1911 ; Zogu · Père de Zog Ier) `f72c159a`
-- [ ] **Xiahou Hui (impératrice Jinghuai)** (211–234 ; Xiahou · Première épouse de Sima Shi) `ceeacadd`
-- [ ] **Xiaowen de Qin (Lord Anguo)** (-302–-250 ; Qin (Ying) · Roi de Qin (-250, trois jours)) `c502f99f`
-- [ ] **Xiaowu de Jin (Sima Yao)** (362–396 ; Sima (Jin) · Empereur de Chine (372 à 396)) `e8ec80d1`
-- [ ] **Xie Jiu (Shuyuan)** (?–300 ; Xie · Concubine de Wu puis de Hui, mère du prince héritier) `4d01e923`
-- [ ] **Yahya ibn Asad** (?–855 ; Samanides · Gouverneur samanide de Chach (819-855)) `b136c62b`
-- [ ] **Yang Huiyu (impératrice Jingxian)** (214–278 ; Yang · Épouse de Sima Shi) `50145c6b`
-- [ ] **Yejong (Goryeo)** (1079–1122 ; Goryeo (Wang) · Roi (1105-1122)) `4e6fa8bc`
-- [ ] **Yolande de Courtenay** (1200–1233 ; Courtenay · Reine de Hongrie) `5f7f6f8b`
-- [ ] **Yolande de Hongrie (duchesse de Grande-Pologne)** (1235–1298 ; Árpád · Duchesse de Grande-Pologne) `d0faa107`
-- [ ] **Yu Daolian (impératrice Xiao)** (?–366 ; Yu · Impératrice de Chine) `d19bfc6c`
-- [ ] **Yu Wenjun (impératrice Mingmu)** (297–328 ; Yu · Impératrice de Chine) `074df2cd`
-- [ ] **Yusuf Chéhab** (1748–1790 ; Chéhab · Émir du Mont-Liban (1770-1789)) `5eb64cdb`
-- [ ] **Yusuf Ier** (?–1354 ; Nasrides · Émir de Grenade (1333-1354)) `78cd1d8d`
-- [ ] **Zaria de Orange-Nassau** (2006–? ; Orange-Nassau · Comtesse) `3a93e8cf`
-- [ ] **Zayed ben Khalifa (Zayed le Grand)** (1835–1909 ; Al Nahyan · Cheikh d'Abou Dhabi (1855-1909)) `f1013b87`
-- [ ] **Zbigniew** (1073–1113 ; Piast · Duc de Pologne (1102-1107)) `6172e4c3`
-- [ ] **Zbyslava de Kiev** (1087–1114 ; Riourikides · Duchesse de Pologne) `9a080e69`
-- [ ] **Zdeslav** (?–879 ; Trpimirović · Duc de Croatie (864 ; 878-879)) `b6272226`
-- [ ] **Zera Yacob Amha Selassie** (1953–? ; Dynastie salomonide · Prétendant au trône d'Éthiopie) `7684d791`
-- [ ] **Zhaoxiang de Qin (prince Ji)** (-325–-251 ; Qin (Ying) · Roi de Qin (-306 à -251)) `12c5338c`
-- [ ] **Zheng Achun (impératrice douairière Jianwenxuan)** (?–326 ; Zheng · Concubine de Yuan, mère de Jianwen) `fe2aea62`
-- [ ] **Zhenjin** (1243–1286 ; Gengiskhanides · Prince héritier, fils de Kubilaï) `b0bae3f2`
-- [ ] **Zhuangxiang de Qin (Zichu)** (-281–-247 ; Qin (Ying) · Roi de Qin (-250 à -247)) `1d792b8b`
-- [ ] **Ziying** (?–-206 ; Qin (Ying) · Dernier souverain de Qin (-207), tué par Xiang Yu) `5b44e1ea`
-- [ ] **Zoltán** (880–947 ; Árpád · Grand-prince des Hongrois) `734cb1d9`
-- [ ] **Zubayda bint Jafar** (765–831 ; Abbassides · Épouse de Haroun al-Rachid, mère d'al-Amin) `db9e0dab`
-- [ ] **Zwentibold** (870–900 ; Carolingiens · Roi de Lotharingie) `5213b631`
 
 ## B3. Sans photo — cherchée, rien de libre trouvé
 
-- [ ] **Adélaïde del Vasto** (1075–1118 ; Aleramici · Comtesse de Sicile, reine de Jérusalem) `faf8d9f2` — image trouvée mais écartée (pas un portrait)
-- [ ] **Agnès de Hohenstaufen** (1176–1204 ; Comptesse palatin du Rhin) `d114d8de` — image trouvée mais écartée (pas un portrait)
+- [ ] **Abdallah ibn Abbas** (619–687 ; Abbassides · Compagnon du prophète, ancêtre des Abbassides) `c7986fa9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdulaziz ibn Mohammed** (1720–1803 ; Al Saoud · Imam du premier État saoudien (1765-1803)) `76863e99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdulaziz ibn Saoud (Ibn Saoud)** (1876–1953 ; Al Saoud · Fondateur et premier roi d'Arabie saoudite (1932-1953)) `0ec63e72` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdullah ben Jassim** (1880–1957 ; Al Thani · Cheikh du Qatar (1913-1949)) `1d1ad90d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abdullah II** (1814–1892 ; Al Sabah · Cheikh du Koweït (1866-1892)) `d27915dd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abou Soufyane ibn Harb** (560–653 ; Omeyyades · Chef de La Mecque, père de Muawiya Ier) `a1431b8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Abu'l Hasan** (?–1485 ; Nasrides · Émir de Grenade) `30326743` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ada de Warenne** (1120–1178 ; Warenne · Comtesse de Huntingdon, mère de Malcolm IV et de Guillaume) `9b48a946` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Adélaïde del Vasto** (1075–1118 ; Aleramici · Comtesse de Sicile, reine de Jérusalem) `faf8d9f2` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Adolphe « l'Idiot » I** (1300–1327 ; Wittelsbach (branche du Palatinat) · Comte palatin du Rhin) `2b7e17a7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ælfgifu d'York** (?–1002) `627262cf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ælfgifu de Northampton** (?–1036 ; Régente de Norvège) `671dac42` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ælfgifu de Shaftesbury** (?–944 ; Femme du roi d'Angleterre) `6461fc0c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agathe** (1030–1070) `2d42f36b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Brunswick-Lunebourg** (?–1432 ; Brunswick-Lunebourg · Reine de Suède) `c461da12` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Agnès de Hohenstaufen** (1176–1204 ; Comptesse palatin du Rhin) `d114d8de` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Agnès de Hohenstaufen (1179-1184)** (1179–1184 ; Hohenstaufen) `891e9923` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad ben Muhammad (al-Fateh)** (?–1795 ; Al Khalifa · Premier hakim de Bahreïn (1783-1795)) `62d7794c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad ben Said** (1694–1783 ; Al Said · Fondateur de la dynastie, imam puis sultan (1749-1783)) `49a4c64f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad Ier** (1806–1855 ; Husseinites · Bey de Tunis (1837-1855)) `2ec57b64` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ahmad Tegüder** (1233–1284 ; Ilkhans · Ilkhan (1282-1284)) `0b3281d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ai de Jin (Sima Pi)** (341–365 ; Sima (Jin) · Empereur de Chine (361 à 365)) `c6f897b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Al-Abbas ibn Abd al-Muttalib** (566–653 ; Abbassides · Oncle du prophète Mahomet, ancêtre des Abbassides) `98325c62` — image trouvée mais écartée (pas un portrait)
+- [ ] **Al-Adil Ier** (1145–1218 ; Ayyoubides · Sultan d'Égypte (1200-1218), frère de Saladin) `9b41e15d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Al-Hakim bi-Amr Allah** (985–1021 ; Fatimides · Calife fatimide (996-1021)) `b6364da9` — image trouvée mais écartée (pas un portrait)
-- [ ] **Al-Kamil** (1177–1238 ; Ayyoubides · Sultan d'Égypte (1218-1238)) `dbe42d24` — image trouvée mais écartée (pas un portrait)
+- [ ] **Al-Kamil** (1177–1238 ; Ayyoubides · Sultan d'Égypte (1218-1238)) `dbe42d24` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Al-Mansour** (714–775 ; Abbassides · Calife abbasside (754-775), fondateur de Bagdad) `fc49cc3e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Mansur Umar I** (?–1249 ; Rasoulides · Premier sultan rasoulide du Yémen (1229-1249)) `5a82856f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Moustansir Billah** (1029–1094 ; Fatimides · Calife fatimide (1036-1094)) `84b6db81` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Moutassim** (796–842 ; Abbassides · Calife abbasside (833-842)) `1fe94099` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Moutawakkil** (822–861 ; Abbassides · Calife abbasside (847-861)) `6b88bac5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Muzaffar Yusuf I** (?–1295 ; Rasoulides · Sultan rasoulide (1249-1295)) `fdafb7a7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Al-Walid Ier** (674–715 ; Omeyyades · Calife omeyyade (705-715)) `042a56c9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alain Ier d'Albret** (1440–1522 ; Albret (Navarre) · Sire d'Albret, père de Jean III) `9a644975` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alam Shah** (?–1478 ; Sultanat de Delhi · Sultan de Delhi (1445-1451)) `0c26d07f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Albert I** (1339–1383 ; Welf · Duc de Brunswick-Lunebourg) `82ca0815` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Albert II le Gros** (1268–1318 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `c39739d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Albert V de Mecklembourg** (?–1423 ; Mecklembourg · Duc de Mecklembourg) `da8eda4f` — image trouvée mais écartée (pas un portrait)
+- [ ] **Alexandra la Jeune** (?–-28 ; Hasmonéens et Hérodiens · Fille d'Hyrcan II, mère de Mariamne) `349159e8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre** (870–913 ; Macédonienne · Empereur byzantin) `521b8ec7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre de Deux-Ponts** (1462–1514 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `e4cb298d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre Ier Aldea** (?–1436 ; Basarab · Voïvode de Valachie (1431-1436)) `684a5f1a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre IV** (?–-310 ; Argéades · Roi de Macédoine (323-310 av. J.-C.)) `eb5c3906` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexandre Jannée** (-130–-76 ; Hasmonéens et Hérodiens · Roi de Judée (-103 à -76)) `d85696be` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexis Ier Comnène** (1056–1118 ; Comnène · Empereur byzantin) `00d742cb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Alexis Ier le Très-Doux** (1629–1676 ; Romanov · Tsar de Russie (1645-1676)) `7024001c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali ben Abdullah** (1895–1974 ; Al Thani · Cheikh du Qatar (1949-1960)) `df58dfbc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali ibn Abdallah ibn Abbas** (661–736 ; Abbassides · Ancêtre des califes abbassides) `9bf3b001` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali Ier** (1688–1756 ; Husseinites · Bey de Tunis (1735-1756)) `dfe53496` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali II** (1712–1782 ; Husseinites · Bey de Tunis (1759-1782)) `863eec54` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ali III** (1817–1902 ; Husseinites · Bey de Tunis (1882-1902)) `15d6072a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amadée de Montferrat** (?–1440 ; Paléologue de Montferrat · Reine de Chypre) `6af063d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amaury de Lusignan (seigneur de Tyr)** (1272–1310 ; Lusignan · Gouverneur de Chypre (1306-1310)) `a395d464` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amenhotep II** (-1443–-1401 ; Dynastie XVIII · Pharaon) `92c3fcc0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amenhotep III** (-1401–-1353 ; Dynastie XVIII · Pharaon) `41e65450` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amlaíb** (?–977 ; Maison d'Alpin · Roi d'Écosse) `6cc65d8b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Amyntas III** (?–-369 ; Argéades · Roi de Macédoine (393 puis 393-369 av. J.-C.)) `383f5881` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **An de Jin (Sima Dezong)** (382–419 ; Sima (Jin) · Empereur de Chine (396 à 419)) `508a00d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anastasija Martinović** (1824–1895 ; Martinović (Monténégro) · Mère de Nicolas Ier) `a3b46ed1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **André Ier** (1015–1060 ; Árpád · Roi de Hongrie (1046-1060)) `821834ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **André Ier Bogoliouvski** (1111–1174 ; Riourikides · Grand-prince de Vladimir et de Kiev (1157-1174)) `23a94b8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **André III de Gorodets** (1255–1304 ; Riourikides · Grand-prince de Vladimir (1294-1304)) `856fc689` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **André III le Vénitien** (1265–1301 ; Árpád · Roi de Hongrie (1290-1301), dernier Árpád) `8a956586` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Andronic IV Paléologue** (1348–1385 ; Paléologue · Empereur byzantin) `343ffe50` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anjong (Wang Uk, fils de Taejo)** (?–996 ; Goryeo (Wang) · Père de Hyeonjong, roi à titre posthume) `75fd5df1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Ânkhesenamon** (-1348–? ; Dynastie XVIII · Grande épouse royale de Toutânkhamon) `c4e8c6dc` — image trouvée mais écartée (pas un portrait)
+- [ ] **Anne de Clèves-Juliers** (1552–1632 ; Clèves-Juliers · Comtesse palatine de Neubourg) `6e01b8d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Pologne (comtesse de Celje)** (1366–1425 ; Piast · Comtesse de Celje) `0b23ccfe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne de Savoie (impératrice byzantine)** (?–1359 ; Maison de Savoie · Impératrice byzantine, épouse d'Andronic III) `ce4ae1ef` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne la Polovtsienne** (?–1111 ; Coumans (Polovtses) · Grande-princesse de Kiev) `853cdea5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne Mortimer** (1390–1411 ; Famille Mortimer) `b2287f99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Anne-Marie de Hongrie (impératrice de Bulgarie)** (1203–? ; Árpád · Tsarine de Bulgarie) `f2b2fe73` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Antigone Mattathias** (?–-37 ; Hasmonéens et Hérodiens · Dernier roi hasmonéen (-40 à -37)) `f66a8fd0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Archélaos** (?–-399 ; Argéades · Roi de Macédoine (413-399 av. J.-C.)) `e767bcf8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Archie de Sussex** (2019–? ; Maison Windsor · Prince du Royaume-Uni) `06a1581f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Arghun** (?–1292 ; Ilkhans · Ilkhan (1284-1291)) `317a8426` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Arsène Karađorđević** (1859–1938 ; Karađorđević · Prince) `7e921a3d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Arsinoé IV** (-68–-41 ; Ptolémées · Sœur de Cléopâtre VII, reine rivale (-48 à -47)) `d7f3f108` — image trouvée mais écartée (pas un portrait)
+- [ ] **Artavazde II d'Arménie** (?–-31 ; Dynasties d'Arménie · Roi d'Arménie (-55 à -34)) `d4a10536` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Artaxerxès II** (-436–-358 ; Achéménides · Roi des rois (-404 à -358)) `5eda482f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ashot II d'Arménie** (?–929 ; Dynasties d'Arménie · Roi d'Arménie (914-928)) `07ed656c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Auguste de Sulzbach** (1582–1632 ; Wittelsbach (Sulzbach) · Comte palatin de Sulzbach) `06e36e43` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bagyidaw** (1784–1846 ; Konbaung · Roi de Birmanie (1819-1837)) `a993c349` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Baha al-Din Sam Ier** (?–1149 ; Ghurides · Souverain ghouride (1149)) `1e51d643` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bahlul Lodi** (1420–1489 ; Sultanat de Delhi · Sultan de Delhi (1451-1489), dynastie Lodi) `84bfb1ea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Ban Jieyu** (-48–-6 ; Ban · Concubine de Cheng, poétesse) `4f2a61f0` — image trouvée mais écartée (pas un portrait)
+- [ ] **Bao Dai** (1913–1997 ; Dynastie des Nguyen · Dernier empereur du Viêt Nam (1926-1945)) `a32a312f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Barbe de Bragance** (1711–1758 ; Maison de Bragance · Reine d'Espagne, épouse de Ferdinand VI) `ed5cfad0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Barbe Radziwiłł** (1520–1551 ; Radziwiłł (Lituanie) · Reine de Pologne) `3b8a49be` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Baysungur** (?–1493 ; Aq Qoyunlu · Souverain Aq Qoyunlu (détrôné en 1491)) `40bcbdfa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice d'Avesnes** (?–1321 ; Avesnes / Luxembourg · Comtesse de Luxembourg) `ed3da273` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice de Bade** (1492–1535 ; Zähringen (Bade) · Comtesse palatine de Simmern) `cb6b92de` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice de Luxembourg (reine de Hongrie)** (1305–1319 ; Luxembourg · Reine de Hongrie) `2c746f13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrice de Portugal (reine de Castille)** (1373–1420 ; Maison de Bourgogne (Portugal) · Héritière du Portugal, épouse de Jean Ier de Castille) `20bac5b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Béatrix des Pays-Bas** (1938–? ; Orange-Nassau · Reine des Pays-Bas) `8c9706ce` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Bérengère de Navarre** (?–1230 ; Navarre · Reine d'Angleterre, épouse de Richard Cœur de Lion) `5b5ddf13` — image trouvée mais écartée (pas un portrait)
-- [ ] **Bohémond II d'Antioche** (1108–1130 ; Hauteville · Prince d'Antioche) `6c08352a` — image trouvée mais écartée (pas un portrait)
+- [ ] **Berke** (1207–1266 ; Gengiskhanides · Khan de la Horde d'Or (1257-1266)) `1685d2bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Berthe de Germanie** (?–877 ; Carolingiens · Abbesse du Fraumünster) `06dcab2d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bhunu (Ngwane V)** (1876–1899 ; Rois d'Eswatini · Roi d'Eswatini (1895-1899)) `dccb04bd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bilichilde des Francs** (654–675 ; Mérovingiens) `8f64209f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Birgitta Turesdotter** (?–1436 ; Tures · Reine de Suède) `e0b17504` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Blanche de Lancastre** (1392–1409 ; Lancastre · Électrice palatine, première épouse de Louis III) `039d495b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Blanche de Savoie** (1336–1387 ; Savoie · Dame de Milan) `f8ca7d06` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bogdan II** (?–1451 ; Mușat · Voïvode de Moldavie (1449-1451)) `8625ae96` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Bohémond II d'Antioche** (1108–1130 ; Hauteville · Prince d'Antioche) `6c08352a` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Boleslas Ier « le Cruel »** (915–972 ; Maison Přemyslide · Duc de Bohême) `4ef7904b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Boleslas II « le Pieux »** (920–999 ; Maison Přemyslide · Duc de Bohême) `a73a4282` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Boleslas III « le Roux »** (965–1037 ; Maison Přemyslide · Duc de Bohême (déposé)) `6a885dbe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Borso d'Este** (1413–1471 ; Este · Premier duc de Ferrare) `c276b670` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Cambyse II** (?–-522 ; Achéménides · Roi des rois (-530 à -522), conquiert l'Égypte) `6e87c29c` — image trouvée mais écartée (pas un portrait)
+- [ ] **Cao Ang** (?–197 ; Cao (Wei) · Fils aîné de Cao Cao, tué à Wancheng) `c7776778` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Cao** (155–220 ; Cao (Wei) · Roi de Wei, fondateur de fait des Wei (empereur Wu à titre posthume)) `bf55fded` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Fang (Wei Shaodi)** (232–274 ; Cao (Wei) · Troisième empereur de Wei (239 à 254), déposé) `6588a9b3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Huan (Wei Yuandi)** (246–302 ; Cao (Wei) · Cinquième et dernier empereur de Wei (260 à 266)) `c94e67b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Jie (impératrice Xianmu)** (197–260 ; Cao (Wei) · Impératrice de Han, épouse de Xian) `5775cad5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Lin (prince de Donghai)** (?–251 ; Cao (Wei) · Fils de Cao Pi, père de Cao Mao) `d4459b4a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cao Mao (Wei Gaoguixiang gong)** (241–260 ; Cao (Wei) · Quatrième empereur de Wei (254 à 260), tué lors d'un coup d'État) `90b70692` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Casimir Ier de Couïavie** (1211–1267 ; Piast · Duc de Couïavie) `703674ec` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Birgersdotter** (1245–? ; Folkung · Fille de Birger Jarl) `c2c9e945` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Catherine de Poděbrady** (1449–1464 ; Poděbrady · Reine de Hongrie (épouse de Matthias Corvin)) `3130abdd` — image trouvée mais écartée (pas un portrait)
+- [ ] **Catherine Gumsehuvud** (?–1450 ; Gumsehuvud · Reine de Suède) `ec749efb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Kotromanić (comtesse de Celje)** (1336–1385 ; Kotromanić · Comtesse de Celje) `6a412b67` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Catherine Swynford** (1350–1403 ; Swynford · Duchesse de Lancastre, 3e épouse de Jean de Gand) `41acb651` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cetshwayo** (1834–1884 ; Rois zoulous · Roi des Zoulous (1872-1879 ; 1883-1884)) `8994678c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chang (Goryeo)** (1380–1389 ; Goryeo (Wang) · Roi (1388-1389), détrôné) `d2ae0aa7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Charles de Durazzo** (1323–1348 ; Anjou-Naples · Duc de Durazzo, exécuté par le roi de Hongrie) `31466b8c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Charles II le Bon** (1489–1496 ; Maison de Savoie · Duc de Savoie) `c626fba6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Charles-Auguste, grand-duc héritier de Saxe-Weimar-Eisenach** (1844–1894 ; Wettin (Saxe-Weimar) · Grand-duc héritier) `66165922` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Charles-Gustave de Suède (1802-1805)** (1802–1805 ; Holstein-Gottorp · Grand-duc de Finlande) `40f3be2c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chen Guinü (impératrice douairière Ande)** (362–390 ; Chen · Concubine de Xiaowu, mère d'An et de Gong) `31a9ed42` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cheng de Jin (Sima Yan)** (321–342 ; Sima (Jin) · Empereur de Chine (325 à 342)) `ea2dc4ea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christian de Danemark** (2005–? ; Glücksbourg · Prince / princesse de Danemark) `9459e08a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christian-Ernest II de Saxe-Cobourg-Saalfeld** (1683–1745 ; Maison de Wettin · Duc de Saxe-Cobourg-Saalfeld (1729-1745)) `de952b87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christian-Oscar de Hanovre** (1919–1981 ; Welf (Hanovre) · Prince de Hanovre) `c8b3daf5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine de Norvège** (1234–1262 ; Norvège · Infante de Castille) `3c0c7e2d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Christine de Suède** (?–1122 ; Stenkil (Suède) · Grande-princesse de Kiev) `808a9dea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Christine-Élisabeth de Schleswig-Holstein-Sonderbourg** (1638–1679 ; Schleswig-Holstein-Sonderbourg · Duchesse de Saxe-Weimar) `5c81f376` — image trouvée mais écartée (pas un portrait)
+- [ ] **Chu Lingyuan (impératrice Gongsi)** (384–436 ; Chu · Impératrice de Chine) `2e109a15` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chu Suanzi (impératrice Kangxian)** (324–384 ; Chu · Impératrice de Chine) `209759c2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chunghye (Goryeo)** (1315–1344 ; Goryeo (Wang) · Roi (1330-1332, 1339-1344)) `67455130` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chungjeong (Goryeo)** (1338–1352 ; Goryeo (Wang) · Roi (1349-1351)) `b7def91e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chungmok (Goryeo)** (1337–1348 ; Goryeo (Wang) · Roi (1344-1348)) `819d9420` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chungnyeol (Goryeo)** (1236–1308 ; Goryeo (Wang) · Roi (1274-1308), gendre de Kubilai) `35cf7abc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chungseon (Goryeo)** (1275–1325 ; Goryeo (Wang) · Roi (1298, 1308-1313)) `57933a30` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Chungsuk (Goryeo)** (1294–1339 ; Goryeo (Wang) · Roi (1313-1330, 1332-1339)) `ba381500` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cléopâtre Ire** (-204–-176 ; Ptolémées · Reine, régente (-180 à -176)) `1eebc7b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Clotilde des Francs** (651–690 ; Mérovingiens · Reine des Francs) `06cefe26` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Coloman le Savant** (1070–1116 ; Árpád · Roi de Hongrie (1095-1116)) `2a89ac1d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Conrad (Frédéric VI) de Souabe** (1167–1191 ; Hohenstaufen · Duc de Souabe) `82cdc93d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Conrad Ier du Palatinat** (1134–1195 ; Hohenstaufen · Comte palatin du Rhin) `098e50f3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Liang (Gonghuai)** (61–83 ; Liang · Concubine de Zhang, mère de He) `b73809b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Song (Jingyin)** (58–78 ; Song · Concubine de Zhang, mère de Liu Qing) `45cdaf25` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Consort Zhou (mère d'Ai et de Fei)** (?–363 ; Zhou · Concubine de Cheng) `813a714b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance Czartoryska** (1700–1759 ; Czartoryski · Princesse Czartoryska) `2ef619b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance de Wrocław** (1224–1255 ; Piast · Duchesse de Couïavie) `db05ecfc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constance Manuel** (1318–1349 ; Maison de Bourgogne (Portugal) · Première épouse de Pierre Ier) `57dc85a8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constantin II** (?–952 ; Maison d'Alpin · Roi des Écossais) `75fb4234` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Constantin XI Paléologue** (1405–1453 ; Paléologue · Empereur byzantin) `961697f9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Crínán de Dunkeld** (?–1045 ; Crínán · Abbé laïc de Dunkeld) `fe411ba1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cunégonde de Halicz** (1245–1285 ; Rurikides (Halicz) · Reine de Bohême) `32566c6e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Cunégonde de Hohenstaufen** (1202–1248 ; Hohenstaufen · Reine de Bohême) `5d2ba58e` — image trouvée mais écartée (pas un portrait)
+- [ ] **Cunégonde de Hongrie (sainte Kinga)** (1224–1292 ; Árpád · Haute-duchesse de Pologne, sainte) `6b02edd7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Cyrus II le Grand** (-600–-530 ; Achéménides · Fondateur de l'Empire achéménide (-559 à -530)) `a743eefc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Daejong (Wang Uk, fils de Taejo)** (?–969 ; Goryeo (Wang) · Père de Seongjong, roi à titre posthume) `ceb5fa47` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Gouyi (Zhao Jieyu)** (-113–-88 ; Zhao · Concubine de Wu, mère de Zhao) `7c10397d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Li (Li Ji)** (?–-150 ; Li · Concubine de Jing, mère de Liu Rong) `ebe2bab3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Qi** (-224–-194 ; Qi · Concubine de Gaozu, mère de Liu Ruyi) `63379fff` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Wang Rong (Impératrice Linghuai)** (?–181 ; Wang · Concubine de Ling, mère de Xian) `39ca59f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dame Yu (meiren)** (?–179 ; Yu · Concubine de Shun, mère de Chong) `2bf46cde` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Darmabala** (1264–1292 ; Gengiskhanides · Petit-fils de Kubilaï) `01402455` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **David de Huntingdon** (1144–1219 ; Dunkeld · Comte de Huntingdon, frère de Guillaume le Lion) `25bc46b9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **David Ier** (1084–1153 ; Dunkeld · Roi d'Écosse) `f1844f54` — image trouvée mais écartée (pas un portrait)
+- [ ] **Deokjong (Goryeo)** (1016–1034 ; Goryeo (Wang) · Roi (1031-1034)) `d2491634` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Deokjong (prince héritier Uigyeong)** (1438–1457 ; Joseon (Yi) · Père de Seongjong, roi à titre posthume) `b717dd02` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dhiyab ben Isa** (1700–1793 ; Al Nahyan · Cheikh d'Abou Dhabi (1761-1793)) `0387d6e4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dimitri Ier de Géorgie** (1093–1156 ; Bagrationi · Roi de Géorgie (1125-1156)) `d5d4a021` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dmitri de Tver** (1299–1326 ; Riourikides · Prince de Tver (« aux yeux terribles »)) `d118f056` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Dobrawa de Bohême** (940–977 ; Přemyslides · Duchesse des Polanes) `a267afda` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Donata de Castell-Rüdenhausen** (1950–2015 ; Castell-Rüdenhausen · Princesse de Prusse) `08a602ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Donnchad mac Briain** (?–1064 ; Dál gCais · Roi de Munster, fils de Brian Boru) `ce6db3fd` — image trouvée mais écartée (pas un portrait)
+- [ ] **Dorothée de Brunswick-Lunebourg (1570-1649)** (1570–1649 ; Welf (Brunswick-Lunebourg) · Comtesse palatine de Deux-Ponts-Birkenfeld) `04832037` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Du Lingyang (impératrice Chenggong)** (321–341 ; Du · Impératrice de Chine) `7fb88f8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Duc Duc** (1852–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1883, trois jours)) `0e458220` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Duy Tan** (1900–1945 ; Dynastie des Nguyen · Empereur du Viêt Nam (1907-1916), déposé) `0a17ee8e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ealdgyth** (?–1016 ; Reine d'Angleterre) `fa67fd06` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ecgwynn** (?–901 ; Conjointe du roi des Anglo-Saxons) `0edb0b40` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Édith d'Angleterre** (910–946 ; Wessex · Reine de Germanie) `0b83dc74` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Edmond, comte de Rutland** (1443–1460 ; Angleterre · Frère d'Édouard IV) `c549fe7f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Édouard de Portugal, duc de Guimarães** (1515–1540 ; Aviz · Fils de Manuel Ier) `f1118947` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éléonore d'Aragon (reine de Chypre)** (1333–1417 ; Aragon (Gandie) · Reine de Chypre) `c0ba29bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éléonore de Belgique** (2008–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `3e0e0d24` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éléonore de Castille (reine de Navarre)** (?–1415 ; Maison d'Ivrée · Reine de Navarre, épouse de Charles III) `f2467a25` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éléonore Ire de Navarre** (1426–1479 ; Trastamare (Navarre) · Reine de Navarre (1479), comtesse de Foix) `9b47c76f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth d'Autriche** (1436–1505 ; Habsbourg · Reine de Pologne) `e89eccbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Bavière-Landshut (1478-1504)** (1478–1504 ; Wittelsbach (Bavière-Landshut) · Duchesse héritière de Bavière-Landshut) `07ceb09f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Celje (épouse de Mathias Corvin)** (?–1455 ; Comtes de Celje · Reine de Hongrie (fiancée/épouse)) `288048db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Hongrie (duchesse de Bavière)** (1236–1271 ; Árpád · Duchesse de Basse-Bavière) `455ec573` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Luxembourg** (1922–2011 ; Nassau-Weilburg · Princesse, duchesse de Hohenberg) `1fccc06d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Elisabeth de Misinie (Maison de Wettin)** (1329–1375 ; Maison de Wettin · Burgravine de Nuremberg) `c1bff06c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Sicile** (1310–1349 ; Maison de Barcelone · Duchesse de Bavière) `7cc1fb5a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth de Wrocław** (1228–1265 ; Piast · Duchesse de Grande-Pologne) `23818519` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth Muir** (?–1353 ; Maitresse de Robert II) `eff4d2c9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Élisabeth Visconti** (1374–1432 ; Famille Visconti · Duchesse de Bavière-Munich) `bc2cc2ad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Émeric (saint Émeric)** (1007–1031 ; Árpád · Prince héritier de Hongrie) `9f663e00` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Émeric Ier** (1174–1204 ; Árpád · Roi de Hongrie (1196-1204)) `87edcc18` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Emma de Normandie** (980–1052 ; Reine d'Angleterre) `771ef8f7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Emma Tallulah Behn** (2008–? ; Behn · Fille de la princesse Märtha Louise) `8739663c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Emmanuel de Belgique** (2005–? ; Saxe-Cobourg (Belgique) · Prince de Belgique) `574cbd79` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Emnilda de Lusace** (972–1017 ; Lusace (Dobromir) · Duchesse de Pologne) `5774c4e5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **En'yū** (958–991 ; Famille impériale du Japon · Empereur du Japon (n° 64)) `205dc1f8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eochaid** (?–889 ; Maison d'Alpin · Roi d'Écosse) `54590cb6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Erembourg du Maine** (1096–1126 ; Comtesse du Maine) `4bd5fe88` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éric** (1380–1427 ; Welf · Duc de Brunswick-Lunebourg) `c580c6a4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Éric de Mecklembourg** (?–1397 ; Mecklembourg · Prince de Suède) `1ff060bd` — image trouvée mais écartée (pas un portrait)
+- [ ] **Éric Valdemarsson** (1272–1330 ; Folkung · Enfant de Valdemar) `cfcf9845` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Éric X Knutsson** (1180–1216 ; Suède · Roi de Suède) `312d517a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ernest I** (1297–1361 ; Welf · Duc de Brunswick-Lunebourg) `332da284` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ernest-Auguste de Hanovre (1845-1923)** (1845–1923 ; Welf (Hanovre) · Prince héritier de Hanovre, duc de Cumberland) `9e9d6897` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ernest-Auguste de Hanovre (né en 1954)** (1954–? ; Welf (Hanovre) · Chef actuel de la maison de Hanovre) `9ac9fd09` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ernestine-Auguste-Sophie de Saxe-Weimar-Eisenach** (1740–1786 ; Wettin (Saxe-Weimar) · Duchesse de Saxe-Hildburghausen) `da3bb797` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne de Palatinat-Simmern-Deux-Ponts** (1385–1459 ; Wittelsbach (Simmern-Deux-Ponts) · Comte palatin de Simmern-Deux-Ponts) `929d22f1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne Ier (saint Étienne)** (975–1038 ; Árpád · Premier roi de Hongrie (1000/1001-1038)) `3f61ae3b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne II de Moldavie** (?–1447 ; Mușat · Voïvode de Moldavie (1434-1447)) `fca81424` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne le Posthume** (?–1272 ; Árpád · Duc de Slavonie) `55006732` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Étienne Ostoja** (?–1418 ; Kotromanić · Roi de Bosnie (1398-1404, 1409-1418)) `b710fc51` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Étienne VI Rareș** (1532–1552 ; Mușat · Voïvode de Moldavie (1551-1552)) `1a1a6633` — image trouvée mais écartée (pas un portrait)
+- [ ] **Étienne VIII Báthory** (1477–1534 ; Báthory · Voïvode de Transylvanie) `48c97489` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eudocie Macrembolitissa** (1021–1096 ; Doukas · Impératrice byzantine, régente) `406e6488` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Eudoxie Strechneva** (1608–1645 ; Strechnev (noblesse) · Tsarine) `3c4fc900` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphémie de Couïavie** (?–1308 ; Piast · Épouse d'Iouri Ier) `708c4b94` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphémie de Kiev** (1096–1139 ; Riourikides · Reine de Hongrie) `0f7efd69` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphrosyne d'Opole** (1229–1292 ; Piast · Duchesse de Couïavie) `8e601284` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Euphrosyne de Kiev** (1130–1193 ; Riourikides · Reine de Hongrie) `2c462983` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Eystein II** (1125–1157 ; Norvège · Roi de Norvège) `c874ce63` — image trouvée mais écartée (pas un portrait)
+- [ ] **Farida Zulfikar** (1921–1988 ; Dynastie de Méhémet-Ali · Première épouse de Farouk Ier) `18667d75` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fayçal ben Turki** (1864–1913 ; Al Said · Sultan d'Oman (1888-1913)) `dc42d437` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fayçal ibn Turki** (1785–1865 ; Al Saoud · Émir du Nejd (1834-1865)) `cef19b63` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fei de Jin (Sima Yi)** (342–386 ; Sima (Jin) · Empereur de Chine (365 à 371), déposé) `8224a3e3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fenenna de Couïavie** (?–1295 ; Piast de Couïavie · Reine de Hongrie) `e3458d9f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Feng Yuan (Zhaoyi)** (?–-6 ; Feng · Concubine de Yuan, mère de Liu Xing) `dc91e175` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ferdinand de Gonzague** (1587–1626 ; Gonzague · Duc de Mantoue) `58a2d401` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ferdinand II de Saxe-Cobourg-Kohary** (1816–1885 ; Saxe-Cobourg-Kohary · Roi consort du Portugal) `0c74db53` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fiodor Ier le Bienheureux** (1557–1598 ; Riourikides · Tsar de Russie (1584-1598), dernier Riourikide) `16c0ee72` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fiodor II Godounov** (1589–1605 ; Godounov · Tsar de Russie (1605)) `533c6524` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **François-Josef-Venceslas de Liechtenstein** (1962–1991 ; Liechtenstein · Prince) `c8c80075` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **François-Joseph II de Liechtenstein** (1906–1989 ; Liechtenstein · Prince de Liechtenstein (1938-1989)) `aeb20806` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Frédéric de Bavière-Landshut** (1339–1393 ; Wittelsbach (Bavière-Landshut) · Duc de Bavière (Landshut)) `f6d19d81` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Frédéric de Hesse-Cassel** (1676–1751 ; Maison de Hesse-Cassel (par alliance : Palatinat-Deux-Ponts) · Roi de Suède par mariage (Frédéric Ier)) `5a1d09ee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Frédéric de Saxe-Altenbourg** (1763–1834 ; Wettin (Saxe-Altenbourg) · Duc de Saxe-Hildburghausen puis de Saxe-Altenbourg) `505d0832` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Frédéric des Pays-Bas** (1797–1881 ; Orange-Nassau · Prince des Pays-Bas) `838fcf43` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Frédéric Ier de Brandebourg** (1371–1440 ; Maison de Hohenzollern · Burgrave de Nuremberg (Frédéric VI), électeur de Brandebourg (1415)) `cc4d49c8` — image trouvée mais écartée (pas un portrait)
-- [ ] **Gaykhatu** (?–1295 ; Ilkhans · Ilkhan (1291-1295)) `89a77283` — image trouvée mais écartée (pas un portrait)
+- [ ] **Frédéric Ier de Gonzague** (1441–1484 ; Gonzague · Marquis de Mantoue) `634453f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Frédéric Ier de Palatinat-Simmern** (1417–1480 ; Wittelsbach (Simmern) · Comte palatin de Simmern) `65e691eb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fu Zhaoyi** (?–-2 ; Fu · Concubine de Yuan, mère de Liu Kang) `bec653cb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Fusu** (?–-210 ; Qin (Ying) · Fils aîné et prince héritier de Qin Shi Huang) `1bce2220` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gabriella de Monaco** (2014–? ; Grimaldi · Comtesse de Carladès) `29d176a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gammala** (1263–1302 ; Gengiskhanides · Petit-fils de Kubilaï) `09649f66` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gangjong (Goryeo)** (1152–1213 ; Goryeo (Wang) · Roi (1211-1213)) `bc06060b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **García Sánchez III le Trembleur** (1012–1054 ; Maison Jiménez (Navarre) · Roi de Navarre (1035-1054)) `4ffdd30f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gaston de Foix, prince de Viane** (1445–1470 ; Foix (Navarre) · Père de François Fébus et de Catherine) `e8697ed5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Geoffroy Stammegna** (1000–2000) `79d36fbc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `9ca79a93` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gerlach Ier de Nassau** (1288–1361 ; Maison de Nassau · Comte de Nassau) `cb4194a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ghislaine Dommanget** (1900–1991 ; Dommanget · Princesse de Monaco (épouse de Louis II, 1946)) `d863c053` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ghiyath al-Din Tughluq (Tughluq Ier)** (?–1325 ; Sultanat de Delhi · Sultan de Delhi (1320-1325), dynastie Tughluq) `69d1fcc8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Go-En'yū (Cour du Nord)** (1359–1393 ; Famille impériale du Japon · Empereur du Japon de la Cour du Nord (Nord 5)) `e86a8dd6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Go-Sai** (1638–1685 ; Famille impériale du Japon · Empereur du Japon (n° 111)) `eff53390` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Go-Uda** (1267–1324 ; Famille impériale du Japon · Empereur du Japon (n° 91)) `7c8df56c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Godwin de Wessex** (?–1053 ; Maison de Godwin · Comte de Wessex) `a2f92b69` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gojong (Goryeo)** (1192–1259 ; Goryeo (Wang) · Roi (1213-1259), invasions mongoles) `37e3248d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gong de Jin (Sima Dewen)** (386–421 ; Sima (Jin) · Dernier empereur des Jin (419 à 420)) `3c1b6772` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gongdi de Sui (Yang You)** (605–619 ; Sui (Yang) · Empereur des Sui (617-618), déposé) `a5d4102f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gongyang (Goryeo)** (1345–1394 ; Goryeo (Wang) · Dernier roi de Goryeo (1389-1392)) `4d0776e3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gorm l'Ancien** (890–958 ; Maison de Jelling · Roi du Danemark) `21b10631` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gratien (fils de Théodose Ier)** (?–394 ; Théodosiens · Fils de Théodose Ier et de Galla) `e2423707` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gruoch** (1015–1058 ; Moray · Reine d'Écosse, épouse de Macbeth) `585b909a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gryzelda Constance Zamoyska** (1623–1672 ; Zamoyski · Princesse Wiśniowiecka) `4b44cb88` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Guillaume de Gonzague** (1538–1587 ; Gonzague · Duc de Mantoue) `625226bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Guillaume II de Brunswick-Calenberg** (1425–1503 ; Welf (Brunswick-Calenberg) · Duc de Brunswick-Calenberg-Göttingen) `43966718` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Guillaume, prince d'Orange (1840-1879)** (1840–1879 ; Orange-Nassau · Prince d'Orange) `44158720` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gustave de Danemark** (1887–1944 ; Glücksbourg · Prince de Danemark) `9596bd24` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gustave, duc d'Uppland** (1827–1852 ; Bernadotte · Duc d'Uppland) `5daea2d5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Guy de Lusignan (connétable de Chypre)** (?–1308 ; Lusignan · Connétable de Chypre) `fb34f8b2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gwanghaegun (Yi Hon)** (1575–1641 ; Joseon (Yi) · Roi (1608-1623), détrôné) `7a23b49d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gwangjong (Goryeo)** (925–975 ; Goryeo (Wang) · Roi (949-975)) `f06aad33` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gyeongjong (Goryeo)** (955–981 ; Goryeo (Wang) · Roi (975-981)) `bb891b55` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Gyeongjong (Yi Yun)** (1688–1724 ; Joseon (Yi) · Roi (1720-1724)) `c533c415` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Haakon III Sverresson** (1182–1204 ; Norvège · Roi de Norvège) `e68635b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Haïtham ben Tariq** (1955–? ; Al Said · Sultan d'Oman (depuis 2020)) `245b1c91` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hamad ben Isa** (1872–1942 ; Al Khalifa · Hakim de Bahreïn (1923-1942)) `59182298` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hamad ben Said** (?–1792 ; Al Said · Dirigeant d'Oman (1786-1792)) `70b36867` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hamdan ben Zayed** (?–1922 ; Al Nahyan · Cheikh d'Abou Dhabi (1912-1922)) `173bef4f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hammouda ben Ali** (1759–1814 ; Husseinites · Bey de Tunis (1782-1814)) `661d7a30` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Ai (Liu Xin)** (-25–-1 ; Han (Liu) · Empereur de Chine (-7 à -1)) `a5ce4042` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han An (Liu Hu)** (94–125 ; Han (Liu) · Empereur de Chine (106 à 125)) `dec160c0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Chong (Liu Bing)** (143–145 ; Han (Liu) · Empereur de Chine (144-145), mort à 2 ans) `0741ddfe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han He (Liu Zhao)** (79–106 ; Han (Liu) · Empereur de Chine (88 à 106)) `6874dc49` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Houshao (Liu Hong)** (-196–-180 ; Han (Liu) · Empereur de Chine (-184 à -180)) `d8261864` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Huan (Liu Zhi)** (132–168 ; Han (Liu) · Empereur de Chine (146 à 168)) `dbeda8c9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Qianshao (Liu Gong)** (-193–-184 ; Han (Liu) · Empereur de Chine (-188 à -184)) `76867f11` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Shang (Liu Long)** (105–106 ; Han (Liu) · Empereur de Chine (106), mort à 8 mois) `531cc305` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Shao (Liu Bian)** (176–190 ; Han (Liu) · Empereur de Chine (189, quelques mois)) `2f0be145` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Shun (Liu Bao)** (115–144 ; Han (Liu) · Empereur de Chine (125 à 144)) `f1e208b6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Wen (Liu Heng)** (-203–-157 ; Han (Liu) · Empereur de Chine (-180 à -157)) `b4de90a2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Wu (Liu Che)** (-156–-87 ; Han (Liu) · Empereur de Chine (-141 à -87)) `2a7e43b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Han Zhi (Liu Zuan)** (138–146 ; Han (Liu) · Empereur de Chine (145-146), mort à 7-8 ans) `5780f503` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hans-Adam II de Liechtenstein** (1945–? ; Liechtenstein · Prince de Liechtenstein (depuis 1989)) `b0077813` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hassa bint Ahmad al-Soudaïri** (1900–1969 ; Al Saoud · Épouse d'Ibn Saoud, mère des « Soudayri ») `a575bb31` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Haydar Chéhab** (?–1732 ; Chéhab · Émir du Mont-Liban (1711-1732)) `202769b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **He Fani (impératrice Muzhang)** (339–404 ; He · Impératrice de Chine) `d7cf24d1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hedwige de Holstein-Gottorp** (1603–1657 ; Holstein-Gottorp · Comtesse palatine de Sulzbach) `e2a0d9c5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hedwige de Żagań** (1348–1390 ; Piast · Reine de Pologne) `6d7f5661` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hedwige Jagellon (duchesse de Bavière-Landshut)** (1457–1502 ; Jagellon · Duchesse de Bavière-Landshut) `908bfb27` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène (1re épouse d'Ivan Ier)** (?–1331 ; Origine inconnue · Grande-princesse de Moscou) `54eb3066` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène (sainte Hélène de Serbie)** (?–1314 ; Origine incertaine (longtemps dite d'Anjou) · Reine de Serbie) `e1e492b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène de Danemark** (1180–1233 ; Maison d'Estridsen · Duchesse de Lunebourg) `328018bd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hélène Glinskaïa** (1508–1538 ; Glinski (Lituanie) · Grande-princesse de Moscou, régente) `f8c93fb5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Helvig de Slesvig** (1327–1375 ; Slesvig · Reine de Danemark) `36ef9b40` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri (VII) de Hohenstaufen** (1211–1242 ; Hohenstaufen · Roi des Romains (1220-1235), corégent) `7d17bc6a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri de Bourbon-Parme, duc de Parme** (1873–1939 ; Bourbon-Parme · Duc de Parme (titulaire)) `eac85d8c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri de Brunswick-Dannenberg** (1533–1598 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Dannenberg) `e3b47c83` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri de Laborde de Monpezat** (1934–2018 ; Laborde de Monpezat · Prince consort du Danemark) `e09c8bde` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri des Pays-Bas** (1820–1879 ; Orange-Nassau · Prince des Pays-Bas, lieutenant du Luxembourg) `a3f42152` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri I "le Merveilleux"** (1267–1322 ; Welf · Duc de Brunswick-Lunebourg) `ec0e0857` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri III le Blanc** (1228–1266 ; Piast · Duc de Silésie à Wrocław) `cdf10749` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri l'Ancien de Poděbrady** (1448–1498 ; Poděbrady · Duc de Münsterberg et d'Oels) `e1091712` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri le Moyen** (1468–1532 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `32df9e49` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Henri le Profane (Henri de Mödling)** (1208–1228 ; Babenberg · Duc de Mödling) `e5201a92` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Heonjong (Goryeo)** (1084–1097 ; Goryeo (Wang) · Roi (1094-1095)) `e313f9af` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hérode Archélaüs** (-23–18 ; Hasmonéens et Hérodiens · Ethnarque de Judée (-4 à 6)) `450f329d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hérode Philippe II** (-26–34 ; Hasmonéens et Hérodiens · Tétrarque d'Iturée et de Trachonitide) `338264bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Hildegarde de Germanie** (828–856 ; Carolingiens · Abbesse du Fraumünster) `ee857847` — image trouvée mais écartée (pas un portrait)
+- [ ] **Hippolyte Marie Sforza** (1445–1488 ; Sforza · Duchesse de Calabre, épouse d'Alphonse II) `ec58da77` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hui de Jin (Sima Zhong)** (259–307 ; Sima (Jin) · Empereur de Chine (290 à 307)) `607392d3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Huijong (Goryeo)** (1181–1237 ; Goryeo (Wang) · Roi (1204-1211)) `4ec631df` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Huiwen de Qin** (-356–-311 ; Qin (Ying) · Roi de Qin (-338 à -311)) `c9380484` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Humbert Ier aux Blanches Mains** (980–1047 ; Maison de Savoie · Comte de Savoie) `22d74280` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Husayn Ier ben Ali** (1669–1740 ; Husseinites · Fondateur de la dynastie husseinite, bey de Tunis (1705-1735)) `f567d487` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Husayn II** (1784–1835 ; Husseinites · Bey de Tunis (1824-1835)) `c892ae99` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hyejong (Goryeo)** (912–945 ; Goryeo (Wang) · Roi (943-945)) `0ec04876` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hyeonjong (Goryeo)** (992–1031 ; Goryeo (Wang) · Roi (1009-1031)) `1136f18e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Hyeonjong (Yi Yeon)** (1641–1674 ; Joseon (Yi) · Roi (1659-1674)) `053f749d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Hyojong (Yi Ho)** (1619–1659 ; Joseon (Yi) · Roi (1649-1659)) `89badc38` — image trouvée mais écartée (pas un portrait)
-- [ ] **Inge Ier** (1135–1161 ; Norvège · Roi de Norvège) `9bfdbc46` — image trouvée mais écartée (pas un portrait)
+- [ ] **Iaropolk Ier** (950–980 ; Riourikides · Grand-prince de Kiev (972-980)) `8df14201` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iaroslavna de Tver** (?–1286 ; Riourikides (Tver) · Première épouse d'Iouri Ier) `2ac205f3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ibrahim de Johor** (1873–1959 ; Sultans de Johor · Sultan de Johor (1895-1959)) `3ccb13bd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ibrahim Lodi** (1480–1526 ; Sultanat de Delhi · Sultan de Delhi (1517-1526)) `15f18c19` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ilyas ibn Asad** (?–856 ; Samanides · Gouverneur samanide d'Hérat (819-856)) `bf1e8336` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Imagina de Limbourg-Isenburg** (?–1313 ; Maison de Limbourg-Isenburg (par alliance : Nassau) · Reine des Romains) `70d8139a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Imagina de Limbourg-Isenburg** (?–1313 ; Maison de Limbourg-Isenburg (par alliance : Nassau) · Reine des Romains) `bf284f14` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Ansi (Yan Ji)** (?–126 ; Yan · Impératrice de Chine) `f94d8b60` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Bo (épouse de Jing)** (?–-147 ; Bo · Impératrice de Chine, déposée en -151) `0eff4ca2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Chen Jiao** (-166–-110 ; Chen · Impératrice de Chine (épouse de Wu)) `5606e2d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Deng Mengnü** (?–165 ; Deng · Impératrice de Chine) `92604bbb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice douairière Bo** (?–-155 ; Bo · Concubine de Gaozu, mère de Wen) `0c141961` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice douairière Dou (Dou Yifang)** (-205–-135 ; Dou · Impératrice douairière, épouse de Wen) `6ec7d409` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice douairière Liu** (968–1033 ; Liu · Épouse de Zhenzong, régente de Renzong) `ecf39c10` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Dugu Qieluo** (544–602 ; Dugu · Épouse de Sui Wendi) `acfe2e82` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Fu Shou** (?–215 ; Fu · Impératrice de Chine (épouse de Xian)) `f515d1fd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Gong'ai (Xu Pingjun)** (-89–-71 ; Xu · Impératrice de Chine (empoisonnée)) `d152e4fd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Gongmin (Li)** (?–115 ; Li · Concubine de An, mère de Shun) `4d36468b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Guanglie (Yin Lihua)** (5–64 ; Yin · Impératrice de Chine) `a9b84113` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Guo Shengtong** (?–52 ; Guo · Impératrice de Chine, déposée en 41) `56b895d7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Hexi (Deng Sui)** (81–121 ; Deng · Impératrice de Chine, régente) `50c43a21` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Huai (Zhen, épouse de Cao Fang)** (?–251 ; Zhen · Impératrice de Wei) `1703696d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Huansi (Dou Miao)** (?–172 ; Dou · Impératrice de Chine) `7abe3346` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Huo (Huo Chengjun)** (-87–-54 ; Huo · Impératrice de Chine (déposée en -66)) `ce596894` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Jing'ai (Zhang)** (?–237 ; Zhang (Zhang Fei) · Impératrice du Shu Han, fille de Zhang Fei) `893990db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Lingsi (He)** (?–189 ; He · Impératrice de Chine, régente) `cee969cb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Mingdao (clan Mao)** (?–237 ; Mao · Impératrice de Wei) `51da498b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Mingde (Ma)** (?–79 ; Ma · Impératrice de Chine, mère adoptive de Zhang) `1c022c74` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Mingyuan (clan Guo)** (?–264 ; Guo · Impératrice de Wei) `5d4f74ab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Pan (mère de Sun Liang)** (?–252 ; Pan · Concubine de Sun Quan, impératrice en 251) `b93e54c7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Shangguan (Xiaozhao)** (-89–-37 ; Shangguan · Impératrice de Chine (épouse de Zhao)) `e6203d1f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Shunlie (Liang Na)** (116–150 ; Liang · Impératrice de Chine, régente) `5a1dff7d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Song (épouse de Ling)** (?–178 ; Song · Impératrice de Chine) `50b19f10` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wang Zhengjun (Xiaoyuan)** (-71–13 ; Wang · Impératrice puis grande impératrice douairière, tante de Wang Mang) `06aef6f1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wei Zifu** (?–-91 ; Wei · Impératrice de Chine, mère du prince héritier Liu Ju) `8d128249` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wende (Guo Nüwang)** (184–235 ; Guo · Impératrice de Wei) `8cd747f1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wenzhao (dame Zhen)** (183–221 ; Zhen · Impératrice de Wei) `d57f4e3b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wudao (Yang Zhi)** (259–292 ; Yang · Impératrice de Chine) `c6f70cef` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Wuyuan (Yang Yan)** (238–274 ; Yang · Impératrice de Chine) `da8f31c7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaohui (Zhang Yan)** (-202–-163 ; Zhang · Impératrice de Chine, nièce de Hui) `0781a289` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaojing (Wang Zhi)** (?–-126 ; Wang · Impératrice de Chine, mère de Wu) `49cda956` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaomu (Wang)** (?–21 ; Wang · Impératrice de Xin) `2a3f4cda` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaoping (fille de Wang Mang)** (-4–23 ; Wang · Impératrice de Chine (épouse de Ping)) `5593e65b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaoxuan (Wang)** (?–-16 ; Wang · Impératrice de Chine (depuis -64)) `355a2c40` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xiaozhuangwen** (1613–1688 ; Borjigit · Épouse de Hong Taiji, mère de Shunzhi) `dc23c6dc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xu** (1362–1407 ; Xu · Épouse de Yongle) `8c3e94db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Xu (épouse de Cheng)** (?–-8 ; Xu · Impératrice de Chine, déposée en -18) `c42e7aae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Yin (épouse de He)** (80–102 ; Yin · Impératrice de Chine, déposée) `0ef33a13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Yixian (Liang Nüying)** (?–159 ; Liang · Impératrice de Chine) `5c579248` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Yuanjing (Yu Mengmu)** (277–312 ; Yu · Impératrice de Chine) `f09043b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Zhangde (Dou)** (63–97 ; Dou · Impératrice de Chine, mère adoptive de He) `8380389e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Zhangsun** (601–636 ; Zhangsun · Épouse de Taizong) `c9ef4216` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Impératrice Zhao Feiyan** (-45–-1 ; Zhao · Impératrice de Chine (épouse de Cheng)) `bc54a20e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Inge Ier** (1135–1161 ; Norvège · Roi de Norvège) `9bfdbc46` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Inge l'Ancien** (1040–1105 ; Suède · Roi de Suède) `7898c9b4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingeborg Birgersdotter** (1254–1302 ; Folkung · Fille de Birger Jarl) `0b9e33a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingeborg Valdemarsdotter** (1263–1292 ; Folkung · Enfant de Valdemar) `cd273ee1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ingegerd Haraldsdatter** (1050–1120 ; Norvège · Princesse de Norvège) `7237e1d8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Injo (Yi Jong)** (1595–1649 ; Joseon (Yi) · Roi (1623-1649)) `36256d80` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Injong (Yi Ho)** (1515–1545 ; Joseon (Yi) · Roi (1544-1545)) `40184ea8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iouri Dolgorouki** (1099–1157 ; Riourikides · Prince de Souzdal, grand-prince de Kiev (1149-1157), fondateur de Moscou (légende)) `44ee3b9e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iouri Ier de Galicie** (1252–1308 ; Riourikides (Galicie-Volhynie) · Roi de Ruthénie (1301-1308)) `7809a224` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iouri II Boleslas** (1308–1340 ; Riourikides (Galicie-Volhynie) · Prince de Galicie-Volhynie (1323-1340), empoisonné par les boyards) `2da2402f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Irène Lascaris** (1196–1239 ; Laskaris · Impératrice de Nicée, épouse de Jean III) `17a586e0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Irmengarde de Chiemsee** (?–866 ; Carolingiens · Abbesse de Chiemsee) `5c31d956` — image trouvée mais écartée (pas un portrait)
+- [ ] **Isa ben Ali** (1848–1932 ; Al Khalifa · Hakim de Bahreïn (1869-1923)) `ea70964c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isaac Ier Comnène** (1005–1061 ; Comnène · Empereur byzantin) `3d896278` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isabelle d'Aragon (Naples)** (1470–1524 ; Aragon-Naples · Duchesse de Milan) `90cd1f76` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isabelle d'Urgell** (?–1071 ; Maison d'Urgell · Reine d'Aragon) `536458d1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isabelle de Huntingdon** (1176–1251 ; Dunkeld · Fille de David de Huntingdon) `72b20a0f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Iskandar de Johor** (1932–2010 ; Sultans de Johor · Sultan de Johor (1981-2010)) `3a253d3f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Isma'il II** (?–1360 ; Nasrides · Émir de Grenade (1359-1360)) `88d75cea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ismail de Johor** (1894–1981 ; Sultans de Johor · Sultan de Johor (1959-1981)) `5502aa70` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Ismail Samani** (?–907 ; Samanides · Émir samanide (892-907)) `cd63d971` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ivan II le Beau** (1326–1359 ; Riourikides · Grand-prince de Moscou (1353-1359)) `6a89677e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jaber Ier** (1775–1859 ; Al Sabah · Cheikh du Koweït (1814-1859)) `323806f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Jacques de Monaco** (2014–? ; Grimaldi · Prince héréditaire de Monaco) `8b479f16` — cherché sans résultat libre (fichier Commons précédent supprimé ; Wikidata sans image)
 - [ ] **Jacques Ier de Chypre** (1334–1398 ; Lusignan · Roi de Chypre (1382-1398)) `4c86b19e` — image trouvée mais écartée (pas un portrait)
-- [ ] **Jean de Durazzo (de Gravina)** (1294–1336 ; Anjou-Naples · Duc de Durazzo, frère de Robert) `8f963624` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jacques III de Chypre** (1473–1474 ; Lusignan · Roi de Chypre (1473-1474), mort en bas âge) `9042f1f9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jaromír** (970–1038 ; Přemyslides · Duc de Bohême (1004-1012, 1034-1035)) `c84c9bc3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jassim ben Mohammed** (1825–1913 ; Al Thani · Fondateur de l'État du Qatar (1878-1913)) `cc2fab66` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean de Balliol (père)** (1208–1268 ; Balliol · Fondateur du Balliol College, époux de Devorguilla) `d862c102` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean de Brunswick-Lunebourg** (1242–1277 ; Welf · Duc de Brunswick-Lunebourg, Prince de Lunebourg) `44ff7a36` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean de Durazzo (de Gravina)** (1294–1336 ; Anjou-Naples · Duc de Durazzo, frère de Robert) `8f963624` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Jean de Görlitz** (1370–1396 ; Luxembourg · Duc de Görlitz) `32ab620c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean Hyrcan Ier** (-164–-104 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque de Judée (-134 à -104)) `b1d62dcf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean Ier de Chypre** (1259–1285 ; Lusignan · Roi de Chypre (1284-1285)) `23b049c1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean II Casimir de Deux-Ponts-Kleebourg** (1589–1652 ; Wittelsbach (branche du Palatinat-Deux-Ponts) · Comte Palatin de Deux-Ponts-Kleebourg) `5feee699` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean III d'Albret** (1469–1516 ; Albret (Navarre) · Roi de Navarre par mariage (1484-1516)) `ca7c0a13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean le Popolain** (1467–1498 ; Médicis · Fils de Pierfrancesco) `57f560f5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean-François Ier de Gonzague** (1395–1444 ; Gonzague · Premier marquis de Mantoue) `0a27277d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jean-Henri Bernadotte** (1711–1780 ; Bernadotte · Procureur à Pau) `2de62e4d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Jeanne d'Angleterre (1165-1199)** (1165–1199 ; Plantagenêts · Reine de Sicile, comtesse de Toulouse) `d2bc229d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Jeanne de Nassau-Sarrebruck** (1464–1521 ; Nassau-Sarrebruck · Comtesse palatine de Simmern) `654e05f3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeanne de Saint-Jean** (1728–1809 ; Saint-Jean · Mère de Bernadotte) `98283ee5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jelena Branković** (1502–1552 ; Branković · Voïvodesse de Moldavie) `4df951d7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jelena Lazarević** (?–1443 ; Lazarević · Princesse, épouse de Đurađ Stracimirović puis de Sandalj Hranić) `3ed18a12` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeongjong (Yi Bang-gwa)** (1357–1419 ; Joseon (Yi) · Roi (1398-1400)) `fd20d656` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeongjong I (Goryeo)** (923–949 ; Goryeo (Wang) · Roi (945-949)) `7dba9dc2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jeongjong II (Goryeo)** (1018–1046 ; Goryeo (Wang) · Roi (1034-1046)) `c2781eae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jianwen de Jin (Sima Yu)** (320–372 ; Sima (Jin) · Empereur de Chine (371 à 372)) `91931bdf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jigme Namgyal** (1825–1881 ; Wangchuck · Dru Desi, père du premier roi) `4db1d4f7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Joseph de Bourbon-Parme, duc de Parme** (1875–1950 ; Bourbon-Parme · Duc de Parme (titulaire)) `7927c3b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Joseph-Venceslas de Liechtenstein** (1995–? ; Liechtenstein · Prince(sse) de Liechtenstein) `385403bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Joseph-Venceslas Ier de Liechtenstein** (1696–1772 ; Liechtenstein · Prince de Liechtenstein (1712-1718, 1748-1772)) `5b9179a3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judas Maccabée** (-190–-160 ; Hasmonéens et Hérodiens · Chef de la révolte des Maccabées) `8ecc2e2a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judith de Hohenstaufen** (1168–1184 ; Hohenstaufen) `a12867db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judith de Mazovie** (1224–1261 ; Piast · Duchesse de Silésie) `3d959278` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judith de Souabe** (1054–1105 ; Saliens · Reine de Hongrie, puis duchesse de Pologne) `7f0acd64` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Judith de Thuringe** (1135–1210 ; Ludowingiens (Thuringe) · Reine de Bohême) `5b2d97d6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Jungjong (Yi Yeok)** (1488–1544 ; Joseon (Yi) · Roi (1506-1544)) `4ba22a20` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kaliman Ier Asen** (1234–1246 ; Asen · Tsar de Bulgarie (1241-1246)) `4a442e40` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kang de Jin (Sima Yue)** (322–344 ; Sima (Jin) · Empereur de Chine (342 à 344)) `0c391c74` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Karl Ier de Liechtenstein** (1569–1627 ; Liechtenstein · Prince de Liechtenstein (1608)) `069ce5a2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Karl Karlsson** (1465–1488 ; Bonde · Enfant de Charles VIII) `a6143df4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Kayqabad** (?–1290 ; Sultanat de Delhi · Sultan de Delhi (1287-1290)) `02887bba` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khalifa ben Shakhbut** (?–1845 ; Al Nahyan · Cheikh d'Abou Dhabi (1833-1845)) `5e9c05e2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khalil Sultan** (1384–1411 ; Timourides · Souverain timouride (1405-1409)) `f94210d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Khosro Ier Anushirvan** (512–579 ; Sassanides · Roi des rois (531-579)) `9b201f58` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Knud IV le Saint** (1042–1086 ; Estridsen · Roi de Danemark) `aaa520dd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ladislas II Jagellon** (1362–1434 ; Jagellon · Grand-duc de Lituanie, roi de Pologne (1386-1434)) `f0684304` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ladislas IV le Coumain** (1262–1290 ; Árpád · Roi de Hongrie (1272-1290)) `48ab95bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Leah Isadora Behn** (2005–? ; Behn · Fille de la princesse Märtha Louise) `5ddb2f98` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Léonor Teles** (1350–1405 ; Maison de Bourgogne (Portugal) · Reine du Portugal, épouse de Ferdinand Ier) `d11da0e4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Léonore d'Orange-Nassau** (2006–? ; Orange-Nassau · Comte/comtesse) `59c223d1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Li Lingrong (impératrice douairière Xiaowuwen)** (?–400 ; Li · Concubine de Jianwen, mère de Xiaowu) `bbb65bd5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Lilibet de Sussex** (2021–? ; Maison Windsor · Princesse du Royaume-Uni) `0ccea165` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Bei (Shu Han Zhaolie)** (161–223 ; Liu (Shu Han) · Fondateur et empereur du Shu Han (221 à 223)) `dceb9927` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Chang (roi de Huainan)** (-199–-174 ; Han (Liu) · Fils de Gaozu, roi de Huainan) `2a39dfab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Chen (prince de Beidi)** (?–263 ; Liu (Shu Han) · Fils de Liu Shan) `9fbed755` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Cong (prince de Xihe)** (?–262 ; Liu (Shu Han) · Fils de Liu Shan) `cf544a08` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Fa (roi de Changsha)** (?–-129 ; Han (Liu) · Fils de Jing, roi de Changsha, ancêtre des Han orientaux) `a541b78f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Fei (roi de Qi)** (-221–-189 ; Han (Liu) · Premier fils de Gaozu, roi de Qi) `d3f60045` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Hong (roi de Qi)** (-123–-110 ; Han (Liu) · Fils de Wu, roi de Qi) `35876c36` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Ju (prince héritier)** (?–-91 ; Han (Liu) · Prince héritier, fils de Wu et de Wei Zifu) `76071dc1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Kai (prince de Hejian)** (?–131 ; Han (Liu) · Fils de Zhang, grand-père de Huan) `c57de35e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Kang (roi de Dingtao)** (?–-23 ; Han (Liu) · Fils de Yuan, roi de Dingtao, père de Ai) `e6cfc382` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Qiang (prince héritier déposé)** (25–? ; Han (Liu) · Fils aîné de Guangwu, prince héritier déposé) `db2e13e7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Qing (prince héritier, puis prince de Qinghe)** (78–? ; Han (Liu) · Fils de Zhang, père de An) `53303958` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Rong (prince héritier de Jing)** (-172–-148 ; Han (Liu) · Prince héritier, déposé) `52bce9fe` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Ruyi (roi de Zhao)** (-208–-194 ; Han (Liu) · Fils de Gaozu, roi de Zhao, tué par l'impératrice Lü) `9910237b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Sheng (prince de Pingyuan)** (?–114 ; Han (Liu) · Fils de He) `bbfbeb0f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Shou (prince de Jibei)** (?–120 ; Han (Liu) · Fils de Zhang) `ae87fad3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Wu (roi de Liang)** (-184–? ; Han (Liu) · Fils de Wen, roi de Liang) `1af2b1a4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Xing (roi de Zhongshan)** (?–-8 ; Han (Liu) · Fils de Yuan, roi de Zhongshan, père de Ping) `70338e77` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Xuan (prince héritier du Shu Han)** (224–264 ; Liu (Shu Han) · Prince héritier) `d5b8a323` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Yi (marquis de Beixiang)** (?–125 ; Han (Liu) · Souverain nominal de quelques mois (125)) `15911b9d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liu Ying (roi de Chu)** (?–71 ; Han (Liu) · Fils de Guangwu, roi de Chu) `8bbfc3d2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liutgarde de Saxe** (?–953 ; Ottoniens · Duchesse de Lotharingie) `8b022100` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Liutswind de Bavières** (830–891 ; Concubine) `156c9d0c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis de Duras (comte de Gravina)** (1324–1362 ; Maison d'Anjou-Naples · Comte de Gravina, père de Charles III de Naples) `b8b1f778` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis Ier de Deux-Ponts** (1424–1489 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `8313160f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis II de Deux-Ponts** (1502–1532 ; Wittelsbach (Deux-Ponts) · Comte palatin de Deux-Ponts) `268433ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis-Philippe Ier d'Orléans (le Gros)** (1725–1785 ; Orléans · Duc d'Orléans) `8e8ad4d2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louis, duc de Bourgogne** (1751–1761 ; Bourbon · Fils du Dauphin) `271b30aa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Louise de Naples et de Sicile** (1773–1802 ; Bourbon-Siciles · Grande-duchesse de Toscane) `05377808` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Luana de Orange-Nassau** (2005–? ; Orange-Nassau · Comtesse) `790c9b5d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Madeleine de Brandebourg** (1412–1454 ; Hohenzollern · Duchesse de Brunswick-Lunebourg) `e335819c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Madeleine-Catherine de Deux-Ponts** (1607–1648 ; Wittelsbach (Deux-Ponts) · Comtesse palatine de Birkenfeld-Bischwiller) `6a426ce7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mafalda de Savoie (reine du Portugal)** (1125–1157 ; Maison de Savoie · Reine du Portugal, épouse d'Alphonse Ier) `c1ad72f5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Magnus Birgersson** (1300–1320 ; Folkung · Enfant de Birger) `07740dcc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Magnus Ier le Pieux** (1304–1369 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `49f555d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Magnus II** (1048–1069 ; Norvège · Roi de Norvège) `3163c0ab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Magnus VI le Législateur** (1238–1280 ; Norvège · Roi de Norvège) `e69e8657` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahmoud ben Muhammad** (1757–1824 ; Husseinites · Bey de Tunis (1814-1824)) `029f41ca` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mahmud Ier** (?–1266 ; Sultanat de Delhi · Sultan de Delhi (1246-1266)) `b6f4514e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marc Aurèle** (?–180 ; Nerva-Antonins · Empereur romain (161-180)) `ae059a85` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Beauchamp de Bletso** (1410–1482 ; Beauchamp · Mère de Marguerite Beaufort) `dc972240` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite d'Écosse (sainte Marguerite)** (1045–1093 ; Wessex · Reine d'Écosse) `157d9a44` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite d'Écosse, reine de Norvège** (1261–1283 ; Dunkeld · Reine de Norvège, fille d'Alexandre III) `50fcc5a9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite d'Opava** (1330–1363 ; Přemyslides d'Opava / Luxembourg · Margravine de Moravie) `c342fef4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Bade** (1431–1457 ; Zähringen (Bade) / Hohenzollern · Margravine de Brandebourg-Ansbach) `f9e95fa1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Bavière-Landshut** (1456–1501 ; Wittelsbach (Bavière-Landshut) · Électrice palatine) `ffc921e3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Bohême (burgravine de Nuremberg)** (1373–1410 ; Luxembourg · Burgravine de Nuremberg) `18fc01e8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Bohême (reine de Hongrie)** (1335–1349 ; Luxembourg · Reine de Hongrie) `008667ae` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Marguerite de Bourbon (duchesse de Savoie)** (1438–1483 ; Bourbon · Duchesse de Savoie) `f8c8bef2` — image trouvée mais écartée (pas un portrait)
+- [ ] **Marguerite de Bourbon-Parme** (1847–1893 ; Bourbon-Parme · Duchesse de Madrid) `84a905a5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Brzeg** (1342–1386 ; Piast · Duchesse de Bavière) `142ffe90` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Gueldre** (1436–1486 ; Gueldre · Comtesse palatine de Simmern) `685a8d8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Hohenlohe-Neuenstein** (1480–1522 ; Hohenlohe · Comtesse palatine de Deux-Ponts) `1415ae9b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Huntingdon** (1194–1228 ; Dunkeld · Fille de David de Huntingdon, mère de Devorguilla) `5101a699` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Navarre** (1128–1183 ; Navarre · Reine de Sicile, régente) `1ea528ad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite de Saxe-Wittenberg** (?–1429 ; Ascanie (Saxe-Wittenberg) · Duchesse de Brunswick-Lunebourg) `d4953097` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marguerite Karlsdotter** (1442–1462 ; Bonde · Enfant de Charles VIII) `9700f792` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maria Chvarnovna** (?–1206 ; Jotvingiens (Yatvag/Tchèque ?) · Grande-princesse de Vladimir) `e12fafad` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Maria Miloslavskaïa** (1625–1669 ; Miloslavski (boyards) · Tsarine) `0a9222c3` — image trouvée mais écartée (pas un portrait)
+- [ ] **Maria Skouratova-Bielskaïa** (?–1605 ; Skouratov-Bielski (boyards) · Tsarine) `90eb2d16` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Maria Temrioukovna** (?–1569 ; Kabardes (Caucase) · Tsarine) `39da8009` — image trouvée mais écartée (pas un portrait)
 - [ ] **María Teresa Mestre y Batista** (1956–? ; Mestre (Cuba) · Grande-duchesse de Luxembourg) `b1738020` — image trouvée mais écartée (pas un portrait)
+- [ ] **Mariamne l'Hasmonéenne** (?–-29 ; Hasmonéens et Hérodiens · Épouse d'Hérode le Grand) `baf684e4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie d'Autriche (reine de Hongrie et de Bohême)** (1505–1558 ; Habsbourg · Reine de Hongrie et de Bohême, gouvernante des Pays-Bas) `ac6fa6c3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie de Bourgogne (duchesse de Savoie)** (1386–1428 ; Valois-Bourgogne · Duchesse de Savoie) `a94d698d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie de Coucy** (?–1284 ; Coucy · Reine d'Écosse, 2e épouse d'Alexandre II) `180e4769` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie de Galicie (duchesse de Mazovie)** (?–1341 ; Riourikides (Galicie-Volhynie) · Princesse de Ruthénie, duchesse de Mazovie) `74790fdb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie de Palatinat-Simmern** (1561–1589 ; Wittelsbach · Duchesse de Södermanland) `c788bf4a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie Haraldsdatter** (?–1066 ; Norvège · Princesse de Norvège) `8b3ced95` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Anne d'Autriche (duchesse de Parme)** (1882–1940 ; Habsbourg-Lorraine · Duchesse de Parme) `54f5b1fd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Anne de Saxe (grande-duchesse de Toscane)** (?–1832 ; Wettin · Grande-duchesse de Toscane) `0100d8b8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Antoinette de Bourbon-Siciles** (1784–1806 ; Bourbon-Siciles · Princesse des Asturies) `4c715634` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Christine de Belgique** (1951–? ; Saxe-Cobourg (Belgique) · Princesse de Belgique) `a25ee315` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Christine de Bourbon-Siciles (reine de Sardaigne)** (1779–1849 ; Bourbon-Siciles · Reine de Sardaigne) `c1d66452` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Éléonore de Hesse-Rotenbourg** (1675–1720 ; Hesse-Rotenbourg · Comtesse palatine de Sulzbach) `bda4215f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Éléonore de Wied** (1909–1956 ; Wied · Princesse) `eb9aaea2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Ludovique d'Autriche-Este** (1787–1816 ; Autriche-Este · Impératrice d'Autriche) `e877d875` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Pie de Bourbon-Siciles** (1849–1882 ; Bourbon-Siciles · Duchesse de Parme) `cdc1ba79` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Pie de Savoie (née 1934)** (1934–? ; Maison de Savoie · Princesse) `804e1604` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marie-Thérèse d'Autriche-Este** (1849–1919 ; Autriche-Este · Reine de Bavière) `dc02a4dd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marija du Monténégro** (1869–1885 ; Petrović-Njegoš · Princesse) `31762edf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marjorie Bruce** (1296–1316 ; Maison de Bruce · Princesse) `afd9632d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Marjorie de Carrick** (?–1292 ; Carrick · Comtesse de Carrick, mère de Robert Ier) `98c2f8ce` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Masud I** (?–1040 ; Ghaznévides · Sultan ghaznévide (1030-1041)) `7f7a3b90` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Masud Ier** (?–1246 ; Sultanat de Delhi · Sultan de Delhi (1242-1246)) `42c85d3d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Masud III** (?–1115 ; Ghaznévides · Sultan ghaznévide (1099-1115)) `58d3fa87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mattathias** (?–-166 ; Hasmonéens et Hérodiens · Prêtre de Modiin, initiateur de la révolte des Maccabées) `d28a77f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maud de Chester** (?–1233 ; Chester · Comtesse de Huntingdon, épouse de David) `ebece6d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Maurice, prince d'Orange (1843-1850)** (1843–1850 ; Orange-Nassau · Prince d'Orange) `b44cf5c8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Max, duc en Bavière** (1937–? ; Wittelsbach · Duc en Bavière) `941815b0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mérenptah** (-1263–-1203 ; Dynastie XIX · Pharaon (règne : 1213-1203 av. J.-C.)) `c095fd4a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mibambwe IV Rutarindwa** (?–1896 ; Bami du Rwanda · Mwami du Rwanda (1895-1896)) `04dece44` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel Asen II** (1270–? ; Asen · Tsar de Bulgarie (1277-1279)) `24a47649` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel du Monténégro** (1908–1986 ; Petrović-Njegoš · Prince, fils de Mirko) `ba4afddc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Michel IX Paléologue** (1277–1320 ; Paléologue · Empereur byzantin) `c1acb5ac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Miloš Obrenović (fils de Jevrem)** (1829–1861 ; Obrenović · Père de Milan Ier) `cf2fd00e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Min de Jin (Sima Ye)** (300–318 ; Sima (Jin) · Dernier empereur des Jin occidentaux (313 à 316)) `e12b64a4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mircea II** (1428–1446 ; Basarab · Voïvode de Valachie (1442, 1443)) `1c53c87c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mishal al-Ahmad** (1940–? ; Al Sabah · Émir du Koweït (depuis 2023)) `c43170c3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Misuzulu** (1974–? ; Rois zoulous · Roi des Zoulous (depuis 2021)) `833041cd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mohammad Baqir Mirza** (1587–1615 ; Safavides · Prince héritier, père de Safi Ier) `a5c7676f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mohammed al-Mahdi as-Senoussi** (1844–1902 ; Senoussi · Chef de la confrérie senoussie) `58359db6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mohammed ben Thani** (1788–1878 ; Al Thani · Cheikh de Doha, fondateur de la dynastie) `006a975b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mohammed ibn Saoud** (1687–1765 ; Al Saoud · Émir de Diriyya, fondateur du premier État saoudien) `cc802f41` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mokjong (Goryeo)** (980–1009 ; Goryeo (Wang) · Roi (997-1009)) `c994cfb5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moubarak Ier** (1299–1320 ; Sultanat de Delhi · Sultan de Delhi (1316-1320)) `da330ff7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moubarak II** (?–1434 ; Sultanat de Delhi · Sultan de Delhi (1421-1434)) `90fee3e0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moubarak le Grand** (1837–1915 ; Al Sabah · Cheikh du Koweït (1896-1915)) `52d898fa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moulay Hassan (prince héritier)** (2003–? ; Alaouites · Prince héritier du Maroc) `20fcdb6d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moulay Hicham ben Mohammed** (1748–1798 ; Alaouites · Fils de Mohammed III, père d'Abd al-Rahman) `771a32bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Moulay Yazid** (1750–1792 ; Alaouites · Sultan du Maroc (1790-1792)) `99db75ed` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mu de Jin (Sima Dan)** (343–361 ; Sima (Jin) · Empereur de Chine (344 à 361)) `471059f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muawiya Ier** (597–680 ; Omeyyades · Premier calife omeyyade (661-680)) `9f64afb1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muawiya II** (664–684 ; Omeyyades · Calife omeyyade (683-684)) `ef4b278d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad ben Abdullah** (?–1877 ; Al Khalifa · Hakim de Bahreïn (sept.-déc. 1869)) `505bb7e4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad Ier (Ala al-Din Khalji)** (1266–1316 ; Sultanat de Delhi · Sultan de Delhi (1296-1316)) `1dab34c6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad Ier ar-Rachid** (1710–1759 ; Husseinites · Bey de Tunis (1756-1759)) `33ec4888` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad II** (?–1302 ; Nasrides · Émir de Grenade (1273-1302)) `28783954` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad II** (1811–1859 ; Husseinites · Bey de Tunis (1855-1859)) `16db284f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad III as-Sadiq** (1813–1882 ; Husseinites · Bey de Tunis (1859-1882)) `8b1cb4b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Muhammad IV** (?–1333 ; Nasrides · Émir de Grenade (1325-1333)) `0f604033` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Muhammad IV** (?–1445 ; Sultanat de Delhi · Sultan de Delhi (1434-1445)) `38effc62` — image trouvée mais écartée (pas un portrait)
+- [ ] **Muhammad V** (?–1391 ; Nasrides · Émir de Grenade) `de95c3c4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mulhim Chéhab** (?–1759 ; Chéhab · Émir du Mont-Liban (1732-1753)) `7277f9d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Munia Mayor de Castille** (995–1067 ; Jiménez · Comtesse d'Aragon) `b1a652ce` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Munjong (Goryeo)** (1019–1083 ; Goryeo (Wang) · Roi (1046-1083)) `22250824` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Munjong (Yi Hyang)** (1414–1452 ; Joseon (Yi) · Roi (1450-1452)) `8124b59c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Musbah bint Nasser** (1884–1961 ; Hachémites · Épouse de Abdallah Ier) `3ada60d6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mustafa ben Mahmoud** (1786–1837 ; Husseinites · Bey de Tunis (1835-1837)) `744d8ad1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Mutara II Rwogera** (?–1867 ; Bami du Rwanda · Mwami du Rwanda (1845-1867)) `396fe252` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Myeongjong (Goryeo)** (1131–1202 ; Goryeo (Wang) · Roi (1170-1197), mis sur le trône par les généraux) `c0b1db24` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Myeongjong (Yi Hwan)** (1534–1567 ; Joseon (Yi) · Roi (1545-1567)) `76897351` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Narsès** (?–303 ; Sassanides · Roi des rois (293-302)) `372a762b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nasr I** (?–892 ; Samanides · Émir samanide (864-892)) `37a12ac7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Naungdawgyi** (1734–1763 ; Konbaung · Roi de Birmanie (1760-1763)) `65892269` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Néfertari** (?–-1255 ; Dynastie XIX · Grande épouse royale de Ramsès II) `25299975` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Nikita Romanovitch** (1522–1586 ; Romanov · Boyard, grand-père de Michel Ier) `736d7bde` — image trouvée mais écartée (pas un portrait)
-- [ ] **Nurbanu Sultan** (1525–1583 ; Ottomans · Épouse de Selim II, mère de Mourad III) `d2909b59` — image trouvée mais écartée (pas un portrait)
+- [ ] **Nur al-Din (Nur ad-Din Mahmud)** (?–1174 ; Zengides · Émir d'Alep puis de Damas (1146-1174)) `9339d509` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Nurbanu Sultan** (1525–1583 ; Ottomans · Épouse de Selim II, mère de Mourad III) `d2909b59` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Oda de Haldensleben** (955–1023 ; Haldensleben (marche du Nord) · Duchesse des Polanes) `aec9bfc0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oda de Hesse** (870–903 ; Conradiens / Carolingiens · Impératrice d'Occident) `8a60705c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Olaf III Kyrre** (1050–1093 ; Norvège · Roi de Norvège) `e7413b8d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Olav IV** (1370–1387 ; Folkung · Roi de Norvège et de Danemark) `cafe94f6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Öljaitü** (1280–1316 ; Ilkhans · Ilkhan (1304-1316)) `715b5577` — image trouvée mais écartée (pas un portrait)
-- [ ] **Philipp de Liechtenstein** (1946–? ; Liechtenstein · Prince) `5b1a76f0` — image trouvée mais écartée (pas un portrait)
+- [ ] **Omar Shah** (?–1316 ; Sultanat de Delhi · Sultan de Delhi (1316)) `4bb7e521` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **On est en direct ?** (1200–1400 ; Roi du monde) `491d0109` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ortrud de Schleswig-Holstein-Sonderbourg-Glücksbourg** (1925–1980 ; Schleswig-Holstein-Glücksbourg · Princesse de Hanovre) `0f6e1faa` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Othon de Savoie** (?–1057 ; Maison de Savoie · Comte de Savoie) `1e1cbf2e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Otton** (1848–1916 ; Wittelsbach · Roi de Bavière (titulaire, incapacité)) `7eacf259` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Otton V le Victorieux** (1439–1471 ; Welf (Brunswick-Lunebourg) · Duc de Brunswick-Lunebourg) `f8fb1fe4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Otton-François d'Autriche** (1865–1906 ; Habsbourg-Lorraine · Archiduc, père de Charles Ier) `3557b1ce` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Oulyana de Tver** (1325–1392 ; Tver · Seconde épouse d'Algirdas, mère de Jogaila) `f0bcfad1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Owen Tudor** (1400–1461 ; Maison Tudor) `00bd720d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pagan Min** (1811–1880 ; Konbaung · Roi de Birmanie (1846-1853)) `24157bbb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pedro Theon** (?–867 ; Comte galicien) `44aa745d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pereïaslava Danilovna** (?–1283 ; Riourikides (Galicie-Volhynie) · Princesse, duchesse de Mazovie) `44e3657b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Petru Aron** (?–1470 ; Mușat · Voïvode de Moldavie (1451-1457)) `b75b56d0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Philipp de Liechtenstein** (1946–? ; Liechtenstein · Prince) `5b1a76f0` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Philippe d'Angleterre** (1394–1430 ; Lancastre · Reine de Danemark, de Norvège et de Suède) `44773957` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Philippe II** (?–-336 ; Argéades · Roi de Macédoine (360/59-336 av. J.-C.)) `0c175805` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pierre de Cantabrie** (680–710) `65dbc2a8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pierre Ier de Bulgarie** (?–970 ; Krum · Tsar de Bulgarie (927-969)) `aafcd9a8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Pierre Ier le Justicier** (1320–1367 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1357-1367)) `a061896a` — image trouvée mais écartée (pas un portrait)
+- [ ] **Pierre II (Théodore-Pierre)** (?–1197 ; Asen · Tsar de Bulgarie (1185-1197)) `e7e77612` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Pierre III** (1717–1786 ; Maison de Bragance · Roi consort du Portugal (1777-1786)) `51d981e8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Presian Ier** (?–852 ; Krum · Khan de Bulgarie (836-852)) `ae40f5c1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Prijezda Ier** (?–1287 ; Kotromanić · Ban de Bosnie (v. 1250-1287)) `5724efa0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Prince Deokheung** (1530–1559 ; Joseon (Yi) · Père de Seonjo) `b045d3b5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Prince héritier Hyomyeong** (1809–1830 ; Joseon (Yi) · Père de Heonjong) `4c6a1522` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Princesse byzantine (1re épouse de Vsevolod Ier)** (?–1067 ; Byzance (Monomaque ?) · Grande-princesse de Kiev) `208e92c2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Princesse Yuan de Lu** (?–-187 ; Han (Liu) · Fille de Gaozu et de l'impératrice Lü) `e6587c65` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée Ier Sôter** (-369–-282 ; Ptolémées · Fondateur de la dynastie lagide, roi d'Égypte (-305 à -283)) `aff5643c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée IV Philopator** (-244–-204 ; Ptolémées · Roi d'Égypte (-221 à -204)) `ec3bbbf4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée V Épiphane** (-210–-180 ; Ptolémées · Roi d'Égypte (-204 à -180)) `38c18d87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée VI Philométor** (-186–-145 ; Ptolémées · Roi d'Égypte (-180 à -145)) `3687ecaf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée VIII Évergète II** (-184–-116 ; Ptolémées · Roi d'Égypte (-170 à -116)) `b6c0669e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée X Alexandre Ier** (-140–-88 ; Ptolémées · Roi d'Égypte (-107 à -88)) `829430a0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée XII Aulète** (-117–-51 ; Ptolémées · Roi d'Égypte (-80 à -51), fils illégitime de Ptolémée IX) `05cb7344` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ptolémée XV Césarion** (-47–-30 ; Ptolémées · Co-roi d'Égypte (-44 à -30), fils de Jules César) `f872691a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qin Er Shi (Huhai)** (-229–-207 ; Qin (Ying) · Second empereur (-210 à -207)) `d6016dac` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qutb al-Din Aibak** (1150–1210 ; Sultanat de Delhi · Sultan de Delhi (1206-1210), dynastie des Mamelouks) `ebf84f47` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Qutb al-Din Muhammad** (?–1149 ; Ghurides · Frère de Sayf al-Din Suri) `e6d2f555` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ramire Sánchez de Monzón** (1070–1130 ; Maison Jiménez (Navarre) · Seigneur de Monzón, petit-fils de García III) `40a576f3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Ramsès Ier** (?–-1290 ; Dynastie XIX · Pharaon, fondateur de la XIXe dynastie (règne : 1292-1290 ou 1295-1294 av. J.-C.)) `0b3840f4` — image trouvée mais écartée (pas un portrait)
+- [ ] **Ranavalona I** (1778–1861 ; Monarchie merina · Reine de Madagascar (1828-1861)) `517edffc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Raphaël Leszczyński** (1650–1703 ; Leszczyński · Grand trésorier de la Couronne) `621766b1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rastko Nemanjić (saint Sava)** (1171–1236 ; Nemanjić · Premier archevêque de Serbie, saint) `def1dd6a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Reine douairière Xuan (Lady Mi)** (?–-265 ; Mi (Chu) · Reine douairière de Qin, régente) `b92d0cb0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Reine Huiwen (de Wei)** (?–-305 ; Wei · Reine de Qin) `f10905fb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rhodri ab Owain Gwynedd** (?–1195 ; Rois de Gwynedd · Roi de Gwynedd (1175-1195)) `a3cc1e79` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rhodri Mawr** (?–877 ; Rois de Gwynedd · Roi de Gwynedd (844-878)) `2cd897ee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richard de Conisburgh** (1385–1415 ; Maison d'York · Comte de Cambridge) `6493182b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richarde de Mecklembourg** (?–1400 ; Mecklembourg · Duchesse de Görlitz) `03bdb010` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richardis Catherine de Mecklembourg** (?–1400 ; Mecklembourg · Princesse) `e1f62479` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richardis de Schwerin** (?–1377 ; Schwerin · Reine de Suède) `a0a743f0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Richeza de Pologne (reine de Hongrie)** (1013–1075 ; Piast · Reine de Hongrie) `fb5bf6d6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rikissa Birgersdotter** (1238–? ; Folkung · Fille de Birger Jarl) `3117824b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rikissa Magnusdotter** (1285–1347 ; Folkung · Fille de Magnus Ladulås) `48692c36` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Robert-Hugues de Bourbon-Parme** (1909–1974 ; Bourbon-Parme · Duc de Parme (titulaire)) `ebf25ee3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roger, duc de Pouille** (1118–1148 ; Hauteville · Fils de Roger II) `1592762d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roi Wen de Zhou (Ji Chang)** (-1152–-1050 ; Zhou (Ji) · Seigneur de l'Ouest, fondateur de la puissance des Zhou) `b3404d93` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Romain III Argyre** (968–1034 ; Macédonienne · Empereur byzantin) `8bd16c09` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roman** (930–997 ; Krum · Tsar de Bulgarie (977-997)) `b79f29e6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Roman Iourievitch Zakharine-Iouriev** (?–1543 ; Romanov · Boyard, ancêtre des Romanov) `5f86a171` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Rupert du Palatinat (1481-1504)** (1481–1504 ; Wittelsbach (Palatinat) · Comte palatin) `c212fba2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `31bbe0c2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ruprecht de Nassau** (1282–1304 ; Maison de Nassau · Comte de Nassau) `0b08be0d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ruzi Ying (Liu Ying)** (5–25 ; Han (Liu) · Prince héritier, régent nominal (6-9), arrière-arrière-petit-fils de Xuan) `ed9f8fe6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sabah Ier ben Jaber** (1700–1762 ; Al Sabah · Premier cheikh du Koweït (1752-1762)) `4f567e32` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sabah II** (1784–1866 ; Al Sabah · Cheikh du Koweït (1859-1866)) `c1574d25` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Said ben Ahmad** (1741–1811 ; Al Said · Imam d'Oman (1783-1786)) `c76a306f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saïd ben Tahnun** (?–1855 ; Al Nahyan · Cheikh d'Abou Dhabi (1845-1855)) `56c2ec65` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saladin** (1137–1193 ; Ayyoubides · Sultan d'Égypte et de Syrie, fondateur des Ayyoubides) `37821184` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salim al-Moubarak** (1864–1921 ; Al Sabah · Cheikh du Koweït (1917-1921)) `de39d3a3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salim ben Sultan** (1790–1821 ; Al Said · Co-dirigeant d'Oman (1804-1806)) `c8ae0369` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salim ben Thuwaini** (1839–1876 ; Al Said · Sultan d'Oman (1866-1868)) `71004b5a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salman ben Hamad** (1894–1961 ; Al Khalifa · Hakim de Bahreïn (1942-1961)) `bff5b905` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Salomée de Berg** (1099–1144 ; Berg · Duchesse de Pologne) `c7d0fde3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sanche II le Capelo** (1207–1248 ; Maison de Bourgogne (Portugal) · Roi du Portugal (1223-1247), déposé) `2ac4e6bb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sancie d'Aibar** (995–1070) `caed6cfd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sancie de Majorque** (1281–1345 ; Anjou-Naples · Reine de Naples, épouse de Robert) `b93636e0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saoud ibn Abdulaziz (Saoud le Grand)** (1748–1814 ; Al Saoud · Imam du premier État saoudien (1803-1814)) `f702b852` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Saqr ben Zayed** (?–1928 ; Al Nahyan · Cheikh d'Abou Dhabi (1926-1928)) `fdfb024f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sayf al-Din Ghazi II** (?–1181 ; Zengides · Émir de Mossoul (1170-1180)) `929ffe28` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Sejong le Grand (Yi Do)** (1397–1450 ; Joseon (Yi) · Roi (1418-1450), inventeur du hangeul) `a2363b5a` — image trouvée mais écartée (pas un portrait)
-- [ ] **Shah Jahan** (1592–1666 ; Empire moghol · Empereur moghol (1628-1658), bâtisseur du Taj Mahal) `961c8ff8` — image trouvée mais écartée (pas un portrait)
+- [ ] **Seongjong (Goryeo)** (961–997 ; Goryeo (Wang) · Roi (981-997)) `c905c044` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Seongjong (Yi Hyeol)** (1457–1494 ; Joseon (Yi) · Roi (1469-1494)) `8f10ab82` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Seonjong (Goryeo)** (1049–1094 ; Goryeo (Wang) · Roi (1083-1094)) `cf19ef77` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Shah Jahan** (1592–1666 ; Empire moghol · Empereur moghol (1628-1658), bâtisseur du Taj Mahal) `961c8ff8` — image trouvée mais écartée (pas un portrait ou identité non sûre)
 - [ ] **Sidonie de Poděbrady** (1449–1510 ; Poděbrady · Duchesse de Saxe) `b5ddfd0d` — image trouvée mais écartée (pas un portrait)
 - [ ] **Sigurd II Munn** (1133–1155 ; Norvège · Roi de Norvège) `9517bc67` — image trouvée mais écartée (pas un portrait)
+- [ ] **Sikandar Ier** (?–1394 ; Sultanat de Delhi · Sultan de Delhi (1394)) `f49f797e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sikandar II (Sikandar Lodi)** (1458–1517 ; Sultanat de Delhi · Sultan de Delhi (1489-1517)) `018d89c0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Chong (prince de Donghai)** (311–341 ; Sima (Jin) · Fils de Yuan) `1fd16fbf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Jian (prince Xian de Qin)** (262–291 ; Sima (Jin) · Fils de Wu) `255ffa8a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Jin (prince de Langya)** (?–290 ; Sima (Jin) · Prince de Langya, père de Yuan) `9f6571f7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Pou (prince de Langya)** (300–317 ; Sima (Jin) · Fils de Yuan) `fbb63514` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Xi (prince de Wuling)** (316–381 ; Sima (Jin) · Fils de Yuan) `79a14411` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sima Yan (prince Xiao de Wu)** (281–311 ; Sima (Jin) · Fils de Wu, père de Min) `3c5235e2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Siméon Ier le Grand** (864–927 ; Krum · Knèze puis premier tsar de Bulgarie (893-927)) `9c7ad2d4` — image trouvée mais écartée (pas un portrait)
+- [ ] **Simon Maccabée** (-184–-135 ; Hasmonéens et Hérodiens · Grand prêtre et ethnarque (-142 à -135)) `f796998a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sinjong (Goryeo)** (1144–1204 ; Goryeo (Wang) · Roi (1197-1204)) `b5e99dc0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sobhuza II** (1899–1982 ; Rois d'Eswatini · Roi d'Eswatini (1921-1982)) `e3ef42f6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Solomon kaDinuzulu (Phumuzuzulu)** (1891–1933 ; Rois zoulous · Roi des Zoulous (1913-1933)) `3039f221` — image trouvée mais écartée (pas un portrait)
+- [ ] **Sophie de Brandebourg-Stendal** (?–1356 ; Ascanie (Brandebourg) · Duchesse de Brunswick-Lunebourg) `70d53858` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie de Halchany** (1405–1461 ; Halchany (Lituanie) · Reine de Pologne) `c7aacf47` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie-Charlotte de Brandebourg-Bayreuth** (?–1747 ; Hohenzollern (Brandebourg-Bayreuth) · Duchesse de Saxe-Weimar-Eisenach) `1e3cec19` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sophie-Hedwige de Saxe-Mersebourg** (1660–1686 ; Wettin (branche albertine de Saxe-Mersebourg) · Duchesse de Saxe-Saalfeld) `8234afbb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Stanislas Poniatowski** (1676–1762 ; Poniatowski · Castellan de Cracovie) `3379d8fd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Stefan Uroš III Dečanski** (1285–1331 ; Nemanjić · Roi de Serbie (1322-1331)) `a5c822ee` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Stenkil** (?–1066 ; Suède · Roi de Suède) `91f842db` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Suavegothe de Burgondie** (490–550 ; Mérovingiens · Reine des Francs) `b3b74473` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sukjong (Goryeo)** (1054–1105 ; Goryeo (Wang) · Roi (1095-1105)) `0a2df13c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sulayman ibn Abd al-Malik** (675–717 ; Omeyyades · Calife omeyyade (715-717)) `e3229409` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sultan ben Ahmad** (1755–1804 ; Al Said · Sultan d'Oman (1792-1804)) `65628024` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sultan ben Zayed** (?–1926 ; Al Nahyan · Cheikh d'Abou Dhabi (1922-1926)) `a8cb693d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Ba (prince de Lu)** (?–250 ; Sun (Wu) · Fils de Sun Quan) `3239e595` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Deng (prince héritier Xuan)** (209–241 ; Sun (Wu) · Prince héritier du Wu) `f1fad412` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Fen (prince de Qi)** (?–270 ; Sun (Wu) · Fils de Sun Quan) `9f3532d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun He (prince héritier, puis prince de Nanyang)** (224–253 ; Sun (Wu) · Prince héritier du Wu, père de Sun Hao) `af602252` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Wan (prince héritier)** (?–266 ; Sun (Wu) · Fils aîné de Sun Xiu) `be852441` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sun Xiu (Wu Jingdi)** (235–264 ; Sun (Wu) · Troisième empereur du Wu (258 à 264)) `914a6348` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sunjong (Goryeo)** (1047–1083 ; Goryeo (Wang) · Roi (1083)) `c9a65d8d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Susan Cullen-Ward** (?–2004 ; Cullen-Ward (Australie) · Épouse de Leka Ier) `20ed403d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Svarn Danilovitch** (?–1269 ; Riourikides (Galicie-Volhynie) · Prince de Chełm, grand-prince de Lituanie (1264-1267)) `611a870a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sven Knutsson** (1016–1035 ; Maison de Jelling · Roi de Norvège et Prince du Danemark) `b587bb6e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Sverre Sigurdsson** (1151–1202 ; Norvège · Roi de Norvège) `2818c634` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Sybille de Bâgé** (?–1294 ; Bâgé · Comtesse de Savoie) `50455cff` — image trouvée mais écartée (pas un portrait)
-- [ ] **Tharrawaddy** (1787–1846 ; Konbaung · Roi de Birmanie (1837-1846)) `c81fd4be` — image trouvée mais écartée (pas un portrait)
+- [ ] **Taejo (Wang Geon)** (877–943 ; Goryeo (Wang) · Fondateur de Goryeo (918-943)) `61cc1040` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tahnoun ben Zayed** (1857–1912 ; Al Nahyan · Cheikh d'Abou Dhabi (1909-1912)) `ef3660c4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tahnun ben Shakhbut** (?–1833 ; Al Nahyan · Cheikh d'Abou Dhabi (1818-1833)) `cf0958fb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Taimur ben Fayçal** (1886–1965 ; Al Said · Sultan d'Oman (1913-1932)) `68bf9709` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tamar de Géorgie** (1160–1213 ; Bagrationi · Reine de Géorgie (1184-1213), âge d'or) `a6588c4b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tang Aidi (Li Zhu)** (892–908 ; Tang (Li) · Dernier empereur Tang (904-907)) `6ab444f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tang Gaozong (Li Zhi)** (628–683 ; Tang (Li) · Empereur (649-683)) `6fa0c66b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tang Shunzong (Li Song)** (761–806 ; Tang (Li) · Empereur (805)) `9c531355` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tariq ben Taimur** (1921–1980 ; Al Said · Premier ministre d'Oman, père du sultan Haïtham) `f893ae13` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tāufaʻāhau Tupou IV** (1918–2006 ; Maison Tupou · Roi de Tonga (1965-2006)) `a38e2c9d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **tesq** (1200–3000 ; Roi de France) `b3714680` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tewfik Pacha** (1852–1892 ; Dynastie de Méhémet-Ali · Khédive d'Égypte (1879-1892)) `46ff9fe1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tharrawaddy** (1787–1846 ; Konbaung · Roi de Birmanie (1837-1846)) `c81fd4be` — image trouvée mais écartée (pas un portrait ou identité non sûre)
+- [ ] **Théodora Comnène** (1134–1184 ; Comnène (Byzance) · Duchesse d'Autriche) `3e4593e0` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Thérèse d'Entença** (1300–1327 ; Comtesse d'Urgell) `4d7e8b7d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Thérèse Lourenço** (1330–? ; Maison de Bourgogne (Portugal) · Mère de Jean Ier d'Aviz) `15907b86` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Thieu Tri** (1807–1847 ; Dynastie des Nguyen · Empereur du Viêt Nam (1841-1847)) `2602e809` — image trouvée mais écartée (pas un portrait)
+- [ ] **Thoutmôsis II** (?–-1479 ; Dynastie XVIII · Pharaon (règne : 1493-1479 av. J.-C.)) `6fcfb05d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Thoutmôsis IV** (?–-1391 ; Dynastie XVIII · Pharaon) `0c954b62` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Titus Flavius Sabinus II** (?–69 ; Flaviens · Exécuté le 19 décembre 69) `b57ad69f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Toirdelbach Ua Briain** (1009–1086 ; Dál gCais · Roi de Munster, grand roi avec opposition) `26c0d1f7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tora Torbergsdatter** (1025–? ; Torberg · Reine de Norvège) `f2088c12` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Toussoun Pacha** (1794–1816 ; Dynastie de Méhémet-Ali · Fils de Méhémet-Ali, père d'Abbas Ier) `4eb2d6bf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Toutânkhamon** (-1342–-1323 ; Dynastie XVIII · Pharaon) `9b4dc3f6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Touya** (?–-1257 ; Dynastie XIX · Grande épouse royale de Séthi Ier, mère de Ramsès II) `9d8353ab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Toyotomi Hideyoshi** (1537–1598 ; Oda et Toyotomi · Régent (kanpaku), unificateur du Japon) `5b8a9dd4` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Tu Duc** (1829–1883 ; Dynastie des Nguyen · Empereur du Viêt Nam (1847-1883)) `ea6c09ca` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Túpac Huallpa** (?–1533 ; Sapa Inca · Sapa Inca (1533)) `183a7ccd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Turki ben Said** (1832–1888 ; Al Said · Sultan d'Oman (1871-1888)) `4401f34e` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Turki ibn Abdallah** (1755–1834 ; Al Saoud · Fondateur du second État saoudien (1824-1834)) `72b05d89` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **U (Goryeo)** (1365–1389 ; Goryeo (Wang) · Roi (1374-1388), détrôné) `9d981fb7` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uda** (866–931 ; Famille impériale du Japon · Empereur du Japon (n° 59)) `e556b2c8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uijong (Goryeo)** (1127–1173 ; Goryeo (Wang) · Roi (1146-1170), détrôné) `18dbd929` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ursule de Saxe-Lauenbourg** (1545–1620 ; Saxe-Lauenbourg · Duchesse de Brunswick-Dannenberg) `f6412c5d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Uthman ben Ali** (1763–1814 ; Husseinites · Bey de Tunis (sept.-déc. 1814)) `f56cd046` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Valentinien III** (?–455 ; Théodosiens · Empereur romain d'Occident (425-455)) `9209a634` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Vassili de Kostroma** (1241–1276 ; Riourikides · Grand-prince de Vladimir (1272-1276)) `0836af5d` — image trouvée mais écartée (pas un portrait)
+- [ ] **Vassili le Louche** (1421–1448 ; Riourikides · Grand-prince de Moscou (1434)) `363a7d67` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Viatcheslav Ier** (1083–1154 ; Riourikides · Grand-prince de Kiev (1139, 1150)) `5687b5b8` — image trouvée mais écartée (pas un portrait)
+- [ ] **Victoire della Rovere** (1622–1694 ; Della Rovere · Grande-duchesse de Toscane) `34cf979b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Victorin de Poděbrady** (1443–1500 ; Poděbrady · Duc de Münsterberg) `e50cd7ef` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vlad IV le Moine** (?–1496 ; Basarab · Voïvode de Valachie (1481-1495)) `d0088211` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vladislas II Jagellon** (1456–1516 ; Jagellon · Roi de Bohême (1471-1516) et de Hongrie (1490-1516)) `6f8d901c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Vsevolod III « Gros-Nid »** (1154–1212 ; Riourikides · Grand-prince de Vladimir (1176-1212)) `a4776680` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `f27dc05d` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Walram II de Nassau** (1220–1276 ; Maison de Nassau · Comte de Nassau) `09184115` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Walter Stuart** (1296–1327 ; Maison Stuart · Grand steward d'Écosse) `866505e5` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Fahui (impératrice Xiaowuding)** (360–380 ; Wang (Taiyuan) · Impératrice de Chine) `47a8a222` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Jianji (impératrice Jianwenshun)** (?–348 ; Wang (Taiyuan) · Épouse de Jianwen) `cf343971` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Muzhi (impératrice Aijing)** (?–365 ; Wang (Taiyuan) · Impératrice de Chine) `41a86a85` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Shen'ai (impératrice Anxi)** (384–412 ; Wang (Langya) · Impératrice de Chine) `1ab6dfd6` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Yu** (?–3 ; Xin (Wang) · Fils de Wang Mang) `bf0d8573` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wang Yuanji (impératrice Wenming)** (217–268 ; Wang (Donghai) · Épouse de Sima Zhao, mère de Sima Yan) `088fd902` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wenceslas** (1361–1419 ; Maison de Luxembourg · Roi des Romains (déposé en 1400)) `cb85f437` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wonjong (Goryeo)** (1219–1274 ; Goryeo (Wang) · Roi (1259-1274), paix avec les Mongols) `b9422680` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wu de Jin (Sima Yan)** (236–290 ; Sima (Jin) · Empereur de Chine (265 à 290), fondateur des Jin occidentaux) `94b80d78` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Wu de Qin (prince Dang)** (-329–-307 ; Qin (Ying) · Roi de Qin (-310 à -307)) `4e486737` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xavier, duc d'Aquitaine** (1753–1754 ; Bourbon · Fils du Dauphin) `9204233b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xénia Chestova (Marfa)** (1560–1631 ; Chestov (boyards) · Mère de Michel Ier) `f3f378a8` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Xerxès Ier** (-518–-465 ; Achéménides · Roi des rois (-486 à -465), guerres médiques) `30326bb6` — image trouvée mais écartée (pas un portrait)
+- [ ] **Xhemal Pacha Zogolli** (?–1911 ; Zogu · Père de Zog Ier) `f72c159a` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xiahou Hui (impératrice Jinghuai)** (211–234 ; Xiahou · Première épouse de Sima Shi) `ceeacadd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xiaowen de Qin (Lord Anguo)** (-302–-250 ; Qin (Ying) · Roi de Qin (-250, trois jours)) `c502f99f` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xiaowu de Jin (Sima Yao)** (362–396 ; Sima (Jin) · Empereur de Chine (372 à 396)) `e8ec80d1` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Xie Jiu (Shuyuan)** (?–300 ; Xie · Concubine de Wu puis de Hui, mère du prince héritier) `4d01e923` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yahya ibn Asad** (?–855 ; Samanides · Gouverneur samanide de Chach (819-855)) `b136c62b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yang Huiyu (impératrice Jingxian)** (214–278 ; Yang · Épouse de Sima Shi) `50145c6b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yejong (Goryeo)** (1079–1122 ; Goryeo (Wang) · Roi (1105-1122)) `4e6fa8bc` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Yejong (Yi Hwang)** (1450–1469 ; Joseon (Yi) · Roi (1468-1469)) `cc4ed8e3` — image trouvée mais écartée (pas un portrait)
+- [ ] **Yolande de Courtenay** (1200–1233 ; Courtenay · Reine de Hongrie) `5f7f6f8b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yolande de Hongrie (duchesse de Grande-Pologne)** (1235–1298 ; Árpád · Duchesse de Grande-Pologne) `d0faa107` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yu Daolian (impératrice Xiao)** (?–366 ; Yu · Impératrice de Chine) `d19bfc6c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yu Wenjun (impératrice Mingmu)** (297–328 ; Yu · Impératrice de Chine) `074df2cd` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Yusuf Chéhab** (1748–1790 ; Chéhab · Émir du Mont-Liban (1770-1789)) `5eb64cdb` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zaria de Orange-Nassau** (2006–? ; Orange-Nassau · Comtesse) `3a93e8cf` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zayed ben Khalifa (Zayed le Grand)** (1835–1909 ; Al Nahyan · Cheikh d'Abou Dhabi (1855-1909)) `f1013b87` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zbigniew** (1073–1113 ; Piast · Duc de Pologne (1102-1107)) `6172e4c3` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zbyslava de Kiev** (1087–1114 ; Riourikides · Duchesse de Pologne) `9a080e69` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zdeslav** (?–879 ; Trpimirović · Duc de Croatie (864 ; 878-879)) `b6272226` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zera Yacob Amha Selassie** (1953–? ; Dynastie salomonide · Prétendant au trône d'Éthiopie) `7684d791` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zhaoxiang de Qin (prince Ji)** (-325–-251 ; Qin (Ying) · Roi de Qin (-306 à -251)) `12c5338c` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zheng Achun (impératrice douairière Jianwenxuan)** (?–326 ; Zheng · Concubine de Yuan, mère de Jianwen) `fe2aea62` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zhenjin** (1243–1286 ; Gengiskhanides · Prince héritier, fils de Kubilaï) `b0bae3f2` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zhuangxiang de Qin (Zichu)** (-281–-247 ; Qin (Ying) · Roi de Qin (-250 à -247)) `1d792b8b` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Ziying** (?–-206 ; Qin (Ying) · Dernier souverain de Qin (-207), tué par Xiang Yu) `5b44e1ea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zoltán** (880–947 ; Árpád · Grand-prince des Hongrois) `734cb1d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+- [ ] **Zubayda bint Jafar** (765–831 ; Abbassides · Épouse de Haroun al-Rachid, mère d'al-Amin) `db9e0dab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)

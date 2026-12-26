@@ -68,7 +68,7 @@ Tout est sourcé dans `docs/sources/arbres-photos.md`. Cadrage : `#cadre=…` à
 | Catégorie | Fiches |
 |---|---|
 | A. Photos posées par Claude — à vérifier | {nA} (dont {done} vérifiées) |
-| B1. Sans photo, sans aucune année (recherche stricte à faire) | {len(B1)} |
+| B1. Sans photo, sans aucune année (cherchée par nom, aucune correspondance sûre ; à reprendre à la main ou avec d'autres sources) | {len(B1)} |
 | B2. Sans photo, pas encore cherchée en profondeur | {len(B2)} |
 | B3. Sans photo, cherchée sans résultat libre | {len(B3)} |
 | C. Photo déjà là avant mon travail (non revue ici) | {C} |
