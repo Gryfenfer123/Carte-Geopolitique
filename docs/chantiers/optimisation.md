@@ -83,3 +83,23 @@ Sauvegarde avant : branche `sauvegarde-avant-prechargement`.
 - **Non fait** : les images lourdes déjà en ligne ne sont pas modifiées. Recadrer puis valider
   les remet à 960 px (Politique, Cinéma, Géographie ; France : Valois, Dynastie, Chronologie).
 - Retour en arrière : branche `sauvegarde-avant-images`.
+
+## 2026-12-26 — Deuxième passe complète (méthode : `docs/OPTIMISATION.md`)
+
+Banc d'essai ajouté (`scripts/mesure/`), sur les vraies données. Sauvegardes : branches
+`sauvegarde-avant-reoptimisation-2` et `-3`.
+
+| Geste (ordinateur rapide) | Avant | Après |
+| --- | --- | --- |
+| Ouvrir l'arbre Wittelsbach | 1 590 ms | 206 ms |
+| Première recherche, plus long blocage | 198 ms | 101 ms |
+| Choisir un pays : demandes à la base | ~40 | 0 |
+
+- Mémoire : les tris par identifiant ou code pays sont servis sans la base (ordre vérifié identique
+  sur les vraies données) ; les longues listes paginées ne sont triées qu'une fois.
+- Arbres : on ne redessine plus tout l'arbre à chaque étiquette « autre arbre » reçue ; tracé des
+  traits 5 fois plus rapide (4 135 tracés comparés, identiques).
+- **Reste le plus lent** (petit ordinateur simulé) : zoom de la carte (blocages jusqu'à 0,8 s,
+  dessin des frontières par la bibliothèque de carte). Le corriger demanderait de simplifier le
+  tracé ou de changer de mode de dessin : effet visible, à décider avec Martin.
+- Non fait : `public/data/countries.geojson` (inutilisé) toujours en attente de l'accord de Martin.

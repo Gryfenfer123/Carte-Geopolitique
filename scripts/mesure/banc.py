@@ -14,7 +14,6 @@ from playwright.sync_api import sync_playwright
 ap = argparse.ArgumentParser()
 ap.add_argument("donnees")
 ap.add_argument("--lent", type=float, default=1, help="ralentit le processeur (4 = petit ordinateur)")
-ap.add_argument("--latence", type=int, default=60, help="délai simulé de la base, en ms")
 ap.add_argument("--profil", help="affiche les fonctions les plus coûteuses de ce scénario")
 ap.add_argument("--url", default="http://localhost:4173/Carte-Geopolitique/")
 args = ap.parse_args()
@@ -82,7 +81,6 @@ def reseau(route):
     if route.request.method == "OPTIONS":
         return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
     if "/rest/v1/" in url:
-        if args.latence: route.request.frame.page.wait_for_timeout(0)
         return base_de_donnees(route)
     if "/storage/" in url or "arcgisonline" in url or "wikimedia" in url:
         return route.fulfill(status=200, content_type="image/png", body=PIXEL, headers={"access-control-allow-origin": "*"})
@@ -138,8 +136,6 @@ def scenarios(pg):
     yield "Histoire (2)", "return __b('Histoire')"
     yield "Chronologie", "return __b('Chronologie')"
     yield "frise", "const e=document.querySelector('.frise-open-btn'); if(e)e.click(); return !!e"
-    yield "défiler la frise", "const e=[...document.querySelectorAll('[id*=frise] *, #timeline-view *')].find(x=>x.scrollWidth>x.clientWidth+50&&/(auto|scroll)/.test(getComputedStyle(x).overflowX)); if(!e)return false; for(let i=0;i<30;i++){e.scrollLeft+=60; await new Promise(r=>requestAnimationFrame(r))}"
-
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
