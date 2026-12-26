@@ -5,6 +5,8 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v3` (infos clés, dirigeants). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Langues non officielles retirées** (migration `design_v4`, 24 pays) : on ne garde une langue non officielle que si elle est extrêmement présente.
+  Prochaine étape : réexaminer les langues déjà écrites par `design_v1` avec cette règle.
 - 2026-12-26 — **Dates corrigées, infos clés complétées, dirigeants de 138 pays** (migrations `design_v2` et `design_v3`, sourcées) : 197 pays sur 198 ont monnaie, fête et langues ; les dirigeants sont rangés du plus important au moins important. Non vérifié : tout ce qui a changé après le 21/12/2026.
   Prochaine étape : Martin relit les règles de choix (fêtes, langues) dans `docs/sources/design.md`.
 - 2026-12-26 — **Infos clés de 141 pays écrites en base** (migration `design_v1`, sourcée) : monnaie 140, fête nationale 127, langues 91. Quand les sources ne concordent pas, la ligne reste vide (liste dans `docs/sources/design.md`). Saisies de Martin intactes.
