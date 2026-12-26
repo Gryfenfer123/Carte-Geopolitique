@@ -1,6 +1,61 @@
 {
  "avertissement": "Regroupement de couleurs (convention enseignée) : ce n'est pas une affirmation de filiation juridique. Fichier généré par scripts/historique/familles/exporter_sources_publiques.py.",
  "familles": {
+  "f:afghanistan": {
+   "exclus": [
+    {
+     "nom": "Hotaki Dynasty",
+     "raison": "dynastie de 1709 à 1737 dans Cliopatria : les sources lues font naître l'État afghan en 1747 avec Ahmad Shah Durrani et ne la rattachent pas à la suite ; couleur propre."
+    }
+   ],
+   "nom": "Afghanistan",
+   "note": "Regroupement par convention : les sources lues font naître l'État afghan en 1747 avec Ahmad Shah Durrani et le suivent sans rupture jusqu'à aujourd'hui (empire durrani, émirat des Barakzaï, royaume, république de 1973, régimes après 1978). Les Barakzaï sont des Pachtounes durrani : c'est un changement de dynastie, pas d'État. « Durrani Dynasty » (1840–1845 dans Cliopatria) couvre le même territoire (environ 665 000 km²) que l'émirat avant et après : il comble la lacune de celui-ci ; la source lue date la dynastie durrani de 1747 à 1842 et cite Shah Shuja, petit-fils d'Ahmad Shah, qui reprend le trône en 1838 avant d'être assassiné en 1842. Les dates de Cliopatria diffèrent des sources (empire durrani jusqu'en 1825 contre 1818) et le passage de l'émirat au royaume (1926 dans Cliopatria) n'est daté par aucune des sources lues : écarts de données, non corrigés ici.",
+   "principaux": [
+    "Durrani Empire",
+    "Durrani Dynasty",
+    "Emirate of Afghanistan",
+    "Kingdom of Afghanistan",
+    "Republic of Afghanistan",
+    "Afghanistan"
+   ],
+   "sources": [
+    {
+     "constat": "L'émergence de l'Afghanistan en 1747 comme entité politique distincte est attribuée à Ahmad Shah Durrani ; Mohammad Nadir règne de 1929 à 1933, puis son fils Mohammad Zahir de 1933 à 1973 ; Daoud renverse la monarchie en juillet 1973 et préside la République d'Afghanistan jusqu'en 1978 ; coup d'État communiste d'avril 1978.",
+     "titre": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Afghanistan: Overview » (M. Nazif Shahrani, mis à jour par Eric Hooglund)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/afghanistan-overview",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Dost Mohammad prend le contrôle de Kaboul en 1826, est chassé en 1838 pendant la première guerre anglo-afghane et revient en 1842 ; les Barakzaï sont des Pachtounes durrani, dont l'avènement marque un éloignement du mode de gouvernement impérial ; la lignée mohammadzaï garde le pouvoir jusqu'en 1973 ; le renversement de Daoud en avril 1978 met fin au règne barakzaï.",
+     "titre": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Barakzai Dynasty » (Ashraf Ghani, mis à jour par Eric Hooglund)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/barakzai-dynasty",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "La dynastie durrani (1747–1842) est fondée à Kandahar en 1747, quand des anciens pachtounes élisent Ahmad Durrani ; sa maison règne sur l'empire qu'il a créé jusqu'à son effondrement en 1818 ; une branche garde Hérat et le nord-ouest jusqu'en 1842 ; un petit-fils d'Ahmad Shah (Shah Shuja) reprend le trône en 1838 et est assassiné en 1842 lors d'un soulèvement contre les forces britanniques.",
+     "titre": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Durrani Dynasty » (Ashraf Ghani)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/durrani-dynasty",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "La thèse fait remonter la formation de l'État afghan à l'empire durrani établi en 1747 ; elle nomme « Durrani Empire (1747-1929) » la période qui précède la dynastie musahiban (1929–1978) ; elle cite Dost Mohammad Khan (1826-1863) et le président Daoud (1973-1978).",
+     "titre": "University of Delaware — thèse de doctorat de Wania Yad (2025), « State-Building and State-Formation in Afghanistan: What Went Wrong? »",
+     "type": "universitaire",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/b2dbe201-2b72-4db3-a0c5-ba9e59a63c0b/content",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Ahmad Shah Durrani fonde l'Afghanistan en 1747 ; l'indépendance est acquise en 1919 ; coup d'État de 1973, puis contre-coup communiste de 1978.",
+     "titre": "Ohio State University (eHistory) — « Afghanistan » (page sans auteur ni date indiqués)",
+     "type": "universitaire",
+     "url": "https://ehistory.osu.edu/regions/afghanistan",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
   "f:allemagne": {
    "exclus": [
     {
@@ -66,6 +121,52 @@
      "titre": "EBSCO Research Starters — Weimar Republic",
      "type": "ouvrage de référence",
      "url": "https://www.ebsco.com/research-starters/politics-and-government/weimar-republic/",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
+  "f:arabie-saoudite": {
+   "exclus": [
+    {
+     "nom": "Kingdom of Hejaz",
+     "raison": "royaume distinct (1916–1925 dans Cliopatria) que les sources lues décrivent comme réuni au Nejd par Abdelaziz (en 1924 selon l'une d'elles) : couleur propre."
+    }
+   ],
+   "nom": "Arabie saoudite",
+   "note": "Les sources lues distinguent trois États saoudiens successifs : le premier (1744 ou 1745 – 1818), le deuxième (1822 ou 1824 – 1891) et le troisième, à partir de 1902, qui prend le nom de « Royaume d'Arabie saoudite » en 1932. Cliopatria donne Diriyah 1744–1817, Nejd 1824–1925, Hedjaz et Nejd 1926–1935, Arabie saoudite 1936–2024 : écarts de dates (nom officiel en 1932 selon les sources lues, 1936 dans Cliopatria), non corrigés ici. Dans Cliopatria, l'« Emirate of Nejd » n'occupe que 53 km² de 1895 à 1904, ce qui recoupe en gros l'interruption de 1891 à 1902 décrite par les sources lues.",
+   "principaux": [
+    "Emirate of Diriyah",
+    "Emirate of Nejd",
+    "Kingdom of Hejaz and Nejd",
+    "Kingdom of Saudi Arabia"
+   ],
+   "sources": [
+    {
+     "constat": "Deux royaumes saoudiens, de 1744 à 1818 puis de 1824 à 1891, ont précédé le royaume actuel, fondé par Abdelaziz au début du XXe siècle.",
+     "titre": "Encyclopedia of Islam and the Muslim World (via Encyclopedia.com) — « Saudi Dynasty » (F. Gregory Gause III)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/saudi-dynasty",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Trois périodes de l'État saoudien : le premier (1745–1818), le deuxième (1822–1891) et le troisième (de 1902 à nos jours, établi par Abdelaziz) ; le Nejd est un royaume de 1902 à 1932 ; Ibn Saoud est roi du Hedjaz et sultan du Nejd ; le pays est nommé « Royaume d'Arabie saoudite » en 1932.",
+     "titre": "University of East Anglia — thèse de doctorat de Mohammed M. Almutairi (2019), « British–Saudi Relations 1902-1932 »",
+     "type": "universitaire",
+     "url": "https://ueaeprints.uea.ac.uk/id/eprint/94658/1/Thesis%20pdf.pdf",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "La prise de Diriyah par les Ottomans met fin au premier État en 1818 ; la famille est de retour en 1824 ; Abdelaziz unit le Hedjaz au Nejd en 1924 et devient roi du Nejd et du Hedjaz ; le pays est nommé « Royaume d'Arabie saoudite » le 23 septembre 1932.",
+     "titre": "University of Glasgow (School of Law) — thèse de doctorat d'Aldweish (2011)",
+     "type": "universitaire",
+     "url": "https://theses.gla.ac.uk/3156/1/2011Aldweishphd.pdf",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Le royaume est fondé en 1932 par Ibn Saoud, à partir de quatre régions (Hedjaz, Nejd, Al-Ahsa et 'Asir).",
+     "titre": "Lumen Learning (SUNY World History) — « The Monarchies of the Middle East »",
+     "type": "universitaire",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/the-monarchies-of-the-middle-east/",
      "verifie": "2026-12-26"
     }
    ]
@@ -689,6 +790,54 @@
     }
    ]
   },
+  "f:ethiopie": {
+   "exclus": [],
+   "nom": "Éthiopie",
+   "note": "Regroupement par convention : les sources lues présentent Aksoum, les Zagwés, la dynastie salomonide et l'Éthiopie moderne comme une même histoire nationale (la dynastie salomonide se dit descendante des rois d'Aksoum ; l'architecture zagwé prolonge les traditions aksoumites). Les dates divergent : Cliopatria fait durer les Zagwés de 947 à 1269 ; les sources lues les placent vers 900–1270 ou font naître la dynastie en 1137. Cliopatria n'a aucune entité éthiopienne pour 1936–1941, période de la conquête italienne (1935-1936) et du retour de l'empereur (1941) selon la source lue. Écarts de données, non corrigés ici.",
+   "principaux": [
+    "Kingdom of Axum",
+    "Zagwe dynasty",
+    "Ethiopian Empire",
+    "Ethiopia"
+   ],
+   "sources": [
+    {
+     "constat": "Vers 1270, Yekuno Amlak renverse le dernier roi zagwé ; la dynastie salomonide règne ensuite, avec peu d'interruptions, jusqu'à la déposition d'Hailé Sélassié en 1974 ; elle se dit descendante de la maison aksoumite que les Zagwés avaient remplacée ; l'architecture zagwé prolonge les traditions aksoumites.",
+     "titre": "Lumen Learning (SUNY World History) — « Ethiopia and Eritrea »",
+     "type": "universitaire",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/ethiopia-and-eritrea/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Les Zagwés succèdent à « l'empire médiéval d'Aksoum » et règnent vers 900–1270 ; la dynastie salomonide gouverne ensuite jusqu'en 1974.",
+     "titre": "Lumen Learning (SUNY, Boundless World History) — « East African Empires »",
+     "type": "universitaire",
+     "url": "https://courses.lumenlearning.com/suny-fmcc-boundless-worldhistory/chapter/east-african-empires/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Yekuno Amlak renverse les Zagwés en 1270 et devient empereur ; la dynastie dure jusqu'au renversement d'Hailé Sélassié en 1974 ; elle est présentée comme le rétablissement de la lignée aksoumite.",
+     "titre": "EBSCO Research Starters — « Solomonid Dynasty » (Shumet Sishagne, 2022)",
+     "type": "ouvrage de référence",
+     "url": "https://www.ebsco.com/research-starters/history/solomonid-dynasty/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "L'histoire est racontée comme une seule suite : empire d'Aksoum (établi vers le début de l'ère chrétienne), dynastie zagwé fondée en 1137 par Tékla Haïmanot, retour de la dynastie salomonide en 1270 avec Yekuno Amlak ; l'Italie conquiert le pays en 1935-1936 et l'empereur revient en 1941 ; l'armée dépose l'empereur en 1974 (monarchie abolie en mars 1975) et le Derg gouverne ; Mengistu démissionne le 21 mai 1991 ; une Assemblée constituante élue en juin 1994 rédige une nouvelle constitution ; élections fédérales en 1995.",
+     "titre": "Encyclopedia.com (Gale) — « Ethiopia » (page mise à jour en 2018)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/places/africa/ethiopia-political-geography/ethiopia",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "L'auteur décrit un pouvoir d'État monarchique jusqu'en 1974 (avec la restauration de 1941), puis le Derg après 1974, la prise du pouvoir du FDRPE (EPRDF) en mai 1991 et la Constitution de 1995.",
+     "titre": "Harvard Law School, Human Rights Program — Getachew Assefa Woldemariam, « The Continuing Quest for Inclusive Democratic Governance in Ethiopia » (pp. 355-384 d'actes d'une rencontre de chercheurs ; année non indiquée sur la page)",
+     "type": "universitaire",
+     "url": "https://hrp.law.harvard.edu/wp-content/uploads/2023/02/pp.-355-384.pdf",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
   "f:france": {
    "exclus": [],
    "nom": "France (des Francs à la Ve République)",
@@ -810,6 +959,58 @@
      "titre": "EBSCO Research Starters — Charles de Gaulle",
      "type": "ouvrage de référence",
      "url": "https://www.ebsco.com/research-starters/history/charles-de-gaulle/",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
+  "f:gokturks": {
+   "exclus": [
+    {
+     "nom": "Turks",
+     "raison": "entité de 666–704 et 750–756 dans Cliopatria, en Asie centrale (environ 0,7 à 1 million de km², entre 62° et 90° E) : aucune source lue ne la rattache aux khaganats turcs ; couleur propre."
+    }
+   ],
+   "nom": "Khaganats turcs",
+   "note": "Regroupement par convention : les sources lues décrivent un premier empire des Turcs (appelé « Türk », « Tuque » ou « Tu-Kiu » selon la page, « Göktürk » dans une seule), fondé au VIe siècle, qui se scinde en une partie orientale (Mongolie) et une partie occidentale ; l'orientale est vaincue en 630, puis un second empire turc renaît en 682 et chute vers 743-744 face aux Ouïghours. Cliopatria n'a pas d'entité au nom de ce second empire. Les dates divergent entre les sources (fondation en 546 ou 552, scission à la mort de Bumin ou plus tard) et avec Cliopatria (551–586, puis 587–632 pour l'Est et 587–660 pour l'Ouest) : écarts de données, non corrigés ici.",
+   "principaux": [
+    "Göktürk Khaganate",
+    "Eastern Göktürks",
+    "Western Göktürks"
+   ],
+   "sources": [
+    {
+     "constat": "Une révolte de Bumin renverse les Ruanruan et fonde un empire türk ; à la mort de Bumin (552), l'empire se scinde : son fils conduit un groupe sur la steppe mongole, son frère Ishtemi gouverne la partie plus à l'ouest ; l'empire türk oriental est vaincu en 630 et la Chine domine jusqu'en 682 ; les Türk se révoltent alors et forment un second empire, renversé en 743 par une révolte des Basmil, des Karluk et des Ouïghours.",
+     "titre": "Encyclopedia of Religion (via Encyclopedia.com) — « Inner Asian Religions » (Ruth I. Meserve, 1987), section « Türk »",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/inner-asian-religions",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Le premier (552-630) et le second (682-742) empires turcs gouvernent le plateau mongol indépendamment de la Chine ; la confédération se scinde en Turcs occidentaux et orientaux.",
+     "titre": "University of Minnesota — thèse de doctorat de Wesley Wayne Lummus (2021), « One Nation, Two Languages: Latinization and Language Reform in Turkey and Azerbaijan, 1905-1938 » (passage d'introduction)",
+     "type": "universitaire",
+     "url": "https://conservancy.umn.edu/server/api/core/bitstreams/aa36320e-6ba6-45bb-9f4c-1754d41b9de2/content",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Vers 550, les Tuque (T'u-chüeh) établissent une domination lâche sur l'espace qui va de la Corée à Karachar ; la tribu ouïghoure, l'une des neuf Tiele, mène une rébellion victorieuse et renverse le pouvoir des Tuque ; l'empire ouïghour est daté de 744.",
+     "titre": "EBSCO Research Starters — « Uighur Turks Rule Central Asia » (Joseph P. Byrne, 2022)",
+     "type": "ouvrage de référence",
+     "url": "https://www.ebsco.com/research-starters/history/uighur-turks-rule-central-asia/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Les Ouïghours, d'abord partie de l'empire göktürk, fondent leur propre État au VIIIe siècle après l'effondrement de cet empire. C'est la seule des pages lues qui emploie le nom « Göktürk ».",
+     "titre": "EBSCO Research Starters — « Uighur Migrations » (Frederick B. Chary, 2022)",
+     "type": "ouvrage de référence",
+     "url": "https://www.ebsco.com/research-starters/history/uighur-migrations/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Les premiers Turcs connus, les Tu-Kiu, apparaissent au VIe siècle et fondent un empire qui s'étend de la Mongolie et de la frontière nord de la Chine jusqu'à la mer Noire.",
+     "titre": "Encyclopedia of World Cultures (via Encyclopedia.com) — « Turks » (Alan A. Bartholomew)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/places/asia/turkey-political-geography/turks",
      "verifie": "2026-12-26"
     }
    ]
@@ -1117,6 +1318,46 @@
     }
    ]
   },
+  "f:irak": {
+   "exclus": [],
+   "nom": "Irak",
+   "note": "Regroupement par convention : les sources lues décrivent un même État depuis la monarchie établie en 1921 (indépendance en 1932) jusqu'à la république née du coup d'État du 14 juillet 1958, puis l'Irak du Baas et de Saddam Hussein, de l'invasion de 2003 et de la Constitution de 2005 ; c'est aussi ainsi qu'un cours universitaire le découpe (mandat, monarchie, république après 1958). Cliopatria commence en 1932 et n'a aucune ligne sous ces trois noms pour 1943–1946, 1958–1959 et 2006–2013 : lacunes de données, non corrigées ici.",
+   "principaux": [
+    "Kingdom of Iraq",
+    "Iraqi Republic",
+    "Republic of Iraq"
+   ],
+   "sources": [
+    {
+     "constat": "Fayçal est nommé roi en 1921 ; le 14 juillet 1958, un coup d'État renverse la monarchie ; Qasim gouverne de 1958 à 1963, puis Arif jusqu'en 1966 et le parti Baas à partir de 1968.",
+     "titre": "EBSCO Research Starters — « Iraq's Monarchy Is Toppled » (Pierre Hylton Raymond, 2021)",
+     "type": "ouvrage de référence",
+     "url": "https://www.ebsco.com/research-starters/history/iraqs-monarchy-toppled/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Fayçal Ier devient roi le 23 août 1921 ; indépendance en 1932 ; en 1958, la monarchie est abolie et une république établie ; référendum constitutionnel du 15 octobre 2005 ; l'État s'appelle « République d'Irak ».",
+     "titre": "Encyclopedia.com (Gale) — « Iraq » (page mise à jour en 2018)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/places/asia/iraq-political-geography/iraq",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Monarchie pro-occidentale mise en place par les Britanniques ; coup d'État de juillet 1958 ; Saddam Hussein prend le pouvoir en 1979 ; invasion de 2003 ; élections de janvier 2005.",
+     "titre": "Ohio State University — Origins, Peter Hahn, « A Century of U.S. Relations with Iraq » (avril 2012)",
+     "type": "universitaire",
+     "url": "https://origins.osu.edu/article/century-us-relations-iraq",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Le cours étudie l'Irak sous le mandat britannique, comme État indépendant sous la monarchie, puis comme république après la révolution de 1958, avec le Baas et Saddam Hussein, le rôle régional de l'Irak et l'invasion américaine de 2003.",
+     "titre": "George Mason University (Department of History and Art History) — cours HIST 387-004 « Modern Iraq » (automne 2013, Shaul Bakhash)",
+     "type": "universitaire",
+     "url": "https://historyarthistory.gmu.edu/courses/1122/course_sections/12461",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
   "f:italie": {
    "exclus": [
     {
@@ -1305,6 +1546,46 @@
     }
    ]
   },
+  "f:libye": {
+   "exclus": [],
+   "nom": "Libye",
+   "note": "Regroupement par convention : les sources lues décrivent un même État depuis l'indépendance du 24 décembre 1951 (monarchie du roi Idris), la « République arabe libyenne » proclamée après le coup d'État du 1er septembre 1969, rebaptisée « Jamahiriya » en 1977, puis la Libye après la guerre civile de 2011. Cliopatria garde le nom « Libyan Arab Republic » de 1969 à 2013 (donc aussi pendant la Jamahiriya) et ouvre « State of Libya » en 2014, année où, selon la source lue, un gouvernement rival apparaît : écarts de noms, non corrigés ici.",
+   "principaux": [
+    "Kingdom of Libya",
+    "Libyan Arab Republic",
+    "State of Libya"
+   ],
+   "sources": [
+    {
+     "constat": "Indépendance le 24 décembre 1951 sous le roi Idris (« United Kingdom of Libya ») ; coup d'État du 1er septembre 1969 ; Kadhafi est « président révolutionnaire de la République arabe libyenne » de 1969 à 1977, puis le pays devient en 1977 la « Jamahiriya arabe libyenne populaire et socialiste » ; Kadhafi dirige jusqu'à la guerre civile de 2011.",
+     "titre": "Lumen Learning (SUNY World History) — « The Libyan Arab Republic »",
+     "type": "universitaire",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/33-1-4-the-libyan-arab-republic/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "La Libye déclare son indépendance le 24 décembre 1951 sous le roi Idris Ier, en monarchie constitutionnelle héréditaire ; le 1er septembre 1969, des militaires menés par Kadhafi déposent le roi ; la proclamation constitutionnelle de décembre 1969 abolit la monarchie et nomme le pays « République arabe libyenne » ; en 1977 il est rebaptisé « Jamahiriya ». La page ne traite pas de 2011 et après.",
+     "titre": "Gale Encyclopedia of World History: Governments (via Encyclopedia.com) — « Great Socialist People's Libyan Arab Jamahiriya »",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/great-socialist-peoples-libyan-arab-jamahiriya",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Indépendance le 24 décembre 1951 ; coup d'État de Kadhafi le 1er septembre 1969 ; régime renversé pendant la guerre civile de 2011 et gouvernement de transition ; en février 2014, d'anciens membres du Congrès général national refusent de quitter leurs fonctions et créent un gouvernement rival ; le Gouvernement d'unité nationale est approuvé en mars 2021, premier gouvernement unifié depuis 2014.",
+     "titre": "EBSCO Research Starters — « Libya » (Amy Witherbee, 2023)",
+     "type": "ouvrage de référence",
+     "url": "https://www.ebsco.com/research-starters/geography-and-cartography/libya/",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Évoque l'indépendance de 1951, le coup d'État du 1er septembre 1969 et le changement de nom de 1977 ; sa chronologie s'arrête en 2009.",
+     "titre": "Cardiff University — thèse de doctorat de Khaled Gulam (2010), « 'Talking to the Desert': Discourse, Power, and Libyan Geopolitics, 1969-2009 »",
+     "type": "universitaire",
+     "url": "https://orca.cardiff.ac.uk/id/eprint/55894/3/U584431-%20DEC%20PAGE%20REMOVED.pdf",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
   "f:magadha": {
    "exclus": [
     {
@@ -1480,6 +1761,51 @@
     }
    ]
   },
+  "f:mongolie": {
+   "exclus": [
+    {
+     "nom": "Mongol Khanate",
+     "raison": "khanat de 1468 à 1635 dans Cliopatria : aucune source lue ne le rattache à l'État mongol moderne ; couleur propre."
+    }
+   ],
+   "nom": "Mongolie (État moderne)",
+   "note": "Regroupement par convention : seulement l'État mongol moderne — indépendance de 1911 sous le Bogdo Khan, République populaire proclamée en 1924, Constitution de 1992 qui maintient l'État indépendant. « Great Mongol State » est, dans Cliopatria, le nom de l'État de 1912 à 1923 ; il est rangé ici d'après ses dates et son territoire (environ 1,57 million de km², comme la République populaire qui lui succède) et non d'après son nom ; ses liens Wikipédia et Wikidata dans Cliopatria renvoient à la dynastie Yuan : erreur probable de Cliopatria, non corrigée ici. Les empires mongols du Moyen Âge (famille « Empire mongol ») ont leur propre couleur. Cliopatria n'a aucune entité mongole pour 1920–1921 : selon les sources lues, la Chine réoccupe le pays en 1919 et l'indépendance est rétablie en 1921 avec l'aide soviétique.",
+   "principaux": [
+    "Great Mongol State",
+    "Mongolian People's Republic",
+    "Mongolia"
+   ],
+   "sources": [
+    {
+     "constat": "Indépendance en 1911 sous le Bogd Khan ; rétablie en 1921 avec l'aide soviétique ; à la mort du Bogd Khan, en 1924, proclamation de la République populaire de Mongolie ; révolution démocratique pacifique de 1990.",
+     "titre": "Indiana University (IAUNRC) — « Mongolia »",
+     "type": "universitaire",
+     "url": "https://iaunrc.indiana.edu/about/our-region/countries/mongolia.html",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Après 1911, la Mongolie-Extérieure est autonome sous le Bogdo Khan ; la Chine la réoccupe en 1919 ; la République populaire est proclamée le 26 novembre 1924 ; une nouvelle constitution, en vigueur le 12 février 1992, remplace celle de 1960.",
+     "titre": "Encyclopedia.com (Gale) — « Mongolia » (page mise à jour en 2018)",
+     "type": "ouvrage de référence",
+     "url": "https://www.encyclopedia.com/places/asia/chinese-political-geography/mongolia",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "La Mongolie est administrée comme une partie de l'empire chinois jusqu'en 1911 ; république indépendante en 1921 avec l'aide soviétique ; nouvelle Constitution promulguée au début de 1992, l'indépendance de l'État étant conservée.",
+     "titre": "Columbia Journal of Asian Law 14 (2001), p. 309 — Ginsburg et Ganzorig, « When Courts and Politics Collide: Mongolia's Constitutional Crisis » (via l'Université de Chicago)",
+     "type": "universitaire",
+     "url": "https://chicagounbound.uchicago.edu/cgi/viewcontent.cgi?article=2442&context=journal_articles",
+     "verifie": "2026-12-26"
+    },
+    {
+     "constat": "Constitution adoptée le 13 janvier 1992 et entrée en vigueur le 12 février 1992 ; « la Mongolie est une république indépendante et souveraine ».",
+     "titre": "University of Minnesota Human Rights Library — « Constitution of Mongolia »",
+     "type": "universitaire",
+     "url": "https://hrlibrary.umn.edu/research/mongolia-constitution.html",
+     "verifie": "2026-12-26"
+    }
+   ]
+  },
   "f:mongols": {
    "exclus": [
     {
@@ -1493,14 +1819,21 @@
     {
      "nom": "Golden Horde",
      "raison": "reste hors famille pour l'instant (famille « horde-or » à sourcer)."
+    },
+    {
+     "nom": "Great Mongol State",
+     "raison": "entité de 1912 à 1923 sur le territoire de la Mongolie actuelle : ce n'est pas l'empire médiéval ; elle est rangée dans la famille « Mongolie (État moderne) »."
+    },
+    {
+     "nom": "Great Yuan",
+     "raison": "entité de −110 à 50 (environ 51 000 km², vers 69–73° E et 40–42° N, en Asie centrale) : ses dates et sa position ne sont pas celles de la dynastie Yuan (1271–1368), dont Cliopatria reprend pourtant le lien ; aucune source lue ne la rattache aux Mongols ; couleur propre."
     }
    ],
    "nom": "Empire mongol",
+   "note": "Seuls sont regroupés les États que les sources lues rattachent à l'empire de Gengis Khan : l'empire, la dynastie Yuan, l'Ilkhanat et le khanat de Djaghataï (la Horde d'or reste hors de cette famille pour l'instant). Deux entités de Cliopatria au nom proche en sont écartées : « Great Mongol State » est la Mongolie du XXe siècle (voir la famille « Mongolie ») et « Great Yuan » est, par ses dates et sa position, une tout autre entité d'Asie centrale. Leurs liens Wikipédia et Wikidata dans Cliopatria renvoient pourtant à la dynastie Yuan : erreur probable de Cliopatria, non corrigée ici.",
    "principaux": [
     "Mongol Empire",
-    "Great Mongol State",
     "Yuan Dynasty",
-    "Great Yuan",
     "Ilkhanate",
     "Chagatai Khanate"
    ],
