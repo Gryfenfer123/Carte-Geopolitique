@@ -130,3 +130,10 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Accessibilité** : fenêtre de dialogue (`role="dialog"`, `aria-modal`) ; le focus entre dans la fiche, y reste (Tab boucle) et revient au bouton d'origine à la fermeture ; Échap ferme la fiche seule (pas la comparaison dessous) ; bouton Retour du navigateur = couche « fiche d'État », au-dessus de « comparaison » ; contraste du texte du bandeau ≥ 4,5:1 sur les 318 couleurs de la carte, en Jour et en Nuit.
 - **Aucune migration, aucune table nouvelle, aucune dépendance.** Chargé au premier clic sur « Fiche de l'État → » (code : 20 ko, 8 ko compressés ; sources : 143 ko, 39 ko compressés, chargées à l'ouverture de la fiche).
 - Où : `src/historiqueFiche.ts` (écran), `src/historiqueFicheModel.ts` (logique pure), `src/historiqueFicheLien.ts` (bouton et chargement différé), `src/design/fiche-etat.css`, `public/data/historique/familles_sources.json`, `scripts/historique/familles/exporter_sources_publiques.py`, test `scripts/historique/tester-fiche.mjs`.
+
+## 2026-12-26 — Rôles et droits (chantier design, reprend la conception du chantier `acces`)
+- Martin choisit **4 rôles** : lecteur, contributeur, modérateur, administrateur ; **nouveau compte = lecteur** ; règles resserrées **en base** tout de suite (migration `design_v5`).
+- Contributeur = ajoute seulement (la base ne lui laisse ni modifier ni supprimer) ; modérateur = tout le contenu ; administrateur = en plus comptes, rôles, réglages du site (`app_settings`).
+- Onglet **« Paramètres »** dans le menu de gauche, visible des seuls administrateurs (liste des comptes avec e-mail, changement de rôle avec confirmation, tableau « qui peut quoi », journal). Remplace la mention « pas d'entrée Droits avant le chantier acces ».
+- Garde-fous : on ne retire jamais le dernier administrateur ; on ne se rétrograde pas soi-même.
+- Reste à faire (chantier `acces` ou suite) : écrans d'AJOUT pour les contributeurs (les boutons d'édition ne s'affichent que pour modérateur et plus), file de « propositions à valider » avant l'ouverture au public, confirmation d'e-mail à l'inscription (réglage Supabase).

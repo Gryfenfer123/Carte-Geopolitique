@@ -12,6 +12,7 @@
 // des gestionnaires câblés depuis main.ts.
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 
@@ -89,7 +90,7 @@ export function initPoiSystem(deps: {
   // d'écriture (le simple fait d'être connecté reste utilisé ailleurs,
   // ex. savoir si on affiche un nom — ça n'a pas changé ici).
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
 
   // --- DOM : overlay de création (nom + note) --------------------------------

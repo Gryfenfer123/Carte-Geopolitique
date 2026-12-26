@@ -28,7 +28,7 @@ Ce fichier devient la référence de l'état réel ; les `schema_vN.sql` restent
 
 | Domaine | Tables |
 |---|---|
-| Utilisateurs | `profiles` (champ `role`, valeur `admin` pour les administrateurs) |
+| Utilisateurs | `profiles` (champ `role` : `reader`, `contributor`, `moderator`, `admin`) ; `role_changes` (journal des changements de rôle) |
 | Pays | `countries`, `country_leaders` (dirigeants multiples), `country_links` (liens entre pays/groupes) |
 | Dossiers | `dossier_categories`, `dossier_sections` (sous-catégories imbriquables, portent aussi les périodes de frise), `dossier_entries` (fiches : texte, photo, lien, hémicycle, généalogie, frise) |
 | Groupes | `groups`, `group_members`, `group_categories` |
@@ -42,7 +42,14 @@ Ce fichier devient la référence de l'état réel ; les `schema_vN.sql` restent
 Fonction clé : `public.is_admin()` (définie en v1) — vrai si l'utilisateur connecté a le rôle
 `admin` dans `profiles`. Les règles de sécurité au niveau des lignes (RLS) l'utilisent.
 
-## Droits d'accès — à clarifier
+## Droits d'accès
+
+**Régime en vigueur depuis `design_v5` (2026-12-26, accord de Martin)** — 4 rôles, une seule fonction de décision `has_role(...)` :
+lecteur (consulte) · contributeur (AJOUTE du contenu et des photos) · modérateur (ajoute, modifie, supprime tout le contenu, arbres et frises compris) ·
+administrateur (tout + comptes, rôles, `app_settings`). Un nouveau compte est **lecteur**. Lecture publique partout. Chaque changement de rôle est noté dans `role_changes` ;
+le dernier administrateur ne peut pas être rétrogradé (déclencheur) ; personne ne se promeut soi-même (`profiles_update_self`). Les règles s'appellent `droits_insert` / `droits_update` / `droits_delete`.
+Gérer les rôles : onglet « Paramètres » du site (administrateurs). Avant `design_v5`, n'importe quel compte connecté pouvait AJOUTER dans une douzaine de tables
+(l'inscription étant ouverte) : c'est corrigé. **Ce qui suit est l'historique, gardé pour mémoire.**
 
 - Lecture : publique (policies `select` publiques).
 - Écriture : l'historique est contradictoire dans le dépôt. v1 : admin ; v4/v8 (2026-10-01) :
@@ -288,4 +295,5 @@ RLS**. Règles :
 - `supabase/design/design_v2.sql` (2026-12-26, **exécutée**) : corrige 2 dates saisies par Martin (Tchéquie, Israël), complète les lignes manquantes de `countries.key_info` (14 fêtes, 50 langues, monnaie du Zimbabwe) et ajoute des langues très parlées (76 pays). Chaque ligne n'est modifiée que si son texte actuel a l'empreinte md5 attendue ; aucune suppression, aucun droit changé.
 - `supabase/design/design_v3.sql` (2026-12-26, **exécutée**) : ajoute les dirigeants (`country_leaders`, position 0 = le plus important) de 138 pays qui n'en avaient aucun (217 lignes). N'ajoute que pour un pays sans aucun dirigeant ; aucune suppression. À jour au 21/12/2026 : à rafraîchir quand un dirigeant change.
 - `supabase/design/design_v4.sql` (2026-12-26, **exécutée**) : retire de `countries.key_info` 24 langues non officielles peu présentes (règle de Martin). Garde-fou par empreinte md5 ; aucune suppression de ligne.
+- `supabase/design/design_v5.sql` (2026-12-26, **exécutée**, **change les droits**, accord de Martin) : rôles `reader`/`contributor`/`moderator`/`admin` (contrainte, défaut `reader`), fonctions `role_rank`/`has_role`/`admin_list_users`, journal `role_changes`, garde-fou « dernier administrateur », règles d'écriture `droits_*` sur 25 tables + réglages (`app_settings` : administrateurs) + photos. Aucune donnée supprimée ; les 3 comptes existants (administrateurs) inchangés.
 - `supabase/optimisation/optimisation_v1.sql` (2026-12-26, **exécutée**) : table `versions_contenu` + un déclencheur `atlas_version` par table gardée en mémoire + fonction `etat_contenu()`, pour que le site ne retélécharge que les tables modifiées. Ajout seulement, aucune donnée ni règle existante touchée. **Nouvelle table à garder sur l'appareil : l'ajouter à `TABLES` (`memoireDonnees.ts`) ET lui poser le déclencheur dans une migration `optimisation_vN`** (sinon elle est simplement retéléchargée à chaque visite). Retrait : supprimer les déclencheurs `atlas_version` suffit à désactiver la copie.

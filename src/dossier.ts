@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Session } from "@supabase/supabase-js";
@@ -749,7 +750,7 @@ export function initFicheDossierSystem(deps: {
   // d'éditer/glisser-déposer ICI (dossier.ts), incohérent avec tous les
   // autres panneaux de l'app où le mode lecture désactive bien l'édition.
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
   function canModify(_row: { created_by: string | null }): boolean {
     return isAdmin();

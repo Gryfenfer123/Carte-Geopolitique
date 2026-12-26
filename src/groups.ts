@@ -18,6 +18,7 @@
 // réutilisant intégralement src/dossier.ts (bouton "Dossier" sur sa ligne).
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import { fetchAll } from "./fetchAll";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
@@ -214,7 +215,7 @@ export function initGroupsSystem(deps: {
   // GLOBAL (point 4b, bouton en haut de la page) est actif — voir
   // document.body.classList "read-only-mode", posée par main.ts.
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
   function canModify(_row: { created_by: string | null }): boolean {
     return isAdmin();

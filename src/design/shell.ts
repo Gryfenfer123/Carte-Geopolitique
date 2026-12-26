@@ -51,6 +51,7 @@ export const PANNEAUX: { id: string; rail: string }[] = [
   { id: "compare-panel", rail: "comparer" },
   { id: "favorites-panel", rail: "favoris" },
   { id: "sources-panel", rail: "sources" },
+  { id: "settings-panel", rail: "parametres" },
   { id: "appearance-panel", rail: "" },
   { id: "infra-panel", rail: "" },
   { id: "fiche-panel", rail: "" },

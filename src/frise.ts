@@ -21,6 +21,7 @@
 // l'appli, voir dossier.ts::isAdmin et schema_v13/v28).
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import { GABARIT_FRISE } from "./friseGabarit";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import { customConfirm } from "./dossier";
@@ -160,7 +161,7 @@ export function initTimelineSystem(deps: {
   const { supabase } = deps;
 
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
   function requireAdminOr(action: () => void) {
     if (!deps.getSession()) {

@@ -2,9 +2,11 @@
 
 Périmètre : l'identité visuelle de **tout** le site (direction artistique « Poste de l'Atlas »,
 thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au clic sur un pays, et
-l'habillage de chaque écran. Migrations : `design_v1` à `design_v3` (infos clés, dirigeants). Règles et jetons : `docs/DESIGN.md`.
+l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Rôles et droits + onglet Paramètres** (migration `design_v5`, accord de Martin) : 4 rôles, nouveau compte = lecteur, écriture resserrée en base ; onglet réservé aux administrateurs (comptes, rôles, journal). Vérifié : base, build, test des rôles, onglet en navigateur avec faux comptes ; non vérifié : sur le vrai site avec un vrai compte non administrateur.
+  Prochaine étape : écrans d'ajout pour les contributeurs ; confirmation d'e-mail à l'inscription.
 - 2026-12-26 — **Langues non officielles retirées** (migration `design_v4`, 24 pays) : on ne garde une langue non officielle que si elle est extrêmement présente.
   Prochaine étape : réexaminer les langues déjà écrites par `design_v1` avec cette règle.
 - 2026-12-26 — **Dates corrigées, infos clés complétées, dirigeants de 138 pays** (migrations `design_v2` et `design_v3`, sourcées) : 197 pays sur 198 ont monnaie, fête et langues ; les dirigeants sont rangés du plus important au moins important. Non vérifié : tout ce qui a changé après le 21/12/2026.

@@ -42,6 +42,7 @@
 // jamais de framework.
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
@@ -295,7 +296,7 @@ export function initGenealogySystem(deps: {
   // fonction isAdmin() préexistante ici — même principe que
   // src/dossier.ts/src/groups.ts.
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 

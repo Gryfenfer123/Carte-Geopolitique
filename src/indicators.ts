@@ -18,6 +18,7 @@
 // extraits du même artifact, sont chargés de la même façon.
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import * as d3 from "d3";
 import { indicatorSource } from "./mapLegendModel";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -202,7 +203,7 @@ export function initIndicatorsSystem(deps: {
   // Pas de fonction isAdmin() préexistante dans ce module — en créer une,
   // même principe que src/dossier.ts/src/groups.ts.
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
   let saveAppearanceTimer: number | null = null;
   function saveAppearance() {

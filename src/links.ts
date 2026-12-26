@@ -22,6 +22,7 @@
 // mission de portage. Voir le résumé de fin de portage.
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { LINK_CATEGORY_META } from "./indicators";
@@ -87,7 +88,7 @@ export function initLinksSystem(deps: {
   // le pendant RLS). Pas de fonction isAdmin() préexistante ici — en créer
   // une, même principe que src/dossier.ts/src/groups.ts.
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
 
   // ---------------------------------------------------------------------

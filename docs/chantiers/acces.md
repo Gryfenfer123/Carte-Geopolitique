@@ -1,6 +1,7 @@
 # Chantier « acces » — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — la conception des rôles a été réalisée par le chantier `design` à la demande de Martin (migration `design_v5`, onglet Paramètres) : voir `docs/DECISIONS.md`. Reste pour `acces` : propositions à valider, licences, ouverture au public.
 - 2026-10-23 — chantier créé par la conversation de pilotage ; audit des droits actuels préparé (`scripts/acces/audit-droits.sql`,
   à exécuter par Martin en lecture seule) ; prochaine étape : lire les résultats, puis concevoir les rôles.
 

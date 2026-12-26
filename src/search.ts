@@ -21,6 +21,7 @@
 // visible ; voir PORT_STATUS.md).
 // ---------------------------------------------------------------------------
 
+import { peutEditer } from "./design/access";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind, MiniDossierKind } from "./dossier";
 import { LINK_CATEGORY_META } from "./indicators";
@@ -205,7 +206,7 @@ export function initSearchSystem(deps: {
 }) {
   const { supabase } = deps;
   function isAdmin(): boolean {
-    return deps.getProfile()?.role === "admin" && !document.body.classList.contains("read-only-mode");
+    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
   }
 
   // -------------------------------------------------------------------------

@@ -1,0 +1,32 @@
+/* Onglet « Paramètres » — même langage que les autres panneaux (papier, bord pointillé, polices du thème). */
+#settings-panel { overflow-y: auto; z-index: 22; }
+#settings-panel.open { animation: d-rise 0.16s ease-out; }
+.set-section { padding: 14px 0 6px; border-top: 1.5px dashed var(--d-line); }
+.set-section:first-of-type { border-top: 0; padding-top: 4px; }
+.set-section h3 { font: 700 16px/1.2 var(--font-display); color: var(--d-ink); margin: 0 0 6px; }
+.set-help { font: 400 12.5px/1.45 var(--font-ui); color: var(--d-ink-2); margin: 0 0 10px; }
+.set-error { color: var(--d-coral-ink, #b3382c); }
+.set-users { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.set-user { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center;
+  background: var(--d-paper-2); border-radius: var(--d-r-s); padding: 10px 12px; }
+.set-user-id { min-width: 0; display: grid; gap: 2px; }
+.set-user-id strong { font: 700 13.5px var(--font-ui); color: var(--d-ink); overflow-wrap: anywhere; }
+.set-user-id span { font: 400 11.5px var(--font-ui); color: var(--d-ink-2); overflow-wrap: anywhere; }
+.set-role { font: 600 12.5px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); padding: 6px 8px; }
+.set-user-msg { grid-column: 1 / -1; margin: 0; font: 500 12px/1.4 var(--font-ui); color: var(--d-ink); }
+.set-user-msg:empty { display: none; }
+.set-user-actions[hidden] { display: none; }
+.set-user-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.set-btn { font: 700 12.5px var(--font-ui); color: var(--d-paper); background: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); padding: 6px 14px; cursor: pointer; }
+.set-btn:disabled { opacity: 0.5; cursor: default; }
+.set-btn-quiet { color: var(--d-ink); background: transparent; }
+.set-matrix { width: 100%; border-collapse: collapse; font: 400 12px/1.35 var(--font-ui); color: var(--d-ink); }
+.set-matrix th { font-weight: 700; text-align: center; padding: 4px 3px; border-bottom: 1.5px solid var(--d-ink); font-size: 11px; }
+.set-matrix th:first-child, .set-matrix td:first-child { text-align: left; }
+.set-matrix td { padding: 6px 3px; border-bottom: 1px dashed var(--d-line); text-align: center; }
+.set-matrix td:first-child { padding-right: 8px; }
+.set-yes { font-weight: 700; color: var(--d-ink); }
+.set-no { color: var(--d-ink-2); opacity: 0.6; }
+.set-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 400 12px/1.4 var(--font-ui); color: var(--d-ink-2); }
+/* Petits écrans : le menu occupe la colonne de gauche, le panneau se cale à sa droite */
+@media (max-width: 820px) { #settings-panel { left: 88px; right: 12px; width: auto; } }

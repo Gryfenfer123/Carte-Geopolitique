@@ -25,6 +25,8 @@ import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcran
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
 import { initTheme, initShell } from "./design";
+import { peutEditer, normaliserRole, ROLE_LIBELLE } from "./design/access";
+import { majParametres } from "./design/parametres";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
@@ -166,7 +168,7 @@ function renderAuthPanel() {
     authPanelBody.innerHTML = `
       <h3>Connecté</h3>
       <p class="auth-user">${label}${
-      currentProfile ? ` <span class="role-tag">${currentProfile.role}</span>` : ""
+      currentProfile ? ` <span class="role-tag">${ROLE_LIBELLE[normaliserRole(currentProfile.role)]}</span>` : ""
     }</p>
       <button id="auth-signout" class="auth-submit" type="button">Se déconnecter</button>
     `;
@@ -249,6 +251,7 @@ async function loadProfile(userId: string) {
 }
 
 function updateAuthTrigger() {
+  majParametres(supabase, currentProfile); // onglet « Paramètres » : visible seulement pour un administrateur (src/design/parametres.ts)
   if (currentSession) {
     const label = currentProfile?.username || currentSession.user.email || "Compte";
     authTrigger.textContent = label;
@@ -316,7 +319,7 @@ function onReadOnlyModeChanged(fn: () => void) {
 }
 const readonlyBtn = document.getElementById("readonly-toggle-btn") as HTMLButtonElement;
 function applyReadOnlyState() {
-  const isAdminUser = currentProfile?.role === "admin";
+  const isAdminUser = peutEditer(currentProfile?.role); // modérateur ou administrateur : peut éditer
   const active = !isAdminUser || globalReadOnlyPreview;
   document.body.classList.toggle("read-only-mode", active);
   if (!isAdminUser) {
@@ -339,7 +342,7 @@ function applyReadOnlyState() {
   readonlyChangeListeners.forEach((fn) => fn());
 }
 readonlyBtn.addEventListener("click", () => {
-  if (currentProfile?.role !== "admin") return;
+  if (!peutEditer(currentProfile?.role)) return;
   globalReadOnlyPreview = !globalReadOnlyPreview;
   applyReadOnlyState();
 });
