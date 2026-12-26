@@ -2,6 +2,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-26 — arbres_v180 : cadrage automatique (selon la forme de l’image) des 1 209 photos posées ; nouveau module `src/photoFraming.ts`. Fiche de suivi vivante : `docs/chantiers/arbres-photos-suivi.md` (cases à cocher par Martin, régénérée par `scripts/photos/suivi.py`).
 - 2026-12-26 — arbres_v179 livrée et exécutée : 108 photos de plus (vague 2, meilleures images : peintures, miniatures, puis monnaies/statues) ; ces fiches sortent de la liste « à trouver ». Lien cassé connu : fiche 8b479f16 (Jacques de Monaco, v60), à corriger.
 - 2026-12-26 — arbres_v178 livrée et exécutée : 1 101 photos libres (Commons) ajoutées aux fiches sans photo (306 → 1 407 photos Wikimedia ; 2 575 fiches encore sans photo, listées dans `docs/chantiers/arbres-photos-a-trouver.csv`). Sources/licences : `docs/sources/arbres-photos.md`. Identité = piste Wikidata + année concordante : à relire.
 - 2026-10-23 — v174-v177 : Nasrides (13), Valois-Bourgogne (13), Gwynedd (34), Sultanat de Delhi (30). Omeyyades de Cordoue, Trần, Majapahit, Ayutthaya non faits (pages sans parenté exploitable).
@@ -230,7 +231,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v180** (`supabase/arbres/arbres_v180.sql`) — générateur : `Gen(180, "…")`.  (v179 livrée et exécutée.)
+Prochaine migration : **arbres_v181** (`supabase/arbres/arbres_v181.sql`) — générateur : `Gen(181, "…")`.  (v180 livrée et exécutée.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays

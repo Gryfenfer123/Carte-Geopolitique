@@ -45,6 +45,7 @@
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
+import { parsePhotoFraming } from "./photoFraming";
 import { GEN_MAX_ZOOM, GEN_MIN_ZOOM, lodForScale } from "./genealogyLod";
 import "./genealogyLod.css";
 import { planBuses, type BusEdge } from "./genealogyBus";
@@ -1091,8 +1092,9 @@ export function initGenealogySystem(deps: {
         card.style.borderColor = "";
         card.style.boxShadow = "";
       }
-      const photoHtml = m.photo_url
-        ? '<img src="' + escapeHtml(m.photo_url) + '" alt="" loading="lazy" decoding="async">'
+      const framing = m.photo_url ? parsePhotoFraming(m.photo_url) : null;
+      const photoHtml = framing
+        ? '<img src="' + escapeHtml(framing.src) + '" alt="" loading="lazy" decoding="async"' + (framing.style ? ' style="' + framing.style + '"' : "") + ">"
         : '<span class="gen-card-initials">' + escapeHtml(initials(m.name)) + "</span>";
       const foreignBadge = isForeign
         ? '<span class="gen-card-flag" title="Membre d\'un autre arbre">&#127757; ' + escapeHtml(foreignOwnerLabel(m)) + "</span>"

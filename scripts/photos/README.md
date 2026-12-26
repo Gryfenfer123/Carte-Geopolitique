@@ -17,3 +17,7 @@ seulement). Tri manuel : monnaies, sceaux, statues, bustes, scènes, bâtiments 
 La migration `supabase/arbres/arbres_v178.sql` construit le lien (miniature 500 px) à partir du chemin ; les 723 fiches sans
 aucune année ne peuvent pas être identifiées automatiquement.
 - v179 : 108 fiches (portraits-v179.txt), vague 2 tous types d'images.
+
+## Cadrage et suivi
+- Chaque photo posée reçoit un cadrage (`#cadre=…`, voir `src/photoFraming.ts`) calculé d'après ses dimensions : pièces/sceaux et images en paysage = image entière, portraits hauts = visée plus haute.
+- Fiche de suivi : `python3 scripts/photos/suivi.py <export.json>` (export = id 8 car., name, dynasty, title, b, d, np, wiki). Garde les cases cochées. Ids cherchés sans résultat : `scripts/photos/etat-recherche.txt` (`id|raison`).
