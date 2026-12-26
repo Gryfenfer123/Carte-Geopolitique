@@ -1,9 +1,7 @@
 id,nom,dynastie,titre,naissance,deces,raison
 c7986fa9-0e8b-534d-bb7b-223310594586,Abdallah ibn Abbas,Abbassides,"Compagnon du prophète, ancêtre des Abbassides",619,687,aucune image libre fiable trouvée automatiquement (Wikidata)
 98325c62-4ad8-5586-b041-484389b13359,Al-Abbas ibn Abd al-Muttalib,Abbassides,"Oncle du prophète Mahomet, ancêtre des Abbassides",566,653,aucune image libre fiable trouvée automatiquement (Wikidata)
-720218d6-43f2-5b91-9569-e3035623ebea,Al-Amin,Abbassides,Calife abbasside (809-813),787,813,aucune image libre fiable trouvée automatiquement (Wikidata)
 5dc94500-a0a8-5d1c-ba2a-f0d88f3a4afa,Al-Hadi,Abbassides,Calife abbasside (785-786),759,786,aucune image libre fiable trouvée automatiquement (Wikidata)
-e87f26a1-0923-50c5-9696-a8b4c05fe74e,Al-Mahdi,Abbassides,Calife abbasside (775-785),744,785,aucune image libre fiable trouvée automatiquement (Wikidata)
 3fcb50fe-d85d-5ff1-9b27-564d49f6a8a7,Al-Mamoun,Abbassides,Calife abbasside (813-833),786,833,aucune image libre fiable trouvée automatiquement (Wikidata)
 fc49cc3e-813a-5695-af60-7ec9377b991b,Al-Mansour,Abbassides,"Calife abbasside (754-775), fondateur de Bagdad",714,775,aucune image libre fiable trouvée automatiquement (Wikidata)
 1fe94099-0bab-5a72-999c-b63c3e53ff78,Al-Moutassim,Abbassides,Calife abbasside (833-842),796,842,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -15,8 +13,6 @@ bf539724-fd32-5431-9c88-e7548e0e22a3,Haroun al-Rachid,Abbassides,Calife abbassid
 db9e0dab-a4e3-5709-8c05-56aed72f89ef,Zubayda bint Jafar,Abbassides,"Épouse de Haroun al-Rachid, mère d'al-Amin",765,831,aucune image libre fiable trouvée automatiquement (Wikidata)
 b08ee63e-7748-5507-997d-cb7f5eaf1e56,Christine Abrahamsdotter,Abrahams,Reine de Suède,,,sans aucune année connue : identification impossible automatiquement
 1bd74a80-2834-57bc-99d4-8635a50f2186,Sibylle d'Acerra,Acerra,"Reine de Sicile, épouse de Tancrède",,,sans aucune année connue : identification impossible automatiquement
-c96ca2fe-8539-5546-8fbd-7080d5e9fef8,Arsès (Artaxerxès IV),Achéménides,Roi des rois (-338 à -336),,-336,aucune image libre fiable trouvée automatiquement (Wikidata)
-43e7550e-9641-5a77-88ce-f9527ee4fc0b,Artaxerxès Ier,Achéménides,Roi des rois (-465 à -424),,-424,aucune image libre fiable trouvée automatiquement (Wikidata)
 5eda482f-7fb4-59c1-b9f2-05f67127f813,Artaxerxès II,Achéménides,Roi des rois (-404 à -358),-436,-358,aucune image libre fiable trouvée automatiquement (Wikidata)
 a6757017-b251-5e6e-919f-4511e206166f,Artaxerxès III,Achéménides,Roi des rois (-358 à -338),,-338,aucune image libre fiable trouvée automatiquement (Wikidata)
 6e87c29c-1b84-5b14-ae94-7494ea73fcc7,Cambyse II,Achéménides,"Roi des rois (-530 à -522), conquiert l'Égypte",,-522,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -54,7 +50,6 @@ d27915dd-7e80-515d-a46e-48b9da3071d8,Abdullah II,Al Sabah,Cheikh du Koweït (186
 c43170c3-d767-5f79-b347-4d889c593072,Mishal al-Ahmad,Al Sabah,Émir du Koweït (depuis 2023),1940,,aucune image libre fiable trouvée automatiquement (Wikidata)
 52d898fa-8be1-5102-80dd-21a34671bce2,Moubarak le Grand,Al Sabah,Cheikh du Koweït (1896-1915),1837,1915,aucune image libre fiable trouvée automatiquement (Wikidata)
 c74a7b87-d6e4-5c82-bb78-c6f8c41ad8a1,Nawaf al-Ahmad,Al Sabah,Émir du Koweït (2020-2023),1937,2023,aucune image libre fiable trouvée automatiquement (Wikidata)
-ddfe0f9f-5cbd-5dee-830e-d4370b349b26,Sabah al-Salim,Al Sabah,Émir du Koweït (1965-1977),1913,1977,aucune image libre fiable trouvée automatiquement (Wikidata)
 4f567e32-dcaa-5b80-b8b4-0172d438e648,Sabah Ier ben Jaber,Al Sabah,Premier cheikh du Koweït (1752-1762),1700,1762,aucune image libre fiable trouvée automatiquement (Wikidata)
 c1574d25-8b33-51da-831d-ae7e1c7fd8cf,Sabah II,Al Sabah,Cheikh du Koweït (1859-1866),1784,1866,aucune image libre fiable trouvée automatiquement (Wikidata)
 de39d3a3-140c-537d-aeb7-0a8d75b3fa41,Salim al-Moubarak,Al Sabah,Cheikh du Koweït (1917-1921),1864,1921,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -148,7 +143,6 @@ eb970fd0-c7aa-5e07-9b61-4da3100c9aae,Rustam,Aq Qoyunlu,Souverain Aq Qoyunlu (149
 d1b27d13-41bf-5af7-9cc9-2ff8766b5571,Uzun Hasan,Aq Qoyunlu,Souverain Aq Qoyunlu (1452-1478),,1478,aucune image libre fiable trouvée automatiquement (Wikidata)
 8cbf81bf-6690-5a69-944f-a49c67bebc87,Yaqub,Aq Qoyunlu,Souverain Aq Qoyunlu (1478-1490),,,sans aucune année connue : identification impossible automatiquement
 c0ba29bc-e048-5c47-ba29-aabf56a779c4,Éléonore d'Aragon (reine de Chypre),Aragon (Gandie),Reine de Chypre,1333,1417,aucune image libre fiable trouvée automatiquement (Wikidata)
-f5938a98-385c-59f2-8e3c-b3f9de17dd1b,Ferdinand II de Naples (Ferrandino),Aragon-Naples,Roi de Naples (1495-1496),1467,1496,aucune image libre fiable trouvée automatiquement (Wikidata)
 d6eb4cf6-c97d-59a9-97ca-1ed0bdc88918,Ferrante Ier de Naples,Aragon-Naples,"Roi de Naples (1458-1494), fils naturel d'Alphonse V",1423,1494,aucune image libre fiable trouvée automatiquement (Wikidata)
 25c04be1-4f08-5eb3-9296-0a639d0c1186,Frédéric IV de Naples,Aragon-Naples,"Roi de Naples (1496-1501), dernier roi aragonais",1452,1504,aucune image libre fiable trouvée automatiquement (Wikidata)
 90cd1f76-514c-5cfa-9f46-edcc228f924c,Isabelle d'Aragon (Naples),Aragon-Naples,Duchesse de Milan,1470,1524,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -159,7 +153,6 @@ d11c882a-2e76-594b-a16e-354caacfc738,Aéropos Ier,Argéades,Roi de Macédoine (v
 c4e5f951-4a3c-5fb6-8d64-2deced0b8961,Aéropos II,Argéades,Roi de Macédoine (398/7-395/4 av. J.-C.),,,sans aucune année connue : identification impossible automatiquement
 9bfa5fc4-b1e6-5f45-b3b5-e9c594b86954,Alcétas,Argéades,Roi de Macédoine (v. 533 av. J.-C.),,,sans aucune année connue : identification impossible automatiquement
 56d67a1d-4e90-5c7d-beab-c6a419118b15,Alexandre Ier le Philhellène,Argéades,Roi de Macédoine (498/7-454 av. J.-C.),,,sans aucune année connue : identification impossible automatiquement
-d462fef3-063a-56ed-aa23-cd7797f76ae3,Alexandre II,Argéades,Roi de Macédoine (369-368 av. J.-C.),,-368,aucune image libre fiable trouvée automatiquement (Wikidata)
 1b70b86a-f073-5fe6-8921-47e09b5c2b59,Alexandre III le Grand,Argéades,Roi de Macédoine (336-323 av. J.-C.),,-323,aucune image libre fiable trouvée automatiquement (Wikidata)
 eb5c3906-acb6-5189-af82-2940f59205f8,Alexandre IV,Argéades,Roi de Macédoine (323-310 av. J.-C.),,-310,aucune image libre fiable trouvée automatiquement (Wikidata)
 1089a451-f719-59e0-af9e-93c386d705b4,Amyntas Ier,Argéades,Roi de Macédoine (v. 512-498/7 av. J.-C.),,,sans aucune année connue : identification impossible automatiquement
@@ -189,7 +182,6 @@ b1c0d98f-dd4f-5ee0-9a56-47db7737eebc,Catherine de Hongrie (reine de Serbie),Árp
 37cfa2d6-f16d-50e8-bfff-de9b5a00f2fc,Constance de Hongrie (princesse de Galicie),Árpád,Princesse de Galicie,,,sans aucune année connue : identification impossible automatiquement
 6b02edd7-cb43-587a-aa90-49a308cc77a4,Cunégonde de Hongrie (sainte Kinga),Árpád,"Haute-duchesse de Pologne, sainte",1224,1292,aucune image libre fiable trouvée automatiquement (Wikidata)
 455ec573-e785-5b8e-ac11-5f4020b45786,Élisabeth de Hongrie (duchesse de Bavière),Árpád,Duchesse de Basse-Bavière,1236,1271,aucune image libre fiable trouvée automatiquement (Wikidata)
-83bb1cf6-2be1-57f3-805d-2fa67cb76d5a,Élisabeth de Hongrie (sainte Élisabeth),Árpád,"Landgravine de Thuringe, sainte",1207,1231,aucune image libre fiable trouvée automatiquement (Wikidata)
 9f663e00-4a40-54c1-b1ca-52ece92ad8c7,Émeric (saint Émeric),Árpád,Prince héritier de Hongrie,1007,1031,aucune image libre fiable trouvée automatiquement (Wikidata)
 87edcc18-3115-569b-b2ea-fd40f172fd60,Émeric Ier,Árpád,Roi de Hongrie (1196-1204),1174,1204,aucune image libre fiable trouvée automatiquement (Wikidata)
 3f61ae3b-5578-5a77-9b34-1f2268dd9dd6,Étienne Ier (saint Étienne),Árpád,Premier roi de Hongrie (1000/1001-1038),975,1038,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -220,7 +212,6 @@ ef9c7b74-1d48-5a39-b8aa-66e26048893d,Michel Asen Ier,Asen,Tsar de Bulgarie (1246
 e7e77612-778e-578a-a2a5-a731de8eb8d7,Pierre II (Théodore-Pierre),Asen,Tsar de Bulgarie (1185-1197),,1197,aucune image libre fiable trouvée automatiquement (Wikidata)
 c3d667b7-672c-5caa-bcf5-ef81010248e1,Ashikaga Takauji,Ashikaga,Premier shogun Ashikaga,1305,1358,aucune image libre fiable trouvée automatiquement (Wikidata)
 5041d7fd-f83c-5f2e-b67b-74397e462b55,Ashikaga Yoshimasa,Ashikaga,Huitième shogun (guerre d'Ōnin),1436,1490,aucune image libre fiable trouvée automatiquement (Wikidata)
-86866ec1-2e39-5326-a734-ef7597cdf85e,Ashikaga Yoshinori,Ashikaga,Sixième shogun,1394,1441,aucune image libre fiable trouvée automatiquement (Wikidata)
 e6ed6a59-bec7-53a9-ab1d-2bdc7a4aa7e3,Françoise d'Aubigné (Mme de Maintenon),Aubigné,Seconde épouse secrète de Louis XIV (1683),1635,1719,aucune image libre fiable trouvée automatiquement (Wikidata)
 df51266a-c464-57c1-bfbf-86401a7eec2f,Caroline-Amélie d'Augustenbourg,Augustenbourg,Reine de Danemark,1796,1881,aucune image libre fiable trouvée automatiquement (Wikidata)
 e877d875-e24b-5fcb-a80c-7fc5e19b651e,Marie-Ludovique d'Autriche-Este,Autriche-Este,Impératrice d'Autriche,1787,1816,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -281,7 +272,6 @@ dc972240-bd0c-5572-bf1e-7b80136b47db,Marguerite Beauchamp de Bletso,Beauchamp,M�
 50ae0292-a3cd-5e5d-bdde-24774466cb0b,Eugène de Beauharnais,Beauharnais,"Vice-roi d'Italie, duc de Leuchtenberg",1781,1824,aucune image libre fiable trouvée automatiquement (Wikidata)
 5c0cce7b-8fdc-55d6-8f53-77e5b5900c80,"Maximilien de Beauharnais, duc de Leuchtenberg",Beauharnais,Gendre de Nicolas Ier,1817,1852,aucune image libre fiable trouvée automatiquement (Wikidata)
 b916cc90-8c48-5314-b9d0-3ea480765ca5,Théodolinde de Leuchtenberg,Beauharnais,Comtesse de Wurtemberg,1814,1857,aucune image libre fiable trouvée automatiquement (Wikidata)
-f40d0d32-245e-5dd5-a954-58e3dbb53929,Ari Behn,Behn,Ex-époux de la princesse Märtha Louise,1972,2019,aucune image libre fiable trouvée automatiquement (Wikidata)
 8739663c-f44b-5a30-825d-818b43ca1eea,Emma Tallulah Behn,Behn,Fille de la princesse Märtha Louise,2008,,aucune image libre fiable trouvée automatiquement (Wikidata)
 5ddb2f98-b988-589e-8656-8401d8f41501,Leah Isadora Behn,Behn,Fille de la princesse Märtha Louise,2005,,aucune image libre fiable trouvée automatiquement (Wikidata)
 7741013e-9132-5dc9-982a-dd426d045c55,Richeza de Berg,Berg,Duchesse de Bohême,,,sans aucune année connue : identification impossible automatiquement
@@ -299,7 +289,6 @@ f7cf6b93-8456-50a7-b82a-0793b1837190,Eugène de Suède,Bernadotte,"Duc de Närke
 2de62e4d-a095-507a-92b5-bc214af94d28,Jean-Henri Bernadotte,Bernadotte,Procureur à Pau,1711,1780,aucune image libre fiable trouvée automatiquement (Wikidata)
 42a4cec3-af0a-507e-abed-4ad69c8ad0ff,Oscar de Suède,Bernadotte,"Prince, duc de Skåne",2016,,aucune image libre fiable trouvée automatiquement (Wikidata)
 797ae1e5-c691-5de4-b21b-3591c2dae518,Sigvard Bernadotte,Bernadotte,Prince puis comte Bernadotte,1907,2002,aucune image libre fiable trouvée automatiquement (Wikidata)
-a4cce8a7-32b6-55ca-9338-4298e7bdb313,Victoria de Suède,Bernadotte,Princesse héritière de Suède,1977,,aucune image libre fiable trouvée automatiquement (Wikidata)
 27151f5b-621c-5733-8a64-7732e9e96fce,Dame Bian (impératrice Wuxuan),Bian,"Épouse de Cao Cao, mère de Cao Pi",,,sans aucune année connue : identification impossible automatiquement
 f9c6a41b-d779-5b5f-affb-ad844425e17d,Impératrice Bian (épouse de Cao Huan),Bian,Impératrice de Wei (263),,,sans aucune année connue : identification impossible automatiquement
 fd911d79-2e93-5431-a593-151673d605cc,Impératrice Bian (épouse de Cao Mao),Bian,Impératrice de Wei,,,sans aucune année connue : identification impossible automatiquement
@@ -338,7 +327,6 @@ df334881-bff4-534b-b0f8-c4449fac7458,Sophie-Hélène-Béatrice de France,Bourbon
 c732d411-4e8d-5316-90dd-e09444b8c7a8,Louise d'Artois,Bourbon (France),Duchesse de Parme,1819,1864,aucune image libre fiable trouvée automatiquement (Wikidata)
 d7803f0f-f385-5b0a-bc0b-75abd96edc30,Charles-Marie-Isidore de Bourbon (infant Don Carlos),Bourbon d'Espagne,"Frère de Ferdinand VII, prétendant carliste",1788,1855,aucune image libre fiable trouvée automatiquement (Wikidata)
 6dafcc36-6e9a-5468-8315-01d072f66f56,Mariana Victoria d'Espagne,Bourbon d'Espagne,"Reine du Portugal, épouse de Joseph Ier",1718,1781,aucune image libre fiable trouvée automatiquement (Wikidata)
-7b7fc981-8a96-5e2b-b346-66c35a0bcd7b,Anne-Marie d'Orléans,Bourbon-Orléans,"Duchesse de Savoie, reine de Sicile",1669,1728,aucune image libre fiable trouvée automatiquement (Wikidata)
 261abc20-48d5-57d6-9efe-6ffd34ebedf6,Marie-Louise d'Orléans,Bourbon-Orléans,"Reine d'Espagne, première épouse de Charles II",1662,1689,aucune image libre fiable trouvée automatiquement (Wikidata)
 e16532e2-2991-55f6-a2ec-995da6554585,Alice de Bourbon-Parme,Bourbon-Parme,Grande-duchesse de Toscane (seconde épouse de Ferdinand IV),1849,1935,aucune image libre fiable trouvée automatiquement (Wikidata)
 2781a0f2-da78-510e-a603-42d7b0e126b6,Élie de Bourbon-Parme,Bourbon-Parme,Duc de Parme (titulaire),1880,1959,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -346,7 +334,6 @@ e16532e2-2991-55f6-a2ec-995da6554585,Alice de Bourbon-Parme,Bourbon-Parme,Grande
 eac85d8c-ccd2-5043-bd4b-307cfa818ad4,"Henri de Bourbon-Parme, duc de Parme",Bourbon-Parme,Duc de Parme (titulaire),1873,1939,aucune image libre fiable trouvée automatiquement (Wikidata)
 7927c3b8-9276-555a-b93a-eaad1798f13b,"Joseph de Bourbon-Parme, duc de Parme",Bourbon-Parme,Duc de Parme (titulaire),1875,1950,aucune image libre fiable trouvée automatiquement (Wikidata)
 84a905a5-c86e-5fee-902c-d2a58a8f3117,Marguerite de Bourbon-Parme,Bourbon-Parme,Duchesse de Madrid,1847,1893,aucune image libre fiable trouvée automatiquement (Wikidata)
-28ec5941-c762-55eb-9a3e-9707bec8f6bb,Robert Ier de Parme,Bourbon-Parme,Dernier duc de Parme,1848,1907,aucune image libre fiable trouvée automatiquement (Wikidata)
 ebf25ee3-ac5b-50b9-b151-715cd84ad9dd,Robert-Hugues de Bourbon-Parme,Bourbon-Parme,Duc de Parme (titulaire),1909,1974,aucune image libre fiable trouvée automatiquement (Wikidata)
 1b48fd38-ce1b-5d1e-aa17-c844fc008636,Xavier de Bourbon-Parme,Bourbon-Parme,"Duc de Parme (titulaire), prétendant carliste",1889,1977,aucune image libre fiable trouvée automatiquement (Wikidata)
 6a905953-b15a-5844-89c7-c2826231ef6d,"Alphonse de Bourbon-Siciles, comte de Caserte",Bourbon-Siciles,"Comte de Caserte, chef de la maison",1841,1934,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -375,12 +362,9 @@ be3bfa22-55fb-50b7-a659-f3095ec93846,Muayyad al-Dawla,Bouyides,Émir de Ray puis
 3166e4d4-3e89-55b7-8fed-268f655f4792,Marie de Brabant (comtesse de Savoie),Brabant,Comtesse de Savoie,,,sans aucune année connue : identification impossible automatiquement
 63819331-5bf9-5ecb-ae6f-d678dfec9c64,Marie-Josèphe de Portugal (duchesse en Bavière),Bragance (Portugal),Duchesse en Bavière,1857,1943,aucune image libre fiable trouvée automatiquement (Wikidata)
 79fd79b5-c301-5d2b-8fb4-e2cfdfa0026e,Barbara de Brandebourg,Brandebourg-Hohenzollern,Marquise de Mantoue,1423,1481,aucune image libre fiable trouvée automatiquement (Wikidata)
-6f6c3e0a-9a54-52e8-8413-ed840502b169,Grgur Branković,Branković,"Fils aîné d'Đurađ, aveuglé par les Ottomans",,1459,aucune image libre fiable trouvée automatiquement (Wikidata)
 309b9e48-2e77-56b5-8570-a24aaac197ed,"Hélène Branković (Marie de Serbie), reine de Bosnie",Branković,Reine de Bosnie,,,sans aucune année connue : identification impossible automatiquement
 4df951d7-c982-5f06-985b-6cf53163daeb,Jelena Branković,Branković,Voïvodesse de Moldavie,1502,1552,aucune image libre fiable trouvée automatiquement (Wikidata)
 7b3fff6d-081f-54a2-9f09-b45f03ff8d5c,Jerina Branković (épouse de Gjon II Kastrioti),Branković,"Princesse, duchesse de Galatina",,,sans aucune année connue : identification impossible automatiquement
-a5a3feb5-bf49-53d0-8e7a-b3018becfa6d,Lazar Branković,Branković,Despote de Serbie (1456-1458),,1458,aucune image libre fiable trouvée automatiquement (Wikidata)
-c9022f6e-3028-5d43-af82-9fcd9f89b483,Stefan Branković,Branković,Despote de Serbie (1458-1459),,1476,aucune image libre fiable trouvée automatiquement (Wikidata)
 a1227e02-117f-5ae9-8fff-95cc5c22ad63,Vuk Branković,Branković,Seigneur de Kosovo,1345,1397,aucune image libre fiable trouvée automatiquement (Wikidata)
 f9e09fed-e94c-523c-9db0-e89dbc31c7df,Laurentien Brinkhorst,Brinkhorst,Princesse des Pays-Bas,1966,,aucune image libre fiable trouvée automatiquement (Wikidata)
 f6eafac5-55fa-5d7d-a99d-596274b89270,"Robert de Brus, 5e seigneur d'Annandale",Bruce,"Le Compétiteur, prétendant au trône",1210,1295,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -445,11 +429,9 @@ fad1fef7-7252-558c-bc10-beabf4a33d06,Anne de Celje,Comtes de Celje (Slovénie),R
 8a60705c-144f-452a-ae17-7a7db4612168,Oda de Hesse,Conradiens / Carolingiens,Impératrice d'Occident,870,903,aucune image libre fiable trouvée automatiquement (Wikidata)
 17d68feb-b8a1-569e-a126-7eb3f7e452ee,Basilina,Constantiniens,Mère de Julien,,,sans aucune année connue : identification impossible automatiquement
 42f08ae4-8ba2-5c2e-8481-8c4e7ac5d76b,Constance Gallus,Constantiniens,César,,,sans aucune année connue : identification impossible automatiquement
-7f0c1f74-ca74-5b66-ab40-758359bd126b,Constance II,Constantiniens,Empereur romain,,361,aucune image libre fiable trouvée automatiquement (Wikidata)
 1418d70f-1f07-58b1-8d9f-598be87e3f88,Constant,Constantiniens,Empereur romain d'Occident,,350,aucune image libre fiable trouvée automatiquement (Wikidata)
 70131c76-5a79-5c83-9db9-410d0628e2d4,Constantia (épouse de Gratien),Constantiniens,Fille de Constance II,,,sans aucune année connue : identification impossible automatiquement
 42e23d84-a37c-5a01-a4a6-53cee94c211f,Constantin Ier,Constantiniens,Empereur romain (306-337),,337,aucune image libre fiable trouvée automatiquement (Wikidata)
-02e43629-6bb0-55ad-b919-0789b835f7fa,Constantin II,Constantiniens,Empereur romain d'Occident,,340,aucune image libre fiable trouvée automatiquement (Wikidata)
 9e042b24-3dbd-5604-a169-4d633d9543d9,Fausta,Constantiniens,Épouse de Constantin Ier,,,sans aucune année connue : identification impossible automatiquement
 590306ed-ac67-53b5-a219-0b7ce374843f,Faustine,Constantiniens,Mère de Constantia,,,sans aucune année connue : identification impossible automatiquement
 cea79c68-924f-5905-ac3d-80c46f0193ed,Flavius Dalmatius,Constantiniens,Fils de Constance Chlore et de Théodora,,,sans aucune année connue : identification impossible automatiquement
@@ -492,9 +474,7 @@ d863c053-8343-5210-b2cb-ed55e830cc69,Ghislaine Dommanget,Dommanget,"Princesse de
 7abe3346-0724-5017-b6b7-9adef4420935,Impératrice Huansi (Dou Miao),Dou,Impératrice de Chine,,172,aucune image libre fiable trouvée automatiquement (Wikidata)
 8380389e-66f1-578e-96cb-bbd2918beae5,Impératrice Zhangde (Dou),Dou,"Impératrice de Chine, mère adoptive de He",63,97,aucune image libre fiable trouvée automatiquement (Wikidata)
 eac6f5a9-8ea2-5317-84ad-77a2b9d73434,Élisabeth Douglas,Douglas,Duchesse en Bavière,,,sans aucune année connue : identification impossible automatiquement
-cfff8cbd-4f2e-58f7-b2ae-e3157a4507ee,Constantin X Doukas,Doukas,Empereur byzantin,1006,1067,aucune image libre fiable trouvée automatiquement (Wikidata)
 406e6488-f945-5af5-ae86-dce7d8dcad25,Eudocie Macrembolitissa,Doukas,"Impératrice byzantine, régente",1021,1096,aucune image libre fiable trouvée automatiquement (Wikidata)
-4d8ea4ff-49ba-5c46-bd0b-8c11b8864001,Michel VII Doukas,Doukas,Empereur byzantin,1050,1090,aucune image libre fiable trouvée automatiquement (Wikidata)
 56719fce-5494-5e17-90b6-1a0f94628ace,Romain IV Diogène,Doukas,Empereur byzantin,1032,1072,aucune image libre fiable trouvée automatiquement (Wikidata)
 8efec647-51a7-5073-a9ab-c9146a28449b,Irène Comnène Doukas,Doukas (Épire),Tsarine de Bulgarie,,,sans aucune année connue : identification impossible automatiquement
 2e965584-4251-5b7a-8b70-018670113845,Maria Draskovich de Trakostjan,Draskovich (Croatie),Duchesse de Bavière,1903,1969,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -507,7 +487,6 @@ f1844f54-1ae3-55e9-b074-2b0568decd00,David Ier,Dunkeld,Roi d'Écosse,1084,1153,a
 4cf8a604-da57-568e-a56b-254bb64c6535,Duncan II,Dunkeld,Roi d'Écosse,1060,1094,aucune image libre fiable trouvée automatiquement (Wikidata)
 477cdb51-d8d4-53ba-bc4c-3b90ad63a97e,"Henri de Huntingdon, comte de Northumbrie",Dunkeld,"Prince héritier, fils de David Ier",1114,1152,aucune image libre fiable trouvée automatiquement (Wikidata)
 72b20a0f-413e-56c0-9141-398789c2a554,Isabelle de Huntingdon,Dunkeld,Fille de David de Huntingdon,1176,1251,aucune image libre fiable trouvée automatiquement (Wikidata)
-1f3572af-335b-58da-b373-0804d4554700,Malcolm IV,Dunkeld,Roi d'Écosse,1141,1165,aucune image libre fiable trouvée automatiquement (Wikidata)
 50fcc5a9-ac37-5371-a4a8-d2fb3ec026d3,"Marguerite d'Écosse, reine de Norvège",Dunkeld,"Reine de Norvège, fille d'Alexandre III",1261,1283,aucune image libre fiable trouvée automatiquement (Wikidata)
 5101a699-da30-5ae7-b697-2e792458c3e6,Marguerite de Huntingdon,Dunkeld,"Fille de David de Huntingdon, mère de Devorguilla",1194,1228,aucune image libre fiable trouvée automatiquement (Wikidata)
 33eaa7fd-cc39-500a-ac29-14a697276673,Abdur Rahman Khan,Durrani et Barakzaï,Émir d'Afghanistan (1880-1901),1844,1901,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -551,11 +530,9 @@ f488cc99-6de6-5409-b89c-70f3db14c0a8,Akhénaton,Dynastie XVIII,Pharaon (règne :
 c4e8c6dc-8865-59eb-8b7e-8b61577cc091,Ânkhesenamon,Dynastie XVIII,Grande épouse royale de Toutânkhamon,-1348,,aucune image libre fiable trouvée automatiquement (Wikidata)
 44a1e863-62dc-5021-9724-560a568f9597,Hatchepsout,Dynastie XVIII,Reine puis pharaon (règne c. 1479-1458 av. J.-C.),-1505,-1458,aucune image libre fiable trouvée automatiquement (Wikidata)
 8d94a368-a8b8-5ee1-bf4a-157deb8af161,Néfertiti,Dynastie XVIII,Grande épouse royale d'Akhénaton,-1370,-1330,aucune image libre fiable trouvée automatiquement (Wikidata)
-1647f7c3-2225-5acd-b47b-5dddc1edbf20,Thoutmôsis Ier,Dynastie XVIII,Pharaon (règne : c. 1505-1493 av. J.-C.),,-1493,aucune image libre fiable trouvée automatiquement (Wikidata)
 6fcfb05d-a52e-534c-bc7b-26d188b09e84,Thoutmôsis II,Dynastie XVIII,Pharaon (règne : 1493-1479 av. J.-C.),,-1479,aucune image libre fiable trouvée automatiquement (Wikidata)
 9073a14a-d8d5-5e9b-b2fa-17aec13e318b,Thoutmôsis III,Dynastie XVIII,Pharaon (règne : 1479-1425 av. J.-C.),,,sans aucune année connue : identification impossible automatiquement
 0c954b62-d4ea-5dda-b09b-9d4eb10dc7c5,Thoutmôsis IV,Dynastie XVIII,Pharaon,,-1391,aucune image libre fiable trouvée automatiquement (Wikidata)
-c433bfd4-0d27-5656-91b5-9a8f44b92987,Tiyi,Dynastie XVIII,Grande épouse royale d'Amenhotep III,-1398,-1338,aucune image libre fiable trouvée automatiquement (Wikidata)
 9b4dc3f6-1ec2-5e21-b94a-dd8f71ca64ef,Toutânkhamon,Dynastie XVIII,Pharaon,-1342,-1323,aucune image libre fiable trouvée automatiquement (Wikidata)
 d4a10536-db03-578e-8f2a-cb0d5164a8a5,Artavazde II d'Arménie,Dynasties d'Arménie,Roi d'Arménie (-55 à -34),,-31,aucune image libre fiable trouvée automatiquement (Wikidata)
 8cd43672-8090-50dd-aee8-b9aaa63590ac,Ashot Ier d'Arménie,Dynasties d'Arménie,Premier roi bagratide d'Arménie (884-890),,890,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -565,9 +542,7 @@ f0557681-c3f6-5729-944b-77d7fda1d7fb,Tigrane II le Grand,Dynasties d'Arménie,Ro
 e2fc6144-aca4-5fea-b126-800f0c6806ce,Bethoc,Écosse,Fille de Malcolm II,,,sans aucune année connue : identification impossible automatiquement
 6b076ad8-7ab3-5e1e-adb1-9d487fc5f203,Cécile Månsdotter Eka,Eka,Noble suédoise,,,sans aucune année connue : identification impossible automatiquement
 ec8d0db8-8d2f-54bd-8bf8-42087b146154,Akbar II,Empire moghol,Empereur moghol (1806-1837),1760,1837,aucune image libre fiable trouvée automatiquement (Wikidata)
-9a14b806-f11a-521b-a5f2-3e548aa9b4a3,Babur,Empire moghol,Fondateur de l'Empire moghol (1526-1530),1483,1530,aucune image libre fiable trouvée automatiquement (Wikidata)
 2d2f859a-5799-5b6c-ba87-467578cea2c0,Bahadur Shah Ier,Empire moghol,Empereur moghol (1707-1712),1643,1712,aucune image libre fiable trouvée automatiquement (Wikidata)
-a39cce9c-c74d-5f26-9d2e-06c7a9a0fc3b,Humayun,Empire moghol,Empereur moghol (1530-1556),1508,1556,aucune image libre fiable trouvée automatiquement (Wikidata)
 2d2dd727-3809-58d9-9fea-2c84ace65ddb,Mumtaz Mahal,Empire moghol,"Impératrice, épouse de Shah Jahan",1593,1631,aucune image libre fiable trouvée automatiquement (Wikidata)
 961c8ff8-f9a2-55a0-b8d7-77f21c80d297,Shah Jahan,Empire moghol,"Empereur moghol (1628-1658), bâtisseur du Taj Mahal",1592,1666,aucune image libre fiable trouvée automatiquement (Wikidata)
 c276b670-1776-5c04-82c3-8f52daf66035,Borso d'Este,Este,Premier duc de Ferrare,1413,1471,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -579,7 +554,6 @@ dfacc6cd-3f5c-5c8e-b3a4-93bdaa892074,Éric II Emune,Estridsen,Roi de Danemark,10
 3c9c9a65-e7f7-568c-bd29-9bad5a026cc8,Ingeborg de Danemark (fille d'Éric IV),Estridsen,Reine de Norvège,,,sans aucune année connue : identification impossible automatiquement
 aaa520dd-2d8b-5f54-a65d-c5f6e73a601f,Knud IV le Saint,Estridsen,Roi de Danemark,1042,1086,aucune image libre fiable trouvée automatiquement (Wikidata)
 45ab789d-87f9-51f6-aa77-a54a5f6e3feb,Knud VI,Estridsen,Roi de Danemark,1162,1202,aucune image libre fiable trouvée automatiquement (Wikidata)
-ef4df279-a2d8-5578-b39f-4e3865aef537,Marguerite Ire de Danemark,Estridsen,"Reine de Danemark, de Norvège et de Suède",1353,1412,aucune image libre fiable trouvée automatiquement (Wikidata)
 345d74b4-9bc4-5875-90bb-09645b39ae57,Märta de Danemark,Estridsen,"Reine de Suède, épouse de Birger",,,sans aucune année connue : identification impossible automatiquement
 2ecdedea-0265-5940-9a41-95ede8602a6d,Niels,Estridsen,Roi de Danemark,1064,1134,aucune image libre fiable trouvée automatiquement (Wikidata)
 6bd780a2-425f-56ae-b9a3-ba68a41162af,Olaf Ier la Famine,Estridsen,Roi de Danemark,1050,1095,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -587,7 +561,6 @@ ef4df279-a2d8-5578-b39f-4e3865aef537,Marguerite Ire de Danemark,Estridsen,"Reine
 312ad662-e724-5d37-9947-590c598722d1,Sven II Estridsen,Estridsen,Roi de Danemark,1019,1076,aucune image libre fiable trouvée automatiquement (Wikidata)
 197964af-faef-528f-b382-263b86c59187,Valdemar Ier le Grand,Estridsen,Roi de Danemark,1131,1182,aucune image libre fiable trouvée automatiquement (Wikidata)
 c2744b96-1f61-578f-9686-a763df6a6e05,Valdemar II le Victorieux,Estridsen,Roi de Danemark,1170,1241,aucune image libre fiable trouvée automatiquement (Wikidata)
-34017186-23f9-5a0b-92af-cfae71e4d7ac,Blanche Ire de Navarre,Évreux (Navarre),Reine de Navarre (1425-1441),1387,1441,aucune image libre fiable trouvée automatiquement (Wikidata)
 1ae279f0-3665-5f00-acbe-d6c10b0193fa,Charles II le Mauvais,Évreux (Navarre),Roi de Navarre (1349-1387),1332,1387,aucune image libre fiable trouvée automatiquement (Wikidata)
 8eda31ec-5b8d-5d1c-a37d-bdc129839624,Charles III le Noble,Évreux (Navarre),Roi de Navarre (1387-1425),1361,1425,aucune image libre fiable trouvée automatiquement (Wikidata)
 bb9cb492-ebd3-5138-9217-5abf70d34e52,Jeanne II de Navarre,Évreux (Navarre),Reine de Navarre (1328-1349),1312,1349,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -605,7 +578,6 @@ e86a8dd6-3f30-53a9-9c6a-20332e154989,Go-En'yū (Cour du Nord),Famille impériale
 49bbf742-6cbd-52cf-95c1-9b4ae22964b0,Go-Kashiwabara,Famille impériale du Japon,Empereur du Japon (n° 104),1462,1526,aucune image libre fiable trouvée automatiquement (Wikidata)
 8ea66eb9-b95a-5c17-9d47-62f9ca1ee4ce,Go-Nara,Famille impériale du Japon,Empereur du Japon (n° 105),1495,1557,aucune image libre fiable trouvée automatiquement (Wikidata)
 eff53390-f909-5b34-8464-ab51cbdd6525,Go-Sai,Famille impériale du Japon,Empereur du Japon (n° 111),1638,1685,aucune image libre fiable trouvée automatiquement (Wikidata)
-418de991-8c08-5eb5-b8ef-ed9ada95ef44,Go-Sakuramachi,Famille impériale du Japon,Impératrice régnante du Japon (n° 117),1740,1813,aucune image libre fiable trouvée automatiquement (Wikidata)
 7c8df56c-ad9c-50d5-8f8c-e81d19603f12,Go-Uda,Famille impériale du Japon,Empereur du Japon (n° 91),1267,1324,aucune image libre fiable trouvée automatiquement (Wikidata)
 794cb3a3-3ed8-5b0a-a120-f6e7bc2e311c,Go-Yōzei,Famille impériale du Japon,Empereur du Japon (n° 107),1571,1617,aucune image libre fiable trouvée automatiquement (Wikidata)
 d4fbac19-9c28-57cc-bf67-c7905f3fbe93,Hanzei,Famille impériale du Japon,Empereur du Japon (n° 18),,,sans aucune année connue : identification impossible automatiquement
@@ -651,17 +623,14 @@ a6463f97-7793-5030-aa76-ac1cb5eafa53,Alexandre Farnèse,Farnèse,"Duc de Parme, 
 6360dcd6-5ebe-5f86-8c30-4252f5480e2a,Édouard II Farnèse,Farnèse,Prince héréditaire de Parme,1666,1693,aucune image libre fiable trouvée automatiquement (Wikidata)
 bbfa580b-0da5-50c6-b1cd-33bbe96ebedd,Octave Farnèse,Farnèse,Duc de Parme,1524,1586,aucune image libre fiable trouvée automatiquement (Wikidata)
 435d087e-08f1-5a1f-9204-52d3fc7c06f8,Pierre-Louis Farnèse,Farnèse,Premier duc de Parme,1503,1547,aucune image libre fiable trouvée automatiquement (Wikidata)
-e0eea2d5-24d4-5868-9990-ee0bff04c3c2,Al-Aziz Billah,Fatimides,Calife fatimide (975-996),955,996,aucune image libre fiable trouvée automatiquement (Wikidata)
 b6364da9-0558-5f16-8822-9039505a45bc,Al-Hakim bi-Amr Allah,Fatimides,Calife fatimide (996-1021),985,1021,aucune image libre fiable trouvée automatiquement (Wikidata)
 5cdcc8fd-c149-5322-a6e7-07e39e84ece7,Al-Mahdi Billah,Fatimides,Premier calife fatimide (909-934),874,934,aucune image libre fiable trouvée automatiquement (Wikidata)
 5ee44375-d9b9-57ad-a363-65202bd435f5,Al-Mansur Billah,Fatimides,Calife fatimide (946-953),914,953,aucune image libre fiable trouvée automatiquement (Wikidata)
 1f88adcf-7bcd-58ce-96ca-8a924dd45e47,Al-Mouizz li-Din Allah,Fatimides,"Calife fatimide (953-975), conquiert l'Égypte",931,975,aucune image libre fiable trouvée automatiquement (Wikidata)
 84b6db81-ef50-5789-9498-f1f3246f26fb,Al-Moustansir Billah,Fatimides,Calife fatimide (1036-1094),1029,1094,aucune image libre fiable trouvée automatiquement (Wikidata)
-0775c10c-7130-5ed6-bff5-764431c1465b,Al-Qaïm bi-Amr Allah,Fatimides,Calife fatimide (934-946),893,946,aucune image libre fiable trouvée automatiquement (Wikidata)
 9596fd33-72c9-5f22-9b18-ca670bcc2726,Az-Zahir li-Izaz Din Allah,Fatimides,Calife fatimide (1021-1036),1005,1036,aucune image libre fiable trouvée automatiquement (Wikidata)
 dc91e175-f022-5223-bae2-b766f21706a2,Feng Yuan (Zhaoyi),Feng,"Concubine de Yuan, mère de Liu Xing",,-6,aucune image libre fiable trouvée automatiquement (Wikidata)
 234bb352-1ef4-51cc-a6e7-1bad956fca74,Béatrice Fieschi,Fieschi,Seconde épouse de Thomas II,,,sans aucune année connue : identification impossible automatiquement
-3537d5e4-d17d-5f7e-afbe-3460de8f6184,Domitien,Flaviens,Empereur romain (81-96),51,96,aucune image libre fiable trouvée automatiquement (Wikidata)
 4e7094fc-14af-5e35-9b31-a814665a4010,Domitille la Jeune,Flaviens,Fille de Vespasien,45,,aucune image libre fiable trouvée automatiquement (Wikidata)
 1780f750-b227-5b08-93e7-0d87759fa31b,Julia Flavia,Flaviens,Fille de Titus (peut-être),,,sans aucune année connue : identification impossible automatiquement
 3bafdc8a-e92b-5f78-b65b-1008262a9bb4,Titus,Flaviens,Empereur romain (79-81),39,81,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -688,7 +657,6 @@ ca3e86c8-fe9b-5098-b599-f1418270948f,Euphémie de Suède,Folkung,Duchesse de Mec
 9b163e34-22f2-5ce9-b60d-c9d946cbd726,Ingeborg Magnusdotter,Folkung,Fille de Magnus Ladulås,1277,1319,aucune image libre fiable trouvée automatiquement (Wikidata)
 cd273ee1-5abe-5471-943d-21f4ca472800,Ingeborg Valdemarsdotter,Folkung,Enfant de Valdemar,1263,1292,aucune image libre fiable trouvée automatiquement (Wikidata)
 07740dcc-5ec4-52a6-8950-52012bb91a5c,Magnus Birgersson,Folkung,Enfant de Birger,1300,1320,aucune image libre fiable trouvée automatiquement (Wikidata)
-58207ae0-4721-52e5-9f0b-6d96eae00f6a,Magnus Ladulås,Folkung,Roi de Suède,1240,1290,aucune image libre fiable trouvée automatiquement (Wikidata)
 4ff2c159-96d6-5302-ac15-1db12ddfdead,Magnus Minniskiöld,Folkung,Noble de Bjälbo,,,sans aucune année connue : identification impossible automatiquement
 e9ce6c7e-2712-54e4-8a51-9db5c9976599,Marguerite Valdemarsdotter,Folkung,Enfant de Valdemar,,,sans aucune année connue : identification impossible automatiquement
 971e418e-749d-5fd3-a43e-ca33601e80cb,Marina Valdemarsdotter,Folkung,Enfant de Valdemar,,,sans aucune année connue : identification impossible automatiquement
@@ -711,7 +679,6 @@ b59daa60-c927-5fb0-b5cd-c00701bba5ac,Vytautas le Grand,Gediminides,Grand-duc de 
 dc0ad3f1-1fd8-5d2e-a734-73e81c0afee7,Aldona de Lituanie,Gediminides (Lituanie),Reine de Pologne,1309,1339,aucune image libre fiable trouvée automatiquement (Wikidata)
 ba967f1a-1d50-599c-a5e4-7101de90325a,Sophie de Lituanie (fille de Vytautas),Gediminides (Lituanie),Grande-princesse de Moscou,,,sans aucune année connue : identification impossible automatiquement
 b4feb0b9-f69d-5e28-ba19-22f440523aa7,Marguerite de Genève,Genève,Comtesse de Savoie,,,sans aucune année connue : identification impossible automatiquement
-c656cb7f-21bb-5426-8a6b-930b4e684ae0,Ariq Böke,Gengiskhanides,Prétendant au grand khanat,1219,1266,aucune image libre fiable trouvée automatiquement (Wikidata)
 87050386-3924-507f-b0d5-9fe04fce8f52,Ayurbarwada (Yuan Renzong),Gengiskhanides,Empereur Yuan (1311-1320),1285,1320,aucune image libre fiable trouvée automatiquement (Wikidata)
 1685d2bc-7a6d-54e5-817c-88c31928700b,Berke,Gengiskhanides,Khan de la Horde d'Or (1257-1266),1207,1266,aucune image libre fiable trouvée automatiquement (Wikidata)
 01402455-ef11-5a78-a0cf-04f3a9ba2e40,Darmabala,Gengiskhanides,Petit-fils de Kubilaï,1264,1292,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -719,11 +686,7 @@ c656cb7f-21bb-5426-8a6b-930b4e684ae0,Ariq Böke,Gengiskhanides,Prétendant au gr
 67d76c43-cf2f-5f4d-aa5f-c6d87e479026,Djötchi,Gengiskhanides,Fils aîné de Gengis Khan,1182,1225,aucune image libre fiable trouvée automatiquement (Wikidata)
 09649f66-7404-50c3-99e9-ca0799c85d8f,Gammala,Gengiskhanides,Petit-fils de Kubilaï,1263,1302,aucune image libre fiable trouvée automatiquement (Wikidata)
 e9d2bdea-41e5-53c2-ab0d-d2c0c8e9cd62,Gegeen Khan (Yuan Yingzong),Gengiskhanides,Empereur Yuan (1320-1323),1303,1323,aucune image libre fiable trouvée automatiquement (Wikidata)
-4ee3faef-a159-514f-ae3d-0767de865d05,Gengis Khan (Temüjin),Gengiskhanides,Fondateur de l'Empire mongol,1162,1227,aucune image libre fiable trouvée automatiquement (Wikidata)
-7ca95b8a-c766-5c28-ba25-70feefec7528,Kubilaï Khan (Yuan Shizu),Gengiskhanides,"Grand khan, fondateur de la dynastie Yuan (1271-1294)",1215,1294,aucune image libre fiable trouvée automatiquement (Wikidata)
-b0713b53-8994-5aad-943d-f9374f967121,Külüg Khan (Yuan Wuzong),Gengiskhanides,Empereur Yuan (1307-1311),1281,1311,aucune image libre fiable trouvée automatiquement (Wikidata)
 83beb51f-1a34-569d-9ecd-03160cde2831,Kusala (Yuan Mingzong),Gengiskhanides,Empereur Yuan (1329),1300,1329,aucune image libre fiable trouvée automatiquement (Wikidata)
-7c1bdcb4-362f-5991-b204-cb2c886aff81,Ögödei,Gengiskhanides,Grand khan (1229-1241),1186,1241,aucune image libre fiable trouvée automatiquement (Wikidata)
 1e09858f-09b0-501d-bed7-acfe5913929a,Rinchinbal (Yuan Ningzong),Gengiskhanides,Empereur Yuan (1332),1326,1332,aucune image libre fiable trouvée automatiquement (Wikidata)
 315f0c13-0384-5a90-ac7e-2225be86acdd,Toghon Temür (Yuan Huizong),Gengiskhanides,Dernier empereur Yuan (1333-1368),1320,1370,aucune image libre fiable trouvée automatiquement (Wikidata)
 1461633a-e743-5696-afc5-030f759ca481,Tugh Temür (Yuan Wenzong),Gengiskhanides,Empereur Yuan (1328-1332),1304,1332,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -878,7 +841,6 @@ dbeda8c9-9718-5f95-a838-46f5b7ad62b6,Han Huan (Liu Zhi),Han (Liu),Empereur de Ch
 f1e208b6-c8e6-56ce-95cb-b5824ac04e79,Han Shun (Liu Bao),Han (Liu),Empereur de Chine (125 à 144),115,144,aucune image libre fiable trouvée automatiquement (Wikidata)
 b4de90a2-99a2-5a9e-8681-45a14b5bc638,Han Wen (Liu Heng),Han (Liu),Empereur de Chine (-180 à -157),-203,-157,aucune image libre fiable trouvée automatiquement (Wikidata)
 2a7e43b4-9ffe-5574-bffc-902b1718a76d,Han Wu (Liu Che),Han (Liu),Empereur de Chine (-141 à -87),-156,-87,aucune image libre fiable trouvée automatiquement (Wikidata)
-55dbd430-050d-53a6-a16f-c0a9f7eb291a,Han Xian (Liu Xie),Han (Liu),"Empereur de Chine (189 à 220), dernier empereur Han",181,234,aucune image libre fiable trouvée automatiquement (Wikidata)
 5e07b8f6-1e31-57c8-9852-dde7160fc4b7,Han Yuan (Liu Shi),Han (Liu),Empereur de Chine (-48 à -33),-75,-33,aucune image libre fiable trouvée automatiquement (Wikidata)
 5780f503-0e63-571f-97f4-70095b982d87,Han Zhi (Liu Zuan),Han (Liu),"Empereur de Chine (145-146), mort à 7-8 ans",138,146,aucune image libre fiable trouvée automatiquement (Wikidata)
 7e9f29a0-a17f-5d6d-8765-8cb47f5bfe16,Liu Chang (père de Ling),Han (Liu),Père de Ling,,,sans aucune année connue : identification impossible automatiquement
@@ -918,12 +880,9 @@ f66a8fd0-fa6b-5d7e-8642-f2bca321684a,Antigone Mattathias,Hasmonéens et Hérodie
 405eb31c-5364-5927-92de-12be524ed4ee,Aristobule II,Hasmonéens et Hérodiens,Roi de Judée (-66 à -63),,-49,aucune image libre fiable trouvée automatiquement (Wikidata)
 b0f51325-78c1-5f0e-91d9-b09cb5de1489,Bérénice (princesse hérodienne),Hasmonéens et Hérodiens,"Fille d'Agrippa Ier, compagne de Titus",28,,aucune image libre fiable trouvée automatiquement (Wikidata)
 b3b7f90c-ab69-505c-8e13-41e37c78a77d,Hérode Agrippa Ier,Hasmonéens et Hérodiens,Roi de Judée (41-44),-11,44,aucune image libre fiable trouvée automatiquement (Wikidata)
-7c230fcf-84b3-5b25-aa69-6bd06d7c6b92,Hérode Agrippa II,Hasmonéens et Hérodiens,Roi de Chalcis puis de Batanée (50-92/100),27,100,aucune image libre fiable trouvée automatiquement (Wikidata)
-b7e662eb-352e-5599-9e00-4280f718712b,Hérode Antipas,Hasmonéens et Hérodiens,Tétrarque de Galilée et de Pérée,-20,39,aucune image libre fiable trouvée automatiquement (Wikidata)
 450f329d-d7ae-57fb-bd1d-2b58cbf598a9,Hérode Archélaüs,Hasmonéens et Hérodiens,Ethnarque de Judée (-4 à 6),-23,18,aucune image libre fiable trouvée automatiquement (Wikidata)
 65fdf014-2806-537e-ae6b-ae865371afd3,Hérode le Grand,Hasmonéens et Hérodiens,Roi de Judée (-37 à -4),-72,-4,aucune image libre fiable trouvée automatiquement (Wikidata)
 338264bc-566e-5606-8041-42419dc6099c,Hérode Philippe II,Hasmonéens et Hérodiens,Tétrarque d'Iturée et de Trachonitide,-26,34,aucune image libre fiable trouvée automatiquement (Wikidata)
-a0a4e6dc-e464-593a-ada4-3e522180f90d,Hyrcan II,Hasmonéens et Hérodiens,Grand prêtre et ethnarque de Judée,-110,-30,aucune image libre fiable trouvée automatiquement (Wikidata)
 b1d62dcf-11c1-5cb5-ae3e-455308d752d4,Jean Hyrcan Ier,Hasmonéens et Hérodiens,Grand prêtre et ethnarque de Judée (-134 à -104),-164,-104,aucune image libre fiable trouvée automatiquement (Wikidata)
 8ecc2e2a-20d6-59f5-8b12-d120865c10c4,Judas Maccabée,Hasmonéens et Hérodiens,Chef de la révolte des Maccabées,-190,-160,aucune image libre fiable trouvée automatiquement (Wikidata)
 baf684e4-2528-55a2-8ee0-6743c83a3f55,Mariamne l'Hasmonéenne,Hasmonéens et Hérodiens,Épouse d'Hérode le Grand,,-29,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -931,16 +890,10 @@ d28a77f0-9109-546e-9cb7-4db677773ae2,Mattathias,Hasmonéens et Hérodiens,"Prêt
 f796998a-1831-56f3-920f-fa9ae89f297d,Simon Maccabée,Hasmonéens et Hérodiens,Grand prêtre et ethnarque (-142 à -135),-184,-135,aucune image libre fiable trouvée automatiquement (Wikidata)
 cfaef95f-43b2-5c43-becc-e8782facb573,Bohémond Ier de Tarente,Hauteville,"Prince d'Antioche, chef de la 1re croisade",1058,1111,aucune image libre fiable trouvée automatiquement (Wikidata)
 6c08352a-1d4a-5e3a-8457-9b17f328240f,Bohémond II d'Antioche,Hauteville,Prince d'Antioche,1108,1130,aucune image libre fiable trouvée automatiquement (Wikidata)
-3f15cd4f-a764-5721-ab14-721d356f8363,Drogon de Hauteville,Hauteville,Comte d'Apulie,1010,1051,aucune image libre fiable trouvée automatiquement (Wikidata)
-0c33dd90-fe79-5979-97c2-50f153389464,Guillaume Bras-de-Fer,Hauteville,Premier comte d'Apulie,1010,1046,aucune image libre fiable trouvée automatiquement (Wikidata)
 2b6baa10-1b65-5a35-bf3b-2f3e308a05be,Guillaume Ier le Mauvais,Hauteville,Roi de Sicile,1131,1166,aucune image libre fiable trouvée automatiquement (Wikidata)
 ae11a514-334d-5fb8-b3d9-9bb982f21ad2,Guillaume II le Bon,Hauteville,Roi de Sicile,1153,1189,aucune image libre fiable trouvée automatiquement (Wikidata)
-5a8ea3eb-7c1d-5a44-add5-079831d6e2b8,Onfroi de Hauteville,Hauteville,Comte d'Apulie,1010,1057,aucune image libre fiable trouvée automatiquement (Wikidata)
 147883b2-250e-542c-bc5a-07c568536c51,Robert Guiscard,Hauteville,Duc de Pouille et de Calabre,1015,1085,aucune image libre fiable trouvée automatiquement (Wikidata)
-9927b075-c15d-519b-9c8c-012e974b4ebb,Roger Borsa,Hauteville,Duc de Pouille,1060,1111,aucune image libre fiable trouvée automatiquement (Wikidata)
-e79e4742-367f-514c-b87b-b9a8d7ccbfd2,Roger Ier de Sicile,Hauteville,Grand comte de Sicile,1031,1101,aucune image libre fiable trouvée automatiquement (Wikidata)
 1592762d-d1a4-59eb-81a8-bfb4b10b3156,"Roger, duc de Pouille",Hauteville,Fils de Roger II,1118,1148,aucune image libre fiable trouvée automatiquement (Wikidata)
-90a6febb-27ff-5eed-92e8-3cb353329f5d,Tancrède de Hauteville,Hauteville,"Seigneur normand, père des Hauteville d'Italie",980,1041,aucune image libre fiable trouvée automatiquement (Wikidata)
 3e145ffa-5cdc-5e8e-9010-8c7098a158e1,Félicie de Sicile,Hauteville (Sicile),Reine de Hongrie,,,sans aucune année connue : identification impossible automatiquement
 92bbb805-7784-5b65-954d-1d7abe487aa9,Dame He (mère de Sun Hao),He,"Concubine de Sun He, impératrice douairière He",,,sans aucune année connue : identification impossible automatiquement
 d7cf24d1-2e9f-549c-8659-034321e8db68,He Fani (impératrice Muzhang),He,Impératrice de Chine,339,404,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -981,7 +934,6 @@ e441adc9-92a1-5e13-af13-11a08ce65182,Mechtilde de Holstein,Holstein,Seconde épo
 87ac2cd5-c44f-5594-9b84-bffa4f28ecc0,Charles-Gustave de Suède,Holstein-Gottorp,Duc de Småland,1782,1783,aucune image libre fiable trouvée automatiquement (Wikidata)
 40f3be2c-b0d2-59b3-a0ac-61cba935a1fe,Charles-Gustave de Suède (1802-1805),Holstein-Gottorp,Grand-duc de Finlande,1802,1805,aucune image libre fiable trouvée automatiquement (Wikidata)
 d5e11d62-c49f-53d7-9b3b-9ad0c31aea02,"Gustave de Suède, prince de Vasa",Holstein-Gottorp,Prince héritier,1799,1877,aucune image libre fiable trouvée automatiquement (Wikidata)
-1d37478a-cc5e-521e-9e86-49583273558a,Gustave IV Adolphe,Holstein-Gottorp,Roi de Suède,1778,1837,aucune image libre fiable trouvée automatiquement (Wikidata)
 e2a0d9c5-7f6b-51e1-9194-fb9f0d4b7443,Hedwige de Holstein-Gottorp,Holstein-Gottorp,Comtesse palatine de Sulzbach,1603,1657,aucune image libre fiable trouvée automatiquement (Wikidata)
 2ffbb9e9-365f-54ba-94e2-ddec3234893d,Hedwige-Élisabeth-Charlotte de Holstein-Gottorp,Holstein-Gottorp,Reine de Suède,1759,1818,aucune image libre fiable trouvée automatiquement (Wikidata)
 27571788-e385-56b3-8481-7e31ccda743d,Michel Alexandrovitch,Holstein-Gottorp-Romanov,"Grand-duc, désigné successeur de Nicolas II (1917)",1878,1918,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1053,7 +1005,6 @@ a2363b5a-cf15-5583-a052-61f006c699d3,Sejong le Grand (Yi Do),Joseon (Yi),"Roi (1
 8f10ab82-b70b-53b0-9e8c-c0e8ad342c57,Seongjong (Yi Hyeol),Joseon (Yi),Roi (1469-1494),1457,1494,aucune image libre fiable trouvée automatiquement (Wikidata)
 439dd911-bae0-51f3-93c6-e70beb4e9fd4,Taejong (Yi Bang-won),Joseon (Yi),Roi (1400-1418),1367,1422,aucune image libre fiable trouvée automatiquement (Wikidata)
 cc4ed8e3-bb10-5592-a206-d0f9f1189042,Yejong (Yi Hwang),Joseon (Yi),Roi (1468-1469),1450,1469,aucune image libre fiable trouvée automatiquement (Wikidata)
-5e8a4ffd-1ead-5a16-a30d-4e949723c8d4,Yeonsangun (Yi Yung),Joseon (Yi),"Roi (1494-1506), détrôné",1476,1506,aucune image libre fiable trouvée automatiquement (Wikidata)
 e12fafad-0f57-5082-9deb-152d5d443000,Maria Chvarnovna,Jotvingiens (Yatvag/Tchèque ?),Grande-princesse de Vladimir,,1206,aucune image libre fiable trouvée automatiquement (Wikidata)
 74748684-0fac-570a-9003-bdd00f9aa087,Jelena Jovanović (épouse de Karađorđe),Jovanović (Serbie),Épouse de Karađorđe,,,sans aucune année connue : identification impossible automatiquement
 062d2ec2-2201-585c-af3d-045a9956805a,Agrippa Postumus,Julio-Claudiens,Fils d'Agrippa et de Julia l'Aînée,,,sans aucune année connue : identification impossible automatiquement
@@ -1065,20 +1016,14 @@ b9bba75c-72c7-58dc-a374-39b0297993c6,Antonia la Jeune,Julio-Claudiens,Mère de G
 b24c6da6-b52e-5383-addc-b11f620bad2e,Britannicus,Julio-Claudiens,Fils de Claude,,,sans aucune année connue : identification impossible automatiquement
 47ba6475-8eb9-5ba5-b1cf-8b346a0230a0,Caligula,Julio-Claudiens,Empereur romain (37-41),,41,aucune image libre fiable trouvée automatiquement (Wikidata)
 5bb58af1-0620-5808-ab9f-5c6b6d7ffeec,Claude,Julio-Claudiens,Empereur romain (41-54),,54,aucune image libre fiable trouvée automatiquement (Wikidata)
-ceefa1b3-9e20-5b8f-a00c-43dc78dede32,Drusus (Nero Claudius Drusus),Julio-Claudiens,"Fils de Livie, père de Germanicus et de Claude",,-9,aucune image libre fiable trouvée automatiquement (Wikidata)
-17e37e8d-bd8d-566c-9a0b-97e7967484d4,Gaius Caesar,Julio-Claudiens,Fils d'Agrippa et de Julia l'Aînée,,4,aucune image libre fiable trouvée automatiquement (Wikidata)
-d50c479f-c18a-506c-b1c7-cacde927ba9b,Germanicus,Julio-Claudiens,Père de Caligula,,19,aucune image libre fiable trouvée automatiquement (Wikidata)
 5fe7da82-6b61-5f72-aeeb-92e928c9a57e,Gnaeus Domitius Ahenobarbus (consul 32),Julio-Claudiens,Père de Néron,,,sans aucune année connue : identification impossible automatiquement
 bc39726d-1899-56a0-9004-ccbe146623fc,Jules César,Julio-Claudiens,Père adoptif d'Auguste,,,sans aucune année connue : identification impossible automatiquement
 2977dead-9a10-5030-ad09-fcfcf4d3a14e,Julia l'Aînée,Julio-Claudiens,Fille d'Auguste,,,sans aucune année connue : identification impossible automatiquement
 24adb1b3-dd01-5b00-a029-920730e34074,Julia la Jeune,Julio-Claudiens,Fille d'Agrippa et de Julia l'Aînée,,,sans aucune année connue : identification impossible automatiquement
 a0123866-ea7e-55b9-a519-6419e655bef9,Livie,Julio-Claudiens,Mère de Tibère et de Drusus,,,sans aucune année connue : identification impossible automatiquement
 b60b57e2-7b14-5cf1-8a66-d0c798e92816,Lucius Caesar,Julio-Claudiens,Fils d'Agrippa et de Julia l'Aînée,,2,aucune image libre fiable trouvée automatiquement (Wikidata)
-7db3910d-166d-514c-8fc6-ab656b6407ff,Marcus Vipsanius Agrippa,Julio-Claudiens,"Général, père de Gaius, Lucius, Julia la Jeune, Agrippine l'Aînée",,-12,aucune image libre fiable trouvée automatiquement (Wikidata)
 f48360b3-e62f-597f-ac78-3169d17e883f,Messaline,Julio-Claudiens,Épouse de Claude,,,sans aucune année connue : identification impossible automatiquement
-d2bfe8b7-d5c0-575e-9f72-6626226f73b0,Néron,Julio-Claudiens,Empereur romain (54-68),,68,aucune image libre fiable trouvée automatiquement (Wikidata)
 2289130f-ef68-5043-a195-e35eb316ec0f,Octavie (Claudia Octavia),Julio-Claudiens,Fille de Claude et de Messaline,,,sans aucune année connue : identification impossible automatiquement
-be8d604d-77b8-5c7c-9502-631d65b13d78,Tibère,Julio-Claudiens,Empereur romain (14-37),,37,aucune image libre fiable trouvée automatiquement (Wikidata)
 2ffff5e4-a8f2-5c4d-9dec-f0fba3c0b104,Tiberius Claudius Nero (préteur),Julio-Claudiens,Père de Tibère et de Drusus,,,sans aucune année connue : identification impossible automatiquement
 39da8009-8b9d-53ac-b538-46cea7691811,Maria Temrioukovna,Kabardes (Caucase),Tsarine,,1569,aucune image libre fiable trouvée automatiquement (Wikidata)
 5c95a47a-1c14-576b-87af-f17f8fa94e68,Alexandre Ier de Yougoslavie,Karađorđević,"Roi des Serbes, Croates et Slovènes puis de Yougoslavie (1921-1934)",1888,1934,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1097,13 +1042,10 @@ b56b09a9-7304-5e20-bcf0-ef2f4f9123c6,Kerei Khan,Khanat kazakh,Khan kazakh (1456-
 4609fe4a-f3de-50da-8a85-479cf9636a8c,Shygai Khan,Khanat kazakh,Khan kazakh (1580-1582),,,sans aucune année connue : identification impossible automatiquement
 db7745b8-936c-575e-8500-d4647fb4659c,Tauekel Khan,Khanat kazakh,Khan kazakh (1582-1598),,,sans aucune année connue : identification impossible automatiquement
 527bd60c-88f4-5557-9661-1b453458d4cb,Börte,Khongirad,Première épouse de Gengis Khan,1161,1230,aucune image libre fiable trouvée automatiquement (Wikidata)
-5185a4a1-f9ff-552b-8146-b55d48f6e4cf,Chabi,Khongirad,"Impératrice, épouse de Kubilaï",1216,1281,aucune image libre fiable trouvée automatiquement (Wikidata)
 b9c17442-780c-5330-b7ab-44b73c398fa8,Françoise Kinsky de Wchinitz et Tettau,Kinsky (Bohême),Princesse de Liechtenstein,1813,1881,aucune image libre fiable trouvée automatiquement (Wikidata)
 5c92a685-d57e-565b-9be0-83b5d49a649d,Marie Kinsky de Wchinitz et Tettau,Kinsky (Bohême),Princesse de Liechtenstein,1940,2021,aucune image libre fiable trouvée automatiquement (Wikidata)
 749672eb-b958-5e2c-9142-54d2b893c04c,Alaungpaya,Konbaung,Fondateur de la dynastie Konbaung (1752-1760),1714,1760,aucune image libre fiable trouvée automatiquement (Wikidata)
 a993c349-bc1c-5a7f-bf37-9a2c053f383b,Bagyidaw,Konbaung,Roi de Birmanie (1819-1837),1784,1846,aucune image libre fiable trouvée automatiquement (Wikidata)
-9c341373-36a1-5233-a238-fa6929a3aaea,Bodawpaya,Konbaung,Roi de Birmanie (1782-1819),1745,1819,aucune image libre fiable trouvée automatiquement (Wikidata)
-5157210f-260c-56b7-b247-970238bc7a9a,Hsinbyushin,Konbaung,Roi de Birmanie (1763-1776),1736,1776,aucune image libre fiable trouvée automatiquement (Wikidata)
 65892269-4497-51fa-bcd8-3095b42657bc,Naungdawgyi,Konbaung,Roi de Birmanie (1760-1763),1734,1763,aucune image libre fiable trouvée automatiquement (Wikidata)
 24157bbb-03ee-532b-a718-c00fe8ff4408,Pagan Min,Konbaung,Roi de Birmanie (1846-1853),1811,1880,aucune image libre fiable trouvée automatiquement (Wikidata)
 6df6a56f-8146-5b62-beab-9e30bfbcf398,Thado Minsaw,Konbaung,"Prince, fils de Bodawpaya",,,sans aucune année connue : identification impossible automatiquement
@@ -1208,7 +1150,6 @@ a7048bf4-a34f-59d6-811e-fc3abad42dbf,Jacques II de Chypre (le Bâtard),Lusignan,
 521b8ec7-ca53-5a39-bbfe-e176d608c68d,Alexandre,Macédonienne,Empereur byzantin,870,913,aucune image libre fiable trouvée automatiquement (Wikidata)
 b0e457c7-62f1-51b4-b04a-3977ebf0de45,Basile Ier,Macédonienne,Empereur byzantin,811,886,aucune image libre fiable trouvée automatiquement (Wikidata)
 6c5be58b-788e-5a91-ae4c-a6498c1f659f,Constantin IX Monomaque,Macédonienne,Empereur byzantin,1000,1055,aucune image libre fiable trouvée automatiquement (Wikidata)
-df0f37d8-35fc-5afa-8ec5-e2245d798950,Constantin VIII,Macédonienne,Empereur byzantin,960,1028,aucune image libre fiable trouvée automatiquement (Wikidata)
 96ffef2c-2a32-5ca0-bed1-0d69d4c00ed0,Jean Ier Tzimiskès,Macédonienne,Empereur byzantin,925,976,aucune image libre fiable trouvée automatiquement (Wikidata)
 5da4451b-ff41-5de0-af47-9cbc2b37d01b,Michel IV le Paphlagonien,Macédonienne,Empereur byzantin,1010,1041,aucune image libre fiable trouvée automatiquement (Wikidata)
 729c38c4-bffc-5fe7-b06f-43103979b5b0,Michel V Calaphate,Macédonienne,Empereur byzantin,1015,1042,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1217,7 +1158,6 @@ a6d5f4da-e59d-520e-ae27-590f3288759c,Nicéphore II Phocas,Macédonienne,Empereur
 6247fa62-f88f-5ce1-a548-32ff61245022,Romain Ier Lécapène,Macédonienne,Empereur byzantin,,948,aucune image libre fiable trouvée automatiquement (Wikidata)
 3951bb06-7e64-55dd-86f9-e7c8cba03498,Romain II,Macédonienne,Empereur byzantin,938,963,aucune image libre fiable trouvée automatiquement (Wikidata)
 8bd16c09-2efa-5e75-a7b0-c90340f74af1,Romain III Argyre,Macédonienne,Empereur byzantin,968,1034,aucune image libre fiable trouvée automatiquement (Wikidata)
-a501d1db-b999-524b-8eca-803689f66a20,Théodora Porphyrogénète,Macédonienne,Impératrice byzantine,984,1056,aucune image libre fiable trouvée automatiquement (Wikidata)
 e69e4dd3-6082-5c4a-a22d-878915d32f06,Anne Porphyrogénète,Macédoniens (Byzance),"Princesse byzantine, épouse de Vladimir Ier",963,1011,aucune image libre fiable trouvée automatiquement (Wikidata)
 e268c95a-004f-4d64-9fe0-5b768ec0b9fa,Marguerite d'Anjou,Maison capétienne d'Anjou-Sicile,Comtesse d'Anjou et du Maine,1273,1299,aucune image libre fiable trouvée automatiquement (Wikidata)
 6cc65d8b-88d5-4fa5-a1a8-ba862d98979b,Amlaíb,Maison d'Alpin,Roi d'Écosse,,977,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1279,7 +1219,6 @@ bf284f14-573b-4906-9b25-1d576300494f,Imagina de Limbourg-Isenburg,Maison de Limb
 e185b883-3164-45c9-bc96-607adf9b076f,Élisabeth de Luxembourg,Maison de Luxembourg,Reine des Romains,1409,1442,aucune image libre fiable trouvée automatiquement (Wikidata)
 260a33dd-8a55-4ee4-a736-93d99f2bf63d,Procope de Moravie,Maison de Luxembourg,Margrave de Moravie,1355,1405,aucune image libre fiable trouvée automatiquement (Wikidata)
 cb85f437-43db-4910-8202-ecc5dc7b9d28,Wenceslas,Maison de Luxembourg,Roi des Romains (déposé en 1400),1361,1419,aucune image libre fiable trouvée automatiquement (Wikidata)
-cedf3a37-fc3a-4c1b-93a0-15c8d6eca485,Adolf de Nassau,Maison de Nassau,Roi des Romains,1255,1298,aucune image libre fiable trouvée automatiquement (Wikidata)
 cb4194a5-6c48-4cc2-adf1-17cc8aed5508,Gerlach Ier de Nassau,Maison de Nassau,Comte de Nassau,1288,1361,aucune image libre fiable trouvée automatiquement (Wikidata)
 9ca79a93-1e8b-4b59-8bbd-b36c8a4a4075,Gerlach Ier de Nassau,Maison de Nassau,Comte de Nassau,1288,1361,aucune image libre fiable trouvée automatiquement (Wikidata)
 0b08be0d-0f7d-4051-8667-401d53b99497,Ruprecht de Nassau,Maison de Nassau,Comte de Nassau,1282,1304,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1417,7 +1356,6 @@ bc139f8a-fce5-526b-bf68-299f9edde932,Zhengde (Zhu Houzhao),Ming (Zhu),Empereur (
 6886691a-64d9-5480-bafd-7918f43e611c,"Zhu Youyuan, prince de Xing",Ming (Zhu),Père de Jiajing,1476,1519,aucune image libre fiable trouvée automatiquement (Wikidata)
 c4958146-b46a-507a-af29-6edf180143dd,Sophie de Minsk,Minsk (Riourikides),Reine de Danemark,1140,1198,aucune image libre fiable trouvée automatiquement (Wikidata)
 517edffc-4b36-5385-bf13-9a39b6e1507b,Ranavalona I,Monarchie merina,Reine de Madagascar (1828-1861),1778,1861,aucune image libre fiable trouvée automatiquement (Wikidata)
-1223b0dc-f319-55a6-b815-bdb3e7395af1,Rasoherina,Monarchie merina,Reine de Madagascar (1863-1868),1814,1868,aucune image libre fiable trouvée automatiquement (Wikidata)
 5e1c693a-e77d-5d8d-a207-8d5a1021c630,Adélaïde de Montferrat,Montferrat,Duchesse de Brunswick-Lunebourg,,,sans aucune année connue : identification impossible automatiquement
 b192b919-f840-55ef-bb37-bba1f50e2fc5,Yolande de Montferrat,Montferrat,Comtesse de Savoie,,,sans aucune année connue : identification impossible automatiquement
 585b909a-e605-550c-9bff-cc0bfc7ff610,Gruoch,Moray,"Reine d'Écosse, épouse de Macbeth",1015,1058,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1454,7 +1392,6 @@ ab4675ee-b364-5f7c-b225-8c580c0a67f6,Guillaume de Nassau-Dillenbourg,Nassau,Comt
 654e05f3-5c75-5291-8503-1bfa96e40f3a,Jeanne de Nassau-Sarrebruck,Nassau-Sarrebruck,Comtesse palatine de Simmern,1464,1521,aucune image libre fiable trouvée automatiquement (Wikidata)
 b0575dee-0eda-59c3-a17d-d06a9e65d145,Amélie de Nassau-Siegen,Nassau-Siegen,Comtesse palatine de Sulzbach,,,sans aucune année connue : identification impossible automatiquement
 41c3994b-d1db-58b0-a24e-b10f95cf5010,Anne de Nassau-Siegen,Nassau-Siegen,Duchesse de Brunswick-Lunebourg,,,sans aucune année connue : identification impossible automatiquement
-5be6c288-129b-5d31-9f0b-d4088ffc831e,Alix de Luxembourg,Nassau-Weilburg,Princesse de Ligne,1929,2019,aucune image libre fiable trouvée automatiquement (Wikidata)
 69a6e43d-c2de-5cd3-be52-a569bcd6e190,Charles de Luxembourg,Nassau-Weilburg,Prince,1927,1977,aucune image libre fiable trouvée automatiquement (Wikidata)
 1fccc06d-b827-550f-914d-2097bfba207a,Élisabeth de Luxembourg,Nassau-Weilburg,"Princesse, duchesse de Hohenberg",1922,2011,aucune image libre fiable trouvée automatiquement (Wikidata)
 58a06e35-f0e9-5a48-8dae-883cce479dad,Guillaume IV de Luxembourg,Nassau-Weilburg,Grand-duc de Luxembourg (1905-1912),1852,1912,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1473,15 +1410,12 @@ d328203e-a789-58d1-9fcf-2b94ee6d06df,Stefan Vladislav II,Nemanjić,Roi de Syrmie
 5ffc7908-f570-5ef6-ad7a-306e7f7cfe4d,Vukan Nemanjić,Nemanjić,"Prince de Dioclée, grand-prince (1202-1204)",,,sans aucune année connue : identification impossible automatiquement
 24f135d0-6276-5b75-aca7-053739955206,Antonin le Pieux,Nerva-Antonins,Empereur romain (138-161),,,sans aucune année connue : identification impossible automatiquement
 f3237645-3d63-5b86-b686-ee253ff7bfe2,Commode,Nerva-Antonins,Empereur romain (177-192),,192,aucune image libre fiable trouvée automatiquement (Wikidata)
-a2c8f0ee-5c87-55e4-9a2b-d582dd29fe90,Hadrien,Nerva-Antonins,Empereur romain (117-138),,138,aucune image libre fiable trouvée automatiquement (Wikidata)
-eb5bfeed-edfd-52d4-ae0f-cce62c1df817,Lucius Verus,Nerva-Antonins,Empereur romain (161-169),,169,aucune image libre fiable trouvée automatiquement (Wikidata)
 ae059a85-0694-57e7-96f3-a1ae6a11d7ce,Marc Aurèle,Nerva-Antonins,Empereur romain (161-180),,180,aucune image libre fiable trouvée automatiquement (Wikidata)
 f1713bbb-542e-54c5-8741-043d0bf1cc3a,Nerva,Nerva-Antonins,Empereur romain (96-98),,,sans aucune année connue : identification impossible automatiquement
 798d544b-61a0-504f-ba89-36661d5ab22b,Trajan,Nerva-Antonins,Empereur romain (98-117),,,sans aucune année connue : identification impossible automatiquement
 0e02f0d3-2450-5d3a-86e4-dd4022356012,Božena,Noblesse tchèque,"Épouse d'Oldřich, mère de Bretislav Ier",,,sans aucune année connue : identification impossible automatiquement
 d692baab-587f-590a-85ce-0bb76083e34b,Ang Duong,Norodom / Sisowath,"Roi du Cambodge, père de Norodom",,,sans aucune année connue : identification impossible automatiquement
 3c0c7e2d-758f-5989-ae97-dad1b884857b,Christine de Norvège,Norvège,Infante de Castille,1234,1262,aucune image libre fiable trouvée automatiquement (Wikidata)
-a4488982-1b99-503e-84a7-be48b1f9a0aa,Éric à la Hache sanglante,Norvège,Roi de Norvège,,954,aucune image libre fiable trouvée automatiquement (Wikidata)
 f14ab534-45b1-5bd6-a93c-bc57a0d66b4f,Eystein Ier,Norvège,Roi de Norvège,1089,1123,aucune image libre fiable trouvée automatiquement (Wikidata)
 c874ce63-f30c-5c1a-8c8c-263e9bf69472,Eystein II,Norvège,Roi de Norvège,1125,1157,aucune image libre fiable trouvée automatiquement (Wikidata)
 ca1dfd26-c78c-57e2-acc4-97525c9181ce,Haakon Ier le Bon,Norvège,Roi de Norvège,920,961,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1522,7 +1456,6 @@ ac80866f-29c7-596b-b4bb-211607bafc4d,Alexandra d'Oldenbourg,Oldenbourg,Grande-du
 74b33e3c-b346-52a3-9f1a-cf5979e21d61,Christian VII,Oldenbourg,Roi de Danemark et de Norvège,1749,1808,aucune image libre fiable trouvée automatiquement (Wikidata)
 2c0726f0-9888-5af0-8688-cd4a7eb24cf4,Frédéric V,Oldenbourg,Roi de Danemark et de Norvège,1723,1766,aucune image libre fiable trouvée automatiquement (Wikidata)
 59349703-ddae-56cd-a509-28f553bada5d,Sophie-Madeleine de Danemark,Oldenbourg,Reine de Suède,1746,1813,aucune image libre fiable trouvée automatiquement (Wikidata)
-e05b47aa-900b-5e54-a48a-db6645dde7a6,Ulrique-Éléonore de Danemark,Oldenbourg,Reine de Suède,1656,1693,aucune image libre fiable trouvée automatiquement (Wikidata)
 95f38e31-9c02-5c95-92b3-f0296cf98557,Vilhelmine-Marie de Danemark,Oldenbourg,Princesse de Danemark,1808,1891,aucune image libre fiable trouvée automatiquement (Wikidata)
 962d50b2-7759-544a-bdb9-0cc09d1e5893,Wilhelmine-Ernestine de Danemark,Oldenbourg (Danemark),Électrice palatine,1650,1706,aucune image libre fiable trouvée automatiquement (Wikidata)
 9ff1e551-9d76-5e15-bf32-1a2d6ba87659,Adolphe de Holstein-Gottorp,Oldenbourg (Holstein-Gottorp),Duc de Holstein-Gottorp,1526,1586,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1530,7 +1463,6 @@ b20237a8-4db1-55a2-992a-7ee2e29e5047,Abd al-Malik,Omeyyades,Calife omeyyade (685
 a1431b8d-789d-5db2-9c19-9a4e75238e16,Abou Soufyane ibn Harb,Omeyyades,"Chef de La Mecque, père de Muawiya Ier",560,653,aucune image libre fiable trouvée automatiquement (Wikidata)
 042a56c9-2ed0-5549-9559-a7e6943044c3,Al-Walid Ier,Omeyyades,Calife omeyyade (705-715),674,715,aucune image libre fiable trouvée automatiquement (Wikidata)
 eb2de662-029d-5c9f-834d-de0a570275fe,Hicham ibn Abd al-Malik,Omeyyades,Calife omeyyade (724-743),691,743,aucune image libre fiable trouvée automatiquement (Wikidata)
-cab0e6d4-14ad-5eae-9e10-68610b4082f3,Marwan Ier,Omeyyades,"Calife omeyyade (684-685), fondateur de la branche marwanide",623,685,aucune image libre fiable trouvée automatiquement (Wikidata)
 e3c62b63-83f7-5c3c-be2d-db32f10bc68c,Marwan II,Omeyyades,Dernier calife omeyyade (744-750),691,750,aucune image libre fiable trouvée automatiquement (Wikidata)
 9f64afb1-c6ee-5708-87e6-795839bda732,Muawiya Ier,Omeyyades,Premier calife omeyyade (661-680),597,680,aucune image libre fiable trouvée automatiquement (Wikidata)
 ef4b278d-ee9f-5003-9af1-b35793f794b0,Muawiya II,Omeyyades,Calife omeyyade (683-684),664,684,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1666,7 +1598,6 @@ b64e6dfb-7851-5760-9dc4-956e8182319d,Siemovit Ier de Mazovie,Piast,Duc de Mazovi
 a10da2ba-badd-536a-8105-2a90e2f671d7,Trojden Ier de Mazovie,Piast,Duc de Mazovie,1284,1341,aucune image libre fiable trouvée automatiquement (Wikidata)
 6172e4c3-9fbe-53ba-b429-ad180d2ad1e7,Zbigniew,Piast,Duc de Pologne (1102-1107),1073,1113,aucune image libre fiable trouvée automatiquement (Wikidata)
 b31007bb-adca-55dc-9300-be7709be3e47,Élisabeth de Gniewkowo (Couïavie),Piast (Couïavie-Gniewkowo),Banesse de Bosnie,,,sans aucune année connue : identification impossible automatiquement
-7cdc397c-190b-5e20-9394-355cb01b589f,Marie de Bytom,Piast de Bytom,Reine de Hongrie,,1317,aucune image libre fiable trouvée automatiquement (Wikidata)
 efdb2199-1389-5328-a5f0-25d3d4492deb,Hedwige de Cieszyn,Piast de Cieszyn,Épouse d'Étienne Zápolya,,,sans aucune année connue : identification impossible automatiquement
 e3458d9f-3f0b-5ea7-b60e-0d3a298998dc,Fenenna de Couïavie,Piast de Couïavie,Reine de Hongrie,,1295,aucune image libre fiable trouvée automatiquement (Wikidata)
 5f07d2a7-76cb-4a00-8b03-54683ba2ce53,Sophie de Liegnitz,Piast de Legnica / Hohenzollern,Électrice de Brandebourg,1525,1546,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1695,10 +1626,7 @@ c84c9bc3-005e-58ed-a11c-55d689107bf9,Jaromír,Přemyslides,"Duc de Bohême (1004
 63781448-99a4-583a-8395-0630c9448177,Soběslav Ier,Přemyslides,Duc de Bohême (1125-1140),1075,1140,aucune image libre fiable trouvée automatiquement (Wikidata)
 de5d3754-f736-5066-b70b-3e220c2794ec,Vladislav II,Přemyslides,"Duc (1140-1158), puis premier roi de Bohême (1158-1172)",1110,1174,aucune image libre fiable trouvée automatiquement (Wikidata)
 83aeba6d-a46d-5ad6-81d2-e1686ede7552,Vladislav III Henri,Přemyslides,"Duc de Bohême (1197), margrave de Moravie",1160,1222,aucune image libre fiable trouvée automatiquement (Wikidata)
-760da691-286c-4e8f-8b68-60913bb5d03d,Élisabeth de Bohême,Přemyslides / Luxembourg,"Reine de Bohême, comtesse de Luxembourg",1292,1330,aucune image libre fiable trouvée automatiquement (Wikidata)
 c342fef4-b841-4dde-b37c-379d3fe19923,Marguerite d'Opava,Přemyslides d'Opava / Luxembourg,Margravine de Moravie,1330,1363,aucune image libre fiable trouvée automatiquement (Wikidata)
-5b7aa8ec-616f-5a5b-a1e4-b3064e39249d,Arsinoé II,Ptolémées,"Reine, épouse de Ptolémée II",-316,-270,aucune image libre fiable trouvée automatiquement (Wikidata)
-1fae8295-dcb2-5ab8-91bd-43ec00fe7dc2,Arsinoé III,Ptolémées,"Reine, épouse de Ptolémée IV",-246,-204,aucune image libre fiable trouvée automatiquement (Wikidata)
 d7f3f108-6d41-5909-b326-d94c7a7920b1,Arsinoé IV,Ptolémées,"Sœur de Cléopâtre VII, reine rivale (-48 à -47)",-68,-41,aucune image libre fiable trouvée automatiquement (Wikidata)
 430b2a40-4045-5f6f-9f76-481d3c0be918,Bérénice II,Ptolémées,"Reine, épouse de Ptolémée III",-267,-221,aucune image libre fiable trouvée automatiquement (Wikidata)
 e0ab3c72-653a-5549-87e8-a2b72d9df82c,Cléopâtre II,Ptolémées,"Reine, sœur et épouse de Ptolémée VI puis de Ptolémée VIII",-185,-116,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1716,7 +1644,6 @@ ec3bbbf4-ab9f-580a-ac04-ba6e44b7f2dd,Ptolémée IV Philopator,Ptolémées,Roi d'
 b6c0669e-8e3b-5dfe-b6f9-a6a6f51b4dd0,Ptolémée VIII Évergète II,Ptolémées,Roi d'Égypte (-170 à -116),-184,-116,aucune image libre fiable trouvée automatiquement (Wikidata)
 829430a0-d4f4-5662-b629-0170347bf788,Ptolémée X Alexandre Ier,Ptolémées,Roi d'Égypte (-107 à -88),-140,-88,aucune image libre fiable trouvée automatiquement (Wikidata)
 05cb7344-a765-5878-96c3-e9ceba2ae9b1,Ptolémée XII Aulète,Ptolémées,"Roi d'Égypte (-80 à -51), fils illégitime de Ptolémée IX",-117,-51,aucune image libre fiable trouvée automatiquement (Wikidata)
-b4a97179-e012-5d98-b218-afa30a500239,Ptolémée XIII,Ptolémées,"Roi d'Égypte (-51 à -47), frère et époux de Cléopâtre VII",-62,-47,aucune image libre fiable trouvée automatiquement (Wikidata)
 f872691a-458f-55ed-9253-b188bbd920ca,Ptolémée XV Césarion,Ptolémées,"Co-roi d'Égypte (-44 à -30), fils de Jules César",-47,-30,aucune image libre fiable trouvée automatiquement (Wikidata)
 e23e5175-3cc5-52ef-b006-a93388ca8f2d,Agha Mohammad Khan,Qajars,Fondateur de la dynastie qajare (1789-1797),1742,1797,aucune image libre fiable trouvée automatiquement (Wikidata)
 bbd673a6-bbb1-5391-a7f2-3024e5ec2b80,Hosein Qoli Khan Qajar,Qajars,"Chef qajar, père de Fath Ali Shah",1751,1777,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1797,7 +1724,6 @@ a4776680-86cd-5abf-84c4-21b06c3b4646,Vsevolod III « Gros-Nid »,Riourikides,Gra
 266a37db-c541-5634-8a3c-6c9066c2705f,Anne de Novgorod (Mstislavna),Riourikides (Galicie-Volhynie),Princesse de Galicie-Volhynie,,,sans aucune année connue : identification impossible automatiquement
 7809a224-290c-556b-8eee-3e6ee1b5fc75,Iouri Ier de Galicie,Riourikides (Galicie-Volhynie),Roi de Ruthénie (1301-1308),1252,1308,aucune image libre fiable trouvée automatiquement (Wikidata)
 2da2402f-fc96-56de-be96-9aa981fa7ea0,Iouri II Boleslas,Riourikides (Galicie-Volhynie),"Prince de Galicie-Volhynie (1323-1340), empoisonné par les boyards",1308,1340,aucune image libre fiable trouvée automatiquement (Wikidata)
-ec390377-c2f6-5683-b1e2-9641c6ec5f59,Léon II de Galicie,Riourikides (Galicie-Volhynie),Prince de Ruthénie (1308-1323),,1323,aucune image libre fiable trouvée automatiquement (Wikidata)
 74790fdb-e369-5fe5-a6e0-784fd28f5bdc,Marie de Galicie (duchesse de Mazovie),Riourikides (Galicie-Volhynie),"Princesse de Ruthénie, duchesse de Mazovie",,1341,aucune image libre fiable trouvée automatiquement (Wikidata)
 9833de5c-645a-5812-8c8a-382ebcf79f34,Mstislav Danilovitch,Riourikides (Galicie-Volhynie),Prince de Loutsk puis de Volhynie (1289-après 1300),,,sans aucune année connue : identification impossible automatiquement
 126786a0-0454-5ef7-a003-fc7ec1bcf119,Oustinia Danilovna,Riourikides (Galicie-Volhynie),"Princesse, grande-princesse de Vladimir",,,sans aucune année connue : identification impossible automatiquement
@@ -1817,18 +1743,13 @@ a4ce6bc7-ea0c-5a21-a227-1edd29a26667,Cadwallon ab Ieuaf,Rois de Gwynedd,Roi de G
 bc2cf851-00ad-5763-a31e-af2991972e26,Cadwallon Lawhir ap Einion,Rois de Gwynedd,Roi de Gwynedd (vers 500-534),,,sans aucune année connue : identification impossible automatiquement
 8c24ea19-ed55-5cd8-9ba8-98effb2418a7,Cunedda,Rois de Gwynedd,Roi de Gwynedd (vers 450-460),,,sans aucune année connue : identification impossible automatiquement
 7d5cfa2f-7e78-5142-9a8a-b41750df2cf4,Cuneglasus,Rois de Gwynedd,Roi de Gwynedd (fin Ve-début VIe s.),,,sans aucune année connue : identification impossible automatiquement
-3c2df99a-f971-54a3-9f1c-7c744f067c9a,Cynan Dindaethwy,Rois de Gwynedd,Roi de Gwynedd (vers 798-816),,816,aucune image libre fiable trouvée automatiquement (Wikidata)
 113f0ab3-1690-564f-a1f8-0cdeea1ddc99,Dafydd ap Gruffydd,Rois de Gwynedd,Roi de Gwynedd (1282-1283),,1283,aucune image libre fiable trouvée automatiquement (Wikidata)
 6fc4ca46-4825-56b3-934b-d73f43be07ba,Einion Yrth ap Cunedda,Rois de Gwynedd,Roi de Gwynedd (vers 470-480),,,sans aucune année connue : identification impossible automatiquement
 25b0f1f8-8703-5083-b7ad-68fab90362f6,Gruffudd ap Llywelyn,Rois de Gwynedd,Roi de Gwynedd (1039-1063),,,sans aucune année connue : identification impossible automatiquement
-9f52f744-3937-57ad-aae8-86fe166cf3d4,Hywel ab Owain Gwynedd,Rois de Gwynedd,Roi de Gwynedd (1170),,1170,aucune image libre fiable trouvée automatiquement (Wikidata)
 8e628cc5-d57d-5499-8dff-2426a614466a,Hywel ap Ieuaf,Rois de Gwynedd,Roi de Gwynedd (979-985),,985,aucune image libre fiable trouvée automatiquement (Wikidata)
-d420385c-8545-55af-9d71-cd28456591c5,Iago ab Idwal,Rois de Gwynedd,Roi de Gwynedd (950-979),,1039,aucune image libre fiable trouvée automatiquement (Wikidata)
 0b458a42-2433-5808-939a-c3034ecff0d3,Iago ap Beli,Rois de Gwynedd,Roi de Gwynedd (vers 599-616),,,sans aucune année connue : identification impossible automatiquement
-4a0a862b-b31f-55d4-84d3-9344c5e96b23,Idwal Foel ab Anarawd,Rois de Gwynedd,Roi de Gwynedd (916-942),,942,aucune image libre fiable trouvée automatiquement (Wikidata)
 5418475b-46fe-5a0a-8b90-f78f7627da10,Ieuaf ab Idwal,Rois de Gwynedd,Roi de Gwynedd (950-969),,985,aucune image libre fiable trouvée automatiquement (Wikidata)
 f86d2316-d338-51e5-98ab-11438c23f545,Llywelyn ab Iorwerth,Rois de Gwynedd,Roi de Gwynedd (1195-1240),,,sans aucune année connue : identification impossible automatiquement
-70fa89bb-15c6-579c-9db6-873dcb2c059f,Llywelyn ap Seisyll,Rois de Gwynedd,Roi de Gwynedd (1018-1023),,1023,aucune image libre fiable trouvée automatiquement (Wikidata)
 bc2d8f61-aae1-57ac-9acb-21f45b480f0c,Maelgwn ab Owain Gwynedd,Rois de Gwynedd,Roi de Gwynedd (1170-1173),,,sans aucune année connue : identification impossible automatiquement
 5e45fc23-5c7d-5e06-93fe-c4ba4375e305,Merfyn Frych,Rois de Gwynedd,Roi de Gwynedd (825-844),,844,aucune image libre fiable trouvée automatiquement (Wikidata)
 b7af6671-e699-5fba-b258-7d255d64599e,Owain Danwyn ap Einion,Rois de Gwynedd,Roi de Gwynedd (fin Ve s.),,,sans aucune année connue : identification impossible automatiquement
@@ -1838,11 +1759,9 @@ a3cc1e79-74eb-566c-96a5-0dfe8a5e3682,Rhodri ab Owain Gwynedd,Rois de Gwynedd,Roi
 146cf8b0-5f91-59f8-b9df-565d401f1139,Rhun Hir ap Maelgwn,Rois de Gwynedd,Roi de Gwynedd (vers 547-580),,,sans aucune année connue : identification impossible automatiquement
 5f1c6124-5f45-5f89-9e34-cd5a91e14efd,Saint Einion ap Owain,Rois de Gwynedd,Roi de Gwynedd (fin Ve-début VIe s.),,,sans aucune année connue : identification impossible automatiquement
 84e5ba22-5b7d-5934-b7bf-b2377c175362,Letsie I,Rois du Lesotho,Chef suprême des Basotho (1870-1891),,,sans aucune année connue : identification impossible automatiquement
-b314422e-c955-5595-92d1-8d111f5d0ef7,Letsie III,Rois du Lesotho,Roi du Lesotho (1990-1995 ; depuis 1996),1963,,aucune image libre fiable trouvée automatiquement (Wikidata)
 ac06de1e-6a6c-52b1-bfa1-a0c2ef4f5db2,Moshoeshoe II,Rois du Lesotho,Roi du Lesotho (1960-1990 ; 1995-1996),1938,1996,aucune image libre fiable trouvée automatiquement (Wikidata)
 e442e9d5-135e-5079-a5dd-5300d2ac20a7,Simon Seeiso Griffith,Rois du Lesotho,Chef suprême des Basotho (1939-1940),,,sans aucune année connue : identification impossible automatiquement
 8994678c-128d-5180-840d-24f8518951d1,Cetshwayo,Rois zoulous,Roi des Zoulous (1872-1879 ; 1883-1884),1834,1884,aucune image libre fiable trouvée automatiquement (Wikidata)
-d6ad81e8-3b62-523e-8733-beb737d60dc0,Dingane,Rois zoulous,Roi des Zoulous (1828-1840),1795,1840,aucune image libre fiable trouvée automatiquement (Wikidata)
 833041cd-3fbb-5a76-a4bd-e12da03e84d6,Misuzulu,Rois zoulous,Roi des Zoulous (depuis 2021),1974,,aucune image libre fiable trouvée automatiquement (Wikidata)
 aab6cab5-c9b9-5813-97b8-2ca5805baf5d,Senzangakhona,Rois zoulous,"Chef zoulou, père de Shaka, Dingane et Mpande",,,sans aucune année connue : identification impossible automatiquement
 3039f221-fcdb-5b65-bd51-a892d404fd5c,Solomon kaDinuzulu (Phumuzuzulu),Rois zoulous,Roi des Zoulous (1913-1933),1891,1933,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1875,7 +1794,6 @@ a5c7676f-06fa-53b2-9071-6d9e721cd888,Mohammad Baqir Mirza,Safavides,"Prince hér
 1fd616dd-faa9-5b5b-8467-93daef6dfd8e,Safi Ier,Safavides,Shah (1629-1642),1611,1642,aucune image libre fiable trouvée automatiquement (Wikidata)
 e88ab996-7af5-503e-940c-4fc33f690aa9,Soleiman Ier,Safavides,Shah (1666-1694),1648,1694,aucune image libre fiable trouvée automatiquement (Wikidata)
 d823ed07-4675-553e-95ef-6fc2866d5903,Soltan Hosein,Safavides,"Shah (1694-1722), renversé par les Afghans",1668,1727,aucune image libre fiable trouvée automatiquement (Wikidata)
-49ffc8f3-a050-56ff-889c-2fada921b0cf,Tahmasp II,Safavides,Shah (1722-1732),1704,1740,aucune image libre fiable trouvée automatiquement (Wikidata)
 98283ee5-1d5f-5c4d-b610-22bb3ccb73ed,Jeanne de Saint-Jean,Saint-Jean,Mère de Bernadotte,1728,1809,aucune image libre fiable trouvée automatiquement (Wikidata)
 e47a9c23-352f-5fdb-9d3f-d32742788366,Sikelgaïta de Salerne,Salerne (Lombards),Seconde épouse de Robert Guiscard,1040,1090,aucune image libre fiable trouvée automatiquement (Wikidata)
 dba4d024-cc5f-5a3c-b8f1-8a6ff17b0a0c,Conrad II d'Italie,Saliens,Roi d'Italie,,,sans aucune année connue : identification impossible automatiquement
@@ -1883,7 +1801,6 @@ dba4d024-cc5f-5a3c-b8f1-8a6ff17b0a0c,Conrad II d'Italie,Saliens,Roi d'Italie,,,s
 5cd937c2-8806-55fb-85df-aea5d5a2fece,Abd al-Malik I,Samanides,Émir samanide (954-961),,,sans aucune année connue : identification impossible automatiquement
 ae26f9b8-d802-5a07-a959-394ced948648,Abd al-Malik II,Samanides,Émir samanide (999),,,sans aucune année connue : identification impossible automatiquement
 8c6eba6a-3292-531a-9170-7bae02d677b2,Ahmad ibn Asad,Samanides,Gouverneur samanide de Fergana (819-864/5),,,sans aucune année connue : identification impossible automatiquement
-fc602e32-e760-5c69-8be8-15151708e47a,Ahmad Samani,Samanides,Émir samanide (907-914),,914,aucune image libre fiable trouvée automatiquement (Wikidata)
 162d8ee2-fd55-553d-bbc5-febf0c76db05,Asad ibn Saman,Samanides,Ancêtre de la dynastie samanide,,,sans aucune année connue : identification impossible automatiquement
 a0a69a8d-836b-56bd-97f0-09deeb8ed1f0,Ibrahim ibn Ilyas,Samanides,Gouverneur samanide (856-867),,,sans aucune année connue : identification impossible automatiquement
 bf1e8336-a59d-51c6-ad7f-589532bc01f1,Ilyas ibn Asad,Samanides,Gouverneur samanide d'Hérat (819-856),,856,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1908,8 +1825,6 @@ bc166481-a8a5-5628-8412-ecae15d95e91,Túpac Inca Yupanqui,Sapa Inca,Sapa Inca (1
 cb95d341-e4e8-5b4e-a844-1097689d826d,Ardachîr Ier,Sassanides,Fondateur de l'Empire sassanide (224-242),180,242,aucune image libre fiable trouvée automatiquement (Wikidata)
 ff8be811-91cd-5fdb-8b6c-a02c7ea3b383,Hormizd II,Sassanides,Roi des rois (302-309),,309,aucune image libre fiable trouvée automatiquement (Wikidata)
 a0a835c5-8385-558d-8aa3-987ae15e21cd,Hormizd IV,Sassanides,Roi des rois (579-590),540,590,aucune image libre fiable trouvée automatiquement (Wikidata)
-e63af3da-5619-585f-99f0-23705eea6551,Kavadh Ier,Sassanides,Roi des rois (488-531),473,531,aucune image libre fiable trouvée automatiquement (Wikidata)
-dd118635-9641-5ef0-bd4c-d277f42c3d25,Kavadh II,Sassanides,Roi des rois (628),,628,aucune image libre fiable trouvée automatiquement (Wikidata)
 9b201f58-569e-5583-94d2-6483dbfc87c5,Khosro Ier Anushirvan,Sassanides,Roi des rois (531-579),512,579,aucune image libre fiable trouvée automatiquement (Wikidata)
 7b275930-0496-5a6d-a32e-d7017224aa8a,Khosro II Parviz,Sassanides,"Roi des rois (590-628), dernière grande guerre contre Byzance",570,628,aucune image libre fiable trouvée automatiquement (Wikidata)
 372a762b-c3d0-50a0-99f8-f57fba6656a1,Narsès,Sassanides,Roi des rois (293-302),,303,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -1963,7 +1878,6 @@ b920e777-f7ad-5693-9904-f0d8ed13791f,Démétrios Ier Sôter,Séleucides,Roi sél
 039f860f-4e27-53f5-aeeb-cd7d1953225f,Idris Ier de Libye,Senoussi,Roi de Libye (1951-1969),1890,1983,aucune image libre fiable trouvée automatiquement (Wikidata)
 58359db6-75d2-5883-ac6d-6a4f2bd602a5,Mohammed al-Mahdi as-Senoussi,Senoussi,Chef de la confrérie senoussie,1844,1902,aucune image libre fiable trouvée automatiquement (Wikidata)
 13fb03af-e8a9-5c92-89ec-d3e2b6644cb4,Mohammed ibn Ali as-Senoussi,Senoussi,Fondateur de la confrérie senoussie,1787,1859,aucune image libre fiable trouvée automatiquement (Wikidata)
-e7757299-c499-5f7c-938f-4e4388044bdf,Caracalla,Sévères,Empereur romain (règne 192-217 selon la page),188,217,aucune image libre fiable trouvée automatiquement (Wikidata)
 c5aef3a6-359e-5c7b-96e6-d66b9d94ffd4,Élagabal,Sévères,Empereur romain (218-222),203,222,aucune image libre fiable trouvée automatiquement (Wikidata)
 b72b1a81-45d7-55b3-8470-252b4003cf04,Julia Domna,Sévères,Épouse de Septime Sévère,,,sans aucune année connue : identification impossible automatiquement
 ebe11dea-6eb6-581a-bbb3-372055b2a483,Julia Maesa,Sévères,Sœur de Julia Domna,,,sans aucune année connue : identification impossible automatiquement
@@ -1971,9 +1885,7 @@ ebe11dea-6eb6-581a-bbb3-372055b2a483,Julia Maesa,Sévères,Sœur de Julia Domna,
 c091ec22-f5e8-54fc-9cf5-de6931f85361,Julia Soaemias,Sévères,"Fille de Maesa, mère d'Élagabal",,,sans aucune année connue : identification impossible automatiquement
 acabe6e7-52dd-5456-b61e-71b9e5b471ab,Septime Sévère,Sévères,Empereur romain (193-211),145,211,aucune image libre fiable trouvée automatiquement (Wikidata)
 86c8074e-7a57-5cbb-baf2-eff00bfe95b3,Sévère Alexandre,Sévères,Empereur romain (222-235),209,235,aucune image libre fiable trouvée automatiquement (Wikidata)
-387d26db-cc1c-5e89-91f4-d53946159d36,Caterina Sforza,Sforza,"Comtesse de Forlì, épouse de Jean le Popolain",1463,1509,aucune image libre fiable trouvée automatiquement (Wikidata)
 ec58da77-5e60-5c17-92b9-d4ce7d30b7ec,Hippolyte Marie Sforza,Sforza,"Duchesse de Calabre, épouse d'Alphonse II",1445,1488,aucune image libre fiable trouvée automatiquement (Wikidata)
-038ead80-fc9a-59ed-9f68-a6df2d3b5b62,Dipendra Bir Bikram Shah,Shah,Roi du Népal (1er-4 juin 2001),1971,2001,aucune image libre fiable trouvée automatiquement (Wikidata)
 434f9b6d-3fb7-5fef-98bb-161b090adf60,Mahendra Bir Bikram Shah,Shah,Roi du Népal (1955-1972),1920,1972,aucune image libre fiable trouvée automatiquement (Wikidata)
 c2aa78ba-52e4-555b-8c97-57b67f88165f,Nara Bhupal Shah,Shah,"Roi de Gorkha, père de Prithvi Narayan Shah",,,sans aucune année connue : identification impossible automatiquement
 9487b763-566e-5ee6-b949-01c45c92057c,Surendra Bikram Shah,Shah,Roi du Népal (1847-1881),1829,1881,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -2001,7 +1913,6 @@ e7758921-a291-5286-88b5-a86ea61635bf,Ming de Jin (Sima Shao),Sima (Jin),Empereur
 fbb63514-3b5d-5eaf-8786-3783b1e72e70,Sima Pou (prince de Langya),Sima (Jin),Fils de Yuan,300,317,aucune image libre fiable trouvée automatiquement (Wikidata)
 79a14411-8cf9-5812-a50d-7a6421dba1f0,Sima Xi (prince de Wuling),Sima (Jin),Fils de Yuan,316,381,aucune image libre fiable trouvée automatiquement (Wikidata)
 3c5235e2-5feb-5bf4-b5ca-66ebc2e704d4,Sima Yan (prince Xiao de Wu),Sima (Jin),"Fils de Wu, père de Min",281,311,aucune image libre fiable trouvée automatiquement (Wikidata)
-d9a6431d-0aa2-5f63-b780-ffae54601aa0,Sima Ying (prince de Chengdu),Sima (Jin),"Fils de Wu, prince de Chengdu",279,306,aucune image libre fiable trouvée automatiquement (Wikidata)
 f5295cbf-baf3-5760-a1b6-34aeb0150e08,Sima Zhou (prince de Langya),Sima (Jin),Fils de Sima Yi (avec dame Fu),,,sans aucune année connue : identification impossible automatiquement
 94b80d78-f897-51a6-acd6-60e1a1d12fdb,Wu de Jin (Sima Yan),Sima (Jin),"Empereur de Chine (265 à 290), fondateur des Jin occidentaux",236,290,aucune image libre fiable trouvée automatiquement (Wikidata)
 e8ec80d1-3aa0-5f9d-8660-57c6d15ca1a1,Xiaowu de Jin (Sima Yao),Sima (Jin),Empereur de Chine (372 à 396),362,396,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -2016,9 +1927,7 @@ a66b091a-ea74-5956-b6af-3168bfdf232f,Marfa Sobakina,Sobakine (marchands),Tsarine
 50b19f10-b62c-5cff-a551-1f87bc91d5a6,Impératrice Song (épouse de Ling),Song,Impératrice de Chine,,178,aucune image libre fiable trouvée automatiquement (Wikidata)
 041202f4-ceea-59f9-8ba3-b039e360dd46,Song Duanzong (Zhao Shi),Song (Zhao),Empereur (1276-1278),1270,1278,aucune image libre fiable trouvée automatiquement (Wikidata)
 9b222ea5-1d90-5008-a7a5-871fc434a9c2,Song Huizong (Zhao Ji),Song (Zhao),"Empereur (1100-1126), capturé par les Jin",1082,1135,aucune image libre fiable trouvée automatiquement (Wikidata)
-51bb7300-bb23-5499-898b-fd39561029de,Song Lizong (Zhao Yun),Song (Zhao),Empereur (1224-1264),1205,1264,aucune image libre fiable trouvée automatiquement (Wikidata)
 7979b5ef-4aa2-501e-977a-eb1e74eadf36,Song Ningzong (Zhao Kuo),Song (Zhao),Empereur (1194-1224),1168,1224,aucune image libre fiable trouvée automatiquement (Wikidata)
-bf748d00-5486-54f6-bad5-b834cb00b09b,Song Qinzong (Zhao Huan),Song (Zhao),"Empereur (1126-1127), capturé par les Jin",1100,1161,aucune image libre fiable trouvée automatiquement (Wikidata)
 67b19a17-e585-562a-b378-61094bd5b2dc,Marguerite Fredkulla,Stenkil,Reine de Norvège (fille du roi suédois Inge),,,sans aucune année connue : identification impossible automatiquement
 808a9dea-5185-53d1-9cb4-4319a0003eb3,Christine de Suède,Stenkil (Suède),Grande-princesse de Kiev,,1122,aucune image libre fiable trouvée automatiquement (Wikidata)
 8bfcd898-1b98-5e58-a9fc-172522620dae,Léopoldine de Sternberg,Sternberg,Princesse de Liechtenstein,,,sans aucune année connue : identification impossible automatiquement
@@ -2054,18 +1963,14 @@ a5d4102f-a59b-5529-a977-b8c4e7f3a305,Gongdi de Sui (Yang You),Sui (Yang),"Empere
 95bd52f4-3e71-5044-b1c1-4b8c7720a4e7,Sui Yangdi (Yang Guang),Sui (Yang),Empereur des Sui (604-618),569,618,aucune image libre fiable trouvée automatiquement (Wikidata)
 87b1b50e-4075-57d2-9b1a-40d7b9110ab3,Abu Bakr,Sultanat de Delhi,Sultan de Delhi (1389-1390),,,sans aucune année connue : identification impossible automatiquement
 0c26d07f-73fa-5d61-9458-83a8c8284863,Alam Shah,Sultanat de Delhi,Sultan de Delhi (1445-1451),,1478,aucune image libre fiable trouvée automatiquement (Wikidata)
-83def12b-ccb8-5e3d-a8c0-5360793f71b3,Aram Shah,Sultanat de Delhi,Sultan de Delhi (1210-1211),1176,1211,aucune image libre fiable trouvée automatiquement (Wikidata)
 84bfb1ea-0e6d-5bda-97ba-b00b2d66a3f2,Bahlul Lodi,Sultanat de Delhi,"Sultan de Delhi (1451-1489), dynastie Lodi",1420,1489,aucune image libre fiable trouvée automatiquement (Wikidata)
 66e14865-d065-5fac-bddc-d6115b2ec267,Bahram Shah,Sultanat de Delhi,Sultan de Delhi (1240-1242),1212,1242,aucune image libre fiable trouvée automatiquement (Wikidata)
-c2950f27-3e12-5624-8177-a2af52a88a61,Balban,Sultanat de Delhi,Sultan de Delhi (1266-1287),,1287,aucune image libre fiable trouvée automatiquement (Wikidata)
 3a91264a-cad6-545f-8dec-57a18caf8145,Firuz Ier (Rukn al-Din),Sultanat de Delhi,Sultan de Delhi (1236),1211,1236,aucune image libre fiable trouvée automatiquement (Wikidata)
 0d8e93c1-eae1-5f6f-a5d0-acfab61a8fea,Firuz II (Jalal al-Din Khalji),Sultanat de Delhi,"Sultan de Delhi (1290-1296), dynastie Khalji",1220,1296,aucune image libre fiable trouvée automatiquement (Wikidata)
 f11c5885-7f1b-5888-abac-4892714cd5ba,Firuz III (Firuz Shah Tughluq),Sultanat de Delhi,Sultan de Delhi (1351-1388),1309,1388,aucune image libre fiable trouvée automatiquement (Wikidata)
 69d1fcc8-64ea-590d-9c0b-1fcd404724ff,Ghiyath al-Din Tughluq (Tughluq Ier),Sultanat de Delhi,"Sultan de Delhi (1320-1325), dynastie Tughluq",,1325,aucune image libre fiable trouvée automatiquement (Wikidata)
 15f18c19-ee2c-5ee3-bd88-bb5768f391ce,Ibrahim Lodi,Sultanat de Delhi,Sultan de Delhi (1517-1526),1480,1526,aucune image libre fiable trouvée automatiquement (Wikidata)
-897a6b09-419f-5d5e-a62f-14ead7af0089,Iltutmish,Sultanat de Delhi,Sultan de Delhi (1211-1236),1192,1236,aucune image libre fiable trouvée automatiquement (Wikidata)
 02887bba-135e-5025-a679-61f2cedaaae0,Kayqabad,Sultanat de Delhi,Sultan de Delhi (1287-1290),,1290,aucune image libre fiable trouvée automatiquement (Wikidata)
-6a9af1d1-b42d-5366-a3a4-624770071e40,Kayumars,Sultanat de Delhi,Sultan de Delhi (1290),,1290,aucune image libre fiable trouvée automatiquement (Wikidata)
 b6f4514e-fd7c-55ae-a1f6-66d25b94fbdf,Mahmud Ier,Sultanat de Delhi,Sultan de Delhi (1246-1266),,1266,aucune image libre fiable trouvée automatiquement (Wikidata)
 92117617-8732-5fed-ab80-60b22a3433fa,Mahmud II,Sultanat de Delhi,Sultan de Delhi (1394-1413),,1413,aucune image libre fiable trouvée automatiquement (Wikidata)
 42c85d3d-e538-5a34-a080-e3e7b9c5468c,Masud Ier,Sultanat de Delhi,Sultan de Delhi (1242-1246),,1246,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -2073,7 +1978,6 @@ da330ff7-b2b4-5e5e-bfe3-5e0216e30e54,Moubarak Ier,Sultanat de Delhi,Sultan de De
 90fee3e0-a35b-52a4-b034-a810e705d10e,Moubarak II,Sultanat de Delhi,Sultan de Delhi (1421-1434),,1434,aucune image libre fiable trouvée automatiquement (Wikidata)
 1dab34c6-cd65-5c61-84ab-c9a1f003cc73,Muhammad Ier (Ala al-Din Khalji),Sultanat de Delhi,Sultan de Delhi (1296-1316),1266,1316,aucune image libre fiable trouvée automatiquement (Wikidata)
 30c3dfc5-58e8-5276-9a5b-8a9bd908f2e6,Muhammad II (Muhammad bin Tughluq),Sultanat de Delhi,Sultan de Delhi (1325-1351),1290,1351,aucune image libre fiable trouvée automatiquement (Wikidata)
-59e14108-586d-52cc-a90e-501e42bdc392,Muhammad III,Sultanat de Delhi,Sultan de Delhi (1390-1394),1352,1394,aucune image libre fiable trouvée automatiquement (Wikidata)
 38effc62-5798-5969-8aff-0c26fdffb07d,Muhammad IV,Sultanat de Delhi,Sultan de Delhi (1434-1445),,1445,aucune image libre fiable trouvée automatiquement (Wikidata)
 4bb7e521-817f-5839-815e-cccfa2c948e9,Omar Shah,Sultanat de Delhi,Sultan de Delhi (1316),,1316,aucune image libre fiable trouvée automatiquement (Wikidata)
 ebf84f47-2c62-598d-b822-426f8b19f9a1,Qutb al-Din Aibak,Sultanat de Delhi,"Sultan de Delhi (1206-1210), dynastie des Mamelouks",1150,1210,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -2118,8 +2022,6 @@ a30a73af-1de3-5837-9785-e5dbd5e3308b,Tang Xuanzong II (Li Chen),Tang (Li),Empere
 173f57c7-2bde-515b-9661-e68b4ccdb400,Reine douairière Tang,Tang (Qin),Reine douairière de Qin,,,sans aucune année connue : identification impossible automatiquement
 8761abaf-992a-5358-b6d6-38bfa9bc07ae,Catherine Telegdi,Telegdi (Hongrie),Noble hongroise,,,sans aucune année connue : identification impossible automatiquement
 44ee93fc-69dd-55e4-869d-20a51c16c7b8,Impératrice Teng (épouse de Sun Hao),Teng,Impératrice du Wu,,,sans aucune année connue : identification impossible automatiquement
-f4b44cc8-992b-55c0-aad7-559c52047eae,Georges Ier Terter,Terter,Tsar de Bulgarie (1280-1292),,1308,aucune image libre fiable trouvée automatiquement (Wikidata)
-3cc46fc8-25a2-521c-9098-cfc1e86f6a16,Georges II Terter,Terter,Tsar de Bulgarie (1322-1323),,1323,aucune image libre fiable trouvée automatiquement (Wikidata)
 83920605-6684-575f-bbac-992cf080c9b2,Théodore Svetoslav,Terter,Tsar de Bulgarie (1300-1322),,1322,aucune image libre fiable trouvée automatiquement (Wikidata)
 90a8b00b-841e-5abd-a549-3339d283c8a7,Anna Terter,Terter (Bulgarie),Reine de Serbie,,,sans aucune année connue : identification impossible automatiquement
 37be3c5f-2dd4-5b4f-9d93-d8224c8e99b6,Aelia Eudocia,Théodosiens,Épouse de Théodose II,,,sans aucune année connue : identification impossible automatiquement
@@ -2248,10 +2150,7 @@ e6e39c9c-7fdc-55b5-b6e6-ee10ac0fd8ad,Wang Wengxu,Wang,Mère de Xuan,,,sans aucun
 cf343971-cb11-5807-bce8-d2692be35894,Wang Jianji (impératrice Jianwenshun),Wang (Taiyuan),Épouse de Jianwen,,348,aucune image libre fiable trouvée automatiquement (Wikidata)
 41a86a85-192a-5e7f-9215-885fa366c0cb,Wang Muzhi (impératrice Aijing),Wang (Taiyuan),Impératrice de Chine,,365,aucune image libre fiable trouvée automatiquement (Wikidata)
 bf71591c-741e-5967-9d8e-73be0a5462e7,"Liu Ao (Wang Hanshi), mère de Gaozu",Wang / Liu,Mère de Gaozu,,,sans aucune année connue : identification impossible automatiquement
-59687d96-4610-5099-88c5-fee5a5dd4e9d,Jigme Dorji Wangchuck,Wangchuck,Troisième roi du Bhoutan (1952-1972),1929,1972,aucune image libre fiable trouvée automatiquement (Wikidata)
-e770a78d-6c95-5341-91bf-134670482e63,Jigme Khesar Namgyel Wangchuck,Wangchuck,Cinquième roi du Bhoutan (depuis 2006),1980,,aucune image libre fiable trouvée automatiquement (Wikidata)
 4db1d4f7-eb5b-5902-9c46-0aa22d17b84f,Jigme Namgyal,Wangchuck,"Dru Desi, père du premier roi",1825,1881,aucune image libre fiable trouvée automatiquement (Wikidata)
-a0acf6f2-50da-5d89-8388-30956f6d6d0a,Jigme Singye Wangchuck,Wangchuck,Quatrième roi du Bhoutan (1972-2006),1955,,aucune image libre fiable trouvée automatiquement (Wikidata)
 0239e9f8-2eb3-5842-95ea-e2cd3ffba842,Jigme Wangchuck,Wangchuck,Deuxième roi du Bhoutan (1926-1952),1905,1952,aucune image libre fiable trouvée automatiquement (Wikidata)
 9b48a946-a6c2-53d4-b15c-baeaf9ffece7,Ada de Warenne,Warenne,"Comtesse de Huntingdon, mère de Malcolm IV et de Guillaume",1120,1178,aucune image libre fiable trouvée automatiquement (Wikidata)
 3e62e049-028a-515c-a3f6-a465bb4eea69,Violet Emily Wegner,Wegner (Royaume-Uni),Princesse du Monténégro,,,sans aucune année connue : identification impossible automatiquement
@@ -2389,9 +2288,7 @@ f94d8b60-689f-5208-9860-bdbf8bcde0db,Impératrice Ansi (Yan Ji),Yan,Impératrice
 25321fcd-ea65-53d4-b8ba-0d05fb351ae4,Yanagiwara Naruko,Yanagiwara,"Concubine de Meiji, mère de Taishō",1855,1943,aucune image libre fiable trouvée automatiquement (Wikidata)
 c6f70cef-2415-549e-a708-b1741b0c1432,Impératrice Wudao (Yang Zhi),Yang,Impératrice de Chine,259,292,aucune image libre fiable trouvée automatiquement (Wikidata)
 da8f31c7-4ebc-501d-a012-6cd717fe49d7,Impératrice Wuyuan (Yang Yan),Yang,Impératrice de Chine,238,274,aucune image libre fiable trouvée automatiquement (Wikidata)
-bc852cba-1ff5-5d83-acb7-8c9410c85d19,Yang Guifei,Yang,Concubine de Xuanzong,719,756,aucune image libre fiable trouvée automatiquement (Wikidata)
 50145c6b-db79-5602-a6a7-2fb2bee6cf50,Yang Huiyu (impératrice Jingxian),Yang,Épouse de Sima Shi,214,278,aucune image libre fiable trouvée automatiquement (Wikidata)
-cee0fa7d-8916-5433-832e-6f118deeb310,Yang Xianrong (impératrice Xianwen),Yang,Impératrice de Chine (300),,322,aucune image libre fiable trouvée automatiquement (Wikidata)
 a9b84113-df49-57fc-ac06-84fca9568115,Impératrice Guanglie (Yin Lihua),Yin,Impératrice de Chine,5,64,aucune image libre fiable trouvée automatiquement (Wikidata)
 0ef33a13-6bd5-5725-a257-bac9ef4bb70f,Impératrice Yin (épouse de He),Yin,"Impératrice de Chine, déposée",80,102,aucune image libre fiable trouvée automatiquement (Wikidata)
 d2f512a5-d456-5817-868e-b06573401cfc,Ingrid Ylva,Ylva,Mère de Birger Jarl,,,sans aucune année connue : identification impossible automatiquement
@@ -2406,7 +2303,6 @@ f9e95fa1-a6d5-4502-ba4b-175be91eb02c,Marguerite de Bade,Zähringen (Bade) / Hohe
 b9cb5eac-04d0-5682-9775-b8b4c3df5cbe,Jean-Sigismond Zápolya,Zápolya,"Roi élu de Hongrie, premier prince de Transylvanie",1540,1571,aucune image libre fiable trouvée automatiquement (Wikidata)
 abcaf421-3263-54aa-be7b-d167fffb0e3f,Lioubava Zavidich,Zavidich (Novgorod),Grande-princesse de Kiev,,,sans aucune année connue : identification impossible automatiquement
 6bff64b0-14c4-57b8-9823-c41fa9371044,Aq Sunqur al-Hajib,Zengides,Père de Zengi,,,sans aucune année connue : identification impossible automatiquement
-288ea464-453b-5d35-afa9-990538aad6d9,As-Salih Ismail al-Malik,Zengides,Émir d'Alep (1174-1181),,1181,aucune image libre fiable trouvée automatiquement (Wikidata)
 f7ac5722-6a76-568b-9e95-7ba95f18b20c,Fath al-Din Umar,Zengides,Co-souverain de Sinjar (1219-1220),,,sans aucune année connue : identification impossible automatiquement
 31d853ae-fef7-5014-9645-ace8afa469d8,Imad al-Din Shahanshah,Zengides,Émir de Sinjar (1219-1220),,,sans aucune année connue : identification impossible automatiquement
 551b0d8d-2ae7-5396-9f7b-e852a2eb4886,Imad al-Din Zengi II,Zengides,Émir de Sinjar et d'Alep (1171-1197),,,sans aucune année connue : identification impossible automatiquement
@@ -2416,7 +2312,6 @@ d3549e0a-a249-59f4-93f8-28547c16da3b,Izz al-Din Masud II,Zengides,Émir de Mosso
 bca4d415-978a-505b-a801-5402195a90a1,Mahmud al-Malik al-Zahir,Zengides,Émir de Djézireh (1241-1250),,,sans aucune année connue : identification impossible automatiquement
 93d8321c-370b-59f5-b473-2fbf733ab8e9,Muizz al-Din Mahmud,Zengides,Émir de Djézireh (1208-1241),,,sans aucune année connue : identification impossible automatiquement
 698a1c86-a7bf-5a93-a32a-8a62f13d3fa6,Muizz al-Din Sanjar Shah,Zengides,Émir de Djézireh (1180-1208),,,sans aucune année connue : identification impossible automatiquement
-9d39883b-5cd3-5967-9b35-7eef56c1c171,Nasir ad-Din Mahmud,Zengides,Émir de Mossoul (1219-1234),,1234,aucune image libre fiable trouvée automatiquement (Wikidata)
 9339d509-b683-5ac8-a5fc-9a1094c2d6a1,Nur al-Din (Nur ad-Din Mahmud),Zengides,Émir d'Alep puis de Damas (1146-1174),,1174,aucune image libre fiable trouvée automatiquement (Wikidata)
 1bffdae9-9bed-568c-9d4d-979f4ea728cd,Nur al-Din Arslan Shah I,Zengides,Émir de Mossoul (1193-1211),,,sans aucune année connue : identification impossible automatiquement
 d4512a67-81b7-5af9-bb67-2e12f7237d5e,Nur al-Din Arslan Shah II,Zengides,Émir de Mossoul (1218-1219),,,sans aucune année connue : identification impossible automatiquement
@@ -2481,7 +2376,6 @@ b257896e-83d7-50d2-801a-e91dd147f9f4,Roi Zhending de Zhou (Ji Jie),Zhou (Ji),Roi
 d49dca3c-8976-5bf5-8b8a-e87788eca9c9,Impératrice Jing (dame Zhu),Zhu,"Impératrice du Wu, épouse de Sun Xiu",,,sans aucune année connue : identification impossible automatiquement
 f72c159a-9781-5946-8aa9-ee8fc65e884f,Xhemal Pacha Zogolli,Zogu,Père de Zog Ier,,1911,aucune image libre fiable trouvée automatiquement (Wikidata)
 51a7fbf3-f15b-5065-b6e3-0939dd159c60,Zog Ier d'Albanie,Zogu,"Président (1925), puis roi des Albanais (1928-1939)",1895,1961,aucune image libre fiable trouvée automatiquement (Wikidata)
-8a45ff69-e5a8-5f93-95d6-07cab7ea9462,Máxima Zorreguieta,Zorreguieta,Reine des Pays-Bas,1971,,aucune image libre fiable trouvée automatiquement (Wikidata)
 5413286b-d4cb-515e-8b55-9463f69dcec2,Zuo Xiao'e,Zuo,Mère de An,,,sans aucune année connue : identification impossible automatiquement
 5e77fab0-5238-4e9b-9ec4-5d92c61fd635,Adélaïde d'Alsace,,,,,sans aucune année connue : identification impossible automatiquement
 3e376af4-7e1d-41f3-9b95-416b32495c11,Adosinda Gutiérrez,,,,,sans aucune année connue : identification impossible automatiquement
@@ -2493,7 +2387,6 @@ adb24fff-f01d-49d2-8672-2ceb5dc7103c,Æthelflæd,,Épouse du roi d'Angleterre,,,
 9c5cdff2-2fa8-4546-901d-7e76b0b0255e,Agnès de Bohême,,,,,sans aucune année connue : identification impossible automatiquement
 d114d8de-c4d0-4499-8510-229620d8eae4,Agnès de Hohenstaufen,,Comptesse palatin du Rhin,1176,1204,aucune image libre fiable trouvée automatiquement (Wikidata)
 69724d89-a7a5-4a4d-9a50-b80b9a1f5e3c,Agnès de Sarrebruck,,Duchesse de Souabe,,,sans aucune année connue : identification impossible automatiquement
-3bc816bd-f3f6-4870-990b-54aa9a245007,Álpin II de Dalriada,,Roi de Dál Riata,778,834,aucune image libre fiable trouvée automatiquement (Wikidata)
 0634415f-565e-4e83-85a7-4572a605f60c,Amonotoyototsu-hime,,Impératrice du Japon,,,sans aucune année connue : identification impossible automatiquement
 f62580a1-f181-41dc-af05-40cc85b9abb6,Couronne unifiée Maison Stuart Angleterre,,,,,sans aucune année connue : identification impossible automatiquement
 fa67fd06-31fd-4842-8225-0552ca4c7c11,Ealdgyth,,Reine d'Angleterre,,1016,aucune image libre fiable trouvée automatiquement (Wikidata)
@@ -2573,4 +2466,3 @@ dac6e1c0-c36b-446f-815d-dd95c7ff0908,Yamatototohimomosohime,,Princesse,,,sans au
 84f0d93e-189b-4a4d-8106-3a4e0d8272ae,Yasakairi-hime,,Impératrice du Japon,,,sans aucune année connue : identification impossible automatiquement
 f66e6467-59b9-4bf4-9cd4-39d7d16cb1ef,Yolande de Hongrie,,Reine d'Aragon,1216,1251,aucune image libre fiable trouvée automatiquement (Wikidata)
 0bdaac32-7008-42d7-9bea-51359cb1a138,Yosotarashi-hime,,Impératrice du Japon,,,sans aucune année connue : identification impossible automatiquement
-f58d5a0f-54c7-5f04-8682-5ff817880d18,Catherine de Wurtemberg,Wurtemberg,Reine de Westphalie,1783,1835,"lien Commons trouvé mais fichier introuvable (404) : à reprendre"

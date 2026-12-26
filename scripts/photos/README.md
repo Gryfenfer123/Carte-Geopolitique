@@ -16,3 +16,4 @@ seulement). Tri manuel : monnaies, sceaux, statues, bustes, scènes, bâtiments 
 `portraits-v178.txt` : `id|chemin|licence|auteur|Wikidata` (`O:` devant le chemin = fichier original, sans miniature).
 La migration `supabase/arbres/arbres_v178.sql` construit le lien (miniature 500 px) à partir du chemin ; les 723 fiches sans
 aucune année ne peuvent pas être identifiées automatiquement.
+- v179 : 108 fiches (portraits-v179.txt), vague 2 tous types d'images.
