@@ -38,6 +38,23 @@ const verifier = (condition, message) => {
 const proche = (a, b, tolerance = 1e-9) => Math.abs(a - b) <= tolerance;
 const contient = (boite, [lat, lng]) => boite[0][0] <= lat && lat <= boite[1][0] && boite[0][1] <= lng && lng <= boite[1][1];
 
+// ---- Zoom d'ajustement d'une boîte (sans arrondi) --------------------------------------------------------------------------
+{
+  // Le monde entier en longitude (360°) tient dans 512 px au zoom 1 ; un carré de 1° à l'équateur dans 256 px au zoom ≈ 8,49 (360/256 = 1,40625 → log2)
+  verifier(proche(X.zoomPourBoite([[-1, -180], [1, 180]], 512, 4000), 1, 1e-9), "zoomPourBoite : le monde en longitude dans 512 px = zoom 1");
+  verifier(proche(X.zoomPourBoite([[-0.5, -0.5], [0.5, 0.5]], 256, 256), Math.log2(360), 1e-3), "zoomPourBoite : 1° dans 256 px = zoom log2(360)");
+  // Plus la marge est grande, plus le zoom est petit ; une boîte deux fois plus grande se zoome un niveau de moins
+  verifier(X.zoomPourBoite([[40, 0], [50, 10]], 800, 600, 48) < X.zoomPourBoite([[40, 0], [50, 10]], 800, 600, 0), "zoomPourBoite : la marge réduit le zoom");
+  verifier(proche(X.zoomPourBoite([[0, 0], [1, 1]], 800, 800) - X.zoomPourBoite([[0, 0], [2, 2]], 800, 800), 1, 0.001), "zoomPourBoite : une boîte deux fois plus large = un niveau de moins");
+  // La dimension la plus contraignante décide : très large et peu haute → c'est la largeur ; très haute → la hauteur
+  const large = X.zoomPourBoite([[0, 0], [1, 40]], 800, 800);
+  verifier(proche(large, Math.log2(800 / (256 * (40 / 360))), 1e-9), "zoomPourBoite : boîte large → décidé par la largeur");
+  const haute = X.zoomPourBoite([[0, 0], [40, 1]], 800, 800);
+  verifier(haute < Math.log2(800 / (256 * (1 / 360))) - 1, "zoomPourBoite : boîte haute → décidé par la hauteur (donc plus petit)");
+  // Résultats finis même pour des boîtes dégénérées ou près des pôles
+  for (const b of [[[10, 10], [10, 10]], [[-90, -180], [90, 180]], [[84, 0], [89, 5]]]) verifier(Number.isFinite(X.zoomPourBoite(b, 700, 500, 48)), `zoomPourBoite fini pour ${JSON.stringify(b)}`);
+}
+
 // ---- Zones préréglées ----------------------------------------------------------------------------------------------------
 verifier(X.ZONES.length >= 15, "au moins 15 cadres de région");
 verifier(new Set(X.ZONES.map((z) => z.id)).size === X.ZONES.length, "identifiants de zones tous différents");
@@ -140,10 +157,10 @@ verifier(X.normaliser("  Côte d'Ivoire ") === "cote d ivoire", "normaliser : es
 verifier(X.genreDeCle("f:france") === "famille" && X.genreDeCle("g:Holy Roman Empire") === "ensemble" && X.genreDeCle("e:Kingdom of Prussia") === "etat", "genreDeCle");
 
 const unites = X.listerUnites(couleurs, nomsFr);
-const etatsDeLignees = Object.entries(couleurs.unite_de).filter(([nom, unite]) => unite.startsWith("f:") && !nom.includes("|")).map(([nom]) => nom);
-verifier(unites.length === Object.keys(couleurs.unites).length + etatsDeLignees.length, "listerUnites : une entrée par unité de couleurs.json + une par État rangé dans une lignée");
-verifier(etatsDeLignees.length > 250, `il y a bien des États rangés dans des lignées (${etatsDeLignees.length})`);
-for (const nom of etatsDeLignees) verifier(unites.some((u) => u.cle === "s:" + nom && u.lignee), `l'État ${nom} est cherchable avec sa lignée`);
+const etatsDeLignees = Object.entries(couleurs.unite_de).filter(([nom, unite]) => (unite.startsWith("f:") || unite.startsWith("g:")) && !nom.includes("|")).map(([nom]) => nom);
+verifier(unites.length === Object.keys(couleurs.unites).length + etatsDeLignees.length, "listerUnites : une entrée par unité de couleurs.json + une par État rangé dans une lignée ou un ensemble");
+verifier(etatsDeLignees.length > 400, `il y a bien des États rangés dans des lignées ou des ensembles (${etatsDeLignees.length})`);
+for (const nom of etatsDeLignees) verifier(unites.some((u) => u.cle === "s:" + nom && (u.lignee || u.ensemble)), `l'État ${nom} est cherchable avec sa lignée ou son ensemble`);
 verifier(new Set(unites.map((u) => u.cle)).size === unites.length, "clés d'unités toutes différentes");
 verifier(X.listerUnites(null, nomsFr).length === 0, "listerUnites sans données");
 for (const u of unites) {
@@ -154,6 +171,7 @@ for (const u of unites) {
 verifier(X.detailUnite({ genre: "famille", libelle: "France", source: "France" }, "462 – 2024") === "lignée d'États · 462 – 2024", "detailUnite d'une lignée");
 verifier(X.detailUnite({ genre: "etat", lignee: "France", libelle: "Troisième République", source: "French Third Republic" }, "1873 – 1940") === "État de la lignée « France » · 1873 – 1940 · French Third Republic", "detailUnite d'un État de lignée : période et nom d'origine");
 verifier(X.detailUnite({ genre: "etat", libelle: "Osroène", source: "Osroène" }, null) === "État", "detailUnite d'un État sans période ni nom différent");
+verifier(X.detailUnite({ genre: "etat", ensemble: "Royaumes combattants", libelle: "Chu", source: "Chu" }, "1042 av. J.-C. – 223 av. J.-C.") === "État de l'ensemble « Royaumes combattants » · 1042 av. J.-C. – 223 av. J.-C.", "detailUnite d'un État d'un ensemble de couleurs");
 verifier(X.detailUnite({ genre: "ensemble", libelle: "Saint-Empire", source: "Holy Roman Empire" }, "962 – 1806") === "ensemble · 962 – 1806", "detailUnite d'un ensemble");
 const premier = (q) => X.chercherUnites(unites, q, 5)[0]?.cle;
 verifier(premier("france") === "f:france", "« france » → la famille France en premier");
@@ -179,7 +197,7 @@ verifier(X.chercherUnites(unites, "ro", 3).length === 3, "le nombre de résultat
 
 // ---- Unités et territoires -----------------------------------------------------------------------------------------------
 const infosCouleurs = X.indexerUnites(index, couleurs);
-const infosEtats = X.indexerEtatsDeLignees(index, couleurs);
+const infosEtats = X.indexerEtatsRanges(index, couleurs);
 const infos = new Map([...infosCouleurs, ...infosEtats]);
 {
   // Les États rangés dans une lignée : une entrée chacun, avec seulement ses propres lignes
@@ -189,7 +207,7 @@ const infos = new Map([...infosCouleurs, ...infosEtats]);
     verifier(info.propres.length > 0 && info.propres.length === info.toutes.length, `${cle} : propres = toutes, et au moins une ligne`);
     for (const l of info.propres) verifier(M.nomDeLigne(index, l) === nom, `${cle} : toutes les lignes portent le nom de l'État`);
   }
-  verifier(X.indexerEtatsDeLignees(index, null).size === 0, "indexerEtatsDeLignees sans données");
+  verifier(X.indexerEtatsRanges(index, null).size === 0, "indexerEtatsRanges sans données");
 }
 {
   const vues = new Set();

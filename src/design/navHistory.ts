@@ -45,6 +45,7 @@ function lireCouchesOuvertes(): Cle[] {
   if (ouvert("timeline-view")) res.push("frise");
   if (document.getElementById("historical-toggle-btn")?.classList.contains("active")) res.push("historique");
   if (ouvert("comparaison-view")) res.push("comparaison"); // comparaison de deux cartes (par-dessus la carte historique)
+  if (ouvert("fiche-etat-view")) res.push("fiche-etat"); // fiche d'un État historique (par-dessus la carte historique et la comparaison)
   return res;
 }
 
@@ -71,6 +72,8 @@ function fermer(cle: Cle): void {
     cliquer("historical-toggle-btn");
   } else if (cle === "comparaison") {
     cliquer("comparaison-close");
+  } else if (cle === "fiche-etat") {
+    cliquer("fiche-etat-close");
   }
 }
 
@@ -197,6 +200,7 @@ export function initNavHistory(options: Options = {}): void {
     ["timeline-view", CLASSE],
     ["historical-toggle-btn", CLASSE],
     ["comparaison-view", CLASSE],
+    ["fiche-etat-view", CLASSE],
     ["auth-panel", CACHE],
   ];
   const obs = new MutationObserver(planifier);

@@ -27,7 +27,10 @@
 // ---------------------------------------------------------------------------
 
 import { ajouterFonds } from "./historiqueFonds";
-import { brancherComparaison } from "./historiqueComparaisonLien";
+import { brancherComparaison, ouvrirComparaisonDifferee } from "./historiqueComparaisonLien";
+import { boutonFiche } from "./historiqueFicheLien";
+import { zoomPourBoite } from "./historiqueComparaisonModel";
+import type { ActionsFiche } from "./historiqueFiche";
 import L from "leaflet";
 import "./historique.css";
 import { cleUnite, couleurEntite, ensembleDeLigne, familleDe } from "./historiqueCouleurs";
@@ -44,8 +47,6 @@ import {
   formatExistence,
   periodeEntite,
   groupeDeLigne,
-  lienWikidata,
-  lienWikipedia,
   lignesALAnnee,
   nomAffiche,
   nomDeLigne,
@@ -232,12 +233,9 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     groupeSelectionne = groupe;
     if (ancien) surligner(ancien, false);
     surligner(groupe, false);
-    const meta = idx.meta[ligne[0]];
     const nomSource = nomDeLigne(idx, ligne);
     const nom = nomAffiche(nomsFr, nomSource);
     const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
-    const wikipedia = lienWikipedia(meta);
-    const wikidata = lienWikidata(meta);
     const fiche = $("historical-info");
     fiche.replaceChildren();
     const titre = document.createElement("h3");
@@ -258,17 +256,10 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     ligneTexte(`Existe sur la carte : ${formatExistence(existence.debut, existence.fin)}`);
     ligneTexte(`Ce contour (cette forme) vaut pour : ${formatPeriode(ligne[1], ligne[2])}`);
     ligneTexte(`Superficie d'après le tracé : environ ${ligne[5].toLocaleString("fr-FR")} km²`);
-    const liens = document.createElement("p");
-    for (const [libelle, url] of [["Wikipédia (anglais)", wikipedia], ["Wikidata", wikidata]] as const) {
-      if (!url) continue;
-      const a = document.createElement("a");
-      a.href = url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = libelle;
-      liens.append(a, " ");
-    }
-    if (liens.childNodes.length) fiche.append(liens);
+    // Notre propre fiche (historiqueFiche.ts) remplace les liens Wikipédia / Wikidata de Cliopatria, qui sont maintenant en bas de la fiche.
+    const actionsFiche = document.createElement("p");
+    actionsFiche.append(boutonFiche({ meta: ligne[0], annee }, actionsDeLaFiche()));
+    fiche.append(actionsFiche);
     const fermer = document.createElement("button");
     fermer.type = "button";
     fermer.className = "close-x";
@@ -277,6 +268,23 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     fermer.addEventListener("click", fermerFiche);
     fiche.append(fermer);
     fiche.hidden = false;
+  }
+
+  /** Ce que la fiche d'un État peut faire sur CETTE carte : s'y montrer (année + cadrage) ou ouvrir la comparaison sur cet État. */
+  function actionsDeLaFiche(): ActionsFiche {
+    return {
+      voirSurLaCarte: ({ annee: an, boite }) => {
+        definirAnnee(an, true);
+        if (!boite || !carte) return;
+        // Cette carte n'a que des zooms entiers et Leaflet arrondit vers le bas : un zoom d'ajustement de 5,98 donnerait 5 (État deux fois trop
+        // petit). On tolère un petit dépassement (0,15 niveau, que la marge de 12 % de la zone absorbe) plutôt que de reculer d'un niveau entier.
+        const taille = carte.getSize();
+        const zoom = Math.max(1, Math.min(7, Math.floor(zoomPourBoite(boite, taille.x, taille.y, 48) + 0.15)));
+        const centre = carte.unproject(carte.project(L.latLng(boite[0]), zoom).add(carte.project(L.latLng(boite[1]), zoom)).divideBy(2), zoom);
+        carte.setView(centre, zoom);
+      },
+      comparer: ({ unite, anneeA, anneeB }) => void ouvrirComparaisonDifferee({ annee: anneeA, anneeB, bornes: null, unite: unite ?? undefined }),
+    };
   }
 
   function fermerFiche() {

@@ -13,6 +13,9 @@ Données source : Cliopatria v0.2.1 (CC BY 4.0), voir `public/data/historique/SO
 | `tester-modele.mjs` | Teste `src/historiqueModel.ts` sur les vraies données (Node 22.18+ : `node scripts/historique/tester-modele.mjs`). |
 | `construire_familles.py` + `familles/familles.json` | Construit `public/data/historique/couleurs.json` : une base de teinte par famille d'États (lignée), une variante proche par régime. Seules les familles `statut = "source"` servent, et seulement avec leurs sources (le programme refuse sinon). |
 | `familles/generer_doc_sources.py` | Écrit le registre `docs/sources/historique_familles.md` à partir de `familles.json` (ne jamais l'éditer à la main). |
+| `familles/exporter_sources_publiques.py` | Écrit `public/data/historique/familles_sources.json` (sources de chaque famille, lues par la fiche d'État du site) à partir de `familles.json` : copie publique **générée**, ne jamais l'éditer à la main ; à relancer avec `generer_doc_sources.py`. |
+| `tester-comparaison.mjs` | Teste l'outil « Comparer deux cartes » (`src/historiqueComparaison*.ts`) sur les vraies données (`node scripts/historique/tester-comparaison.mjs`). |
+| `tester-fiche.mjs` | Teste la fiche d'État (`src/historiqueFicheModel.ts`) sur les 1 896 États réels, et que `familles_sources.json` est à jour par rapport à `familles.json` (sinon : relancer l'export) (`node scripts/historique/tester-fiche.mjs`). |
 | `apercu_couleurs.py` | Dessine une famille en bandeau ou une carte d'une année (images de contrôle, hors site). |
 | `tester-couleurs.mjs` | Teste les couleurs avec la vraie logique du site : couverture, bande de teintes, régimes successifs distincts, cas concrets, sources et registre (`node scripts/historique/tester-couleurs.mjs`). |
 
@@ -55,8 +58,10 @@ python3 -I lacs_completes.py /tmp/s5 /tmp/s7 <res_f> /tmp/terres_gshhg2.geojson 
 ```bash
 # 1. ajouter ou corriger une famille : scripts/historique/familles/familles.json (membres = noms Cliopatria ; sources lues, avec lien, constat, date « verifie »)
 python3 -I scripts/historique/familles/generer_doc_sources.py      # registre des sources
+python3 -I scripts/historique/familles/exporter_sources_publiques.py  # copie publique des sources (fiche d'État) : à relancer avec la ligne ci-dessus
 python3 -I scripts/historique/construire_familles.py               # couleurs.json (≈ 30 s la première fois : les voisinages sont calculés puis gardés si CACHE_VOISINAGES=/tmp/voisinages.pkl)
 node scripts/historique/tester-couleurs.mjs                        # doit afficher « tout passe »
+node scripts/historique/tester-fiche.mjs                           # doit afficher « tout passe » (refuse une copie publique des sources périmée)
 python3 -I scripts/historique/apercu_couleurs.py public/data/historique /tmp/france.png famille:france     # coup d'œil (ou carte:1900)
 ```
 Règle : une famille n'est active qu'avec ≥ 1 source universitaire et ≥ 1 ouvrage de référence dont la page a été ouverte (voir `docs/sources/README.md`). Les colonies et vassaux prennent la nuance de l'ensemble Cliopatria du moment.

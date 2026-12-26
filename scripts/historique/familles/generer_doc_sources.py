@@ -75,7 +75,8 @@ def main():
                 w("- %s — %s" % (r["nom"], r["raison"]))
             w("")
         if f.get("note"):
-            w("**Remarque** — %s" % f["note"])
+            # « note_technique » : précision de fonctionnement (syntaxe du fichier) qui ne sert qu'ici, pas dans la fiche publique.
+            w("**Remarque** — %s" % (f["note"] + (" " + f["note_technique"] if f.get("note_technique") else "")))
             w("")
     w("## Familles du brouillon encore à sourcer (%d)" % len(autres))
     w("")

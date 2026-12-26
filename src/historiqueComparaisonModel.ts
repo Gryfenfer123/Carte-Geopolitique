@@ -96,6 +96,19 @@ export function centreBoite(b: Boite): [number, number] {
   return [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
 }
 
+/**
+ * Le zoom (fractionnaire) auquel une boîte tient exactement dans une carte de `largeur` × `hauteur` pixels dont `marge` pixels (au total, sur
+ * chaque dimension) sont perdus en bordure. Même calcul que Leaflet (Mercator, tuiles de 256 px) mais SANS arrondi : la carte historique n'a que
+ * des zooms entiers, et Leaflet y arrondit toujours vers le bas, si bien qu'un zoom d'ajustement de 5,98 donne 5 (échelle divisée par deux).
+ */
+export function zoomPourBoite(boite: Boite, largeur: number, hauteur: number, marge = 0): number {
+  const [[sud, ouest], [nord, est]] = boite;
+  const mercator = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-85.0511287798, Math.min(85.0511287798, lat)) * Math.PI) / 360));
+  const dx = Math.max(1e-9, (est - ouest) / 360); // fraction de la largeur du monde
+  const dy = Math.max(1e-9, (mercator(nord) - mercator(sud)) / (2 * Math.PI)); // fraction de la hauteur du monde
+  return Math.log2(Math.min(Math.max(1, largeur - marge) / (256 * dx), Math.max(1, hauteur - marge) / (256 * dy)));
+}
+
 // ---------- Échelle réelle ----------
 // Dans la projection de la carte (Mercator), un pixel couvre une longueur réelle proportionnelle à cos(latitude) / 2^zoom.
 // Deux cartes sont donc « à la même échelle réelle » quand leur zoom « ramené à l'équateur » est le même.
@@ -147,8 +160,8 @@ export type GenreUnite = "famille" | "ensemble" | "etat";
 
 export type Unite = {
   /**
-   * Clé de couleurs.json : « f:france », « g:Holy Roman Empire », « e:Osroene ». Un État rangé dans une lignée a la clé « s:<nom d'origine> »
-   * (il n'a pas de couleur propre : on peut seulement le chercher et cadrer la carte sur lui).
+   * Clé de couleurs.json : « f:france », « g:Holy Roman Empire », « e:Osroene ». Un État rangé dans une lignée ou dans un ensemble de couleurs
+   * a la clé « s:<nom d'origine> » (il n'a pas de couleur propre : on peut seulement le chercher et cadrer la carte sur lui).
    */
   cle: string;
   genre: GenreUnite;
@@ -162,6 +175,8 @@ export type Unite = {
   secondaire: string;
   /** Pour un État rangé dans une lignée : le libellé de cette lignée. */
   lignee?: string;
+  /** Pour un État rangé dans un ensemble de couleurs de Cliopatria : le libellé de cet ensemble. */
+  ensemble?: string;
 };
 
 /** « Œuvres  d'été » → « oeuvres d ete » : sans accents ni ponctuation, en minuscules. */
@@ -191,11 +206,12 @@ export function listerUnites(couleurs: CouleursFamilles | null, nomsFr: NomsFr |
     liste.push(cleEtat, nomAffiche(nomsFr, cleEtat));
   }
   const res: Unite[] = [];
-  // Les États rangés dans une lignée sont aussi cherchables un par un (cadrer sur la métropole plutôt que sur tout l'empire).
+  // Les États rangés dans une lignée ou un ensemble de couleurs sont aussi cherchables un par un (cadrer sur la métropole plutôt que sur tout l'empire).
   for (const [cleEtat, unite] of Object.entries(couleurs.unite_de)) {
-    if (!unite.startsWith("f:") || cleEtat.includes("|")) continue;
+    if (!(unite.startsWith("f:") || unite.startsWith("g:")) || cleEtat.includes("|")) continue;
     const libelle = nomAffiche(nomsFr, cleEtat);
-    res.push({ cle: "s:" + cleEtat, genre: "etat", libelle, source: cleEtat, recherche: normaliser(libelle + " " + cleEtat), secondaire: "", lignee: couleurs.unites[unite] });
+    const parent = unite.startsWith("f:") ? { lignee: couleurs.unites[unite] } : { ensemble: nomAffiche(nomsFr, couleurs.unites[unite] ?? unite.slice(2)) };
+    res.push({ cle: "s:" + cleEtat, genre: "etat", libelle, source: cleEtat, recherche: normaliser(libelle + " " + cleEtat), secondaire: "", ...parent });
   }
   for (const [cle, libelleBrut] of Object.entries(couleurs.unites)) {
     const genre = genreDeCle(cle);
@@ -217,8 +233,8 @@ export function listerUnites(couleurs: CouleursFamilles | null, nomsFr: NomsFr |
  * Ce qui s'écrit sous le nom d'un résultat de recherche : « lignée d'États · 462 – 2024 », « État de la lignée « France » · 1873 – 1940 · French Third Republic ».
  * Le nom d'origine (anglais) est ajouté pour un État quand il diffère du nom affiché : il départage deux États qui se disent pareil en français.
  */
-export function detailUnite(u: Pick<Unite, "genre" | "lignee" | "libelle" | "source">, periode: string | null): string {
-  const genre = u.lignee ? `État de la lignée « ${u.lignee} »` : u.genre === "famille" ? "lignée d'États" : u.genre === "ensemble" ? "ensemble" : "État";
+export function detailUnite(u: Pick<Unite, "genre" | "lignee" | "ensemble" | "libelle" | "source">, periode: string | null): string {
+  const genre = u.lignee ? `État de la lignée « ${u.lignee} »` : u.ensemble ? `État de l'ensemble « ${u.ensemble} »` : u.genre === "famille" ? "lignée d'États" : u.genre === "ensemble" ? "ensemble" : "État";
   const origine = u.genre === "etat" && u.source && u.source !== u.libelle ? u.source : null;
   return [genre, periode, origine].filter(Boolean).join(" · ");
 }
@@ -281,13 +297,14 @@ export function indexerUnites(index: HistoriqueIndex, couleurs: CouleursFamilles
   return res;
 }
 
-/** Pour chaque État rangé dans une lignée (clé « s:<nom> »), ses lignes : de quoi cadrer la carte sur lui seul. */
-export function indexerEtatsDeLignees(index: HistoriqueIndex, couleurs: CouleursFamilles | null): Map<string, InfoUnite> {
+/** Pour chaque État rangé dans une lignée ou un ensemble de couleurs (clé « s:<nom> »), ses lignes : de quoi cadrer la carte sur lui seul. */
+export function indexerEtatsRanges(index: HistoriqueIndex, couleurs: CouleursFamilles | null): Map<string, InfoUnite> {
   const res = new Map<string, InfoUnite>();
   if (!couleurs) return res;
   for (const ligne of index.lignes) {
     const nomSource = nomDeLigne(index, ligne);
-    if (!(couleurs.unite_de[nomSource] ?? "").startsWith("f:")) continue;
+    const unite = couleurs.unite_de[nomSource] ?? "";
+    if (!(unite.startsWith("f:") || unite.startsWith("g:"))) continue;
     const cle = "s:" + nomSource;
     let info = res.get(cle);
     if (!info) res.set(cle, (info = { cle, propres: [], toutes: [] }));

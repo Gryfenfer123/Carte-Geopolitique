@@ -588,7 +588,8 @@
      "verifie": "2026-12-26"
     }
    ],
-   "note": "« West Franks » = royaume de l'Ouest issu de Verdun (nom Cliopatria) ; « Bourbon Kingdom of France » = la monarchie de 1815 à 1848 (Restauration et monarchie de Juillet, nom Cliopatria). Les membres marqués « = » (Merovingian Empire, Carolingian Empire) ne colorent que l'État de ce nom, pas les entités de l'ensemble Cliopatria du même nom."
+   "note": "« West Franks » = royaume de l'Ouest issu de Verdun (nom Cliopatria) ; « Bourbon Kingdom of France » = la monarchie de 1815 à 1848 (Restauration et monarchie de Juillet, nom Cliopatria).",
+   "note_technique": "Les membres marqués « = » (Merovingian Empire, Carolingian Empire) ne colorent que l'État de ce nom, pas les entités de l'ensemble Cliopatria du même nom."
   },
   {
    "id": "grande-bretagne",

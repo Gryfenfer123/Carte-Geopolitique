@@ -13,6 +13,7 @@
 
 import L from "leaflet";
 import { ANNEE_MAX, ANNEE_MIN, bornerAnnee, formatAnnee, formatPeriode, nomAffiche, nomDeLigne, periodeEntite } from "./historiqueModel";
+import type { Ligne } from "./historiqueModel";
 import { assurerTraces } from "./historiqueData";
 import { chargerDonnees, creerVue, decoderLigne } from "./historiqueVue";
 import type { DonneesHistoriques, VueHistorique } from "./historiqueVue";
@@ -28,7 +29,7 @@ import {
   chercherUnites,
   detailUnite,
   elargirBoite,
-  indexerEtatsDeLignees,
+  indexerEtatsRanges,
   indexerUnites,
   lignesALAnneeParmi,
   lignesDeCadrage,
@@ -42,12 +43,18 @@ import {
 import type { Boite, Cote, InfoUnite, ModeLiaison, Unite } from "./historiqueComparaisonModel";
 import { lignesDeTexte } from "./historiqueInfos";
 import type { DescriptionLigne } from "./historiqueInfos";
+import { boutonFiche } from "./historiqueFicheLien";
+import type { ActionsFiche } from "./historiqueFiche";
 
 export type DepartComparaison = {
   /** Année de la carte A. */
   annee: number;
   /** Zone affichée au départ (par défaut : le monde). */
   bornes: Boite | null;
+  /** Année de la carte B (par défaut : un peu plus tard que A, voir anneeParDefautDeB). Demandée par la fiche d'un État. */
+  anneeB?: number;
+  /** Clé d'un « pays » (« f:france », « e:Osroene », « s:Kingdom of Prussia »…) sur lequel cadrer les deux cartes au départ. */
+  unite?: string;
 };
 
 /**
@@ -180,14 +187,20 @@ class EcranComparaison {
     const bornes = bornerBoite(depart.bornes ?? ZONES[0].bornes);
     if (!this.cotes) this.creerCotes(anneeA, bornes);
     else this.recommencer(anneeA, bornes);
+    if (depart.anneeB !== undefined) this.appliquerAnnee("b", depart.anneeB, true);
     try {
       this.donnees ??= await chargerDonnees();
       if (this.unites.length === 0) {
         this.unites = listerUnites(this.donnees.couleurs, this.donnees.nomsFr);
-        this.infos = new Map([...indexerUnites(this.donnees.index, this.donnees.couleurs), ...indexerEtatsDeLignees(this.donnees.index, this.donnees.couleurs)]);
+        this.infos = new Map([...indexerUnites(this.donnees.index, this.donnees.couleurs), ...indexerEtatsRanges(this.donnees.index, this.donnees.couleurs)]);
       }
     } catch {
       // Les cartes affichent elles-mêmes leur message d'erreur (voir surErreur) ; la recherche de pays restera vide.
+    }
+    const voulue = depart.unite ? this.unites.find((u) => u.cle === depart.unite) : undefined;
+    if (voulue && this.estOuvert()) {
+      this.cotes!.a.racine.querySelector<HTMLInputElement>(".cmp-recherche-champ")!.value = voulue.libelle;
+      await this.cadrerSurUnite("a", voulue);
     }
   }
 
@@ -217,7 +230,7 @@ class EcranComparaison {
         vue: creerVue(q(".cmp-carte"), {
           annee: annees[cote],
           bornes,
-          surClic: (_ligne, description) => this.afficherInfo(cote, description),
+          surClic: (ligne, description) => this.afficherInfo(cote, ligne, description),
           surFond: () => this.fermerInfo(cote),
           surChargement: (enCours) => etiquetteAnnee.classList.toggle("loading", enCours),
           surErreur: (erreur) => this.signaler(cote, erreur ? "Impossible de charger les données de cette année (connexion réseau ?)." : null, true),
@@ -255,6 +268,7 @@ class EcranComparaison {
       c.lieu = null;
       c.demande++;
       c.etiquetteLieu.textContent = "";
+      c.racine.querySelector<HTMLInputElement>(".cmp-recherche-champ")!.value = ""; // le lieu choisi a été oublié : on efface aussi sa saisie
       this.fermerInfo(cote);
       this.signaler(cote, null);
       this.afficherAnnee(cote);
@@ -575,7 +589,7 @@ class EcranComparaison {
 
   // ---------- info-bulles et messages ----------
 
-  private afficherInfo(cote: Cote, description: DescriptionLigne): void {
+  private afficherInfo(cote: Cote, ligne: Ligne, description: DescriptionLigne): void {
     const c = this.cotes![cote];
     c.vue.selectionner(description.unite);
     c.info.replaceChildren();
@@ -587,6 +601,10 @@ class EcranComparaison {
       p.textContent = t;
       c.info.append(p);
     }
+    // Notre fiche de l'État (historiqueFiche.ts) : elle se superpose à la comparaison, qui reste telle quelle dessous.
+    const actions = document.createElement("p");
+    actions.append(boutonFiche({ meta: ligne[0], annee: c.annee }, this.actionsDeLaFiche(cote)));
+    c.info.append(actions);
     const fermer = document.createElement("button");
     fermer.type = "button";
     fermer.className = "close-x";
@@ -594,6 +612,17 @@ class EcranComparaison {
     fermer.addEventListener("click", () => this.fermerInfo(cote));
     c.info.append(fermer);
     c.info.hidden = false;
+  }
+
+  /** Ce que la fiche d'un État peut faire dans la comparaison : cadrer CE côté sur l'État à l'année voulue, ou repartir sur ses deux dates extrêmes. */
+  private actionsDeLaFiche(cote: Cote): ActionsFiche {
+    return {
+      voirSurLaCarte: ({ annee, boite, nom, unite }) => {
+        this.definirAnnee(cote, annee, true);
+        if (boite) this.signaler(cote, this.cadrer(cote, boite, { cle: unite ?? "etat:" + nom, nom }));
+      },
+      comparer: ({ unite, anneeA, anneeB }) => void this.ouvrir({ annee: anneeA, anneeB, bornes: null, unite: unite ?? undefined }),
+    };
   }
 
   private fermerInfo(cote: Cote): void {
