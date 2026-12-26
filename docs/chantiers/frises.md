@@ -3,6 +3,11 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Frise de l'Inde (`frises_v21.sql`)**, volontairement courte : 6 périodes, 2 événements (indépendance 15 août 1947, république 26 janvier 1950).
+  **Points à reprendre avec Martin** :
+  1. Périodes : Sultanat de Delhi commence en 1206 (Univ. System of Georgia) alors que Columbia indique 1192 ; Empire moghol 1526-1858 d'après Columbia (la fin en 1858 est la convention de Columbia, le dernier empereur étant déposé après 1857). La borne 600 et la période -2300 → 600 sont grossières : à redécouper (Maurya, Gupta…) avec un manuel.
+  2. Événements non ajoutés faute de source universitaire : Panipat 1526 (EBSCO, History Today, NIOS seulement), Plassey 1757 (musée de l'armée britannique, EBSCO), révolte de 1857 et loi de 1858 (SUNY/Lumen seul).
+  3. 1950 : une seule source universitaire (UCLA) ; les deux autres sont officielle et grand public.
 - 2026-12-26 — **Chine enrichie (`frises_v20.sql`)** : fondations Han (-202), Song (960), Ming (1368), années seules.
   **Points à reprendre avec Martin** :
   1. Han : la frise commence en -206 (date « officielle » de fondation, Indiana Univ.) mais l'événement est placé en -202 (Liu Bang devient empereur) ; une seule source universitaire (Indiana), les autres sont grand public.

@@ -261,3 +261,7 @@ Les sources de chaque événement sont dans sa fiche. Wikipédia : pistes seulem
 ## Chine — enrichissement (frises_v20), 2026-12-26
 
 Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTORY.com. Song 960 : Univ. d'Oregon, EBSCO, SUNY/Lumen. Ming 1368 : Univ. Pompeu Fabra, Univ. d'Oxford, Lumen. Wikipédia : pistes seulement.
+
+## Inde (frises_v21), 2026-12-26
+
+**Périodes** : Columbia Univ. (Asia for Educators, South Asia timeline), Univ. System of Georgia (chronologie de l'Inde ancienne et médiévale), SUNY/Lumen (British Raj). **Événements** : 1947 (UCLA, Open University, EBSCO) ; 1950 (UCLA, Know India du gouvernement indien, HISTORY.com). Wikipédia : pistes seulement.
