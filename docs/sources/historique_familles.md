@@ -10,7 +10,7 @@
 
 **Comment les couleurs sont données** — chaque famille a une teinte de base ; chaque État (ou ensemble) de la famille reçoit une variante proche (teinte à ± 10°, clarté et intensité légèrement décalées), choisie pour que deux régimes qui se suivent ou qui se touchent se distinguent. Une colonie, un protectorat ou un vassal prend la nuance de **l'ensemble auquel Cliopatria le rattache au moment affiché** (ex. les colonies de l'Empire britannique) : ce rattachement est celui de la source de données (Cliopatria), pas une affirmation de notre part. Un nom précédé de « = » dans la liste des États ne désigne que l'État de ce nom, pas l'ensemble Cliopatria du même nom.
 
-**Bilan** — 35 familles actives (189 sources ouvertes et contrôlées) ; 10 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
+**Bilan** — 40 familles actives (215 sources ouvertes et contrôlées) ; 5 familles du brouillon restent à sourcer : leurs États gardent une couleur individuelle.
 
 ## rome — « Rome et Byzance »
 
@@ -360,6 +360,64 @@
 
 **Remarque** — Les sources ne s'accordent pas sur le point de départ du mot « khédivat » (1805 pour UCL ; premier khédive = Ismaïl pour Encyclopedia.com) : sans effet sur la couleur, qui ne dépend pas des dates.
 
+## bresil — « Brésil »
+
+**États regroupés (5)** — noms Cliopatria : Empire of Brazil, Brazilian Republic, Unitary State of Brazil, Federated Republic of Brazil, Republic of Brazil.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Pedro II est renversé en 1889 par un coup d'État « presque sans effusion de sang » ; la « Première République » est dirigée d'abord par des militaires puis par des oligarchies régionales. Le sommaire de l'ouvrage enchaîne ensuite « Independent Brazil », « Republican Brazil », « The Vargas Era », « Experiments in Democracy », « Rule of the Military » et « The Return to Democracy » : une seule histoire nationale. | Brown University Library — « Brazil : Five Centuries of Change », chap. 4 (page sans auteur nommé) — universitaire (page hébergée par une université) | https://library.brown.edu/create/fivecenturiesofchange/chapters/chapter-4/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | L'Empire du Brésil est fondé en 1822 par Pedro Ier ; le Brésil a sa propre monarchie pendant près de 90 ans ; le coup d'État de 1889 renverse Pedro II et instaure la république. | Lumen Learning (SUNY World History) — § 26.2.4 « The Brazilian Empire » — universitaire (cours) | https://courses.lumenlearning.com/suny-worldhistory/chapter/26-2-4-the-brazilian-empire/ | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Le 15 novembre 1889, un coup d'État militaire chasse l'empereur Pedro II et le Brésil passe de la monarchie à la république. | EBSCO Research Starters — « Brazil Becomes a Republic » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/politics-and-government/brazil-becomes-republic/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | Coup d'État de l'armée le 15 novembre 1889 ; la république est proclamée le 16 novembre et la famille impériale est exilée le lendemain. | Encyclopedia of World Biography (via Encyclopedia.com) — « Pedro II » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/people/history/brazilian-history-biographies/pedro-ii | citation (lien) | moyenne-haute |
+
+**Remarque** — Les entités de la République suivent les périodes de Cliopatria : « Brazilian Republic » (1889–1966), « Unitary State of Brazil » (1932–1945, ère Vargas), « Federated Republic of Brazil » (1967–1986) et « Republic of Brazil » (depuis 1987). Le livre de Brown les traite comme les chapitres d'une même histoire nationale, sans rupture de l'État.
+
+## colombie — « Colombie »
+
+**États regroupés (5)** — noms Cliopatria : Gran Colombia, Republic of New Granada, Granadine Confederation, United States of Colombia, Republic of Colombia.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | La Grande Colombie est créée en 1819 par Simón Bolívar ; elle se dissout à la fin de 1830 et est formellement abolie en 1831 ; le Venezuela, l'Équateur et la Nouvelle-Grenade deviennent des États indépendants. | Lumen Learning (SUNY World History) — § 26.1.3 « Gran Colombia » — universitaire (cours) | https://courses.lumenlearning.com/suny-worldhistory/chapter/26-1-3-gran-colombia/ | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | La Nouvelle-Grenade devient la Confédération grenadine en 1858 puis les « United States of Columbia » (orthographe de la page) en 1863 ; Panama s'en sépare en 1903. | University of South Florida (Florida Center for Instructional Technology) — « August 15 : Panama Canal » — universitaire | https://fcit.usf.edu/project/pc/ | citation (lien) | moyenne |
+| 2026-12-26 | L'union est proclamée République de Colombie par le Congrès d'Angostura en décembre 1819 ; elle est appelée plus tard Grande Colombie ; elle se désagrège en 1830 et son noyau est reconstitué en République de Nouvelle-Grenade. | Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Gran Colombia » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/gran-colombia | citation (lien) | moyenne-haute |
+| 2026-12-26 | La constitution de 1863 rebaptise le pays États-Unis de Colombie ; la page place en 1830 la séparation d'avec la Grande Colombie. | EBSCO Research Starters — « Colombian Civil Wars » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/colombian-civil-wars/ | citation (lien) | moyenne-haute |
+| 2026-12-26 | En 1863 l'État est rebaptisé « Estados Unidos de Colombia » ; « depuis 1886 le nom officiel du pays est República de Colombia ». La page ne donne ni 1830, ni 1831, ni 1858. | World Education Encyclopedia (via Encyclopedia.com) — « Colombia » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/places/latin-america-and-caribbean/south-american-political-geography/colombia | citation (lien) | moyenne |
+
+**Non regroupés** (couleur propre) :
+- New Granada — entité « New Granada » de 1811-1818 (avant la Grande Colombie) : aucune source lue ne la rattache à la suite ; couleur propre.
+
+**Remarque** — La Grande Colombie (1819–1830) est rangée avec la Colombie parce que les sources la présentent comme la « République de Colombie » proclamée en 1819, dont la Nouvelle-Grenade reconstitue le noyau en 1830 ; le Venezuela et l'Équateur, qui s'en séparent, gardent leur couleur propre. Cliopatria fait commencer « Republic of Colombia » en 1866 alors que la source lue date le nom officiel de 1886 : écart de données, non corrigé ici.
+
+## argentine — « Argentine »
+
+**États regroupés (4)** — noms Cliopatria : Río de la Plata, Argentine Confederation, State of Buenos Aires, Argentine Republic.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Deux institutions ont porté ce nom : l'alliance fondée sur le Pacte fédéral de 1831 jusqu'à la Constitution de 1853, puis la nation organisée par cette Constitution de 1853 à 1860, sans Buenos Aires ; Urquiza bat Rosas à Caseros en 1852 ; Buenos Aires refuse d'adhérer jusqu'à ce qu'elle soit dominée militairement en 1859 et « forcée à adhérer en 1860 ». L'entrée ne décrit pas de « République argentine » et ne donne pas de date 1862. | Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Argentine Confederation » (E. J. Míguez) — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/argentine-confederation | citation (lien) | moyenne-haute |
+| 2026-12-26 | La bataille de Caseros a lieu le 3 février 1852 ; de 1831 à 1852 les provinces forment une « Confédération argentine » lâche ; Buenos Aires s'abstient du processus jusqu'en 1860. L'entrée ne dit pas que Buenos Aires aurait fait sécession. | Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Caseros, Battle of » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/caseros-battle | citation (lien) | moyenne-haute |
+| 2026-12-26 | Le compte rendu indique que le livre couvre la période qui va de la chute de Rosas à Monte Caseros (2 février 1852) à l'investiture de Bartolomé Mitre comme président (12 octobre 1862) et que les nations latino-américaines se sont formées au XIXe siècle. Volume, auteur du compte rendu et titre complet de l'ouvrage ne sont pas confirmés ici. | Hispanic American Historical Review (Duke University Press) — compte rendu d'un ouvrage sur la consolidation de la nation argentine (titre d'après l'adresse : « La lucha por la consolidación de la nacionalidad ») — universitaire (revue) | https://read.dukeupress.edu/hahr/article/46/2/211/158452/La-lucha-por-la-consolidacion-de-la-nacionalidad | citation (lien) | moyenne |
+| 2026-12-26 | Après la Révolution de mai 1810 et la déclaration d'indépendance de 1816, des désaccords sur la forme du gouvernement mènent à la division entre unitaires et fédéralistes ; Rosas est vaincu en 1852, d'où la Constitution nationale de la Confédération argentine en 1853 ; Buenos Aires ne participe pas à la convention de 1853 ; la constitution de 1860 inclut la province. L'article ne mentionne ni Mitre, ni 1862, ni le nom « République argentine ». | Universidad de Palermo (Buenos Aires) — Revista Jurídica, année 22, n° 2 (2024), S. A. Garay — universitaire (revue) | https://www.palermo.edu/derecho/revista_juridica/pub-22-2/Revista-Juridica-Ano22-N2-06.pdf | citation (lien) | moyenne |
+
+**Remarque** — « Río de la Plata » (1811–1830 dans Cliopatria) est rangé comme premier État de la lignée : les sources lues placent la Révolution de mai 1810 et l'indépendance de 1816 avant la division unitaires/fédéralistes qui mène à la Confédération, sans employer le nom « Río de la Plata ». « State of Buenos Aires » (1852–1860) : Buenos Aires reste hors de la Confédération jusqu'en 1860 d'après Míguez ; elle est rangée dans la lignée argentine, avec une nuance voisine. Cliopatria fait courir « Argentine Confederation » de 1831 à 1929 puis « Argentine Republic » de 1930 à 2024 : ce découpage n'est pas confirmé par les sources lues (elles décrivent la Confédération jusqu'en 1860) ; il ne sert ici qu'à regrouper les couleurs.
+
+## mexique — « Mexique »
+
+**États regroupés (5)** — noms Cliopatria : First Mexican Empire, Federated Republic of Mexico, Centralist Mexico, Second Mexican Empire, Mexico.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | 1824 : le Mexique devient une république fédérale ; vers le milieu des années 1830 Santa Anna instaure un régime centraliste ; en 1864 Napoléon III impose Maximilien de Habsbourg comme empereur (règne de trois ans) ; Juárez rétablit la république en 1867. | Acceso (KU Open Language Resource Center, Université du Kansas), sur Humanities LibreTexts — « Siglo XIX » (Mexique), en espagnol — universitaire (cours) | https://human.libretexts.org/Bookshelves/Languages/Spanish/History_and_Culture_Bookshelf/Acceso/04%3A_Mexico/4.05%3A_Sucesos/4.5.02%3A_Siglo_XIX | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | La Nouvelle-Espagne devient l'Empire mexicain quand l'armée d'Iturbide entre à Mexico le 27 septembre 1821 ; Iturbide est déclaré empereur le 19 mai 1822 et règne jusqu'au 19 mars 1823 ; la page dit que, l'empire dissous, il devint « le Mexique moderne et l'Amérique centrale » (sans date). | Lumen Learning (World Civilizations I, adapté de Boundless World History) — « The Mexican War of Independence » — universitaire (cours) | https://courses.lumenlearning.com/suny-fmcc-boundless-worldhistory/chapter/the-mexican-war-of-independence/ | CC (LibreTexts/Lumen) | moyenne |
+| 2026-12-26 | Après l'échec de la monarchie d'Iturbide (1822-1823) le fédéralisme l'emporte en 1824 ; la première expérience fédérale entre en crise en 1834 ; les centralistes établissent entre 1835 et 1846 deux systèmes : la République des Sept Lois (1835-1841) et la République des Bases organiques (1843-1846). | Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Mexico, Centralism » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/mexico-centralism | citation (lien) | moyenne-haute |
+| 2026-12-26 | Iturbide abdique le 19 mars 1823 ; les provinces établissent finalement une république fédérale en 1824. | Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Plan of Casa Mata » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/plan-casa-mata | citation (lien) | moyenne-haute |
+| 2026-12-26 | Un empire éphémère avec Iturbide à sa tête est établi en 1822 ; en 1823 Santa Anna et Guadalupe Victoria le chassent et une république est instaurée avec Victoria comme premier président ; l'intervention française débouche sur un « interlude d'empire (1864-67) » sous Maximilien ; sans l'aide française l'empire s'effondre et Juárez gouverne de nouveau. La page n'évoque pas le centralisme. | Columbia Encyclopedia, 6e éd. (via Encyclopedia.com) — « Mexico (country, North America) » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/mexico-country-north-america | citation (lien) | moyenne-haute |
+| 2026-12-26 | Maximilien est empereur du Mexique de 1864 à son exécution en 1867 ; capturé par les forces de Juárez, il est fusillé le 19 juin 1867. La page ne nomme pas le gouvernement qui suit. | EBSCO Research Starters — « Maximilian I of Mexico » — ouvrage de référence (encyclopédie en ligne) | https://www.ebsco.com/research-starters/history/maximilian-i-mexico/ | citation (lien) | moyenne-haute |
+
+**Remarque** — Cliopatria donne « Federated Republic of Mexico » de 1823 à 1865 et « Centralist Mexico » (1835–1847) à part, puis « Mexico » depuis 1867 : les sources lues décrivent la suite fédéralisme (1824) → centralisme (1835-1846) → Second Empire (1864-1867) → république restaurée (1867) comme les régimes d'un même État, d'où une base de couleur commune.
+
 ## califats — « Califats »
 
 **États regroupés (3)** — noms Cliopatria : Rashidun Caliphate, Umayyad Caliphate, Abbasid Caliphate.
@@ -540,6 +598,22 @@
 
 **Remarque** — Le nom Cliopatria « Hungarian Republic » (1919–1943) ne suit pas exactement les régimes : d'après les sources lues, république démocratique de 1918, régime communiste de mars à août 1919, puis « royaume sans roi » sous la régence de Horthy à partir de 1920 ; seule compte ici l'appartenance à l'État hongrois. Entre 1546 et 1867 la Hongrie habsbourgeoise n'a pas d'entité de ce nom dans Cliopatria. « Hungary » (depuis 1947) et « Hungarian People's Republic » (1949–1989) : noms Cliopatria.
 
+## maroc — « Maroc »
+
+**États regroupés (7)** — noms Cliopatria : Idrisids, Almoravid Dynasty, Almohad Caliphate, Marinid Sultanate, Wattasid dynasty, Saadi Sultanate, Morocco.
+
+| Date | Ce que la source établit | Source | Lien précis | Licence / droits | Fiabilité |
+|---|---|---|---|---|---|
+| 2026-12-26 | Le tableau « Moroccan Dynasties » donne : Idrisides 789-920 ; domination fatimide 922-974 ; domination des Omeyyades d'al-Andalus 974-1040 ; Almoravides 1040-1147 ; Almohades 1124-1269 ; Mérinides 1248-1465 ; intermède idrisside 1465-1471 ; Wattassides 1471-1554 ; Saadiens 1549-1659 ; intermède Dila'i 1659-1663 ; Alaouites 1666-aujourd'hui. | Kennesaw State University — Journal of Global Initiatives 14 (2), 2019 : D. Paracka, « The Year of Morocco : An Introduction » (tableau « Moroccan Dynasties ») — universitaire (revue) | https://digitalcommons.kennesaw.edu/cgi/viewcontent.cgi?article=1283&context=jgi | citation (lien) | moyenne-haute |
+| 2026-12-26 | Liste les Almoravides (1040-1147), les Almohades (1130-1269) et les Mérinides-Wattassides (1269-1548) parmi les dynasties berbères du Maroc. | CUNY Graduate Center — mémoire de master de Zineb Askaoui (2020), « The Berbers : Constructed Identities by Foreigners on African Soil » — universitaire (mémoire de master) | https://academicworks.cuny.edu/cgi/viewcontent.cgi?article=5090&context=gc_etds | citation (lien) | moyenne |
+| 2026-12-26 | Les dynasties régnantes sont les Idrissides de Fès (début du IXe siècle), les Almoravides et les Almohades (XIe-XIIIe siècles), les Saadiens (XVIe siècle) et la dynastie alaouite (du XVIIe siècle à nos jours). | Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Morocco : Overview » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/morocco-overview | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Alaouites règnent sur le Maroc depuis 1666 ; les Saadiens avaient pris le contrôle en l'arrachant aux Wattassides et perdent le pouvoir en 1666. | Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Alawite Dynasty » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/alawite-dynasty | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Almohades font tomber l'État almoravide en 1147 ; Marrakech tombe aux mains des Mérinides en 1269. | Encyclopaedia Judaica (M. M. Laskier, via Encyclopedia.com) — « Almohads » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/history/modern-europe/spanish-and-portuguese-history/almohads | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Wattassides remplacent les Mérinides en 1472 et sont renversés en 1554 par la dynastie saadienne. | Encyclopaedia Judaica (via Encyclopedia.com) — « Wattasids » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/wattasids | citation (lien) | moyenne-haute |
+| 2026-12-26 | Les Saadiens règnent sur le Maroc du milieu du XVIe siècle aux années 1660 et succèdent aux Wattassides ; en 1666 la dynastie alaouite leur succède et règne sans interruption. | Encyclopaedia Judaica (M. M. Laskier, via Encyclopedia.com) — « Sa'dis » — ouvrage de référence (encyclopédie en ligne) | https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sadis | citation (lien) | moyenne-haute |
+
+**Remarque** — Les intermèdes du tableau de Kennesaw (domination fatimide puis omeyyade d'al-Andalus avant 1040, intermède idrisside 1465-1471, intermède Dila'i 1659-1663) ne sont pas repris dans le regroupement. Les dates de Cliopatria diffèrent de celles des sources : Idrissides 788–973, Almoravides 1040–1205, Almohades 1121–1343, Mérinides 1250–1464, Wattassides 1465–1548, Saadiens 1549–1740, « Morocco » (alaouite) 1670–2024 contre 1666 dans les sources. Écarts de données, non corrigés ici.
+
 ## italie — « Italie (Savoie-Sardaigne, royaume d'Italie, République) »
 
 **États regroupés (3)** — noms Cliopatria : Kingdom of Sardinia, Kingdom of Italy, Republic of Italy.
@@ -577,20 +651,15 @@
 
 **Remarque** — « Czechoslovakia » (1918–1991 dans Cliopatria) couvre aussi la Slovaquie : elle prend la nuance tchèque par convention de couleur (sans position sur la continuité juridique) ; la Slovaquie, État distinct depuis 1993, garde une couleur propre. Entre 1002 et 1198 aucune entité de ce nom n'existe dans Cliopatria ; après 1528 la Bohême est dans la monarchie des Habsbourg (famille habsbourg).
 
-## Familles du brouillon encore à sourcer (10)
+## Familles du brouillon encore à sourcer (5)
 
 Aucune n'est utilisée : tant qu'elles n'ont pas leurs sources, chaque État de ces lignées garde sa couleur individuelle. Ordre de travail proposé : celles que Martin consulte le plus (Portugal, Corée, Brésil, Mexique, Pologne…), une famille à la fois.
 
-- `bresil` — Brésil (5 États)
-- `colombie` — Colombie (6 États)
-- `argentine` — Argentine (4 États)
-- `mexique` — Mexique (5 États)
 - `gokturks` — Khaganats turcs (4 États)
 - `ethiopie` — Éthiopie (4 États)
 - `afrique-ouest` — Ghana, Mali, Songhaï (4 États)
 - `yougoslavie` — Serbie et Yougoslavie (5 États)
 - `congo` — Congo (RDC) (3 États)
-- `maroc` — Maroc (7 États)
 
 ## Fond de carte
 

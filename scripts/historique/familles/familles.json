@@ -1539,26 +1539,116 @@
    "membres": [
     "Empire of Brazil",
     "Brazilian Republic",
-    "Republic of Brazil",
+    "Unitary State of Brazil",
     "Federated Republic of Brazil",
-    "Unitary State of Brazil"
+    "Republic of Brazil"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Brown University Library — « Brazil : Five Centuries of Change », chap. 4 (page sans auteur nommé)",
+     "url": "https://library.brown.edu/create/fivecenturiesofchange/chapters/chapter-4/",
+     "type": "universitaire (page hébergée par une université)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Pedro II est renversé en 1889 par un coup d'État « presque sans effusion de sang » ; la « Première République » est dirigée d'abord par des militaires puis par des oligarchies régionales. Le sommaire de l'ouvrage enchaîne ensuite « Independent Brazil », « Republican Brazil », « The Vargas Era », « Experiments in Democracy », « Rule of the Military » et « The Return to Democracy » : une seule histoire nationale.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen Learning (SUNY World History) — § 26.2.4 « The Brazilian Empire »",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/26-2-4-the-brazilian-empire/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "L'Empire du Brésil est fondé en 1822 par Pedro Ier ; le Brésil a sa propre monarchie pendant près de 90 ans ; le coup d'État de 1889 renverse Pedro II et instaure la république.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Brazil Becomes a Republic »",
+     "url": "https://www.ebsco.com/research-starters/politics-and-government/brazil-becomes-republic/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le 15 novembre 1889, un coup d'État militaire chasse l'empereur Pedro II et le Brésil passe de la monarchie à la république.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of World Biography (via Encyclopedia.com) — « Pedro II »",
+     "url": "https://www.encyclopedia.com/people/history/brazilian-history-biographies/pedro-ii",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Coup d'État de l'armée le 15 novembre 1889 ; la république est proclamée le 16 novembre et la famille impériale est exilée le lendemain.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les entités de la République suivent les périodes de Cliopatria : « Brazilian Republic » (1889–1966), « Unitary State of Brazil » (1932–1945, ère Vargas), « Federated Republic of Brazil » (1967–1986) et « Republic of Brazil » (depuis 1987). Le livre de Brown les traite comme les chapitres d'une même histoire nationale, sans rupture de l'État."
   },
   {
    "id": "colombie",
    "nom": "Colombie",
    "membres": [
     "Gran Colombia",
-    "New Granada",
     "Republic of New Granada",
     "Granadine Confederation",
     "United States of Colombia",
     "Republic of Colombia"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Lumen Learning (SUNY World History) — § 26.1.3 « Gran Colombia »",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/26-1-3-gran-colombia/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "La Grande Colombie est créée en 1819 par Simón Bolívar ; elle se dissout à la fin de 1830 et est formellement abolie en 1831 ; le Venezuela, l'Équateur et la Nouvelle-Grenade deviennent des États indépendants.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "University of South Florida (Florida Center for Instructional Technology) — « August 15 : Panama Canal »",
+     "url": "https://fcit.usf.edu/project/pc/",
+     "type": "universitaire",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "La Nouvelle-Grenade devient la Confédération grenadine en 1858 puis les « United States of Columbia » (orthographe de la page) en 1863 ; Panama s'en sépare en 1903.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Gran Colombia »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/gran-colombia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "L'union est proclamée République de Colombie par le Congrès d'Angostura en décembre 1819 ; elle est appelée plus tard Grande Colombie ; elle se désagrège en 1830 et son noyau est reconstitué en République de Nouvelle-Grenade.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Colombian Civil Wars »",
+     "url": "https://www.ebsco.com/research-starters/history/colombian-civil-wars/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La constitution de 1863 rebaptise le pays États-Unis de Colombie ; la page place en 1830 la séparation d'avec la Grande Colombie.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "World Education Encyclopedia (via Encyclopedia.com) — « Colombia »",
+     "url": "https://www.encyclopedia.com/places/latin-america-and-caribbean/south-american-political-geography/colombia",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "En 1863 l'État est rebaptisé « Estados Unidos de Colombia » ; « depuis 1886 le nom officiel du pays est República de Colombia ». La page ne donne ni 1830, ni 1831, ni 1858.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "retires": [
+    {
+     "nom": "New Granada",
+     "raison": "entité « New Granada » de 1811-1818 (avant la Grande Colombie) : aucune source lue ne la rattache à la suite ; couleur propre."
+    }
+   ],
+   "note": "La Grande Colombie (1819–1830) est rangée avec la Colombie parce que les sources la présentent comme la « République de Colombie » proclamée en 1819, dont la Nouvelle-Grenade reconstitue le noyau en 1830 ; le Venezuela et l'Équateur, qui s'en séparent, gardent leur couleur propre. Cliopatria fait commencer « Republic of Colombia » en 1866 alors que la source lue date le nom officiel de 1886 : écart de données, non corrigé ici."
   },
   {
    "id": "argentine",
@@ -1569,8 +1659,46 @@
     "State of Buenos Aires",
     "Argentine Republic"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Argentine Confederation » (E. J. Míguez)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/argentine-confederation",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Deux institutions ont porté ce nom : l'alliance fondée sur le Pacte fédéral de 1831 jusqu'à la Constitution de 1853, puis la nation organisée par cette Constitution de 1853 à 1860, sans Buenos Aires ; Urquiza bat Rosas à Caseros en 1852 ; Buenos Aires refuse d'adhérer jusqu'à ce qu'elle soit dominée militairement en 1859 et « forcée à adhérer en 1860 ». L'entrée ne décrit pas de « République argentine » et ne donne pas de date 1862.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Caseros, Battle of »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/caseros-battle",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "La bataille de Caseros a lieu le 3 février 1852 ; de 1831 à 1852 les provinces forment une « Confédération argentine » lâche ; Buenos Aires s'abstient du processus jusqu'en 1860. L'entrée ne dit pas que Buenos Aires aurait fait sécession.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Hispanic American Historical Review (Duke University Press) — compte rendu d'un ouvrage sur la consolidation de la nation argentine (titre d'après l'adresse : « La lucha por la consolidación de la nacionalidad »)",
+     "url": "https://read.dukeupress.edu/hahr/article/46/2/211/158452/La-lucha-por-la-consolidacion-de-la-nacionalidad",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Le compte rendu indique que le livre couvre la période qui va de la chute de Rosas à Monte Caseros (2 février 1852) à l'investiture de Bartolomé Mitre comme président (12 octobre 1862) et que les nations latino-américaines se sont formées au XIXe siècle. Volume, auteur du compte rendu et titre complet de l'ouvrage ne sont pas confirmés ici.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Universidad de Palermo (Buenos Aires) — Revista Jurídica, année 22, n° 2 (2024), S. A. Garay",
+     "url": "https://www.palermo.edu/derecho/revista_juridica/pub-22-2/Revista-Juridica-Ano22-N2-06.pdf",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Après la Révolution de mai 1810 et la déclaration d'indépendance de 1816, des désaccords sur la forme du gouvernement mènent à la division entre unitaires et fédéralistes ; Rosas est vaincu en 1852, d'où la Constitution nationale de la Confédération argentine en 1853 ; Buenos Aires ne participe pas à la convention de 1853 ; la constitution de 1860 inclut la province. L'article ne mentionne ni Mitre, ni 1862, ni le nom « République argentine ».",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "« Río de la Plata » (1811–1830 dans Cliopatria) est rangé comme premier État de la lignée : les sources lues placent la Révolution de mai 1810 et l'indépendance de 1816 avant la division unitaires/fédéralistes qui mène à la Confédération, sans employer le nom « Río de la Plata ». « State of Buenos Aires » (1852–1860) : Buenos Aires reste hors de la Confédération jusqu'en 1860 d'après Míguez ; elle est rangée dans la lignée argentine, avec une nuance voisine. Cliopatria fait courir « Argentine Confederation » de 1831 à 1929 puis « Argentine Republic » de 1930 à 2024 : ce découpage n'est pas confirmé par les sources lues (elles décrivent la Confédération jusqu'en 1860) ; il ne sert ici qu'à regrouper les couleurs."
   },
   {
    "id": "mexique",
@@ -1582,8 +1710,64 @@
     "Second Mexican Empire",
     "Mexico"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Acceso (KU Open Language Resource Center, Université du Kansas), sur Humanities LibreTexts — « Siglo XIX » (Mexique), en espagnol",
+     "url": "https://human.libretexts.org/Bookshelves/Languages/Spanish/History_and_Culture_Bookshelf/Acceso/04%3A_Mexico/4.05%3A_Sucesos/4.5.02%3A_Siglo_XIX",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "1824 : le Mexique devient une république fédérale ; vers le milieu des années 1830 Santa Anna instaure un régime centraliste ; en 1864 Napoléon III impose Maximilien de Habsbourg comme empereur (règne de trois ans) ; Juárez rétablit la république en 1867.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Lumen Learning (World Civilizations I, adapté de Boundless World History) — « The Mexican War of Independence »",
+     "url": "https://courses.lumenlearning.com/suny-fmcc-boundless-worldhistory/chapter/the-mexican-war-of-independence/",
+     "type": "universitaire (cours)",
+     "licence": "CC (LibreTexts/Lumen)",
+     "fiabilite": "moyenne",
+     "constat": "La Nouvelle-Espagne devient l'Empire mexicain quand l'armée d'Iturbide entre à Mexico le 27 septembre 1821 ; Iturbide est déclaré empereur le 19 mai 1822 et règne jusqu'au 19 mars 1823 ; la page dit que, l'empire dissous, il devint « le Mexique moderne et l'Amérique centrale » (sans date).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Mexico, Centralism »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/mexico-centralism",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Après l'échec de la monarchie d'Iturbide (1822-1823) le fédéralisme l'emporte en 1824 ; la première expérience fédérale entre en crise en 1834 ; les centralistes établissent entre 1835 et 1846 deux systèmes : la République des Sept Lois (1835-1841) et la République des Bases organiques (1843-1846).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of Latin American History and Culture (via Encyclopedia.com) — « Plan of Casa Mata »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/plan-casa-mata",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Iturbide abdique le 19 mars 1823 ; les provinces établissent finalement une république fédérale en 1824.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Columbia Encyclopedia, 6e éd. (via Encyclopedia.com) — « Mexico (country, North America) »",
+     "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/mexico-country-north-america",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Un empire éphémère avec Iturbide à sa tête est établi en 1822 ; en 1823 Santa Anna et Guadalupe Victoria le chassent et une république est instaurée avec Victoria comme premier président ; l'intervention française débouche sur un « interlude d'empire (1864-67) » sous Maximilien ; sans l'aide française l'empire s'effondre et Juárez gouverne de nouveau. La page n'évoque pas le centralisme.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "EBSCO Research Starters — « Maximilian I of Mexico »",
+     "url": "https://www.ebsco.com/research-starters/history/maximilian-i-mexico/",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Maximilien est empereur du Mexique de 1864 à son exécution en 1867 ; capturé par les forces de Juárez, il est fusillé le 19 juin 1867. La page ne nomme pas le gouvernement qui suit.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Cliopatria donne « Federated Republic of Mexico » de 1823 à 1865 et « Centralist Mexico » (1835–1847) à part, puis « Mexico » depuis 1867 : les sources lues décrivent la suite fédéralisme (1824) → centralisme (1835-1846) → Second Empire (1864-1867) → république restaurée (1867) comme les régimes d'un même État, d'où une base de couleur commune."
   },
   {
    "id": "califats",
@@ -2409,8 +2593,73 @@
     "Saadi Sultanate",
     "Morocco"
    ],
-   "statut": "a_sourcer",
-   "sources": []
+   "statut": "source",
+   "sources": [
+    {
+     "titre": "Kennesaw State University — Journal of Global Initiatives 14 (2), 2019 : D. Paracka, « The Year of Morocco : An Introduction » (tableau « Moroccan Dynasties »)",
+     "url": "https://digitalcommons.kennesaw.edu/cgi/viewcontent.cgi?article=1283&context=jgi",
+     "type": "universitaire (revue)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Le tableau « Moroccan Dynasties » donne : Idrisides 789-920 ; domination fatimide 922-974 ; domination des Omeyyades d'al-Andalus 974-1040 ; Almoravides 1040-1147 ; Almohades 1124-1269 ; Mérinides 1248-1465 ; intermède idrisside 1465-1471 ; Wattassides 1471-1554 ; Saadiens 1549-1659 ; intermède Dila'i 1659-1663 ; Alaouites 1666-aujourd'hui.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "CUNY Graduate Center — mémoire de master de Zineb Askaoui (2020), « The Berbers : Constructed Identities by Foreigners on African Soil »",
+     "url": "https://academicworks.cuny.edu/cgi/viewcontent.cgi?article=5090&context=gc_etds",
+     "type": "universitaire (mémoire de master)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne",
+     "constat": "Liste les Almoravides (1040-1147), les Almohades (1130-1269) et les Mérinides-Wattassides (1269-1548) parmi les dynasties berbères du Maroc.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Morocco : Overview »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/morocco-overview",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les dynasties régnantes sont les Idrissides de Fès (début du IXe siècle), les Almoravides et les Almohades (XIe-XIIIe siècles), les Saadiens (XVIe siècle) et la dynastie alaouite (du XVIIe siècle à nos jours).",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com) — « Alawite Dynasty »",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/alawite-dynasty",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Alaouites règnent sur le Maroc depuis 1666 ; les Saadiens avaient pris le contrôle en l'arrachant aux Wattassides et perdent le pouvoir en 1666.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopaedia Judaica (M. M. Laskier, via Encyclopedia.com) — « Almohads »",
+     "url": "https://www.encyclopedia.com/history/modern-europe/spanish-and-portuguese-history/almohads",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Almohades font tomber l'État almoravide en 1147 ; Marrakech tombe aux mains des Mérinides en 1269.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopaedia Judaica (via Encyclopedia.com) — « Wattasids »",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/wattasids",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Wattassides remplacent les Mérinides en 1472 et sont renversés en 1554 par la dynastie saadienne.",
+     "verifie": "2026-12-26"
+    },
+    {
+     "titre": "Encyclopaedia Judaica (M. M. Laskier, via Encyclopedia.com) — « Sa'dis »",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sadis",
+     "type": "ouvrage de référence (encyclopédie en ligne)",
+     "licence": "citation (lien)",
+     "fiabilite": "moyenne-haute",
+     "constat": "Les Saadiens règnent sur le Maroc du milieu du XVIe siècle aux années 1660 et succèdent aux Wattassides ; en 1666 la dynastie alaouite leur succède et règne sans interruption.",
+     "verifie": "2026-12-26"
+    }
+   ],
+   "note": "Les intermèdes du tableau de Kennesaw (domination fatimide puis omeyyade d'al-Andalus avant 1040, intermède idrisside 1465-1471, intermède Dila'i 1659-1663) ne sont pas repris dans le regroupement. Les dates de Cliopatria diffèrent de celles des sources : Idrissides 788–973, Almoravides 1040–1205, Almohades 1121–1343, Mérinides 1250–1464, Wattassides 1465–1548, Saadiens 1549–1740, « Morocco » (alaouite) 1670–2024 contre 1666 dans les sources. Écarts de données, non corrigés ici."
   },
   {
    "id": "italie",
