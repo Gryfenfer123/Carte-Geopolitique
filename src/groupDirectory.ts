@@ -34,6 +34,8 @@ export type DirectoryApi = {
   /** null = cet aspect n'a pas de choix de fond. */
   currentBackdrop(): BackdropId | null;
   setBackdrop(id: BackdropId): void;
+  labelsOn(): boolean;
+  setLabels(on: boolean): void;
 };
 
 const EYE_SVG =
@@ -54,7 +56,13 @@ export function toneSwatch(color: string, rank: number): HTMLSpanElement {
 }
 
 /** Membres rangés par statut, avec drapeaux. Utilisé par la fiche du panneau et par l'en-tête du dossier. */
-export function renderMemberBuckets(container: HTMLElement, buckets: StatusBucket[], color: string, country: (iso3: string) => CountryInfo | null) {
+export function renderMemberBuckets(
+  container: HTMLElement,
+  buckets: StatusBucket[],
+  color: string,
+  country: (iso3: string) => CountryInfo | null,
+  onCountry?: (iso3: string) => void,
+) {
   container.innerHTML = "";
   buckets.forEach((b) => {
     const sec = el("details", "gd-bucket");
@@ -70,6 +78,19 @@ export function renderMemberBuckets(container: HTMLElement, buckets: StatusBucke
       .sort((x, y) => (x.info?.name || x.iso).localeCompare(y.info?.name || y.iso, "fr"))
       .forEach(({ iso, info }) => {
         const chip = el("span", "gd-chip");
+        if (onCountry) {
+          chip.classList.add("clickable");
+          chip.tabIndex = 0;
+          chip.setAttribute("role", "button");
+          chip.title = "Ouvrir la fiche de ce pays";
+          chip.addEventListener("click", () => onCountry(iso));
+          chip.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onCountry(iso);
+            }
+          });
+        }
         if (info) {
           const flag = flagSvgSpan(info.slug, info.iso2);
           if (flag) chip.appendChild(flag);
@@ -119,6 +140,14 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     wrap.appendChild(chips);
     const hint = api.styles.find((x) => x.id === cur)?.hint;
     if (hint) wrap.appendChild(el("p", "gd-styles-hint", hint));
+    const lab = el("label", "gd-check");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = api.labelsOn();
+    box.addEventListener("change", () => api.setLabels(box.checked));
+    lab.appendChild(box);
+    lab.appendChild(document.createTextNode(" Afficher le nom des organisations sur la carte (test)"));
+    wrap.appendChild(lab);
     const bd = api.currentBackdrop();
     if (bd) {
       wrap.appendChild(el("div", "gd-styles-title gd-sub", "Fond de carte"));

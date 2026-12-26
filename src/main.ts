@@ -698,6 +698,10 @@ const groupsSystem = initGroupsSystem({
   getFeatureByIsoA3: () => isoA3ToFeature,
   openGroupDossier: (id, name, color) => ficheDossier.openGroupDossier(id, name, color),
   fitToCountries: (core, all) => fitToCountries(core, all),
+  openCountryFiche: (iso3) => {
+    const f = isoA3ToFeature.get(iso3);
+    if (f) void showCountry(f.properties as unknown as CountryProps);
+  },
   setMapAddCursor: (active) => document.querySelector(".map-wrap")!.classList.toggle("group-add-cursor", active),
   onBeforeMapAddMode: () => linksSystem?.exitLinkMode(),
   resolveGroupClickForLink: (id, name) => linksSystem?.handleGroupClick(id, name) ?? false,
@@ -740,7 +744,7 @@ ficheDeps.onFicheClose = () => {
 // emplacement à l'écran (haut-droite) : un seul ouvert à la fois, comme
 // closeOtherSidePanels() dans l'artifact (~8308).
 function closeOtherSidePanels(exceptId: string) {
-  ["groups-panel", "indicators-panel", "appearance-panel", "infra-panel", "fiche-panel", "compare-panel"].forEach((id) => {
+  ["groups-panel", "indicators-panel", "appearance-panel", "infra-panel", "fiche-panel", "compare-panel", "group-fiche-panel"].forEach((id) => {
     if (id !== exceptId) document.getElementById(id)?.classList.remove("open");
   });
 }

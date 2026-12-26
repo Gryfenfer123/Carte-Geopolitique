@@ -24,15 +24,20 @@ import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
 import { createGroupHero } from "./groupHero";
+import { createGroupFiche } from "./groupFiche";
 import { initGroupBackLink } from "./groupBackLink";
 import { clearFlags, ensureFlagsLayer, renderFlags, type FlagEntry } from "./groupFlags";
 import { createGroupLegend } from "./groupLegend";
+import { ensureLabelsLayer, heaviestCluster, renderLabels, type LabelBox, type Spot } from "./groupLabels";
 import { mainPolygon } from "./groupMarkers";
 import {
   BACKDROPS,
   GROUP_STYLES,
   applyBackdrop,
   applyGroupStyle,
+  applyLabels,
+  ensureStripePattern,
+  readLabels,
   hasBackdropChoice,
   readBackdrop,
   readGroupStyle,
@@ -102,6 +107,8 @@ export function initGroupsSystem(deps: {
   // Cadre la carte sur des pays (à l'ouverture de la fiche d'une organisation).
   // `core` = pays du statut principal (membres) ; `all` = tous les statuts. Voir fitToCountries dans main.ts.
   fitToCountries?: (core: string[], all: string[]) => void;
+  /** Ouvre la fiche (panneau latéral) d'un pays à partir de son code ISO A3. */
+  openCountryFiche?: (iso3: string) => void;
   onVisibleGroupsChanged?: () => void;
   // Bascule la classe CSS de curseur sur la carte pendant le mode "cliquer
   // un pays sur la carte pour l'ajouter" — porté de
@@ -649,6 +656,11 @@ export function initGroupsSystem(deps: {
       renderGroupHighlights();
       renderGroupsPanel();
     },
+    labelsOn: () => readLabels(),
+    setLabels: (on) => {
+      applyLabels(on);
+      renderGroupHighlights();
+    },
     backdrops: BACKDROPS,
     currentBackdrop: () => (hasBackdropChoice(readGroupStyle()) ? readBackdrop() : null),
     setBackdrop: (id) => {
@@ -662,6 +674,19 @@ export function initGroupsSystem(deps: {
     country: countryInfo,
     setHighlighted,
     focus: focusOrg,
+  });
+
+  const ficheOrg = createGroupFiche({
+    getOrg: (id) => orgViews().find((o) => o.id === id) || null,
+    familyName: groupCategoryName,
+    country: countryInfo,
+    setHighlighted,
+    focus: focusOrg,
+    openDossier: (id) => {
+      const gr = groupDocs.get(id);
+      if (gr) deps.openGroupDossier(id, gr.name || id, gr.color);
+    },
+    openCountry: (iso3) => deps.openCountryFiche?.(iso3),
   });
 
   function renderGroupsPanel() {
@@ -844,7 +869,42 @@ export function initGroupsSystem(deps: {
       .attr("d", (d) => deps.geoPath(d.feature as unknown as GeoJSON.GeoJSON) || "")
       .style("--gc", (d) => d.color)
       // Largeur de la bande de contour (drapeaux) : la première organisation est la plus large, la dernière la plus fine.
-      .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6));
+      .style("--band", (d) => String(2 + (d.slots - d.slot - 1) * 3.2 + 0.6))
+      // Pays dans plusieurs organisations (hors Drapeaux) : la première donne l'aplat, chacune des suivantes ajoute ses rayures.
+      .style("fill", (d) => (d.slot > 0 && style !== "drapeaux" ? ensureStripePattern(deps.gGroupsLayer.node()?.ownerSVGElement ?? null, d.color) : null));
+
+    // Noms des organisations (option) : au centre du groupe de pays voisins le plus lourd.
+    if (outlines) {
+      const labelLayer = ensureLabelsLayer(outlines);
+      if (!readLabels() || !deps.geoPathBounds) labelLayer.replaceChildren();
+      else {
+        const boxes: LabelBox[] = [];
+        visibleOrgs.forEach((o) => {
+          const gr = groupDocs.get(o.id);
+          if (!gr) return;
+          const all = Array.from(gr.members).filter((iso) => byIso.has(iso) && (gr.status.get(iso)?.rank ?? 0) < HIDDEN_RANK);
+          const core = all.filter((iso) => (gr.status.get(iso)?.rank ?? 0) === 0);
+          const pool = core.length ? core : all;
+          const polys = new Map(pool.map((iso) => [iso, mainPolygon(byIso.get(iso)!, iso)]));
+          const spots: Spot[] = pool.map((iso) => {
+            const mp = polys.get(iso)!;
+            const [lon, lat] = d3.geoCentroid(mp as unknown as d3.GeoPermissibleObjects);
+            return { iso3: iso, lon, lat, weight: d3.geoArea(mp as unknown as d3.GeoPermissibleObjects) };
+          });
+          const cluster = heaviestCluster(spots);
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          cluster.forEach((iso) => {
+            const b = deps.geoPathBounds!(polys.get(iso) as unknown as GeoJSON.GeoJSON);
+            x0 = Math.min(x0, b[0][0]);
+            y0 = Math.min(y0, b[0][1]);
+            x1 = Math.max(x1, b[1][0]);
+            y1 = Math.max(y1, b[1][1]);
+          });
+          if (isFinite(x0)) boxes.push({ id: o.id, name: o.name, color: o.color, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 });
+        });
+        renderLabels(labelLayer, boxes);
+      }
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -879,8 +939,13 @@ export function initGroupsSystem(deps: {
       // .group-name ci-dessus (span + cursor:pointer, pas un <button>).
       const chip = document.createElement("span");
       chip.className = "member-chip member-chip-clickable";
-      chip.title = "Ouvrir le dossier de ce groupe";
-      chip.addEventListener("click", () => deps.openGroupDossier(id, gr.name || id, gr.color));
+      chip.title = "Voir les membres de cette organisation";
+      chip.addEventListener("click", () => {
+        // Mode « lier » (liens entre entités) : le clic garde son sens d'origine.
+        if (deps.resolveGroupClickForLink?.(id, gr.name || id)) return;
+        const info = countryInfo(country.isoA3);
+        ficheOrg.open(id, info ? { iso3: country.isoA3, name: info.name } : undefined);
+      });
       const dot = document.createElement("span");
       dot.className = "group-dot";
       dot.style.background = gr.color || "#999";

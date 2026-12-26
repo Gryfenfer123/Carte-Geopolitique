@@ -73,3 +73,48 @@ export function applyGroupStyle(id: GroupStyleId) {
 export function setGroupsActive(active: boolean) {
   document.body.classList.toggle("groups-active", active);
 }
+
+// Noms des organisations posés sur la carte (src/groupLabels.ts) : activé par défaut pendant le test.
+const LABELS_KEY = "atlas-group-labels";
+export function readLabels(): boolean {
+  try {
+    return localStorage.getItem(LABELS_KEY) !== "0";
+  } catch {
+    return true;
+  }
+}
+export function applyLabels(on: boolean) {
+  try {
+    localStorage.setItem(LABELS_KEY, on ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** Motif de rayures d'une couleur (pays dans plusieurs organisations : les rayures sont celles de l'organisation suivante). */
+export function ensureStripePattern(svg: SVGSVGElement | null, color: string): string | null {
+  if (!svg) return null;
+  const id = "gd-stripe-" + color.replace(/[^0-9a-z]/gi, "");
+  if (!svg.querySelector("#" + CSS.escape(id))) {
+    let defs = svg.querySelector("defs");
+    if (!defs) {
+      defs = document.createElementNS(SVG_NS, "defs");
+      svg.insertBefore(defs, svg.firstChild);
+    }
+    const pat = document.createElementNS(SVG_NS, "pattern");
+    pat.setAttribute("id", id);
+    pat.setAttribute("patternUnits", "userSpaceOnUse");
+    pat.setAttribute("width", "14");
+    pat.setAttribute("height", "14");
+    pat.setAttribute("patternTransform", "rotate(45)");
+    const r = document.createElementNS(SVG_NS, "rect");
+    r.setAttribute("width", "5");
+    r.setAttribute("height", "14");
+    r.setAttribute("fill", color);
+    pat.appendChild(r);
+    defs.appendChild(pat);
+  }
+  return "url(#" + id + ")";
+}
