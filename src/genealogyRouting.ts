@@ -70,7 +70,12 @@ function pathLen(pts: Pt[]): number {
 function firstBlocker(a: Pt, b: Pt, obs: Rect[]): Rect | null {
   let best: Rect | null = null;
   let bt = Infinity;
+  // Écarter d'abord les cartes hors du cadre du segment : sur un grand arbre, ce calcul est refait
+  // des dizaines de milliers de fois.
+  const gauche = Math.min(a.x, b.x), droite = Math.max(a.x, b.x);
+  const haut = Math.min(a.y, b.y), bas = Math.max(a.y, b.y);
   for (const r of obs) {
+    if (r.x > droite || r.x + r.w < gauche || r.y > bas || r.y + r.h < haut) continue;
     const t = hitT(a, b, r);
     if (t >= 0 && t < bt) {
       bt = t;
@@ -127,6 +132,17 @@ function simplify(pts: Pt[]): Pt[] {
   return out;
 }
 
+// Les mêmes cartes servent à tous les traits d'un dessin : on ne les agrandit qu'une fois.
+const dejaGonflees = new WeakMap<Rect[], { pad: number; n: number; rects: Rect[] }>();
+function gonflees(cards: Rect[], pad: number): Rect[] {
+  let g = dejaGonflees.get(cards);
+  if (!g || g.pad !== pad || g.n !== cards.length) {
+    g = { pad, n: cards.length, rects: cards.map((r) => inflate(r, pad)) };
+    dejaGonflees.set(cards, g);
+  }
+  return g.rects;
+}
+
 /**
  * Ligne brisée de `a` à `b` qui contourne les `cards` (rectangles bruts des
  * cartes). Les cartes qui contiennent `a` ou `b` sont ignorées (ce sont les
@@ -134,12 +150,9 @@ function simplify(pts: Pt[]): Pt[] {
  * contournement n'est possible (cas extrême), renvoie le trait droit.
  */
 export function routeAround(a: Pt, b: Pt, cards: Rect[], pad = 14, descend = false): Pt[] {
-  const obs = cards
-    .filter((r) => !containsStrict(r, a) && !containsStrict(r, b))
-    .map((r) => inflate(r, pad));
-  // Un point de départ coincé dans une carte « gonflée » (marge) : on ignore
-  // cette carte plutôt que de bloquer le tracé.
-  const usable = obs.filter((r) => !containsStrict(r, a) && !containsStrict(r, b));
+  // Les cartes « gonflées » de la marge contiennent les cartes brutes : ignorer celles qui
+  // contiennent une extrémité suffit (la carte du lien, ou une marge où le point est coincé).
+  const usable = gonflees(cards, pad).filter((r) => !containsStrict(r, a) && !containsStrict(r, b));
   const quick = firstBlocker(a, b, usable);
   if (!quick) return [a, b];
   // Lien de descendance : le trait ne doit jamais remonter (demande de

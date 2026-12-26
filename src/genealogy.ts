@@ -1030,7 +1030,11 @@ export function initGenealogySystem(deps: {
           label = parentLabel ? parentLabel + " — " + title : title;
         }
         entryOwnerLabelCache.set(entryId, label);
-        renderNodes();
+        // Seule l'étiquette change : redessiner tout l'arbre à chaque réponse
+        // (une par arbre d'origine) bloquait l'ouverture des grands arbres.
+        nodesLayer.querySelectorAll<HTMLElement>('.gen-card-flag[data-owner="' + entryId + '"]').forEach((el) => {
+          el.textContent = "\u{1F30D} " + label;
+        });
       });
     return "…";
   }
@@ -1097,7 +1101,7 @@ export function initGenealogySystem(deps: {
         ? '<img src="' + escapeHtml(framing.src) + '" alt="" loading="lazy" decoding="async"' + (framing.style ? ' style="' + framing.style + '"' : "") + ">"
         : '<span class="gen-card-initials">' + escapeHtml(initials(m.name)) + "</span>";
       const foreignBadge = isForeign
-        ? '<span class="gen-card-flag" title="Membre d\'un autre arbre">&#127757; ' + escapeHtml(foreignOwnerLabel(m)) + "</span>"
+        ? '<span class="gen-card-flag" title="Membre d\'un autre arbre" data-owner="' + escapeHtml(m.owner_id) + '">&#127757; ' + escapeHtml(foreignOwnerLabel(m)) + "</span>"
         : "";
       // Demande de Martin, 2026-10-06 : "retirer l'étiquette qui répète la
       // légende au-dessus du nom du personnage, le contour suffit" — la
