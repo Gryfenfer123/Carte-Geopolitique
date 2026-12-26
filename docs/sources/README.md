@@ -12,11 +12,13 @@ chaque ligne soit utilisable seule, des mois plus tard.
 Martin veut des données **sursourcées, surrecoupées, uniquement des faits non contestés, issus de la littérature
 universitaire**. Il est inconcevable de publier quelque chose de faux ou d'approximatif.
 
-1. **Pour être écrit (base ou dépôt), un fait doit avoir au moins DEUX sources indépendantes, dont au moins UNE
-   universitaire ou institutionnelle** : livre ou article scientifique (presses universitaires, revue à comité de lecture),
+1. **Pour être écrit (base ou dépôt), un fait doit avoir au moins DEUX sources fiables et indépendantes.**
+   **Précision de Martin (2026-12-26) : le type de source n'a pas d'importance, seule compte la fiabilité** — ce qu'il veut,
+   c'est une information très vérifiée. Sont valables : universitaire, organisme officiel ou institution, presse sérieuse
+   dont l'information est recoupée. Exemples de sources très fiables : livre ou article scientifique (presses universitaires, revue à comité de lecture),
    ouvrage de référence savant (ex. *Oxford Dictionary of National Biography*, *Dictionnaire de biographie française*,
    *Neue Deutsche Biographie*, *Encyclopaedia of Islam*), bibliothèque ou archive nationale (BnF/Gallica, data.bnf.fr,
-   Deutsche Nationalbibliothek…), organisme officiel pour les données statistiques. Plus il y a de sources concordantes, mieux c'est ;
+   Deutsche Nationalbibliothek…), organisme officiel pour les données statistiques. Plus il y a de sources concordantes, mieux c'est (et l'idéal reste d'en avoir une savante quand elle existe) ;
    les sources en d'autres langues (langue du pays concerné) sont bienvenues, voire nécessaires.
 2. **Wikipédia et Wikidata ne sont PAS des preuves** : ce sont des pistes pour trouver les vraies sources (leurs notes et
    bibliographies). Une donnée qui n'a que Wikipédia/Wikidata derrière elle n'est pas écrite.
@@ -30,7 +32,7 @@ universitaire**. Il est inconcevable de publier quelque chose de faux ou d'appro
 4. **Les sources qui se contredisent** ou qui se recopient (une seule source d'origine répétée) comptent pour une seule.
 5. **Aucune valeur de mémoire.** Une connaissance « générale » de l'IA n'est jamais une source.
 6. **Dans le doute, on ne pousse pas** (ni GitHub ni Supabase) : on le signale à Martin comme « non vérifié ».
-7. Chaque ligne du registre indique : quelle donnée, quelles sources (≥ 2, précisées), laquelle est universitaire, et le
+7. Chaque ligne du registre indique : quelle donnée, quelles sources (≥ 2, précisées), laquelle est la plus fiable (et de quel type), et le
    résultat du recoupement (« concordantes » / « divergence : … »). Le niveau de fiabilité est celui de la meilleure source
    *indépendante*, pas de la plus nombreuse.
 

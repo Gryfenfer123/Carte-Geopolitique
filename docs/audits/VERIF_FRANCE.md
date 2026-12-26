@@ -1,7 +1,7 @@
 # Vérification globale — France (ouverte le 2026-11-02)
 
 Demande de Martin : appliquer à la France, puis à tout le reste, le **barème de preuve** de `docs/sources/README.md`
-(≥ 2 sources indépendantes dont ≥ 1 universitaire ; faits non contestés ; Wikipédia/Wikidata = pistes ; rien d'approximatif).
+(≥ 2 sources fiables et indépendantes ; faits non contestés ; Wikipédia/Wikidata = pistes ; rien d'approximatif).
 
 ## Inventaire de ce que contient la France en base (relevé du 2026-11-02)
 | Contenu | Quantité | Sources actuelles | Conforme au nouveau barème ? |
@@ -14,7 +14,7 @@ Demande de Martin : appliquer à la France, puis à tout le reste, le **barème 
 
 ## Méthode (ordre de travail)
 1. Pour chaque donnée : chercher dans la littérature savante (livres/articles universitaires, dictionnaires savants, BnF/Gallica, data.bnf.fr, Archives nationales), en français et dans les autres langues utiles.
-2. Recouper : ≥ 2 sources indépendantes dont ≥ 1 universitaire. Noter dans `docs/sources/<chantier>.md`.
+2. Recouper : ≥ 2 sources fiables et indépendantes (tout type, pourvu que ce soit très vérifié). Noter dans `docs/sources/<chantier>.md`.
 3. Concordance → on garde. Divergence entre spécialistes → mention attribuée ou on s'abstient. Pas de source solide → **on ne pousse pas** et on signale.
 4. Corrections en base : non destructives par défaut (valeur corrigée + trace dans le registre) ; suppression = accord de Martin.
 
