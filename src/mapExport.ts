@@ -1,7 +1,6 @@
 // ---------------------------------------------------------------------------
-// Export de la carte en image (PNG), avec sa légende SOUS la carte (rien n'est masqué).
-//   - « Ce que je vois » : la vue à l'écran (fond, couches, organisations, indicateur) ;
-//   - « Monde entier » : planisphère redessiné, avec l'indicateur et les organisations affichés.
+// Export de la carte en image (PNG) : le monde ou une région (src/mapRegions.ts), redessiné avec
+// l'indicateur et les organisations affichés, la légende posée dans un cartouche sur la carte.
 // Le module LIT ce qui est à l'écran (calques SVG et légende des organisations) : il ne dépend pas
 // du détail de groups.ts.
 // ---------------------------------------------------------------------------
@@ -13,6 +12,7 @@ import { mainPolygon } from "./groupMarkers";
 import { formatOwidNumber } from "./indicators";
 import { owidCategories, owidData } from "./design/owid";
 import { indicatorSource, valueAt, yearRange } from "./mapLegendModel";
+import { boxOutline, REGIONS, type Region } from "./mapRegions";
 
 type CountryRef = { isoA3: string; slug: string; iso2: string | null };
 type GroupItem = { iso3: string; color: string; rank: number; slot: number; slots: number; feature: GeoJSON.Feature };
@@ -21,14 +21,13 @@ type Block = { title: string; lines: string[]; rows: LegendRow[]; scale?: { colo
 
 export type MapExportDeps = {
   button: HTMLElement;
-  mapEl: HTMLElement;
-  svgEl: SVGSVGElement;
   getFeatures: () => GeoJSON.Feature[];
   getCountries: () => CountryRef[];
   getSelectedIndicator: () => { cat: string | null; ind: string | null };
   showBanner: (text: string) => void;
 };
 
+const NO_DATA = "#d9d9d9";
 const FONT = "'IBM Plex Sans', system-ui, sans-serif";
 
 // --- Ce qui est affiché ------------------------------------------------------
@@ -77,18 +76,16 @@ async function indicatorBlock(deps: MapExportDeps): Promise<Block | null> {
   const max = Math.max(...used.map((e) => e.v));
   const gradient = document.getElementById("indicator-legend-gradient")?.style.background || "";
   const colors = gradient.match(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/gi) || [];
-  const lines = [
-    "Unité : " + meta.unit,
-    "Source : " + indicatorSource(meta.id),
-    "Années : " + yearRange(used.map((e) => e.y)) + " (dernière disponible par pays) · gris : pas de donnée",
-  ];
+  const years = yearRange(used.map((e) => e.y));
+  const lines = ["Unité : " + meta.unit, "Source : " + indicatorSource(meta.id), (years.includes(" ") ? "Années : " : "Année : ") + years];
   if (meta.unit === "oui/non") {
     // Seuls les membres ont une valeur : le gris veut dire « non membre », pas « inconnu ». La couleur est celle de la carte.
     const color = document.querySelector("#indicator-layer path:not(.no-data)")?.getAttribute("fill") || "#5b9fe0";
-    return { title: meta.label, lines: [lines[1], "Année : " + yearRange(used.map((e) => e.y)) + " · gris : pays non membre"], rows: [{ label: "Membre", color, rank: 0 }] };
+    const rows = [{ label: "Membre", color, rank: 0 }, { label: "Non membre", color: NO_DATA, rank: 0 }];
+    return { title: meta.label, lines: lines.slice(1), rows };
   }
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => formatOwidNumber(valueAt(t, min, max), meta.decimals));
-  return { title: meta.label, lines, rows: [], scale: { colors, ticks } };
+  return { title: meta.label, lines, rows: [{ label: "Pas de donnée", color: NO_DATA, rank: 0 }], scale: { colors, ticks } };
 }
 
 // --- Légende dessinée sous la carte -------------------------------------------
@@ -138,131 +135,80 @@ function drawBlock(ctx: CanvasRenderingContext2D, b: Block, x: number, y: number
     ctx.textAlign = "left";
     cy += u * 1.5;
   }
-  for (const r of b.rows) {
-    ctx.save();
-    ctx.fillStyle = r.color;
-    ctx.globalAlpha = r.rank > 1 ? 0.17 : r.rank > 0 ? 0.35 : 0.9;
-    ctx.fillRect(x, cy + u * 0.1, u * 1.6, u);
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = r.color;
-    ctx.lineWidth = u * 0.14;
-    if (r.rank > 0) ctx.setLineDash(r.rank > 1 ? [u * 0.15, u * 0.25] : [u * 0.4, u * 0.2]);
-    ctx.strokeRect(x, cy + u * 0.1, u * 1.6, u);
-    ctx.restore();
-    text(r.label, `${u}px ${FONT}`, "#1a1714", u * 2.2);
+  const drawRows = () => {
+    for (const r of b.rows) {
+      ctx.save();
+      ctx.fillStyle = r.color;
+      ctx.globalAlpha = r.rank > 1 ? 0.17 : r.rank > 0 ? 0.35 : 0.9;
+      ctx.fillRect(x, cy + u * 0.1, u * 1.6, u);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = u * 0.14;
+      if (r.rank > 0) ctx.setLineDash(r.rank > 1 ? [u * 0.15, u * 0.25] : [u * 0.4, u * 0.2]);
+      ctx.strokeRect(x, cy + u * 0.1, u * 1.6, u);
+      ctx.restore();
+      text(r.label, `${u}px ${FONT}`, "#1a1714", u * 2.2);
+    }
+  };
+  const drawLines = () => {
+    for (const l of b.lines) text(l, `${u * 0.85}px ${FONT}`, "#4a4a4a");
+  };
+  // Sous une barre de couleurs, l'unité et la source passent avant la case « Pas de donnée ».
+  if (b.scale) {
+    drawLines();
+    cy += u * 0.3;
+    drawRows();
+  } else {
+    drawRows();
+    drawLines();
   }
-  for (const l of b.lines) text(l, `${u * 0.85}px ${FONT}`, "#4a4a4a");
   return cy - y;
 }
 
-/** Ajoute la bande de légende (en colonnes) sous l'image de la carte. */
-function withLegend(map: HTMLCanvasElement, blocks: Block[], credit: string, u: number): HTMLCanvasElement {
-  const pad = u * 1.5;
-  const perRow = Math.max(1, Math.min(blocks.length, Math.floor((map.width - pad) / (u * 22))));
-  const colW = blocks.length ? Math.min(u * 40, (map.width - pad * (perRow + 1)) / perRow) : 0;
-  // Premier passage à blanc pour connaître la hauteur.
-  const probe = document.createElement("canvas").getContext("2d")!;
-  const heights = blocks.map((b) => drawBlock(probe, b, 0, 0, colW, u));
-  let total = 0;
-  for (let i = 0; i < blocks.length; i += perRow) total += Math.max(...heights.slice(i, i + perRow)) + pad;
-  const band = (blocks.length ? pad + total : 0) + (credit ? u * 1.8 : 0);
-  const out = document.createElement("canvas");
-  out.width = map.width;
-  out.height = map.height + Math.ceil(band);
-  const ctx = out.getContext("2d")!;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, out.width, out.height);
-  ctx.drawImage(map, 0, 0);
-  let y = map.height + pad;
-  for (let i = 0; i < blocks.length; i += perRow) {
-    blocks.slice(i, i + perRow).forEach((b, col) => drawBlock(ctx, b, pad + col * (colW + pad), y, colW, u));
-    y += Math.max(...heights.slice(i, i + perRow)) + pad;
-  }
-  if (credit) {
-    ctx.font = `${u * 0.7}px ${FONT}`;
-    ctx.fillStyle = "#6b6b6b";
-    ctx.textAlign = "right";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(credit, out.width - pad / 2, out.height - u * 0.4);
-  }
-  return out;
+/** Hauteur d'un bloc, mesurée à blanc. */
+function blockHeight(b: Block, w: number, u: number): number {
+  return drawBlock(document.createElement("canvas").getContext("2d")!, b, 0, 0, w, u);
 }
 
-// --- « Ce que je vois » --------------------------------------------------------
+/** Cartouche de légende en bas à gauche de la carte. Le texte rétrécit si la légende est très longue. */
+function drawCartouche(canvas: HTMLCanvasElement, blocks: Block[], width: number) {
+  if (!blocks.length) return;
+  const ctx = canvas.getContext("2d")!;
+  const margin = 40;
+  let u = 30;
+  let pad = 0;
+  let height = 0;
+  for (; u >= 16; u -= 2) {
+    pad = u * 1.2;
+    height = blocks.reduce((h, b) => h + blockHeight(b, width - pad * 2, u) + u, pad * 2 - u);
+    if (height <= canvas.height - margin * 2) break;
+  }
+  const x = margin;
+  let y = canvas.height - margin - height;
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, 22);
+  ctx.fill();
+  ctx.restore();
+  y += pad;
+  for (const b of blocks) y += drawBlock(ctx, b, x + pad, y, width - pad * 2, u) + u;
+}
 
-const SVG_STYLE_PROPS = [
-  "display", "visibility", "opacity", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity",
-  "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "paint-order",
-  "vector-effect", "font-family", "font-size", "font-weight", "font-style", "letter-spacing", "text-anchor",
-  "dominant-baseline", "filter", "mix-blend-mode",
-];
+// --- Dessin de la carte --------------------------------------------------------
 
 function loadSvg(svg: Element): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml;charset=utf-8" }));
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("image du tracé illisible"));
+    img.onerror = () => reject(new Error("image du drapeau illisible"));
     img.src = url;
   }).finally(() => URL.revokeObjectURL(url));
 }
-
-function effectiveOpacity(el: Element, stopAt: Element): number {
-  let o = 1;
-  for (let n: Element | null = el; n && n !== stopAt; n = n.parentElement) {
-    const cs = getComputedStyle(n);
-    if (cs.display === "none" || cs.visibility === "hidden") return 0;
-    o *= parseFloat(cs.opacity || "1");
-  }
-  return o;
-}
-
-/** Tuiles (avec le filtre de fond des organisations) puis calque SVG, à leur position réelle à l'écran. */
-async function renderView(mapEl: HTMLElement, svgEl: SVGSVGElement): Promise<{ canvas: HTMLCanvasElement; scale: number }> {
-  const rect = mapEl.getBoundingClientRect();
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(rect.width * scale);
-  canvas.height = Math.round(rect.height * scale);
-  const ctx = canvas.getContext("2d")!;
-  ctx.scale(scale, scale);
-  const bg = getComputedStyle(mapEl).backgroundColor;
-  if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") {
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, rect.width, rect.height);
-  }
-  const pane = mapEl.querySelector(".leaflet-tile-pane");
-  const filter = pane ? getComputedStyle(pane).filter : "none";
-  ctx.filter = filter && filter !== "none" ? filter : "none";
-  for (const img of Array.from(mapEl.querySelectorAll<HTMLImageElement>("img.leaflet-tile"))) {
-    if (!img.complete || !img.naturalWidth) continue;
-    const op = effectiveOpacity(img, mapEl);
-    if (op <= 0) continue;
-    const r = img.getBoundingClientRect();
-    const grow = op >= 1 ? 1 : 0;
-    ctx.globalAlpha = op;
-    ctx.drawImage(img, r.left - rect.left, r.top - rect.top, r.width + grow, r.height + grow);
-  }
-  ctx.globalAlpha = 1;
-  ctx.filter = "none";
-
-  const clone = svgEl.cloneNode(true) as SVGSVGElement;
-  const src: Element[] = [svgEl, ...Array.from(svgEl.querySelectorAll("*"))];
-  const dst: Element[] = [clone, ...Array.from(clone.querySelectorAll("*"))];
-  src.forEach((el, i) => {
-    const cs = getComputedStyle(el);
-    for (const p of SVG_STYLE_PROPS) (dst[i] as SVGElement).style.setProperty(p, cs.getPropertyValue(p));
-  });
-  const sr = svgEl.getBoundingClientRect();
-  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  clone.setAttribute("width", String(sr.width));
-  clone.setAttribute("height", String(sr.height));
-  for (const p of ["left", "top", "position", "transform"]) clone.style.removeProperty(p);
-  ctx.drawImage(await loadSvg(clone), sr.left - rect.left, sr.top - rect.top, sr.width, sr.height);
-  return { canvas, scale };
-}
-
-// --- « Monde entier » ----------------------------------------------------------
 
 async function flagImage(ref: CountryRef): Promise<HTMLImageElement | null> {
   const svg = flagSvgSpan(ref.slug, ref.iso2)?.querySelector("svg");
@@ -275,9 +221,40 @@ async function flagImage(ref: CountryRef): Promise<HTMLImageElement | null> {
   return loadSvg(svg).catch(() => null);
 }
 
-async function renderWorld(deps: MapExportDeps): Promise<HTMLCanvasElement> {
-  const W = 2800;
-  const H = 1450;
+const CARTOUCHE = 720;
+
+/**
+ * Taille de l'image et projection. Monde : planisphère sans l'Antarctique, le cartouche tombe dans le
+ * Pacifique sud. Région : projection équivalente centrée sur elle, avec une colonne réservée au cartouche
+ * (les pays voisins continuent dessous, la région elle-même n'est jamais masquée).
+ */
+function frame(region: Region, withLegend: boolean): { width: number; height: number; projection: d3.GeoProjection } {
+  const { box } = region;
+  if (!box) {
+    const width = 2800;
+    const projection = d3.geoNaturalEarth1().fitWidth(width, { type: "Sphere" });
+    const top = projection([0, 85])![1];
+    const height = Math.round(projection([0, -58])![1] - top);
+    const [tx, ty] = projection.translate();
+    projection.translate([tx, ty - top]);
+    return { width, height, projection };
+  }
+  const outline: GeoJSON.MultiPoint = { type: "MultiPoint", coordinates: boxOutline(box) };
+  const projection = d3
+    .geoAzimuthalEqualArea()
+    .rotate([-(box.west + box.east) / 2, -(box.south + box.north) / 2])
+    .clipAngle(120);
+  const [[x0, y0], [x1, y1]] = d3.geoPath(projection.scale(1).translate([0, 0])).bounds(outline);
+  const height = 1800;
+  const mapWidth = Math.round(Math.max(1500, Math.min(2400, (height * (x1 - x0)) / (y1 - y0))));
+  const left = withLegend ? CARTOUCHE + 40 : 0;
+  const width = left + mapWidth;
+  projection.fitExtent([[left + 30, 30], [width - 30, height - 30]], outline);
+  return { width, height, projection };
+}
+
+async function renderMap(deps: MapExportDeps, region: Region, withLegend: boolean): Promise<HTMLCanvasElement> {
+  const { width: W, height: H, projection } = frame(region, withLegend);
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -288,10 +265,9 @@ async function renderWorld(deps: MapExportDeps): Promise<HTMLCanvasElement> {
   const dark = items.length > 0 && ((style === "aplat" || style === "drapeaux") && backdrop === "sombre");
   const indicator = indicatorVisible();
   const sea = dark ? "#2b2f36" : "#cfe0ee";
-  const land = dark ? "#565c66" : indicator ? "#d9d9d9" : items.length ? "#e6e2d8" : "#aebcd4";
+  const land = dark ? "#565c66" : indicator ? NO_DATA : items.length ? "#e6e2d8" : "#aebcd4";
   ctx.fillStyle = sea;
   ctx.fillRect(0, 0, W, H);
-  const projection = d3.geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], { type: "Sphere" });
   const path = d3.geoPath(projection, ctx);
   const trace = (f: GeoJSON.Feature) => {
     ctx.beginPath();
@@ -384,22 +360,24 @@ function download(canvas: HTMLCanvasElement, filename: string): Promise<void> {
   });
 }
 
-async function exportImage(deps: MapExportDeps, mode: "vue" | "monde") {
+async function exportImage(deps: MapExportDeps, region: Region) {
   deps.showBanner("Préparation de l'image…");
   try {
     const indicator = await indicatorBlock(deps);
     const groups = groupBlocks();
     const blocks = [...(indicator ? [indicator] : []), ...groups];
-    if (groups.length > 1 && mode === "monde" && document.body.dataset.groupStyle !== "drapeaux" && groupItems().some((i) => i.slot > 0)) {
+    if (groups.length > 1 && document.body.dataset.groupStyle !== "drapeaux" && groupItems().some((i) => i.slot > 0)) {
       blocks.push({ title: "Plusieurs organisations", lines: ["Un pays rayé appartient aussi à l'organisation de la couleur des rayures."], rows: [] });
     }
-    if (mode === "vue") {
-      const { canvas, scale } = await renderView(deps.mapEl, deps.svgEl);
-      const credit = deps.mapEl.querySelector(".leaflet-control-attribution")?.textContent?.trim() || "";
-      await download(withLegend(canvas, blocks, credit, 13 * scale), "carte-geopolitique.png");
-    } else {
-      await download(withLegend(await renderWorld(deps), blocks, "Frontières : Natural Earth", 28), "planisphere-geopolitique.png");
-    }
+    const canvas = await renderMap(deps, region, blocks.length > 0);
+    drawCartouche(canvas, blocks, CARTOUCHE);
+    const ctx = canvas.getContext("2d")!;
+    ctx.font = `20px ${FONT}`;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillStyle = "#7c828c"; // lisible sur mer claire comme sur mer sombre
+    ctx.fillText("Frontières : Natural Earth", canvas.width - 16, canvas.height - 10);
+    await download(canvas, `carte-${region.id}.png`);
   } catch (err) {
     console.error("Export de la carte échoué :", err);
     deps.showBanner("Export impossible : " + (err instanceof Error ? err.message : "erreur inconnue"));
@@ -410,18 +388,18 @@ export function initMapExport(deps: MapExportDeps) {
   const menu = document.createElement("div");
   menu.className = "export-menu";
   menu.hidden = true;
-  const choices: ["vue" | "monde", string][] = [
-    ["vue", "Ce que je vois"],
-    ["monde", "Monde entier"],
-  ];
-  for (const [mode, label] of choices) {
+  const title = document.createElement("div");
+  title.className = "export-menu-title";
+  title.textContent = "Exporter en image";
+  menu.appendChild(title);
+  for (const region of REGIONS) {
     const b = document.createElement("button");
     b.type = "button";
-    b.dataset.mode = mode;
-    b.textContent = label;
+    b.dataset.region = region.id;
+    b.textContent = region.label;
     b.addEventListener("click", () => {
       menu.hidden = true;
-      void exportImage(deps, mode);
+      void exportImage(deps, region);
     });
     menu.appendChild(b);
   }

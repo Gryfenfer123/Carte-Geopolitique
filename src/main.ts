@@ -2156,8 +2156,6 @@ function showTransientBanner(text: string) {
 // Export de la carte en image, avec légende (src/mapExport.ts).
 initMapExport({
   button: document.getElementById("export-png-btn")!,
-  mapEl: document.getElementById("map")!,
-  svgEl: overlaySvg.node()!,
   getFeatures: () => sovFeatures as unknown as GeoJSON.Feature[],
   getCountries: getAllCountryRefs,
   getSelectedIndicator: () => indicatorsSystem.getSelected(),
