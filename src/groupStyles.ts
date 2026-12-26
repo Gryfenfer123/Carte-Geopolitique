@@ -16,6 +16,7 @@ export const GROUP_STYLES: { id: GroupStyleId; label: string; hint: string }[] =
 // Fond de carte au choix, pour les aspects qui grisent la carte (Aplat, Drapeaux) : utile pour les captures d'écran.
 export type BackdropId = "sombre" | "moyen" | "classique";
 export const BACKDROPS: { id: BackdropId; label: string }[] = [
+  { id: "sombre", label: "Sombre" },
   { id: "moyen", label: "Intermédiaire" },
   { id: "classique", label: "Classique" },
 ];
