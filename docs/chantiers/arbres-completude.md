@@ -82,3 +82,8 @@ Le but est de **relier tous les arbres entre eux par des ponts**, pas d'ajouter 
 | Omeyyades | 12 | 8 | 5 |
 | Krum | 14 | 8 | 4 |
 | Maison de Savoie | 92 | 8 | 2 |
+
+## Rappel des règles de fond (déjà décidées — `contexte` § 5.3, `DECISIONS.md` 2026-10-22/23)
+- Une personne est **créée dans son arbre d'origine** (la dynastie de sa famille) et n'y a qu'**une seule fiche** ; dans l'autre arbre elle apparaît comme **membre étranger « épinglé »** (`pinned`, v36), jamais comme second exemplaire. « Retirer de cet arbre » = masquage, jamais suppression de lien.
+- Épouse d'une famille **sans arbre** : placée dans l'arbre en cours et **signalée** pour correction. C'est le cas des 20 mères ottomanes de la v188 (esclaves/concubines sans dynastie) : à signaler dans la liste des personnes hors de leur arbre.
+- Un pays n'a que les dynasties qui y ont régné ; une dynastie venue d'ailleurs a sa branche principale dans son pays d'origine.
