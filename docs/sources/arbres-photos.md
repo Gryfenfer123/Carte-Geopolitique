@@ -1693,3 +1693,309 @@ Auteur et licence détaillés sur la page Commons de chaque fichier (lien). Iden
 | fdd177aa | [Philibert_II_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Philibert_II_of_Savoy.jpg) | Public domain | Q221263 |
 | fe6fb459 | [William,_Duke_of_Brunswick-Lüneburg.jpg](https://commons.wikimedia.org/wiki/File:William%2C_Duke_of_Brunswick-L%C3%BCneburg.jpg) | Public domain | Q62481 |
 | ff53b58b | [Bundesarchiv_Bild_102-00061,_Elena_von_Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00061%2C_Elena_von_Montenegro.jpg) | CC BY-SA 3.0 de | Q181530 |
+
+
+## arbres_v182 (vague 3 bis, 298 fiches)
+
+Même méthode que v181 (Wikidata : humain, année de naissance ou de décès identique, autre année à ±5 ans ; ou recherche par nom, relue à la main). Fichiers sous licence libre vérifiée sur Commons. Aucune image écartée n'a été posée (blasons, cartes, tombes, scènes).
+
+| Fiche | Fichier Commons | Licence | Wikidata |
+|---|---|---|---|
+| 0049f4b0 | [Elisabethofnassau.jpg](https://commons.wikimedia.org/wiki/File:Elisabethofnassau.jpg) | Public domain | Q443476 |
+| 008ef7cc | [Gabbiani,_Giovanni_Gaetano_(attr.)_-_Official_portrait_of_Anna_Maria_Franziska_von_Sachsen-Lauenburg_as_Grand_Duchess_of_Tuscany.jpg](https://commons.wikimedia.org/wiki/File:Gabbiani%2C_Giovanni_Gaetano_%28attr.%29_-_Official_portrait_of_Anna_Maria_Franziska_von_Sachsen-Lauenburg_as_Grand_Duchess_of_Tuscany.jpg) | Public domain | Q433395 |
+| 00e0d77e | [Khalid_II_of_Saudi_Arabia_portrait.jpg](https://commons.wikimedia.org/wiki/File:Khalid_II_of_Saudi_Arabia_portrait.jpg) | Public domain | Q208301 |
+| 01d87a50 | [YemenAhmad.jpg](https://commons.wikimedia.org/wiki/File:YemenAhmad.jpg) | Public domain | Q400961 |
+| 0232cd78 | [Sancho_VI_de_Navarra_-_Compendio_de_crónicas_de_reyes_(Biblioteca_Nacional_de_España).png](https://commons.wikimedia.org/wiki/File:Sancho_VI_de_Navarra_-_Compendio_de_cr%C3%B3nicas_de_reyes_%28Biblioteca_Nacional_de_Espa%C3%B1a%29.png) | Public domain | Q318258 |
+| 0239e9f8 | [Bhutan-Jigme-Wangchuck.jpg](https://commons.wikimedia.org/wiki/File:Bhutan-Jigme-Wangchuck.jpg) | Public domain | Q318177 |
+| 0373f6a9 | [Berengaria_of_Portugal_cro.png](https://commons.wikimedia.org/wiki/File:Berengaria_of_Portugal_cro.png) | CC BY-SA 4.0 | Q253571 |
+| 039f860f | [Koning_van_Lybie_Mohammed_Sayed_el_Idriss,_Bestanddeelnr_905-4130.jpg](https://commons.wikimedia.org/wiki/File:Koning_van_Lybie_Mohammed_Sayed_el_Idriss%2C_Bestanddeelnr_905-4130.jpg) | CC0 | Q116430 |
+| 03d5e693 | [Cardinal_Ippolito_d’Este,_by_Bartolomeo_Veneto_(1502-1531).jpg](https://commons.wikimedia.org/wiki/File:Cardinal_Ippolito_d%E2%80%99Este%2C_by_Bartolomeo_Veneto_%281502-1531%29.jpg) | Public domain | Q765798 |
+| 041202f4 | [ZhaoShiDuanzong.png](https://commons.wikimedia.org/wiki/File:ZhaoShiDuanzong.png) | Public domain | Q7501 |
+| 041b1b67 | [Shah_Ismail_II_hunting._Frontispiece._Isma'il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin,_1576-77.jpg](https://commons.wikimedia.org/wiki/File:Shah_Ismail_II_hunting._Frontispiece._Isma%27il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin%2C_1576-77.jpg) | Public domain | Q123088 |
+| 042ac223 | [Prince_Alois_I_von_Liechtenstein,_by_Peter_Eduard_Ströhling.jpg](https://commons.wikimedia.org/wiki/File:Prince_Alois_I_von_Liechtenstein%2C_by_Peter_Eduard_Str%C3%B6hling.jpg) | Public domain | Q452200 |
+| 0742ea74 | [Thuwaini_bin_Said.jpg](https://commons.wikimedia.org/wiki/File:Thuwaini_bin_Said.jpg) | Public domain | Q888050 |
+| 0791ac01 | [Sheikh_Haydar_Husayni,_and_Sultan_ʿAli_Safavi_(Brother_of_Ismaʿil_I),_detail._Cemʿ-i_Tārīh,_Museum_of_Ethnography,_Ankara,_No._8457,_fol._17a.jpg](https://commons.wikimedia.org/wiki/File:Sheikh_Haydar_Husayni%2C_and_Sultan_%CA%BFAli_Safavi_%28Brother_of_Isma%CA%BFil_I%29%2C_detail._Cem%CA%BF-i_T%C4%81r%C4%ABh%2C_Museum_of_Ethnography%2C_Ankara%2C_No._8457%2C_fol._17a.jpg) | Public domain | Q3119243 |
+| 07b1b9ca | [AndrejKaradjordjevic.jpg](https://commons.wikimedia.org/wiki/File:AndrejKaradjordjevic.jpg) | CC BY-SA 3.0 | Q501446 |
+| 07c0cfa1 | [Princess_Anna_Maria_of_Saxony_02_(crop).jpg](https://commons.wikimedia.org/wiki/File:Princess_Anna_Maria_of_Saxony_02_%28crop%29.jpg) | CC BY-SA 4.0 | Q238935 |
+| 0a69853a | [Jeanne_d'Aragon_(BM_1871,1209.2124).jpg](https://commons.wikimedia.org/wiki/File:Jeanne_d%27Aragon_%28BM_1871%2C1209.2124%29.jpg) | Public domain | Q948330 |
+| 0f077568 | [Portrait_of_D._Maria_II,_Queen_of_Portugal_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_D._Maria_II%2C_Queen_of_Portugal_-_Google_Art_Project.jpg) | Public domain | Q221145 |
+| 0f7c69b3 | [Princesslouiseorange_ofnetherlands.jpg](https://commons.wikimedia.org/wiki/File:Princesslouiseorange_ofnetherlands.jpg) | Public domain | Q2423476 |
+| 0f7d67d7 | [Giovanna_II.jpg](https://commons.wikimedia.org/wiki/File:Giovanna_II.jpg) | CC BY-SA 4.0 | Q236933 |
+| 107c907f | [Edward_Balliol,_King_of_Scotland_seal.png](https://commons.wikimedia.org/wiki/File:Edward_Balliol%2C_King_of_Scotland_seal.png) | Public domain | Q471796 |
+| 10a480b8 | [Леопольд_Фердинанд_Бельгийский.jpg](https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D0%B4_%D0%A4%D0%B5%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D0%BD%D0%B4_%D0%91%D0%B5%D0%BB%D1%8C%D0%B3%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9.jpg) | Public domain | Q690327 |
+| 145db2c1 | [Emperor_Kotoku.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Kotoku.jpg) | Public domain | Q317980 |
+| 147883b2 | [Robert_Guiscard_(by_Merry-Joseph_Blondel).jpg](https://commons.wikimedia.org/wiki/File:Robert_Guiscard_%28by_Merry-Joseph_Blondel%29.jpg) | Public domain | Q203792 |
+| 167db292 | [King_of_Navarre_GarciaIV.JPG](https://commons.wikimedia.org/wiki/File:King_of_Navarre_GarciaIV.JPG) | Public domain | Q431172 |
+| 1768c948 | [24-7-26,_Sa_Majesté_le_sultan_Moulai_Youssef_-_btv1b53166526t_(cropped).jpg](https://commons.wikimedia.org/wiki/File:24-7-26%2C_Sa_Majest%C3%A9_le_sultan_Moulai_Youssef_-_btv1b53166526t_%28cropped%29.jpg) | Public domain | Q276937 |
+| 183bf9c1 | [Ernest_Augustus,_Hereditary_Prince_of_Brunswick.jpg](https://commons.wikimedia.org/wiki/File:Ernest_Augustus%2C_Hereditary_Prince_of_Brunswick.jpg) | Public domain | Q61079 |
+| 190248c5 | [Boris_II.jpg](https://commons.wikimedia.org/wiki/File:Boris_II.jpg) | Public domain | Q441182 |
+| 19723825 | [Josef_Johann_Adam_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Josef_Johann_Adam_v_Liechtenstein.jpg) | Public domain | Q693086 |
+| 19816912 | [Sun_Jian_Qing_dynasty_illustration.jpg](https://commons.wikimedia.org/wiki/File:Sun_Jian_Qing_dynasty_illustration.jpg) | Public domain | Q334101 |
+| 1995be71 | [Bernabò_e_Beatrice_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Bernab%C3%B2_e_Beatrice_Visconti.jpg) | Public domain | Q51089 |
+| 1adc035c | [2022_-_Centre_Stage_RC1_5109_(52471937166)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:2022_-_Centre_Stage_RC1_5109_%2852471937166%29_%28cropped%29.jpg) | CC BY 2.0 | Q200678 |
+| 1b01ac01 | [Marie_of_Savoy,_Duchess_of_Milan.png](https://commons.wikimedia.org/wiki/File:Marie_of_Savoy%2C_Duchess_of_Milan.png) | CC BY-SA 3.0 | Q3847632 |
+| 1d12dc56 | [Ghirlandaio_-_lucreziatornabuoni.jpg](https://commons.wikimedia.org/wiki/File:Ghirlandaio_-_lucreziatornabuoni.jpg) | Public domain | Q1113645 |
+| 1e63ace8 | [Nte-kir-2andras.jpg](https://commons.wikimedia.org/wiki/File:Nte-kir-2andras.jpg) | CC BY-SA 2.5 | Q271104 |
+| 2340da59 | [Clouet_Renee_Duchess_of_Ferrara.jpg](https://commons.wikimedia.org/wiki/File:Clouet_Renee_Duchess_of_Ferrara.jpg) | Public domain | Q235841 |
+| 25321fcd | [Naruko_Yanagiwara.png](https://commons.wikimedia.org/wiki/File:Naruko_Yanagiwara.png) | Public domain | Q8193045 |
+| 2537c4ee | [Chagatai_Khan.JPG](https://commons.wikimedia.org/wiki/File:Chagatai_Khan.JPG) | CC BY-SA 3.0 | Q487543 |
+| 25c04be1 | [Frederick_IV_of_Naples.jpg](https://commons.wikimedia.org/wiki/File:Frederick_IV_of_Naples.jpg) | CC BY-SA 3.0 | Q264060 |
+| 260a33dd | [Prokop_Lucemburský_zajat_bratrancem_Zikmundem_(Česko-moravská_kronika,_1868).png](https://commons.wikimedia.org/wiki/File:Prokop_Lucembursk%C3%BD_zajat_bratrancem_Zikmundem_%28%C4%8Cesko-moravsk%C3%A1_kronika%2C_1868%29.png) | Public domain | Q474347 |
+| 264bc1c4 | [DpedroI-brasil-full.jpg](https://commons.wikimedia.org/wiki/File:DpedroI-brasil-full.jpg) | Public domain | Q939 |
+| 26829c4f | [Ludwig_IV._Hans_Wertinger.jpg](https://commons.wikimedia.org/wiki/File:Ludwig_IV._Hans_Wertinger.jpg) | Public domain | Q66918 |
+| 26921d84 | [Al-Muhtadee_Billah_(2023).jpg](https://commons.wikimedia.org/wiki/File:Al-Muhtadee_Billah_%282023%29.jpg) | Public domain | Q431442 |
+| 27512845 | [Dost_Mohammad_Khan_of_Afghanistan.jpg](https://commons.wikimedia.org/wiki/File:Dost_Mohammad_Khan_of_Afghanistan.jpg) | Public domain | Q32027 |
+| 27898321 | [Franz_Joseph_von_Battenberg.jpg](https://commons.wikimedia.org/wiki/File:Franz_Joseph_von_Battenberg.jpg) | Public domain | Q61246 |
+| 288d0d4d | [Charlotte_Amalie_of_Denmark_-_Nasjonalmuseet.png](https://commons.wikimedia.org/wiki/File:Charlotte_Amalie_of_Denmark_-_Nasjonalmuseet.png) | Public domain | Q1973462 |
+| 2a06f1e7 | [G._Dury_-_Portrait_of_Dom_Augusto,_Duke_of_Leuchtenberg_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:G._Dury_-_Portrait_of_Dom_Augusto%2C_Duke_of_Leuchtenberg_-_Google_Art_Project.jpg) | Public domain | Q461630 |
+| 2b6baa10 | [William_I_of_Sicily.jpg](https://commons.wikimedia.org/wiki/File:William_I_of_Sicily.jpg) | Public domain | Q367415 |
+| 2bf0c4e3 | [Ahmad_bin_Ali_Al_Thani_(1972)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al_Thani_%281972%29_%28cropped%29.jpg) | Public domain | Q2827460 |
+| 2c330219 | [Emperor_Senka.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Senka.jpg) | Public domain | Q329728 |
+| 2c368b8d | [Johann_Adam_Andreas_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Johann_Adam_Andreas_v_Liechtenstein.jpg) | Public domain | Q581481 |
+| 2e965584 | [Bildarchiv_BSB_–_Albrecht_von_Bayern_und_seine_Gemahlin,_Gräfin_Maria_Draskovic_von_Trakostjan_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Bildarchiv_BSB_%E2%80%93_Albrecht_von_Bayern_und_seine_Gemahlin%2C_Gr%C3%A4fin_Maria_Draskovic_von_Trakostjan_%28cropped%29.jpg) | Public domain | Q5177067 |
+| 2eaef7e5 | [Chronicon_Pictum_P105_Kálmán_és_Álmos_kibékülése_Dömösön.JPG](https://commons.wikimedia.org/wiki/File:Chronicon_Pictum_P105_K%C3%A1lm%C3%A1n_%C3%A9s_%C3%81lmos_kib%C3%A9k%C3%BCl%C3%A9se_D%C3%B6m%C3%B6s%C3%B6n.JPG) | Public domain | Q250731 |
+| 2ecdedea | [Kong_niels.jpg](https://commons.wikimedia.org/wiki/File:Kong_niels.jpg) | Public domain | Q364751 |
+| 2f8c274f | [Catherine_de_Foix.jpg](https://commons.wikimedia.org/wiki/File:Catherine_de_Foix.jpg) | CC0 | Q236896 |
+| 30ba3616 | [AlejandroIDeSerbiaEn1900.jpg](https://commons.wikimedia.org/wiki/File:AlejandroIDeSerbiaEn1900.jpg) | Public domain | Q297547 |
+| 30fd81da | [Emperor_Sanjō.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Sanj%C5%8D.jpg) | Public domain | Q357231 |
+| 312ad662 | [Svend_Estridsen_mønt_a.jpg](https://commons.wikimedia.org/wiki/File:Svend_Estridsen_m%C3%B8nt_a.jpg) | Public domain | Q246812 |
+| 33eaa7fd | [Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg](https://commons.wikimedia.org/wiki/File:Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg) | Public domain | Q31649 |
+| 35bb553a | [Official_Portrait_of_Sultan_Hamengkubowono_V.jpg](https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Sultan_Hamengkubowono_V.jpg) | Public domain | Q2581159 |
+| 366ebb9c | [Képes_krónika_-_114.oldal_-_II._(Vak)_Béla_uralkodói_díszben.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A9pes_kr%C3%B3nika_-_114.oldal_-_II._%28Vak%29_B%C3%A9la_uralkod%C3%B3i_d%C3%ADszben.jpg) | Public domain | Q82686 |
+| 36e7b5f5 | [Rusudan_of_Georgia_(Gelati_Monastery).jpg](https://commons.wikimedia.org/wiki/File:Rusudan_of_Georgia_%28Gelati_Monastery%29.jpg) | CC0 | Q272443 |
+| 376de58a | [Portrait_of_Duchess_Eleonora_de'_Medici.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Duchess_Eleonora_de%27_Medici.jpg) | Public domain | Q1991420 |
+| 389a967c | [Johann_Nepomuk_Karl_v_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Johann_Nepomuk_Karl_v_Liechtenstein.jpg) | Public domain | Q702668 |
+| 38c6b355 | [Pashiz_of_Yazid_II,_722-723_AD.jpg](https://commons.wikimedia.org/wiki/File:Pashiz_of_Yazid_II%2C_722-723_AD.jpg) | CC BY-SA 2.5 | Q314791 |
+| 39c7fc24 | [Masaccio_-_Medallion_-_WGA14182.jpg](https://commons.wikimedia.org/wiki/File:Masaccio_-_Medallion_-_WGA14182.jpg) | Public domain | Q269826 |
+| 3bafdc8a | [Head_Titus_Glyptothek_Munich_338.jpg](https://commons.wikimedia.org/wiki/File:Head_Titus_Glyptothek_Munich_338.jpg) | Public domain | Q1421 |
+| 3bb8a88a | [George_IV_of_Georgia_(portrait_2).jpg](https://commons.wikimedia.org/wiki/File:George_IV_of_Georgia_%28portrait_2%29.jpg) | Public domain | Q714595 |
+| 3e99b200 | [Franz_I_Portrait.jpg](https://commons.wikimedia.org/wiki/File:Franz_I_Portrait.jpg) | Public domain | Q455890 |
+| 3e9aa62e | [Erik_1._Ejegod.jpg](https://commons.wikimedia.org/wiki/File:Erik_1._Ejegod.jpg) | Public domain | Q318478 |
+| 3ef5ff0e | [Ritratto_di_Beatrice_di_Braganza_-_Google_Art_Project_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Beatrice_di_Braganza_-_Google_Art_Project_%28cropped%29.jpg) | Public domain | Q621453 |
+| 4026ff1b | [Portrait_of_Emperor_Peter_II_Alexeyevich_-_Google_Cultural_Institute.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Emperor_Peter_II_Alexeyevich_-_Google_Cultural_Institute.jpg) | Public domain | Q160227 |
+| 41f5b9f8 | [Giovanna_I_di_Napoli_-_Niccolò_di_Tommaso_(1360_circa).jpg](https://commons.wikimedia.org/wiki/File:Giovanna_I_di_Napoli_-_Niccol%C3%B2_di_Tommaso_%281360_circa%29.jpg) | CC BY-SA 3.0 | Q235381 |
+| 4334a1a9 | [Pedro_V,_King_of_Portugal_(1854)_-_Franz_Xaver_Winterhalter.png](https://commons.wikimedia.org/wiki/File:Pedro_V%2C_King_of_Portugal_%281854%29_-_Franz_Xaver_Winterhalter.png) | Public domain | Q156048 |
+| 4395604b | [Illustration_of_Omar_Ali_Saifuddin_II.jpg](https://commons.wikimedia.org/wiki/File:Illustration_of_Omar_Ali_Saifuddin_II.jpg) | Public domain | Q40107 |
+| 43998cc6 | [Zypern-_Peter_II._-_Münzkabinett,_Berlin_-_5538438.jpg](https://commons.wikimedia.org/wiki/File:Zypern-_Peter_II._-_M%C3%BCnzkabinett%2C_Berlin_-_5538438.jpg) | Public domain | Q546544 |
+| 44a1e863 | [WLANL_-_koopmanrob_-_Maat-ka-Re_Hatsjepsoet_(RMO).jpg](https://commons.wikimedia.org/wiki/File:WLANL_-_koopmanrob_-_Maat-ka-Re_Hatsjepsoet_%28RMO%29.jpg) | CC BY-SA 2.0 | Q129234 |
+| 454c220f | [Cranach_the_Younger_Sophia_Jagiellon.jpg](https://commons.wikimedia.org/wiki/File:Cranach_the_Younger_Sophia_Jagiellon.jpg) | Public domain | Q455255 |
+| 476ff9f3 | [Alois_von_und_zu_Liechtenstein.jpg](https://commons.wikimedia.org/wiki/File:Alois_von_und_zu_Liechtenstein.jpg) | Public domain | Q78567 |
+| 477cdb51 | [Prince_Henry_of_Scotland_1139_692124.jpg](https://commons.wikimedia.org/wiki/File:Prince_Henry_of_Scotland_1139_692124.jpg) | CC BY-SA 3.0 | Q719846 |
+| 483b6a2c | [Elisabeth_of_Bohemia.png](https://commons.wikimedia.org/wiki/File:Elisabeth_of_Bohemia.png) | Public domain | Q254322 |
+| 48b2a0ec | [Hojo_Masako.jpg](https://commons.wikimedia.org/wiki/File:Hojo_Masako.jpg) | Public domain | Q463961 |
+| 491d0b27 | [Herzog_Leopold_I._Babenberg.jpg](https://commons.wikimedia.org/wiki/File:Herzog_Leopold_I._Babenberg.jpg) | Public domain | Q348137 |
+| 49bbf742 | [Emperor_Go-Kashiwabara.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Kashiwabara.jpg) | Public domain | Q349452 |
+| 4b944882 | [Carl_of_Sweden_(1861)_1929.jpg](https://commons.wikimedia.org/wiki/File:Carl_of_Sweden_%281861%29_1929.jpg) | Public domain | Q793616 |
+| 4c7a4b31 | [Ferdinando_Cavalleri_-_Ritratto_di_Maria_Teresa_d’Asburgo-Lorena_Toscana_con_i_figli_Vittorio_Emanuele_e_Ferdinando.jpg](https://commons.wikimedia.org/wiki/File:Ferdinando_Cavalleri_-_Ritratto_di_Maria_Teresa_d%E2%80%99Asburgo-Lorena_Toscana_con_i_figli_Vittorio_Emanuele_e_Ferdinando.jpg) | Public domain | Q234568 |
+| 4d221f17 | [Mathilde_Ludovika,_Countess_of_Trani.jpg](https://commons.wikimedia.org/wiki/File:Mathilde_Ludovika%2C_Countess_of_Trani.jpg) | Public domain | Q60516 |
+| 4daa3092 | [Paolo_Veronese_(Nachfolger)_-_Sultan_Murad_II._-_2237_-_Bavarian_State_Painting_Collections.jpg](https://commons.wikimedia.org/wiki/File:Paolo_Veronese_%28Nachfolger%29_-_Sultan_Murad_II._-_2237_-_Bavarian_State_Painting_Collections.jpg) | Public domain | Q131394 |
+| 4df9fbcd | [Margarete_von_Babenberg.JPG](https://commons.wikimedia.org/wiki/File:Margarete_von_Babenberg.JPG) | Public domain | Q253778 |
+| 4e7094fc | [Flavia_Domitilla,_daughter_of_Emperor_Vespasian,_from_Rome,_c._AD_69-96,_Ny_Carlsberg_Glyptotek,_Copenhagen_(12949175183).jpg](https://commons.wikimedia.org/wiki/File:Flavia_Domitilla%2C_daughter_of_Emperor_Vespasian%2C_from_Rome%2C_c._AD_69-96%2C_Ny_Carlsberg_Glyptotek%2C_Copenhagen_%2812949175183%29.jpg) | CC BY-SA 2.0 | Q260156 |
+| 4e8e3c31 | [Friso_2b.jpg](https://commons.wikimedia.org/wiki/File:Friso_2b.jpg) | CC BY-SA 3.0 | Q352981 |
+| 4f23604e | [144_-_Isaac_II_Angelos_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:144_-_Isaac_II_Angelos_%28Mutinensis_-_color%29.png) | Public domain | Q37135 |
+| 5041d7fd | [Ashikaga_Yoshimasa.jpg](https://commons.wikimedia.org/wiki/File:Ashikaga_Yoshimasa.jpg) | Public domain | Q447034 |
+| 508c58e4 | [Ludwig_Doell_-_Porträt_des_Herzogs_August_von_Sachsen-Gotha-Altenburg_(1812).jpg](https://commons.wikimedia.org/wiki/File:Ludwig_Doell_-_Portr%C3%A4t_des_Herzogs_August_von_Sachsen-Gotha-Altenburg_%281812%29.jpg) | Public domain | Q62262 |
+| 51f0e47d | [Herzogin_Charlotta_Johanna_von_Sachsen-Saalfeld_-_Veste_Coburg.jpg](https://commons.wikimedia.org/wiki/File:Herzogin_Charlotta_Johanna_von_Sachsen-Saalfeld_-_Veste_Coburg.jpg) | Public domain | Q86673 |
+| 56719fce | [136_-_Romanos_IV_Diogenes_(Mutinensis_-_color).png](https://commons.wikimedia.org/wiki/File:136_-_Romanos_IV_Diogenes_%28Mutinensis_-_color%29.png) | Public domain | Q41834 |
+| 58830e15 | [Maria_of_Sweden_(1908)_c_1907.jpg](https://commons.wikimedia.org/wiki/File:Maria_of_Sweden_%281908%29_c_1907.jpg) | Public domain | Q235438 |
+| 58edca92 | [Illustration_of_the_Safavid_shah_Mohammad_Khodabandeh.jpg](https://commons.wikimedia.org/wiki/File:Illustration_of_the_Safavid_shah_Mohammad_Khodabandeh.jpg) | Public domain | Q353091 |
+| 5a494b4a | [Miniature_of_Michael_VIII.png](https://commons.wikimedia.org/wiki/File:Miniature_of_Michael_VIII.png) | Public domain | Q200033 |
+| 5c0cce7b | [Maximilian_Leuchtenberg.jpg](https://commons.wikimedia.org/wiki/File:Maximilian_Leuchtenberg.jpg) | Public domain | Q442284 |
+| 5cdcc8fd | [Calif_al_Mahdi_Kairouan_912_CE(png).png](https://commons.wikimedia.org/wiki/File:Calif_al_Mahdi_Kairouan_912_CE%28png%29.png) | CC0 | Q307629 |
+| 5dc94500 | [Dirhem_of_Al-Hadi,_AH_170.jpg](https://commons.wikimedia.org/wiki/File:Dirhem_of_Al-Hadi%2C_AH_170.jpg) | CC BY-SA 2.5 | Q293490 |
+| 5ddf7e11 | [Antoinette_Amalie_of_Brunswick-Lüneburg,_duchess_of_Brunswick-Wolfenbüttel.jpg](https://commons.wikimedia.org/wiki/File:Antoinette_Amalie_of_Brunswick-L%C3%BCneburg%2C_duchess_of_Brunswick-Wolfenb%C3%BCttel.jpg) | Public domain | Q259725 |
+| 5ee44375 | [Gold_dinar_of_al-Mansur,_al-Mansuriya,_AH_338.jpg](https://commons.wikimedia.org/wiki/File:Gold_dinar_of_al-Mansur%2C_al-Mansuriya%2C_AH_338.jpg) | CC BY-SA 2.5 | Q982704 |
+| 5f4e8779 | [Boleslaw_Smialy_(76848573)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_Smialy_%2876848573%29_%28cropped%29.jpg) | Public domain | Q53440 |
+| 60ef275f | [Cleopatra-III-at-Kom-Ombo.jpg](https://commons.wikimedia.org/wiki/File:Cleopatra-III-at-Kom-Ombo.jpg) | CC BY-SA 3.0 | Q40003 |
+| 62edc692 | [Champassak-Kham-Souk.jpg](https://commons.wikimedia.org/wiki/File:Champassak-Kham-Souk.jpg) | Public domain | Q1740509 |
+| 6360dcd6 | [Edouard-II-Farnese-pere-dElisabeth.jpg](https://commons.wikimedia.org/wiki/File:Edouard-II-Farnese-pere-dElisabeth.jpg) | CC BY-SA 4.0 | Q964936 |
+| 65fdf014 | [HerodtheGreat2.jpg](https://commons.wikimedia.org/wiki/File:HerodtheGreat2.jpg) | Public domain | Q51672 |
+| 6734c7fd | [AlexanderNevskyTitul.jpg](https://commons.wikimedia.org/wiki/File:AlexanderNevskyTitul.jpg) | Public domain | Q174044 |
+| 67d76c43 | [Juchi_Khan.JPG](https://commons.wikimedia.org/wiki/File:Juchi_Khan.JPG) | CC BY-SA 3.0 | Q186581 |
+| 6954d8be | [Skylitzes.George_I_of_Georgia_(Basil_II_vs_Georgians-2).jpg](https://commons.wikimedia.org/wiki/File:Skylitzes.George_I_of_Georgia_%28Basil_II_vs_Georgians-2%29.jpg) | Public domain | Q560244 |
+| 69a6e43d | [Charles_of_Luxembourg_1964,_Bestanddeelnr_916-0758.jpg](https://commons.wikimedia.org/wiki/File:Charles_of_Luxembourg_1964%2C_Bestanddeelnr_916-0758.jpg) | CC0 | Q1124323 |
+| 69c5dfeb | [Stieler_Archduchess_1832.jpg](https://commons.wikimedia.org/wiki/File:Stieler_Archduchess_1832.jpg) | Public domain | Q57653 |
+| 69de4325 | [Augustus_of_Prima_Porta_(inv._2290).jpg](https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta_%28inv._2290%29.jpg) | CC BY-SA 4.0 | Q1405 |
+| 69f8e934 | [Emperor_Suzaku.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Suzaku.jpg) | Public domain | Q361019 |
+| 6b313c8b | [Thomas_Aquinas_and_the_king_of_Cyprus.jpg](https://commons.wikimedia.org/wiki/File:Thomas_Aquinas_and_the_king_of_Cyprus.jpg) | Public domain | Q878554 |
+| 6ba14820 | [Albert_of_Sweden_effigy_2010.jpg](https://commons.wikimedia.org/wiki/File:Albert_of_Sweden_effigy_2010.jpg) | Public domain | Q167250 |
+| 6c2d7388 | [Pedro2_marie.jpg](https://commons.wikimedia.org/wiki/File:Pedro2_marie.jpg) | Public domain | Q268731 |
+| 6da7b938 | [Empress_Menen_Asfaw_with_Crown.jpg](https://commons.wikimedia.org/wiki/File:Empress_Menen_Asfaw_with_Crown.jpg) | Public domain | Q913749 |
+| 716152f7 | [Giovanna_I_di_Napoli_e_Andrea_d'Ungheria_-_Bibbia_angioina_(particolare).jpg](https://commons.wikimedia.org/wiki/File:Giovanna_I_di_Napoli_e_Andrea_d%27Ungheria_-_Bibbia_angioina_%28particolare%29.jpg) | CC0 | Q501504 |
+| 7174394a | [Elizabeth_of_Bosnia_1383.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_of_Bosnia_1383.jpg) | Public domain | Q231166 |
+| 7210ef6c | [Sratsimir_of_Bulgaria.jpg](https://commons.wikimedia.org/wiki/File:Sratsimir_of_Bulgaria.jpg) | CC BY-SA 4.0 | Q556835 |
+| 73d1ae8d | [Anton_Einsle_-_Maria_Anna_Carolina_Pia,_Prinzessin_von_Savoyen.jpg](https://commons.wikimedia.org/wiki/File:Anton_Einsle_-_Maria_Anna_Carolina_Pia%2C_Prinzessin_von_Savoyen.jpg) | Public domain | Q170182 |
+| 74020134 | [Christoph_Bernhard_Francke_-_Herzog_Anton_Ulrich_von_Braunschweig_(1633-1714).jpg](https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Herzog_Anton_Ulrich_von_Braunschweig_%281633-1714%29.jpg) | Public domain | Q61213 |
+| 741386c7 | [Emperor_reizei.jpg](https://commons.wikimedia.org/wiki/File:Emperor_reizei.jpg) | Public domain | Q374125 |
+| 74e6ef51 | [MariaofBrabant.jpg](https://commons.wikimedia.org/wiki/File:MariaofBrabant.jpg) | Public domain | Q230906 |
+| 75b05532 | [III.László.jpg](https://commons.wikimedia.org/wiki/File:III.L%C3%A1szl%C3%B3.jpg) | Public domain | Q86932 |
+| 76007a97 | [Stefan_Lazarevic.jpg](https://commons.wikimedia.org/wiki/File:Stefan_Lazarevic.jpg) | Public domain | Q336531 |
+| 766dcced | [Empress_Jito_by_Katsukawa_Shunsho.png](https://commons.wikimedia.org/wiki/File:Empress_Jito_by_Katsukawa_Shunsho.png) | Public domain | Q232026 |
+| 785a34f9 | [Jeremi_Wiśniowiecki.jpg](https://commons.wikimedia.org/wiki/File:Jeremi_Wi%C5%9Bniowiecki.jpg) | Public domain | Q963002 |
+| 787f4c3c | [Ptolemy_II_MAN_Napoli_Inv5600.jpg](https://commons.wikimedia.org/wiki/File:Ptolemy_II_MAN_Napoli_Inv5600.jpg) | CC BY 2.5 | Q39576 |
+| 78cd4f03 | [Pierre_Goudreaux_-_Elisabeth_Auguste_Sofie_of_Neuburg.png](https://commons.wikimedia.org/wiki/File:Pierre_Goudreaux_-_Elisabeth_Auguste_Sofie_of_Neuburg.png) | Public domain | Q65713 |
+| 79fd79b5 | [Andrea_Mantegna_056_detail.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_056_detail.jpg) | Public domain | Q64222 |
+| 7cf5a589 | [Tang_Daizong.jpg](https://commons.wikimedia.org/wiki/File:Tang_Daizong.jpg) | Public domain | Q9753 |
+| 7e28df95 | [AlzbetaKumanska_kralovna.jpg](https://commons.wikimedia.org/wiki/File:AlzbetaKumanska_kralovna.jpg) | Public domain | Q265467 |
+| 7e93e8ac | [Empress_Genshō_Tsubosaka-dera.jpg](https://commons.wikimedia.org/wiki/File:Empress_Gensh%C5%8D_Tsubosaka-dera.jpg) | Public domain | Q235343 |
+| 7f1aa5df | [Elvira_Alfonsez.jpg](https://commons.wikimedia.org/wiki/File:Elvira_Alfonsez.jpg) | CC BY-SA 4.0 | Q272111 |
+| 802b54af | [Shah_Abbas_II.jpg](https://commons.wikimedia.org/wiki/File:Shah_Abbas_II.jpg) | CC BY 2.0 | Q287081 |
+| 812d20d7 | [Shah-Zaman-Khan.jpg](https://commons.wikimedia.org/wiki/File:Shah-Zaman-Khan.jpg) | Public domain | Q145401 |
+| 8172df7c | [Erik_Menved_(Sankt_Bendts_Kirke).jpg](https://commons.wikimedia.org/wiki/File:Erik_Menved_%28Sankt_Bendts_Kirke%29.jpg) | CC BY 3.0 | Q359601 |
+| 82129dfa | [Sultan_Ahmad_Tajuddin_Akhazul_Khairi_Waddien.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Ahmad_Tajuddin_Akhazul_Khairi_Waddien.jpg) | Public domain | Q40111 |
+| 838e7650 | [Abderrahman_Ben_Hicham.jpg](https://commons.wikimedia.org/wiki/File:Abderrahman_Ben_Hicham.jpg) | Public domain | Q508848 |
+| 84c84410 | [Bildnis_des_Pfalzgrafen_Wolfgang_von_Zweibrücken-Neuburg.jpg](https://commons.wikimedia.org/wiki/File:Bildnis_des_Pfalzgrafen_Wolfgang_von_Zweibr%C3%BCcken-Neuburg.jpg) | Public domain | Q63775 |
+| 84f2ab55 | [Portrait_of_Pierfrancesco_de'_Medici_il_Vecchio_(by_Cristofano_dell'Altissimo).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Pierfrancesco_de%27_Medici_il_Vecchio_%28by_Cristofano_dell%27Altissimo%29.jpg) | Public domain | Q256359 |
+| 85d72a3e | [Unknown_Artist_-_Iouri_II_de_Vladimir.jpg](https://commons.wikimedia.org/wiki/File:Unknown_Artist_-_Iouri_II_de_Vladimir.jpg) | CC BY-SA 4.0 | Q547869 |
+| 86c8074e | [Alexander_Severus_Musei_Capitolini_MC471.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Severus_Musei_Capitolini_MC471.jpg) | Public domain | Q1769 |
+| 8756d660 | [OLdřich.jpg](https://commons.wikimedia.org/wiki/File:OLd%C5%99ich.jpg) | Public domain | Q454577 |
+| 8802af10 | [Emperor_Kammu_large.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Kammu_large.jpg) | Public domain | Q314846 |
+| 88ce1e7e | [Habibullah.jpg](https://commons.wikimedia.org/wiki/File:Habibullah.jpg) | Public domain | Q334869 |
+| 8d001eb5 | [Prinsessan_Eugénie_daguerrotypi_restaurerad.JPG](https://commons.wikimedia.org/wiki/File:Prinsessan_Eug%C3%A9nie_daguerrotypi_restaurerad.JPG) | Public domain | Q526915 |
+| 8ea66eb9 | [Emperor_Go-Nara.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Go-Nara.jpg) | Public domain | Q349467 |
+| 8eb035db | [Statue_of_Oda_Nobuhide_at_Banshō-ji.jpg](https://commons.wikimedia.org/wiki/File:Statue_of_Oda_Nobuhide_at_Bansh%C5%8D-ji.jpg) | Public domain | Q1153962 |
+| 930bcb4f | [Danilo,_Crown_Prince_of_Montenegro_(1911).jpg](https://commons.wikimedia.org/wiki/File:Danilo%2C_Crown_Prince_of_Montenegro_%281911%29.jpg) | Public domain | Q721995 |
+| 93cd2aac | [Maria_Teresa_of_Savoy_by_Bernero.jpeg](https://commons.wikimedia.org/wiki/File:Maria_Teresa_of_Savoy_by_Bernero.jpeg) | Public domain | Q242865 |
+| 95214df0 | [Hans_Holbein_the_Younger_-_Portrait_of_a_Lady,_perhaps_Katherine_Howard_(Royal_Collection).JPG](https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_Portrait_of_a_Lady%2C_perhaps_Katherine_Howard_%28Royal_Collection%29.JPG) | Public domain | Q188926 |
+| 958f4f9f | [Visconti,_Luchino_(12.._1349).jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Luchino_%2812.._1349%29.jpg) | Public domain | Q195825 |
+| 9596fd33 | [Gold_dinar_of_al-Zahir_li-I'zaz_Din_Allah,_AH_416.jpg](https://commons.wikimedia.org/wiki/File:Gold_dinar_of_al-Zahir_li-I%27zaz_Din_Allah%2C_AH_416.jpg) | CC BY-SA 2.5 | Q1740272 |
+| 95bd52f4 | [Sui_Yangdi_Tang.jpg](https://commons.wikimedia.org/wiki/File:Sui_Yangdi_Tang.jpg) | Public domain | Q7419 |
+| 962d50b2 | [Princess_Wilhelmina_Ernestine_of_Denmark.jpg](https://commons.wikimedia.org/wiki/File:Princess_Wilhelmina_Ernestine_of_Denmark.jpg) | Public domain | Q241196 |
+| 976e2f0b | [Louise_Juliana_van_oranje.jpg](https://commons.wikimedia.org/wiki/File:Louise_Juliana_van_oranje.jpg) | Public domain | Q265243 |
+| 991cc390 | [Head_of_a_Ptolemy_-_Getty_Museum_(83.AA.330).jpg](https://commons.wikimedia.org/wiki/File:Head_of_a_Ptolemy_-_Getty_Museum_%2883.AA.330%29.jpg) | CC0 | Q3340 |
+| 9a6f97a1 | [Stefano_Visconti.jpg](https://commons.wikimedia.org/wiki/File:Stefano_Visconti.jpg) | Public domain | Q1120971 |
+| 9b62b7f6 | [Lancelet_Volders_-_Portrait_of_Maria_Louise,_princess_of_Hessen-Kassel.JPG](https://commons.wikimedia.org/wiki/File:Lancelet_Volders_-_Portrait_of_Maria_Louise%2C_princess_of_Hessen-Kassel.JPG) | Public domain | Q62593 |
+| 9df5a377 | [Wilhelm-Georg-Friedrich-Oranien.jpg](https://commons.wikimedia.org/wiki/File:Wilhelm-Georg-Friedrich-Oranien.jpg) | Public domain | Q316076 |
+| 9e1203a6 | [Princess_Ragnhild.jpg](https://commons.wikimedia.org/wiki/File:Princess_Ragnhild.jpg) | CC BY-SA 4.0 | Q235236 |
+| 9ff1e551 | [Adolf_I._von_Schleswig-Holstein-Gottorf.jpg](https://commons.wikimedia.org/wiki/File:Adolf_I._von_Schleswig-Holstein-Gottorf.jpg) | Public domain | Q60211 |
+| a127df16 | [Regina_Margareta_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Regina_Margareta_%28cropped%29.jpg) | CC BY-SA 4.0 | Q663875 |
+| a1c2fc8c | [Reiterbildnis_des_Fürsten_Emanuel_von_Liechtenstein_(1700–1771).jpg](https://commons.wikimedia.org/wiki/File:Reiterbildnis_des_F%C3%BCrsten_Emanuel_von_Liechtenstein_%281700%E2%80%931771%29.jpg) | Public domain | Q3052915 |
+| a2a3a712 | [George_Plantagenet,_Duke_of_Clarence.jpg](https://commons.wikimedia.org/wiki/File:George_Plantagenet%2C_Duke_of_Clarence.jpg) | Public domain | Q356173 |
+| a3b37039 | [Retrato_D._Joao_(Henri-François_Riesener).jpg](https://commons.wikimedia.org/wiki/File:Retrato_D._Joao_%28Henri-Fran%C3%A7ois_Riesener%29.jpg) | Public domain | Q676301 |
+| a4786cce | [Ritratto_di_Umberto_III_il_beato_-_Google_Art_Project.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_Umberto_III_il_beato_-_Google_Art_Project.jpg) | Public domain | Q664561 |
+| a5f32fe9 | [Aleksandra_Karadjordjevic.jpg](https://commons.wikimedia.org/wiki/File:Aleksandra_Karadjordjevic.jpg) | CC BY-SA 3.0 | Q167423 |
+| a6d496bd | [1845_Wilhelm.JPG](https://commons.wikimedia.org/wiki/File:1845_Wilhelm.JPG) | Public domain | Q66130 |
+| a7048bf4 | [Giacomo_II_di_Cipro_(1439-1473).png](https://commons.wikimedia.org/wiki/File:Giacomo_II_di_Cipro_%281439-1473%29.png) | Public domain | Q878977 |
+| a7285580 | [Henry_IV_of_Silesia_(89921214).jpg](https://commons.wikimedia.org/wiki/File:Henry_IV_of_Silesia_%2889921214%29.jpg) | Public domain | Q53447 |
+| a9281f7a | [Le_sultan_marocain_Chérif_ben_Ali.png](https://commons.wikimedia.org/wiki/File:Le_sultan_marocain_Ch%C3%A9rif_ben_Ali.png) | CC BY-SA 4.0 | Q3050987 |
+| ab2a9cb8 | [Gerrit_van_Honthorst_(c.1590-1592-1656)_-_Princess_Mary_Henrietta_(1631–1660),_Princess_Royal,_Princess_of_Orange_-_493052_-_National_Trust.jpg](https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_%28c.1590-1592-1656%29_-_Princess_Mary_Henrietta_%281631%E2%80%931660%29%2C_Princess_Royal%2C_Princess_of_Orange_-_493052_-_National_Trust.jpg) | Public domain | Q236930 |
+| ab4675ee | [Portret_van_Willem_I,_graaf_van_Nassau-Dillenburg.jpg](https://commons.wikimedia.org/wiki/File:Portret_van_Willem_I%2C_graaf_van_Nassau-Dillenburg.jpg) | CC0 | Q688471 |
+| abdd7027 | [Gertrude_of_Austria,_duchess_of_Bohemia.jpg](https://commons.wikimedia.org/wiki/File:Gertrude_of_Austria%2C_duchess_of_Bohemia.jpg) | Public domain | Q2243803 |
+| abe219c2 | [Amir-Muhammad-Afzal-Khan.jpg](https://commons.wikimedia.org/wiki/File:Amir-Muhammad-Afzal-Khan.jpg) | Public domain | Q268600 |
+| ac169a15 | [Rainha_D._Urraca_-_Rei_D._Afonso_II_2.jpg](https://commons.wikimedia.org/wiki/File:Rainha_D._Urraca_-_Rei_D._Afonso_II_2.jpg) | Public domain | Q236990 |
+| ac472375 | [Carl_II_of_Sweden,_Carl_I_of_Norway.jpg](https://commons.wikimedia.org/wiki/File:Carl_II_of_Sweden%2C_Carl_I_of_Norway.jpg) | Public domain | Q310433 |
+| aca08788 | [Portrait_de_Louis,_duc_d'Orléans_(Bgw19_0712).jpg](https://commons.wikimedia.org/wiki/File:Portrait_de_Louis%2C_duc_d%27Orl%C3%A9ans_%28Bgw19_0712%29.jpg) | Public domain | Q363992 |
+| acabe6e7 | [Septimius_Severus_Glyptothek_Munich_357.jpg](https://commons.wikimedia.org/wiki/File:Septimius_Severus_Glyptothek_Munich_357.jpg) | Public domain | Q1442 |
+| ace83db1 | [Képes_krónika_-_138.oldal_-_Károly_Róbert_király.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A9pes_kr%C3%B3nika_-_138.oldal_-_K%C3%A1roly_R%C3%B3bert_kir%C3%A1ly.jpg) | Public domain | Q213061 |
+| addc4169 | [GoldBezantHughIOfCyprus1205-1218.jpg](https://commons.wikimedia.org/wiki/File:GoldBezantHughIOfCyprus1205-1218.jpg) | CC BY-SA 4.0 | Q552405 |
+| ade2efd9 | [King_Rama_II_of_Siam_(Naphalai)_Portrait.jpg](https://commons.wikimedia.org/wiki/File:King_Rama_II_of_Siam_%28Naphalai%29_Portrait.jpg) | Public domain | Q319675 |
+| ae053ea5 | [Emperor_Daigo.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Daigo.jpg) | Public domain | Q329753 |
+| ae269912 | [Képes_krónika_-_127.oldal_-_V._István_koronázása.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A9pes_kr%C3%B3nika_-_127.oldal_-_V._Istv%C3%A1n_koron%C3%A1z%C3%A1sa.jpg) | Public domain | Q237076 |
+| ae55af42 | [King_Lulach_of_Scotland.png](https://commons.wikimedia.org/wiki/File:King_Lulach_of_Scotland.png) | CC0 | Q117633 |
+| b06b959c | [HusseinJordanien.jpg](https://commons.wikimedia.org/wiki/File:HusseinJordanien.jpg) | Public domain | Q146906 |
+| b125b30e | [Elżbieta_Łokietkówna_z_dziećmi.JPG](https://commons.wikimedia.org/wiki/File:El%C5%BCbieta_%C5%81okietk%C3%B3wna_z_dzie%C4%87mi.JPG) | Public domain | Q242825 |
+| b1a85658 | [Juliane_v_Braunschweig-Wolfenbüttel_Residenzmuseum_Celle.JPG](https://commons.wikimedia.org/wiki/File:Juliane_v_Braunschweig-Wolfenb%C3%BCttel_Residenzmuseum_Celle.JPG) | Public domain | Q57637 |
+| b20237a8 | [First_Umayyad_gold_dinar,_Caliph_Abd_al-Malik,_695_CE.jpg](https://commons.wikimedia.org/wiki/File:First_Umayyad_gold_dinar%2C_Caliph_Abd_al-Malik%2C_695_CE.jpg) | Public domain | Q36788 |
+| b270132d | [Stauffer_-_Adelheid_von_Anhalt.jpg](https://commons.wikimedia.org/wiki/File:Stauffer_-_Adelheid_von_Anhalt.jpg) | Public domain | Q266195 |
+| b2c6ad62 | [Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg](https://commons.wikimedia.org/wiki/File:Karl_Friedrich_of_Saxe-Weimar-Eisenach.jpg) | Public domain | Q60631 |
+| b38eba3b | [Rares.jpg](https://commons.wikimedia.org/wiki/File:Rares.jpg) | CC BY-SA 3.0 | Q249558 |
+| b3b7f90c | [Piece_Agrippa_I.jpg](https://commons.wikimedia.org/wiki/File:Piece_Agrippa_I.jpg) | CC BY-SA 3.0 | Q298636 |
+| b594e2c4 | [Trémissis_de_Sigebert_II_frappé_à_Viviers_(Ardèche).png](https://commons.wikimedia.org/wiki/File:Tr%C3%A9missis_de_Sigebert_II_frapp%C3%A9_%C3%A0_Viviers_%28Ard%C3%A8che%29.png) | Public domain | Q316888 |
+| b59daa60 | [Vytautas_dydysis.jpg](https://commons.wikimedia.org/wiki/File:Vytautas_dydysis.jpg) | Public domain | Q218186 |
+| b5d7c420 | [Princess_Maria_Clotilde_of_Savoy.jpg](https://commons.wikimedia.org/wiki/File:Princess_Maria_Clotilde_of_Savoy.jpg) | Public domain | Q923098 |
+| b644d79b | [Stanisław_II_August_Poniatowski_in_coronation_clothes.PNG](https://commons.wikimedia.org/wiki/File:Stanis%C5%82aw_II_August_Poniatowski_in_coronation_clothes.PNG) | Public domain | Q54019 |
+| b6706767 | [F._Martorelli_-_Ritratto_di_Ferdinando_II.jpg](https://commons.wikimedia.org/wiki/File:F._Martorelli_-_Ritratto_di_Ferdinando_II.jpg) | Public domain | Q332717 |
+| b681cbc3 | [Visconti,_Azzone.jpg](https://commons.wikimedia.org/wiki/File:Visconti%2C_Azzone.jpg) | Public domain | Q511928 |
+| b68e21d4 | [Pulzone,_Scipione_-_Cristina_di_Lorena,_granduchessa_di_Toscana_-_1590.jpg](https://commons.wikimedia.org/wiki/File:Pulzone%2C_Scipione_-_Cristina_di_Lorena%2C_granduchessa_di_Toscana_-_1590.jpg) | Public domain | Q257579 |
+| b68fcf36 | [Marketa_pecet.jpg](https://commons.wikimedia.org/wiki/File:Marketa_pecet.jpg) | Public domain | Q70590 |
+| b87cf92a | [Margareta_Leijonhufvud.jpg](https://commons.wikimedia.org/wiki/File:Margareta_Leijonhufvud.jpg) | Public domain | Q239443 |
+| b915a25d | [Portrait_of_Duke_Vincenzo_I_Gonzaga_with_the_Collar_of_the_Order_of_the_Redeemer.png](https://commons.wikimedia.org/wiki/File:Portrait_of_Duke_Vincenzo_I_Gonzaga_with_the_Collar_of_the_Order_of_the_Redeemer.png) | Public domain | Q452580 |
+| b92a749b | [Boleslaw_IV_Kedzierzawy_(76848902)_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_IV_Kedzierzawy_%2876848902%29_%28cropped%29.jpg) | Public domain | Q53442 |
+| b9c17442 | [Fürstin_Franziska_von_Liechtenstein_(1813–1881).jpg](https://commons.wikimedia.org/wiki/File:F%C3%BCrstin_Franziska_von_Liechtenstein_%281813%E2%80%931881%29.jpg) | Public domain | Q433689 |
+| b9cb5eac | [Jan_Zygmunt_Zapolya.jpg](https://commons.wikimedia.org/wiki/File:Jan_Zygmunt_Zapolya.jpg) | Public domain | Q313396 |
+| bb9cb492 | [Jana2Navarra_hlava.jpg](https://commons.wikimedia.org/wiki/File:Jana2Navarra_hlava.jpg) | Public domain | Q230031 |
+| bbc0fa82 | [Francesco_II_Gonzaga.jpg](https://commons.wikimedia.org/wiki/File:Francesco_II_Gonzaga.jpg) | Public domain | Q715191 |
+| bbd673a6 | [Hossein_Qoli_Khan_Qajar_Portrait.jpg](https://commons.wikimedia.org/wiki/File:Hossein_Qoli_Khan_Qajar_Portrait.jpg) | Public domain | Q3141002 |
+| bc331b50 | [RobertNeapol_Martini,_Simone.jpg](https://commons.wikimedia.org/wiki/File:RobertNeapol_Martini%2C_Simone.jpg) | Public domain | Q290720 |
+| bc586678 | [Margaret_of_Connaught.png](https://commons.wikimedia.org/wiki/File:Margaret_of_Connaught.png) | Public domain | Q158173 |
+| bde4904c | [Jadwiga_by_Bacciarelli.jpg](https://commons.wikimedia.org/wiki/File:Jadwiga_by_Bacciarelli.jpg) | Public domain | Q53449 |
+| bed3a4e0 | [Simeon_Dumny.jpg](https://commons.wikimedia.org/wiki/File:Simeon_Dumny.jpg) | Public domain | Q297102 |
+| bf539724 | [Harun_Al-Rashid_and_the_World_of_the_Thousand_and_One_Nights.jpg](https://commons.wikimedia.org/wiki/File:Harun_Al-Rashid_and_the_World_of_the_Thousand_and_One_Nights.jpg) | Public domain | Q131002 |
+| c0fe8e66 | [Prince_Henry_of_Holland.jpg](https://commons.wikimedia.org/wiki/File:Prince_Henry_of_Holland.jpg) | Public domain | Q503991 |
+| c2eba8a9 | [NHMB-Anthrolopogical-reconstruction-of-the-head-of-Tsar-Kaloyan-by-Prof.Yordan-Yordanov.jpg](https://commons.wikimedia.org/wiki/File:NHMB-Anthrolopogical-reconstruction-of-the-head-of-Tsar-Kaloyan-by-Prof.Yordan-Yordanov.jpg) | CC BY-SA 3.0 | Q294439 |
+| c45cf3d7 | [A_portrait_of_Cheoljong.jpg](https://commons.wikimedia.org/wiki/File:A_portrait_of_Cheoljong.jpg) | Public domain | Q482850 |
+| c4651f24 | [Henry_II_of_Bavaria_and_his_wife.jpg](https://commons.wikimedia.org/wiki/File:Henry_II_of_Bavaria_and_his_wife.jpg) | Public domain | Q254389 |
+| c4958146 | [Sophia_of_Minsk,_portrait_bust_(1855).jpg](https://commons.wikimedia.org/wiki/File:Sophia_of_Minsk%2C_portrait_bust_%281855%29.jpg) | Public domain | Q2026887 |
+| c4bf45b3 | [Theresa_of_Portugal_(1080-1130)_mini.jpg](https://commons.wikimedia.org/wiki/File:Theresa_of_Portugal_%281080-1130%29_mini.jpg) | Public domain | Q237987 |
+| c4cdb47d | [Yolande_of_Aragon.jpg](https://commons.wikimedia.org/wiki/File:Yolande_of_Aragon.jpg) | CC BY-SA 3.0 | Q235174 |
+| c50e171f | [Balami_-_Tarikhnama_-_Abu'l-'Abbas_al-Saffah_is_proclaimed_the_first_'Abbasid_Caliph_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Balami_-_Tarikhnama_-_Abu%27l-%27Abbas_al-Saffah_is_proclaimed_the_first_%27Abbasid_Caliph_%28cropped%29.jpg) | Public domain | Q252087 |
+| c5f0446b | [Waldemar_of_Sweden_(1240s)_bust_2009_Skara_(2).jpg](https://commons.wikimedia.org/wiki/File:Waldemar_of_Sweden_%281240s%29_bust_2009_Skara_%282%29.jpg) | Public domain | Q357200 |
+| c6ed5e6a | [Rainier_III_(JFKWHP-KN-C17888,_cropped).jpg](https://commons.wikimedia.org/wiki/File:Rainier_III_%28JFKWHP-KN-C17888%2C_cropped%29.jpg) | Public domain | Q185025 |
+| c7175bc4 | [Ferdinand-Saxe-Coburg-Kohary.jpg](https://commons.wikimedia.org/wiki/File:Ferdinand-Saxe-Coburg-Kohary.jpg) | Public domain | Q63000 |
+| c71cce09 | [KonstancieAragonska_Uhry.jpg](https://commons.wikimedia.org/wiki/File:KonstancieAragonska_Uhry.jpg) | Public domain | Q234253 |
+| c7351f07 | [Maria_Voichita_Wallachia.jpg](https://commons.wikimedia.org/wiki/File:Maria_Voichita_Wallachia.jpg) | Public domain | Q4281659 |
+| c75e9e3b | [Boleslaw_Pobożny.jpeg](https://commons.wikimedia.org/wiki/File:Boleslaw_Pobo%C5%BCny.jpeg) | Public domain | Q2452949 |
+| c8128982 | [1910_Princess_Dagmar_of_Denmark_(1890-1961).jpg](https://commons.wikimedia.org/wiki/File:1910_Princess_Dagmar_of_Denmark_%281890-1961%29.jpg) | Public domain | Q972656 |
+| c82f84ad | [Prince_Jean_of_Luxembourg_(1971).jpg](https://commons.wikimedia.org/wiki/File:Prince_Jean_of_Luxembourg_%281971%29.jpg) | CC0 | Q2188802 |
+| c953e913 | [Yazdgardiii.jpg](https://commons.wikimedia.org/wiki/File:Yazdgardiii.jpg) | CC BY-SA 3.0 | Q208463 |
+| ca1dfd26 | [Peter_Nicolai_Arbo-Håkon_den_gode_og_bøndene_ved_blotet_på_Mære.jpg](https://commons.wikimedia.org/wiki/File:Peter_Nicolai_Arbo-H%C3%A5kon_den_gode_og_b%C3%B8ndene_ved_blotet_p%C3%A5_M%C3%A6re.jpg) | Public domain | Q314477 |
+| ca1e4e2b | [Tiziano_-_Federico_II_Gonzaga_(1529).jpg](https://commons.wikimedia.org/wiki/File:Tiziano_-_Federico_II_Gonzaga_%281529%29.jpg) | Public domain | Q932200 |
+| cad96bb4 | [Sultan_Hassanal_Bolkiah_-_53857993945.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Hassanal_Bolkiah_-_53857993945.jpg) | CC BY-SA 2.0 | Q57327 |
+| cafb51c8 | [Eliška_Pomořanská.jpg](https://commons.wikimedia.org/wiki/File:Eli%C5%A1ka_Pomo%C5%99ansk%C3%A1.jpg) | Public domain | Q266519 |
+| cb3e65af | [Konrad_I_mazowiecki_(275073).jpg](https://commons.wikimedia.org/wiki/File:Konrad_I_mazowiecki_%28275073%29.jpg) | Public domain | Q53460 |
+| cb46b5d5 | [Charlene,_Princess_of_Monaco-6.jpg](https://commons.wikimedia.org/wiki/File:Charlene%2C_Princess_of_Monaco-6.jpg) | CC BY-SA 3.0 | Q208466 |
+| cb8a3583 | [Brzetysław_II.jpg](https://commons.wikimedia.org/wiki/File:Brzetys%C5%82aw_II.jpg) | Public domain | Q251752 |
+| cc28cf9b | [Emperor_Reigen.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Reigen.jpg) | Public domain | Q313808 |
+| cc31b7ba | [Eryk_I_Pomorski_Darłowo.jpg](https://commons.wikimedia.org/wiki/File:Eryk_I_Pomorski_Dar%C5%82owo.jpg) | CC BY 2.5 pl | Q161958 |
+| cd42b052 | [Official_Portrait_of_Sultan_Hamengkubowono_IV.jpg](https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Sultan_Hamengkubowono_IV.jpg) | Public domain | Q2012278 |
+| cd933915 | [Bassin_au_nom_d'Hugues_de_Lusignan,_roi_de_Chypre_et_aux_armes_des_Ibelin_et_de_Jérusalem_-_Musée_du_Louvre_Arts_de_l'Islam_MAO_101.jpg](https://commons.wikimedia.org/wiki/File:Bassin_au_nom_d%27Hugues_de_Lusignan%2C_roi_de_Chypre_et_aux_armes_des_Ibelin_et_de_J%C3%A9rusalem_-_Mus%C3%A9e_du_Louvre_Arts_de_l%27Islam_MAO_101.jpg) | CC0 | Q712809 |
+| ce881189 | [Agnes_of_Austria,queen_of_Hungary.jpg](https://commons.wikimedia.org/wiki/File:Agnes_of_Austria%2Cqueen_of_Hungary.jpg) | Public domain | Q272413 |
+| cfaef95f | [Bohemond_I_of_Antioch_(by_Blondel).jpg](https://commons.wikimedia.org/wiki/File:Bohemond_I_of_Antioch_%28by_Blondel%29.jpg) | Public domain | Q220806 |
+| d00c84b0 | [Herzogin_Helena_Gemahlin_Leopolds_V..PNG](https://commons.wikimedia.org/wiki/File:Herzogin_Helena_Gemahlin_Leopolds_V..PNG) | Public domain | Q5068474 |
+| d3782636 | [Grand_Duchess_Anastasia_Nikolaevna_of_Russia_(born_Princess_Stana_Petrović-Njegoš).jpg](https://commons.wikimedia.org/wiki/File:Grand_Duchess_Anastasia_Nikolaevna_of_Russia_%28born_Princess_Stana_Petrovi%C4%87-Njego%C5%A1%29.jpg) | Public domain | Q235583 |
+| d4baa6f1 | [8-_Rainha_D._Inês_-_A_Morta.jpg](https://commons.wikimedia.org/wiki/File:8-_Rainha_D._In%C3%AAs_-_A_Morta.jpg) | Public domain | Q234022 |
+| d50d4549 | [Skirgajła._Скіргайла_(A._Guagnini,_1578).jpg](https://commons.wikimedia.org/wiki/File:Skirgaj%C5%82a._%D0%A1%D0%BA%D1%96%D1%80%D0%B3%D0%B0%D0%B9%D0%BB%D0%B0_%28A._Guagnini%2C_1578%29.jpg) | Public domain | Q992978 |
+| d54c92e1 | [Toespraak_van_internationaal_jurist_dr_Prins_Wolf_Heinrich_van_Hannover_(Duitse,_Bestanddeelnr_909-8084.jpg](https://commons.wikimedia.org/wiki/File:Toespraak_van_internationaal_jurist_dr_Prins_Wolf_Heinrich_van_Hannover_%28Duitse%2C_Bestanddeelnr_909-8084.jpg) | CC0 | Q6529315 |
+| d6793496 | [Inconnu_d'après_J.-M._Nattier,_Portrait_de_Pierre_Ier_(musée_de_l’Ermitage).jpg](https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier%2C_Portrait_de_Pierre_Ier_%28mus%C3%A9e_de_l%E2%80%99Ermitage%29.jpg) | Public domain | Q8479 |
+| d6eb4cf6 | [Ferdinando_I_Napoli.JPG](https://commons.wikimedia.org/wiki/File:Ferdinando_I_Napoli.JPG) | CC BY-SA 3.0 | Q437838 |
+| d6ed24e3 | [Henryk_Pobozny.jpg](https://commons.wikimedia.org/wiki/File:Henryk_Pobozny.jpg) | Public domain | Q53446 |
+| d74bc2e8 | [Ota3_Thurocsi.jpg](https://commons.wikimedia.org/wiki/File:Ota3_Thurocsi.jpg) | Public domain | Q57323 |
+| d9dc312e | [Magnussonnenes_saga_4_-_G._Munthe.jpg](https://commons.wikimedia.org/wiki/File:Magnussonnenes_saga_4_-_G._Munthe.jpg) | Public domain | Q313005 |
+| da0571a0 | [Andrea_Mantegna_057.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_057.jpg) | Public domain | Q969770 |
+| dc650c90 | [Vjera_Petrović_Njegoš.jpg](https://commons.wikimedia.org/wiki/File:Vjera_Petrovi%C4%87_Njego%C5%A1.jpg) | Public domain | Q16083598 |
+| dcaeed5f | [Emperor_Kōnin.jpg](https://commons.wikimedia.org/wiki/File:Emperor_K%C5%8Dnin.jpg) | CC BY-SA 4.0 | Q958662 |
+| df4c7a36 | [Heungseon_Daewongun_Portrait.jpg](https://commons.wikimedia.org/wiki/File:Heungseon_Daewongun_Portrait.jpg) | Public domain | Q469432 |
+| df6fc598 | [Alexander,_Prince_of_Orange_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Alexander%2C_Prince_of_Orange_%28cropped%29.jpg) | Public domain | Q1938760 |
+| df98882b | [Hunyadi_János_-_Nemzeti_Múzeum.jpg](https://commons.wikimedia.org/wiki/File:Hunyadi_J%C3%A1nos_-_Nemzeti_M%C3%BAzeum.jpg) | Public domain | Q242688 |
+| e0ab3c72 | [Egyptian_-_Intaglio_Portrait_of_Cleopatra_II_-_Walters_421319.jpg](https://commons.wikimedia.org/wiki/File:Egyptian_-_Intaglio_Portrait_of_Cleopatra_II_-_Walters_421319.jpg) | Public domain | Q40247 |
+| e185b883 | [AlzbetaLuc.jpg](https://commons.wikimedia.org/wiki/File:AlzbetaLuc.jpg) | Public domain | Q167401 |
+| e22e32dd | [Princess_Theresa_of_Bavaria.jpg](https://commons.wikimedia.org/wiki/File:Princess_Theresa_of_Bavaria.jpg) | Public domain | Q68918 |
+| e25bcf2d | [Justus_Sustermans_-_Portrait_of_Vincenzo_II_Gonzaga_-_WGA21973.jpg](https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Vincenzo_II_Gonzaga_-_WGA21973.jpg) | Public domain | Q2142124 |
+| e3c62b63 | [Dirham_of_Marwan_II_ibn_Muhammad,_AH_127-132.jpg](https://commons.wikimedia.org/wiki/File:Dirham_of_Marwan_II_ibn_Muhammad%2C_AH_127-132.jpg) | CC BY-SA 2.5 | Q128371 |
+| e45584dc | [Mu'izz_al-Din_Muhammad._AH_599-602_AD_1171-1206.jpg](https://commons.wikimedia.org/wiki/File:Mu%27izz_al-Din_Muhammad._AH_599-602_AD_1171-1206.jpg) | CC BY-SA 3.0 | Q1647182 |
+| e502bf27 | [Vad-0321_052_Konrad_von_Schwaben.jpg](https://commons.wikimedia.org/wiki/File:Vad-0321_052_Konrad_von_Schwaben.jpg) | Public domain | Q664749 |
+| e5f62908 | [Conradmazovia_and_Agafia.jpeg](https://commons.wikimedia.org/wiki/File:Conradmazovia_and_Agafia.jpeg) | Public domain | Q2975930 |
+| e69e4dd3 | [Василий_II_и_Константин_VIII_убеждают_Анну_выйти_за_Владимира.jpg](https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_II_%D0%B8_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_VIII_%D1%83%D0%B1%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%82_%D0%90%D0%BD%D0%BD%D1%83_%D0%B2%D1%8B%D0%B9%D1%82%D0%B8_%D0%B7%D0%B0_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0.jpg) | CC BY-SA 4.0 | Q2042216 |
+| e700712f | [Pir_Muhammad_b._Jahangir,_in_Timur_Feasts_at_the_Occasion_of_the_Marriage_of_His_Grandsons._Habib_al-siyar,_1579-1580_(Arthur_M._Sackler_Gallery,_S86.0047).jpg](https://commons.wikimedia.org/wiki/File:Pir_Muhammad_b._Jahangir%2C_in_Timur_Feasts_at_the_Occasion_of_the_Marriage_of_His_Grandsons._Habib_al-siyar%2C_1579-1580_%28Arthur_M._Sackler_Gallery%2C_S86.0047%29.jpg) | Public domain | Q3389106 |
+| e88ab996 | [Suleiman_I_of_Persia,_by_Ali_Culi_Jabbadar_(1670).jpg](https://commons.wikimedia.org/wiki/File:Suleiman_I_of_Persia%2C_by_Ali_Culi_Jabbadar_%281670%29.jpg) | Public domain | Q210704 |
+| e9bbf6db | [Portrait_of_King_Teimuraz_II_of_Kakheti.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_King_Teimuraz_II_of_Kakheti.jpg) | CC0 | Q1993853 |
+| e9d2bdea | [Gegeen_Khan.png](https://commons.wikimedia.org/wiki/File:Gegeen_Khan.png) | Public domain | Q8549 |
+| eb834158 | [King_David_VII_Ulugh.jpg](https://commons.wikimedia.org/wiki/File:King_David_VII_Ulugh.jpg) | Public domain | Q887093 |
+| ecf2c72b | [Coin_of_Ahmad_Qavurt,_minted_in_Jiroft.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_Ahmad_Qavurt%2C_minted_in_Jiroft.jpg) | CC BY-SA 2.5 | Q870223 |
+| edf4ea64 | [King_Stefan_Uroš_I_with_his_son_Stefan_Dragutin.jpg](https://commons.wikimedia.org/wiki/File:King_Stefan_Uro%C5%A1_I_with_his_son_Stefan_Dragutin.jpg) | Public domain | Q73810 |
+| ee3d8009 | [Prince_Baudouin_(1869-1891)-nb-crop.jpg](https://commons.wikimedia.org/wiki/File:Prince_Baudouin_%281869-1891%29-nb-crop.jpg) | Public domain | Q635716 |
+| ee400799 | [Ritratto_di_gentildonna_(Madeleine_de_la_Tour_d'Auvergne_?)_-_Uffizi.jpg](https://commons.wikimedia.org/wiki/File:Ritratto_di_gentildonna_%28Madeleine_de_la_Tour_d%27Auvergne_%3F%29_-_Uffizi.jpg) | Public domain | Q272509 |
+| ef9c7b74 | [Michael-Asen-Kastoria.jpg](https://commons.wikimedia.org/wiki/File:Michael-Asen-Kastoria.jpg) | Public domain | Q518598 |
+| f14ab534 | [Oeystein.jpg](https://commons.wikimedia.org/wiki/File:Oeystein.jpg) | CC BY 2.5 | Q314595 |
+| f359e4fe | [MatyldaBoulogne.jpg](https://commons.wikimedia.org/wiki/File:MatyldaBoulogne.jpg) | Public domain | Q257001 |
+| f44ba8c4 | [Emperor_Saga_large.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Saga_large.jpg) | Public domain | Q316654 |
+| f5fd1f0c | [Flemish_School_-_Carl_Philip_of_Sweden.jpg](https://commons.wikimedia.org/wiki/File:Flemish_School_-_Carl_Philip_of_Sweden.jpg) | Public domain | Q938013 |
+| f66e6467 | [364_Col·legi_de_Sant_Jaume_i_Sant_Maties_(Tortosa),_Jaume_I_i_Violant_d'Hongria.JPG](https://commons.wikimedia.org/wiki/File:364_Col%C2%B7legi_de_Sant_Jaume_i_Sant_Maties_%28Tortosa%29%2C_Jaume_I_i_Violant_d%27Hongria.JPG) | CC BY-SA 3.0 | Q51779 |
+| f7cf6b93 | [Prins_Eugen,_Svenskt_porträttgalleri.jpg](https://commons.wikimedia.org/wiki/File:Prins_Eugen%2C_Svenskt_portr%C3%A4ttgalleri.jpg) | Public domain | Q327758 |
+| f9265945 | [Magnustorquatus.jpg](https://commons.wikimedia.org/wiki/File:Magnustorquatus.jpg) | Public domain | Q657947 |
+| f9388ba3 | [Duke_Eric_saves_Saint_Bridget's_mother,_Johannes_Rosenrod_1437.jpg](https://commons.wikimedia.org/wiki/File:Duke_Eric_saves_Saint_Bridget%27s_mother%2C_Johannes_Rosenrod_1437.jpg) | Public domain | Q547911 |
+| fa89a476 | [Armorial_de_Gilles_Le_Bouvier_-_BNF_Fr._4985_f_119v_-_Gaston_IV_de_Foix-Bearn.jpg](https://commons.wikimedia.org/wiki/File:Armorial_de_Gilles_Le_Bouvier_-_BNF_Fr._4985_f_119v_-_Gaston_IV_de_Foix-Bearn.jpg) | Public domain | Q372977 |
+| fad1fef7 | [Marceli_Krajewski_-_Anna_Cylejska.jpg](https://commons.wikimedia.org/wiki/File:Marceli_Krajewski_-_Anna_Cylejska.jpg) | Public domain | Q258360 |
+| fccfb9dc | [Emperor_Murakami.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Murakami.jpg) | Public domain | Q374015 |
+| fcd2c9c5 | [Leopold,_Prinz_von_Neapel-Sizilien.jpg](https://commons.wikimedia.org/wiki/File:Leopold%2C_Prinz_von_Neapel-Sizilien.jpg) | Public domain | Q768366 |
+| fcf034b9 | [Grzymislawa1.jpg](https://commons.wikimedia.org/wiki/File:Grzymislawa1.jpg) | Public domain | Q3331104 |

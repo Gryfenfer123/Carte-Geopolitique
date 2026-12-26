@@ -12,4 +12,11 @@ e7413b8d|image trouvée mais écartée (pas un portrait)
 a061896a|image trouvée mais écartée (pas un portrait)
 3039f221|image trouvée mais écartée (pas un portrait)
 38effc62|image trouvée mais écartée (pas un portrait)
-b125b30e|portrait trouvé (Elżbieta_Łokietkówna_z_dziećmi.JPG), à poser dans la prochaine migration
+
+# écartées en v182 : image trouvée mais pas un portrait
+0a9222c3|image trouvée mais écartée (pas un portrait)
+736d7bde|image trouvée mais écartée (pas un portrait)
+ee857847|image trouvée mais écartée (pas un portrait)
+1a1a6633|image trouvée mais écartée (pas un portrait)
+9c7ad2d4|image trouvée mais écartée (pas un portrait)
+98325c62|image trouvée mais écartée (pas un portrait)
