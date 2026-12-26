@@ -1,7 +1,7 @@
 # Vérification globale — France (ouverte le 2026-11-02)
 
 Demande de Martin : appliquer à la France, puis à tout le reste, le **barème de preuve** de `docs/sources/README.md`
-(≥ 3 sources fiables et indépendantes ; faits non contestés ; Wikipédia/Wikidata = pistes ; rien d'approximatif).
+(source de référence faisant autorité (1 suffit) ou ≥ 3 sources fiables et indépendantes ; faits non contestés ; Wikipédia/Wikidata = pistes ; rien d'approximatif).
 
 ## Inventaire de ce que contient la France en base (relevé du 2026-11-02)
 | Contenu | Quantité | Sources actuelles | Conforme au nouveau barème ? |

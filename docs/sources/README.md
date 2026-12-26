@@ -10,12 +10,22 @@ chaque ligne soit utilisable seule, des mois plus tard.
 
 ## Barème de preuve (décidé par Martin le 2026-11-02) — il PRIME sur le reste
 Martin veut des données **sursourcées, surrecoupées, uniquement des faits non contestés, issus de la littérature
-universitaire**. Il est inconcevable de publier quelque chose de faux ou d'approximatif.
+universitaire** (précisé le 2026-12-26 : « très vérifié », tout type de source). Il est inconcevable de publier quelque chose de faux ou d'approximatif.
 
-1. **Pour être écrit (base ou dépôt), un fait doit avoir au moins TROIS sources fiables et indépendantes** (décision de Martin le 2026-12-26 : « ça ne coûte pas grand-chose et ça évite la gaffe ; deux seulement = on cherche la troisième »).**
-   **Précision de Martin (2026-12-26) : le type de source n'a pas d'importance, seule compte la fiabilité** — ce qu'il veut,
-   c'est une information très vérifiée. Sont valables : universitaire, organisme officiel ou institution, presse sérieuse
-   dont l'information est recoupée. Exemples de sources très fiables : livre ou article scientifique (presses universitaires, revue à comité de lecture),
+1. **Hiérarchie des sources (précisée par Martin le 2026-12-26).** Ce qui compte : que l'information soit **très vérifiée**,
+   quel que soit le type de source (universitaire, organisme officiel, institution, presse sérieuse recoupée).
+   - **Niveau A — source de référence qui fait autorité pour cette donnée : UNE source suffit**, relue avec soin.
+     C'est l'organisation elle-même pour sa propre composition (l'OTAN pour la liste de ses membres et partenaires, l'ONU pour
+     le Conseil de sécurité, la Commission européenne pour les candidats à l'UE), la Banque mondiale / ONU / FMI / OCDE pour leurs
+     statistiques, un traité ou une loi pour son contenu.
+   - **Niveau B — source de qualité moyenne** (presse sérieuse, ouvrage généraliste, site d'institut) : **2 sources concordantes**
+     minimum.
+   - **Niveau C — source ordinaire ou isolée** (article « lambda », blog, site non spécialisé) : **au moins 3 sources fiables et
+     indépendantes**, bien vérifiées et revérifiées.
+   - **Le seuil de 3 ne bloque jamais** une donnée qui n'a tout simplement pas 3 sources : si les 2 sources solides concordent
+     ou si la source de référence est claire, on écrit en le notant dans le registre (« 1 source de référence » / « 2 sources »).
+   - Dans tous les cas : sources indépendantes (deux copies de la même source comptent pour une), Wikipédia/Wikidata jamais seuls.
+   Exemples de sources très fiables : livre ou article scientifique (presses universitaires, revue à comité de lecture),
    ouvrage de référence savant (ex. *Oxford Dictionary of National Biography*, *Dictionnaire de biographie française*,
    *Neue Deutsche Biographie*, *Encyclopaedia of Islam*), bibliothèque ou archive nationale (BnF/Gallica, data.bnf.fr,
    Deutsche Nationalbibliothek…), organisme officiel pour les données statistiques. Plus il y a de sources concordantes, mieux c'est (et l'idéal reste d'en avoir une savante quand elle existe) ;

@@ -112,7 +112,7 @@ Tout est dans `docs/BASE_DE_DONNEES.md` ; l'essentiel :
   `docs/sources/<chantier>.md` (voir `docs/sources/README.md`), dans le même commit que le travail.
   Rien n'est pris s'il n'est pas sourcé. Ces fichiers serviront à écrire le grand document de sources.
 
-- **Barème de preuve (Martin, 2026-11-02)** : faits non contestés uniquement, ≥ 3 sources fiables et indépendantes (universitaire, officielle, institutionnelle ou presse sérieuse recoupée : le type n'importe pas, la fiabilité oui ; précisé par Martin le 2026-12-26),
+- **Barème de preuve (Martin, 2026-11-02)** : faits non contestés uniquement, hiérarchie des sources (précisée par Martin le 2026-12-26) : 1 source de référence qui fait autorité suffit (l'organisation pour sa propre composition, Banque mondiale/ONU/FMI pour leurs chiffres, traité ou loi) ; sinon ≥ 3 sources fiables et indépendantes, sans blocage si la donnée n'en a que 2 solides (noté). Types valables (universitaire, officielle, institutionnelle ou presse sérieuse recoupée : le type n'importe pas, la fiabilité oui ; précisé par Martin le 2026-12-26),
   Wikipédia/Wikidata = pistes seulement, désaccord entre spécialistes = convention enseignée retenue (et notée), ou, si énorme désaccord sans convention, rien d'écrit + question à Martin ; jamais d'approximation.
   Détail dans `docs/sources/README.md`. Il s'applique aussi à ce qui existe déjà : voir `docs/audits/VERIF_FRANCE.md`.
 - Une donnée affichée vient d'une **source fiable identifiable** ; on la note (nom, année,
