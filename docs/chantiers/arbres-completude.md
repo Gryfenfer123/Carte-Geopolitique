@@ -3,6 +3,12 @@
 Demande de Martin (26/12/2026) : des arbres **complets** pour toutes les dynasties — mères et épouses, filles et sœurs mariées à une autre dynastie, avec les liens entre arbres.
 Règles : celles du § 5.3 du contexte (descendants ayant un rôle historique, toujours avec leur mère/épouse), preuve selon `CLAUDE.md` règle 8 ; source de référence par arbre notée dans `docs/sources/arbres-completude.md`.
 
+## Critère décisif (précisé par Martin, 26/12/2026)
+Le but est de **relier tous les arbres entre eux par des ponts**, pas d'ajouter toute la famille.
+- On ajoute une personne seulement si elle est **importante** (a régné, ou est mère/épouse d'un souverain) **ou** si elle **relie deux personnes importantes** (ex. une fille mariée à un membre d'une autre dynastie qui a régné, dans le même pays ou ailleurs : elle apparaît alors dans les deux arbres, avec le lien).
+- Une sœur ou une fille mariée à quelqu'un qui n'a pas régné et n'apparaîtra dans aucun arbre : **on ne l'ajoute pas**.
+- Priorité de travail : repérer les ponts manquants (une personne déjà présente dans un arbre dont le conjoint, le père, la mère ou un enfant est dans un autre arbre sans lien) avant de compléter les familles.
+
 ## Méthode (pilote : Ottomans, v188)
 1. Lister dans l'arbre les membres sans mère (un seul parent relié) ou sans conjoint alors qu'ils ont des enfants.
 2. Chercher une source de référence (encyclopédie nationale, ouvrage savant ; Wikipédia/Wikidata = pistes seulement) ; si l'identité est douteuse ou discutée : ne rien écrire, ou suivre la convention enseignée en la notant.
