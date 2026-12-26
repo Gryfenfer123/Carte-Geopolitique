@@ -3,6 +3,11 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-26 — **Chine enrichie (`frises_v20.sql`)** : fondations Han (-202), Song (960), Ming (1368), années seules.
+  **Points à reprendre avec Martin** :
+  1. Han : la frise commence en -206 (date « officielle » de fondation, Indiana Univ.) mais l'événement est placé en -202 (Liu Bang devient empereur) ; une seule source universitaire (Indiana), les autres sont grand public.
+  2. Song 960 : une source universitaire (Oregon) ; le jour (3 ou 4 février) varie selon les sources, non retenu.
+  3. An Lushan 755, Tang 618, Yuan 1271 : pas ajoutés, sources universitaires insuffisantes pour l'instant.
 - 2026-12-26 — **Frises de la Pologne (`frises_v18.sql`) et du Brésil (`frises_v19.sql`)**, exécutées par Claude, création seulement.
   **Points à reprendre avec Martin** :
   1. Pologne : événements dont les sources sont surtout officielles/institutionnelles et peu universitaires : Union de Lublin 1569 (polishhistory.pl, archives AGAD, bpb), 1918 (PAP, polishhistory.pl, Eurydice), invasion de 1939 (gov.pl, Eurydice). Baptême 966 : année seule (Górecki hésite sur le lieu et la date exacte). Bornes 1572 (bpb) et 1385 (Eurydice) : conventions usuelles, pas de manuel universitaire cité. Potsdam : mois seulement (juillet-août 1945).
