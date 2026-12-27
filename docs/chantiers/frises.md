@@ -3,6 +3,14 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre, affinage 2 (`frises_v27.sql`)** : 6 sous-sous-frises (frises de règne placées dans la période du règne) : Édouard IV (premier règne, réadoption de Henri VI, second règne), Henri VIII (débuts, rupture avec Rome, fin de règne), Charles Ier (avant la guerre, première guerre civile, le roi prisonnier, seconde guerre civile), George III (guerres de la Révolution, guerres napoléoniennes, après Waterloo), George V (avant-guerre, conscription-Somme-fin de la guerre, après-guerre) et Édouard VIII et George VI (avant la guerre, Seconde Guerre mondiale, après-guerre). 22 nouveaux événements sourcés (Trafalgar, Waterloo, Edgehill, Naseby, Somme, armistice 1918, Bataille d'Angleterre, D-Day, VE Day…) et 10 événements déjà existants replacés. L'Angleterre compte maintenant 19 frises (1 principale, 12 niveau 1, 6 niveau 2).
+  **Points à reprendre avec Martin** :
+  1. Les découpages de Henri VIII (1529, 1540), de George V (1916, 1919) et de George VI (1939, 1945 pour la guerre) sont **proposés par moi** à partir de dates repères sourcées ; je n'ai pas de manuel qui impose ces coupures. À valider ou remplacer. Charles Ier (1642, 1646, 1648) et George III (1793, 1803, 1815) suivent des dates données par les sources.
+  2. Conscription 1916 : année seule (HLS donne le 27 janvier, une autre source le 2 mars) ; deux sources seulement.
+  3. Naseby : juin 1645 (jour non affiché). Henri VIII, mariage avec Anne Boleyn : janvier 1533, jour non précisé.
+  4. Bataille d'Angleterre : la fin (31 octobre) est dans le titre, pas sur la frise (pas de date de fin gérée par le générateur).
+  5. Les événements sont aussi posés sur la frise de niveau 1 ; ils s'affichent donc deux fois (niveau 1 et sous-frise).
+  6. Pas encore fait : sous-frises pour Henri VI, Élisabeth Ire, l'Interrègne, Victoria et la période depuis 1952 ; Waterloo et Trafalgar ont chacun 3 sources.
 - 2026-12-27 — **Angleterre, affinage 1 (`frises_v26.sql`)** : suite à « affine, une frise totale et complète », 18 événements ajoutés sur les frises existantes, tous sourcés : guerre des Deux-Roses (St Albans 1455, Towton 1461, Barnet et Tewkesbury 1471, sur « Les York » qui n'avait aucun événement), Pèlerinage de grâce 1536, début des guerres contre la France 1793, ère victorienne (Corn Laws 1846, Grande Exposition 1851, Crimée 1854, cipayes 1857, Raj 1858, Boers 1899), XXe siècle (Churchill et Dunkerque 1940, Déclaration sino-britannique 1984, Hong Kong 1997, Accord du Vendredi saint 1998, dévolution 1999).
   **Points à reprendre avec Martin** :
   1. Towton : 29 mars 1461 (Archives nationales, World History Encyclopedia) contre 9 mars (Historic UK) ; j'ai pris le 29 mars.
