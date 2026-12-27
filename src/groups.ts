@@ -71,6 +71,8 @@ const GROUP_CATEGORY_DEFAULTS: { id: string; name: string }[] = [
   { id: "gcat-securite", name: "Alliances militaires et sécurité" },
   { id: "gcat-economie", name: "Organisations économiques et commerciales" },
   { id: "gcat-puissances", name: "Puissances et ressources" },
+  { id: "gcat-forums", name: "Forums de concertation" },
+  { id: "gcat-regional", name: "Organisations régionales et de coopération" },
 ];
 
 type OrgGroupSeedEntry = {
