@@ -257,6 +257,7 @@ RLS**. Règles :
 | arbres_v178 | Photos libres (Wikimedia Commons) pour 1 101 fiches sans photo (`photo_url` seulement si vide). Idempotente, aucune suppression. |
 | arbres_v179 | Photos libres (vague 2, tous types d’images) pour 108 fiches sans photo. Idempotente, aucune suppression. |
 | arbres_v180 | Cadrage des 1 209 photos ajoutées (v178/v179) : `#cadre=X,Y` ou `#cadre=contain` en fin d’adresse, lu par `src/photoFraming.ts`. Idempotente, aucune suppression. |
+| arbres_v189 | Ponts ottomans : Théodora Cantacuzène (Orhan), Olivera Lazarević (Bayezid Ier), Mara Branković (Mourad II), créées dans l'arbre de leur dynastie et reliées. Idempotente, aucune suppression. |
 | arbres_v188 | Ottomans : 20 mères de sultans (sources TDV), reliées à leur fils et à leur époux. Idempotente, aucune suppression. |
 | arbres_v187 | Cadrage exact de 1209 portraits par détection de visage (ne modifie que « #cadre=50,Y » à la fin de photo_url). Idempotente, aucune suppression. |
 | arbres_v186 | 1 photo libre (Stefan Uroš III Dečanski), après une passe de recherche sur les Wikipédia de, es, it. Idempotente, aucune suppression. |
