@@ -173,3 +173,4 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-27 — Carte ouverte en mode lecture
 - **Demande de Martin** : consultation agréable, pas de manipulation accidentelle. Même pour un administrateur, la carte s'ouvre en lecture ; l'édition s'active avec « Quitter le mode lecture » et n'est pas mémorisée d'une visite à l'autre.
 - Les couleurs de la carte sont un réglage d'affichage : elles restent enregistrées en mode lecture.
+| 2026-12-27 | **« Favoris » devient un tableau blanc infini personnel** (remplace la liste du 2026-10-14) ; nom, bouton et étoile inchangés. Retirer une carte ne touche jamais à la page. Les entrées étoilées sont proposées en tête de « + Pages » | Demande de Martin | `src/tableau*.ts`, `supabase/favoris/favoris_v1.sql` |

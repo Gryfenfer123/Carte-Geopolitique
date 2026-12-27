@@ -53,12 +53,13 @@ périmé : des copies à la racine étaient ignorées par le build).
 
 | Fichier | Rôle | Taille* |
 |---|---|---|
-| `main.ts` | Point d'entrée : construit l'interface, crée la carte Leaflet, branche tous les modules ci-dessous, gère connexion, mode lecture, favoris | 2 164 |
+| `main.ts` | Point d'entrée : construit l'interface, crée la carte Leaflet, branche tous les modules ci-dessous, gère connexion, mode lecture | 2 164 |
 | `style.css` | Tout l'habillage visuel | 2 573 |
 | `design/` | **Identité visuelle** (chantier design) : jetons Jour/Nuit, polices, menu de gauche, surbrillance des pays, carte du pays complète et son choix des chiffres, bouton Retour du navigateur. Importé en dernier par `main.ts` ; règles dans `docs/DESIGN.md` | — |
 | `geobridge.ts` | Pont D3 ⇄ Leaflet (projection des coordonnées) | 36 |
 | `supabase.ts` | Création du client Supabase à partir des variables `VITE_…` | 20 |
 | `dossier.ts` | **Cœur** : fiche pays, dossiers (catégories → sous-catégories → entrées texte / photo / lien / hémicycle / généalogie / frise), recadrage d'images, permissions (`isAdmin`) | 4 487 |
+| `tableau.ts` + `tableauModel.ts` + `tableauStore.ts` + `tableauPages.ts` + `tableau.css` | Espace « Favoris » : tableau blanc infini personnel. Modèle et tracé des liens sans DOM ; sauvegarde appareil + `favorite_boards` ; pages tirées du catalogue de `search.ts`. Chargé au premier clic. Tests : `npm run test:tableau` | `favorite_boards` |
 | `hemicycle.ts` + `hemicycleModele.ts` + `hemicycle.css` | Hémicycles : calcul de la disposition et contrôle de saisie (sans DOM), dessin, légende, lignes de saisie | — |
 | `sanitize.ts` | Liste blanche du texte riche — **la frontière de sécurité contre le HTML dangereux** | 231 |
 | `groups.ts` | Groupes géopolitiques (OTAN, BRICS…) et leurs surbrillances | 865 |

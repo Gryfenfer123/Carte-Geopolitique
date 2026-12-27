@@ -37,21 +37,6 @@
 }
 .panel.side-panel.open { display: block; }
 .panel.side-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
-/* Page Favoris (#favorites-panel, src/search.ts) — demande de Martin,
-   2026-10-14 : "un endroit où retrouver les favoris qu'on a ajouté". Chaque
-   favori est un bouton pleine largeur (titre + "type · dans <dossier>"),
-   regroupés sous le nom du dossier d'origine (.dossier-cat-section-title,
-   déjà utilisé ailleurs dans le dossier pour les mêmes titres de groupe). */
-#favorites-list { margin-top: 10px; }
-.favorite-item {
-  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
-  appearance: none; border: 1px solid var(--surface-border); background: rgba(255,255,255,0.03);
-  color: var(--text); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer;
-  font-family: inherit;
-}
-.favorite-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.06); }
-.favorite-item-title { font-size: 13px; font-weight: 600; }
-.favorite-item-sub { font-size: 11px; color: var(--text-dim); }
 #fiche-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
 .fiche-subtitle { margin: -2px 0 12px; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.04em; }
 /* Étendu de "#fiche-panel input/textarea" à TOUT .panel.side-panel (demande

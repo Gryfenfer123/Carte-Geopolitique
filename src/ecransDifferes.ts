@@ -4,6 +4,7 @@
 import { uneSeuleFois } from "./chargementDiffere";
 import type { initGenealogySystem } from "./genealogy";
 import type { initTimelineSystem } from "./frise";
+import type { DepsPages } from "./tableauPages";
 
 type Arbre = ReturnType<typeof initGenealogySystem>;
 type Frise = ReturnType<typeof initTimelineSystem>;
@@ -36,6 +37,15 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
     openForFiche: async (id: string) => (await charger()).openForFiche(id),
     placeFiche: async (id: string, titre: Parameters<Frise["placeFiche"]>[1]) => (await charger()).placeFiche(id, titre),
   };
+}
+
+/** Tableau blanc « Favoris » : le code n'est téléchargé qu'au premier clic. */
+export function tableauDiffere(deps: DepsPages, echec: () => void) {
+  const charger = uneSeuleFois(async () => {
+    const [{ initTableau }, { listerPages }] = await Promise.all([import("./tableau"), import("./tableauPages")]);
+    return initTableau({ supabase: deps.supabase, pages: () => listerPages(deps) });
+  }, echec);
+  return () => void charger().then((t) => t.ouvrir()).catch(() => {});
 }
 
 /** Pose le bouton « Vue historique » (l'écran lui-même n'est créé qu'au premier clic). */
