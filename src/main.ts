@@ -1,4 +1,6 @@
 import "./style.css";
+import { brancherVilles } from "./villes";
+import { blocSources, ficheTerritoire, nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
 import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
@@ -850,7 +852,8 @@ function redrawBorders() {
         .attr("stroke", hoverStroke())
         .attr("stroke-width", 1.4);
     })
-    .on("mousemove", (event, d) => showEntityTip(event, frenchCountryName(d.properties.name)))
+    // Un territoire contesté porte son propre nom, même calque éteint.
+    .on("mousemove", (event, d) => showEntityTip(event, survolTerritoire(pointGeo(event)) ?? frenchCountryName(d.properties.name)))
     .on("mouseout", function (_event, d) {
       d3.select(this)
         .attr("fill", LAND_FILL)
@@ -1113,6 +1116,10 @@ const capitalSlug = (d: CityEntry) => slugify(d.n);
 // comportement exact de l'artifact source, où showEntityTip() appelle
 // showTip(event, label, undefined) en ignorant systématiquement la note).
 const tooltipEl = document.getElementById("tooltip")! as HTMLDivElement;
+const pointGeo = (event: MouseEvent): [number, number] => {
+  const p = map.mouseEventToLatLng(event);
+  return [p.lng, p.lat];
+};
 function showEntityTip(event: MouseEvent, label: string) {
   const wrap = document.querySelector(".map-wrap")! as HTMLElement;
   const b = wrap.getBoundingClientRect();
@@ -1469,42 +1476,6 @@ async function redrawSubdivisions() {
     .on("mouseleave", hideEntityTip);
 }
 
-// Statuts des territoires contestés (demande de Martin, 2026-10-16 : "Le nom
-// des statuts contestés doit être en français, pas comme en anglais
-// actuellement") — NOTE_BRK (Natural Earth, disputed_50m) est une phrase en
-// anglais du type "Admin. by X; Claimed by Y" / "Self admin.; Claimed by Y" /
-// "Claimed by X and Y" / "Ceded to X by Y; Claimed by Z". Traduite ici
-// clause par clause plutôt que par une table figée (28 territoires au total,
-// mais quelques variantes de formulation) — les noms de pays à l'intérieur
-// passent par frenchCountryName (même table FR_NAMES.json que le reste de
-// l'app, déjà à jour pour tous les pays cités ici).
-function translateDisputedNote(note: string): string {
-  if (!note) return "";
-  return note
-    .split(";")
-    .map((clauseRaw) => {
-      const clause = clauseRaw.trim();
-      let m = clause.match(/^claimed by (.+) and (.+)$/i);
-      if (m) return "Revendiqué par " + frenchCountryName(m[1]) + " et " + frenchCountryName(m[2]);
-      m = clause.match(/^claimed by (.+)$/i);
-      if (m) return "Revendiqué par " + frenchCountryName(m[1]);
-      m = clause.match(/^ceded to (.+) by (.+)$/i);
-      if (m) return "Cédé à " + frenchCountryName(m[1]) + " par " + frenchCountryName(m[2]);
-      m = clause.match(/^admin\.? by (.+)$/i);
-      if (m) return "Administré par " + frenchCountryName(m[1]);
-      if (/^self admin\.?$/i.test(clause)) return "Autoadministré";
-      return clause;
-    })
-    .join(" ; ");
-}
-// Nom affiché d'un territoire contesté — passe par frenchCountryName comme
-// pour un pays normal (FR_NAMES.json couvre déjà la quasi-totalité des noms
-// Natural Earth utilisés ici : "N. Cyprus" -> "Chypre du Nord", etc.) ; les 3
-// absents (Guyane française, Golan, Crimée) sont ajoutés à FR_NAMES.json.
-function disputedTerritoryName(props: Record<string, unknown>): string {
-  return frenchCountryName((props.NAME as string) || "");
-}
-
 const calqueVisible = (g: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>) =>
   g.node()!.style.display !== "none";
 
@@ -1517,15 +1488,14 @@ function redrawInfraLayers() {
       .join("path")
       .attr("class", "disputed-outline")
       .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
-      .on("mousemove", (event, d) => showEntityTip(event, disputedTerritoryName(d.properties)))
+      .on("mousemove", (event, d) => showEntityTip(event, nomTerritoire(d.properties)))
       .on("mouseleave", hideEntityTip)
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        const p = d.properties;
-        showInfraEntity("Territoire contesté", disputedTerritoryName(p), [
-          ["Statut", translateDisputedNote((p.NOTE_BRK as string) || "")],
-        ]);
+        const f = ficheTerritoire(d.properties);
+        showInfraEntity("Territoire contesté", f.nom, f.lignes);
+        panelBody.appendChild(blocSources(f.sources));
       });
   }
 
@@ -1799,7 +1769,10 @@ frontieresPretes.then(() => Promise.all([
         dispTopo,
         dispTopo.objects.disputed_50m_given
       ) as unknown as GeoJSON.FeatureCollection<GeoJSON.Geometry, Record<string, unknown>>;
-      dispFeatures = dispGeo.features;
+      void preparerTerritoires(dispGeo.features, sovFeatures).then((t) => {
+        dispFeatures = t;
+        redrawInfraLayers();
+      });
 
       ports = portsData;
       straits = straitsData;
@@ -1834,6 +1807,18 @@ document.getElementById("toggle-disputed")!.addEventListener("change", (e) => {
   setLayerVisible(gDisputed, show);
   redrawInfraLayers();
   redrawBorders();
+});
+brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputElement, {
+  nomPays: (iso) => {
+    const c = getAllCountryRefs().find((x) => x.isoA3 === iso);
+    return c ? frenchCountryName(c.name) : iso;
+  },
+  survol: showEntityTip,
+  finSurvol: hideEntityTip,
+  fiche: (nom, lignes, sources) => {
+    showInfraEntity("Métropole", nom, lignes);
+    panelBody.appendChild(blocSources(sources));
+  },
 });
 document.getElementById("toggle-cities")!.addEventListener("change", (e) => {
   setLayerVisible(gCities, (e.target as HTMLInputElement).checked);
