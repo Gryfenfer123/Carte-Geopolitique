@@ -14,6 +14,8 @@
 
 import { assurerTraces } from "./historiqueData";
 import { sectionFrises } from "./pontHistoire";
+import { blocDrapeau, chargerDrapeaux } from "./historiqueDrapeau";
+import type { Drapeaux } from "./historiqueDrapeauModel";
 import { chargerDonnees, decoderLigne } from "./historiqueVue";
 import type { DonneesHistoriques } from "./historiqueVue";
 import { formatAnnee, formatExistence, formatPeriode } from "./historiqueModel";
@@ -140,6 +142,7 @@ class EcranFiche {
   private readonly corps: HTMLElement;
   private donnees: DonneesHistoriques | null = null;
   private sources: FamillesSources | null = null;
+  private drapeaux: Drapeaux | null = null;
   private actions: ActionsFiche = {};
   private pile: Etape[] = [];
   private declencheur: HTMLElement | null = null;
@@ -210,6 +213,7 @@ class EcranFiche {
     try {
       this.donnees ??= await chargerDonnees();
       this.sources ??= await chargerSources();
+      this.drapeaux ??= await chargerDrapeaux(); // jamais bloquant (null si indisponible)
     } catch {
       this.afficherErreur(demande);
       return;
@@ -314,7 +318,9 @@ class EcranFiche {
       );
     }
     if (this.actions.retour) actions.append(bouton(this.actions.retour.libelle, "btn-small", () => this.fermer()));
-    const interieur = el("div", "fe-bandeau-in", pastille(etat.couleur, etat.contour, "fe-pastille"), identite);
+    // Le drapeau en vigueur À L'ANNÉE de la fiche (jamais le drapeau actuel) : voir historiqueDrapeau.ts
+    const drapeau = blocDrapeau(this.drapeaux, this.donnees!.index.meta[etat.meta][2], etat.anneeReference, etat.nom);
+    const interieur = el("div", "fe-bandeau-in", drapeau, pastille(etat.couleur, etat.contour, "fe-pastille"), identite);
     if (actions.childNodes.length > 0) interieur.append(actions);
     const bandeau = el("div", "fe-bandeau", interieur, message);
     bandeau.style.setProperty("--fe-couleur", etat.couleur);

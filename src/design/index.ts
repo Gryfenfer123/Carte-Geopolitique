@@ -17,6 +17,7 @@ import "./groups.css";
 import "./comparaison.css";
 import "./comparateur.css";
 import "./fiche-etat.css";
+import "./fiche-drapeau.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";
 export { initShell } from "./shell";

@@ -185,3 +185,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-27 — Favoris : un tableau blanc personnel
 - **Demande de Martin** : « Favoris » (remplace la liste du 2026-10-14) devient un tableau blanc infini personnel ; nom, bouton et étoile inchangés.
 - Retirer une carte ne touche jamais à la page. Les entrées étoilées sont proposées en tête de « + Pages ».
+## 2026-12-27 — Drapeau historique dans la fiche d'État
+- **Exactitude avant couverture** : un drapeau n'est montré que si Wikidata (P41 daté) et le nom du fichier Commons donnent la même période (≤ 1 an) ; sinon « Aucun drapeau référencé en {année} ». **Jamais** de drapeau actuel ou d'une autre époque par défaut.
+- Année de changement = nouveau drapeau ; périodes qui se chevauchent pour un même État = les deux écartées ; image libre (domaine public/CC0/CC BY/CC BY-SA lu sur Commons), SVG ≤ 60 Ko, copiée dans `public/data/historique/drapeaux/` (pas de lien direct vers Commons) avec lien vers la page source.
+- Le site ne sait pas si un territoire était un État souverain à l'époque : on ne l'affirme pas, la mention « aucun drapeau référencé » reste neutre.
+- Wikidata/Commons = pistes recoupées entre elles (règle 8) ; extension de la couverture seulement avec source solide, à la demande de Martin.

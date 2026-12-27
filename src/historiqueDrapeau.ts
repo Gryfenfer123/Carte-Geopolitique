@@ -1,0 +1,56 @@
+// ---------------------------------------------------------------------------
+// Carte historique — le drapeau en haut de la fiche d'un État (chargement + affichage).
+// Le choix du drapeau (logique pure) est dans historiqueDrapeauModel.ts ; les données, dans drapeaux.json.
+// ---------------------------------------------------------------------------
+
+import { drapeauPourAnnee } from "./historiqueDrapeauModel";
+import type { Drapeaux } from "./historiqueDrapeauModel";
+import { formatAnnee, formatPeriode } from "./historiqueModel";
+
+const BASE = import.meta.env.BASE_URL + "data/historique/";
+
+let promesse: Promise<Drapeaux | null> | null = null;
+
+/** Les drapeaux (drapeaux.json). Jamais bloquant : sans lui, la fiche dit simplement qu'aucun drapeau n'est référencé. */
+export function chargerDrapeaux(): Promise<Drapeaux | null> {
+  promesse ??= fetch(BASE + "drapeaux.json")
+    .then((r) => (r.ok ? (r.json() as Promise<Drapeaux>) : null))
+    .catch(() => null);
+  return promesse;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe: string, texte?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+
+/**
+ * Le bloc « drapeau » de la fiche : l'image du drapeau en vigueur cette année, sa période et sa source ;
+ * ou, s'il n'y en a pas de référencé pour cette année, une mention claire (jamais le drapeau d'une autre époque).
+ */
+export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: number, nomEtat: string): HTMLElement {
+  const p = qid ? drapeauPourAnnee(drapeaux, qid, annee) : null;
+  const bloc = el("figure", p ? "fe-drapeau" : "fe-drapeau fe-drapeau-absent");
+  if (!p) {
+    bloc.append(el("figcaption", "fe-drapeau-legende", `Aucun drapeau référencé en ${formatAnnee(annee)}`));
+    bloc.title = "Un drapeau n'est affiché que s'il est établi pour cette année précise (voir la méthode en bas de la fiche).";
+    return bloc;
+  }
+  const img = el("img", "fe-drapeau-img");
+  img.src = BASE + "drapeaux/" + p[2];
+  const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
+  img.alt = `Drapeau de ${nomEtat} (${periode})`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  const legende = el("figcaption", "fe-drapeau-legende", `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `);
+  const lien = el("a", "fe-drapeau-source", "Wikimedia Commons");
+  lien.href = p[4];
+  lien.target = "_blank";
+  lien.rel = "noopener noreferrer";
+  lien.title = `Fichier « ${p[5]} » — licence : ${p[3]}`;
+  legende.append(lien);
+  bloc.append(img, legende);
+  return bloc;
+}

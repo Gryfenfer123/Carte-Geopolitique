@@ -1,0 +1,10 @@
+/* Drapeau en haut de la fiche d'un État historique (voir historiqueDrapeau.ts) */
+.fe-drapeau { flex: 0 0 auto; margin: 0; display: flex; flex-direction: column; gap: 5px; max-width: 150px; }
+.fe-drapeau-img {
+  display: block; width: 120px; max-width: 100%; height: auto; max-height: 90px; object-fit: contain; background: var(--d-paper);
+  border: 1.5px solid var(--d-ink); border-radius: 3px; box-shadow: var(--d-elev-1);
+}
+.fe-drapeau-legende { font: 500 11px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.fe-drapeau-source { color: inherit; text-decoration: underline; }
+.fe-drapeau-absent { justify-content: center; max-width: 130px; padding: 8px 10px; border: 1.5px dashed var(--d-ink-2); border-radius: 3px; }
+@media (max-width: 600px) { .fe-drapeau-img { width: 96px; } }
