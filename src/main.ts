@@ -18,6 +18,7 @@ import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./coun
 import { initPoiSystem } from "./poi";
 import { initCompareSystem } from "./compareExport";
 import { initClassement, type Ouverture } from "./classement";
+import { initFlux } from "./flux";
 import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
@@ -721,7 +722,19 @@ const indicatorsSystem = initIndicatorsSystem({
   getSovFeatures: () => sovFeatures as unknown as SovFeatureLike[],
 });
 groupsRedraw = groupsSystem.redrawHighlights;
-indicatorsRedraw = indicatorsSystem.redrawOnMapChange;
+// Flux de réfugiés pays à pays (src/flux.ts) : même calque que les indicateurs, redessiné après eux.
+const flux = initFlux({
+  gCalque: gIndicatorLayer,
+  geoPath: (f) => geoPath(f),
+  getTraces: () => sovFeatures as unknown as { properties: Record<string, unknown> }[],
+  getPays: () => getAllCountryRefs().map((c) => ({ iso: c.isoA3, nom: c.name })),
+  choisirAucunIndicateur: () => indicatorsSystem.selectIndicator("refugies", null),
+});
+indicatorsSystem.onSelectionChange(() => flux.surChoix(indicatorsSystem.getSelected().cat, indicatorsSystem.getSelected().ind));
+indicatorsRedraw = () => {
+  indicatorsSystem.redrawOnMapChange();
+  flux.redessiner();
+};
 // Branché tardivement comme renderFicheGroups/onFicheClose ailleurs dans ce
 // fichier : groupsSystem n'existe qu'à partir d'ici, mais dossier.ts relit
 // toujours deps.getGroups() au moment de l'appel (jamais destructuré), donc
@@ -735,7 +748,10 @@ const choixDesChiffres = creerChoixDesChiffres({
   selectIndicator: (cat, ind) => indicatorsSystem.selectIndicator(cat, ind),
   onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
 });
-ficheDeps.renderFicheIndicator = (container, country) => void choixDesChiffres.render(container, country);
+ficheDeps.renderFicheIndicator = (container, country) => {
+  flux.paysOuvert(country.isoA3);
+  void choixDesChiffres.render(container, country);
+};
 ficheDeps.renderFicheGroups = (container, country) => groupsSystem.renderFicheGroups(container, country);
 ficheDeps.renderFicheLinks = (container, country) => linksSystem?.renderFicheLinksWidget(container, "country", country.isoA3, frenchCountryName(country.name));
 ficheDeps.renderFichePoi = (container, country) => poiSystem.renderFichePoiWidget(container, country);

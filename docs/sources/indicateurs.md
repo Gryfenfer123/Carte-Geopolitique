@@ -22,6 +22,15 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
   internationale » du HCR (surtout des Vénézuéliens). La recopie Banque mondiale est comparée aux seuls réfugiés.
 - Les réfugiés de **Palestine** relèvent de l'UNRWA et ne sont **pas** comptés dans les réfugiés du HCR.
 - **Catastrophes** : nombre de déplacements dans l'année (une personne déplacée deux fois compte deux fois).
+- **Taux de protection** : décisions de première instance seulement, hors dossiers clos sans décision ; pays avec au
+  moins 100 décisions dans l'année.
+- **Morts en migration** (OIM) : minimum connu, compté là où l'incident a eu lieu (les morts en haute mer sans pays ne
+  sont pas rattachés).
+- **Conflits** (UCDP, CC BY 4.0) : morts des violences organisées qui ont eu lieu sur le territoire, pas la nationalité. L'UCDP n'a pas d'entrée « Palestine » :
+  les morts de Gaza et de Cisjordanie sont comptés avec Israël.
+- **Ventes d'armes** (SIPRI) : armes majeures, en indice de volume « TIV » (pas un prix), cumul de 5 ans. Usage
+  non commercial avec mention de la source : à revérifier avant ouverture au public. OIM : CC BY-IGO.
+- **Sous-alimentation** (FAO) : la valeur 2,5 signifie « 2,5 % ou moins ».
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
@@ -55,6 +64,11 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `deplacements_catastrophes` | [IDMC (Observatoire des situations de déplacement interne)](https://www.internal-displacement.org/database/displacement-data/) | aucune | — | 208 | 2016–2024 | 208 / 0 / 0 | 0 |
 | `apatrides` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | aucune | — | 94 | 2025–2025 | 94 / 0 / 0 | 95 |
 | `migrants_pct_population` | [ONU (DESA), via la Banque mondiale](https://data.worldbank.org/indicator/SM.POP.TOTL.ZS) | aucune | — | 215 | 2024–2024 | 215 / 0 / 0 | 0 |
+| `refugies_retournes` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | aucune | — | 212 | 2019–2025 | 212 / 0 / 0 | 0 |
+| `asile_taux_protection` | [HCR, décisions d'asile de première instance](https://www.unhcr.org/refugee-statistics/) | aucune | — | 118 | 2016–2025 | 118 / 0 / 0 | 0 |
+| `morts_migrants` | [OIM, projet « Missing Migrants » (minimum connu)](https://missingmigrants.iom.int/) | aucune | — | 149 | 2018–2025 | 149 / 0 / 0 | 0 |
+| `transferts_recus` | [Banque mondiale](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT) | aucune | — | 186 | 2016–2025 | 186 / 0 / 0 | 0 |
+| `transferts_recus_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS) | aucune | — | 185 | 2016–2025 | 185 / 0 / 0 | 0 |
 | `pib` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD) | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/PPPGDP) (indépendant) | — | 198 | 2022–2025 | 9 / 189 / 0 | 1 |
 | `pib_par_habitant` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/PPPGDP) (indépendant) | — | 196 | 2022–2025 | 9 / 187 / 0 | 3 |
 | `idh` | [PNUD, Rapport sur le développement humain 2026](https://hdr.undp.org/data-center/documentation-and-downloads) | [Our World in Data (reprise PNUD)](https://ourworldindata.org/grapher/human-development-index) (recopie) | — | 193 | 2025–2025 | 193 / 0 / 0 | 0 |
@@ -84,6 +98,10 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `ogives_nucleaires` | [SIPRI Yearbook 2026 (stock militaire)](https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf) | [Federation of American Scientists (mêmes auteurs en partie)](https://ourworldindata.org/grapher/nuclear-warhead-inventories) (recopie) | — | 9 | 2026–2026 | 9 / 0 / 0 | 0 |
 | `casques_bleus_onu` | [ONU, Département des opérations de paix](https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender) | aucune | — | 115 | 2026–2026 | 115 / 0 / 0 | 0 |
 | `effectifs_otan` | [OTAN, dépenses de défense des pays membres (tableau 7)](https://www.nato.int/cps/en/natohq/topics_49198.htm) | aucune | — | 30 | 2025–2025 | 30 / 0 / 0 | 0 |
+| `morts_violence` | [Université d'Uppsala (UCDP)](https://ucdp.uu.se/) | aucune | — | 196 | 2025–2025 | 196 / 0 / 0 | 0 |
+| `morts_violence_100k` | [Université d'Uppsala (UCDP), rapporté à la population (ONU)](https://ucdp.uu.se/) | aucune | — | 196 | 2025–2025 | 196 / 0 / 0 | 0 |
+| `armes_export_5ans` | [SIPRI, transferts d'armes](https://www.sipri.org/databases/armstransfers) | aucune | — | 80 | 2017–2025 | 80 / 0 / 0 | 0 |
+| `armes_import_5ans` | [SIPRI, transferts d'armes](https://www.sipri.org/databases/armstransfers) | aucune | — | 172 | 2020–2025 | 172 / 0 / 0 | 0 |
 | `democratie_electorale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/electoral-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `democratie_liberale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/liberal-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `corruption_ipc` | [Transparency International, IPC 2025](https://www.transparency.org/en/cpi/2025) | [Our World in Data (reprise Transparency)](https://ourworldindata.org/grapher/ti-corruption-perception-index) (recopie) | — | 182 | 2025–2025 | 182 / 0 / 0 | 0 |
@@ -96,6 +114,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `depenses_sante_pct_pib` | [OMS, Global Health Expenditure Database](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS) (recopie) | — | 166 | 2021–2024 | 166 / 0 / 0 | 29 |
 | `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | [OCDE, statistiques de santé](https://data-explorer.oecd.org/) | 186 | 2017–2024 | 137 / 49 / 0 | 7 |
 | `acces_eau_potable` | [OMS/UNICEF, programme de suivi (JMP)](https://www.who.int/data/gho) | [Banque mondiale (reprise JMP)](https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS) (recopie) | — | 158 | 2017–2024 | 158 / 0 / 0 | 0 |
+| `sous_alimentation` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS) | aucune | — | 168 | 2018–2024 | 168 / 0 / 0 | 0 |
 | `taux_alphabetisation` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.ADT.LITR.ZS) (recopie) | — | 131 | 2016–2025 | 131 / 0 / 0 | 0 |
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |
 | `internet_pct_population` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.NET.USER.ZS) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/share-of-individuals-using-the-internet) (recopie) | — | 204 | 2016–2025 | 204 / 0 / 0 | 3 |

@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sources as s  # noqa: E402
 import tiers as t  # noqa: E402
 import refugies as r  # noqa: E402
+import crises as k  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CONSULTE = "2026-12-26"
@@ -157,6 +158,19 @@ PLAN = {
                                     r.idmc("Disaster Internal Displacements")), None, AUCUN, 0, 0, {}),
     "apatrides": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coa", "stateless")), None, AUCUN, 0, 0, {}),
     "migrants_pct_population": (S("ONU (DESA), via la Banque mondiale", "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS", lambda: s.wb("SM.POP.TOTL.ZS")), None, AUCUN, 0, 0, {}),
+
+    "refugies_retournes": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coo", "returned_refugees")), None, AUCUN, 0, 0, {}),
+    "asile_taux_protection": (S("HCR, décisions d'asile de première instance", "https://www.unhcr.org/refugee-statistics/", k.taux_protection), None, AUCUN, 0, 0, {}),
+    "morts_migrants": (S("OIM, projet « Missing Migrants » (minimum connu)", "https://missingmigrants.iom.int/", k.oim_morts), None, AUCUN, 0, 0, {}),
+    "transferts_recus": (S("Banque mondiale", "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT", lambda: s.wb("BX.TRF.PWKR.CD.DT")), None, AUCUN, 0, 0, {}),
+    "transferts_recus_pct_pib": (S("Banque mondiale", "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS", lambda: s.wb("BX.TRF.PWKR.DT.GD.ZS")), None, AUCUN, 0, 0, {}),
+
+    "morts_violence": (S("Université d'Uppsala (UCDP)", "https://ucdp.uu.se/", k.ucdp_morts), None, AUCUN, 0, 0, {}),
+    "morts_violence_100k": (S("Université d'Uppsala (UCDP), rapporté à la population (ONU)", "https://ucdp.uu.se/", k.ucdp_pour_100k), None, AUCUN, 0, 0, {}),
+    "armes_export_5ans": (S("SIPRI, transferts d'armes", "https://www.sipri.org/databases/armstransfers", lambda: k.sipri_armes("export")), None, AUCUN, 0, 0, {}),
+    "armes_import_5ans": (S("SIPRI, transferts d'armes", "https://www.sipri.org/databases/armstransfers", lambda: k.sipri_armes("import")), None, AUCUN, 0, 0, {}),
+
+    "sous_alimentation": (S("FAO, via la Banque mondiale", "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS", lambda: s.wb("SN.ITK.DEFC.ZS")), None, AUCUN, 0, 0, {}),
 
     "effectifs_otan": (S("OTAN, dépenses de défense des pays membres (tableau 7)", "https://www.nato.int/cps/en/natohq/topics_49198.htm", t.otan_effectifs), None, AUCUN, 0, 0, {}),
 
@@ -399,6 +413,7 @@ def main():
         with open(os.path.join(RACINE, "public/data/raw", nom), "w", encoding="utf-8") as f:
             json.dump(objet, f, ensure_ascii=False, separators=(",", ":"))
 
+    ecrire("flux_refugies.json", {"annee": 2025, "flux": k.flux(2025)})
     ecrire("OWID_DATA.json", dict(sorted(data.items())))
     ecrire("OWID_CATEGORIES.json", cats)
 
@@ -443,6 +458,15 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
   internationale » du HCR (surtout des Vénézuéliens). La recopie Banque mondiale est comparée aux seuls réfugiés.
 - Les réfugiés de **Palestine** relèvent de l'UNRWA et ne sont **pas** comptés dans les réfugiés du HCR.
 - **Catastrophes** : nombre de déplacements dans l'année (une personne déplacée deux fois compte deux fois).
+- **Taux de protection** : décisions de première instance seulement, hors dossiers clos sans décision ; pays avec au
+  moins 100 décisions dans l'année.
+- **Morts en migration** (OIM) : minimum connu, compté là où l'incident a eu lieu (les morts en haute mer sans pays ne
+  sont pas rattachés).
+- **Conflits** (UCDP, CC BY 4.0) : morts des violences organisées qui ont eu lieu sur le territoire, pas la nationalité. L'UCDP n'a pas d'entrée « Palestine » :
+  les morts de Gaza et de Cisjordanie sont comptés avec Israël.
+- **Ventes d'armes** (SIPRI) : armes majeures, en indice de volume « TIV » (pas un prix), cumul de 5 ans. Usage
+  non commercial avec mention de la source : à revérifier avant ouverture au public. OIM : CC BY-IGO.
+- **Sous-alimentation** (FAO) : la valeur 2,5 signifie « 2,5 % ou moins ».
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.

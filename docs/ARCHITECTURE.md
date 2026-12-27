@@ -88,6 +88,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `src/styles/*.css` (importées par `style.css`), `*Gabarit.ts` | Feuille de style découpée par zones ; structures HTML fixes des grands écrans | |
 | `tileSeamFix.ts` | Supprime les joints visibles entre tuiles de la carte (écran à 125 %…), voir `DECISIONS.md` | 30 |
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
+| `flux.ts` / `flux.css` | Flux de réfugiés pays à pays sur la carte (catégorie Migrations) ; dessine sur le calque des indicateurs, après eux ; données `public/data/raw/flux_refugies.json` | 160 / 15 |
 | `compareExport.ts` | Comparateur de 2 à 4 pays (année sous chaque chiffre, lien vers l'évolution), export JSON complet | 210 |
 | `classement.ts` / `classementModel.ts` / `evolution.ts` / `classement.css` | Écran « Classement et évolution » (bouton du panneau Indicateurs, ou clic sur un indicateur dans Comparer ; événement `classement:ouvrir`) / logique pure / courbes d3 + tableau ; séries lues à la demande dans `public/data/raw/series/<id>.json` | 210 / 45 / 110 / 70 |
 | `mapExport.ts` (+ `.css`), `mapLegendModel.ts`, `mapData.ts`, `mapStyle.ts`, `mapCards.ts`, `mapInsets.ts`, `mapScene.ts`, `mapEditor.ts`, `mapRegions.ts` | Éditeur d'export et PNG (monde ou région) avec légende ; contenu et sources des légendes | 450 |

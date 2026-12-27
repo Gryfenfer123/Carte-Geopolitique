@@ -19,3 +19,6 @@ contredite est laissée de côté. Rien pour l'OTAN, l'UE et les ogives nucléai
 
 - `refugies.py` : lecteurs HCR, UNRWA et IDMC. `ARBITRES` (dans `importer.py`) : quand le contrôle contredit, une source
   en plus qui confirme la source affichée permet de garder le chiffre.
+
+- `crises.py` : conflits (UCDP), ventes d’armes (SIPRI, API de armstransfers.sipri.org), morts en migration (OIM), taux
+  d’asile et flux pays à pays (HCR, écrits dans `flux_refugies.json`).
