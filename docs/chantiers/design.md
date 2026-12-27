@@ -5,6 +5,7 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Nouveau menu du panneau Indicateurs** (demande de Martin : même style que les fiches pays) : timbres de catégories, légende et boutons de l'indicateur actif épinglés, liste cliquable ; 2e clic = retirer. Vérifié en navigateur (bureau et mobile : choix, changement de catégorie, retrait) ; non vérifié : sur le site en ligne.
 - 2026-12-26 — **Menu de gauche et mention des sources corrigés** : le menu s'arrête au-dessus des boutons de zoom (plus de chevauchement) et se compacte sur les écrans peu hauts, donc « Paramètres » reste visible ; la mention « Esri… » descend juste au-dessus de l'attribution Leaflet. Vérifié aux tailles 1915×862, 1440×900, 1366×650, 390×800 (mesures + capture) ; non vérifié : le vrai site connecté.
 - 2026-12-26 — **Rôles et droits + onglet Paramètres** (migration `design_v5`, accord de Martin) : 4 rôles, nouveau compte = lecteur, écriture resserrée en base ; onglet réservé aux administrateurs (comptes, rôles, journal). Vérifié : base, build, test des rôles, onglet en navigateur avec faux comptes ; non vérifié : sur le vrai site avec un vrai compte non administrateur.
   Prochaine étape : écrans d'ajout pour les contributeurs ; confirmation d'e-mail à l'inscription.

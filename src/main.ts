@@ -32,6 +32,7 @@ import { majParametres } from "./design/parametres";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
+import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
 
 // ---------------------------------------------------------------------------
@@ -744,6 +745,12 @@ ficheDeps.getGroups = () => groupsSystem.getGroupsList().map((g) => ({ id: g.id,
 ficheDeps.onOwnerOpened = (type, id) => groupsSystem.onOwnerOpened(type, id);
 // Choix des chiffres de la carte du pays : planche de catégories (src/design/cardIndicators.ts), même état que le panneau Indicateurs.
 const choixDesChiffres = creerChoixDesChiffres({
+  getSelected: () => indicatorsSystem.getSelected(),
+  selectIndicator: (cat, ind) => indicatorsSystem.selectIndicator(cat, ind),
+  onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
+});
+// Menu du panneau Indicateurs : même planche de catégories que la carte du pays (src/design/panneauIndicateurs.ts).
+void installerMenuIndicateurs({
   getSelected: () => indicatorsSystem.getSelected(),
   selectIndicator: (cat, ind) => indicatorsSystem.selectIndicator(cat, ind),
   onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),

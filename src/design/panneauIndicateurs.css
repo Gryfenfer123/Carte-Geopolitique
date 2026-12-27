@@ -1,0 +1,20 @@
+/* Menu du panneau Indicateurs (src/design/panneauIndicateurs.ts) : planche de timbres (styles .ci-* de cardIndicators.css) + liste. */
+.pi-cache { display: none !important; }
+.pi-menu { margin: 6px 0 4px; }
+.pi-row {
+  appearance: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: center;
+  width: 100%; margin: 0; padding: 10px 9px; border: 0; border-bottom: 1px dashed var(--d-line-2); border-radius: 6px;
+  background: transparent; color: var(--d-ink); text-align: left; cursor: pointer; font: inherit;
+}
+.pi-row:hover { background: var(--d-paper-2); }
+.pi-row[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); border-bottom-color: transparent; }
+.pi-nom { grid-column: 1; font: 600 13.5px/1.3 var(--font-ui); }
+.pi-sous { grid-column: 1; font: 500 11.5px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.pi-row[aria-pressed="true"] .pi-sous { color: inherit; opacity: 0.85; }
+.pi-coche { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  font: 700 13px/1 var(--font-ui); opacity: 0; border: 1.5px solid currentColor; }
+.pi-row[aria-pressed="true"] .pi-coche { opacity: 1; }
+.ci-tab:disabled { opacity: 0.45; cursor: default; }
+.pi-actif { margin: 0 0 14px; padding: 2px 0 12px; border-bottom: 1.5px dashed var(--d-line); }
+.pi-actif #indicator-legend-title { margin-top: 2px !important; }
+.pi-actif .btn-small { margin-top: 10px !important; }

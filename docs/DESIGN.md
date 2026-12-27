@@ -66,6 +66,7 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 | `mapHighlight.ts` / `map.css` | survol et sélection des pays |
 | `countryCard.ts` / `.css`, `cardSections.css`, `stamp.ts` | carte du pays (voir « Carte du pays ») |
 | `cardIndicators.ts` / `.css`, `indicatorStats.ts`, `owid.ts`, `cardIcons.ts` | choix des chiffres de la carte du pays ; calculs purs (rang, barre) ; chargement unique des données OWID ; icônes |
+| `panneauIndicateurs.ts` / `.css` | menu du panneau Indicateurs : même planche de timbres que la carte du pays, légende et boutons de l'indicateur actif sous les timbres, puis liste des indicateurs de la catégorie. Les 2 listes d'origine restent dans la page, masquées (`indicators.ts` inchangé) |
 | `access.ts` | rôles et droits (fonctions pures, miroir de `design_v5.sql`) ; testé par `npm run test:access` |
 | `parametres.ts` / `.css` | onglet « Paramètres » (administrateurs) : comptes, rôles, « qui peut quoi », journal ; entrée du menu et panneau créés ici, jamais dans `main.ts` |
 | `keyInfo.ts` | lecture du texte des « Infos clés » (fonction pure, sans page) |
