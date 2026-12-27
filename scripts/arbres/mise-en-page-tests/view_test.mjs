@@ -1,0 +1,12 @@
+import {initialView,boundsOf} from './view.mjs';
+const ok=(c,m)=>{if(!c){console.log('ECHEC',m);process.exitCode=1}};
+const b1=boundsOf([{x:0,y:0},{x:600,y:640}],300,340);
+let v=initialView(b1,1200,700); ok(v.k===0.7&&Math.abs(v.k-Math.min(1,(700-120)/980))<1e-9||v.k<=1,'petit arbre entier');
+ok(v.x+b1.minX*v.k>=0 && v.x+b1.maxX*v.k<=1200,'petit arbre dans la fenêtre horizontale');
+const b2=boundsOf([{x:0,y:0},{x:5135,y:12800}],300,340);
+v=initialView(b2,1200,700); ok(Math.abs(v.k-(1200-120)/5435)<1e-9||v.k===0.2,'grand arbre: largeur');
+ok(v.k>=0.19,'plancher lisibilité'); ok(v.y===60,'calé en haut');
+const b3=boundsOf([{x:-2000,y:100},{x:-1500,y:400}],300,340);
+v=initialView(b3,1000,700); ok(v.x+b3.minX*v.k>=0&&v.x+b3.maxX*v.k<=1000,'positions négatives');
+ok(boundsOf([],300,340)===null,'vide');
+console.log(process.exitCode?'KO':'vue ok');

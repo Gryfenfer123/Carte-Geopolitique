@@ -45,6 +45,7 @@
 import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
+import { boundsOf, initialView } from "./genealogyView";
 import { branchColor, computeBranches, computeGenerationRows } from "./genealogyBranches";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
 import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
@@ -377,6 +378,16 @@ export function initGenealogySystem(deps: {
     }
   }
 
+  // Vrai dès qu'un renvoi a centré la vue sur un membre : on ne la recadre alors pas à l'ouverture.
+  let viewTouched = false;
+  function fitInitialView() {
+    if (viewTouched) return;
+    const b = boundsOf(Array.from(displayPos.values()), CARD_W, CARD_H);
+    if (!b) return;
+    const v = initialView(b, canvasWrap.clientWidth, canvasWrap.clientHeight);
+    zoomTransform = d3.zoomIdentity.translate(v.x, v.y).scale(v.k);
+    d3.select(canvasWrap as unknown as HTMLDivElement).call(zoomBehavior.transform, zoomTransform);
+  }
   function resetView() {
     zoomTransform = d3.zoomIdentity.translate(canvasWrap.clientWidth / 2 - 400, canvasWrap.clientHeight / 2 - 300);
     d3.select(canvasWrap as unknown as HTMLDivElement).call(zoomBehavior.transform, zoomTransform);
@@ -396,6 +407,7 @@ export function initGenealogySystem(deps: {
     if (!pos) return;
     const cx = pos.x + CARD_W / 2;
     const cy = pos.y + CARD_H / 2;
+    viewTouched = true;
     const clampedK = Math.min(2.5, Math.max(0.25, k));
     const next = d3.zoomIdentity
       .translate(canvasWrap.clientWidth / 2 - cx * clampedK, canvasWrap.clientHeight / 2 - cy * clampedK)
@@ -2558,6 +2570,7 @@ export function initGenealogySystem(deps: {
     $("genealogy-view").classList.add("open");
     setLinkMode(false);
     closeMemberPanel();
+    viewTouched = false;
     resetView();
     // Rafraîchit l'index de liens en parallèle (voir le même appel dans
     // dossier.ts/openDossierForOwner) — pour que le rattachement
@@ -2565,6 +2578,7 @@ export function initGenealogySystem(deps: {
     // créées ailleurs depuis la dernière ouverture d'un arbre.
     void ensureLinkIndexLoaded(supabase, !isLinkIndexFresh());
     await loadData(owner);
+    fitInitialView();
   }
 
   // Ouvre la fiche d'un membre déjà chargé (son arbre vient d'être ouvert
