@@ -198,17 +198,11 @@ export function initIndicatorsSystem(deps: {
     deps.onLinkColorsChanged?.();
   }
 
-  // Point 4a (2026-10-03) : seul un compte admin peut modifier/sauvegarder
-  // l'apparence globale (voir supabase/schema_v13.sql pour le pendant RLS).
-  // Pas de fonction isAdmin() préexistante dans ce module — en créer une,
-  // même principe que src/dossier.ts/src/groups.ts.
-  function isAdmin(): boolean {
-    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
-  }
+  // Seuls les comptes qui peuvent éditer enregistrent l'apparence globale (pendant RLS : schema_v13.sql).
   let saveAppearanceTimer: number | null = null;
   function saveAppearance() {
     const session = deps.getSession();
-    if (!session || !isAdmin()) return;
+    if (!session || !peutEditer(deps.getProfile()?.role)) return; // un réglage d'affichage : enregistré aussi en mode lecture
     if (saveAppearanceTimer) window.clearTimeout(saveAppearanceTimer);
     saveAppearanceTimer = window.setTimeout(async () => {
       try {

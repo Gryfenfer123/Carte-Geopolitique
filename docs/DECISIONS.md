@@ -169,3 +169,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Demande de Martin** : même richesse, présentation plus claire ; une couleur par pays partout ; les 13 catégories en vrais titres ; pas de petits textes. « Un véritable outil d'analyse des pays ».
 - Plein écran au lieu du panneau latéral. Couleurs dans `tokens.css` (`--d-pays-1` à `4`), partagées avec « Classement et évolution » (contrastes et daltonisme contrôlés ; lettre A à D en plus de la couleur).
 - Ajouts d'analyse, calculés sur les chiffres déjà présents : rang mondial (1 = valeur la plus haute, pas « le meilleur ») et mention quand les années comparées diffèrent.
+
+## 2026-12-27 — Carte ouverte en mode lecture
+- **Demande de Martin** : consultation agréable, pas de manipulation accidentelle. Même pour un administrateur, la carte s'ouvre en lecture ; l'édition s'active avec « Quitter le mode lecture » et n'est pas mémorisée d'une visite à l'autre.
+- Les couleurs de la carte sont un réglage d'affichage : elles restent enregistrées en mode lecture.

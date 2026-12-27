@@ -224,7 +224,9 @@
    les tailles finales à l'écran.
    --------------------------------------------------------------------- */
 .disputed-outline {
-  fill: transparent;
+  /* aplat léger + contour, de la couleur choisie dans « Couleurs de la carte » : visible sur les deux fonds */
+  fill: var(--disputed-line);
+  fill-opacity: 0.28;
   /* BUG CORRIGÉ (2026-10-06, retour de Martin : "il faut le nom du
      territoire contesté au survol, ex. Sahara occidental, Crimée,
      Cachemire — et non le nom du pays") : un remplissage `transparent`
@@ -247,7 +249,7 @@
   stroke: var(--accent);
 }
 
-.land-border.special {
+path.special {
   stroke: var(--disputed-line) !important;
   stroke-width: 0.9px !important;
   stroke-dasharray: none;
@@ -355,19 +357,19 @@
 }
 
 .city-dot {
-  fill: var(--text);
-  stroke: #000;
-  stroke-width: 0.4px;
-  opacity: 0.9;
+  fill: #fff;
+  stroke: #0b1224;
+  stroke-width: 1px;
   cursor: pointer;
 }
 .city-label {
-  fill: var(--text);
+  /* blanc avec contour sombre, quel que soit le thème : lisible sur le satellite comme sur le vectoriel */
+  fill: #fff;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
   paint-order: stroke;
-  stroke: #000;
+  stroke: #0b1224;
   stroke-width: 3px;
   stroke-linejoin: round;
   pointer-events: none;

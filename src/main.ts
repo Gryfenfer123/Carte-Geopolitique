@@ -315,7 +315,7 @@ supabase.auth.getSession().then(async ({ data }) => {
 // RE-RENDU : readonlyChangeListeners ci-dessous laisse chaque module
 // s'abonner pour rafraîchir ce qu'il affiche déjà à l'écran (panneau
 // ouvert, dossier déjà affiché…) sans attendre une prochaine ouverture.
-let globalReadOnlyPreview = false; // choix explicite d'un compte admin (off par défaut)
+let globalReadOnlyPreview = true; // lecture par défaut à chaque ouverture (demande de Martin, 2026-12-27) ; l'édition se choisit
 const readonlyChangeListeners: (() => void)[] = [];
 function onReadOnlyModeChanged(fn: () => void) {
   readonlyChangeListeners.push(fn);
@@ -339,7 +339,7 @@ function applyReadOnlyState() {
     readonlyBtn.textContent = active ? "Quitter le mode lecture" : "Mode lecture";
     readonlyBtn.title = active
       ? "Revenir au mode édition"
-      : "Prévisualiser l'atlas comme un visiteur en lecture seule";
+      : "Revenir en lecture seule";
     readonlyBtn.classList.toggle("active", active);
   }
   readonlyChangeListeners.forEach((fn) => fn());
