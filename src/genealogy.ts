@@ -45,7 +45,7 @@
 import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
-import { boundsOf, initialView } from "./genealogyView";
+import { boundsOf, initialView, topRowCenterX } from "./genealogyView";
 import { branchColor, computeBranches, computeGenerationRows } from "./genealogyBranches";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
 import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
@@ -382,9 +382,10 @@ export function initGenealogySystem(deps: {
   let viewTouched = false;
   function fitInitialView() {
     if (viewTouched) return;
-    const b = boundsOf(Array.from(displayPos.values()), CARD_W, CARD_H);
+    const pts = Array.from(displayPos.values());
+    const b = boundsOf(pts, CARD_W, CARD_H);
     if (!b) return;
-    const v = initialView(b, canvasWrap.clientWidth, canvasWrap.clientHeight);
+    const v = initialView(b, canvasWrap.clientWidth, canvasWrap.clientHeight, topRowCenterX(pts, CARD_W, CARD_H));
     zoomTransform = d3.zoomIdentity.translate(v.x, v.y).scale(v.k);
     d3.select(canvasWrap as unknown as HTMLDivElement).call(zoomBehavior.transform, zoomTransform);
   }

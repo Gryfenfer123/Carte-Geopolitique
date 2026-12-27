@@ -1,4 +1,4 @@
-import {initialView,boundsOf} from './view.mjs';
+import {initialView,boundsOf,topRowCenterX} from './view.mjs';
 const ok=(c,m)=>{if(!c){console.log('ECHEC',m);process.exitCode=1}};
 const b1=boundsOf([{x:0,y:0},{x:600,y:640}],300,340);
 let v=initialView(b1,1200,700); ok(v.k===0.7&&Math.abs(v.k-Math.min(1,(700-120)/980))<1e-9||v.k<=1,'petit arbre entier');
@@ -9,4 +9,6 @@ ok(v.k>=0.19,'plancher lisibilité'); ok(v.y===60,'calé en haut');
 const b3=boundsOf([{x:-2000,y:100},{x:-1500,y:400}],300,340);
 v=initialView(b3,1000,700); ok(v.x+b3.minX*v.k>=0&&v.x+b3.maxX*v.k<=1000,'positions négatives');
 ok(boundsOf([],300,340)===null,'vide');
+const fx=topRowCenterX([{x:4000,y:0},{x:4400,y:0},{x:100,y:640}],300,340); ok(fx===4350,'souche');
+v=initialView(b2,1200,700,4350); ok(Math.abs(v.x+4350*v.k-600)<1e-6,'centré sur la souche');
 console.log(process.exitCode?'KO':'vue ok');
