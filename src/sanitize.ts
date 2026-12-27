@@ -212,15 +212,6 @@ export function entryPlainText(entry: DossierEntryLike | null | undefined): stri
   return "";
 }
 
-export function wordCountForEntry(entry: DossierEntryLike | null | undefined): number {
-  const t = entryPlainText(entry).trim();
-  return t ? t.split(/\s+/).length : 0;
-}
-
-export function readingTimeMinutes(words: number): number {
-  return Math.max(1, Math.round(words / 200));
-}
-
 // --- YouTube (vignette + bouton lecture plutôt qu'un <iframe>) -------------
 export function extractYouTubeId(url: string | null | undefined): string | null {
   if (!url) return null;

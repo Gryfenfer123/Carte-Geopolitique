@@ -36,6 +36,21 @@ export function createGroupHero(api: HeroApi) {
     h.hidden = !org;
     if (!org) return;
 
+    // Date de création, en haut à droite de l'encadré (placée avant le reste : elle flotte à droite).
+    if (org.foundedYear) {
+      const created = document.createElement("div");
+      created.className = "gh-created";
+      const year = document.createElement("strong");
+      year.textContent = "Date de création : " + org.foundedYear;
+      created.appendChild(year);
+      if (org.foundedNote) {
+        const note = document.createElement("span");
+        note.textContent = org.foundedNote;
+        created.appendChild(note);
+      }
+      h.appendChild(created);
+    }
+
     const fam = org.familyId ? api.familyName(org.familyId) : null;
     if (fam) {
       const k = document.createElement("div");

@@ -45,7 +45,6 @@
   box-sizing: content-box; border: 3px solid var(--d-paper);
 }
 #dossier-subtitle { margin: 0 0 30px; font: 600 13px var(--font-ui); text-transform: none; letter-spacing: 0; color: var(--d-ink); opacity: 0.8; }
-#dossier-summary-stats { margin: 0 0 20px; font: 500 13px var(--font-ui); color: var(--d-ink); }
 
 /* Fil d'Ariane et retour */
 #dossier-theme-view { padding-top: 4px; }

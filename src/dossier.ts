@@ -28,8 +28,6 @@ import type { Session } from "@supabase/supabase-js";
 import {
   sanitizeDossierHTML,
   entryPlainText,
-  wordCountForEntry,
-  readingTimeMinutes,
   extractYouTubeId,
   type DossierEntryLike,
 } from "./sanitize";
@@ -1697,28 +1695,14 @@ export function initFicheDossierSystem(deps: {
       }
       return;
     }
-    const cats = orderedCategories();
-    cats.forEach(([id, cat]) => {
-      const inCat = entries.filter((e) => (e.category_id || null) === id);
-      if (!inCat.length) return;
-      const title = document.createElement("div");
-      title.className = "dossier-cat-section-title";
-      title.textContent = cat.name;
-      container.appendChild(title);
-      inCat.forEach((entry) => container.appendChild(buildEntryEl(entry)));
-    });
-    const uncategorized = entries.filter((e) => !e.category_id || !categoryDocs.has(e.category_id));
-    if (uncategorized.length) {
-      const title = document.createElement("div");
-      title.className = "dossier-cat-section-title";
-      title.textContent = "Non classé";
-      container.appendChild(title);
-      uncategorized.forEach((entry) => container.appendChild(buildEntryEl(entry)));
-    }
-    if (!container.children.length) {
-      container.innerHTML =
-        '<p class="muted">Aucune entrée pour le moment. Utilisez les boutons ci-dessus pour ajouter du texte, une photo ou un lien.</p>';
-    }
+    // Vue « Non classé » : seulement les entrées sans thème (la vue « Toutes les entrées » a été retirée).
+    const uncategorized = entries.filter(isUncategorized);
+    uncategorized.forEach((entry) => container.appendChild(buildEntryEl(entry)));
+    if (!uncategorized.length) container.innerHTML = '<p class="muted">Aucune entrée non classée.</p>';
+  }
+
+  function isUncategorized(e: { category_id: string | null }): boolean {
+    return !e.category_id || !categoryDocs.has(e.category_id);
   }
 
   // Le bouton "+ Hémicycle" n'a de sens que pour les catégories "Politique"
@@ -1758,7 +1742,7 @@ export function initFicheDossierSystem(deps: {
     let deepestSectionName: string | null = null;
     if (activeCategory === "__all__") {
       backBtn.style.display = "";
-      heading.textContent = "Toutes les entrées";
+      heading.textContent = "Non classé";
       backBtn.textContent = "← Sommaire";
     } else {
       backBtn.style.display = "";
@@ -1952,33 +1936,34 @@ export function initFicheDossierSystem(deps: {
     return card;
   }
 
+  function buildUncategorizedCard(): HTMLElement {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "dossier-summary-card";
+    const banner = document.createElement("div");
+    banner.className = "dsc-banner";
+    banner.style.backgroundImage = categoryBannerGradient("__all__");
+    const body = document.createElement("div");
+    body.className = "dsc-body";
+    const nameEl = document.createElement("div");
+    nameEl.className = "dsc-name";
+    nameEl.textContent = "Non classé";
+    body.appendChild(nameEl);
+    card.append(banner, body);
+    card.addEventListener("click", () => showThemeView("__all__"));
+    return card;
+  }
+
   function renderDossierSummary() {
-    const statsEl = $("dossier-summary-stats");
     const themesEl = $("dossier-summary-themes");
     themesEl.innerHTML = "";
     const cats = orderedCategories();
-    let totalWords = 0;
-    currentEntries.forEach((e) => (totalWords += wordCountForEntry(e as DossierEntryLike)));
-    const activeCount = cats.filter(([id]) => currentEntries.some((e) => (e.category_id || null) === id)).length;
-    statsEl.textContent =
-      activeCount +
-      " thème(s) actif(s) · " +
-      currentEntries.length +
-      " entrée(s) au total" +
-      (totalWords ? " · " + totalWords + " mots (~" + readingTimeMinutes(totalWords) + " min de lecture)" : "");
-    if (currentEntries.length) {
-      const allLink = document.createElement("button");
-      allLink.type = "button";
-      allLink.className = "btn-small";
-      allLink.style.marginLeft = "6px";
-      allLink.textContent = "Voir toutes les entrées";
-      allLink.addEventListener("click", () => showThemeView("__all__"));
-      statsEl.appendChild(allLink);
-    }
     cats.forEach(([id, cat]) => {
       const inCat = currentEntries.filter((e) => (e.category_id || null) === id);
       themesEl.appendChild(buildSummaryCard(id, cat, inCat.length));
     });
+    // Entrées sans thème : une carte à part, pour qu'elles restent accessibles.
+    if (currentEntries.some(isUncategorized)) themesEl.appendChild(buildUncategorizedCard());
     if (isAdmin()) {
       const newCard = document.createElement("button");
       newCard.type = "button";

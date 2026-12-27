@@ -30,7 +30,6 @@ export const GABARIT_DOSSIER = `
         <div id="dossier-subtitle" class="muted">Dossier complet</div>
 
         <div id="dossier-summary">
-          <div id="dossier-summary-stats" class="muted"></div>
           <div id="dossier-summary-themes"></div>
         </div>
 

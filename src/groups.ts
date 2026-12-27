@@ -60,6 +60,8 @@ type Group = {
   category_id: string | null;
   created_by: string | null;
   members: Set<string>;
+  founded_year?: number | null;
+  founded_note?: string | null;
   // Statut de chaque pays membre dans l'organisation (groupes_v5) : « Membre », « Pays candidat »…
   status: Map<string, MemberStatus>;
 };
@@ -247,7 +249,7 @@ export function initGroupsSystem(deps: {
   }
   async function loadGroups() {
     const [{ data: groupRows }, { data: memberRows }] = await Promise.all([
-      supabase.from("groups").select("id, name, color, category_id, created_by, kind"),
+      supabase.from("groups").select("id, name, color, category_id, created_by, kind, founded_year, founded_note"),
       fetchAll<{ group_id: string; country_id: string; status: string | null; status_rank: number | null }>((a, b) => supabase.from("group_members").select("group_id, country_id, status, status_rank").order("group_id").order("country_id").range(a, b)),
     ]);
     groupDocs.clear();
@@ -260,6 +262,8 @@ export function initGroupsSystem(deps: {
         color: row.color || "#e8b34a",
         category_id: row.category_id,
         created_by: row.created_by,
+        founded_year: row.founded_year,
+        founded_note: row.founded_note,
         members: new Set(),
         status: new Map(),
       });
@@ -591,6 +595,8 @@ export function initGroupsSystem(deps: {
       color: gr.color,
       familyId: gr.category_id,
       members: gr.status,
+      foundedYear: gr.founded_year,
+      foundedNote: gr.founded_note,
     }));
   }
   function countryInfo(iso3: string) {

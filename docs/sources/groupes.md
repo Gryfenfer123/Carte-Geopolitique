@@ -188,3 +188,23 @@ Demande de Martin : « pour toutes les infos imprécises, vérifier toutes les s
 **À refaire le 1er janvier 2027** : Conseil de sécurité (nouveaux élus).
 
 **Mise à niveau du barème (Martin, 2026-12-26 : 3 sources fiables et indépendantes au minimum).** **Précision le même jour : hiérarchie des sources.** Les listes de composition publiées par l'organisation elle-même (OTAN pour ses membres et partenaires, ONU pour le Conseil de sécurité, Commission pour les candidats à l'UE, Mercosur pour ses États, BCE/Commission pour zone euro et Schengen) sont de **niveau A : une source de référence suffit**. Elles sont donc conformes, sans recoupement supplémentaire à chercher. Toutes ont en plus au moins une 2e source concordante, sauf Dialogue méditerranéen / Initiative d'Istanbul / partenaires dans le monde (OTAN seule, niveau A, accepté).
+
+## Dates de création — 27 décembre 2026 (groupes_v7)
+Consultées le 27/12/2026 (extraits des pages, via recherche). Source officielle ou institutionnelle faisant autorité pour chaque date ; pages web protégées par leurs éditeurs, seule la date (un fait) est reprise. Pour le BRICS, le choix de 2006 suit le ministère indien ; d'autres retiennent 2009 (premier sommet) : la fiche le précise.
+
+| Organisation | Année | Précision affichée | Source |
+|---|---|---|---|
+| ASEAN | 1967 | Déclaration de Bangkok, 8 août 1967. | https://asean.org/about-asean/the-founding-of-asean/ |
+| BRICS | 2006 | Pas de traité fondateur : groupe formalisé en 2006, premier sommet en 2009, Afrique du Sud ajoutée en 2010-2011. | https://fsi.mea.gov.in/Portal/ForeignRelation/BRICS-2025.pdf |
+| Commonwealth | 1949 | Commonwealth moderne : Déclaration de Londres. Forme antérieure : statut de Westminster, 1931. | https://thecommonwealth.org/london-declaration-1949 |
+| Conseil de sécurité de l'ONU | 1945 | Charte des Nations unies en vigueur le 24 octobre 1945 ; première réunion en janvier 1946. | https://www.un.org/en/node/129681 |
+| Espace Schengen | 1995 | Frontières intérieures supprimées en 1995. Accord signé en 1985, convention en 1990. | https://eur-lex.europa.eu/EN/legal-content/summary/schengen.html |
+| Mercosur | 1991 | Traité d'Asunción signé le 26 mars 1991, en vigueur le 29 novembre 1991. | https://www.wipo.int/wipolex/en/treaties/details/436 |
+| OCS (Organisation de coopération de Shanghai) | 2001 | Déclaration de Shanghai, 15 juin 2001 ; charte en vigueur en 2003. | https://eng.sectsco.org/20231127/1168690.html |
+| OIF (Organisation internationale de la Francophonie) | 1970 | Convention de Niamey, 20 mars 1970 (ACCT) ; nom actuel depuis 2005. | https://www2.assemblee-nationale.fr/europe-et-international/activites-parlementaires-internationales/la-francophonie/presentation-generale ; https://www.diplomatie.gouv.fr/en/french-foreign-policy/francophony-and-the-french-language/la-francophonie-an-area-of-multilateral-cooperation |
+| OMC (Organisation mondiale du commerce) | 1995 | Accord de Marrakech signé en 1994, en vigueur le 1er janvier 1995. | https://www.wto.org/english/docs_E/legal_e/legal_e.htm |
+| OPEP (Organisation des pays exportateurs de pétrole) | 1960 | Conférence de Bagdad, 10-14 septembre 1960. | https://www.opec.org/pr-detail/206-14-sep-2021.html |
+| OTAN | 1949 | Traité de Washington signé le 4 avril 1949, en vigueur le 24 août 1949. | https://www.nato.int/cps/en/natohq/topics_67656.htm ; https://www.cvce.eu/en/obj/the_north_atlantic_treaty_washington_4_april_1949-en-b9081831-6c1f-44fa-993a-50db7376de1a.html |
+| Union africaine | 2002 | Lancée en juillet 2002 à Durban (Acte constitutif signé en 2000). Succède à l'OUA, fondée en 1963. | https://au.int/index%2ephp/ar/node/34613 |
+| Union européenne | 1993 | Traité de Maastricht signé en 1992, en vigueur le 1er novembre 1993. Précédée de la CEE (1957). | https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/maastricht-treaty ; https://blogs.loc.gov/law/2018/11/happy-birthday-european-union/ |
+| Zone euro | 1999 | Lancement de l'euro le 1er janvier 1999 (11 pays) ; pièces et billets en 2002. | https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Euro_area |

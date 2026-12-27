@@ -15,6 +15,8 @@ export type OrgView = {
   color: string;
   familyId: string | null;
   members: Map<string, MemberStatus>; // code ISO A3 -> statut
+  foundedYear?: number | null; // année de création (groupes_v7)
+  foundedNote?: string | null; // ce que désigne cette année (traité, entrée en vigueur…)
 };
 
 export type StatusBucket = { label: string; rank: number; isos: string[] };

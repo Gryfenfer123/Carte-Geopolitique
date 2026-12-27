@@ -64,7 +64,7 @@ export function renderMemberBuckets(
   container.innerHTML = "";
   buckets.forEach((b) => {
     const sec = el("details", "gd-bucket");
-    if (b.isos.length <= 40) sec.open = true;
+    sec.open = true; // membres visibles dès l'ouverture (demande de Martin, 2026-12-27)
     const sum = el("summary", "gd-bucket-title");
     sum.appendChild(toneSwatch(color, b.rank));
     sum.appendChild(el("span", "gd-bucket-label", b.label));
