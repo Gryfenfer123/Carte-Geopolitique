@@ -68,6 +68,8 @@ export function initPoiSystem(deps: {
   // corps/fermeture/closeOtherSidePanels) — on le réutilise pour afficher un
   // POI cliqué (avec un bouton Supprimer), au lieu de dupliquer un panneau.
   closeOtherSidePanels: (exceptId: string) => void;
+  /** Bouton « Ouvrir la fiche » du point d\'intérêt (ficheElementLien.ts). */
+  boutonFiche: (id: string) => HTMLElement;
   // Ouvre le panneau de connexion (réutilise #auth-trigger) quand on tente
   // de créer un POI sans être connecté.
   openAuthPanel: () => void;
@@ -303,6 +305,7 @@ export function initPoiSystem(deps: {
       dl.append(dt2, dd2);
     }
     body.appendChild(dl);
+    body.appendChild(deps.boutonFiche(poi.id));
 
     if (isAdmin()) {
       const delBtn = document.createElement("button");
@@ -447,6 +450,7 @@ export function initPoiSystem(deps: {
   return {
     ready,
     redraw,
+    liste: (): PoiEntry[] => pois,
     handleMapClick,
     isPlacementActive,
     exitPlacementMode,

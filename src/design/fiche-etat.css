@@ -133,3 +133,7 @@
   .fe-haut { padding: 6px 10px; }
   .fe-membre, .fe-membres > li.courant { flex-wrap: wrap; gap: 2px 10px; }
 }
+
+/* ---------- Fiches des éléments de la carte (src/ficheElement.ts) ---------- */
+.fe-ouvrir { margin-top: 14px; width: 100%; }
+.fe-renvoi { font-size: 10.5px; color: var(--d-ink-2); }

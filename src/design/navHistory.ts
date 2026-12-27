@@ -46,6 +46,7 @@ function lireCouchesOuvertes(): Cle[] {
   if (document.getElementById("historical-toggle-btn")?.classList.contains("active")) res.push("historique");
   if (ouvert("comparaison-view")) res.push("comparaison"); // comparaison de deux cartes (par-dessus la carte historique)
   if (ouvert("fiche-etat-view")) res.push("fiche-etat"); // fiche d'un État historique (par-dessus la carte historique et la comparaison)
+  if (ouvert("fiche-element-view")) res.push("fiche-element"); // fiche d'un élément de la carte (port, détroit…)
   return res;
 }
 
@@ -74,6 +75,8 @@ function fermer(cle: Cle): void {
     cliquer("comparaison-close");
   } else if (cle === "fiche-etat") {
     cliquer("fiche-etat-close");
+  } else if (cle === "fiche-element") {
+    cliquer("fiche-element-close");
   }
 }
 

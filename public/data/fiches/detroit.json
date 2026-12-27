@@ -1,0 +1,248 @@
+{
+ "detroit-d-ormuz": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "Entre Oman et l'Iran ; relie le golfe Persique au golfe d'Oman et à la mer d'Arabie.",
+    "s": [
+     0
+    ]
+   },
+   "riverains": {
+    "texte": "Iran et Oman.",
+    "s": [
+     0
+    ]
+   },
+   "dimensions": {
+    "texte": "Assez profond et assez large pour les plus grands pétroliers.",
+    "s": [
+     0
+    ]
+   },
+   "commerce": {
+    "texte": "Environ un quart du pétrole transporté par mer et environ 20 % de la consommation mondiale de pétrole et produits liquides (1er semestre 2025).",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "20,9 millions de barils de pétrole par jour, et 11,4 milliards de pieds cubes de gaz naturel liquéfié par jour, soit plus de 20 % du commerce mondial de GNL (1er semestre 2025).",
+    "s": [
+     0
+    ]
+   },
+   "alternatives": {
+    "texte": "Oléoducs saoudien (est-ouest) et émirati (Abou Dabi), environ 4,7 millions de barils par jour à eux deux ; oléoduc iranien Goreh-Jask, environ 0,3 million.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "detroit-de-malacca": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "Relie l'océan Indien à l'océan Pacifique.",
+    "s": [
+     0
+    ]
+   },
+   "commerce": {
+    "texte": "Premier point de passage mondial pour le pétrole : 29 % du pétrole transporté par mer (1er semestre 2025).",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "23,2 millions de barils de pétrole par jour (1er semestre 2025).",
+    "s": [
+     0
+    ]
+   },
+   "alternatives": {
+    "texte": "Détroits de la Sonde et de Lombok (trajet plus long à travers l'archipel) ; oléoduc reliant la Birmanie au sud-ouest de la Chine.",
+    "s": [
+     0
+    ]
+   },
+   "geopolitique": {
+    "texte": "La piraterie y est une menace : les attaques ont augmenté après 2023, surtout près de Singapour.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "detroit-de-bab-el-mandeb": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "Entre la Corne de l'Afrique et le Moyen-Orient ; relie la mer Rouge au golfe d'Aden et à la mer d'Arabie.",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "4,2 millions de barils de pétrole par jour (1er semestre 2025), contre 9,3 millions en 2023.",
+    "s": [
+     0
+    ]
+   },
+   "alternatives": {
+    "texte": "Contourner l'Afrique par le cap de Bonne-Espérance.",
+    "s": [
+     0
+    ]
+   },
+   "evenements": {
+    "texte": "Depuis novembre 2023 : attaques houthies contre des navires de commerce en mer Rouge.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "bosphore": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "Les détroits turcs (Bosphore et Dardanelles) séparent l'Europe de l'Asie, en Turquie. Le Bosphore relie la mer Noire à la mer de Marmara.",
+    "s": [
+     0
+    ]
+   },
+   "riverains": {
+    "texte": "Turquie.",
+    "s": [
+     0
+    ]
+   },
+   "dimensions": {
+    "texte": "Environ 17 milles marins de long (environ 31 km). Les détroits turcs font moins d'un demi-mille marin (moins de 900 m) à leur point le plus étroit.",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "3,3 millions de barils de pétrole par jour (1er semestre 2025). Plus de 45 000 navires ont franchi les détroits turcs en 2024.",
+    "s": [
+     0
+    ]
+   },
+   "alternatives": {
+    "texte": "Pour le pétrole : oléoducs Bakou-Tbilissi-Ceyhan et Irak-Turquie.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "dardanelles": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "Les détroits turcs (Bosphore et Dardanelles) séparent l'Europe de l'Asie, en Turquie. Les Dardanelles relient la mer de Marmara à la mer Égée.",
+    "s": [
+     0
+    ]
+   },
+   "riverains": {
+    "texte": "Turquie.",
+    "s": [
+     0
+    ]
+   },
+   "dimensions": {
+    "texte": "Environ 37 milles marins de long (environ 69 km). Les détroits turcs font moins d'un demi-mille marin (moins de 900 m) à leur point le plus étroit.",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "3,7 millions de barils de pétrole par jour (1er semestre 2025). Plus de 45 000 navires ont franchi les détroits turcs en 2024.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "canal-de-suez": {
+  "avertissement": "Chiffres du premier semestre 2025 (EIA) : ils ne décrivent pas la situation actuelle du trafic.",
+  "sources": [
+   {
+    "titre": "U.S. Energy Information Administration (EIA), « World Oil Transit Chokepoints » (mise à jour du 3 mars 2026)",
+    "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+    "consulte": "2026-12-27"
+   }
+  ],
+  "champs": {
+   "localisation": {
+    "texte": "En Égypte ; relie la mer Rouge à la mer Méditerranée.",
+    "s": [
+     0
+    ]
+   },
+   "riverains": {
+    "texte": "Égypte.",
+    "s": [
+     0
+    ]
+   },
+   "flux": {
+    "texte": "4,9 millions de barils de pétrole par jour pour le canal et l'oléoduc SUMED réunis (1er semestre 2025), contre 8,8 millions en 2023.",
+    "s": [
+     0
+    ]
+   },
+   "alternatives": {
+    "texte": "Oléoduc SUMED (capacité 2,5 millions de barils par jour) ; sinon le cap de Bonne-Espérance, soit environ 15 jours de plus entre la mer d'Arabie et l'Europe.",
+    "s": [
+     0
+    ]
+   },
+   "evenements": {
+    "texte": "Depuis fin 2023 : attaques en mer Rouge, qui ont fait baisser les passages.",
+    "s": [
+     0
+    ]
+   }
+  }
+ }
+}

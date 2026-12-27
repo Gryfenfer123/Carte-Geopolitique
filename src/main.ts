@@ -15,6 +15,9 @@ import { initLinksSystem, type LinkEntityKind } from "./links";
 import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
+import { cleFleuve, creerCarteFiches, type DonneesCarte } from "./ficheElementCarte";
+import { boutonFicheElement } from "./ficheElementLien";
+import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { initCompareSystem } from "./comparateur";
 import { initClassement, type Ouverture } from "./classement";
@@ -1125,7 +1128,7 @@ function hideEntityTip() {
 // L'artifact ouvre ici une "fiche" complète (dossier persistant, hors
 // périmètre de ce portage). On affiche à la place, dans le même panneau
 // latéral que les pays, un résumé minimal de l'entité cliquée.
-function showInfraEntity(kindLabel: string, name: string, lines: [string, string][]) {
+function showInfraEntity(kindLabel: string, name: string, lines: [string, string][], fiche?: [Categorie, string]) {
   selectedCountry = null;
   selectionLayer.select(null);
   closeOtherSidePanels("infra-panel");
@@ -1140,11 +1143,33 @@ function showInfraEntity(kindLabel: string, name: string, lines: [string, string
         .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
         .join("")}
     </dl>
-    <p style="margin-top:10px;color:var(--text-dim);font-size:12px;line-height:1.5;">
-      Fiche complète à connecter dans une prochaine étape.
-    </p>
   `;
+  if (fiche) panelBody.appendChild(boutonFicheElement(fiche[0], fiche[1], carteFiches));
 }
+
+const carteFiches = creerCarteFiches({
+  donnees: () => ({
+    ports,
+    straits,
+    pipelines,
+    bases,
+    naturalFeatures,
+    cables,
+    rivers,
+    lakes: lakes as unknown as DonneesCarte["lakes"],
+    pois: poiSystem.liste(),
+    typesBase: baseTypeFr,
+    typesNature: NATURAL_TYPE_FR,
+    paysAuPoint: (lonlat) => {
+      const f = sovFeatures.find((x) => d3.geoContains(x as unknown as GeoJSON.GeoJSON, lonlat));
+      if (!f) return null;
+      const nom = (f.properties as unknown as CountryProps).name;
+      return frenchCountryName(nom) || nom;
+    },
+  }),
+  slug: slugify,
+  volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),
+});
 
 const gDisputed = overlayG.append("g").attr("id", "disputed-layer").style("display", "none");
 const gPipelines = overlayG.append("g").attr("id", "pipelines-layer").style("display", "none");
@@ -1285,6 +1310,7 @@ const poiSystem = initPoiSystem({
     if (groupsSystem.isMapAddModeActive()) groupsSystem.exitMapAddMode();
   },
   closeOtherSidePanels: (exceptId) => closeOtherSidePanels(exceptId),
+  boutonFiche: (id) => boutonFicheElement("poi", id, carteFiches),
   openAuthPanel: () => openAuthPanel(),
   showBanner: (text) => {
     const banner = document.getElementById("link-banner");
@@ -1526,7 +1552,7 @@ function redrawInfraLayers() {
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]]);
+        showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]], ["pipeline", pipelineSlug(d)]);
       });
   }
 
@@ -1554,7 +1580,7 @@ function redrawInfraLayers() {
         showInfraEntity("Câble sous-marin", d.cable.name, [
           ["Propriétaire", d.cable.owner],
           ["Note", d.cable.note],
-        ]);
+        ], ["cable", cableSlug(d.cable)]);
       });
   }
 
@@ -1576,7 +1602,12 @@ function redrawInfraLayers() {
       .attr("data-slug", riverSlug)
       .attr("d", (d) => pipelineLine(d.points))
       .on("mousemove", (event, d) => showEntityTip(event, d.name))
-      .on("mouseleave", hideEntityTip);
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Fleuve ou rivière", cleFleuve(d.name), [], ["fleuve", slugify(cleFleuve(d.name))]);
+      });
 
     // --- Lacs (fusionnés dans la même entrée de légende que les fleuves) -----
     gLakes
@@ -1586,7 +1617,12 @@ function redrawInfraLayers() {
       .attr("class", "lake")
       .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
       .on("mousemove", (event, d) => showEntityTip(event, d.name))
-      .on("mouseleave", hideEntityTip);
+      .on("mouseleave", hideEntityTip)
+      .on("click", (event, d) => {
+        if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
+        event.stopPropagation();
+        showInfraEntity("Lac", d.name, [], ["lac", slugify(d.name)]);
+      });
   }
 
   // --- Bases militaires --------------------------------------------------
@@ -1613,7 +1649,7 @@ function redrawInfraLayers() {
           ["Puissance", d.power],
           ["Type", baseTypeFr[d.type] || d.type],
           ["Note", d.note],
-        ]);
+        ], ["base", baseSlug(d)]);
       });
   }
 
@@ -1647,7 +1683,7 @@ function redrawInfraLayers() {
         showInfraEntity("Zone naturelle", d.name, [
           ["Type", NATURAL_TYPE_FR[d.type]],
           ["Note", d.note],
-        ]);
+        ], ["zone", naturalSlug(d)]);
       });
   }
 
@@ -1671,7 +1707,7 @@ function redrawInfraLayers() {
         showInfraEntity("Port", d.name, [
           ["Pays", d.country],
           ["Rang mondial (conteneurs)", rank === 1 ? "1er" : rank + "e"],
-        ]);
+        ], ["port", portSlug(d)]);
       });
   }
 
@@ -1695,7 +1731,7 @@ function redrawInfraLayers() {
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        showInfraEntity("Détroit", d.name, [["Note", d.note]]);
+        showInfraEntity("Détroit", d.name, [["Note", d.note]], ["detroit", straitSlug(d)]);
       });
   }
 
@@ -1946,18 +1982,18 @@ function selectStaticSearchEntry(entry: StaticSearchEntry) {
     showInfraEntity("Port", d.name, [
       ["Pays", d.country],
       ["Rang mondial (conteneurs)", rank === 1 ? "1er" : rank + "e"],
-    ]);
+    ], ["port", portSlug(d)]);
   } else if (entry.kind === "strait") {
     const d = straits.find((s) => straitSlug(s) === entry.id);
     if (!d) return;
     flyToLonLat([d.lon, d.lat], 7);
-    showInfraEntity("Détroit", d.name, [["Note", d.note]]);
+    showInfraEntity("Détroit", d.name, [["Note", d.note]], ["detroit", straitSlug(d)]);
   } else if (entry.kind === "pipeline") {
     const d = pipelines.find((p) => pipelineSlug(p) === entry.id);
     if (!d) return;
     const mid = d.points[Math.floor(d.points.length / 2)] || d.points[0];
     if (mid) flyToLonLat(mid, 6);
-    showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]]);
+    showInfraEntity(d.kind === "gaz" ? "Gazoduc" : "Oléoduc", d.name, [["Note", d.note]], ["pipeline", pipelineSlug(d)]);
   } else if (entry.kind === "base") {
     const d = bases.find((b) => baseSlug(b) === entry.id);
     if (!d) return;
@@ -1966,7 +2002,7 @@ function selectStaticSearchEntry(entry: StaticSearchEntry) {
       ["Puissance", d.power],
       ["Type", baseTypeFr[d.type] || d.type],
       ["Note", d.note],
-    ]);
+    ], ["base", baseSlug(d)]);
   } else if (entry.kind === "cable") {
     const d = cables.find((c) => cableSlug(c) === entry.id);
     if (!d) return;
@@ -1976,7 +2012,7 @@ function selectStaticSearchEntry(entry: StaticSearchEntry) {
     showInfraEntity("Câble sous-marin", d.name, [
       ["Propriétaire", d.owner],
       ["Note", d.note],
-    ]);
+    ], ["cable", cableSlug(d)]);
   } else if (entry.kind === "capital") {
     const d = cities.find((c) => capitalSlug(c) === entry.id);
     if (!d) return;
