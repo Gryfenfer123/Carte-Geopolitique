@@ -227,12 +227,12 @@ export function initSearchSystem(deps: {
   };
   let dossierIndexCache: DossierIndex | null = null;
   let dossierIndexLoading: Promise<DossierIndex | null> | null = null;
-  // force=true (page Favoris, demande de Martin, 2026-10-14) : re-télécharge
+  // force=true (page Sources et tableau Favoris) : re-télécharge
   // l'index même s'il est déjà en cache — la barre de recherche tolère un
   // index un peu daté (on le reconstruit silencieusement en tâche de fond,
-  // voir runTopSearch), mais une page Favoris ouverte exprès par l'usager
+  // voir runTopSearch), mais une page ouverte exprès par l'usager
   // doit refléter les favoris/retraits tout juste faits (ex. on vient de
-  // cliquer l'étoile d'une entrée puis on ouvre directement la page Favoris).
+  // cliquer l'étoile d'une entrée puis on ouvre directement les Favoris).
   const TABLES_RECHERCHE = ["dossier_entries", "dossier_sections", "dossier_categories", "country_links"];
   let tamponIndex: string | null = null;
   async function ensureDossierIndexLoaded(force = false) {
@@ -386,16 +386,6 @@ export function initSearchSystem(deps: {
   function buildDossierEntryEntries(): UnifiedSearchResult[] {
     if (!dossierIndexCache) return [];
     return dossierIndexCache.entries.map(dossierEntryRowToResult);
-  }
-  // Page Favoris (bouton du bandeau global, à côté de "Mode lecture" —
-  // demande de Martin, 2026-10-14) : liste de TOUTES les entrées marquées
-  // favorites (étoile ⭐, entry.favorite), tous dossiers confondus — jusqu'ici
-  // il n'existait aucun endroit pour les retrouver une fois ajoutées (seul
-  // le bouton étoile sur l'entrée elle-même existait). Regroupées par
-  // dossier d'origine pour rester lisibles (voir renderFavoritesPanel).
-  function buildFavoriteEntries(): (UnifiedSearchResult & { kind: "dossier-entry" })[] {
-    if (!dossierIndexCache) return [];
-    return dossierIndexCache.entries.filter((row) => row.favorite).map(dossierEntryRowToResult);
   }
   // Page Sources, partie "agrégation automatique" (demande de Martin,
   // 2026-10-14, confirmée "les deux") : une ligne par source citée dans une
@@ -585,73 +575,6 @@ export function initSearchSystem(deps: {
   }
 
   // ===========================================================================
-  // Page Favoris — panneau latéral (#favorites-panel), ouvert depuis le
-  // bouton du bandeau global juste à côté de "Mode lecture" (main.ts). Même
-  // motif d'injection que les autres panneaux (#indicators-panel, etc.) :
-  // on construit le HTML dans un conteneur temporaire puis on déplace ses
-  // enfants dans <body> (voir initIndicatorsSystem pour le même geste).
-  // ===========================================================================
-  const favRoot = document.createElement("div");
-  favRoot.innerHTML = `
-    <div id="favorites-panel" class="panel side-panel">
-      <button class="close-x" id="favorites-close" aria-label="Fermer">&times;</button>
-      <h2>Favoris</h2>
-      <p class="muted" id="favorites-empty">Aucun favori pour le moment — cliquez sur l'étoile ⭐ d'une entrée de texte, photo ou lien pour l'ajouter ici.</p>
-      <div id="favorites-list"></div>
-    </div>
-  `;
-  while (favRoot.firstChild) document.body.appendChild(favRoot.firstChild);
-  document.getElementById("favorites-close")!.addEventListener("click", () => {
-    document.getElementById("favorites-panel")!.classList.remove("open");
-  });
-
-  async function renderFavoritesPanel() {
-    const list = document.getElementById("favorites-list")!;
-    const empty = document.getElementById("favorites-empty")!;
-    list.innerHTML = '<p class="muted">Chargement…</p>';
-    await ensureDossierIndexLoaded(true);
-    const favs = buildFavoriteEntries();
-    list.innerHTML = "";
-    empty.style.display = favs.length ? "none" : "";
-    const byOwner = new Map<string, { label: string; items: (UnifiedSearchResult & { kind: "dossier-entry" })[] }>();
-    favs.forEach((f) => {
-      const key = f.ownerType + ":" + f.ownerId;
-      if (!byOwner.has(key)) byOwner.set(key, { label: f.ownerLabel, items: [] });
-      byOwner.get(key)!.items.push(f);
-    });
-    Array.from(byOwner.values())
-      .sort((a, b) => a.label.localeCompare(b.label, "fr"))
-      .forEach((group) => {
-        const title = document.createElement("div");
-        title.className = "dossier-cat-section-title";
-        title.textContent = group.label;
-        list.appendChild(title);
-        group.items.forEach((item) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "favorite-item";
-          const titleEl = document.createElement("span");
-          titleEl.className = "favorite-item-title";
-          titleEl.textContent = item.label;
-          const subEl = document.createElement("span");
-          subEl.className = "favorite-item-sub";
-          subEl.textContent = item.sub;
-          btn.appendChild(titleEl);
-          btn.appendChild(subEl);
-          btn.addEventListener("click", () => {
-            document.getElementById("favorites-panel")!.classList.remove("open");
-            void selectResult(item);
-          });
-          list.appendChild(btn);
-        });
-      });
-  }
-  async function openFavoritesPanel() {
-    document.getElementById("favorites-panel")!.classList.add("open");
-    await renderFavoritesPanel();
-  }
-
-  // ===========================================================================
   // Page Sources (#sources-panel, déjà présent dans le DOM — main.ts) :
   // sources générales (public.site_sources, schema_v25.sql, éditables par un
   // admin) + agrégation automatique des sources citées dans les dossiers
@@ -777,5 +700,12 @@ export function initSearchSystem(deps: {
     auCalme(() => searchIndexAll());
   }
 
-  return { openFavoritesPanel, renderSourcesPanel, preparer };
+  /** Toutes les pages connues de la recherche, et les entrées étoilées : sert au tableau Favoris (tableauPages.ts). */
+  async function catalogue() {
+    await Promise.all([ensureDossierIndexLoaded(true), ensureLinkIndexLoaded(supabase, !isLinkIndexFresh())]);
+    const favoris = new Set((dossierIndexCache?.entries ?? []).filter((r) => r.favorite).map((r) => r.id));
+    return { pages: searchIndexAll(), favoris };
+  }
+
+  return { catalogue, ouvrirResultat: selectResult, renderSourcesPanel, preparer };
 }

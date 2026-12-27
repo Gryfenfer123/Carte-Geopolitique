@@ -29,7 +29,7 @@ import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
 import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossiers";
-import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
+import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes, tableauDiffere } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
 import { brancherPont } from "./pontHistoire";
@@ -2185,13 +2185,25 @@ const searchSystem = initSearchSystem({
   revealSection: (sectionId, categoryId) => ficheDossier.revealSection(sectionId, categoryId),
   openGenealogyMember: (ownerType, ownerId, memberId) => ficheDeps.openGenealogyMember?.(ownerType, ownerId, memberId),
 });
-// Bouton "★ Favoris" du bandeau global, à côté de "Mode lecture" (demande
-// de Martin, 2026-10-14) — ouvre la page Favoris (#favorites-panel,
-// src/search.ts) listant toutes les entrées marquées favorites, tous
-// dossiers confondus.
-document.getElementById("favorites-toggle-btn")!.addEventListener("click", () => {
-  void searchSystem.openFavoritesPanel();
-});
+// Bouton « ★ Favoris » : ouvre le tableau blanc personnel (src/tableau.ts), chargé au premier clic.
+const ouvrirTableau = tableauDiffere(
+  {
+    supabase,
+    catalogue: searchSystem.catalogue,
+    ouvrirResultat: searchSystem.ouvrirResultat,
+    ouvrirPays: (slug) => {
+      const c = getAllCountryRefs().find((x) => x.slug === slug);
+      if (c) void ficheDossier.openDossier(c);
+      return !!c;
+    },
+    ouvrirEncyclopedie: () => ficheDossier.openEncyclopedieDossier(),
+    ouvrirArbre: (id) => openOwnerTree("entry", id),
+    ouvrirFrise: (id) => friseSystem.openForEntry(id),
+    nomDossier: getOwnerLabel,
+  },
+  signalerEchecChargement,
+);
+document.getElementById("favorites-toggle-btn")!.addEventListener("click", ouvrirTableau);
 
 // ---------------------------------------------------------------------------
 // Comparateur de pays (src/comparateur.ts) —

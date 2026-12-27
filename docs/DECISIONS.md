@@ -181,3 +181,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Dates** : affichées seulement si confirmées par une source autre que Wikipédia ; sinon masquées (règle « dans le doute, on n'écrit pas »).
 - **Historique** : un ancien dirigeant n'est jamais supprimé ; on renseigne `end_date` et la fiche ne montre que les lignes sans date de fin.
 - **À venir** (à discuter avec Martin) : exécution planifiée de la synchro et proposition automatique des changements de dirigeants.
+
+## 2026-12-27 — Favoris : un tableau blanc personnel
+- **Demande de Martin** : « Favoris » (remplace la liste du 2026-10-14) devient un tableau blanc infini personnel ; nom, bouton et étoile inchangés.
+- Retirer une carte ne touche jamais à la page. Les entrées étoilées sont proposées en tête de « + Pages ».

@@ -1,0 +1,110 @@
+/* Tableau blanc « Favoris » (src/tableau.ts). Jetons de design uniquement : suit Jour et Nuit. */
+#favorites-panel.tableau {
+  display: none; position: fixed; z-index: 22; left: 124px; top: 68px; right: 16px; bottom: 16px;
+  flex-direction: column; overflow: hidden; background: var(--d-paper); color: var(--d-ink);
+  border-radius: var(--d-r-l); box-shadow: var(--d-elev-2);
+}
+#favorites-panel.tableau.open { display: flex; }
+/* Les réglages de la carte n'ont pas de sens sur le tableau. */
+body:has(#favorites-panel.open) :is(#legend-pill, #style-switch, #bottom-panel, #controls) { display: none; }
+
+.tableau .tb-barre { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--d-line-2); flex-wrap: wrap; }
+.tableau .tb-titre { margin: 0; font: 700 20px/1.2 var(--font-display); }
+.tableau .tb-etat { font-size: 12px; color: var(--d-ink-2); flex: 1; min-width: 0; }
+.tableau .tb-outils { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.tableau .tb-btn {
+  font: 600 13px var(--font-ui); color: var(--d-ink); background: transparent; border: 1px solid var(--d-line-2);
+  border-radius: var(--d-r-pill); padding: 5px 12px; cursor: pointer; white-space: nowrap;
+}
+.tableau .tb-btn:hover { background: var(--d-paper-2); }
+.tableau .tb-btn:disabled { opacity: 0.45; cursor: default; }
+.tableau .tb-plein { background: var(--d-btn-bg); color: var(--d-btn-fg); }
+.tableau .tb-plein:hover { background: var(--d-btn-bg); opacity: 0.9; }
+.tableau .tb-niveau { min-width: 62px; }
+.tableau .tb-danger { color: var(--d-danger); }
+.tableau .tb-btn.close-x { position: static; font-size: 18px; line-height: 1; margin-left: 8px; }
+
+.tableau .tb-corps { position: relative; flex: 1; min-height: 0; display: flex; }
+.tableau .tb-surface {
+  position: relative; flex: 1; min-width: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; outline: none;
+  background-color: var(--d-paper); background-image: radial-gradient(var(--d-line-2) 1.2px, transparent 1.3px);
+}
+.tableau .tb-surface:active { cursor: grabbing; }
+.tableau .tb-surface:focus-visible { box-shadow: inset 0 0 0 2px var(--d-focus); }
+.tableau .tb-monde { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.tableau .tb-vide { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); max-width: 420px; text-align: center; color: var(--d-ink-2); font-size: 15px; pointer-events: none; }
+.tableau .tb-rectangle { display: none; position: absolute; border: 1px dashed var(--d-ink); background: var(--d-line-2); pointer-events: none; }
+.tableau .tb-rectangle.open { display: block; }
+
+.tableau .tb-espace {
+  position: absolute; box-sizing: border-box; border-radius: var(--d-r-l); border: 1.5px solid var(--teinte);
+  background: color-mix(in srgb, var(--teinte) 13%, transparent);
+}
+.tableau .tb-espace-tete { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: var(--d-r-l) var(--d-r-l) 0 0; background: color-mix(in srgb, var(--teinte) 30%, transparent); cursor: move; }
+.tableau .tb-espace-tete strong { font: 700 18px/1.2 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableau .tb-espace-tete span { font-size: 12px; color: var(--d-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableau .tb-espace-tete span:empty { display: none; }
+
+.tableau .tb-carte {
+  position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 10px 14px 12px;
+  background: var(--d-paper); border: 1px solid var(--d-line); border-top: 5px solid var(--teinte);
+  border-radius: var(--d-r-m); box-shadow: var(--d-elev-1); cursor: move;
+}
+.tableau .tb-carte:hover { box-shadow: var(--d-elev-2); }
+.tableau .tb-carte > :not(.tb-port, .tb-taille, .tb-ouvrir) { overflow: hidden; min-height: 0; }
+.tableau .tb-type { flex: none; font-size: 11px; font-weight: 600; color: var(--d-ink-2); }
+.tableau .tb-nom { flex: none; max-height: 2.5em; font: 700 17px/1.25 var(--font-display); }
+.tableau .tb-contexte { flex: none; font-size: 12px; color: var(--d-ink-2); white-space: nowrap; text-overflow: ellipsis; }
+.tableau .tb-extrait { flex: 1; margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; }
+.tableau .choisi { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+.tableau .tb-carte.source, .tableau.relie .tb-carte:hover { outline: 2px dashed var(--d-ink); outline-offset: 3px; }
+.tableau .tb-ouvrir {
+  position: absolute; right: 8px; top: 6px; display: none; font: 600 11px var(--font-ui); cursor: pointer;
+  background: var(--d-btn-bg); color: var(--d-btn-fg); border: 0; border-radius: var(--d-r-pill); padding: 3px 9px;
+}
+.tableau .tb-carte:hover .tb-ouvrir, .tableau .tb-carte.choisi .tb-ouvrir { display: block; }
+.tableau .tb-port { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--d-paper); border: 2px solid var(--d-ink); box-sizing: border-box; opacity: 0; cursor: crosshair; }
+.tableau .tb-carte:hover .tb-port { opacity: 1; }
+.tableau .tb-port-h { left: calc(50% - 5px); top: -10px; }
+.tableau .tb-port-b { left: calc(50% - 5px); bottom: -6px; }
+.tableau .tb-port-g { top: calc(50% - 5px); left: -6px; }
+.tableau .tb-port-d { top: calc(50% - 5px); right: -6px; }
+.tableau .tb-taille { position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; border-right: 2px solid var(--d-ink-2); border-bottom: 2px solid var(--d-ink-2); border-radius: 0 0 6px 0; cursor: nwse-resize; opacity: 0.45; }
+
+.tableau .tb-liens { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.tableau .tb-liens path { fill: none; }
+.tableau .tb-lisere { stroke: var(--d-paper); stroke-width: 6; }
+.tableau .tb-trait { stroke: var(--d-ink-2); stroke-width: 1.8; }
+.tableau .tb-trait.choisi { stroke: var(--d-ink); stroke-width: 3.2; outline: none; }
+.tableau .tb-provisoire { stroke-dasharray: 6 5; }
+.tableau .tb-cible { stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.tableau .tb-bout { fill: var(--d-ink-2); }
+.tableau .tb-liens path.tb-pointe { fill: var(--d-ink); }
+.tableau .tb-liens .choisi { outline: none; }
+
+.tableau .tb-inspecteur {
+  display: none; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 28px);
+  flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px;
+  background: var(--d-paper); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); font-size: 13px; z-index: 2;
+}
+.tableau .tb-inspecteur.open { display: flex; }
+.tableau .tb-champ, .tableau .tb-recherche { font: 13px var(--font-ui); color: var(--d-ink); background: var(--d-well); border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); padding: 6px 10px; }
+.tableau .tb-champ-long { width: min(320px, 100%); }
+.tableau .tb-couleurs { display: flex; gap: 6px; }
+.tableau .tb-pastille { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--d-line); padding: 0; cursor: pointer; }
+
+.tableau .tb-tiroir {
+  display: none; position: absolute; right: 0; top: 0; bottom: 0; width: min(320px, 100%); flex-direction: column; gap: 8px;
+  padding: 12px; background: var(--d-paper); border-left: 1px solid var(--d-line-2); box-shadow: var(--d-elev-3); z-index: 3;
+}
+.tableau .tb-tiroir.open { display: flex; }
+.tableau .tb-pages { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.tableau .tb-pages h3 { margin: 10px 0 4px; font: 700 14px var(--font-display); }
+.tableau .tb-page { display: flex; flex-direction: column; flex: none; gap: 2px; text-align: left; padding: 8px 10px; background: transparent; color: var(--d-ink); border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: grab; font: 13px var(--font-ui); }
+.tableau .tb-page:hover { background: var(--d-paper-2); }
+.tableau .tb-page span { font-size: 11px; color: var(--d-ink-2); }
+.tableau .tb-page.posee { opacity: 0.6; }
+
+@media (max-width: 720px) {
+  #favorites-panel.tableau { left: 88px; right: 8px; bottom: 8px; }
+}
