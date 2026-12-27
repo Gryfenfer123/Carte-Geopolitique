@@ -38,7 +38,9 @@ const CONTINENT: Record<string, string> = {
 // Aucune liste officielle du Moyen-Orient : Asie de l'Ouest sans le Caucase, plus l'Égypte et l'Iran (usage courant).
 const MOYEN_ORIENT = new Set("BHR CYP CYN EGY IRN IRQ ISR JOR KWT LBN OMN PSE QAT SAU SYR TUR ARE YEM".split(" "));
 
-type CountryProps = { iso_a3?: string; CONTINENT?: string; REGION_UN?: string; SUBREGION?: string };
+type CountryProps = { iso_a3?: string; CONTINENT?: string };
+// Îles de l'océan Indien que Natural Earth classe « Seven seas » : rattachées à leur région ONU.
+const ILES: Record<string, string> = { MUS: "Africa", SYC: "Africa", MDV: "Asia" };
 
 /** Le pays fait-il partie de la zone étudiée ? Sinon il est estompé sur la carte. */
 export function inRegion(region: Region, p: CountryProps): boolean {
@@ -46,7 +48,6 @@ export function inRegion(region: Region, p: CountryProps): boolean {
   if (region.id === "moyen-orient") return MOYEN_ORIENT.has(p.iso_a3 || "");
   // La Russie est à cheval : Natural Earth la range en Europe, on la garde aussi sur la carte d'Asie.
   if (region.id === "asie" && p.iso_a3 === "RUS") return true;
-  // Îles de l'océan Indien classées « Seven seas » : rattachées par leur région ONU.
-  const continent = p.CONTINENT?.startsWith("Seven seas") ? p.REGION_UN : p.CONTINENT;
+  const continent = ILES[p.iso_a3 || ""] ?? p.CONTINENT;
   return continent === CONTINENT[region.id];
 }
