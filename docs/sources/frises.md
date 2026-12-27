@@ -281,3 +281,7 @@ Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTO
 ## Angleterre, Bretagne romaine (frises_v25), 2026-12-27
 
 **Périodes** : repères de dates de Herefordshire Through Time, World History Encyclopedia, Historical Association (UK) ; le découpage lui-même est une proposition (voir chantiers/frises.md). **Événements** : English Heritage (Romans, Introduction), Herefordshire Through Time, Historic UK, World History Encyclopedia, Historical Association, EBSCO Research Starters. Wikipédia et le site roman-britain.co.uk (amateur) écartés.
+
+## Angleterre, affinage 1 (frises_v26), 2026-12-27
+
+**Guerre des Deux-Roses** : The National Archives (UK), World History Encyclopedia, Historic UK, Univ. of California Davis, History Hit, HISTORY.com, TheCollector, EBSCO. **Victoria** : Royal Museums Greenwich, English Heritage, HISTORY.com, World History Encyclopedia, PBS, MIT OpenCourseWare, The Victorian Web, Bit About Britain. **XXe siècle** : English Heritage, History Learning Site, HistoryWorld, PBS Commanding Heights, gouvernement de Hong Kong (CMAB), Refworld, EBSCO, Univ. de Portsmouth, GOV.UK, Parlement britannique (Erskine May), Northern Ireland Assembly, The National Archives. Les URL exactes sont dans chaque fiche (champ sources). Fiabilité : sources institutionnelles ou universitaires pour les dates clés ; TheCollector, History Hit et HISTORY.com servent de recoupement.

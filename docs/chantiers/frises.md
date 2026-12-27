@@ -3,6 +3,14 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre, affinage 1 (`frises_v26.sql`)** : suite à « affine, une frise totale et complète », 18 événements ajoutés sur les frises existantes, tous sourcés : guerre des Deux-Roses (St Albans 1455, Towton 1461, Barnet et Tewkesbury 1471, sur « Les York » qui n'avait aucun événement), Pèlerinage de grâce 1536, début des guerres contre la France 1793, ère victorienne (Corn Laws 1846, Grande Exposition 1851, Crimée 1854, cipayes 1857, Raj 1858, Boers 1899), XXe siècle (Churchill et Dunkerque 1940, Déclaration sino-britannique 1984, Hong Kong 1997, Accord du Vendredi saint 1998, dévolution 1999).
+  **Points à reprendre avec Martin** :
+  1. Towton : 29 mars 1461 (Archives nationales, World History Encyclopedia) contre 9 mars (Historic UK) ; j'ai pris le 29 mars.
+  2. Barnet (avril) et Tewkesbury (mai) : mois seulement, le jour n'est pas affiché ; les sources se contredisent sur 4 mai.
+  3. Événements à une seule source : Pèlerinage de grâce (English Heritage), Dunkerque (English Heritage).
+  4. Ces événements sont posés sur la sous-frise de niveau 1 ; les sous-sous-frises (guerre des Deux-Roses, Réforme, guerres civiles, guerres mondiales) restent à construire.
+  5. Dévolution 1999 : date du 1er juillet 1999 (entrée en vigueur des lois, Erskine May) ; les élections ont eu lieu le 6 mai 1999.
+  6. Encore non ajoutés faute de source recoupée : Chartisme, Parliament Act 1911, fin de la Première Guerre mondiale, Marie Stuart 1587, Cromwell Lord Protector 1653, Boyne 1690, Bible du roi Jacques 1611.
 - 2026-12-27 — **Angleterre, étape 4 (`frises_v25.sql`)** : « Bretagne romaine » détaillée (4 périodes, 7 événements : César -54, Claude 43, Boudicca 60, mur d'Hadrien 122, mur d'Antonin 142, Carausius 286, fin du pouvoir romain 410). L'Angleterre a maintenant 12 frises emboîtées sur 3 niveaux, de -54 à aujourd'hui.
   **Points à reprendre avec Martin** :
   1. Le découpage en 4 phases (influence, conquête, province, Bas-Empire) est **proposé par moi** à partir de dates repères (-54, 43, 77, 286) ; je n'ai pas trouvé de manuel qui impose ce découpage. À valider ou remplacer.
