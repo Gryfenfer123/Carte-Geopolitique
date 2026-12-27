@@ -1824,10 +1824,8 @@ brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputEle
 brancherConflits(map, document.getElementById("toggle-conflits") as HTMLInputElement, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,
-  ouvrirFiche: (conflit) => {
-    const c = getAllCountryRefs().find((x) => x.isoA3 === conflit.pays);
-    if (c) void ficheDossier.openDossier(c).then(() => ficheDossier.revealEntry(conflit.id, conflit.categorie));
-  },
+  ouvrirFiche: (conflit) =>
+    void ficheDossier.openLinkTarget({ kind: "entry", ownerType: "country", ownerId: conflit.pays, categoryId: conflit.categorie, entryId: conflit.id, read: true } as Parameters<typeof ficheDossier.openLinkTarget>[0]),
 });
 document.getElementById("toggle-cities")!.addEventListener("change", (e) => {
   setLayerVisible(gCities, (e.target as HTMLInputElement).checked);
