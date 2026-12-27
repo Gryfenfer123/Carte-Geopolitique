@@ -47,7 +47,7 @@ import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { boundsOf, initialView, topRowCenterX } from "./genealogyView";
 import { branchColor, computeBranches, computeGenerationRows } from "./genealogyBranches";
-import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
+import { computeFamilyLayout, FAMILY_DEFAULTS, impliedCouples } from "./genealogyFamily";
 import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
 
 // Aperçu de la fiche = même image, même cadrage que la carte (sinon décalage).
@@ -232,7 +232,6 @@ const GENERATION_GAP = 640;
 // traits traversent plusieurs lignes (genealogyLayers.ts).
 const ROW_YEARS = 33;
 // Durée du calcul de « Organiser par dates » : long exprès, la qualité prime sur la vitesse.
-const LAYOUT_BUDGET_MS = 25000;
 // Pixels par année pour le placement automatique d'un NOUVEAU membre selon
 // son année de naissance par rapport aux membres existants de cet arbre
 // (voir suggestYFromBirthYear) — purement indicatif, pas une échelle
@@ -717,25 +716,6 @@ export function initGenealogySystem(deps: {
     await loadData(currentOwner);
   }
   // Le calcul tourne dans un « worker » (thread séparé) ; à défaut, directement.
-  function computeLayoutAsync(nodes: LNode[], rels: LRel[], opts: LayersOptions): Promise<Map<string, { x: number; y: number }>> {
-    return new Promise((resolve) => {
-      const direct = () => resolve(computeLayersLayout(nodes, rels, { ...opts, budgetMs: 4000 }).pos);
-      try {
-        const w = new Worker(new URL("./genealogyLayersWorker.ts", import.meta.url), { type: "module" });
-        w.onmessage = (e: MessageEvent) => {
-          w.terminate();
-          resolve(new Map<string, { x: number; y: number }>(e.data.pos));
-        };
-        w.onerror = () => {
-          w.terminate();
-          direct();
-        };
-        w.postMessage({ nodes, rels, opts });
-      } catch {
-        direct();
-      }
-    });
-  }
   async function autoLayoutTree() {
     if (!currentOwner || !isAdmin()) return;
     if (!members.length) return;
@@ -750,9 +730,12 @@ export function initGenealogySystem(deps: {
     const known = allKnownMembers();
     const nodes = Array.from(known.values()).map((m) => ({ id: m.id, birth: m.birth_year, death: m.death_year, name: m.name, female: guessFemale(m.name, m.title) }));
     const rels = relations.filter((r) => known.has(r.member_a_id) && known.has(r.member_b_id)).map((r) => ({ a: r.member_a_id, b: r.member_b_id, type: r.relation_type }));
-    const layoutNodes = nodes.map((n) => ({ id: n.id, birth: n.birth, name: n.name }));
-    const layoutOpts = { cardW: CARD_W, cardH: CARD_H, ...LAYOUT_OPTS, rowYears: ROW_YEARS, gapX: 200, spouseGap: 190, budgetMs: LAYOUT_BUDGET_MS };
-    const pos = await computeLayoutAsync(layoutNodes, rels, layoutOpts);
+    // Disposition « arbre de famille » (genealogyFamily.ts) : couples côte à côte, enfants dessous, une rangée par génération.
+    const pos = computeFamilyLayout(
+      nodes.map((n) => ({ id: n.id, birth: n.birth, name: n.name, female: n.female })),
+      rels.map((r) => ({ a: r.a, b: r.b, type: r.type })),
+      { ...FAMILY_DEFAULTS, cardW: CARD_W, cardH: CARD_H, rowGap: GENERATION_GAP }
+    ).pos;
     // Sauvegarde pour pouvoir annuler.
     const undoLocal = new Map<string, { x: number; y: number }>();
     members.forEach((m) => undoLocal.set(m.id, { x: m.pos_x, y: m.pos_y }));
@@ -1251,6 +1234,15 @@ export function initGenealogySystem(deps: {
     const spousePairs = new Set<string>();
     relations.forEach((r) => {
       if (r.relation_type === "spouse") spousePairs.add(spouseKey(r.member_a_id, r.member_b_id));
+    });
+    // Deux parents d'un même enfant forment un couple, même sans lien « mariage » enregistré :
+    // trait de mariage en pointillé entre eux et descente unique depuis leur milieu.
+    impliedCouples(relations.map((r) => ({ a: r.member_a_id, b: r.member_b_id, type: r.relation_type }))).forEach(([x, y]) => {
+      const cx = cardCenter(x);
+      const cy = cardCenter(y);
+      if (!cx || !cy) return;
+      spousePairs.add(spouseKey(x, y));
+      drawPolyline([cx, cy], "spouse", "gen-link-implied");
     });
     const parentRelsByChild = new Map<string, RelationRow[]>();
     relations.forEach((r) => {
