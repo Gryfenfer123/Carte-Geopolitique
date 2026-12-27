@@ -13,6 +13,7 @@
 // ---------------------------------------------------------------------------
 
 import { assurerTraces } from "./historiqueData";
+import { sectionFrises } from "./pontHistoire";
 import { chargerDonnees, decoderLigne } from "./historiqueVue";
 import type { DonneesHistoriques } from "./historiqueVue";
 import { formatAnnee, formatExistence, formatPeriode } from "./historiqueModel";
@@ -46,6 +47,8 @@ export type VueDemandee = { annee: number; boite: Boite | null; nom: string; uni
 export type ActionsFiche = {
   voirSurLaCarte?: (vue: VueDemandee) => void;
   comparer?: (demande: { unite: string | null; anneeA: number; anneeB: number }) => void;
+  /** Bouton qui referme simplement la fiche pour revenir à l'écran d'origine (ex. une frise). */
+  retour?: { libelle: string };
 };
 
 const BASE = import.meta.env.BASE_URL + "data/historique/";
@@ -272,6 +275,9 @@ class EcranFiche {
     titre.tabIndex = -1;
     const zoneGraphique = el("div", "fe-graphique");
     this.corps.replaceChildren(this.bandeau(etat, titre), el("div", "fe-corps", this.enBref(etat), this.auFilDuTemps(etat, zoneGraphique), this.couleurEtLignee(etat), this.references(etat)));
+    // Événements des frises du pays pendant l'existence de l'État (pontHistoire.ts).
+    const frises = sectionFrises(etat.nomSource, etat.existence.debut, etat.existence.fin, () => this.fermer());
+    if (frises) this.corps.querySelector(".fe-corps")?.children[1]?.before(frises);
     this.racine.scrollTop = 0;
     if (deplacerFocus) titre.focus({ preventScroll: true });
     // Le graphique suit la largeur de l'écran (fenêtre redimensionnée, téléphone tourné…)
@@ -307,6 +313,7 @@ class EcranFiche {
         bouton(`Comparer ${formatAnnee(etat.existence.debut)} et ${formatAnnee(etat.existence.fin)}`, "btn-small", () => this.comparer(etat), "Deux cartes côte à côte : cet État à sa première et à sa dernière année"),
       );
     }
+    if (this.actions.retour) actions.append(bouton(this.actions.retour.libelle, "btn-small", () => this.fermer()));
     const interieur = el("div", "fe-bandeau-in", pastille(etat.couleur, etat.contour, "fe-pastille"), identite);
     if (actions.childNodes.length > 0) interieur.append(actions);
     const bandeau = el("div", "fe-bandeau", interieur, message);

@@ -29,6 +29,7 @@
 import { ajouterFonds } from "./historiqueFonds";
 import { brancherComparaison, ouvrirComparaisonDifferee } from "./historiqueComparaisonLien";
 import { boutonFiche } from "./historiqueFicheLien";
+import type { Boite } from "./historiqueComparaisonModel";
 import { zoomPourBoite } from "./historiqueComparaisonModel";
 import type { ActionsFiche } from "./historiqueFiche";
 import L from "leaflet";
@@ -455,9 +456,11 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   // Point d'extension pour le lien date ↔ vue historique (demande de Martin du 2026-10-06 : cliquer
   // une date dans une fiche ou une frise ouvre la carte à cette époque) — câblage prévu plus tard.
-  function openAt(an: number) {
+  function openAt(an: number, boite: Boite | null = null) {
     definirAnnee(an, true); // si la vue est déjà ouverte, ceci l'affiche ; sinon activer() s'en charge
     activer();
+    // Après le cadrage par région que fait activer() à la première ouverture.
+    if (boite) window.setTimeout(() => actionsDeLaFiche().voirSurLaCarte?.({ annee: an, boite, nom: "", unite: null }), 150);
   }
 
   return {

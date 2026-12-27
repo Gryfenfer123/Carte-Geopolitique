@@ -29,6 +29,7 @@ import { fetchPlacements, friseOfFiche } from "./friseEvents";
 import "./friseLayout.css";
 import { buildAtlas, buildSidebar } from "./friseAtlas";
 import { fetchExcerpt } from "./friseDetail";
+import { blocVueHistorique } from "./pontHistoire";
 import { initFriseImmersive } from "./friseImmersive";
 import { initFriseMulti } from "./friseMulti";
 import { initFriseReigns } from "./friseReignsUi";
@@ -2083,6 +2084,8 @@ export function initTimelineSystem(deps: {
       row.appendChild(edit);
     }
     content.appendChild(row);
+    // Lien vers la vue historique (src/pontHistoire.ts).
+    if (frise) content.appendChild(blocVueHistorique(frise.owner_type, frise.owner_id, p.date.year, frise.id, p.eventId));
     showPanel();
     markSelected();
     const src = p.fiches.find((f) => frise && f.ownerType === frise.owner_type && f.ownerId === frise.owner_id) ?? p.fiches[0];
@@ -2568,6 +2571,7 @@ export function initTimelineSystem(deps: {
   return {
     openForEntry: openFromDossier,
     openForFiche,
+    showFriseAt,
     // « Placer sur une frise » depuis une fiche (dossier.ts) : placements multiples.
     placeFiche: (entryId: string, title: string | null) => multi.openForFiche({ entryId, title }),
     isFicheOnFrise: async (entryId: string) => (await friseOfFiche(supabase, entryId)) !== null,

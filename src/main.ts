@@ -29,6 +29,7 @@ import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossier
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
+import { brancherPont } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
 import { peutEditer, normaliserRole, ROLE_LIBELLE } from "./design/access";
 import { majParametres } from "./design/parametres";
@@ -1327,11 +1328,8 @@ poiRedraw = poiSystem.redraw;
 // de Martin — voir l'en-tête de historicalMap.ts) — page plein écran
 // totalement indépendante, avec sa propre carte Leaflet : ne dépend plus
 // de `map` (la carte principale) pour éviter tout conflit avec son
-// interactivité. Le lien bidirectionnel date ↔ vue historique (cliquer
-// sur une date dans une fiche/frise pour y atterrir) est une étape
-// suivante : pour l'instant seul le bouton "Vue historique" + le curseur
-// sont en place.
-installerHistorique(signalerEchecChargement);
+// interactivité. Les liens avec les frises sont dans src/pontHistoire.ts.
+const vueHistorique = installerHistorique(signalerEchecChargement);
 
 function signalerEchecChargement() {
   showTransientBanner("Chargement impossible : vérifie ta connexion puis recharge la page.");
@@ -2156,6 +2154,14 @@ const friseSystem = friseDifferee({
   openGenealogyMember: (o, i, m) => ficheDeps.openGenealogyMember?.(o, i, m),
   getCountryChoices: () => getAllCountryRefs().map((c) => ({ id: c.isoA3, label: frenchCountryName(c.name) })).sort((a, b) => a.label.localeCompare(b.label, "fr")),
 }, signalerEchecChargement);
+// Liens frises ↔ vue historique (src/pontHistoire.ts).
+brancherPont({
+  supabase,
+  nomPays: (iso) => getOwnerLabel("country", iso),
+  ouvrirFrise: (friseId, eventId) => friseSystem.showFriseAt(friseId, eventId),
+  fermerFrise: () => void friseSystem.closeView(),
+  ouvrirVue: (annee, boite) => vueHistorique.ouvrirA(annee, boite),
+});
 ficheDeps.friseLinkForFiche = async (id) => (await friseOfFiche(supabase, id)) !== null;
 ficheDeps.onShowFicheOnFrise = (id) => void friseSystem.openForFiche(id);
 ficheDeps.placeFicheOnFrise = (id, title) => void friseSystem.placeFiche(id, title);

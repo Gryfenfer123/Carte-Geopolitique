@@ -34,6 +34,8 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
   return {
     openForEntry: async (id: string) => (await charger()).openForEntry(id),
     openForFiche: async (id: string) => (await charger()).openForFiche(id),
+    showFriseAt: async (friseId: string, eventId: string) => (await charger()).showFriseAt(friseId, eventId),
+    closeView: async () => (await charger()).closeView(),
     placeFiche: async (id: string, titre: Parameters<Frise["placeFiche"]>[1]) => (await charger()).placeFiche(id, titre),
   };
 }
@@ -48,18 +50,31 @@ export function installerHistorique(echec: () => void) {
   const bouton = document.getElementById("historical-toggle-btn")!;
   const charger = uneSeuleFois(() => import("./historicalMap"), echec);
   let enCours = false;
+  let systeme: ReturnType<(typeof import("./historicalMap"))["initHistoricalMapSystem"]> | null = null;
   async function premiereOuverture() {
     if (enCours) return;
     enCours = true;
     try {
       const module = await charger();
       bouton.removeEventListener("click", premiereOuverture);
-      module.initHistoricalMapSystem(place).ouvrir();
+      systeme ??= module.initHistoricalMapSystem(place);
+      systeme.ouvrir();
     } catch {
       enCours = false;
     }
   }
   bouton.addEventListener("click", premiereOuverture);
+  return {
+    /** Ouvre la vue historique à une année (et sur une zone, si on la connaît) depuis un autre écran. */
+    async ouvrirA(annee: number, boite: import("./historiqueComparaisonModel").Boite | null) {
+      if (!systeme) {
+        const module = await charger();
+        bouton.removeEventListener("click", premiereOuverture);
+        systeme ??= module.initHistoricalMapSystem(place);
+      }
+      systeme.openAt(annee, boite);
+    },
+  };
 }
 
 /** Une fois le site affiché et au calme, télécharge le code (sans rien exécuter ni afficher). */

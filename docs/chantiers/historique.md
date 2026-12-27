@@ -243,3 +243,12 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **Limite connue** : un saut vers une époque récente non encore chargée reste lent (1950 : 5 Mo ≈ 5 s en 4G) ; niveau de détail simplifié écarté après mesure (gain ≤ 2×).
 - **Prochaines étapes** : (1) décisions de Martin en attente (Serbie, Afrique de l'Ouest, liens frises/personnes/arbres, bloc « Références et données ») ; (2) adapter les familles de couleurs à la règle de preuve assouplie ; (3) si la lenteur des sauts gêne : charger seulement la zone regardée.
 - **Déploiement du commit `c65e810`** : réussi (étape « Tester la carte historique » verte). **Vérifié sur le site en ligne** (Chrome piloté depuis l'environnement de travail, vrai réseau GitHub Pages, 3 essais) : ouverture à 1500 en 0,5 s en clic direct, 0,2 s après 3 s d'approche du bouton ; la carte s'affiche et l'année est bien 1500. Une erreur « 404 » de la console (une ressource introuvable, présente aussi avant ces changements) n'a pas été identifiée : non vérifié.
+
+## 2026-12-27 — Liens entre les frises et la vue historique
+- **Demande de Martin** : passer d'un événement de frise à la fiche historique correspondante, et revenir.
+- **Fait** : dans la carte d'un événement d'une frise de pays, « Voir la carte à cette date » et « Fiche : <État> » (États de l'année et, s'ils changent, de l'année suivante). Dans la fiche d'un État, section « Sur la frise chronologique » : les événements des frises du pays pendant l'existence de l'État. Bouton « Retour à la frise ».
+- **Rien n'est recopié** : le lien se calcule à partir du pays de la frise et de l'année de l'événement (`src/pontHistoireModel.ts` + `src/pontHistoire.ts`). Une date corrigée dans une frise corrige le lien. Aucune migration.
+- La table pays → lignées de couleurs (`UNITES_PAR_PAYS`) est un raccourci de navigation appuyé sur les lignées déjà sourcées (`docs/sources/historique_familles.md`) ; aucune donnée historique ajoutée. Pour un pays absent de la table : seul « Voir la carte à cette date » apparaît.
+- Retouches d'une ligne ou deux dans des fichiers des chantiers frises (`frise.ts`, `ecransDifferes.ts`) et carte historique.
+- **Limites** : la carte historique est datée à l'année près ; les frises thématiques d'une organisation n'ont pas ce lien ; les données historiques s'arrêtent à 2024.
+- **Vérifié** : `check:repo`, `build`, navigateur d'essai avec une copie des données de la frise « Époque contemporaine » de l'Allemagne (les deux sens, retours, bouton Retour). **Non vérifié** : site en ligne, affichage téléphone.
