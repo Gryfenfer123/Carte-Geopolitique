@@ -29,3 +29,6 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
   Prochaine étape : dossiers et catégories (couleur stable par catégorie), puis frises et arbres.
 - 2026-12-25 — **Ouverture du chantier.** Direction artistique validée par Martin (planches Jour/Nuit : papier découpé + timbre-poste). Sauvegarde de l'état d'avant : tag local `avant-design` et **branche `avant-design`** sur GitHub (les tags sont refusés par GitHub depuis l'environnement de travail : erreur 403).
   Prochaine étape : polices auto-hébergées + jetons Jour/Nuit (tout le site change d'un coup), puis menu à gauche et carte « timbre ».
+
+- 2026-12-27 — **Dirigeants refaits** : hiérarchie fonction/nom, photo + « en poste depuis… » au survol/toucher, liaison Wikidata sûre (293/335 reliés, 47 dates confirmées), `design_v6`/`v7`. Script : `scripts/dirigeants/`.
+  Prochaine étape : mise à jour automatique planifiée (discussion « actualisation » avec Martin) ; examiner `ecarts.md`.

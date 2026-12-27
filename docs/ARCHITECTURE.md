@@ -129,6 +129,10 @@ Pages. **Si une étape échoue, rien n'est publié.** Les autres branches et les
 vérifiées par `.github/workflows/verify.yml`. Regarder l'onglet **Actions** du dépôt :
 ✔ vert = bon, ✘ rouge = on ne publie pas.
 
+## Dirigeants (modèle)
+
+`country_leaders` : une ligne par titulaire. `wikidata_id` identifie la personne ; `start_date`/`start_precision`/`start_verified` la prise de poste ; `photo_file` le fichier Wikimedia Commons ; `end_date` (null = en poste) garde l'historique, la fiche n'affiche que les lignes en poste. Présentation : `src/design/dirigeants.ts` (logique) et `dirigeantsCarte.ts` (fenêtre photo). Mise à jour : `scripts/dirigeants/`.
+
 ## Points faibles connus (état du 2026-10-22)
 
 À lire avant d'embaucher ou de confier le projet à quelqu'un : ce sont les vrais chantiers de

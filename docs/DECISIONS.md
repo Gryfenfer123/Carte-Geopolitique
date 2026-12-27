@@ -173,3 +173,11 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-27 — Carte ouverte en mode lecture
 - **Demande de Martin** : consultation agréable, pas de manipulation accidentelle. Même pour un administrateur, la carte s'ouvre en lecture ; l'édition s'active avec « Quitter le mode lecture » et n'est pas mémorisée d'une visite à l'autre.
 - Les couleurs de la carte sont un réglage d'affichage : elles restent enregistrées en mode lecture.
+
+
+## 2026-12-27 — Dirigeants : photo au survol, dates, mise à jour
+- **Demande de Martin** : hiérarchie claire (fonction en pastille, nom en grand pour le dirigeant principal), photo et « en poste depuis… » au survol (au toucher sur mobile), mise à jour automatique sans saisie manuelle.
+- **Identité** : une personne n'est reliée (identifiant Wikidata) que par nom **exact** parmi les titulaires actuels du **même pays**. Aucune photo « par ressemblance de noms ». Pas de photo fiable : silhouette neutre.
+- **Dates** : affichées seulement si confirmées par une source autre que Wikipédia ; sinon masquées (règle « dans le doute, on n'écrit pas »).
+- **Historique** : un ancien dirigeant n'est jamais supprimé ; on renseigne `end_date` et la fiche ne montre que les lignes sans date de fin.
+- **À venir** (à discuter avec Martin) : exécution planifiée de la synchro et proposition automatique des changements de dirigeants.

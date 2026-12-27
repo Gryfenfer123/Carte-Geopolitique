@@ -7,6 +7,9 @@
 // tampon de source, bouton « Ouvrir le dossier »). Les infos clés sont AFFICHÉES en lignes lisibles ; le texte d'origine
 // (une ligne « Libellé : valeur ») reste le champ de saisie de l'administrateur, derrière le bouton « Modifier ».
 import { ICONE_FAIT } from "./cardIcons";
+import type { Dirigeant } from "./dirigeants";
+import { estPrincipal } from "./dirigeants";
+import { habillerLigne } from "./dirigeantsCarte";
 import { lireInfosCles, type Fait } from "./keyInfo";
 import { owidData } from "./owid";
 import { formatOwidNumber } from "../indicators";
@@ -150,21 +153,22 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
     return r;
   }
 
-  // Dirigeants (lecture seule) : « Statut — Nom » devient deux lignes, le statut en petit et le nom en titre.
+  // Dirigeants (lecture seule) : fonction en pastille, nom en titre, photo au survol (src/design/dirigeantsCarte.ts).
   function habillerDirigeants() {
-    listeDirigeants!.querySelectorAll<HTMLElement>(".fiche-leader-readonly:not([data-habille])").forEach((r) => {
-      const t = r.textContent ?? "";
-      const i = t.indexOf(" — ");
-      r.dataset.habille = "1";
-      r.replaceChildren();
-      if (i > 0) {
-        const role = el("span", "ld-role");
-        role.textContent = t.slice(0, i);
-        r.appendChild(role);
+    const lignes = [...listeDirigeants!.querySelectorAll<HTMLElement>(".fiche-leader-readonly:not([data-habille])")];
+    const donnees = lignes.map((r) => {
+      try {
+        return JSON.parse(r.dataset.ld ?? "") as Dirigeant;
+      } catch {
+        // Ligne sans données (ancien format « Statut — Nom ») : on retombe sur le texte.
+        const t = r.textContent ?? "";
+        const i = t.indexOf(" — ");
+        return { id: null, status: i > 0 ? t.slice(0, i) : "", name: i > 0 ? t.slice(i + 3) : t, position: lignes.indexOf(r) } as Dirigeant;
       }
-      const nom = el("span", "ld-nom");
-      nom.textContent = i > 0 ? t.slice(i + 3) : t;
-      r.appendChild(nom);
+    });
+    lignes.forEach((r, i) => {
+      r.dataset.habille = "1";
+      habillerLigne(r, donnees[i], estPrincipal(donnees[i], donnees));
     });
   }
 

@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import type { Dirigeant } from "./design/dirigeants";
 import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
 import { buildHemicycleWidget, creerEditeurHemicycle, type HemicycleData, type HemicycleParty } from "./hemicycle";
@@ -3671,15 +3672,16 @@ export function initFicheDossierSystem(deps: {
   // Dirigeants multiples (point 8, 2026-10-03) — public.country_leaders
   // (schema_v12.sql), remplace le champ texte unique countries.leader.
   // -------------------------------------------------------------------------
-  type Leader = { id: string | null; status: string; name: string; position: number };
+  type Leader = Dirigeant; // + identité Wikidata, date de prise de poste, photo (design_v6) : voir src/design/dirigeants.ts
   let currentLeaders: Leader[] = [];
   async function loadLeaders(isoA3: string): Promise<Leader[]> {
     const { data } = await supabase
       .from("country_leaders")
-      .select("id, status, name, position")
+      .select("id, status, name, position, wikidata_id, start_date, start_precision, start_verified, photo_file, photo_author, photo_license")
       .eq("country_id", isoA3)
+      .is("end_date", null) // les anciens dirigeants (end_date renseignée) restent en base mais ne s'affichent pas ici
       .order("position", { ascending: true });
-    return (data || []).map((row) => ({ id: row.id, status: row.status, name: row.name, position: row.position }));
+    return (data || []).map((row) => ({ ...row }));
   }
   function renderLeadersList() {
     const wrap = $("fiche-leaders-list");
@@ -3692,6 +3694,7 @@ export function initFicheDossierSystem(deps: {
         const row = document.createElement("div");
         row.className = "fiche-leader-row fiche-leader-readonly";
         row.textContent = [leader.status, leader.name].filter(Boolean).join(" — ") || "—";
+        row.dataset.ld = JSON.stringify(leader); // habillé par src/design/countryCard.ts (fonction, nom, photo au survol)
         wrap.appendChild(row);
       });
       return;
@@ -3714,14 +3717,25 @@ export function initFicheDossierSystem(deps: {
       rm.innerHTML = TRASH_ICON_SVG;
       rm.title = "Supprimer ce dirigeant";
       async function persist() {
+        const nomAvant = leader.name;
         leader.status = statusInp.value.trim();
         leader.name = nameInp.value.trim();
         if (!leader.status || !leader.name) return;
+        // Autre personne = autre identité : l'ancienne photo, la date et le lien Wikidata ne lui appartiennent pas.
+        const autrePersonne = !!leader.id && nomAvant !== leader.name && !!leader.wikidata_id;
+        if (autrePersonne) Object.assign(leader, { wikidata_id: null, start_date: null, start_precision: null, start_verified: false, photo_file: null, photo_author: null, photo_license: null });
         const session = deps.getSession();
         if (!session || !currentFicheCountry) return;
         try {
           if (leader.id) {
-            await supabase.from("country_leaders").update({ status: leader.status, name: leader.name }).eq("id", leader.id);
+            await supabase
+              .from("country_leaders")
+              .update(
+                autrePersonne
+                  ? { status: leader.status, name: leader.name, wikidata_id: null, start_date: null, start_precision: null, start_verified: false, photo_file: null, photo_author: null, photo_license: null, identity_source: null }
+                  : { status: leader.status, name: leader.name },
+              )
+              .eq("id", leader.id);
           } else {
             const { data } = await supabase
               .from("country_leaders")

@@ -81,3 +81,27 @@ Martin a demandé de corriger ses erreurs de dates, de remplir tout ce qui manqu
 ## Règle des langues, précisée par Martin le 2026-12-26 (migration `design_v4`)
 
 **Une langue non officielle n'est écrite que si elle est extrêmement présente dans le pays** (langue de la quasi-totalité de la population ou langue commune de fait). Retirées ensuite : portugais (Luxembourg), espagnol (Andorre), russe (Estonie, Lettonie), serbe (Monténégro), umbundu, fon, moré, kikongo, afar, somali (Djibouti), fang, javanais, azéri, macua, bemba, créole bélizien, sharchop et lhotshampa, anglais et chinois (Malaisie), pendjabi, luganda, anglais (Qatar, Maldives), arabe (Soudan du Sud), bengali (Inde). Gardées : wolof (Sénégal) et créole capverdien (Cap-Vert), langues communes de fait ; arabe (Israël, statut spécial par la loi). Les langues déjà écrites par `design_v1` ou `design_v2` pour d'autres pays n'ont pas toutes été réexaminées une à une.
+
+
+## Dirigeants : photos, dates de prise de poste et corrections (2026-12-27, migrations `design_v6` et `design_v7`)
+
+**Principe.** Wikidata sert de **piste** (jamais de preuve) pour relier chaque dirigeant du site à une personne précise (identifiant « Q… »), à sa photo et à sa date de prise de poste. Le script `scripts/dirigeants/synchro_wikidata.py` ne rattache une personne que si son nom correspond **exactement** (accents, majuscules et ordre des mots ignorés) à un titulaire actuel **du même pays** (fonction P35 chef d'État ou P6 chef de gouvernement, sans date de fin). Jamais de recherche de nom libre. Les 19 variantes d'orthographe (ex. Tourchine/Turchyn) sont rattachées à la main dans `liens_manuels.json` ; chacune doit quand même être titulaire actuel de ce pays dans Wikidata.
+
+| Source | Usage | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Wikidata (requêtes SPARQL P35, P6, P18, P580, P298) | identifiant de la personne, fichier de photo, date de début | https://query.wikidata.org/ | CC0 (données) | Piste seulement : titulaires parfois périmés (ex. Israël, Luxembourg, Türkiye) |
+| Wikimedia Commons (`Special:FilePath`) | affichage de la photo, depuis le site de Commons | https://commons.wikimedia.org/ | Propre à chaque fichier (auteur et licence à afficher) | Bonne ; crédits pas encore tous récupérés (limite de débit 429), mention « Wikimedia Commons » en attendant |
+
+**Règle des dates.** Une date n'est **affichée** que si Wikidata la rattache à une référence autre que Wikipédia (colonne `start_verified = true` : 47 dates sur 274). Les autres sont conservées mais masquées : le survol indique « Date de prise de poste non renseignée ». Elles se confirment une par une avec une source officielle.
+
+**Résultat de la liaison** (base, 2026-12-27) : 293 dirigeants sur 335 reliés ; 292 avec photo ; 42 dirigeants du site sans correspondance exacte et 88 titulaires Wikidata absents du site (listés dans `scripts/dirigeants/ecarts-2026-12-27.md`, à examiner : changements de dirigeant possibles, ou erreurs de Wikidata). Rien n'est rattaché à un nom « presque pareil ».
+
+**Corrections de noms (`design_v7`).**
+
+| Pays | Correction | Source |
+|---|---|---|
+| Canada | « Mike Carney » devient « Mark Carney » | https://www.pm.gc.ca/ (Cabinet du Premier ministre) |
+| Irlande | « Cathrine Connolly » devient « Catherine Connolly » | https://president.ie/ (Présidence irlandaise) |
+| Ukraine | « Première ministre » devient « Premier ministre » (Serhiï Koretsky, nommé le 16 juillet 2026) | https://www.kmu.gov.ua/ (Cabinet des ministres) |
+
+Reste à corriger : Irlande, intitulé « Président » pour une femme (à passer en « Présidente »).
