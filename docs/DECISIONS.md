@@ -164,3 +164,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Demande de Martin** : après l'affichage de la carte, charger en arrière-plan le reste (contenu, images des dossiers, carte historique…) pour que tout soit prêt au clic. Remplace le point (c) « pas de téléchargement sans clic » de la décision « carte historique : vitesse d'ouverture » ci-dessus, **sur ordinateur avec une bonne connexion seulement** (ailleurs : inchangé).
 - Ordre : carte et frontières → contenu de la base (≈ 2 s) → code des arbres/frises/carte historique (3 s) → bannières (4 s) puis images des dossiers → tracés de l'année de départ de la carte historique (≈ 9 s, ≈ 2 Mo).
 - Volontairement **pas** d'avance : les portraits de tous les arbres (≈ 200 à 300 Mo, estimation) et toutes les époques historiques (≈ 25 Mo) : ils se chargent à l'ouverture de l'arbre ou de l'époque. À revoir si Martin le demande.
+
+## 2026-12-27 — Présentation du comparateur de pays
+- **Demande de Martin** : même richesse, présentation plus claire ; une couleur par pays partout ; les 13 catégories en vrais titres ; pas de petits textes. « Un véritable outil d'analyse des pays ».
+- Plein écran au lieu du panneau latéral. Couleurs dans `tokens.css` (`--d-pays-1` à `4`), partagées avec « Classement et évolution » (contrastes et daltonisme contrôlés ; lettre A à D en plus de la couleur).
+- Ajouts d'analyse, calculés sur les chiffres déjà présents : rang mondial (1 = valeur la plus haute, pas « le meilleur ») et mention quand les années comparées diffèrent.

@@ -1,10 +1,9 @@
 /* Écran « Classement et évolution » (src/classement.ts, src/evolution.ts). */
 #classement {
-  --clt-0: #2a78d6; --clt-1: #c2560f; --clt-2: #15855f; --clt-3: #9b3fb5;
+  --clt-0: var(--d-pays-1); --clt-1: var(--d-pays-2); --clt-2: var(--d-pays-3); --clt-3: var(--d-pays-4);
   position: fixed; inset: 16px; z-index: 9000; display: flex; flex-direction: column; overflow: hidden;
   background: var(--d-paper); color: var(--d-ink); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); font-family: var(--font-ui);
 }
-:root[data-theme="nuit"] #classement { --clt-0: #4c9be8; --clt-1: #e07b39; --clt-2: #2fae84; --clt-3: #c07ad6; }
 #classement[hidden] { display: none; }
 #classement h2 { font-family: var(--font-display); font-size: 22px; margin: 0 auto 0 0; }
 #classement h3 { font-size: 15px; margin: 0 0 8px; }
@@ -39,8 +38,8 @@
 .clt-graphe svg { display: block; width: 100%; height: auto; }
 .clt-grille { stroke: var(--d-line-2); }
 .clt-repere { stroke: var(--d-line); }
-.clt-axe { fill: var(--d-ink-2); font-size: 11px; }
-.clt-courbe { fill: none; stroke: var(--clt-teinte); stroke-width: 2; }
+.clt-axe { fill: var(--d-ink-2); font-size: 13px; }
+.clt-courbe { fill: none; stroke: var(--clt-teinte); stroke-width: 3; stroke-linejoin: round; }
 .clt-point { fill: var(--clt-teinte); stroke: var(--d-paper); stroke-width: 2; }
 .clt-bulle {
   position: absolute; top: 8px; margin-left: 10px; pointer-events: none; white-space: nowrap; font-size: 12px; padding: 8px 10px;
@@ -48,7 +47,7 @@
 }
 .clt-bulle.a-gauche { transform: translateX(-100%); margin-left: -10px; }
 .clt-tableau summary { cursor: pointer; font-size: 12px; color: var(--d-ink-2); margin-top: 12px; }
-.clt-annees { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.clt-annees { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .clt-annees th, .clt-annees td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--d-line-2); }
 .clt-annees th:first-child, .clt-annees td:first-child { text-align: left; }
 @media (max-width: 760px) {

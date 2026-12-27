@@ -53,6 +53,12 @@
   --d-cat-6: #ff9e86;
   --d-on-cat: #1b2447;
 
+  /* pays comparés (A, B, C, D) : mêmes couleurs dans le comparateur et les courbes */
+  --d-pays-1: #1f6fd1;
+  --d-pays-2: #d0342c;
+  --d-pays-3: #12804a;
+  --d-pays-4: #c28a00;
+
   /* action principale, accent, état sélectionné */
   --d-accent: #1b2447;
   --d-on-accent: #fffbf2;
@@ -108,6 +114,11 @@
   --d-cat-5: #9b4f73;
   --d-cat-6: #9a4a38;
   --d-on-cat: #f3ebdd;
+
+  --d-pays-1: #4a92ee;
+  --d-pays-2: #d9463f;
+  --d-pays-3: #1aa374;
+  --d-pays-4: #b98a00;
 
   --d-accent: #f6d27a;
   --d-on-accent: #0f2747;

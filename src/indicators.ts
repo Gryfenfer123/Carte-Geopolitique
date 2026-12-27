@@ -538,7 +538,7 @@ export function initIndicatorsSystem(deps: {
   });
 
   // -------------------------------------------------------------------------
-  // Comparateur de pays (src/compareExport.ts) — une ligne par indicateur
+  // Comparateur de pays (src/comparateur.ts) — une ligne par indicateur
   // (toutes catégories confondues) pour un pays donné, dans l'ordre déjà
   // chargé (categories/indicators), pas de liste figée : si Martin ajoute un
   // indicateur côté JSON, il apparaît automatiquement ici aussi.

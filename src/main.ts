@@ -16,7 +16,7 @@ import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
 import { initPoiSystem } from "./poi";
-import { initCompareSystem } from "./compareExport";
+import { initCompareSystem } from "./comparateur";
 import { initClassement, type Ouverture } from "./classement";
 import { initFlux } from "./flux";
 import { initMapExport } from "./mapExport";
@@ -97,7 +97,7 @@ function announcePlaceholder(label: string) {
 // poi-add-btn/export-png-btn/compare-btn : câblés plus bas,
 // une fois la carte/les calques/les systèmes groupes-indicateurs créés (voir
 // initPoiSystem/initCompareSystem/initMapExport, importés de
-// src/poi.ts, src/compareExport.ts et src/mapExport.ts). `announcePlaceholder` reste utilisé ailleurs (aucun
+// src/poi.ts, src/comparateur.ts et src/mapExport.ts). `announcePlaceholder` reste utilisé ailleurs (aucun
 // bouton ne l'utilise plus directement, mais la fonction est conservée pour
 // signaler une éventuelle future fonctionnalité non portée).
 void announcePlaceholder;
@@ -2160,7 +2160,7 @@ document.getElementById("favorites-toggle-btn")!.addEventListener("click", () =>
 });
 
 // ---------------------------------------------------------------------------
-// Comparateur de pays (src/compareExport.ts) —
+// Comparateur de pays (src/comparateur.ts) —
 // câblés en tout dernier : le comparateur réutilise getAllCountryRefs() et
 // les indicateurs déjà chargés par indicatorsSystem ; les deux exports n'ont
 // besoin de rien d'autre que la carte/le SVG déjà créés et le client

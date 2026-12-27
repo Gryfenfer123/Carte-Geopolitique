@@ -115,7 +115,7 @@ export function initShell(): void {
   const aAdopter: [string, Entree, HTMLElement][] = [
     ["indicators-btn", { cle: "indicateurs", libelle: "Indicateurs", icone: ICONES.indicateurs, titre: "Indicateurs" }, groupeA],
     ["groups-btn", { cle: "groupes", libelle: "Groupes", icone: ICONES.groupes, titre: "Groupes de pays" }, groupeA],
-    ["compare-btn", { cle: "comparer", libelle: "Comparer", icone: ICONES.comparer, titre: "Comparer deux pays" }, groupeA],
+    ["compare-btn", { cle: "comparer", libelle: "Comparer", icone: ICONES.comparer, titre: "Comparer des pays" }, groupeA],
     ["historical-toggle-btn", { cle: "historique", libelle: "Historique", icone: ICONES.historique, titre: "Vue historique" }, groupeA],
     ["notions-btn", { cle: "encyclopedie", libelle: "Encyclopédie", icone: ICONES.encyclopedie, titre: "Encyclopédie" }, groupeA],
     ["favorites-toggle-btn", { cle: "favoris", libelle: "Favoris", icone: ICONES.favoris, titre: "Mes favoris" }, groupeA],

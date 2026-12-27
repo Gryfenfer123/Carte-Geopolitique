@@ -9,7 +9,8 @@ import { inRegion, REGIONS } from "./mapRegions";
 import { normalizeSearch } from "./search";
 
 export type PaysClasse = { iso: string; nom: string; slug: string; iso2: string | null; props: Record<string, unknown> };
-export type Ouverture = { indicateur?: string | null; pays?: string[] };
+// places : rang du pays dans le comparateur (0 = A…), pour que sa couleur le suive jusqu'aux courbes.
+export type Ouverture = { indicateur?: string | null; pays?: string[]; places?: number[] };
 
 const MAX = 4; // au-delà, les courbes ne se distinguent plus
 
@@ -196,7 +197,7 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     choix.value = courant;
     if (o.pays) {
       teintes.clear();
-      o.pays.slice(0, MAX).forEach((iso, i) => teintes.set(iso, i));
+      o.pays.slice(0, MAX).forEach((iso, i) => teintes.set(iso, o.places?.[i] ?? i));
     }
     filtre.value = "";
     ecran.hidden = false;

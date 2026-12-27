@@ -14,6 +14,7 @@ import "./frise.css";
 import "./tree.css";
 import "./groups.css";
 import "./comparaison.css";
+import "./comparateur.css";
 import "./fiche-etat.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";
