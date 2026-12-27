@@ -104,4 +104,21 @@ Martin a demandé de corriger ses erreurs de dates, de remplir tout ce qui manqu
 | Irlande | « Cathrine Connolly » devient « Catherine Connolly » | https://president.ie/ (Présidence irlandaise) |
 | Ukraine | « Première ministre » devient « Premier ministre » (Serhiï Koretsky, nommé le 16 juillet 2026) | https://www.kmu.gov.ua/ (Cabinet des ministres) |
 
-Reste à corriger : Irlande, intitulé « Président » pour une femme (à passer en « Présidente »).
+Intitulés au féminin : faits dans `design_v8` (8 personnes).
+
+## Dirigeants — dates de prise de fonction et changements (migration `design_v8`, 2026-12-27)
+
+**Règle de date** : on affiche la date de nomination ou d'investiture officielle (ex. Lecornu : nommé le 9 septembre 2025). Une date n'est affichée (`start_verified=true`) que si deux sources indépendantes concordent au jour près, ou si une source officielle suffit.
+
+| Ce qui a été fait | Source | Lien | Fiabilité |
+|---|---|---|---|
+| 151 dates confirmées par recoupement | Rulers.org (« Rulers », référence compilée indépendante de Wikipédia), pages par pays, consultées le 2026-12-27 + Wikidata (propriété P580) | https://www.rulers.org/ | Bonne : 2 sources, accord au jour près. Si Wikidata n'avait que l'année/mois, le jour de Rulers a été retenu quand il tombait dans cette période |
+| Macron : 14 mai 2017 | Élysée, « Les présidents de la Ve République » ; info.gouv.fr ; vie-publique.fr | https://www.elysee.fr/ | Officielle |
+| Lecornu : 9 septembre 2025 | info.gouv.fr ; communiqué de l'Élysée ; vie-publique.fr (passation de pouvoir le 10 septembre) | https://www.info.gouv.fr/ | Officielle |
+| Israël : Gadi Eisenkot Premier ministre, 10 déc. 2026 | Times of Israel, Al Jazeera, Anadolu, Reuters | recherche presse du 2026-12-27 | Plusieurs agences indépendantes |
+| Estonie : Ülle Madise présidente, 12 oct. 2026 | dpa (serment au Riigikogu), Reuters (élection du 2 sept.), ERR | https://www.thestar.com.my/news/world/2026/09/02/estonia-elects-human-rights-ombudsman-madise-as-its-next-president | Agences concordantes |
+| Roumanie : Luca Niculescu Premier ministre, 20 oct. 2026 | Reuters, AP, Euronews, Romania Insider | https://www.euronews.com/2026/10/21/new-romanian-prime-minister-luca-niculescu-and-cabinet-members-sworn-in | Agences concordantes |
+| Laos : Saleumxay Kommasith Premier ministre, 5 oct. 2026 | AP, Xinhua, Vientiane Times | https://abcnews.com/International/wireStory/laos-names-veteran-diplomat-international-outlook-new-prime-137036137 | Agences concordantes |
+| Maroc : Fatima Ezzahra El Mansouri cheffe du gouvernement, nommée le 29 sept. 2026 (gouvernement installé le 16 oct.) | Ministère de la Maison royale (communiqué repris par Morocco World News), AP/PBS ; maroc.ma pour le 16 oct. | https://www.maroc.ma/index.php/en/news/hm-king-chairs-new-government-appointment-ceremony | Officielle + AP |
+
+Ce qui reste masqué (volontairement) : les 40 désaccords entre Rulers et Wikidata (ex. Amedi, Asadov, Mitsotakis…) et les dates à source unique, tant qu'une source officielle ne tranche pas. À vérifier avant modification : Paraguay, Serbie, Mongolie, Mali (Premier ministre) et autres écarts relevés.
