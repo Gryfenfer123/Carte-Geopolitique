@@ -273,3 +273,7 @@ Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTO
 ## Angleterre, Tudor et Stuart (frises_v23), 2026-12-27
 
 **Périodes (règnes)** : English Heritage (Kings and Queens timeline 2023), Univ. Complutense de Madrid. **Événements** : English Heritage (Tudors, Stuarts), The National Archives, Historic Royal Palaces (chronologie Henri VIII–Marie), Adam Matthew Digital, Liberty Fund (chronologie de la Révolution anglaise), UK Parliament Living Heritage (1603-1640), Univ. d'Exeter, Chevening, Univ. de Bâle, Chronological Annals (chestofbooks), Pressbooks. Sources moins académiques (Chevening, chestofbooks, Pressbooks) utilisées seulement en recoupement. Wikipédia et sites « for dummies » écartés.
+
+## Angleterre, Hanovre / Victoria / XXe siècle (frises_v24), 2026-12-27
+
+**Périodes** : English Heritage (Kings and Queens timeline 2023), Univ. Complutense de Madrid. **Événements** : English Heritage (Georgians, 20th century), Royal Museums Greenwich, The National Archives (Georgian Britain, 1939, NHS, Suez), UK Parliament Living Heritage (Reform Acts, vote des femmes), LSE Library, Univ. d'Édimbourg, Imperial War Museums, National Army Museum, gov.uk History blog, PubMed Central (BMJ). Wikipédia et sites scolaires (Scribd, docsity, Brainscape…) écartés.

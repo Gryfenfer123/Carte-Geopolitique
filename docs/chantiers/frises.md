@@ -3,6 +3,13 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre, étape 3 (`frises_v24.sql`)** : sous-frises « Les Hanovre » (5 règnes), « L'Angleterre victorienne » (une seule période, le règne de Victoria) et « XXe siècle et époque contemporaine » (Édouard VII → Charles III), 15 nouveaux événements (1714, 1745, 1772, 1807, 1815, 1834, 1837, 1867, 1884, 1918, 1922, 1939, 1948, 1956, 1982) ; 1801, 1832, 1914, 1945, 1973, 2016 et 2020 y sont aussi placés. Il reste la Bretagne romaine à détailler, puis les sous-sous-frises (guerres, règnes importants).
+  **Points à reprendre avec Martin** :
+  1. Victoria n'a qu'une période : je n'ai pas de source pour la découper (early/mid/late Victorian…) ; à décider avec un manuel.
+  2. Événements à une seule source (English Heritage) : 1772, 1807, 1834, 1922 ; à recouper si possible.
+  3. 1918 : année seule ; 1956 et 1982 : 1982 daté du 2 avril (invasion), la fin (14 juin) n'est pas affichée.
+  4. Édouard VIII (1936) fusionné avec George VI ; le 1901 de la mort de Victoria n'est pas un événement séparé (Édouard VII ouvre la période).
+  5. Absents faute de bonne source : Corn Laws 1846, chartisme, loi de 1911, fin de la Première Guerre mondiale, Brexit détaillé (déjà 2016 et 2020).
 - 2026-12-27 — **Angleterre, étape 2 (`frises_v23.sql`)** : sous-frises « Les Tudor » (5 règnes) et « Les Stuart » (7 périodes, dont la République 1649-1660), 12 nouveaux événements (1509, 1536, 1558, 1588, 1603, 1605, 1642, 1649, 1660, 1665, 1666, 1689) ; Bosworth, Acte de suprématie, exécution de Charles Ier, Glorieuse Révolution et Acte d'Union y sont aussi placés.
   **Points à reprendre avec Martin** :
   1. Jeanne Grey (1553) fusionnée avec Marie Ire (1553-1558) : un règne de quelques jours ne peut pas être une période d'un an.
