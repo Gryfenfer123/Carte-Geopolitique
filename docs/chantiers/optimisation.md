@@ -1,6 +1,7 @@
 # Chantier « optimisation » — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — Compte-rendu et tâches ajoutés au tableau de bord ; contrôles toujours bons. `countries.geojson` est désormais utilisé (`mapData.ts`, `conflits.ts`) : **ne pas le supprimer**. Prochaine étape : remesure complète (nouveautés des autres chantiers) quand Martin la demande.
 - 2026-12-26 — **Chargement par paliers** (idée de Martin) : carte historique (année de départ) et images des dossiers préparées sans clic, sur ordinateur (voir DECISIONS.md). Fichiers touchés : `historiqueAnticipation.ts`, `imagesDossiers.ts`. Essai : données historiques présentes 11 s après l'ouverture, 0 demande au clic, aucun blocage ajouté. Sauvegarde : `sauvegarde-avant-paliers`. En attente : préparer aussi tous les portraits des arbres ?
 - 2026-12-26 — **Images (ordinateur)** : `public/sw-images.js` garde sur l'appareil les images vues (Wikimedia + stockage, jamais le site) ; portraits d'un arbre préparés 4 par 4 à l'ouverture ; envois d'arbres avec conservation 1 an. Constat : portraits déjà légers (échantillon : médiane 60 Ko Wikimedia, 29 Ko stockage), la gêne venait de la conservation (1 h ou aucune consigne). Sauvegarde : `sauvegarde-avant-images-2`. Priorité de Martin : réactivité sur ordinateur ; téléphone secondaire. Prochaine étape : réponse immédiate au clic (choix d'un pays, ouverture d'arbre).
 - 2026-12-26 — **Révision 4 (démarrage)** : frontières et noms demandés en même temps que le code, connexions satellite/base ouvertes d'avance, calques facultatifs chargés après les frontières. Frontières visibles (réseau simulé) : 1,25 s → 0,81 s à 8 Mbit/s ; 3,97 s → 2,99 s à 2 Mbit/s. Vue historique (précharge déjà l'époque suivante) et gestes : rien de net à gagner sans toucher à l'apparence. Sauvegarde : `sauvegarde-avant-revision-4`. Piste à décider avec Martin : copie locale aussi sur téléphone (≈ 1,5 Mo la 1re fois).
@@ -18,7 +19,6 @@
 
 ## Constaté, pas encore traité
 - `dossier.ts` (≈ 4 500 lignes), `frise.ts`, `genealogy.ts`, `main.ts`, `style.css` : découpage à faire un fichier à la fois, quand aucun autre chantier ne les modifie.
-- `public/data/countries.geojson` (3,7 Mo) n'est lu par aucun code : à supprimer avec l'accord de Martin.
 - Base de données : petite (quelques Mo), les conseils Supabase (index, règles) n'auraient pas d'effet sensible aujourd'hui ; les règles d'accès ne sont pas touchées.
 - Arbres très gros : l'adresse des demandes atteint ≈ 22 000 caractères (Wittelsbach, fonctionne aujourd'hui) ; à découper si un arbre grandit beaucoup.
 
