@@ -286,6 +286,9 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
    restent donc visibles. */
 #genealogy-links-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
 #genealogy-nodes { position: absolute; left: 0; top: 0; }
+/* Générations (genealogyBranches.ts, drawGenerationBands) : bandes alternées + numéro de génération. */
+.gen-band { fill: color-mix(in srgb, var(--surface) 7%, transparent); }
+.gen-band-label { fill: color-mix(in srgb, var(--surface) 60%, transparent); font: 600 42px var(--font-display, serif); letter-spacing: 0.02em; }
 #genealogy-empty-hint { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); pointer-events: none; }
 
 .gen-card {

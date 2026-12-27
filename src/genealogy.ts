@@ -45,6 +45,7 @@
 import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
+import { branchColor, computeBranches, computeGenerationRows } from "./genealogyBranches";
 import { computeLayersLayout, type LayersOptions, type LNode, type LRel } from "./genealogyLayers";
 import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
 
@@ -633,25 +634,15 @@ export function initGenealogySystem(deps: {
     members.forEach((m) => displayPos.set(m.id, { x: m.pos_x, y: m.pos_y }));
     // Position des membres étrangers : si on l'a déjà glissé et enregistré
     // DANS CET ARBRE (foreignStates, bug corrigé le 2026-10-03), on reprend
-    // cette position enregistrée ; sinon, à distance fixe du premier
-    // membre local auquel il est relié (comme avant).
+    // cette position enregistrée. Sinon, placeRemainingForeign() les pose
+    // selon leur lien (parent au-dessus, enfant en dessous, conjoint à côté)
+    // en évitant toute superposition (avant le 2026-12-27, un cercle de 260 px
+    // autour du membre relié posait la carte étrangère SUR une carte voisine).
     relations.forEach((r) => {
       [r.member_a_id, r.member_b_id].forEach((id) => {
         if (displayPos.has(id) || !foreignMembers.has(id)) return;
         const saved = foreignStates.get(id);
-        if (saved && saved.pos_x != null && saved.pos_y != null) {
-          displayPos.set(id, { x: saved.pos_x, y: saved.pos_y });
-          return;
-        }
-        const other = displayPos.has(r.member_a_id) ? r.member_a_id : r.member_b_id;
-        const anchor = displayPos.get(other === id ? r.member_b_id : other);
-        if (!anchor) return;
-        let idx = 0;
-        relations.forEach((rr) => {
-          if (rr.member_a_id === id || rr.member_b_id === id) idx++;
-        });
-        const angle = (idx * 67) % 360 * (Math.PI / 180);
-        displayPos.set(id, { x: anchor.x + Math.cos(angle) * 260, y: anchor.y + Math.sin(angle) * 260 });
+        if (saved && saved.pos_x != null && saved.pos_y != null) displayPos.set(id, { x: saved.pos_x, y: saved.pos_y });
       });
     });
     placeRemainingForeign();
@@ -785,7 +776,7 @@ export function initGenealogySystem(deps: {
   // purement calculée (glisser-déposer pour fixer, comme avant).
   function placeRemainingForeign() {
     const free = (x: number, y: number) => {
-      for (const p of displayPos.values()) if (Math.abs(p.x - x) < CARD_W + 40 && Math.abs(p.y - y) < 200) return false;
+      for (const p of displayPos.values()) if (Math.abs(p.x - x) < CARD_W + 40 && Math.abs(p.y - y) < CARD_H + 40) return false;
       return true;
     };
     const put = (id: string, x: number, y: number) => {
@@ -1150,13 +1141,13 @@ export function initGenealogySystem(deps: {
   // (genealogyRouting.ts) pour ne jamais passer sur un portrait.
   let cardRects: Rect[] = [];
 
-  function drawPolyline(pts: { x: number; y: number }[], type: RelationType, extraClass?: string, legend?: LegendItem | null) {
+  function drawPolyline(pts: { x: number; y: number }[], type: RelationType, extraClass?: string, legend?: LegendItem | null, branchCol?: string | null) {
     const NS = "http://www.w3.org/2000/svg";
     const line = document.createElementNS(NS, "polyline");
     line.setAttribute("points", pts.map((q) => Math.round(q.x * 10) / 10 + "," + Math.round(q.y * 10) / 10).join(" "));
     line.setAttribute("fill", "none");
     line.setAttribute("stroke-linejoin", "round");
-    line.setAttribute("stroke", linkColor(type, legend));
+    line.setAttribute("stroke", branchCol && !legend ? branchCol : linkColor(type, legend));
     line.setAttribute("stroke-width", type === "parent" ? "2.4" : "2");
     if (type === "spouse") line.setAttribute("stroke-dasharray", "5,4");
     if (type === "family") line.setAttribute("stroke-dasharray", "1.5,3.5");
@@ -1181,10 +1172,68 @@ export function initGenealogySystem(deps: {
   // arbre, ou deux parents non mariés entre eux — réponse de Martin :
   // "directement du parent connu" / pas de cas de parents non mariés chez
   // lui) on garde le trait individuel d'origine, un par relation "parent".
+  // Bandes de générations (demande de Martin, 2026-12-27) : une bande par rangée de
+  // cartes, alternées, avec le numéro de génération et les années de naissance.
+  function birthOf(id: string): number | null {
+    return (members.find((m) => m.id === id) || foreignMembers.get(id))?.birth_year ?? null;
+  }
+  function drawGenerationBands() {
+    if (displayPos.size < 2) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const cards: { y: number; birth: number | null }[] = [];
+    let minX = Infinity;
+    let maxX = -Infinity;
+    displayPos.forEach((p, id) => {
+      cards.push({ y: p.y, birth: birthOf(id) });
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x + CARD_W);
+    });
+    const rows = computeGenerationRows(cards, CARD_H);
+    const pad = 90;
+    rows.forEach((row, i) => {
+      if (i % 2 === 1) return; // une bande sur deux : la rangée suivante reste sur le fond
+      const r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", String(minX - 700));
+      r.setAttribute("y", String(row.y0 - pad));
+      r.setAttribute("width", String(maxX - minX + 1400));
+      r.setAttribute("height", String(row.y1 - row.y0 + 2 * pad));
+      r.setAttribute("class", "gen-band");
+      svg.appendChild(r);
+    });
+    rows.forEach((row) => {
+      const tx = document.createElementNS(NS, "text");
+      tx.setAttribute("x", String(minX - 660));
+      tx.setAttribute("y", String(row.y0 + 70));
+      tx.setAttribute("class", "gen-band-label");
+      tx.textContent = "Génération " + row.index + (row.years ? " · " + (row.years[0] === row.years[1] ? row.years[0] : row.years[0] + "–" + row.years[1]) : "");
+      svg.appendChild(tx);
+    });
+  }
+  // Branches : lignée issue de chaque enfant de la souche (genealogyBranches.ts).
+  function branchesOfDisplayedTree(): Map<string, number> {
+    const parentsOf = new Map<string, string[]>();
+    relations.forEach((r) => {
+      if (r.relation_type !== "parent" || !displayPos.has(r.member_a_id) || !displayPos.has(r.member_b_id)) return;
+      parentsOf.set(r.member_b_id, [...(parentsOf.get(r.member_b_id) || []), r.member_a_id]);
+    });
+    const info = (id: string) => members.find((m) => m.id === id) || foreignMembers.get(id);
+    return computeBranches({
+      ids: Array.from(displayPos.keys()),
+      parentsOf,
+      birth: birthOf,
+      female: (id) => {
+        const m = info(id);
+        return m ? guessFemale(m.name, m.title) : undefined;
+      },
+    });
+  }
+
   function renderLinks() {
     svg.innerHTML = "";
     cardRects = [];
     displayPos.forEach((p) => cardRects.push({ x: p.x, y: p.y, w: CARD_W, h: CARD_H }));
+    drawGenerationBands();
+    const branchOf = branchesOfDisplayedTree();
     const spouseKey = (a: string, b: string) => (a < b ? a + "|" + b : b + "|" + a);
     const spousePairs = new Set<string>();
     relations.forEach((r) => {
@@ -1199,7 +1248,7 @@ export function initGenealogySystem(deps: {
     });
     const mergedParentRelIds = new Set<string>();
     // Liens de descendance tracés « en peigne » (genealogyBus.ts) une fois tous collectés.
-    const descents: { bus: BusEdge; type: RelationType; extra: string; legend: LegendItem | null | undefined }[] = [];
+    const descents: { bus: BusEdge; type: RelationType; extra: string; legend: LegendItem | null | undefined; child: string }[] = [];
     parentRelsByChild.forEach((rels, childId) => {
       if (rels.length !== 2) return;
       const [p1, p2] = rels;
@@ -1220,7 +1269,7 @@ export function initGenealogySystem(deps: {
       const childTop = c.y - CARD_H / 2;
       const goesDown = childTop > midY;
       const extraM = "gen-link-from-marriage" + (mergedForeign ? " gen-link-foreign" : "");
-      if (goesDown) descents.push({ bus: { id: "m" + childId, start: { x: midX, y: midY }, end: { x: c.x, y: childTop }, group: "M" + [p1.member_a_id, p2.member_a_id].sort().join("|") }, type: "parent", extra: extraM, legend: undefined });
+      if (goesDown) descents.push({ bus: { id: "m" + childId, start: { x: midX, y: midY }, end: { x: c.x, y: childTop }, group: "M" + [p1.member_a_id, p2.member_a_id].sort().join("|") }, type: "parent", extra: extraM, legend: undefined, child: childId });
       else drawLine(midX, midY, c.x, c.y, "parent", extraM, undefined, false);
       mergedParentRelIds.add(p1.id);
       mergedParentRelIds.add(p2.id);
@@ -1234,13 +1283,13 @@ export function initGenealogySystem(deps: {
       // Parent -> enfant : du bas de la carte du parent vers le haut de celle
       // de l'enfant (le trait descend toujours) quand l'enfant est plus bas.
       const down = r.relation_type === "parent" && b.y - CARD_H / 2 > a.y + CARD_H / 2;
-      if (down) descents.push({ bus: { id: "p" + r.id, start: { x: a.x, y: a.y + CARD_H / 2 }, end: { x: b.x, y: b.y - CARD_H / 2 }, group: "P" + r.member_a_id }, type: r.relation_type, extra: foreignLink ? "gen-link-foreign" : "", legend: legendItemById(r.legend_item_id) });
+      if (down) descents.push({ bus: { id: "p" + r.id, start: { x: a.x, y: a.y + CARD_H / 2 }, end: { x: b.x, y: b.y - CARD_H / 2 }, group: "P" + r.member_a_id }, type: r.relation_type, extra: foreignLink ? "gen-link-foreign" : "", legend: legendItemById(r.legend_item_id), child: r.member_b_id });
       else drawLine(a.x, a.y, b.x, b.y, r.relation_type, foreignLink ? "gen-link-foreign" : undefined, legendItemById(r.legend_item_id));
     });
     const buses = planBuses(descents.map((d) => d.bus), { cards: cardRects, above: 70, lane: 26, maxLanes: 6 });
     descents.forEach((d) => {
       const path = buses.get(d.bus.id);
-      if (path) drawPolyline(path, d.type, d.extra || undefined, d.legend);
+      if (path) drawPolyline(path, d.type, d.extra || undefined, d.legend, branchOf.get(d.child) === undefined ? null : branchColor(branchOf.get(d.child)));
       else drawLine(d.bus.start.x, d.bus.start.y, d.bus.end.x, d.bus.end.y, d.type, d.extra || undefined, d.legend, true);
     });
   }
