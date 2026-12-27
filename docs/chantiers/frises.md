@@ -3,6 +3,12 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre, étape 4 (`frises_v25.sql`)** : « Bretagne romaine » détaillée (4 périodes, 7 événements : César -54, Claude 43, Boudicca 60, mur d'Hadrien 122, mur d'Antonin 142, Carausius 286, fin du pouvoir romain 410). L'Angleterre a maintenant 12 frises emboîtées sur 3 niveaux, de -54 à aujourd'hui.
+  **Points à reprendre avec Martin** :
+  1. Le découpage en 4 phases (influence, conquête, province, Bas-Empire) est **proposé par moi** à partir de dates repères (-54, 43, 77, 286) ; je n'ai pas trouvé de manuel qui impose ce découpage. À valider ou remplacer.
+  2. Boudicca : 60 (English Heritage, EBSCO) ou 61 (Herefordshire, Historical Association) ; j'ai pris 60 ; l'écart est signalé ici seulement (les fiches ne contiennent que les sources).
+  3. Mur d'Antonin et Carausius : deux sources seulement (Herefordshire, World History Encyclopedia).
+  4. Non ajoutés faute de source recoupée : Mons Graupius (84), Constantin proclamé à York (306), départ des légions (407).
 - 2026-12-27 — **Angleterre, étape 3 (`frises_v24.sql`)** : sous-frises « Les Hanovre » (5 règnes), « L'Angleterre victorienne » (une seule période, le règne de Victoria) et « XXe siècle et époque contemporaine » (Édouard VII → Charles III), 15 nouveaux événements (1714, 1745, 1772, 1807, 1815, 1834, 1837, 1867, 1884, 1918, 1922, 1939, 1948, 1956, 1982) ; 1801, 1832, 1914, 1945, 1973, 2016 et 2020 y sont aussi placés. Il reste la Bretagne romaine à détailler, puis les sous-sous-frises (guerres, règnes importants).
   **Points à reprendre avec Martin** :
   1. Victoria n'a qu'une période : je n'ai pas de source pour la découper (early/mid/late Victorian…) ; à décider avec un manuel.

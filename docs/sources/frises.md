@@ -277,3 +277,7 @@ Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTO
 ## Angleterre, Hanovre / Victoria / XXe siècle (frises_v24), 2026-12-27
 
 **Périodes** : English Heritage (Kings and Queens timeline 2023), Univ. Complutense de Madrid. **Événements** : English Heritage (Georgians, 20th century), Royal Museums Greenwich, The National Archives (Georgian Britain, 1939, NHS, Suez), UK Parliament Living Heritage (Reform Acts, vote des femmes), LSE Library, Univ. d'Édimbourg, Imperial War Museums, National Army Museum, gov.uk History blog, PubMed Central (BMJ). Wikipédia et sites scolaires (Scribd, docsity, Brainscape…) écartés.
+
+## Angleterre, Bretagne romaine (frises_v25), 2026-12-27
+
+**Périodes** : repères de dates de Herefordshire Through Time, World History Encyclopedia, Historical Association (UK) ; le découpage lui-même est une proposition (voir chantiers/frises.md). **Événements** : English Heritage (Romans, Introduction), Herefordshire Through Time, Historic UK, World History Encyclopedia, Historical Association, EBSCO Research Starters. Wikipédia et le site roman-britain.co.uk (amateur) écartés.
