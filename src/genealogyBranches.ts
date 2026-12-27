@@ -35,7 +35,7 @@ export function computeGenerationRows(cards: { y: number; birth: number | null }
   });
 }
 
-export const BRANCH_PALETTE = ["#e69f00", "#56b4e9", "#3fbf8f", "#e8d44d", "#d98cb3", "#e0683a", "#8f9bff", "#b5d96b"];
+export const BRANCH_PALETTE = ["#c2570c", "#1f6fd1", "#12804a", "#a8780a", "#b03a7a", "#d0342c", "#5b46c4", "#5d7d12"]; // assez foncées pour un fond crème
 
 export type BranchInput = {
   ids: string[];

@@ -12,6 +12,7 @@ import "./cardIndicators.css";
 import "./dossier.css";
 import "./frise.css";
 import "./tree.css";
+import "./tree-creme.css";
 import "./groups.css";
 import "./comparaison.css";
 import "./comparateur.css";
