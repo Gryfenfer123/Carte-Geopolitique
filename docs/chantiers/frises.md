@@ -3,6 +3,12 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre, étape 2 (`frises_v23.sql`)** : sous-frises « Les Tudor » (5 règnes) et « Les Stuart » (7 périodes, dont la République 1649-1660), 12 nouveaux événements (1509, 1536, 1558, 1588, 1603, 1605, 1642, 1649, 1660, 1665, 1666, 1689) ; Bosworth, Acte de suprématie, exécution de Charles Ier, Glorieuse Révolution et Acte d'Union y sont aussi placés.
+  **Points à reprendre avec Martin** :
+  1. Jeanne Grey (1553) fusionnée avec Marie Ire (1553-1558) : un règne de quelques jours ne peut pas être une période d'un an.
+  2. Guillaume III et Marie II : 1688 (English Heritage) ou 1689 (Complutense) ; on a pris 1688 comme début de période, la Glorieuse Révolution restant datée 1689.
+  3. Armada 1588 : une seule source (English Heritage) ; mois et jour non retenus. Complot des Poudres : mois seulement (novembre), le jour (4 ou 5) varie selon les sources.
+  4. Pas encore de sous-sous-frises (guerres civiles 1642-1651, Réforme sous Henri VIII…) ni d'événements comme Marie Stuart, Cromwell Lord Protecteur, Bataille de la Boyne : sources universitaires à trouver.
 - 2026-12-27 — **Angleterre en profondeur, étape 1 (`frises_v22.sql`)** : à la demande de Martin, on se concentre sur un seul pays pour en faire le modèle. « Âge des invasions » (411→1485) a maintenant une sous-frise par dynastie (anglo-saxons, Normands, Plantagenêts, Lancastre, York), et chaque dynastie une sous-sous-frise par règne. 34 périodes, 18 nouveaux événements sourcés (597 à 1415) ; Hastings et Magna Carta sont aussi placés sur les sous-frises. Reste à faire : Bretagne romaine, Tudor, Stuart, Hanovre, Victoria, XXe siècle.
   **Points à reprendre avec Martin** :
   1. Æthelstan : 927 (English Heritage, royaume d'Angleterre entier) ; d'autres sources donnent 924 (roi de Wessex et Mercie).

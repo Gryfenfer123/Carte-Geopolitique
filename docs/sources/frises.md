@@ -269,3 +269,7 @@ Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTO
 ## Angleterre, Âge des invasions (frises_v22), 2026-12-27
 
 **Périodes (règnes)** : English Heritage (Kings and Queens timeline 2023, PDF), Univ. Complutense de Madrid (Historical Periods), Harvard Law School / Ames Foundation (Anglo-Norman England), Univ. Keio (HEL Hub). **Événements** : English Heritage (Early Medieval, Medieval), CSUN (timelines anglo-saxonnes), Herefordshire Through Time, Univ. of Victoria (Chronology 1300-1499), Washington State Univ. (notes sur le XIVe siècle), UK Parliament Living Heritage (hôte « webtest.parliament.uk »), Historic UK, History Hit, Times Higher Education, G. B. Adams (archive.org), Wallingford Town Council. Chaque fiche liste ses 2 à 4 sources. Wikipédia non utilisée.
+
+## Angleterre, Tudor et Stuart (frises_v23), 2026-12-27
+
+**Périodes (règnes)** : English Heritage (Kings and Queens timeline 2023), Univ. Complutense de Madrid. **Événements** : English Heritage (Tudors, Stuarts), The National Archives, Historic Royal Palaces (chronologie Henri VIII–Marie), Adam Matthew Digital, Liberty Fund (chronologie de la Révolution anglaise), UK Parliament Living Heritage (1603-1640), Univ. d'Exeter, Chevening, Univ. de Bâle, Chronological Annals (chestofbooks), Pressbooks. Sources moins académiques (Chevening, chestofbooks, Pressbooks) utilisées seulement en recoupement. Wikipédia et sites « for dummies » écartés.
