@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { boutonCarteConflit } from "./conflits";
 import type { Dirigeant } from "./design/dirigeants";
 import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
@@ -1422,6 +1423,8 @@ export function initFicheDossierSystem(deps: {
       });
       div.appendChild(srcWrap);
     }
+    const surLaCarte = boutonCarteConflit(entry.id);
+    if (surLaCarte) div.appendChild(surLaCarte);
     return div;
   }
 
@@ -2103,6 +2106,9 @@ export function initFicheDossierSystem(deps: {
     $("dossier-read-wordcount").style.display = "none";
     $("dossier-view").scrollTop = 0;
     refreshFriseButton(entry.id);
+    $("dossier-entry-read-view").querySelector(".bouton-carte-conflit")?.remove();
+    const surLaCarte = boutonCarteConflit(entry.id);
+    if (surLaCarte) $("dossier-read-meta").after(surLaCarte);
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
     $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && isAdmin() ? "" : "none";
   }

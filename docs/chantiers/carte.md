@@ -1,5 +1,7 @@
 # Chantier « carte » — journal
 
+2026-12-27 — Guerres et batailles sur la carte (bouton « Afficher sur la carte » sur les fiches, case « Guerres et batailles », src/conflits.ts, liste dans src/conflits.json, construite par scripts/carte/gen_conflits.py) — prochaine étape : relecture par Martin ; fiches de conflits récents s'il en écrit.
+
 ## Dernières nouvelles (la plus récente en haut)
 - 2026-12-27 — **Métropoles et noms des territoires contestés** (demande de Martin) : case « Grandes métropoles » (ONU 2025, plus de villes en zoomant), survol et fiche des territoires contestés (`territoires.ts`, `villes.ts`). Prochaine étape : bouton « Afficher sur la carte » des guerres et batailles ; relire les fiches territoires.
 - 2026-12-27 — **Lecture par défaut, territoires contestés, capitales** (demande de Martin) : la carte s'ouvre en mode lecture ; « Territoires contestés » se colore (aplat + contour) sur les deux fonds ; capitales en blanc à contour sombre ; les couleurs restent enregistrées en mode lecture. Prochaine étape : Martin juge à l'écran.

@@ -1,4 +1,5 @@
 import "./style.css";
+import { brancherConflits } from "./conflits";
 import { brancherVilles } from "./villes";
 import { blocSources, ficheTerritoire, nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
 import { GABARIT_APPLICATION } from "./mainGabarit";
@@ -1818,6 +1819,14 @@ brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputEle
   fiche: (nom, lignes, sources) => {
     showInfraEntity("Métropole", nom, lignes);
     panelBody.appendChild(blocSources(sources));
+  },
+});
+brancherConflits(map, document.getElementById("toggle-conflits") as HTMLInputElement, {
+  survol: showEntityTip,
+  finSurvol: hideEntityTip,
+  ouvrirFiche: (conflit) => {
+    const c = getAllCountryRefs().find((x) => x.isoA3 === conflit.pays);
+    if (c) void ficheDossier.openDossier(c).then(() => ficheDossier.revealEntry(conflit.id, conflit.categorie));
   },
 });
 document.getElementById("toggle-cities")!.addEventListener("change", (e) => {
