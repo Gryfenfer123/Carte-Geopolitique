@@ -59,6 +59,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `geobridge.ts` | Pont D3 ⇄ Leaflet (projection des coordonnées) | 36 |
 | `supabase.ts` | Création du client Supabase à partir des variables `VITE_…` | 20 |
 | `dossier.ts` | **Cœur** : fiche pays, dossiers (catégories → sous-catégories → entrées texte / photo / lien / hémicycle / généalogie / frise), recadrage d'images, permissions (`isAdmin`) | 4 487 |
+| `hemicycle.ts` + `hemicycleModele.ts` + `hemicycle.css` | Hémicycles : calcul de la disposition et contrôle de saisie (sans DOM), dessin, légende, lignes de saisie | — |
 | `sanitize.ts` | Liste blanche du texte riche — **la frontière de sécurité contre le HTML dangereux** | 231 |
 | `groups.ts` | Groupes géopolitiques (OTAN, BRICS…) et leurs surbrillances | 865 |
 | `indicators.ts` | Indicateurs (carte colorée + valeurs dans la fiche), depuis les JSON statiques | 560 |

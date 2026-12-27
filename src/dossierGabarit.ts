@@ -172,6 +172,7 @@ export const GABARIT_DOSSIER = `
             <p class="hemicycle-order-hint">L&rsquo;ordre des partis ci-dessous correspond &agrave; leur position de gauche &agrave; droite dans l&rsquo;h&eacute;micycle (le premier de la liste = le plus &agrave; gauche). Utilisez les fl&egrave;ches &#9664; &#9654; pour les r&eacute;ordonner.</p>
             <div id="dossier-hemicycle-parties"></div>
             <button type="button" id="dossier-hemicycle-add-party" class="btn-small">&#43; Parti</button>
+            <input type="text" id="dossier-hemicycle-president" placeholder="Pr&eacute;sident(e) de l&rsquo;assembl&eacute;e (optionnel)">
             <div class="dossier-hemicycle-row-fields">
               <input type="text" id="dossier-hemicycle-total" placeholder="Total si&egrave;ges (optionnel, sinon = somme)">
               <input type="text" id="dossier-hemicycle-source" placeholder="Source / date (optionnel)">

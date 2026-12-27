@@ -22,6 +22,7 @@
 
 import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
+import { buildHemicycleWidget, creerEditeurHemicycle, type HemicycleData, type HemicycleParty } from "./hemicycle";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -121,13 +122,7 @@ type Section = {
   image_position: string;
 };
 type SourceRef = { label: string; url: string };
-export type HemicycleParty = { name: string; color: string; seats: number };
-export type HemicycleData = {
-  title?: string;
-  parties: HemicycleParty[];
-  totalSeats?: number | null;
-  source?: string;
-};
+export type { HemicycleParty, HemicycleData };
 type HistoryVersion = {
   title?: string;
   body?: string;
@@ -442,195 +437,6 @@ function attachBannerDragReframe(
 }
 
 // ---------------------------------------------------------------------------
-// Hémicycle — porté à l'identique de HEMICYCLE_PALETTE/defaultHemicyclePartyRow/
-// computeHemicycleRows/buildHemicycleWidget dans l'artifact source
-// (realistic_final.html, ~7330-7474) : disposition en arcs concentriques du
-// centre vers l'extérieur, un jeu de sièges trié par angle (et non arc par
-// arc) pour que chaque parti occupe une part angulaire continue de la
-// gauche vers la droite.
-// ---------------------------------------------------------------------------
-export const HEMICYCLE_PALETTE = [
-  "#5b9fe0", "#e35c50", "#3fbf8f", "#f2a63c", "#7d6fd9",
-  "#c283e0", "#4fa7e8", "#c94a63", "#249469", "#d4831c",
-];
-export function defaultHemicyclePartyRow(idx: number): HemicycleParty {
-  return { name: "", color: HEMICYCLE_PALETTE[idx % HEMICYCLE_PALETTE.length], seats: 0 };
-}
-
-function computeHemicycleRows(N: number): { rows: { radius: number; seats: number }[]; dotRadius: number } {
-  if (!N || N <= 0) return { rows: [], dotRadius: 3.4 };
-  const minR = 14;
-  const rMaxCap = 92;
-  // BUG CORRIGÉ (2026-10-06, puis re-corrigé le même jour — retour de
-  // Martin, capture d'écran à l'appui, montrant 30 sièges éparpillés en
-  // points isolés très espacés du centre au lieu d'un hémicycle compact
-  // façon Wikipédia). La 1ère tentative de correctif bornait rMax selon N,
-  // mais seulement pour les TOUT petits hémicycles (N < 40) — à partir de
-  // 40 sièges (et en pratique dès qu'on approchait ce seuil, comme les 30
-  // sièges de l'exemple), rMax repassait à 92 fixe. La boucle ci-dessous
-  // générait alors TOUJOURS la liste complète des rangées possibles entre
-  // minR et rMax (jusqu'à 9-10 rangées), puis répartissait les sièges
-  // PROPORTIONNELLEMENT à la capacité de chaque rangée — avec seulement 30
-  // sièges à répartir sur 9-10 rangées pouvant en contenir plus de 200 au
-  // total, chaque rangée ne recevait qu'1 ou 2 points, éparpillés sur tout
-  // le rayon (14 à 92) : d'où le motif de points isolés constaté.
-  //
-  // Nouvelle approche (identique à l'algorithme standard des diagrammes
-  // d'hémicycle, ex. Wikipédia) : on fait CROÎTRE le nombre de rangées
-  // depuis le centre (minR) vers l'extérieur, une rangée à la fois, et on
-  // s'arrête dès que la capacité cumulée des rangées déjà ajoutées suffit
-  // à contenir N sièges — au lieu de toujours utiliser le jeu complet de
-  // rangées jusqu'à rMax. Un hémicycle de 30 sièges n'utilise ainsi que
-  // les 3-4 rangées les plus internes (resserrées, denses), et seuls les
-  // très grands hémicycles (web proche ou au-delà de la capacité des
-  // rangées jusqu'à rMaxCap) utilisent tout le rayon disponible — auquel
-  // cas, comme avant, on réduit le rayon des points (dotRadius) pour que
-  // tout tienne.
-  let dotRadius = 3.6;
-  for (let attempt = 0; attempt < 30; attempt++) {
-    const rowSpacing = dotRadius * 2 + 1.4;
-    const seatSpacingArc = dotRadius * 2 + 1.0;
-    const radii: number[] = [];
-    let totalCap = 0;
-    for (let r = minR; r <= rMaxCap + 1e-6; r += rowSpacing) {
-      radii.push(r);
-      totalCap += Math.max(1, Math.floor((Math.PI * r) / seatSpacingArc) + 1);
-      if (totalCap >= N) break;
-    }
-    if (!radii.length) radii.push(minR);
-    const capacities = radii.map((r) => Math.max(1, Math.floor((Math.PI * r) / seatSpacingArc) + 1));
-    totalCap = capacities.reduce((a, b) => a + b, 0);
-    if (totalCap >= N || dotRadius <= 0.6) {
-      const seatsPerRow = capacities.map((c) => Math.floor((N * c) / totalCap));
-      let assigned = seatsPerRow.reduce((a, b) => a + b, 0);
-      let remainder = N - assigned;
-      let i = 0;
-      let guard = 0;
-      while (remainder > 0 && guard < radii.length * 2000) {
-        const idx = i % radii.length;
-        if (seatsPerRow[idx] < capacities[idx]) {
-          seatsPerRow[idx]++;
-          remainder--;
-        }
-        i++;
-        guard++;
-      }
-      if (remainder > 0) seatsPerRow[seatsPerRow.length - 1] += remainder;
-      const rows = radii.map((r, idx) => ({ radius: r, seats: seatsPerRow[idx] })).filter((r) => r.seats > 0);
-      rows.sort((a, b) => a.radius - b.radius);
-      return { rows, dotRadius };
-    }
-    dotRadius -= 0.12;
-  }
-  return { rows: [{ radius: rMaxCap, seats: N }], dotRadius: 0.6 };
-}
-
-// Construit le widget complet (SVG + légende + info-bulle locale) à partir
-// d'une liste de partis {name,color,seats}. totalOverride (optionnel)
-// ajoute des sièges "Non attribué" si supérieur à la somme des partis.
-export function buildHemicycleWidget(
-  parties: HemicycleParty[],
-  totalOverride: number | null | undefined,
-  opts: { compact?: boolean } = {}
-): HTMLElement {
-  const wrap = document.createElement("div");
-  wrap.className = "hemicycle-widget";
-  const clean = (parties || [])
-    .map((p) => ({ name: (p.name || "").trim() || "Sans nom", color: p.color || "#999999", seats: Math.max(0, p.seats || 0) }))
-    .filter((p) => p.seats > 0);
-  const sumSeats = clean.reduce((a, p) => a + p.seats, 0);
-  const totalOv = totalOverride != null ? Math.max(0, totalOverride) : null;
-  const total = totalOv && totalOv > sumSeats ? totalOv : sumSeats;
-  if (total <= 0) {
-    const hint = document.createElement("div");
-    hint.className = "hemicycle-empty-hint";
-    hint.textContent = "Ajoutez au moins un parti avec des sièges pour voir l’aperçu.";
-    wrap.appendChild(hint);
-    return wrap;
-  }
-  const full: (HemicycleParty & { vacant?: boolean })[] = clean.slice();
-  if (total > sumSeats) full.push({ name: "Non attribué", color: "#c9bfa9", seats: total - sumSeats, vacant: true });
-  const { rows, dotRadius } = computeHemicycleRows(total);
-  const cx = 100;
-  const cy = 100;
-  const seatPositions: { x: number; y: number; angle: number }[] = [];
-  rows.forEach((row) => {
-    const seats = row.seats;
-    if (seats <= 0) return;
-    if (seats === 1) {
-      seatPositions.push({ x: cx, y: cy - row.radius, angle: Math.PI / 2 });
-    } else {
-      for (let i = 0; i < seats; i++) {
-        const angle = Math.PI - i * (Math.PI / (seats - 1));
-        seatPositions.push({ x: cx + row.radius * Math.cos(angle), y: cy - row.radius * Math.sin(angle), angle });
-      }
-    }
-  });
-  seatPositions.sort((a, b) => b.angle - a.angle);
-  const NS = "http://www.w3.org/2000/svg";
-  const svgWrap = document.createElement("div");
-  svgWrap.className = "hemicycle-svg-wrap";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 200 108");
-  svg.setAttribute("class", "hemicycle-svg");
-  let idx = 0;
-  full.forEach((party) => {
-    for (let k = 0; k < party.seats; k++) {
-      const pos = seatPositions[idx++];
-      if (!pos) return;
-      const c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", pos.x.toFixed(2));
-      c.setAttribute("cy", pos.y.toFixed(2));
-      c.setAttribute("r", dotRadius.toFixed(2));
-      c.setAttribute("fill", party.color);
-      c.setAttribute("class", "hemicycle-seat" + (party.vacant ? " vacant" : ""));
-      c.dataset.partyName = party.name;
-      c.dataset.partySeats = String(party.seats);
-      svg.appendChild(c);
-    }
-  });
-  svgWrap.appendChild(svg);
-  const tip = document.createElement("div");
-  tip.className = "hemicycle-tooltip";
-  svgWrap.appendChild(tip);
-  svg.addEventListener("mousemove", (e) => {
-    const target = (e.target as Element).closest(".hemicycle-seat") as HTMLElement | null;
-    if (!target) {
-      tip.classList.remove("open");
-      return;
-    }
-    const rect = svgWrap.getBoundingClientRect();
-    const seats = target.dataset.partySeats || "0";
-    tip.textContent = target.dataset.partyName + " — " + seats + " siège" + (Number(seats) > 1 ? "s" : "");
-    tip.style.left = e.clientX - rect.left + "px";
-    tip.style.top = e.clientY - rect.top - 6 + "px";
-    tip.classList.add("open");
-  });
-  svg.addEventListener("mouseleave", () => tip.classList.remove("open"));
-  wrap.appendChild(svgWrap);
-  const legend = document.createElement("div");
-  legend.className = "hemicycle-legend" + (opts.compact ? " compact" : "");
-  full.forEach((party) => {
-    const row = document.createElement("div");
-    row.className = "hemicycle-legend-row";
-    const sw = document.createElement("span");
-    sw.className = "hl-swatch";
-    sw.style.background = party.color;
-    row.appendChild(sw);
-    const name = document.createElement("span");
-    name.textContent = party.name;
-    row.appendChild(name);
-    const count = document.createElement("span");
-    count.className = "hl-count";
-    count.textContent = party.seats + (total ? " · " + Math.round((party.seats / total) * 100) + "%" : "");
-    row.appendChild(count);
-    legend.appendChild(row);
-  });
-  wrap.appendChild(legend);
-  return wrap;
-}
-
-// ---------------------------------------------------------------------------
 // Système
 // ---------------------------------------------------------------------------
 
@@ -733,7 +539,6 @@ export function initFicheDossierSystem(deps: {
   let editingEntryId: string | null = null;
   let editingSourcesDraft: SourceRef[] = [];
   let editingTagsDraft: string[] = [];
-  let editingHemicycleParties: HemicycleParty[] = [];
   let readingEntryId: string | null = null;
 
   // Retour de Martin (2026-10-03, point 4a) : seul un compte au rôle
@@ -2353,13 +2158,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-read-place-frise").style.display = "none";
     const body = $("dossier-read-body");
     body.innerHTML = "";
-    body.appendChild(buildHemicycleWidget(h.parties || [], h.totalSeats, {}));
-    if (h.source) {
-      const src = document.createElement("div");
-      src.className = "entry-caption";
-      src.textContent = h.source;
-      body.appendChild(src);
-    }
+    body.appendChild(buildHemicycleWidget(h.parties || [], h.totalSeats, h));
     $("dossier-read-wordcount").style.display = "none";
     $("dossier-view").scrollTop = 0;
   }
@@ -3328,7 +3127,6 @@ export function initFicheDossierSystem(deps: {
     renderSourcesEditor();
     editingTagsDraft = [];
     renderTagsEditor();
-    editingHemicycleParties = [];
     editingEntryId = null;
   }
   async function startEditEntry(entry: Entry) {
@@ -3373,15 +3171,10 @@ export function initFicheDossierSystem(deps: {
     } else if (entry.type === "hemicycle") {
       const h = entry.hemicycle || { parties: [] };
       ($("dossier-hemicycle-title") as HTMLInputElement).value = h.title || entry.title || "";
-      editingHemicycleParties = (h.parties || []).map((p) => ({ ...p }));
-      if (!editingHemicycleParties.length) editingHemicycleParties = [defaultHemicyclePartyRow(0)];
-      renderHemicyclePartiesEditor();
-      ($("dossier-hemicycle-total") as HTMLInputElement).value = h.totalSeats != null ? String(h.totalSeats) : "";
-      ($("dossier-hemicycle-source") as HTMLInputElement).value = h.source || "";
+      editeurHemicycle.ouvrir(h);
       populateSectionSelects();
       if (entry.category_id) ($("dossier-hemicycle-category") as HTMLSelectElement).value = entry.category_id;
       ($("dossier-hemicycle-section") as HTMLSelectElement).value = entry.section_id || "";
-      updateHemicyclePreview();
       ($("dossier-hemicycle-save") as HTMLButtonElement).textContent = "Enregistrer";
       $("dossier-hemicycle-form").classList.add("open");
     } else if (entry.type === "genealogy") {
@@ -3492,133 +3285,35 @@ export function initFicheDossierSystem(deps: {
     renderDossierEntries();
   });
   // -------------------------------------------------------------------------
-  // Formulaire hémicycle — porté de renderHemicyclePartiesEditor()/
-  // updateHemicyclePreview() dans l'artifact source (~7476-7599).
+  // Formulaire hémicycle : la saisie des partis est dans hemicycle.ts.
   // -------------------------------------------------------------------------
-  function renderHemicyclePartiesEditor() {
-    const holder = $("dossier-hemicycle-parties");
-    holder.innerHTML = "";
-    editingHemicycleParties.forEach((p, idx) => {
-      const row = document.createElement("div");
-      row.className = "hemicycle-party-row";
-      const nameInp = document.createElement("input");
-      nameInp.type = "text";
-      nameInp.className = "hp-name";
-      nameInp.style.flex = "1";
-      nameInp.placeholder = "Nom du parti / groupe";
-      nameInp.value = p.name || "";
-      nameInp.addEventListener("input", () => {
-        editingHemicycleParties[idx].name = nameInp.value;
-        updateHemicyclePreview();
-      });
-      const colorInp = document.createElement("input");
-      colorInp.type = "color";
-      colorInp.className = "hp-color";
-      colorInp.value = p.color || "#999999";
-      colorInp.addEventListener("input", () => {
-        editingHemicycleParties[idx].color = colorInp.value;
-        updateHemicyclePreview();
-      });
-      const seatsInp = document.createElement("input");
-      seatsInp.type = "text";
-      seatsInp.inputMode = "numeric";
-      seatsInp.className = "hp-seats";
-      seatsInp.style.flex = "none";
-      seatsInp.style.width = "78px";
-      seatsInp.placeholder = "Sièges";
-      seatsInp.value = p.seats ? String(p.seats) : "";
-      seatsInp.addEventListener("input", () => {
-        const digits = seatsInp.value.replace(/[^0-9]/g, "");
-        if (seatsInp.value !== digits) seatsInp.value = digits;
-        editingHemicycleParties[idx].seats = digits ? parseInt(digits, 10) : 0;
-        updateHemicyclePreview();
-      });
-      const moveLeft = document.createElement("button");
-      moveLeft.type = "button";
-      moveLeft.className = "hp-move hp-move-left";
-      moveLeft.innerHTML = "&#9664;";
-      moveLeft.title = "Déplacer vers la gauche de l’hémicycle";
-      moveLeft.disabled = idx === 0;
-      moveLeft.addEventListener("click", () => {
-        if (idx === 0) return;
-        const tmp = editingHemicycleParties[idx - 1];
-        editingHemicycleParties[idx - 1] = editingHemicycleParties[idx];
-        editingHemicycleParties[idx] = tmp;
-        renderHemicyclePartiesEditor();
-        updateHemicyclePreview();
-      });
-      const moveRight = document.createElement("button");
-      moveRight.type = "button";
-      moveRight.className = "hp-move hp-move-right";
-      moveRight.innerHTML = "&#9654;";
-      moveRight.title = "Déplacer vers la droite de l’hémicycle";
-      moveRight.disabled = idx === editingHemicycleParties.length - 1;
-      moveRight.addEventListener("click", () => {
-        if (idx === editingHemicycleParties.length - 1) return;
-        const tmp = editingHemicycleParties[idx + 1];
-        editingHemicycleParties[idx + 1] = editingHemicycleParties[idx];
-        editingHemicycleParties[idx] = tmp;
-        renderHemicyclePartiesEditor();
-        updateHemicyclePreview();
-      });
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "hp-remove entry-del";
-      rm.style.cssText = "position:static;opacity:1;";
-      rm.innerHTML = TRASH_ICON_SVG;
-      rm.title = "Retirer ce parti";
-      rm.addEventListener("click", () => {
-        editingHemicycleParties.splice(idx, 1);
-        renderHemicyclePartiesEditor();
-        updateHemicyclePreview();
-      });
-      row.appendChild(moveLeft);
-      row.appendChild(moveRight);
-      row.appendChild(nameInp);
-      row.appendChild(colorInp);
-      row.appendChild(seatsInp);
-      row.appendChild(rm);
-      holder.appendChild(row);
-    });
-  }
-  $("dossier-hemicycle-add-party").addEventListener("click", () => {
-    editingHemicycleParties.push(defaultHemicyclePartyRow(editingHemicycleParties.length));
-    renderHemicyclePartiesEditor();
-    updateHemicyclePreview();
+  const editeurHemicycle = creerEditeurHemicycle({
+    lignes: $("dossier-hemicycle-parties"),
+    boutonAjouter: $("dossier-hemicycle-add-party"),
+    total: $("dossier-hemicycle-total") as HTMLInputElement,
+    apercu: $("dossier-hemicycle-preview"),
+    president: $("dossier-hemicycle-president") as HTMLInputElement,
+    source: $("dossier-hemicycle-source") as HTMLInputElement,
+    iconeRetirer: TRASH_ICON_SVG,
   });
-  function updateHemicyclePreview() {
-    const holder = $("dossier-hemicycle-preview");
-    holder.innerHTML = "";
-    const totalRaw = ($("dossier-hemicycle-total") as HTMLInputElement).value.trim();
-    holder.appendChild(buildHemicycleWidget(editingHemicycleParties, totalRaw ? parseInt(totalRaw, 10) || 0 : null, { compact: false }));
-  }
-  $("dossier-hemicycle-total").addEventListener("input", updateHemicyclePreview);
   $("dossier-add-hemicycle-btn").addEventListener("click", () => {
     closeDossierForms();
     ($("dossier-hemicycle-title") as HTMLInputElement).value = "";
-    editingHemicycleParties = [defaultHemicyclePartyRow(0), defaultHemicyclePartyRow(1)];
-    renderHemicyclePartiesEditor();
-    ($("dossier-hemicycle-total") as HTMLInputElement).value = "";
-    ($("dossier-hemicycle-source") as HTMLInputElement).value = "";
+    editeurHemicycle.ouvrir({});
     ($("dossier-hemicycle-category") as HTMLSelectElement).value = ($("dossier-entry-category") as HTMLSelectElement).value;
     populateSectionSelects();
     ($("dossier-hemicycle-section") as HTMLSelectElement).value = ($("dossier-entry-section") as HTMLSelectElement).value;
-    updateHemicyclePreview();
     $("dossier-hemicycle-form").classList.add("open");
   });
   $("dossier-hemicycle-cancel").addEventListener("click", closeDossierForms);
   $("dossier-hemicycle-save").addEventListener("click", async () => {
     const title = ($("dossier-hemicycle-title") as HTMLInputElement).value.trim();
-    const parties = editingHemicycleParties
-      .map((p) => ({ name: (p.name || "").trim(), color: p.color || "#999999", seats: Math.max(0, p.seats || 0) }))
-      .filter((p) => p.name && p.seats > 0);
-    if (!parties.length) return;
-    const totalRaw = ($("dossier-hemicycle-total") as HTMLInputElement).value.trim();
-    const totalSeats = totalRaw ? Math.max(0, parseInt(totalRaw, 10) || 0) : null;
-    const source = ($("dossier-hemicycle-source") as HTMLInputElement).value.trim();
+    const saisie = editeurHemicycle.valider();
+    if (!saisie) return;
+    const { parties, totalSeats, president, source } = saisie;
     const category = ($("dossier-hemicycle-category") as HTMLSelectElement).value || null;
     const sectionId = ($("dossier-hemicycle-section") as HTMLSelectElement).value || null;
-    const hemicycle: HemicycleData = { title, parties, totalSeats, source };
+    const hemicycle: HemicycleData = { title, parties, totalSeats, president, source };
     if (editingEntryId) {
       await updateEntry(editingEntryId, { title, hemicycle, category_id: category, section_id: sectionId });
     } else {
