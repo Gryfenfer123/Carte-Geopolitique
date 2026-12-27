@@ -35,6 +35,18 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 
+## Ressources, presse, aide (ajoutés le 2026-12-27)
+
+- **Production** de pétrole (pétrole brut et autres liquides), gaz, charbon : EIA (domaine public), comparée à
+  l'Energy Institute après conversion en énergie. Les définitions diffèrent (liquides de gaz, biocarburants, qualité
+  du charbon) : le contrôle ne vérifie que l'ordre de grandeur (tolérance de 30 à 45 %).
+- **Minerais** : part de la production **minière** mondiale (pas le raffinage, ni les réserves), USGS (domaine public).
+  Seuls les pays nommés par l'USGS ont un chiffre ; les autres sont regroupés dans « autres pays ».
+- **Dépendances** : un chiffre négatif signifie que le pays exporte plus qu'il n'importe.
+- **Stress hydrique** : eau prélevée en % de l'eau renouvelable disponible (peut dépasser 100 %).
+- **Liberté de la presse** : score RSF, 100 = le plus libre ; méthode changée en 2022. Droits de réutilisation RSF à vérifier.
+- **Aide** : aide publique au développement. « Donnée » ne couvre que les pays qui la déclarent à l'OCDE (pas la Chine).
+
 ## Séries (graphiques d'évolution)
 
 Mêmes sources et mêmes licences que ci-dessus, contrôle refait année par année. Beaucoup d'années anciennes n'ont
@@ -91,6 +103,22 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `part_gaz` | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) | [US Energy Information Administration](https://www.eia.gov/international/data/world) (indépendant) | — | 75 | 2024–2024 | 0 / 75 / 0 | 4 |
 | `part_petrole` | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) | [US Energy Information Administration](https://www.eia.gov/international/data/world) (indépendant) | — | 71 | 2024–2024 | 0 / 71 / 0 | 8 |
 | `part_nucleaire` | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) | [US Energy Information Administration](https://www.eia.gov/international/data/world) (indépendant) | — | 79 | 2024–2024 | 0 / 79 / 0 | 0 |
+| `production_petrole` | [US Energy Information Administration](https://www.eia.gov/international/data/world) | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) (indépendant) | — | 214 | 2025–2025 | 164 / 50 / 0 | 0 |
+| `production_gaz` | [US Energy Information Administration](https://www.eia.gov/international/data/world) | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) (indépendant) | — | 212 | 2020–2025 | 164 / 48 / 0 | 1 |
+| `production_charbon` | [US Energy Information Administration](https://www.eia.gov/international/data/world) | [Energy Institute, traité par Our World in Data](https://github.com/owid/energy-data) (indépendant) | — | 217 | 2021–2025 | 183 / 34 / 0 | 0 |
+| `part_lithium` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 9 | 2025–2025 | 9 / 0 / 0 | 0 |
+| `part_cobalt` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 12 | 2025–2025 | 12 / 0 / 0 | 0 |
+| `part_terres_rares` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 12 | 2025–2025 | 12 / 0 / 0 | 0 |
+| `part_cuivre` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 14 | 2025–2025 | 14 / 0 / 0 | 0 |
+| `part_nickel` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 9 | 2025–2025 | 9 / 0 / 0 | 0 |
+| `part_graphite` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 18 | 2025–2025 | 18 / 0 / 0 | 0 |
+| `rentes_ressources_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS) | aucune | — | 209 | 2018–2021 | 209 / 0 / 0 | 0 |
+| `exports_combustibles_pct` | [Banque mondiale](https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN) | aucune | — | 183 | 2016–2025 | 183 / 0 / 0 | 0 |
+| `exports_minerais_pct` | [Banque mondiale](https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN) | aucune | — | 183 | 2016–2025 | 183 / 0 / 0 | 0 |
+| `dependance_energie` | [AIE et ONU, via la Banque mondiale](https://data.worldbank.org/indicator/EG.IMP.CONS.ZS) | aucune | — | 143 | 2017–2024 | 143 / 0 / 0 | 0 |
+| `dependance_cereales` | [FAO, sécurité alimentaire](https://www.fao.org/faostat/en/#data/FS) | aucune | — | 178 | 2017–2023 | 178 / 0 / 0 | 0 |
+| `stress_hydrique` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) | aucune | — | 178 | 2021–2022 | 178 / 0 / 0 | 0 |
+| `terres_arables_hab` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/AG.LND.ARBL.HA.PC) | aucune | — | 206 | 2022–2024 | 206 / 0 / 0 | 0 |
 | `mil_pct_pib` | [SIPRI, base des dépenses militaires](https://www.sipri.org/databases/milex) | [Banque mondiale (reprise SIPRI)](https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS) (recopie) | [OTAN](https://www.nato.int/cps/en/natohq/topics_49198.htm)<br>[FMI, dépenses publiques par fonction](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG) | 160 | 2017–2025 | 110 / 36 / 14 | 0 |
 | `mil_depenses` | [SIPRI, base des dépenses militaires](https://www.sipri.org/databases/milex) | aucune | [OTAN](https://www.nato.int/cps/en/natohq/topics_49198.htm)<br>[FMI, dépenses publiques par fonction](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG) | 157 | 2018–2025 | 107 / 36 / 14 | 0 |
 | `effectifs_armee_pct` | [IISS via Banque mondiale (rapporté à la population)](https://data.worldbank.org/indicator/MS.MIL.TOTL.P1) | aucune | — | 170 | 2020–2020 | 170 / 0 / 0 | 0 |
@@ -105,11 +133,15 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `democratie_electorale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/electoral-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `democratie_liberale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/liberal-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `corruption_ipc` | [Transparency International, IPC 2025](https://www.transparency.org/en/cpi/2025) | [Our World in Data (reprise Transparency)](https://ourworldindata.org/grapher/ti-corruption-perception-index) (recopie) | — | 182 | 2025–2025 | 182 / 0 / 0 | 0 |
+| `liberte_presse` | [Reporters sans frontières](https://rsf.org/fr/classement) | aucune | — | 178 | 2026–2026 | 178 / 0 / 0 | 0 |
 | `commerce_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 170 | 2018–2025 | 6 / 164 / 0 | 17 |
 | `ide_entrant_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS) | aucune | [ONU Commerce et développement (CNUCED)](https://unctadstat.unctad.org/datacentre/) | 169 | 2018–2025 | 3 / 166 / 0 | 30 |
 | `membre_otan` | [OTAN](https://www.nato.int/cps/en/natohq/topics_52044.htm) | aucune | [l'université Laval](https://axl.cefan.ulaval.ca/europe/OTAN-membres.htm) | 237 | 2026–2026 | 0 / 237 / 0 | 0 |
 | `membre_ue` | [Union européenne](https://european-union.europa.eu/principles-countries-history/eu-countries_fr) | aucune | [l'administration autrichienne](https://www.oesterreich.gv.at/themen/eu_und_international/recht_in_der_eu/die-eu/Seite.2393003.html) | 237 | 2026–2026 | 0 / 237 / 0 | 0 |
+| `aide_donnee` | [OCDE, Comité d'aide au développement (équivalent-don)](https://data-explorer.oecd.org/) | aucune | — | 49 | 2024–2025 | 49 / 0 / 0 | 0 |
 | `aide_developpement_pct_pib` | [OCDE, Comité d'aide au développement (équivalent-don)](https://data-explorer.oecd.org/) | aucune | — | 49 | 2019–2025 | 49 / 0 / 0 | 0 |
+| `aide_recue` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.CD) | aucune | — | 140 | 2017–2023 | 140 / 0 / 0 | 0 |
+| `aide_recue_pct_rnb` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.GN.ZS) | aucune | — | 137 | 2017–2023 | 137 / 0 / 0 | 0 |
 | `mortalite_infantile` | [Groupe interinstitutions de l'ONU (IGME), via l'OMS](https://www.who.int/data/gho) | [ONU, World Population Prospects 2024](https://population.un.org/wpp/downloads) (indépendant) | — | 194 | 2024–2024 | 0 / 194 / 0 | 6 |
 | `depenses_sante_pct_pib` | [OMS, Global Health Expenditure Database](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS) (recopie) | — | 166 | 2021–2024 | 166 / 0 / 0 | 29 |
 | `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | [OCDE, statistiques de santé](https://data-explorer.oecd.org/) | 186 | 2017–2024 | 137 / 49 / 0 | 7 |

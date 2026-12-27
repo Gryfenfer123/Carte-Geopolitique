@@ -1,5 +1,6 @@
 # Journal — chantier indicateurs
 
+- 2026-12-27 — Ressources et dépendances, liberté de la presse, aide au développement (`ressources.py`). Prochaine étape : votes à l’ONU, sanctions, traités, si Martin le souhaite.
 - 2026-12-27 — Asile, retours, morts en migration, transferts d'argent, conflits, ventes d'armes, faim ; flux de réfugiés sur la carte (`flux.ts`). Prochaine étape : retours de Martin après essai.
 - 2026-12-27 — Catégorie « Réfugiés & déplacés » (HCR, UNRWA, IDMC, ONU), effectifs OTAN, médecins arbitrés par l'OCDE. Prochaine étape : Martin choisit dans la liste (ventes d'armes, conflits, flux de réfugiés pays à pays…).
 - 2026-12-26 — Séries d'évolution remontées jusqu'à 1950 selon la source, choix de la période ; dernières valeurs inchangées. Prochaine étape : 3e source pour les médecins (OCDE).

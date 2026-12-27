@@ -19,6 +19,7 @@ import sources as s  # noqa: E402
 import tiers as t  # noqa: E402
 import refugies as r  # noqa: E402
 import crises as k  # noqa: E402
+import ressources as n  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CONSULTE = "2026-12-26"
@@ -171,6 +172,30 @@ PLAN = {
     "armes_import_5ans": (S("SIPRI, transferts d'armes", "https://www.sipri.org/databases/armstransfers", lambda: k.sipri_armes("import")), None, AUCUN, 0, 0, {}),
 
     "sous_alimentation": (S("FAO, via la Banque mondiale", "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS", lambda: s.wb("SN.ITK.DEFC.ZS")), None, AUCUN, 0, 0, {}),
+
+    # Ressources naturelles et dépendances (ressources.py).
+    "production_petrole": (S("US Energy Information Administration", EIA, n.petrole), energie("oil_production"), IND, 20, .4, {"ctrl_serie": S("", "", n.petrole_twh)}),
+    "production_gaz": (S("US Energy Information Administration", EIA, n.gaz), energie("gas_production"), IND, 20, .3, {"ctrl_serie": S("", "", n.gaz_twh)}),
+    "production_charbon": (S("US Energy Information Administration", EIA, n.charbon), energie("coal_production"), IND, 30, .45, {"ctrl_serie": S("", "", n.charbon_twh)}),
+    "part_lithium": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("lithium")), None, AUCUN, 0, 0, {}),
+    "part_cobalt": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("cobalt")), None, AUCUN, 0, 0, {}),
+    "part_terres_rares": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("rare earths")), None, AUCUN, 0, 0, {}),
+    "part_cuivre": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("copper")), None, AUCUN, 0, 0, {}),
+    "part_nickel": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("nickel")), None, AUCUN, 0, 0, {}),
+    "part_graphite": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("graphite (natural)")), None, AUCUN, 0, 0, {}),
+    "rentes_ressources_pct_pib": (S("Banque mondiale", "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS", lambda: s.wb("NY.GDP.TOTL.RT.ZS")), None, AUCUN, 0, 0, {}),
+    "exports_combustibles_pct": (S("Banque mondiale", "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN", lambda: s.wb("TX.VAL.FUEL.ZS.UN")), None, AUCUN, 0, 0, {}),
+    "exports_minerais_pct": (S("Banque mondiale", "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN", lambda: s.wb("TX.VAL.MMTL.ZS.UN")), None, AUCUN, 0, 0, {}),
+    "dependance_energie": (S("AIE et ONU, via la Banque mondiale", "https://data.worldbank.org/indicator/EG.IMP.CONS.ZS", lambda: s.wb("EG.IMP.CONS.ZS")), None, AUCUN, 0, 0, {}),
+    "dependance_cereales": (S("FAO, sécurité alimentaire", "https://www.fao.org/faostat/en/#data/FS", n.cereales_importees), None, AUCUN, 0, 0, {}),
+    "stress_hydrique": (S("FAO, via la Banque mondiale", "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS", lambda: s.wb("ER.H2O.FWST.ZS")), None, AUCUN, 0, 0, {}),
+    "terres_arables_hab": (S("FAO, via la Banque mondiale", "https://data.worldbank.org/indicator/AG.LND.ARBL.HA.PC", lambda: s.wb("AG.LND.ARBL.HA.PC")), None, AUCUN, 0, 0, {}),
+
+    # Presse et aide au développement.
+    "liberte_presse": (S("Reporters sans frontières", "https://rsf.org/fr/classement", n.presse), None, AUCUN, 0, 0, {"max": 2026}),
+    "aide_donnee": (S("OCDE, Comité d'aide au développement (équivalent-don)", "https://data-explorer.oecd.org/", n.aide_donnee), None, AUCUN, 0, 0, {}),
+    "aide_recue": (S("OCDE, via la Banque mondiale", "https://data.worldbank.org/indicator/DT.ODA.ODAT.CD", lambda: s.wb("DT.ODA.ODAT.CD")), None, AUCUN, 0, 0, {}),
+    "aide_recue_pct_rnb": (S("OCDE, via la Banque mondiale", "https://data.worldbank.org/indicator/DT.ODA.ODAT.GN.ZS", lambda: s.wb("DT.ODA.ODAT.GN.ZS")), None, AUCUN, 0, 0, {}),
 
     "effectifs_otan": (S("OTAN, dépenses de défense des pays membres (tableau 7)", "https://www.nato.int/cps/en/natohq/topics_49198.htm", t.otan_effectifs), None, AUCUN, 0, 0, {}),
 
@@ -470,6 +495,18 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
+
+## Ressources, presse, aide (ajoutés le 2026-12-27)
+
+- **Production** de pétrole (pétrole brut et autres liquides), gaz, charbon : EIA (domaine public), comparée à
+  l'Energy Institute après conversion en énergie. Les définitions diffèrent (liquides de gaz, biocarburants, qualité
+  du charbon) : le contrôle ne vérifie que l'ordre de grandeur (tolérance de 30 à 45 %).
+- **Minerais** : part de la production **minière** mondiale (pas le raffinage, ni les réserves), USGS (domaine public).
+  Seuls les pays nommés par l'USGS ont un chiffre ; les autres sont regroupés dans « autres pays ».
+- **Dépendances** : un chiffre négatif signifie que le pays exporte plus qu'il n'importe.
+- **Stress hydrique** : eau prélevée en % de l'eau renouvelable disponible (peut dépasser 100 %).
+- **Liberté de la presse** : score RSF, 100 = le plus libre ; méthode changée en 2022. Droits de réutilisation RSF à vérifier.
+- **Aide** : aide publique au développement. « Donnée » ne couvre que les pays qui la déclarent à l'OCDE (pas la Chine).
 
 ## Séries (graphiques d'évolution)
 

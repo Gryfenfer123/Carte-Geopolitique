@@ -22,3 +22,6 @@ contredite est laissée de côté. Rien pour l'OTAN, l'UE et les ogives nucléai
 
 - `crises.py` : conflits (UCDP), ventes d’armes (SIPRI, API de armstransfers.sipri.org), morts en migration (OIM), taux
   d’asile et flux pays à pays (HCR, écrits dans `flux_refugies.json`).
+
+- `ressources.py` : production (EIA), minerais (USGS, fichier MCS 2026 : à changer chaque année), céréales (FAO),
+  presse (RSF, un fichier par an) et aide donnée (OCDE).
