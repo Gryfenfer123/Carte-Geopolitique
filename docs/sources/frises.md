@@ -265,3 +265,7 @@ Han -202 : Indiana Univ. (China Text Project), World History Encyclopedia, HISTO
 ## Inde (frises_v21), 2026-12-26
 
 **Périodes** : Columbia Univ. (Asia for Educators, South Asia timeline), Univ. System of Georgia (chronologie de l'Inde ancienne et médiévale), SUNY/Lumen (British Raj). **Événements** : 1947 (UCLA, Open University, EBSCO) ; 1950 (UCLA, Know India du gouvernement indien, HISTORY.com). Wikipédia : pistes seulement.
+
+## Angleterre, Âge des invasions (frises_v22), 2026-12-27
+
+**Périodes (règnes)** : English Heritage (Kings and Queens timeline 2023, PDF), Univ. Complutense de Madrid (Historical Periods), Harvard Law School / Ames Foundation (Anglo-Norman England), Univ. Keio (HEL Hub). **Événements** : English Heritage (Early Medieval, Medieval), CSUN (timelines anglo-saxonnes), Herefordshire Through Time, Univ. of Victoria (Chronology 1300-1499), Washington State Univ. (notes sur le XIVe siècle), UK Parliament Living Heritage (hôte « webtest.parliament.uk »), Historic UK, History Hit, Times Higher Education, G. B. Adams (archive.org), Wallingford Town Council. Chaque fiche liste ses 2 à 4 sources. Wikipédia non utilisée.

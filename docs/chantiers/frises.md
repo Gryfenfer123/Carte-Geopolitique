@@ -3,6 +3,13 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-27 — **Angleterre en profondeur, étape 1 (`frises_v22.sql`)** : à la demande de Martin, on se concentre sur un seul pays pour en faire le modèle. « Âge des invasions » (411→1485) a maintenant une sous-frise par dynastie (anglo-saxons, Normands, Plantagenêts, Lancastre, York), et chaque dynastie une sous-sous-frise par règne. 34 périodes, 18 nouveaux événements sourcés (597 à 1415) ; Hastings et Magna Carta sont aussi placés sur les sous-frises. Reste à faire : Bretagne romaine, Tudor, Stuart, Hanovre, Victoria, XXe siècle.
+  **Points à reprendre avec Martin** :
+  1. Æthelstan : 927 (English Heritage, royaume d'Angleterre entier) ; d'autres sources donnent 924 (roi de Wessex et Mercie).
+  2. Règnes fusionnés : Æthelred II + Edmond II (1016) ; Édouard le Confesseur + Harold II (1066) ; Édouard V + Richard III (1483). L'interruption de Sven (1013-14) n'est pas montrée.
+  3. Étienne classé chez les Normands (Ames/UCM) alors qu'English Heritage le met hors de toute maison.
+  4. Sources plus faibles, années seules : Becket 1170 (English Heritage + History Hit), paix de 1153 (mois discuté), Domesday 1086, révolte des paysans 1381, Anarchie 1135.
+  5. Non ajoutés faute de source : unification d'Æthelstan en 927, détails de la peste noire.
 - 2026-12-26 — **Frise de l'Inde (`frises_v21.sql`)**, volontairement courte : 6 périodes, 2 événements (indépendance 15 août 1947, république 26 janvier 1950).
   **Points à reprendre avec Martin** :
   1. Périodes : Sultanat de Delhi commence en 1206 (Univ. System of Georgia) alors que Columbia indique 1192 ; Empire moghol 1526-1858 d'après Columbia (la fin en 1858 est la convention de Columbia, le dernier empereur étant déposé après 1857). La borne 600 et la période -2300 → 600 sont grossières : à redécouper (Maurya, Gupta…) avec un manuel.
