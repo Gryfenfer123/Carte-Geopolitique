@@ -1,5 +1,6 @@
 # Journal — chantier indicateurs
 
+- 2026-12-27 — Catégorie « Réfugiés & déplacés » (HCR, UNRWA, IDMC, ONU), effectifs OTAN, médecins arbitrés par l'OCDE. Prochaine étape : Martin choisit dans la liste (ventes d'armes, conflits, flux de réfugiés pays à pays…).
 - 2026-12-26 — Séries d'évolution remontées jusqu'à 1950 selon la source, choix de la période ; dernières valeurs inchangées. Prochaine étape : 3e source pour les médecins (OCDE).
 - 2026-12-26 — Classement et évolution 2016→ (`classement.ts`, `evolution.ts`, séries `data/raw/series/`) ; comparaison : 4 pays, années, unités corrigées (`compareExport.ts`, chantier carte, à la demande de Martin). Prochaine étape : 3e source pour les médecins (OCDE).
 - 2026-12-26 — Chiffres à source unique comparés à d'autres sources (Census, OTAN, FMI, CNUCED, PIK, Climate Watch) ; contredits retirés ; nombre de sources affiché sur la fiche. Prochaine étape : classement et évolution.

@@ -16,6 +16,16 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 
 « Concordance » : nombre de chiffres confirmés par 1, 2 ou 3 sources indépendantes (la source affichée compte).
 
+## Définitions à connaître
+
+- **Réfugiés** (accueillis, origine, pour 1 000 hab.) : réfugiés **et** « autres personnes ayant besoin d'une protection
+  internationale » du HCR (surtout des Vénézuéliens). La recopie Banque mondiale est comparée aux seuls réfugiés.
+- Les réfugiés de **Palestine** relèvent de l'UNRWA et ne sont **pas** comptés dans les réfugiés du HCR.
+- **Catastrophes** : nombre de déplacements dans l'année (une personne déplacée deux fois compte deux fois).
+- **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
+- **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
+- Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
+
 ## Séries (graphiques d'évolution)
 
 Mêmes sources et mêmes licences que ci-dessus, contrôle refait année par année. Beaucoup d'années anciennes n'ont
@@ -36,6 +46,15 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `densite_population` | [ONU, World Population Prospects 2024](https://population.un.org/wpp/downloads) | [Banque mondiale](https://data.worldbank.org/indicator/EN.POP.DNST) (indépendant) | [Bureau du recensement des États-Unis, base internationale](https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip) | 226 | 2023–2023 | 19 / 33 / 174 | 11 |
 | `pop_moins_15` | [Banque mondiale](https://data.worldbank.org/indicator/SP.POP.0014.TO.ZS) | aucune | [Bureau du recensement des États-Unis, base internationale](https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip)<br>[Eurostat](https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind) | 167 | 2025–2025 | 1 / 126 / 40 | 49 |
 | `pop_plus_65` | [Banque mondiale](https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS) | aucune | [Bureau du recensement des États-Unis, base internationale](https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip)<br>[Eurostat](https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind) | 196 | 2025–2025 | 1 / 159 / 36 | 20 |
+| `refugies_accueillis` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | [Banque mondiale (reprise HCR)](https://data.worldbank.org/indicator/SM.POP.RHCR.EA) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 0 |
+| `refugies_pour_1000_hab` | [HCR, rapporté à la population (ONU)](https://www.unhcr.org/refugee-statistics/) | aucune | — | 189 | 2016–2025 | 189 / 0 / 0 | 0 |
+| `refugies_origine` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | [Banque mondiale (reprise HCR)](https://data.worldbank.org/indicator/SM.POP.RHCR.EO) (recopie) | — | 212 | 2019–2025 | 212 / 0 / 0 | 0 |
+| `demandeurs_asile` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | aucune | — | 189 | 2016–2025 | 189 / 0 / 0 | 0 |
+| `refugies_palestine_unrwa` | [UNRWA, via la base du HCR](https://www.unhcr.org/refugee-statistics/) | aucune | — | 4 | 2025–2025 | 4 / 0 / 0 | 0 |
+| `deplaces_internes_conflits` | [IDMC, via la base du HCR](https://www.internal-displacement.org/database/displacement-data/) | [IDMC, fichier Global Internal Displacement Database](https://data.humdata.org/dataset/0b1c4dc1-6ae5-4e2d-8e32-2111d0e10697/resource/761feae0-f812-4f0f-8e38-54b5526baf85/download/idmc_internal_displacement_conflict-violence_disasters-39.xlsx) (recopie) | — | 76 | 2016–2025 | 76 / 0 / 0 | 0 |
+| `deplacements_catastrophes` | [IDMC (Observatoire des situations de déplacement interne)](https://www.internal-displacement.org/database/displacement-data/) | aucune | — | 208 | 2016–2024 | 208 / 0 / 0 | 0 |
+| `apatrides` | [HCR (Agence de l'ONU pour les réfugiés)](https://www.unhcr.org/refugee-statistics/) | aucune | — | 94 | 2025–2025 | 94 / 0 / 0 | 95 |
+| `migrants_pct_population` | [ONU (DESA), via la Banque mondiale](https://data.worldbank.org/indicator/SM.POP.TOTL.ZS) | aucune | — | 215 | 2024–2024 | 215 / 0 / 0 | 0 |
 | `pib` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD) | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/PPPGDP) (indépendant) | — | 198 | 2022–2025 | 9 / 189 / 0 | 1 |
 | `pib_par_habitant` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/PPPGDP) (indépendant) | — | 196 | 2022–2025 | 9 / 187 / 0 | 3 |
 | `idh` | [PNUD, Rapport sur le développement humain 2026](https://hdr.undp.org/data-center/documentation-and-downloads) | [Our World in Data (reprise PNUD)](https://ourworldindata.org/grapher/human-development-index) (recopie) | — | 193 | 2025–2025 | 193 / 0 / 0 | 0 |
@@ -64,6 +83,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `effectifs_armee` | [Banque mondiale (données IISS)](https://data.worldbank.org/indicator/MS.MIL.TOTL.P1) | aucune | — | 170 | 2020–2020 | 170 / 0 / 0 | 0 |
 | `ogives_nucleaires` | [SIPRI Yearbook 2026 (stock militaire)](https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf) | [Federation of American Scientists (mêmes auteurs en partie)](https://ourworldindata.org/grapher/nuclear-warhead-inventories) (recopie) | — | 9 | 2026–2026 | 9 / 0 / 0 | 0 |
 | `casques_bleus_onu` | [ONU, Département des opérations de paix](https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender) | aucune | — | 115 | 2026–2026 | 115 / 0 / 0 | 0 |
+| `effectifs_otan` | [OTAN, dépenses de défense des pays membres (tableau 7)](https://www.nato.int/cps/en/natohq/topics_49198.htm) | aucune | — | 30 | 2025–2025 | 30 / 0 / 0 | 0 |
 | `democratie_electorale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/electoral-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `democratie_liberale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/liberal-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `corruption_ipc` | [Transparency International, IPC 2025](https://www.transparency.org/en/cpi/2025) | [Our World in Data (reprise Transparency)](https://ourworldindata.org/grapher/ti-corruption-perception-index) (recopie) | — | 182 | 2025–2025 | 182 / 0 / 0 | 0 |
@@ -74,7 +94,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `aide_developpement_pct_pib` | [OCDE, Comité d'aide au développement (équivalent-don)](https://data-explorer.oecd.org/) | aucune | — | 49 | 2019–2025 | 49 / 0 / 0 | 0 |
 | `mortalite_infantile` | [Groupe interinstitutions de l'ONU (IGME), via l'OMS](https://www.who.int/data/gho) | [ONU, World Population Prospects 2024](https://population.un.org/wpp/downloads) (indépendant) | — | 194 | 2024–2024 | 0 / 194 / 0 | 6 |
 | `depenses_sante_pct_pib` | [OMS, Global Health Expenditure Database](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS) (recopie) | — | 166 | 2021–2024 | 166 / 0 / 0 | 29 |
-| `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | — | 183 | 2017–2024 | 183 / 0 / 0 | 10 |
+| `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | [OCDE, statistiques de santé](https://data-explorer.oecd.org/) | 186 | 2017–2024 | 137 / 49 / 0 | 7 |
 | `acces_eau_potable` | [OMS/UNICEF, programme de suivi (JMP)](https://www.who.int/data/gho) | [Banque mondiale (reprise JMP)](https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS) (recopie) | — | 158 | 2017–2024 | 158 / 0 / 0 | 0 |
 | `taux_alphabetisation` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.ADT.LITR.ZS) (recopie) | — | 131 | 2016–2025 | 131 / 0 / 0 | 0 |
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |

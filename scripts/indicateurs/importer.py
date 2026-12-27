@@ -17,6 +17,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sources as s  # noqa: E402
 import tiers as t  # noqa: E402
+import refugies as r  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CONSULTE = "2026-12-26"
@@ -142,6 +143,23 @@ PLAN = {
     "part_petrole": (energie("oil_share_energy"), eia("4415", TWH_PAR_QBTU), IND, 20, .2, {"ctrl_serie": energie("oil_consumption")}),
     "part_nucleaire": (energie("nuclear_share_energy"), eia("27"), IND, 5, .15, {"ctrl_serie": energie("nuclear_electricity")}),
 
+    # Réfugiés et déplacés. « refugies » = réfugiés + autres personnes ayant besoin d'une protection internationale (HCR).
+    "refugies_accueillis": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coa", "refugees", "oip")),
+                            W("SM.POP.RHCR.EA", "reprise HCR"), COPIE, 100, .02, {"ctrl_serie": S("", "", r.hcr("coa", "refugees"))}),
+    "refugies_pour_1000_hab": (S("HCR, rapporté à la population (ONU)", "https://www.unhcr.org/refugee-statistics/", r.pour_1000_habitants), None, AUCUN, 0, 0, {}),
+    "refugies_origine": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coo", "refugees", "oip")),
+                         W("SM.POP.RHCR.EO", "reprise HCR"), COPIE, 100, .02, {"ctrl_serie": S("", "", r.hcr("coo", "refugees"))}),
+    "demandeurs_asile": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coa", "asylum_seekers")), None, AUCUN, 0, 0, {}),
+    "refugies_palestine_unrwa": (S("UNRWA, via la base du HCR", "https://www.unhcr.org/refugee-statistics/", r.unrwa), None, AUCUN, 0, 0, {}),
+    "deplaces_internes_conflits": (S("IDMC, via la base du HCR", "https://www.internal-displacement.org/database/displacement-data/", r.idmc_relais),
+                                   S("IDMC, fichier Global Internal Displacement Database", r.IDMC_URL, r.idmc("Conflict Stock Displacement")), COPIE, 1000, .03, {}),
+    "deplacements_catastrophes": (S("IDMC (Observatoire des situations de déplacement interne)", "https://www.internal-displacement.org/database/displacement-data/",
+                                    r.idmc("Disaster Internal Displacements")), None, AUCUN, 0, 0, {}),
+    "apatrides": (S("HCR (Agence de l'ONU pour les réfugiés)", "https://www.unhcr.org/refugee-statistics/", r.hcr("coa", "stateless")), None, AUCUN, 0, 0, {}),
+    "migrants_pct_population": (S("ONU (DESA), via la Banque mondiale", "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS", lambda: s.wb("SM.POP.TOTL.ZS")), None, AUCUN, 0, 0, {}),
+
+    "effectifs_otan": (S("OTAN, dépenses de défense des pays membres (tableau 7)", "https://www.nato.int/cps/en/natohq/topics_49198.htm", t.otan_effectifs), None, AUCUN, 0, 0, {}),
+
     "mil_pct_pib": (S("SIPRI, base des dépenses militaires", SIPRI, lambda: s.sipri("Share of GDP", 100)), W("MS.MIL.XPND.GD.ZS", "reprise SIPRI"), COPIE, .3, .1, {}),
     "mil_depenses": (S("SIPRI, base des dépenses militaires", SIPRI, lambda: s.sipri("Constant (2024) US$", 1e6)), None, AUCUN, 0, 0, {}),
     "effectifs_armee_pct": (S("IISS via Banque mondiale (rapporté à la population)", "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1", part_population), None, AUCUN, 0, 0, {}),
@@ -176,15 +194,19 @@ VERIFIES = {
     ("ogives_nucleaires", "IND"): "SIPRI compte 12 têtes déployées en plus des 178 stockées ; la FAS (via OWID) ne montre que les 178",
     ("energie_par_habitant", "ISL"): "hydraulique et géothermie : l'Energy Institute et l'EIA ne les convertissent pas pareil",
     ("energie_par_habitant", "NOR"): "hydraulique : l'Energy Institute et l'EIA ne la convertissent pas pareil",
+    ("refugies_origine", "CHN"): "la Banque mondiale reprend une version plus ancienne du chiffre du HCR",
+    **{("deplaces_internes_conflits", i): "le fichier public de l'IDMC (2024) n'a pas la même date de révision que sa diffusion par le HCR"
+       for i in ("BRA", "MLI", "NER", "NGA", "SRB")},
 }
 
-ZERO_SUSPECT = {"energie_par_habitant", "depenses_education_pct_pib", "ide_entrant_pct_pib"}
+ZERO_SUSPECT = {"apatrides", "energie_par_habitant", "depenses_education_pct_pib", "ide_entrant_pct_pib"}
 
 # Sources indépendantes en plus : (nom, adresse, lecteur, tolérance absolue, tolérance relative, série à comparer).
 CENSUS = ("Bureau du recensement des États-Unis, base internationale", t.IDB_URL)
 EUROSTAT = ("Eurostat", "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind")
 CW = "https://www.climatewatchdata.org/ghg-emissions"
 TIERS = {
+    "medecins_pour_1000": [("OCDE, statistiques de santé", "https://data-explorer.oecd.org/", t.ocde_medecins, .3, .15, None)],
     "population": [(*CENSUS, t.idb("POP"), 20000, .05, None)],
     "esperance_vie": [(*CENSUS, t.idb("E0"), 3, 0, None)],
     "fecondite": [(*CENSUS, t.idb("TFR"), .25, .1, None)],
@@ -207,6 +229,8 @@ TIERS = {
 # Pour les autres, la source en plus ne fait que compter : elle ne retire rien.
 # Dépenses militaires : le SIPRI est la référence enseignée et les autres définitions sont plus étroites ;
 # un désaccord ne retire donc pas le chiffre (il reste marqué « source unique »).
+# Quand la source de contrôle contredit, une source en plus qui confirme la source affichée « arbitre » : on garde.
+ARBITRES = {"medecins_pour_1000"}
 ETAIENT_SEULS = {"pop_moins_15", "pop_plus_65", "ges_par_habitant", "ide_entrant_pct_pib"}
 
 # Listes de membres recopiées à la main puis comparées à une publication d'un autre éditeur.
@@ -260,6 +284,12 @@ def calculer(ind):
     for nom_t, url_t, lire_t, abs_t, rel_t, cmp_t in TIERS.get(ind, []):
         base = PLAN["mil_pct_pib"][0][2]() if cmp_t == "part" else serie
         plus.append((nom_t, url_t, lire_t(), abs_t, rel_t, base))
+    def arbitre(iso, x):
+        return ind in ARBITRES and any(
+            x in base.get(iso, {}) and x in autre_t.get(iso, {})
+            and (abs(base[iso][x] - autre_t[iso][x]) <= abs_t or abs(base[iso][x] - autre_t[iso][x]) <= rel_t * max(abs(base[iso][x]), abs(autre_t[iso][x])))
+            for _, _, autre_t, abs_t, rel_t, base in plus)
+
     for iso, d in serie.items():
         annees = [y for y in d if s.DEBUT <= y <= plafond]
         if not annees or max(annees) < AN_MIN:
@@ -277,7 +307,7 @@ def calculer(ind):
                 y = max(communes)
                 a, b = a_comparer[iso][y], autre[iso][y]
                 gap = abs(a - b)
-                if (ind, iso) not in VERIFIES and gap > marge_abs and gap > marge_rel * max(abs(a), abs(b)):
+                if (ind, iso) not in VERIFIES and gap > marge_abs and gap > marge_rel * max(abs(a), abs(b)) and not arbitre(iso, y):
                     ecarts.append((ind, iso, y, round(a, 4), round(b, 4), nature))
                     stats["écartés"] += 1
                     continue
@@ -312,7 +342,7 @@ def calculer(ind):
                 return False
             if autre is not None and (ind, iso) not in VERIFIES and x in a_comparer.get(iso, {}) and x in autre.get(iso, {}):
                 a, b = a_comparer[iso][x], autre[iso][x]
-                if abs(a - b) > marge_abs and abs(a - b) > marge_rel * max(abs(a), abs(b)):
+                if abs(a - b) > marge_abs and abs(a - b) > marge_rel * max(abs(a), abs(b)) and not arbitre(iso, x):
                     return False
             if ind in ETAIENT_SEULS:
                 for _, _, autre_t, abs_t, rel_t, base in plus:
@@ -406,6 +436,16 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - Retiré : `nb_ambassades` (Lowy Institute) — aucun fichier source récupérable.
 
 « Concordance » : nombre de chiffres confirmés par 1, 2 ou 3 sources indépendantes (la source affichée compte).
+
+## Définitions à connaître
+
+- **Réfugiés** (accueillis, origine, pour 1 000 hab.) : réfugiés **et** « autres personnes ayant besoin d'une protection
+  internationale » du HCR (surtout des Vénézuéliens). La recopie Banque mondiale est comparée aux seuls réfugiés.
+- Les réfugiés de **Palestine** relèvent de l'UNRWA et ne sont **pas** comptés dans les réfugiés du HCR.
+- **Catastrophes** : nombre de déplacements dans l'année (une personne déplacée deux fois compte deux fois).
+- **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
+- **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
+- Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 
 ## Séries (graphiques d'évolution)
 

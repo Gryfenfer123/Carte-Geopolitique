@@ -111,13 +111,13 @@ def fmi_defense():
     return out
 
 
-def otan_defense():
-    """OTAN, tableau 3 : dépense militaire en % du PIB (membres seulement)."""
+def otan_tableau(feuille, facteur=1.0):
+    """Tableaux OTAN par pays et par année (membres seulement)."""
     import openpyxl
     url = "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.xlsx"
     wb = openpyxl.load_workbook(s.fetch("nato26.xlsx", url), read_only=True, data_only=True)
     noms, annees, out = s.noms(), None, {}
-    for row in wb["Table 3"].iter_rows(values_only=True):
+    for row in wb[feuille].iter_rows(values_only=True):
         cells = [c for c in row if c is not None]
         if not cells:
             continue
@@ -130,7 +130,31 @@ def otan_defense():
             iso = noms.get({"turkey": "türkiye", "türkiye": "turkey"}.get(nom, nom)) or noms.get(nom)
             for an, v in zip(annees, cells[1:]):
                 if an <= 2025 and isinstance(v, (int, float)):
-                    s.add(out, iso, an, v)
+                    s.add(out, iso, an, v * facteur)
+    return out
+
+
+def otan_defense():
+    return otan_tableau("Table 3")  # dépense militaire en % du PIB
+
+
+def otan_effectifs():
+    return otan_tableau("Table 7", 1000)  # militaires, publiés en milliers
+
+
+def ocde_medecins():
+    """OCDE : médecins pour 1 000 habitants. « En exercice » d'abord, sinon « actifs », sinon « autorisés à exercer »."""
+    path = s.fetch("oecd_phys.csv", "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_PHYS,/all"
+                   f"?startPeriod={s.DEBUT}&endPeriod=2025&format=csvfile")
+    par_statut = {}
+    with open(path, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["UNIT_MEASURE"] == "10P3HB" and r["REF_AREA"] in s.pays() and r["OBS_VALUE"]:
+                s.add(par_statut.setdefault(r["HEALTH_PROF_ACTIVITY_STATUS"], {}), r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"])
+    out = {}
+    for statut in ("LP", "PA", "P"):  # le dernier écrit l'emporte
+        for iso, d in par_statut.get(statut, {}).items():
+            out.setdefault(iso, {}).update(d)
     return out
 
 
