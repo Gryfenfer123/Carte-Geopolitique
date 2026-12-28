@@ -72,7 +72,7 @@ export function initTableau(deps: DepsTableau) {
   const outils = el("div", "tb-outils");
   const bAjouter = bouton("+ Pages", "Ajouter des pages du site au tableau", () => tiroir(!tiroirEl.classList.contains("open")), "tb-btn tb-plein");
   const bEspace = bouton("+ Espace", "Créer un espace thématique", creerEspace);
-  const bTexte = bouton("T Texte", "Ajouter une zone de texte", creerTexte);
+  const bTexte = bouton("+ Texte", "Ajouter une zone de texte", creerTexte);
   const bAnnuler = bouton("Annuler", "Annuler la dernière modification (Ctrl+Z)", annuler);
   const bVoir = bouton("Tout voir", "Recadrer sur tout le tableau", toutVoir);
   const bMoins = bouton("−", "Dézoomer", () => zoomCentre(1 / 1.2));

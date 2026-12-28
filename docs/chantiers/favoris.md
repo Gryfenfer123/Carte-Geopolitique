@@ -13,3 +13,7 @@
 - Seule entrée qui portait l'ancienne étoile commune : « Royaume de Castille et de León » (arbre, Espagne). Un clic sur « ★ Favori » la remet.
 - Vu en passant (chantier dossiers) : des textes d'entrées ont une couleur quasi blanche enregistrée, illisible sur fond clair (ex. « La construction de la Sainte-Chapelle »).
 - Vu en passant (chantier frises) : la table `timeline_reigns` répond « introuvable » (404) au chargement.
+
+## Dernières nouvelles (la plus récente en haut)
+
+- 2026-12-28 — Bouton d'ajout de zone de texte du tableau : « T Texte » devient « + Texte » (demande de Martin). Libellé seul.
