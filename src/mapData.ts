@@ -66,7 +66,7 @@ const json = <T>(path: string): Promise<T> =>
     return r.json() as Promise<T>;
   });
 
-/** Noms des pays et des mers, et contours des lacs, posés sur le fond de la carte exportée. */
+/** Noms des pays et contours des lacs, pour la carte exportée. */
 export function loadAtlas(): Promise<Atlas> {
   atlas ??= Promise.all([json<Omit<Atlas, "lakes">>("data/export/noms.json"), json<GeoJSON.Geometry[]>("data/raw/LAKES.json")])
     .then(([noms, lakes]) => ({

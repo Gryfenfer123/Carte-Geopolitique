@@ -5,15 +5,15 @@
 
 import { frenchCountryName } from "./countryNames";
 import { REGIONS } from "./mapRegions";
-import { LOOKS } from "./mapLooks";
+import { ACCENTS, LOOKS } from "./mapLooks";
 import { defaultPalette, PALETTES } from "./mapStyle";
 import { createScene, HEIGHT, WIDTH, type Data, type Settings, type Shift } from "./mapScene";
 import type { Method } from "./mapLegendModel";
 
 const MAX_INSETS = 6;
-const PREFS = "export-carte";
+const PREFS = "export-carte-v2";
 
-type Prefs = { look?: string; names?: boolean; values?: boolean };
+type Prefs = { look?: string; names?: boolean; values?: boolean; accent?: string };
 function readPrefs(): Prefs {
   try {
     return JSON.parse(localStorage.getItem(PREFS) || "{}") as Prefs;
@@ -36,7 +36,8 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   const settings: Settings = {
     region: REGIONS[0],
     look: LOOKS.find((l) => l.id === prefs.look) ?? LOOKS[0],
-    names: prefs.names ?? true,
+    names: prefs.names ?? false,
+    accent: ACCENTS.find((a) => a.id === prefs.accent)?.id ?? ACCENTS[0].id,
     values: prefs.values ?? false,
     title: defaultTitle,
     subtitle: null,
@@ -219,7 +220,7 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   const classing = ind && !scene.symbols() && ind.entries.size && ind.unit !== "oui/non";
   const save = () => {
     try {
-      localStorage.setItem(PREFS, JSON.stringify({ look: settings.look.id, names: settings.names, values: settings.values }));
+      localStorage.setItem(PREFS, JSON.stringify({ look: settings.look.id, names: settings.names, values: settings.values, accent: settings.accent }));
     } catch {
       /* le choix du fond n'est alors pas retenu */
     }
@@ -251,11 +252,31 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
     return el("label", { class: "me-check" }, box, document.createTextNode(label));
   };
   renderLooks();
+  // La couleur ne se choisit que s'il y a des pays « mis en avant » : une organisation, ou membre / non membre.
+  const accents = el("div", { class: "me-row" });
+  const renderAccents = () =>
+    accents.replaceChildren(
+      ...ACCENTS.map((a) => {
+        const b = button("", () => {
+          settings.accent = a.id;
+          save();
+          renderAccents();
+          render();
+        }, "me-accent" + (a.id === settings.accent ? " me-on" : ""));
+        b.style.background = a.id;
+        b.title = a.label;
+        b.setAttribute("aria-label", a.label);
+        return b;
+      })
+    );
+  renderAccents();
+  const oneGroup = data.groups.length === 1 || data.indicator?.unit === "oui/non";
 
   side.append(
     el("div", { class: "me-head" }, el("h2", { text: "Exporter en image" }), button("Fermer", close)),
     section("Zone", zones, regions),
-    section("Fond de carte", looks, check("Noms des pays et des mers", "names"), ...(ind && ind.unit !== "oui/non" ? [check("Valeur sous chaque pays", "values")] : [])),
+    section("Fond de carte", looks, check(data.groups.length || data.indicator ? "Noms des pays mis en avant" : "Noms des pays", "names"), ...(ind && ind.unit !== "oui/non" ? [check("Valeur sous chaque pays", "values")] : [])),
+    ...(oneGroup ? [section("Couleur des pays mis en avant", accents)] : []),
     section("Titre", title, subtitle),
     ...(classing
       ? [

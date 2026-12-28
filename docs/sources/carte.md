@@ -145,11 +145,12 @@ Les stations viennent de la liste COMNAP (usage éducatif et non commercial, ré
 
 | Donnée | Source | Lien | Licence | Fiabilité |
 |---|---|---|---|---|
-| Noms français des pays et point où les écrire ; noms français des mers et océans (`public/data/export/noms.json`, construit par `scripts/carte/gen_export_fond.py`) | Natural Earth 5.1.2, « admin 0 countries » (NAME_FR, LABEL_X/Y, LABELRANK) et « geography marine polys » 1:50m | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson | Domaine public | jeu cartographique de référence ; la position d'un nom de mer est calculée par le script |
+| Noms français des pays et point où les écrire (`public/data/export/noms.json`, construit par `scripts/carte/gen_export_fond.py`) | Natural Earth 5.1.2, « admin 0 countries » (NAME_FR, LABEL_X/Y, LABELRANK) 1:50m | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson | Domaine public | jeu cartographique de référence |
 | Contours des lacs dessinés à l'export | fichier déjà utilisé par la carte à l'écran (`public/data/raw/LAKES.json`) | voir plus haut | — | repris tel quel |
 
-Les couleurs des fonds (Atlas, Presse, Bleu doux, Nuit, Ancien, Noir et blanc) sont des choix graphiques,
-pas des données. « Noir et blanc » utilise la palette `Greys` de ColorBrewer.
+Les couleurs des fonds (Clair, Mer bleue, Nuit) sont des choix graphiques, pas des données.
+Projection de l'export : cylindrique de Miller (J. P. Snyder, *Map Projections: A Working Manual*,
+USGS Professional Paper 1395, 1987, https://pubs.usgs.gov/pp/1395/report.pdf).
 
 ## Crimée rattachée à l'Ukraine (2026-12-28, décision de Martin)
 

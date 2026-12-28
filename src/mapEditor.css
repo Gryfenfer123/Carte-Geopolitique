@@ -14,8 +14,10 @@
 .me-side button { font: inherit; font-size: 13px; cursor: pointer; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--d-line); background: var(--d-paper); color: var(--d-ink); }
 .me-side button:hover { background: var(--d-paper-2); }
 .me-side button.me-on { background: var(--d-ink); color: var(--d-paper); border-color: var(--d-ink); }
-.me-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.me-looks button { display: flex; align-items: center; gap: 8px; text-align: left; }
+.me-side button.me-accent { width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+.me-side button.me-accent.me-on { outline: 3px solid var(--d-ink); outline-offset: 1px; }
+.me-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.me-looks button { display: flex; align-items: center; gap: 6px; text-align: left; padding-inline: 6px; }
 .me-swatch { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1px solid rgba(128, 128, 128, .6); }
 .me-check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
 .me-foot { position: sticky; bottom: 0; margin-top: auto; padding: 12px 0 16px; background: var(--d-paper); display: flex; flex-direction: column; }

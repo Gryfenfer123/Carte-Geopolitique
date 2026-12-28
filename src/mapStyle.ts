@@ -48,11 +48,11 @@ export function valueText(ind: Indicator, iso: string): string {
 export const isSymbolMap = (ind: Indicator) => TOTALS.has(ind.id);
 
 /** Paliers et cercles sont calculés sur le MONDE entier : ils gardent le même sens d'une région à l'autre. */
-export function buildTheme(ind: Indicator, c: Classing, years: string, look: Look): Theme {
+export function buildTheme(ind: Indicator, c: Classing, years: string, look: Look, accent: string): Theme {
   const values = Array.from(ind.entries.values(), (e) => e.v);
   const lines = ["Source : " + ind.source, (years.includes(" ") ? "Années : " : "Année : ") + years];
   const noData: LegendRow = { label: "Pas de donnée", color: look.panel, rank: 0, hatch: true };
-  const member = look.grays ? "#525252" : "#2c7fb8";
+  const member = accent;
   const format = (v: number) => formatOwidNumber(v, Number.isInteger(v) ? 0 : ind.decimals);
   if (ind.unit === "oui/non") {
     const fills = new Map(Array.from(ind.entries, ([iso, e]) => [iso, e.v ? member : look.land]));
@@ -78,7 +78,8 @@ export function buildTheme(ind: Indicator, c: Classing, years: string, look: Loo
   const breaks = signed ? divergingBreaks(values, c.count, c.method) : classBreaks(values, c.count, c.method);
   const n = Math.max(3, breaks.length + 1);
   const chosen = (PALETTES.find((p) => p.id === c.palette) ?? PALETTES[0]).scheme;
-  const scheme = look.grays ? d3.schemeGreys[n] : signed ? d3.schemeRdBu[n] : chosen[n];
+  // La mer est blanche : la teinte la plus pâle de la palette est écartée, sinon le pays disparaît dans le fond.
+    const scheme = signed ? d3.schemeRdBu[n].map((c) => (c === "#f7f7f7" ? "#e9e3cf" : c)) : chosen[n + 1].slice(1);
   const fills = new Map(Array.from(ind.entries, ([iso, e]) => [iso, scheme[classIndex(e.v, breaks)]]));
   const rows = classLabels(breaks, format).map((label, i) => ({ label, color: scheme[i], rank: 0 }));
   return { fills, circles: [], block: { title: "Unité : " + ind.unit, lines, rows: [...rows, noData] } };

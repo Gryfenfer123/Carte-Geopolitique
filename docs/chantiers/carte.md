@@ -3,6 +3,15 @@
 2026-12-28 — Guerres et batailles retirées de la légende : affichage à la demande depuis la fiche, bouton mis en valeur — prochaine étape : localiser (avec sources) les fiches de bataille qui n'ont pas encore de lieu.
 
 ## Dernières nouvelles (la plus récente en haut)
+
+### 2026-12-28 — Export : nouveau fond de carte, sur le modèle donné par Martin
+
+- Retour de Martin : noms de tous les pays, mers « au hasard », Pacifique en double, Austral buggé, planisphère raté.
+- Carte **à plat** (projection de Miller) au lieu d'Equal Earth ; mer blanche, pays gris, frontières blanches.
+  **Compromis accepté pour ce rendu** : les surfaces ne sont plus justes (le Nord paraît plus grand).
+- **Plus aucun nom de mer** (code et données retirés). Noms de pays décochés d'office ; cochés, seuls les pays mis en avant.
+- Une organisation (ou membre / non membre) : couleur au choix, rouge par défaut. Trois fonds : Clair, Mer bleue, Nuit.
+- Paliers : la teinte la plus pâle est écartée (elle se confondait avec la mer blanche).
 - 2026-12-28 — **Crimée en Ukraine** (réponse de Martin au tableau de bord), sur la carte et à l'export (`scripts/carte/crimee_ukraine.cjs`, à relancer si les fonds de frontières sont régénérés). Zones naturelles et liste du Moyen-Orient : validées par Martin (« sinon go »).
 - 2026-12-28 — **Export : à-coups corrigés et rendu refait** (demande urgente de Martin). Cause des à-coups : toute l'image était redessinée à chaque cran de molette et mouvement de souris ; désormais un seul redessin par image d'écran, aperçu immédiat pendant le geste, net à la pause, zoom sous la souris. Fenêtre opaque en plein écran. Six fonds au choix (`mapLooks.ts`), noms des pays et des mers, lacs, valeurs sous les pays (`mapBackdrop.ts`). Vérifié en navigateur d'essai ; non vérifié : téléphone réel, vraies organisations. Prochaine étape : Martin choisit le fond et dit ce qui le gêne encore.
 - 2026-12-28 — **« Liens entre pays » masqués** (demande de Martin) : plus rien à l'écran ; code et table `country_links` conservés, **à ne pas supprimer sans son accord** (`src/fonctionsMasquees.ts`). Prochaine étape : Martin dira s'il leur trouve une place.
