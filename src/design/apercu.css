@@ -1,8 +1,6 @@
 /* Aperçu d'un élément de la carte : petit encadré en haut à droite, arrêté juste sous « Ouvrir la fiche ». */
-#infra-panel.panel.side-panel {
-  bottom: auto; width: min(310px, calc(100vw - 32px)); max-height: calc(100% - 180px); overflow-y: auto;
-  padding: 16px 16px 14px; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2);
-}
+/* cadre, largeur, marges et ombre : timbre.css (composant commun) ; l'aperçu ne défile que dans la feuille */
+#infra-panel.panel.side-panel { bottom: auto; }
 #infra-panel.panel.side-panel h2 { font-size: 19px; margin: 0 34px 2px 0; }
 #infra-panel .ap-type { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); }
 #infra-panel .ap-lignes { margin: 0; }
