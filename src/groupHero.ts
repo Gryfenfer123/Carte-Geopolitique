@@ -36,21 +36,6 @@ export function createGroupHero(api: HeroApi) {
     h.hidden = !org;
     if (!org) return;
 
-    // Date de création, en haut à droite de l'encadré (placée avant le reste : elle flotte à droite).
-    if (org.foundedYear) {
-      const created = document.createElement("div");
-      created.className = "gh-created";
-      const year = document.createElement("strong");
-      year.textContent = "Date de création : " + org.foundedYear;
-      created.appendChild(year);
-      if (org.foundedNote) {
-        const note = document.createElement("span");
-        note.textContent = org.foundedNote;
-        created.appendChild(note);
-      }
-      h.appendChild(created);
-    }
-
     const fam = org.familyId ? api.familyName(org.familyId) : null;
     if (fam) {
       const k = document.createElement("div");
@@ -67,6 +52,15 @@ export function createGroupHero(api: HeroApi) {
     total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">pays au total</span>';
     (total.querySelector(".gh-num") as HTMLElement).textContent = String(visibleMemberCount(org.members));
     stats.appendChild(total);
+    // Année de création : même chiffre, même police, même taille et même rang que « pays au total ».
+    if (org.foundedYear) {
+      const created = document.createElement("div");
+      created.className = "gh-stat main";
+      created.innerHTML = '<span class="gh-num"></span><span class="gh-lab">année de création</span>';
+      (created.querySelector(".gh-num") as HTMLElement).textContent = String(org.foundedYear);
+      if (org.foundedNote) created.title = org.foundedNote;
+      stats.appendChild(created);
+    }
     buckets.forEach((b) => {
       const s = document.createElement("div");
       s.className = "gh-stat";
@@ -76,6 +70,12 @@ export function createGroupHero(api: HeroApi) {
       stats.appendChild(s);
     });
     h.appendChild(stats);
+    if (org.foundedYear && org.foundedNote) {
+      const note = document.createElement("div");
+      note.className = "gh-created-note";
+      note.textContent = "Création : " + org.foundedNote;
+      h.appendChild(note);
+    }
 
     const map = document.createElement("button");
     map.type = "button";
