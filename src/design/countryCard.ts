@@ -14,7 +14,6 @@ import { habillerLigne } from "./dirigeantsCarte";
 import { lireInfosCles, type Fait } from "./keyInfo";
 import { owidData } from "./owid";
 import { formatOwidNumber } from "../indicators";
-import { creerBoutonOutreMer } from "../outreMerFiche";
 import { rendreRepliable } from "./repliRubrique";
 import { continentInfo, postmarkSvg, silhouetteSvg } from "./stamp";
 
@@ -91,8 +90,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
 
   const haut = el("div", "card-top");
   const favori = $("fiche-favori"); // bouton « Favori » (src/favoris.ts)
-  const outreMer = creerBoutonOutreMer(); // « Afficher les territoires d'outre-mer » (absent si le pays n'en a pas)
-  haut.append(tete, chiffres, ouvrir, outreMer.el, ...(favori ? [favori] : []));
+  haut.append(tete, chiffres, ouvrir, ...(favori ? [favori] : []));
 
   // --- rubriques ----------------------------------------------------------------------------------------------
   const sInfos = rubrique("infos", "Infos clés");
@@ -245,7 +243,6 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
       sousTitre.textContent = info.fr;
       panel.dataset.teinte = info.teinte;
       edition = false;
-      outreMer.pour(isoA3);
       // Le contenu du pays précédent ne doit pas rester visible pendant le chargement du nouveau.
       corps.dataset.etat = "chargement";
       corps.scrollTop = 0;

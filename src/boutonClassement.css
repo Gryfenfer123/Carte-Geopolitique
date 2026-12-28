@@ -12,3 +12,9 @@
 .bc-titre { font: 700 17px/1.15 var(--font-display); }
 .bc-sous { font: 600 12px/1.25 var(--font-ui); opacity: 0.85; }
 .bc-fleche { flex: none; font-size: 20px; line-height: 1; }
+
+/* « Afficher les territoires d'outre-mer » (src/outreMerFiche.ts) : même bouton, juste au-dessus de « Classement et évolution » */
+.bouton-om { margin-bottom: 0; }
+.bouton-om[hidden] { display: none; }
+.bouton-om:not([hidden]) + .bouton-classement { margin-top: 10px; }
+.bouton-om.on .bc-ico { background: var(--d-paper); color: var(--d-ink); }

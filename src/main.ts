@@ -1,6 +1,7 @@
 import { initComptes } from "./comptes/ecrans";
 import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
+import { placerInfobulle } from "./infobulleModel";
 import { surveillerMiseAJour } from "./miseAJour";
 surveillerMiseAJour();
 import { brancherConflits, conflitAffiche } from "./conflits";
@@ -43,6 +44,7 @@ import "./classement.css"; // le code du classement est chargé à la demande, s
 import "./croisement.css";
 import type { Ouverture } from "./classement";
 import { initBoutonClassement } from "./boutonClassement";
+import { initBoutonOutreMer } from "./outreMerFiche";
 import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
@@ -650,9 +652,11 @@ void installerMenuIndicateurs({
   onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
 });
 const boutonClassement = initBoutonClassement();
+const boutonOutreMer = initBoutonOutreMer();
 const devisesCarte = initDevisesCarte(supabase, () => showTransientBanner("La fenêtre des monnaies n'a pas pu être chargée."));
 ficheDeps.renderFicheIndicator = (container, country) => {
   boutonClassement.pays(country.isoA3);
+  boutonOutreMer.pays(country.isoA3);
   devisesCarte.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
@@ -1018,11 +1022,11 @@ const pointGeo = (event: MouseEvent): [number, number] => {
 function showEntityTip(event: MouseEvent, label: string, donnee: DonneeSurvol | null = null) {
   const wrap = document.querySelector(".map-wrap")! as HTMLElement;
   const b = wrap.getBoundingClientRect();
-  tooltipEl.style.left = event.clientX - b.left + "px";
-  tooltipEl.style.top = event.clientY - b.top - 12 + "px";
   if (!remplirSurvol(tooltipEl, label, donnee)) tooltipEl.textContent = label;
-  // Près du haut de la carte, l'infobulle (plus grande avec un indicateur) passe sous le pointeur.
-  tooltipEl.style.transform = event.clientY - b.top < 160 ? "translate(-50%, 24px)" : "";
+  // Le texte est posé AVANT de mesurer : l'infobulle s'adapte au texte (retours à la ligne) et reste dans la carte.
+  const p = placerInfobulle(tooltipEl.offsetWidth, tooltipEl.offsetHeight, event.clientX - b.left, event.clientY - b.top, b.width, b.height);
+  tooltipEl.style.left = p.left + "px";
+  tooltipEl.style.top = p.top + "px";
   tooltipEl.classList.add("visible");
 }
 function hideEntityTip() {

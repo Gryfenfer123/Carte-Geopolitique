@@ -19,7 +19,7 @@ export interface Dirigeant {
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
-/** « en poste depuis le 14 mai 2017 » / « … depuis mai 2017 » / « … depuis 2017 » selon la précision sourcée ; null si la date est inconnue. */
+/** « En poste depuis le 14 mai 2017 » / « … depuis mai 2017 » / « … depuis 2017 » selon la précision sourcée ; null si la date est inconnue. */
 export function enPosteDepuis(date: string | null | undefined, precision: number | null | undefined): string | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date ?? "");
   if (!m) return null;
@@ -27,9 +27,9 @@ export function enPosteDepuis(date: string | null | undefined, precision: number
   const mois = Number(m[2]);
   const jour = Number(m[3]);
   if (mois < 1 || mois > 12 || jour < 1 || jour > 31) return null;
-  if (precision === 9) return `en poste depuis ${an}`;
-  if (precision === 10) return `en poste depuis ${MOIS[mois - 1]} ${an}`;
-  if (precision === 11 || precision == null) return `en poste depuis le ${jour === 1 ? "1er" : jour} ${MOIS[mois - 1]} ${an}`;
+  if (precision === 9) return `En poste depuis ${an}`;
+  if (precision === 10) return `En poste depuis ${MOIS[mois - 1]} ${an}`;
+  if (precision === 11 || precision == null) return `En poste depuis le ${jour === 1 ? "1er" : jour} ${MOIS[mois - 1]} ${an}`;
   return null;
 }
 
