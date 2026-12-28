@@ -1,6 +1,6 @@
 // Éditeur commun des fiches d'éléments (toutes catégories) : rubriques et lignes modifiables, ajout, suppression.
 // Tout passe par value / textContent : aucun HTML venant de la saisie n'est interprété.
-import { LIMITES } from "./ficheEditionModel";
+import { LIMITES, memeContenu } from "./ficheEditionModel";
 import type { SectionEd } from "./ficheEditionModel";
 
 type LigneEd = { l: string; t: string; t0: string; s?: number[] };
@@ -13,6 +13,10 @@ export type OptionsEditeur = {
   enregistrer: (sections: SectionEd[]) => Promise<void>;
   retablir: () => Promise<void>;
   annuler: () => void;
+  /** Optionnel : prévenu à chaque changement, `true` s'il y a des modifications non enregistrées (pour éviter de les perdre en quittant). */
+  surChangement?: (nonEnregistre: boolean) => void;
+  /** Optionnel : texte du bouton d'enregistrement (« Enregistrer » par défaut). */
+  libelleEnregistrer?: string;
 };
 
 function n<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
@@ -43,7 +47,9 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
       lignes: s.lignes.map((l) => ({ l: l.l, t: l.t, ...(l.t === l.t0 && l.s?.length ? { s: l.s } : {}) })),
     }));
 
+  const notifier = (): void => o.surChangement?.(!memeContenu(aplatir(), o.sections));
   const dessiner = (): void => {
+    notifier();
     liste.replaceChildren();
     etat.forEach((sec, i) => {
       const bloc = n("section", "fe-ed-rubrique");
@@ -101,7 +107,7 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
   });
 
   const actions = n("div", "fe-ed-actions");
-  const valider = bouton("btn-primary", "Enregistrer", () => {
+  const valider = bouton("btn-primary", o.libelleEnregistrer ?? "Enregistrer", () => {
     valider.disabled = true;
     message.textContent = "Enregistrement…";
     o.enregistrer(aplatir()).catch((e: unknown) => {
@@ -129,5 +135,6 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
   }
   racine.append(n("p", "fe-note", "Les textes modifiés ou ajoutés ne portent pas de numéro de source : ajoutez la source dans le texte."), liste, ajoutRubrique, message, actions);
   racine.addEventListener("submit", (e) => e.preventDefault());
+  racine.addEventListener("input", notifier);
   return racine;
 }

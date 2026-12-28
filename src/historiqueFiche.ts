@@ -19,6 +19,9 @@ import type { Drapeaux } from "./historiqueDrapeauModel";
 import { chargerDonnees, decoderLigne } from "./historiqueVue";
 import { boutonFavori } from "./favoris";
 import type { DonneesHistoriques } from "./historiqueVue";
+import { chargerFicheEtat, editeurEtat, protegerSortie, sectionModifiee, sectionsDepartEtat } from "./historiqueFicheEdition";
+import { cleEtat } from "./historiqueFicheEditionModel";
+import type { SectionEd } from "./ficheEditionModel";
 import { formatAnnee, formatExistence, formatPeriode } from "./historiqueModel";
 import { anneeLaPlusProche, boiteUnion, bornerBoite, elargirBoite, lignesALAnneeParmi, lignesPrincipales } from "./historiqueComparaisonModel";
 import type { Boite } from "./historiqueComparaisonModel";
@@ -149,6 +152,11 @@ class EcranFiche {
   private pile: Etape[] = [];
   private declencheur: HTMLElement | null = null;
   private observateur: ResizeObserver | null = null;
+  // Modification de la fiche (éditeur commun des fiches du site, voir historiqueFicheEdition.ts)
+  private edition = false; // la fiche affichée est en cours de modification
+  private nonEnregistre = false; // il y a des modifications pas encore enregistrées
+  private confirmation = false; // afficher « modifications enregistrées » au prochain dessin
+  private persos = new Map<string, SectionEd[] | null | "echec">(); // fiches modifiées déjà lues, par clé d'État
   private demande = 0; // numéro de la dernière demande « voir sur la carte » : une réponse en retard ne doit pas déclencher l'action
 
   constructor() {
@@ -196,6 +204,9 @@ class EcranFiche {
   }
 
   fermer(): void {
+    // Modifications non enregistrées : on demande avant de les perdre
+    if (this.estOuverte() && this.nonEnregistre && !window.confirm("Des modifications de cette fiche ne sont pas enregistrées. Quitter quand même et les perdre ?")) return;
+    this.finEdition();
     const etait = this.estOuverte();
     this.racine.classList.remove("open");
     this.demande++;
@@ -205,7 +216,18 @@ class EcranFiche {
     this.declencheur = null;
   }
 
+  private finEdition(): void {
+    this.edition = false;
+    this.nonEnregistre = false;
+    this.confirmation = false;
+    protegerSortie(false);
+  }
+
   async ouvrir(demande: DemandeFiche, actions: ActionsFiche): Promise<void> {
+    if (this.estOuverte() && this.nonEnregistre) {
+      if (!window.confirm("Des modifications de la fiche ouverte ne sont pas enregistrées. Ouvrir une autre fiche et les perdre ?")) return;
+    }
+    this.finEdition();
     if (!this.estOuverte()) this.declencheur = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.actions = actions;
     this.pile = [{ meta: demande.meta, annee: demande.annee }];
@@ -280,10 +302,59 @@ class EcranFiche {
     const titre = el("h2", "fe-titre", etat.nom);
     titre.tabIndex = -1;
     const zoneGraphique = el("div", "fe-graphique");
-    this.corps.replaceChildren(this.bandeau(etat, titre), el("div", "fe-corps", this.enBref(etat), this.auFilDuTemps(etat, zoneGraphique), this.couleurEtLignee(etat), this.references(etat)));
+    // Fiche modifiée de CET État (clé : nom d'origine, identifiant, première année) — jamais celle d'un autre État ni d'une autre période
+    const cle = cleEtat(etat.nomSource, d.index.meta[etat.meta][2] ?? "", etat.existence.debut);
+    const perso = this.persos.get(cle);
+    if (perso === undefined) {
+      // pas encore lue : on la demande, puis on redessine cette même fiche (sans bloquer l'affichage)
+      this.persos.set(cle, null);
+      void chargerFicheEtat(cle).then(
+        (lue) => this.apresChargement(cle, lue, etape),
+        () => this.apresChargement(cle, "echec", etape),
+      );
+    }
+    if (this.edition) {
+      const bref = this.enBref(etat);
+      const edit = editeurEtat({
+        cle,
+        depart: (perso && perso !== "echec" ? perso : null) ?? sectionsDepartEtat(bref),
+        modifiee: !!perso && perso !== "echec",
+        termine: (apres) => {
+          this.persos.set(cle, apres);
+          this.nonEnregistre = false;
+          protegerSortie(false);
+          this.edition = false;
+          this.confirmation = true;
+          this.rendre(false);
+        },
+        annuler: () => {
+          this.finEdition();
+          this.rendre(false);
+        },
+        surChangement: (modifie) => {
+          this.nonEnregistre = modifie;
+          protegerSortie(modifie);
+        },
+      });
+      this.corps.replaceChildren(this.bandeau(etat, titre), el("div", "fe-corps", edit));
+      this.racine.scrollTop = 0;
+      return;
+    }
+    const brefAffiche = perso && perso !== "echec" ? el("div", null, ...perso.map(sectionModifiee)) : this.enBref(etat);
+    const corps = el("div", "fe-corps", brefAffiche, this.auFilDuTemps(etat, zoneGraphique), this.couleurEtLignee(etat), this.references(etat));
+    if (perso === "echec") corps.prepend(el("p", "fe-ecarte", "La version modifiée de cette fiche n'a pas pu être chargée (connexion réseau ?)."));
+    this.corps.replaceChildren(this.bandeau(etat, titre, cle), corps);
+    if (this.confirmation) {
+      this.confirmation = false;
+      const m = this.corps.querySelector<HTMLElement>(".fe-message");
+      if (m) {
+        m.textContent = "✓ Modifications enregistrées.";
+        m.hidden = false;
+      }
+    }
     // Événements des frises du pays pendant l'existence de l'État (pontHistoire.ts).
     const frises = sectionFrises(etat.nomSource, etat.existence.debut, etat.existence.fin, () => this.fermer());
-    if (frises) this.corps.querySelector(".fe-corps")?.children[1]?.before(frises);
+    if (frises) corps.children[1]?.before(frises);
     this.racine.scrollTop = 0;
     if (deplacerFocus) titre.focus({ preventScroll: true });
     // Le graphique suit la largeur de l'écran (fenêtre redimensionnée, téléphone tourné…)
@@ -299,7 +370,14 @@ class EcranFiche {
     }
   }
 
-  private bandeau(etat: EtatFiche, titre: HTMLElement): HTMLElement {
+  /** Une fiche modifiée vient d'être lue : on redessine, seulement si c'est toujours la fiche affichée et qu'on n'est pas en train d'écrire. */
+  private apresChargement(cle: string, lue: SectionEd[] | null | "echec", etape: Etape): void {
+    this.persos.set(cle, lue);
+    if (!this.estOuverte() || this.edition || this.pile[this.pile.length - 1] !== etape) return;
+    if (lue !== null) this.rendre(false);
+  }
+
+  private bandeau(etat: EtatFiche, titre: HTMLElement, cle?: string): HTMLElement {
     const lignes = indexerLignes(this.donnees!.index).parMeta.get(etat.meta) ?? [];
     const anneeCarte = anneeLaPlusProche(lignes, etat.anneeReference) ?? etat.anneeReference;
     const identite = el("div", "fe-identite", el("p", "fe-surtitre", "État historique"), titre);
@@ -315,6 +393,14 @@ class EcranFiche {
       actions.append(
         bouton(`Comparer ${formatAnnee(etat.existence.debut)} et ${formatAnnee(etat.existence.fin)}`, "btn-small", () => this.comparer(etat), "Deux cartes côte à côte : cet État à sa première et à sa dernière année"),
       );
+    }
+    if (cle && !this.edition) {
+      // Même bouton et même droits que les autres fiches modifiables (classe « edit-control » : visible pour qui peut modifier)
+      const modifier = bouton("Modifier la fiche", "btn-small edit-control fe-modifier", () => {
+        this.edition = true;
+        this.rendre(false);
+      }, "Modifier le contenu de la fiche de cet État");
+      actions.append(modifier);
     }
     if (this.actions.retour) actions.append(bouton(this.actions.retour.libelle, "btn-small", () => this.fermer()));
     // Le drapeau en vigueur À L'ANNÉE de la fiche (jamais le drapeau actuel) : voir historiqueDrapeau.ts

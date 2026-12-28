@@ -231,3 +231,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 ## 2026-12-28 — Un seul fond de carte (Martin)
 - Le mode **Vectoriel** est supprimé (bouton, couche de tuiles World_Dark_Gray_Base, bascule) ; il ne reste que l'imagerie **Satellite**. Remplace la décision du 2026-10-02 « deux fonds de carte ». Le zoom maximal reste 16 et les réglages « Fond de carte » des organisations (filtres sur le satellite) sont inchangés.
+
+- **Modification des fiches d'État (2026-12-28, demande de Martin)** : on réutilise l'éditeur commun des fiches et la table `carte_fiches` (catégorie `etat-historique`), sans nouvelle table. Clé = nom d'origine | identifiant | première année. Le nom de l'État n'est pas modifiable.

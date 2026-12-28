@@ -307,3 +307,14 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - Les drapeaux « en vigueur » restent ceux qui sont datés et confirmés.
 - Images : la plupart chargées depuis Commons (Wikimedia limite le débit des copies).
 - Vérifié : tests historique, check:repo, build ; fiche datée (Brésil 1850) et « aucun drapeau » (Angleterre 1300) dans le navigateur. Non vérifié : affichage navigateur d'un drapeau « associé » ; justesse historique de chaque drapeau associé (Wikidata + Commons, non revu un par un).
+
+## Livraison 18 — « Modifier la fiche » sur les fiches d'État
+- Demande de Martin (2026-12-28) : pouvoir modifier une fiche d'État comme les autres fiches du site, sans toucher aux autres périodes ni à l'État actuel.
+- Fait : bouton « Modifier la fiche » (classe `edit-control` : visible pour qui peut modifier, comme ailleurs) → l'éditeur COMMUN `ficheEditionUi.ts` (rubriques, intitulés, textes, ajout/suppression, Enregistrer les modifications, Annuler, Revenir à la fiche d'origine) → table `carte_fiches` (design_v10, droits modérateurs), catégorie `etat-historique`. **Aucune migration.**
+- Clé d'une fiche : `nom d'origine | identifiant Wikidata | première année` (`historiqueFicheEditionModel.ts`) : chaque État à chaque période a SA fiche ; testé sur les 1 896 États (clés toutes distinctes, indépendantes de l'année regardée).
+- Ce qui est modifiable : la rubrique « Repères de l'État » (existence, superficies, couleur, rattachements…) — copiée en texte au premier passage. Une fois modifiée, elle remplace l'affichage d'origine ; le graphique, la lignée de couleurs et ses sources, les frises, les références et le drapeau restent générés par les données. Les textes modifiés sont figés (ils ne suivent plus l'année regardée).
+- Protection contre la perte : confirmation si on ferme / ouvre une autre fiche avec des modifications non enregistrées, et avertissement du navigateur à l'actualisation. Confirmation « ✓ Modifications enregistrées ».
+- Changement de l'éditeur commun (additif, sans effet sur les autres fiches) : options facultatives `surChangement` et `libelleEnregistrer`.
+- Vérifié : `test:historique` (nouveau test des clés), `check:repo`, `build` ; navigateur avec une base SIMULÉE (ouverture, bouton, passage en modification, alerte de sortie, annulation, enregistrement + confirmation, persistance après rechargement, autre État non touché, retour à l'origine).
+- Non vérifié : enregistrement sur la VRAIE base avec un compte modérateur (la base réelle refuse bien les visiteurs non connectés : erreur de droits correctement affichée, texte conservé) ; téléphone.
+- Non fait (volontairement) : le nom de l'État (titre de la fiche) n'est pas modifiable (il vient des données et sert de repère partout).
