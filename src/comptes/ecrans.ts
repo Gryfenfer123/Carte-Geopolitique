@@ -324,8 +324,13 @@ export function initComptes(o: Options) {
     const err = erreur();
     const bt = bouton("Envoyer la demande", "auth-submit", "submit");
     bt.disabled = !verifie;
+    t.disabled = !verifie;
     f.append(t, err, bt);
-    if (!verifie) zone.append(el("p", "cpt-aide", "Confirmez d'abord votre adresse e-mail (ci-dessus)."));
+    if (!verifie) {
+      // Bloc grisé + raison écrite clairement (demande de Martin) ; la base refuse aussi la demande sans mail confirmé.
+      zone.classList.add("cpt-inactif");
+      zone.append(boite("is-attention", "Nécessite une adresse e-mail confirmée. Confirmez la vôtre avec le code reçu par mail (bloc ci-dessus)."));
+    }
     formulaire(f, err, bt, async () => {
       const r = await supabase.rpc("demander_contributeur", { p_message: t.value });
       if (r.error) return messageAuthFrancais(r.error.message);

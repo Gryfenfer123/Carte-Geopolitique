@@ -19,3 +19,5 @@
 .cpt-ligne { font-size: 13px; margin: 2px 0; word-break: break-word; }
 .cpt-code { letter-spacing: .25em; text-align: center; font-size: 18px; }
 .auth-form textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; }
+.cpt-inactif .auth-form { opacity: .45; pointer-events: none; filter: grayscale(1); }
+.cpt-inactif .cpt-info { opacity: 1; font-weight: 600; }
