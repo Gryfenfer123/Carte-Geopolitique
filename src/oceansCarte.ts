@@ -29,7 +29,7 @@ export function creerOceans(o: OptionsOceans) {
     });
     const placements = placerOceans(
       o.map.getZoom(),
-      { largeur: taille.x, hauteur: taille.y, marges: { haut: 70, bas: 130, gauche: 60, droite: 60 } },
+      { largeur: taille.x, hauteur: taille.y, marges: { haut: 70, bas: 130, gauche: 120, droite: 60 } },
       px,
       obstacles,
     );

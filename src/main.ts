@@ -25,6 +25,7 @@ import { boutonFicheElement } from "./ficheElementLien";
 import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
+import { initContinents } from "./continentsCarte";
 import { initCompareSystem } from "./comparateur";
 import "./classement.css"; // le code du classement est chargé à la demande, son style reste à sa place
 import "./croisement.css";
@@ -1911,6 +1912,7 @@ const oceans = creerOceans({
     return liste;
   },
 });
+initContinents({ map });
 document.getElementById("toggle-oceans")!.addEventListener("change", (e) => {
   oceans.afficher((e.target as HTMLInputElement).checked);
 });

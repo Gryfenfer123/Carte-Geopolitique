@@ -1,0 +1,18 @@
+/* Menu « Continents » : s'ouvre au-dessus de la pastille du bas, même style que la légende. */
+#continents-menu {
+  position: absolute; left: 150px; bottom: 68px; z-index: 25;
+  min-width: 220px; padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--d-paper); color: var(--d-ink); border-radius: 16px;
+  box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
+}
+#continents-menu[hidden] { display: none; }
+.continents-titre { margin: 0 8px 6px; font: 700 17px/1.1 var(--font-display); }
+.continents-item {
+  appearance: none; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left;
+  padding: 9px 12px; border-radius: 10px; font: 600 14px var(--font-ui);
+}
+.continents-item:hover, .continents-item:focus-visible { background: var(--d-paper-2); }
+.continents-item.actif { background: var(--d-sel); color: var(--d-on-sel); }
+.continents-monde { border-bottom: 1.5px dashed var(--d-line); border-radius: 10px 10px 0 0; margin-bottom: 4px; }
+#continents-pill.occupe { opacity: 0.7; cursor: progress; }
+@media (max-width: 700px) { #continents-menu { left: 16px; bottom: 66px; } }

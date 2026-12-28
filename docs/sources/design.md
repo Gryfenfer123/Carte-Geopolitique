@@ -136,3 +136,18 @@ Fichiers : `public/data/fiches/noms_lacs.json` (lacs) et `noms_fleuves.json` (fl
 Règles : on traduit les mots génériques (lake → lac, reservoir → réservoir) et on garde le nom propre ; les noms propres ne sont pas traduits littéralement. Fleuves fusionnés quand ce sont les mêmes (Donau/Danube, Chang Jiang/Jinsha/Yangtze, Heilong Jiang/Amur…). Les noms d'origine restent visibles dans la fiche (« Noms d'origine dans les données »). Typographie : on garde la majuscule du générique en tête d'intitulé (« Lac Supérieur »).
 
 Océans : cinq noms (Pacifique, Atlantique, Indien, Arctique, Austral) ; les positions candidates en pleine eau sont des choix de présentation, pas des données. Le nom « Océan Pacifique » est confirmé par Ressources naturelles Canada (lien ci-dessus).
+
+## Cadrage de la carte sur un continent (2026-12-28, demande de Martin)
+
+Le menu « Continents » (pastille en bas à gauche, à côté de « Légende ») recentre la carte avec une transition douce ; « Vue mondiale » (et le bouton ↺) ramène à la vue d'ensemble. Les calques affichés ne changent pas.
+
+| Ce qui est utilisé | Source | Lien | Fiabilité |
+|---|---|---|---|
+| Limites de chaque continent, calculées sur la géométrie des pays (rien n'est fixé à la main) | Natural Earth, « Admin 0 – Countries » 1:50m (champ `continent`), fichier `public/data/countries.geojson` du dépôt | https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/ | Domaine public, référence cartographique |
+
+Conventions de calcul (dans `src/continentsModel.ts`, testées par `npm run test:continents`) :
+- **Europe / Asie** : la Russie est coupée à l'Oural (60° E), convention géographique usuelle ; le côté ouest compte pour l'Europe, le côté est pour l'Asie.
+- Les morceaux de moins de 10 000 km² sont ignorés (petites îles : elles n'étirent pas le cadrage), ainsi que les morceaux d'outre-mer éloignés de plus de 45° du plus grand morceau de leur pays (la Guyane n'étire pas l'Europe, Hawaï n'étire pas l'Amérique du Nord). Le Groenland compte pour l'Amérique du Nord (classement de Natural Earth).
+- Les continents qui chevauchent l'antiméridien (Asie : Tchoukotka) sont cadrés sur le plus petit arc de longitudes.
+- Antarctique : latitude limitée à 85° S, limite de la projection de la carte.
+- Zoom : entier (comme le reste de la carte), plafonné à 6, avec marges pour le menu de gauche, les boutons du bas et un éventuel panneau ouvert à droite.
