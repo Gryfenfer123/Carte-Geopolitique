@@ -47,3 +47,7 @@ Mais **la loi et les contrats de vos fournisseurs imposent des travaux le jour o
 4. **Si abonnement** : **CGV** obligatoires, **droit de rétractation de 14 jours** (avec exceptions pour le contenu numérique commencé avec accord), résiliation facile en ligne, **médiation de la consommation**, et, d'après service-public.fr, un **bouton de rétractation en ligne** à compter du 19 juin 2026. Paiement par un prestataire spécialisé (jamais en stockant des cartes nous-mêmes).
 5. **Si publicité** : **bandeau de consentement aux cookies** avant tout traceur publicitaire (le site éditeur est responsable), avec finalités détaillées ; la CNIL a sanctionné de 750 000 € un éditeur pour cookies sans consentement. À vérifier : la **publicité contextuelle sans traceurs** est-elle exemptée ? (non confirmé ici).
 6. Mettre à jour : mentions légales, confidentialité (nouveaux sous-traitants : régie publicitaire, prestataire de paiement), registre des traitements.
+
+
+## État au 2026-12-28 (soir)
+Les trois textes sont **affichés dans le site** (fenêtre, bandeau « version provisoire »). Restent à remplir : e-mail de contact, date de mise en ligne, adresse de Supabase, fournisseur d'envoi de mails, CAPTCHA, et **confirmer le directeur de la publication** (Martin Duchez par défaut). Quand tout est rempli, le bandeau disparaît tout seul. Changer `VERSION_CONDITIONS` (`src/legal/version.ts`) si les Conditions changent beaucoup : chaque compte devra les accepter de nouveau.

@@ -10,6 +10,8 @@ import {
   MDP_MIN, NOM_MAX, codeValide, erreurEmail, erreurMotDePasse, erreurNom, estAdresseMail,
   forceMotDePasse, messageConnexion, secondesAvantRenvoi,
 } from "./validation";
+import { blocConsentement, blocDonnees, casesConsentement, enregistrerConsentement } from "./compteDonnees";
+import { liensLegaux } from "../legal/pages";
 import "./comptes.css";
 
 export type Profil = { id: string; username: string | null; role: string; email_verified_at?: string | null } | null;
@@ -62,7 +64,7 @@ export function initComptes(o: Options) {
   let dernierEnvoiCode: number | null = null;
   let minuteur: number | undefined;
 
-  const montrer = (...noeuds: Node[]) => { window.clearInterval(minuteur); conteneur.replaceChildren(...noeuds); };
+  const montrer = (...noeuds: Node[]) => { window.clearInterval(minuteur); conteneur.replaceChildren(...noeuds); if (!conteneur.querySelector(".lg-liens")) conteneur.append(liensLegaux("lg-liens lg-liens-compte")); };
   const message = () => { const m = messageSuivant; messageSuivant = null; return m ? boite(m.classe, m.texte) : null; };
   const erreur = () => { const e = el("div", "auth-error"); e.hidden = true; return e; };
   const dire = (e: HTMLElement, t: string) => { e.textContent = t; e.hidden = false; };
@@ -129,9 +131,10 @@ export function initComptes(o: Options) {
     const force = el("div", "cpt-force"); force.append(el("i"));
     const aideMdp = el("p", "cpt-aide", `Au moins ${MDP_MIN} caractères.`);
     const mdp2 = champMdp("Confirmer le mot de passe", "password2", "new-password");
+    const cases = casesConsentement();
     const err = erreur();
     const bt = bouton("Créer le compte", "auth-submit", "submit");
-    f.append(nom.l, aideNom, mail.l, mdp.l, force, aideMdp, mdp2.l, err, bt);
+    f.append(nom.l, aideNom, mail.l, mdp.l, force, aideMdp, mdp2.l, cases.noeud, err, bt);
 
     let verifie = 0;
     nom.i.addEventListener("blur", async () => {
@@ -159,6 +162,7 @@ export function initComptes(o: Options) {
       const n = nom.i.value.trim(), email = mail.i.value.trim();
       const e = erreurNom(n) ?? erreurEmail(email) ?? erreurMotDePasse(mdp.i.value) ?? (mdp.i.value !== mdp2.i.value ? "Les deux mots de passe ne sont pas identiques." : null);
       if (e) return e;
+      if (!cases.ok()) return "Cochez les deux cases (âge minimum et acceptation des textes) pour créer le compte.";
       const dispo = await supabase.rpc("nom_disponible", { p_nom: n });
       if (!dispo.error && dispo.data === false) return "Ce nom d'utilisateur est déjà pris.";
       const rep = await avecDelai(
@@ -173,6 +177,7 @@ export function initComptes(o: Options) {
         ecran = "connexion"; afficher();
         return null;
       }
+      void enregistrerConsentement(supabase); // date + version des textes acceptés (si la session existe déjà ; sinon demandé à la 1re connexion)
       const eCode = await envoyerCode(email); // compte créé ET connecté : on envoie tout de suite le code de confirmation
       messageSuivant = eCode
         ? { classe: "is-attention", texte: "Compte créé. Le code de confirmation n'a pas pu être envoyé : utilisez « Renvoyer le code » ci-dessous." }
@@ -251,6 +256,7 @@ export function initComptes(o: Options) {
     const lig = el("p", "cpt-ligne"); lig.append("Rôle : "); lig.append(el("span", "role-tag", ROLE_LIBELLE[role])); noeuds.push(lig);
     noeuds.push(el("p", "cpt-ligne", `Adresse : ${mail} — ${verifie ? "confirmée ✓" : "à confirmer"}`));
     const m = message(); if (m) noeuds.push(m);
+    const zoneConsent = el("div"); noeuds.push(zoneConsent); void blocConsentement(supabase, zoneConsent, () => afficher());
 
     if (!verifie) {
       const bloc = el("div", "cpt-bloc");
@@ -305,9 +311,11 @@ export function initComptes(o: Options) {
       formNouveauMdp(() => afficher(), "Changer le mot de passe"));
     noeuds.push(mdpBloc);
 
+    noeuds.push(blocDonnees(supabase, mail, (t) => { messageSuivant = { classe: "is-ok", texte: t }; ecran = "connexion"; afficher(); }));
+
     const sortir = bouton("Se déconnecter", "auth-submit");
     sortir.addEventListener("click", async () => { await supabase.auth.signOut(); });
-    noeuds.push(sortir);
+    noeuds.push(sortir, liensLegaux("lg-liens lg-liens-compte"));
     montrer(...noeuds);
   }
   let majRenvoi: (() => void) | null = null;

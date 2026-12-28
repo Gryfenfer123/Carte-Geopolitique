@@ -24,3 +24,9 @@
 .cpt-apparence { border: 0; border-top: 1px solid var(--d-line); margin-inline: 0; padding-inline: 0; min-width: 0; }
 .cpt-apparence legend { font-weight: 600; font-size: 13px; padding: 0; }
 .cpt-apparence label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 18px 4px 0; font-size: 13px; cursor: pointer; }
+.cpt-consent { margin: 8px 0; display: grid; gap: 6px; }
+.auth-form .cpt-case { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; cursor: pointer; }
+.auth-form .cpt-case input { width: auto; margin: 3px 0 0; flex: none; }
+.auth-form .cpt-case span { flex: 1; min-width: 0; }
+.cpt-sous { border-top: 1px solid rgba(128,128,128,.25); margin-top: 10px; padding-top: 8px; }
+.cpt-danger { background: #b3402f; color: #fff; }

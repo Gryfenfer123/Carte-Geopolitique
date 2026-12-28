@@ -9,6 +9,11 @@
   border: 1px solid var(--surface-border);
   border-radius: 10px;
   padding: 16px;
+  /* Écran « Mon compte » plus long que la fenêtre : on fait défiler le panneau (sinon le bas est inaccessible). */
+  max-height: calc(100vh - 76px);
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   /* Doit rester au-dessus de #genealogy-view (z-index 10500, overlay plein
      écran) : sinon, cliquer sur une action protégée (+ Membre, etc.) pendant
      que l'arbre généalogique est ouvert ouvre ce panneau *derrière* l'overlay,

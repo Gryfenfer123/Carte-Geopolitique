@@ -1,4 +1,5 @@
 import { initComptes } from "./comptes/ecrans";
+import { initPagesLegales } from "./legal/pages";
 import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
 import { placerInfobulle } from "./infobulleModel";
@@ -177,6 +178,7 @@ const authPanelBody = document.getElementById("auth-panel-body")! as HTMLDivElem
 const authClose = document.getElementById("auth-close")! as HTMLButtonElement;
 
 // Écrans de compte (connexion, inscription, mot de passe oublié, mon compte) : voir src/comptes/ecrans.ts
+initPagesLegales(document.getElementById("source")?.parentElement ?? null);
 const comptes = initComptes({
   supabase,
   conteneur: authPanelBody,

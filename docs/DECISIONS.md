@@ -233,3 +233,10 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Le mode **Vectoriel** est supprimé (bouton, couche de tuiles World_Dark_Gray_Base, bascule) ; il ne reste que l'imagerie **Satellite**. Remplace la décision du 2026-10-02 « deux fonds de carte ». Le zoom maximal reste 16 et les réglages « Fond de carte » des organisations (filtres sur le satellite) sont inchangés.
 
 - **Modification des fiches d'État (2026-12-28, demande de Martin)** : on réutilise l'éditeur commun des fiches et la table `carte_fiches` (catégorie `etat-historique`), sans nouvelle table. Clé = nom d'origine | identifiant | première année. Le nom de l'État n'est pas modifiable.
+
+
+## 2026-12-28 — Textes légaux et droits (Martin)
+- Cofondateurs/éditeurs : Martin Duchez et Mathis Savarieau. **Interdit** : entraîner des IA de tiers avec les contributions ; **l'ensemble des données du site est protégé** (extraction massive, revente, IA) — Conditions § 4 et § 10, mentions légales.
+- Âge minimum 15 ans ; 2 cases à l'inscription ; version des textes enregistrée (`src/legal/version.ts`, à changer si les conditions changent beaucoup).
+- Suppression de compte : identité effacée, contributions gardées sans auteur ; export des données et demandes de retrait disponibles dans « Mon compte ».
+- Martin ne veut plus confirmer les migrations non destructives : Claude les exécute directement (la fenêtre de confirmation du connecteur Supabase reste un réglage de Martin).

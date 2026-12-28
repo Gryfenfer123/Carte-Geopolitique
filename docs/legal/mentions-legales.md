@@ -4,10 +4,10 @@
 
 ## Éditeur du site
 **Carte Géopolitique** (atlas interactif des relations internationales) est édité, **à ce jour à titre non professionnel** (aucune activité commerciale), par ses deux cofondateurs :
-- [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »] 
-- [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »]
+- Martin Duchez
+- Mathis Savarieau
 
-**Directeur de la publication :** [À COMPLÉTER : nom, prénom].
+**Directeur de la publication :** Martin Duchez [À CONFIRMER par Martin et Mathis].
 **Contact :** [À COMPLÉTER : adresse e-mail de contact] (réclamations, signalement de contenu, exercice des droits sur les données personnelles).
 
 *Si le site devient payant ou accueille de la publicité, ou si une structure (association ou société) reprend l'édition, cette page sera mise à jour avec l'identité complète de l'éditeur (dénomination, siège, immatriculation) et les contributeurs seront informés (voir les Conditions de contribution).*
@@ -30,3 +30,7 @@ Voir la **Politique de confidentialité**.
 
 ## Droit applicable
 Droit français. En cas de litige, les tribunaux français sont compétents, sous réserve des règles protectrices applicables.
+
+
+## Propriété intellectuelle et réutilisation des données
+L'ensemble du site (organisation des données, base de données, textes rédigés, mise en forme, code) est protégé. Toute extraction massive, copie, moulinage automatisé (« scraping »), revente ou réutilisation à grande échelle sans autorisation écrite est interdit. **L'utilisation du contenu du site pour entraîner des systèmes d'intelligence artificielle est interdite** sans autorisation écrite des éditeurs (et, pour les contributions, des auteurs). Les faits et données issus de sources ouvertes restent soumis à la licence de leur source, indiquée dans les fiches. Détail : Conditions de contribution, § 10.

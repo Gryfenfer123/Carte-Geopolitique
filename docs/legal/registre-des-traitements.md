@@ -15,3 +15,8 @@ Responsable : les éditeurs (voir mentions légales). Tenu par Claude à la dema
 
 Transferts hors UE : GitHub (États-Unis), Supabase Inc., [Resend], [Cloudflare] — clauses contractuelles types / Data Privacy Framework (à vérifier à la signature de chaque contrat).
 Points ouverts : durée de vie des codes (réglage Supabase), politique d'inactivité à automatiser, contrat de sous-traitance (DPA) à accepter chez Supabase et Resend, étude d'impact **non nécessaire** (pas de données sensibles ni de profilage).
+
+
+## Ajout 2026-12-28
+- **Consentements** (`consentements`) : compte, version des textes acceptée, date. Base : intérêt légitime (preuve de l'acceptation). Durée : celle du compte.
+- **Demandes de retrait** (`demandes_retrait`) : objet, référence, motif, décision. Conservées après suppression du compte **sans lien avec la personne** (preuve du traitement de la demande).

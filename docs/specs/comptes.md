@@ -31,3 +31,9 @@ Décidé avec Martin le 2026-12-28. Objectif : le site fonctionne **comme n'impo
 
 ## Pas dans cette version (à décider plus tard)
 Changement d'adresse mail ; suppression de son compte (RGPD : irréversible, à valider) ; connexion Google ; pages « Mentions légales / Confidentialité » (obligatoires dès qu'on collecte des mails) ; double authentification pour admins.
+
+## Droits RGPD dans « Mon compte » (acces_v5, 2026-12-28)
+- **Accord aux textes** : 2 cases à l'inscription (15 ans ; Conditions + Confidentialité) ; table `consentements` (version + date) ; un compte sans accord pour la version en vigueur voit un bloc « Conditions du site » dans « Mon compte ».
+- **Export** (`exporter_mes_donnees`) : un fichier JSON (profil, mail, accords, demandes, favoris, nombre de contenus par table).
+- **Retrait** : formulaire (contribution / nom / autre + motif ≥ 10 caractères, 5 demandes en attente maximum) ; file « Demandes de retrait » dans Paramètres (admin) ; réponse sous un mois.
+- **Suppression** (`supprimer_mon_compte`) : après saisie du mot de passe et de « SUPPRIMER » ; efface profil, favoris, demandes, accords, sessions ; met à `NULL` les colonnes auteur de toutes les tables (affichées « Ancien contributeur ») ; le dernier administrateur ne peut pas se supprimer.

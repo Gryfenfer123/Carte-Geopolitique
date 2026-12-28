@@ -1,6 +1,6 @@
 # Conditions de contribution
 
-*Version du [À COMPLÉTER : date] — brouillon. Ces conditions s'appliquent à tout compte. Vous les acceptez en cochant la case à l'inscription (et à nouveau si elles changent de façon importante).*
+*Version 1 du [À COMPLÉTER : date de mise en ligne] — brouillon. Ces conditions s'appliquent à tout compte. Vous les acceptez en cochant la case à l'inscription (et à nouveau si elles changent de façon importante).*
 
 ## 1. Qui peut contribuer ?
 - Tout le monde peut **consulter** l'atlas.
@@ -29,7 +29,7 @@ En contribuant, vous accordez à l'éditeur du site une **licence** :
 
 **Ce que le site s'interdit, quel que soit son modèle économique :**
 - vendre, louer, concéder ou donner vos contributions **à des tiers pour leur propre usage** (autres sites, éditeurs, bases de données revendues, jeux de données) ;
-- les utiliser pour **entraîner des systèmes d'intelligence artificielle de tiers** sans votre accord [À CONFIRMER avec Martin] ;
+- les utiliser, ni les laisser utiliser, pour **entraîner des systèmes d'intelligence artificielle de tiers** (décision de Martin, 2026-12-28) ;
 - les présenter **sans vous citer** lorsque le site affiche l'auteur d'une contribution, ou les modifier d'une façon qui **dénature** votre propos ou porte atteinte à votre réputation.
 Les prestataires techniques (hébergeurs, sauvegardes, envoi de mails) peuvent les stocker, uniquement pour faire fonctionner le service.
 
@@ -60,3 +60,10 @@ Le site s'efforce de fournir des informations sourcées, mais ne garantit pas l'
 
 ## 10. Modifications et droit applicable
 Ces conditions peuvent évoluer ; tout changement important vous est notifié. Droit français.
+
+## 10. Protection de l'ensemble des données du site
+Le site protège **l'ensemble de ses données**, pas seulement vos contributions : base de données, textes, organisation et mise en forme, code.
+- **Interdit sans autorisation écrite des éditeurs** : extraire ou copier en masse (automatiquement ou non), republier, revendre, ou intégrer à un autre service ; **entraîner, affiner ou alimenter un système d'intelligence artificielle** (y compris par collecte automatique) ; contourner les limites techniques du site.
+- **Autorisé** : consulter, citer brièvement avec mention du site, utiliser les exports proposés dans l'interface pour un usage personnel ou d'étude.
+- **Les faits et données de sources ouvertes** (ONU, Banque mondiale, etc.) gardent la licence de leur source ; le site protège **son travail de sélection, de vérification et de présentation**, pas ces sources elles-mêmes.
+- Un administrateur peut bloquer un compte ou une adresse qui enfreint ces règles. Pour demander une autorisation : **[À COMPLÉTER : adresse e-mail de contact]**.
