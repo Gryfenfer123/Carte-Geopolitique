@@ -34,7 +34,7 @@ import { zoomPourBoite } from "./historiqueComparaisonModel";
 import type { ActionsFiche } from "./historiqueFiche";
 import L from "leaflet";
 import "./historique.css";
-import { cleUnite, couleurEntite, ensembleDeLigne, familleDe } from "./historiqueCouleurs";
+import { cleUnite, couleurEntite, ensembleDeLigne, } from "./historiqueCouleurs";
 import type { CouleursFamilles } from "./historiqueCouleurs";
 import { ANNEE_DE_DEPART, assurerTracesParEtapes, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
 import { brancherAnticipation } from "./historiqueAnticipation";
@@ -44,11 +44,7 @@ import {
   ANNEE_MIN,
   bornerAnnee,
   decoderTrace,
-  estTraduction,
   formatAnnee,
-  formatPeriode,
-  formatExistence,
-  periodeEntite,
   groupeDeLigne,
   lignesALAnnee,
   nomAffiche,
@@ -253,33 +249,15 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     groupeSelectionne = groupe;
     if (ancien) surligner(ancien, false);
     surligner(groupe, false);
-    const nomSource = nomDeLigne(idx, ligne);
-    const nom = nomAffiche(nomsFr, nomSource);
-    const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
+    // Encadré volontairement réduit au nom et à la fiche (demande de Martin, 2026-12-28) : le détail est dans la fiche d'État.
     const fiche = $("historical-info");
     fiche.replaceChildren();
     const titre = document.createElement("h3");
-    titre.textContent = nom;
-    fiche.append(titre);
-    const ligneTexte = (texte: string) => {
-      const p = document.createElement("p");
-      p.textContent = texte;
-      fiche.append(p);
-    };
-    if (groupeAffiche !== nom) ligneTexte(`Membre de : ${groupeAffiche}`);
-    const famille = familleDe(couleursFam, nomSource, ensembleDeLigne(idx, ligne));
-    if (famille) ligneTexte(`Famille de couleurs (convention d'affichage) : ${famille}`);
-    if (nomSource !== nom) {
-      ligneTexte(`Nom d'origine (source, anglais) : ${nomSource}${estTraduction(nomsFr, nomSource) ? " — traduction française proposée, à confirmer" : ""}`);
-    }
-    const existence = periodeEntite(idx, ligne);
-    ligneTexte(`Existe sur la carte : ${formatExistence(existence.debut, existence.fin)}`);
-    ligneTexte(`Ce contour (cette forme) vaut pour : ${formatPeriode(ligne[1], ligne[2])}`);
-    ligneTexte(`Superficie d'après le tracé : environ ${ligne[5].toLocaleString("fr-FR")} km²`);
-    // Notre propre fiche (historiqueFiche.ts) remplace les liens Wikipédia / Wikidata de Cliopatria, qui sont maintenant en bas de la fiche.
-    const actionsFiche = document.createElement("p");
-    actionsFiche.append(boutonFiche({ meta: ligne[0], annee }, actionsDeLaFiche()));
-    fiche.append(actionsFiche);
+    titre.textContent = nomAffiche(nomsFr, nomDeLigne(idx, ligne));
+    const bouton = boutonFiche({ meta: ligne[0], annee }, actionsDeLaFiche());
+    bouton.className = "btn-primary historique-fiche-bouton";
+    bouton.textContent = "Fiche d'État";
+    fiche.append(titre, bouton);
     const fermer = document.createElement("button");
     fermer.type = "button";
     fermer.className = "close-x";
