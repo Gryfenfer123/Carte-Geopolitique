@@ -295,3 +295,9 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **Demande de Martin** : « sur internet on trouve le drapeau de chaque État à chaque époque, c'est largement faisable : intègre-les ». Les drapeaux déjà retenus par les règles mais **non copiables ici** (Wikimedia refuse les requêtes de ce serveur) sont maintenant **affichés directement depuis Wikimedia Commons** par le navigateur du visiteur (adresse `Special:FilePath`, miniature 320 px) ; si Commons ne répond pas, la fiche écrit « image momentanément indisponible » au lieu d'une image cassée. Licence et période sont vérifiées de la même façon qu'avant.
 - **Résultat : 128 États, 217 périodes** (92 images copiées sur le site + 125 chargées depuis Commons), au lieu de 63 États.
 - **Vérifié** : les 217 images chargées une à une dans Chrome (0 cassée sur 217) ; fiche en navigateur (Brésil 1860 → drapeau de l'Empire 1853–1889, image distante chargée ; Brésil 1975 → 1968–1992) ; `typecheck`, test des drapeaux, `check:repo`, `build`. **Non vérifié** : site en ligne après déploiement, mobile/thème sombre ; les images distantes dépendent de la disponibilité de Commons.
+
+## Livraison 16 — drapeaux : 141 États (269 périodes)
+- Nouvelle règle : un drapeau daté seulement dans Wikidata est retenu si la **description de son fichier Commons cite les mêmes années** (deux sources indépendantes : Wikidata + texte des contributeurs Commons). Sinon il reste écarté.
+- Résultat : 128 → 141 États, 269 périodes. Le reste affiche « Aucun drapeau référencé » (empires/dynasties sans drapeau, ou dates non confirmées).
+- Vérifié : `test:historique` (drapeaux inclus), `check:repo`, `build`. Non vérifié : affichage navigateur des nouvelles périodes ; images distantes dépendantes de Commons.
+- Reste : ajouts manuels sourcés pour les grands États modernes (France Ve, Allemagne, etc.), à décider avec Martin.

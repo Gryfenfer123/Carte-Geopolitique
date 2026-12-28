@@ -87,7 +87,7 @@ def retenir(fichier, s, e, rang):
             return None, "Wikidata sans date et nom de fichier sans période"
         return (p[0], p[1]), None
     if p is None:
-        return None, "nom de fichier sans période"
+        return ("A_VERIFIER", s, e), None  # dates Wikidata seules : confirmées (ou non) par la description du fichier Commons, voir main()
     a, b = p
     if s is not None and abs(s - a) > 1:
         return None, f"début en désaccord (Wikidata {s}, nom du fichier {a})"
@@ -163,6 +163,35 @@ def commons(fichiers):
     return infos
 
 
+CACHE_DESC = os.path.join(ICI, "commons_descriptions_annees.json")
+
+
+def annees_description(fichiers):
+    """Années (4 chiffres) citées dans le champ « description » de la page Commons de chaque fichier (texte écrit par les contributeurs,
+    donc indépendant de l'énoncé Wikidata). Mémoire sur disque ; page lue en brut (action=raw)."""
+    cache = json.load(open(CACHE_DESC, encoding="utf8")) if os.path.exists(CACHE_DESC) else {}
+    for t in sorted(fichiers):
+        if t in cache:
+            continue
+        url = "https://commons.wikimedia.org/w/index.php?action=raw&title=File:" + urllib.parse.quote(t.replace(" ", "_"))
+        texte = None
+        for essai in range(6):
+            r = curl([url], 60).decode("utf8", "replace")
+            if "Wikimedia Error" not in r[:600] and "<!DOCTYPE" not in r[:20] and len(r) > 20:
+                texte = r
+                break
+            time.sleep(min(20 * (essai + 1), 100))
+        if texte is None:
+            print("  description non lue (limite de débit) :", t, flush=True)
+            continue
+        m = re.search(r"\|\s*description\s*=(.*?)(?:\n\s*\|\s*(?:source|date|author|permission|other[_ ]versions)\s*=|\Z)", texte, re.S | re.I)
+        zone = m.group(1) if m else ""
+        cache[t] = sorted({int(x) for x in re.findall(r"(?<![0-9])(1[0-9]{3}|20[0-2][0-9])(?![0-9])", zone)})
+        json.dump(cache, open(CACHE_DESC, "w", encoding="utf8"), ensure_ascii=False)
+        time.sleep(4)
+    return cache
+
+
 def nom_local(titre, extension):
     base = re.sub(r"[^A-Za-z0-9._-]+", "_", urllib.parse.unquote(titre).rsplit(".", 1)[0]).strip("_")
     return base[:90] + extension
@@ -190,6 +219,7 @@ def main():
             existence[q][1] = max(existence[q][1], l[2])
     candidats = collections.defaultdict(list)
     ecartes = []
+    a_verifier = []
     for b in brut["lignes"]:
         q = b["item"]["value"].rsplit("/", 1)[-1]
         fichier = urllib.parse.unquote(b["flag"]["value"].rsplit("/", 1)[-1])
@@ -198,11 +228,31 @@ def main():
         if raison:
             ecartes.append([q, sorted(noms[q])[0] if noms[q] else "?", fichier, raison])
             continue
+        if per[0] == "A_VERIFIER":
+            a_verifier.append((q, fichier, per[1], per[2]))
+            continue
         debut_e, fin_e = existence[q]
         if per[0] > fin_e or (per[1] is not None and per[1] < debut_e):
             ecartes.append([q, sorted(noms[q])[0], fichier, f"période {per[0]}–{per[1] or '…'} hors de l'existence de l'État sur la carte ({debut_e}–{fin_e})"])
             continue
         candidats[q].append((per[0], per[1], fichier))
+    # dates Wikidata sans période dans le nom du fichier : retenues seulement si la description Commons cite les mêmes années
+    if "--pas-de-description" in sys.argv:
+        desc = json.load(open(CACHE_DESC, encoding="utf8")) if os.path.exists(CACHE_DESC) else {}
+    else:
+        desc = annees_description({f.replace("_", " ") for (_, f, _, _) in a_verifier})
+    for q, fichier, s, e in a_verifier:
+        annees_f = desc.get(fichier.replace("_", " "))
+        nom_q = sorted(noms[q])[0] if noms[q] else "?"
+        if annees_f is None:
+            ecartes.append([q, nom_q, fichier, "dates Wikidata seules : description Commons non lue"]); continue
+        if not ((s is None or s in annees_f) and (e is None or e in annees_f)):
+            ecartes.append([q, nom_q, fichier, f"dates Wikidata ({s}–{e}) absentes de la description Commons"]); continue
+        debut_e, fin_e = existence[q]
+        a_, b_ = (s if s is not None else debut_e), e
+        if a_ > fin_e or (b_ is not None and b_ < debut_e):
+            ecartes.append([q, nom_q, fichier, f"période {a_}–{b_ or '…'} hors de l'existence de l'État sur la carte ({debut_e}–{fin_e})"]); continue
+        candidats[q].append((a_, b_, fichier))
     retenus = collections.defaultdict(list)
     for q, liste in candidats.items():
         liste.sort(key=lambda x: (x[0], x[1] if x[1] is not None else 10**9))

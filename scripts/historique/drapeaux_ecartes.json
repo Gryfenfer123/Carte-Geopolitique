@@ -3,7 +3,7 @@
 "Q1000",
 "Gabon",
 "Flag of Gabon.svg",
-"nom de fichier sans période"
+"dates Wikidata (1960–None) absentes de la description Commons"
 ],
 [
 "Q1005",
@@ -45,7 +45,7 @@
 "Q1013",
 "Lesotho",
 "Flag of Lesotho.svg",
-"nom de fichier sans période"
+"dates Wikidata (2006–None) absentes de la description Commons"
 ],
 [
 "Q1014",
@@ -75,13 +75,13 @@
 "Q1016",
 "State of Libya",
 "Flag of Libya.svg",
-"nom de fichier sans période"
+"dates Wikidata (1951–1969) absentes de la description Commons"
 ],
 [
 "Q1016",
 "State of Libya",
 "Flag of Libya.svg",
-"nom de fichier sans période"
+"dates Wikidata (2011–None) absentes de la description Commons"
 ],
 [
 "Q1019",
@@ -99,19 +99,13 @@
 "Q1020",
 "Malawi",
 "Flag of Malawi.svg",
-"nom de fichier sans période"
+"dates Wikidata (1964–2010) absentes de la description Commons"
 ],
 [
 "Q1020",
 "Malawi",
 "Flag of Malawi.svg",
-"nom de fichier sans période"
-],
-[
-"Q1025",
-"Mauritania",
-"Flag of Mauritania.svg",
-"nom de fichier sans période"
+"dates Wikidata (2012–None) absentes de la description Commons"
 ],
 [
 "Q1026",
@@ -123,7 +117,7 @@
 "Q1027",
 "Mauritius",
 "Flag of Mauritius.svg",
-"nom de fichier sans période"
+"dates Wikidata (1968–None) absentes de la description Commons"
 ],
 [
 "Q1028",
@@ -134,14 +128,20 @@
 [
 "Q1029",
 "Mozambique",
+"Flag of Mozambique (1975–1983).svg",
+"période chevauchant un autre drapeau du même État (ambigu)"
+],
+[
+"Q1029",
+"Mozambique",
 "Flag of Mozambique (1983).svg",
-"nom de fichier sans période"
+"période chevauchant un autre drapeau du même État (ambigu)"
 ],
 [
 "Q1029",
 "Mozambique",
 "Flag of Mozambique.svg",
-"nom de fichier sans période"
+"dates Wikidata (1983–None) absentes de la description Commons"
 ],
 [
 "Q1029847",
@@ -165,31 +165,19 @@
 "Q1033",
 "Federal Republic of Nigeria",
 "Flag of Nigeria.svg",
-"nom de fichier sans période"
-],
-[
-"Q1036",
-"Republic of Uganda",
-"Flag of Uganda 1962.svg",
-"nom de fichier sans période"
+"dates Wikidata (1960–None) absentes de la description Commons"
 ],
 [
 "Q1036",
 "Republic of Uganda",
 "Flag of Uganda.svg",
-"nom de fichier sans période"
+"dates Wikidata (1962–None) absentes de la description Commons"
 ],
 [
 "Q1037",
 "Republic of Rwanda",
 "Flag of Rwanda (January – September 1961).svg",
-"nom de fichier sans période"
-],
-[
-"Q1037",
-"Republic of Rwanda",
-"Flag of Rwanda.svg",
-"nom de fichier sans période"
+"période 1961–1961 hors de l'existence de l'État sur la carte (1962–2024)"
 ],
 [
 "Q1039",
@@ -207,7 +195,7 @@
 "Q1042",
 "Seychelles",
 "Flag of Seychelles.svg",
-"nom de fichier sans période"
+"dates Wikidata (1996–None) absentes de la description Commons"
 ],
 [
 "Q1044",
@@ -231,7 +219,7 @@
 "Q1049",
 "Republic of Sudan",
 "Flag of Sudan.svg",
-"nom de fichier sans période"
+"dates Wikidata (1970–None) absentes de la description Commons"
 ],
 [
 "Q1050",
@@ -315,7 +303,7 @@
 "Q10957559",
 "Principality of Moldavia",
 "Flag of Moldavia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1500–1574) absentes de la description Commons"
 ],
 [
 "Q1115291",
@@ -375,7 +363,7 @@
 "Q115",
 "Ethiopia",
 "Flag of Ethiopia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1996–None) absentes de la description Commons"
 ],
 [
 "Q1150344",
@@ -405,7 +393,7 @@
 "Q117",
 "Ghana",
 "Flag of Ghana.svg",
-"nom de fichier sans période"
+"dates Wikidata (1966–None) absentes de la description Commons"
 ],
 [
 "Q1179",
@@ -441,7 +429,7 @@
 "Q121932",
 "People's Republic of Bulgaria",
 "Flag of Bulgaria.svg",
-"nom de fichier sans période"
+"dates Wikidata (1946–1947) absentes de la description Commons"
 ],
 [
 "Q1232887",
@@ -465,13 +453,13 @@
 "Q1246",
 "Kosovo",
 "Flag of Kosovo.svg",
-"nom de fichier sans période"
+"dates Wikidata (2008–None) absentes de la description Commons"
 ],
 [
 "Q1246",
 "Kosovo",
 "Flag of the United Nations.svg",
-"nom de fichier sans période"
+"dates Wikidata (None–2008) absentes de la description Commons"
 ],
 [
 "Q12490507",
@@ -513,19 +501,19 @@
 "Q12560",
 "Ottoman Empire",
 "Fictitious Ottoman flag 1.svg",
-"nom de fichier sans période"
+"dates Wikidata (1299–1453) absentes de la description Commons"
 ],
 [
 "Q12560",
 "Ottoman Empire",
 "Fictitious Ottoman flag 2.svg",
-"nom de fichier sans période"
+"dates Wikidata (1453–1517) absentes de la description Commons"
 ],
 [
 "Q12560",
 "Ottoman Empire",
 "Fictitious Ottoman flag 3.svg",
-"nom de fichier sans période"
+"dates Wikidata (1517–1844) absentes de la description Commons"
 ],
 [
 "Q12719",
@@ -585,7 +573,7 @@
 "Q13474305",
 "Francoist Spain",
 "Bandera del bando nacional 1936-1938 corregida.svg",
-"nom de fichier sans période"
+"période 1936–1938 hors de l'existence de l'État sur la carte (1939–1975)"
 ],
 [
 "Q13474305",
@@ -702,12 +690,6 @@
 "période 1896–1950 hors de l'existence de l'État sur la carte (1958–1962)"
 ],
 [
-"Q148",
-"People's Republic of China",
-"Flag of the People's Republic of China.svg",
-"nom de fichier sans période"
-],
-[
 "Q1481436",
 "County of Foix",
 "Flag of the County of Foix.svg",
@@ -759,19 +741,19 @@
 "Q15180",
 "Union of Soviet Socialist Republics",
 "Flag of the Soviet Union (1924).svg",
-"nom de fichier sans période"
+"dates Wikidata (1923–1924) absentes de la description Commons"
 ],
 [
 "Q15180",
 "Union of Soviet Socialist Republics",
 "Flag of the Soviet Union (dark version).svg",
-"nom de fichier sans période"
+"dates Wikidata (1955–1980) absentes de la description Commons"
 ],
 [
 "Q15180",
 "Union of Soviet Socialist Republics",
 "Flag of the Soviet Union.svg",
-"nom de fichier sans période"
+"dates Wikidata (1955–1991) absentes de la description Commons"
 ],
 [
 "Q151999",
@@ -878,14 +860,8 @@
 [
 "Q155",
 "Brazilian Republic",
-"Flag of Brazil (November 1889).svg",
-"nom de fichier sans période"
-],
-[
-"Q155",
-"Brazilian Republic",
 "Flag of Brazil.svg",
-"nom de fichier sans période"
+"dates Wikidata (1992–None) absentes de la description Commons"
 ],
 [
 "Q155019",
@@ -975,13 +951,7 @@
 "Q159",
 "Russian Federation",
 "Flag of Russia.svg",
-"nom de fichier sans période"
-],
-[
-"Q159",
-"Russian Federation",
-"Flag of Russia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1896–1918) absentes de la description Commons"
 ],
 [
 "Q159",
@@ -1011,13 +981,7 @@
 "Q16",
 "Canada",
 "Flag of Canada (1964).svg",
-"nom de fichier sans période"
-],
-[
-"Q16",
-"Canada",
-"Flag of Canada (Pantone).svg",
-"nom de fichier sans période"
+"dates Wikidata (1964–1965) absentes de la description Commons"
 ],
 [
 "Q160440",
@@ -1046,14 +1010,8 @@
 [
 "Q16410",
 "Hungarian People's Republic",
-"Flag of Hungary (1946-1949, 1956-1957).svg",
-"nom de fichier sans période"
-],
-[
-"Q16410",
-"Hungarian People's Republic",
 "Flag of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1957–1989) absentes de la description Commons"
 ],
 [
 "Q1649602",
@@ -1110,18 +1068,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q16957",
-"German Democratic Republic",
-"Flag of Germany.svg",
-"nom de fichier sans période"
-],
-[
-"Q16957",
-"German Democratic Republic",
-"Flag of the German Democratic Republic.svg",
-"nom de fichier sans période"
-],
-[
 "Q170072",
 "Dutch Republic",
 "Statenvlag.svg",
@@ -1131,7 +1077,7 @@
 "Q170174",
 "Papal States",
 "Flag of the Papal States (pre 1808).svg",
-"nom de fichier sans période"
+"dates Wikidata (754–1803) absentes de la description Commons"
 ],
 [
 "Q170588",
@@ -1149,25 +1095,25 @@
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (11th-12th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1046–1172) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (13th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1196–1301) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (1848-1849, 1867-1869).svg",
-"nom de fichier sans période"
+"période 1848–1849 hors de l'existence de l'État sur la carte (1000–1546)"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (1848-1849, 1867-1869).svg",
-"nom de fichier sans période"
+"période 1867–1869 hors de l'existence de l'État sur la carte (1000–1546)"
 ],
 [
 "Q171150",
@@ -1191,67 +1137,61 @@
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (1915-1918, 1919-1946).svg",
-"nom de fichier sans période"
+"dates Wikidata (1920–1946) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (1915-1918, 1919-1946).svg",
-"nom de fichier sans période"
+"période 1915–1918 hors de l'existence de l'État sur la carte (1000–1546)"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Hungary (late 12th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1172–1196) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Louis II of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1516–1526) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Matthias I of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1458–1490) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Sigismund of Hungary.svg",
-"nom de fichier sans période"
-],
-[
-"Q171150",
-"Kingdom of Hungary",
-"Flag of Stephen I of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1387–1437) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Vladislaus I of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1440–1444) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of Vladislaus II of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1490–1516) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of the Habsburg Monarchy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1720–1848) absentes de la description Commons"
 ],
 [
 "Q171150",
 "Kingdom of Hungary",
 "Flag of the Habsburg Monarchy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1849–1867) absentes de la description Commons"
 ],
 [
 "Q172107",
@@ -1287,7 +1227,7 @@
 "Q173065",
 "Kingdom of Naples",
 "Bandera de Nápoles - Trastámara.svg",
-"nom de fichier sans période"
+"dates Wikidata (1442–1516) absentes de la description Commons"
 ],
 [
 "Q173065",
@@ -1299,7 +1239,7 @@
 "Q173065",
 "Kingdom of Naples",
 "Flag of Cross of Burgundy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1516–1700) absentes de la description Commons"
 ],
 [
 "Q173065",
@@ -1317,19 +1257,19 @@
 "Q173065",
 "Kingdom of Naples",
 "Flag of the Kingdom of Naples (1808).svg",
-"nom de fichier sans période"
+"période 1808–1811 hors de l'existence de l'État sur la carte (1282–1501)"
 ],
 [
 "Q173065",
 "Kingdom of Naples",
 "Flag of the Kingdom of Naples (1811).svg",
-"nom de fichier sans période"
+"période 1811–… hors de l'existence de l'État sur la carte (1282–1501)"
 ],
 [
 "Q173065",
 "Kingdom of Naples",
 "Flag of the Kingdom of the Two Sicilies (1816).svg",
-"nom de fichier sans période"
+"dates Wikidata (1738–1806) absentes de la description Commons"
 ],
 [
 "Q17427",
@@ -1353,7 +1293,7 @@
 "Q175276",
 "Kingdom of León",
 "Flag of Early Medieval Kingdom of Leon.svg",
-"nom de fichier sans période"
+"dates Wikidata (1200–1300) absentes de la description Commons"
 ],
 [
 "Q175276",
@@ -1419,13 +1359,13 @@
 "Q179876",
 "Kingdom of England",
 "Flag of England.svg",
-"nom de fichier sans période"
+"dates Wikidata (1545–None) absentes de la description Commons"
 ],
 [
 "Q179876",
 "Kingdom of England",
 "Royal Standard of England.svg",
-"nom de fichier sans période"
+"dates Wikidata (1100–None) absentes de la description Commons"
 ],
 [
 "Q180393",
@@ -1461,13 +1401,7 @@
 "Q183",
 "Federated Republic of Germany",
 "Flag of Germany (3-2).svg",
-"nom de fichier sans période"
-],
-[
-"Q183",
-"Federated Republic of Germany",
-"Flag of Germany.svg",
-"nom de fichier sans période"
+"période 1919–1933 hors de l'existence de l'État sur la carte (1991–2024)"
 ],
 [
 "Q183",
@@ -1478,14 +1412,8 @@
 [
 "Q184",
 "Republic of Belarus",
-"Flag of Belarus (1918, 1991–1995).svg",
-"nom de fichier sans période"
-],
-[
-"Q184",
-"Republic of Belarus",
 "Flag of Belarus.svg",
-"nom de fichier sans période"
+"dates Wikidata (2012–None) absentes de la description Commons"
 ],
 [
 "Q184",
@@ -1533,7 +1461,7 @@
 "Q186096",
 "Tsardom of Russia",
 "Flag of Oryol ship (variant).svg",
-"nom de fichier sans période"
+"dates Wikidata (1709–None) absentes de la description Commons"
 ],
 [
 "Q186096",
@@ -1581,7 +1509,7 @@
 "Q189",
 "Republic of Iceland",
 "Flag of Iceland.svg",
-"nom de fichier sans période"
+"dates Wikidata (1944–None) absentes de la description Commons"
 ],
 [
 "Q189545",
@@ -1647,7 +1575,7 @@
 "Q20",
 "Kingdom of Norway",
 "Flag of Norway.svg",
-"nom de fichier sans période"
+"dates Wikidata (1821–None) absentes de la description Commons"
 ],
 [
 "Q200262",
@@ -1665,7 +1593,7 @@
 "Q200464",
 "Portuguese Colonies",
 "Flag of Portugal (official).svg",
-"nom de fichier sans période"
+"dates Wikidata (1910–1999) absentes de la description Commons"
 ],
 [
 "Q2006756",
@@ -1689,7 +1617,7 @@
 "Q20135",
 "Grand Duchy of Hesse",
 "Flagge Großherzogtum Hessen mit Wappen.svg",
-"nom de fichier sans période"
+"dates Wikidata (1806–1918) absentes de la description Commons"
 ],
 [
 "Q2014442",
@@ -1809,7 +1737,7 @@
 "Q213",
 "Czech Republic",
 "Flag of the Czech Republic.svg",
-"nom de fichier sans période"
+"dates Wikidata (1920–None) absentes de la description Commons"
 ],
 [
 "Q2132267",
@@ -1890,12 +1818,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q217230",
-"Empire of Brazil",
-"Flag of the Kingdom of Brazil (18 september - 1 december 1822).svg",
-"nom de fichier sans période"
-],
-[
 "Q2172530",
 "Electorate of Württemberg",
 "Flag of Württemberg before 1809.svg",
@@ -1935,7 +1857,7 @@
 "Q221",
 "Former Yugoslav Republic of Macedonia",
 "Flag of North Macedonia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1995–None) absentes de la description Commons"
 ],
 [
 "Q222",
@@ -1959,7 +1881,7 @@
 "Q222",
 "Albania",
 "Flag of Albania.svg",
-"nom de fichier sans période"
+"période 1992–… hors de l'existence de l'État sur la carte (1912–1945)"
 ],
 [
 "Q222",
@@ -1971,13 +1893,13 @@
 "Q223",
 "Greenland",
 "Flag of Denmark.svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1985) absentes de la description Commons"
 ],
 [
 "Q223",
 "Greenland",
 "Flag of Greenland.svg",
-"nom de fichier sans période"
+"dates Wikidata (1985–None) absentes de la description Commons"
 ],
 [
 "Q223793",
@@ -1989,19 +1911,19 @@
 "Q224",
 "Republic of Croatia",
 "Flag of Croatia (white chequy).svg",
-"nom de fichier sans période"
+"période 1990–1990 hors de l'existence de l'État sur la carte (1991–2024)"
 ],
 [
 "Q224",
 "Republic of Croatia",
 "Flag of Croatia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1990–None) absentes de la description Commons"
 ],
 [
 "Q225",
 "Bosnia and Herzegovina",
 "Flag of Bosnia and Herzegovina.svg",
-"nom de fichier sans période"
+"dates Wikidata (1998–None) absentes de la description Commons"
 ],
 [
 "Q2261321",
@@ -2013,7 +1935,7 @@
 "Q227",
 "Azerbaijan Democratic Republic",
 "Flag of Azerbaijan.svg",
-"nom de fichier sans période"
+"dates Wikidata (2013–None) absentes de la description Commons"
 ],
 [
 "Q228",
@@ -2030,14 +1952,8 @@
 [
 "Q229",
 "Cyprus Condominium",
-"Flag of Cyprus (1960).svg",
-"nom de fichier sans période"
-],
-[
-"Q229",
-"Cyprus Condominium",
 "Flag of Cyprus.svg",
-"nom de fichier sans période"
+"dates Wikidata (2006–None) absentes de la description Commons"
 ],
 [
 "Q2295939",
@@ -2106,12 +2022,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q236",
-"Montenegro",
-"Flag of Montenegro.svg",
-"nom de fichier sans période"
-],
-[
 "Q2361927",
 "Duchy of Masovia",
 "Chorągiew Mazowsza.svg",
@@ -2133,7 +2043,7 @@
 "Q238",
 "Republic of San Marino",
 "Flag of San Marino.svg",
-"nom de fichier sans période"
+"dates Wikidata (2011–None) absentes de la description Commons"
 ],
 [
 "Q238445",
@@ -2169,7 +2079,7 @@
 "Q244",
 "Barbados",
 "Flag of Barbados.svg",
-"nom de fichier sans période"
+"dates Wikidata (1966–None) absentes de la description Commons"
 ],
 [
 "Q2456191",
@@ -2193,7 +2103,7 @@
 "Q25227",
 "Netherlands Antilles",
 "Flag of the Netherlands.svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1959) absentes de la description Commons"
 ],
 [
 "Q2564694",
@@ -2204,14 +2114,8 @@
 [
 "Q258",
 "South Africa",
-"Flag of South Africa (1928–1994, dark colors).svg",
-"nom de fichier sans période"
-],
-[
-"Q258",
-"South Africa",
 "Flag of South Africa.svg",
-"nom de fichier sans période"
+"dates Wikidata (1994–None) absentes de la description Commons"
 ],
 [
 "Q258",
@@ -2325,7 +2229,7 @@
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (11th-12th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1046–1172) absentes de la description Commons"
 ],
 [
 "Q28",
@@ -2337,19 +2241,19 @@
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (13th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1196–1301) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (1848-1849, 1867-1869).svg",
-"nom de fichier sans période"
+"période 1848–1849 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (1848-1849, 1867-1869).svg",
-"nom de fichier sans période"
+"période 1867–1869 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
@@ -2373,31 +2277,19 @@
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (1915-1918, 1919-1946).svg",
-"nom de fichier sans période"
-],
-[
-"Q28",
-"Hungarian Republic",
-"Flag of Hungary (1915-1918, 1919-1946).svg",
-"nom de fichier sans période"
-],
-[
-"Q28",
-"Hungarian Republic",
-"Flag of Hungary (1919).svg",
-"nom de fichier sans période"
+"période 1915–1918 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (1946-1949, 1956-1957).svg",
-"nom de fichier sans période"
+"période 1946–1949 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (1946-1949, 1956-1957).svg",
-"nom de fichier sans période"
+"période 1956–1957 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
@@ -2421,61 +2313,61 @@
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary (late 12th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1172–1196) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1957–None) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Louis II of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1516–1526) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Matthias I of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1458–1490) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Sigismund of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1387–1437) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Stephen I of Hungary.svg",
-"nom de fichier sans période"
+"période 1000–1038 hors de l'existence de l'État sur la carte (1919–1943)"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Vladislaus I of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1440–1444) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of Vladislaus II of Hungary.svg",
-"nom de fichier sans période"
+"dates Wikidata (1490–1516) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of the Habsburg Monarchy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1720–1848) absentes de la description Commons"
 ],
 [
 "Q28",
 "Hungarian Republic",
 "Flag of the Habsburg Monarchy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1849–1867) absentes de la description Commons"
 ],
 [
 "Q28025",
@@ -2547,13 +2439,7 @@
 "Q29",
 "Kingdom of Spain",
 "Flag of Spain (1785–1873, 1875–1931).svg",
-"nom de fichier sans période"
-],
-[
-"Q29",
-"Kingdom of Spain",
-"Flag of Spain (1785–1873, 1875–1931).svg",
-"nom de fichier sans période"
+"dates Wikidata (1874–1931) absentes de la description Commons"
 ],
 [
 "Q29",
@@ -2577,13 +2463,7 @@
 "Q29",
 "Kingdom of Spain",
 "Flag of Spain.svg",
-"nom de fichier sans période"
-],
-[
-"Q29",
-"Kingdom of Spain",
-"Flag of the Second Spanish Republic.svg",
-"nom de fichier sans période"
+"dates Wikidata (1981–None) absentes de la description Commons"
 ],
 [
 "Q2907860",
@@ -2643,7 +2523,7 @@
 "Q30",
 "United States of America",
 "Flag of the United States (DDD-F-416E specifications).svg",
-"nom de fichier sans période"
+"dates Wikidata (1960–None) absentes de la description Commons"
 ],
 [
 "Q303421",
@@ -2661,13 +2541,13 @@
 "Q3045696",
 "Regency of Algiers",
 "Flag of Regency of Algiers.svg",
-"nom de fichier sans période"
+"dates Wikidata (1516–1830) absentes de la description Commons"
 ],
 [
 "Q3045696",
 "Regency of Algiers",
 "Flag of the Regent of Algiers.svg",
-"nom de fichier sans période"
+"dates Wikidata (1521–1830) absentes de la description Commons"
 ],
 [
 "Q3048747",
@@ -2685,13 +2565,13 @@
 "Q31",
 "Kingdom of Belgium",
 "Flag of Belgium (civil).svg",
-"nom de fichier sans période"
+"dates Wikidata (1831–None) absentes de la description Commons"
 ],
 [
 "Q31",
 "Kingdom of Belgium",
 "Flag of Belgium.svg",
-"nom de fichier sans période"
+"dates Wikidata (1831–None) absentes de la description Commons"
 ],
 [
 "Q3109927",
@@ -2757,7 +2637,7 @@
 "Q33",
 "Republic of Finland",
 "Flag of Finland.svg",
-"nom de fichier sans période"
+"dates Wikidata (1918–None) absentes de la description Commons"
 ],
 [
 "Q332005",
@@ -2781,7 +2661,7 @@
 "Q33946",
 "Czechoslovakia",
 "Flag of the Czech Republic.svg",
-"nom de fichier sans période"
+"dates Wikidata (1920–None) absentes de la description Commons"
 ],
 [
 "Q34",
@@ -2793,13 +2673,13 @@
 "Q34266",
 "Russian Empire",
 "Flag of Russia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1721–1858) absentes de la description Commons"
 ],
 [
 "Q34266",
 "Russian Empire",
 "Flag of Russia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1896–None) absentes de la description Commons"
 ],
 [
 "Q3446232",
@@ -2847,7 +2727,7 @@
 "Q36",
 "Republic of Poland",
 "Flag of Poland.svg",
-"nom de fichier sans période"
+"dates Wikidata (1980–None) absentes de la description Commons"
 ],
 [
 "Q3627069",
@@ -2871,7 +2751,7 @@
 "Q37",
 "Republic of Lithuania",
 "Flag of Lithuania.svg",
-"nom de fichier sans période"
+"dates Wikidata (2004–None) absentes de la description Commons"
 ],
 [
 "Q37102",
@@ -2937,7 +2817,7 @@
 "Q38",
 "Republic of Italy",
 "Flag of Italy.svg",
-"nom de fichier sans période"
+"dates Wikidata (2006–None) absentes de la description Commons"
 ],
 [
 "Q382593",
@@ -2967,19 +2847,19 @@
 "Q39",
 "Swiss Confederation",
 "Flag of Switzerland (Pantone).svg",
-"nom de fichier sans période"
+"dates Wikidata (1889–None) absentes de la description Commons"
 ],
 [
 "Q39",
 "Swiss Confederation",
 "Flag of Switzerland.svg",
-"nom de fichier sans période"
+"dates Wikidata (1889–None) absentes de la description Commons"
 ],
 [
 "Q398",
 "Bahrain",
 "Flag of Bahrain.svg",
-"nom de fichier sans période"
+"dates Wikidata (2002–None) absentes de la description Commons"
 ],
 [
 "Q399",
@@ -2991,19 +2871,19 @@
 "Q40",
 "Republic of Austria",
 "Flag of Austria.svg",
-"nom de fichier sans période"
+"dates Wikidata (1919–1938) absentes de la description Commons"
 ],
 [
 "Q40",
 "Republic of Austria",
 "Flag of Austria.svg",
-"nom de fichier sans période"
+"dates Wikidata (1945–None) absentes de la description Commons"
 ],
 [
 "Q40",
 "Republic of Austria",
 "Flag of the Habsburg Monarchy.svg",
-"nom de fichier sans période"
+"période 1804–1867 hors de l'existence de l'État sur la carte (1918–1937)"
 ],
 [
 "Q400998",
@@ -3021,7 +2901,7 @@
 "Q403",
 "Republic of Serbia",
 "Civil flag of Serbia.svg",
-"nom de fichier sans période"
+"période 1835–1882 hors de l'existence de l'État sur la carte (2006–2024)"
 ],
 [
 "Q403",
@@ -3045,19 +2925,19 @@
 "Q403",
 "Republic of Serbia",
 "Flag of Serbia.svg",
-"nom de fichier sans période"
+"dates Wikidata (2010–None) absentes de la description Commons"
 ],
 [
 "Q403",
 "Republic of Serbia",
 "Flag of the Government of National Salvation (occupied Yugoslavia).svg",
-"nom de fichier sans période"
+"période 1941–1944 hors de l'existence de l'État sur la carte (2006–2024)"
 ],
 [
 "Q408",
 "Commonwealth of Australia",
 "Flag of Australia (converted).svg",
-"nom de fichier sans période"
+"dates Wikidata (1908–None) absentes de la description Commons"
 ],
 [
 "Q4083686",
@@ -3074,12 +2954,6 @@
 [
 "Q414",
 "Argentine Republic",
-"Flag of Argentina (civil).svg",
-"nom de fichier sans période"
-],
-[
-"Q414",
-"Argentine Republic",
 "Flag of Argentina.svg",
 "Wikidata sans date et nom de fichier sans période"
 ],
@@ -3087,7 +2961,7 @@
 "Q414",
 "Argentine Republic",
 "Flag of Argentina.svg",
-"nom de fichier sans période"
+"dates Wikidata (1985–None) absentes de la description Commons"
 ],
 [
 "Q419",
@@ -3129,37 +3003,25 @@
 "Q424",
 "Cambodia",
 "Flag of Cambodia under Japanese occupation.svg",
-"nom de fichier sans période"
+"dates Wikidata (1942–1945) absentes de la description Commons"
 ],
 [
 "Q424",
 "Cambodia",
 "Flag of Cambodia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1948–1970) absentes de la description Commons"
 ],
 [
 "Q424",
 "Cambodia",
 "Flag of Cambodia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1993–None) absentes de la description Commons"
 ],
 [
 "Q424",
 "Cambodia",
 "Flag of Democratic Kampuchea.svg",
-"nom de fichier sans période"
-],
-[
-"Q424",
-"Cambodia",
-"Flag of the Khmer Republic.svg",
-"nom de fichier sans période"
-],
-[
-"Q424",
-"Cambodia",
-"Flag of the People's Republic of Kampuchea.svg",
-"nom de fichier sans période"
+"dates Wikidata (1975–1979) absentes de la description Commons"
 ],
 [
 "Q42418",
@@ -3213,55 +3075,49 @@
 "Q45",
 "Portugal",
 "Flag of Portugal (1495).svg",
-"nom de fichier sans période"
+"période 1495–1521 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1521).svg",
-"nom de fichier sans période"
+"période 1521–1578 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1578).svg",
-"nom de fichier sans période"
+"période 1578–1640 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1640).svg",
-"nom de fichier sans période"
+"période 1640–1667 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1667).svg",
-"nom de fichier sans période"
+"période 1667–1707 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1707).svg",
-"nom de fichier sans période"
+"dates Wikidata (1707–1750) absentes de la description Commons"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1750) (variant).svg",
-"nom de fichier sans période"
+"dates Wikidata (1750–1816) absentes de la description Commons"
 ],
 [
 "Q45",
 "Portugal",
 "Flag of Portugal (1830–1910).svg",
 "période 1830–1911 hors de l'existence de l'État sur la carte (1976–2024)"
-],
-[
-"Q45",
-"Portugal",
-"Flag of Portugal (official).svg",
-"nom de fichier sans période"
 ],
 [
 "Q45",
@@ -3279,7 +3135,7 @@
 "Q45",
 "Portugal",
 "Flag of the Kingdom of Portugal (1485–mid-16th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1485–1495) absentes de la description Commons"
 ],
 [
 "Q45",
@@ -3291,85 +3147,37 @@
 "Q45",
 "Portugal",
 "PortugueseFlag1095.svg",
-"nom de fichier sans période"
+"période 1095–1143 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "PortugueseFlag1143.svg",
-"nom de fichier sans période"
+"période 1143–1185 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45",
 "Portugal",
 "PortugueseFlag1185.svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1495).svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1521).svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1578).svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1640).svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1667).svg",
-"nom de fichier sans période"
+"période 1185–1248 hors de l'existence de l'État sur la carte (1976–2024)"
 ],
 [
 "Q45670",
 "Kingdom of Portugal",
 "Flag of Portugal (1707).svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"Flag of Portugal (1707).svg",
-"nom de fichier sans période"
+"dates Wikidata (1826–1830) absentes de la description Commons"
 ],
 [
 "Q45670",
 "Kingdom of Portugal",
 "Flag of the Kingdom of Portugal (1485–mid-16th century).svg",
-"nom de fichier sans période"
+"dates Wikidata (1485–1521) absentes de la description Commons"
 ],
 [
 "Q45670",
 "Kingdom of Portugal",
 "PortugueseFlag1095.svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"PortugueseFlag1143.svg",
-"nom de fichier sans période"
-],
-[
-"Q45670",
-"Kingdom of Portugal",
-"PortugueseFlag1185.svg",
-"nom de fichier sans période"
+"dates Wikidata (1139–1143) absentes de la description Commons"
 ],
 [
 "Q463289",
@@ -3525,25 +3333,25 @@
 "Q55",
 "Netherlands",
 "Flag of the Netherlands.svg",
-"nom de fichier sans période"
+"dates Wikidata (1806–None) absentes de la description Commons"
 ],
 [
 "Q55",
 "Netherlands",
 "Flag of the navy of the Batavian Republic.svg",
-"nom de fichier sans période"
+"dates Wikidata (1795–1806) absentes de la description Commons"
 ],
 [
 "Q55",
 "Netherlands",
 "Prinsenvlag.svg",
-"nom de fichier sans période"
+"dates Wikidata (1572–1652) absentes de la description Commons"
 ],
 [
 "Q55",
 "Netherlands",
 "Statenvlag.svg",
-"nom de fichier sans période"
+"dates Wikidata (1652–1795) absentes de la description Commons"
 ],
 [
 "Q550374",
@@ -3621,7 +3429,7 @@
 "Q58296",
 "French First Republic",
 "Flag of France.svg",
-"nom de fichier sans période"
+"dates Wikidata (1794–1804) absentes de la description Commons"
 ],
 [
 "Q58326",
@@ -3729,13 +3537,13 @@
 "Q668",
 "Republic of India",
 "British Raj Red Ensign.svg",
-"nom de fichier sans période"
+"dates Wikidata (1858–1947) absentes de la description Commons"
 ],
 [
 "Q668",
 "Republic of India",
 "Flag of India.svg",
-"nom de fichier sans période"
+"dates Wikidata (1946–None) absentes de la description Commons"
 ],
 [
 "Q668294",
@@ -3855,7 +3663,7 @@
 "Q711",
 "Mongolia",
 "Flag of Mongolia.svg",
-"nom de fichier sans période"
+"dates Wikidata (2011–None) absentes de la description Commons"
 ],
 [
 "Q712",
@@ -3879,25 +3687,25 @@
 "Q717",
 "Republic of Venezuela",
 "Bandera de Angostura (20 de noviembre de 1817).svg",
-"nom de fichier sans période"
+"dates Wikidata (1903–1905) absentes de la description Commons"
 ],
 [
 "Q717",
 "Republic of Venezuela",
 "Bandera de la Guerra a Muerte.svg",
-"nom de fichier sans période"
+"dates Wikidata (1899–1903) absentes de la description Commons"
 ],
 [
 "Q717",
 "Republic of Venezuela",
 "Flag of Venezuela (1811).svg",
-"nom de fichier sans période"
+"dates Wikidata (1817–1899) absentes de la description Commons"
 ],
 [
 "Q717",
 "Republic of Venezuela",
 "Flag of Venezuela (1817 and 1859).svg",
-"nom de fichier sans période"
+"dates Wikidata (1920–1923) absentes de la description Commons"
 ],
 [
 "Q717",
@@ -3934,12 +3742,6 @@
 "Republic of Venezuela",
 "Flag of Venezuela (1930–2006).svg",
 "fin en désaccord (Wikidata 1954, nom du fichier 2006)"
-],
-[
-"Q717",
-"Republic of Venezuela",
-"Flag of Venezuela.svg",
-"nom de fichier sans période"
 ],
 [
 "Q717112",
@@ -4011,13 +3813,13 @@
 "Q733",
 "Paraguay",
 "Flag of Paraguay (reverse).svg",
-"nom de fichier sans période"
+"dates Wikidata (2013–None) absentes de la description Commons"
 ],
 [
 "Q733",
 "Paraguay",
 "Flag of Paraguay.svg",
-"nom de fichier sans période"
+"dates Wikidata (2013–None) absentes de la description Commons"
 ],
 [
 "Q734",
@@ -4035,13 +3837,13 @@
 "Q736",
 "Republic of Ecuador",
 "Civil flag and ensign of Ecuador.svg",
-"nom de fichier sans période"
+"dates Wikidata (1860–1900) absentes de la description Commons"
 ],
 [
 "Q736",
 "Republic of Ecuador",
 "Flag of Ecuador.svg",
-"nom de fichier sans période"
+"dates Wikidata (2009–None) absentes de la description Commons"
 ],
 [
 "Q738264",
@@ -4076,12 +3878,6 @@
 [
 "Q750",
 "Bolivia",
-"Bandera de Bolivia (Estado).svg",
-"nom de fichier sans période"
-],
-[
-"Q750",
-"Bolivia",
 "Flag of Bolivia.svg",
 "Wikidata sans date et nom de fichier sans période"
 ],
@@ -4107,13 +3903,13 @@
 "Q756617",
 "Kingdom of Denmark",
 "Flag of Denmark (state).svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1788) absentes de la description Commons"
 ],
 [
 "Q756617",
 "Kingdom of Denmark",
 "Flag of Denmark.svg",
-"nom de fichier sans période"
+"dates Wikidata (1219–None) absentes de la description Commons"
 ],
 [
 "Q757",
@@ -4131,7 +3927,7 @@
 "Q760",
 "Saint Lucia",
 "Flag of Saint Lucia.svg",
-"nom de fichier sans période"
+"dates Wikidata (2002–None) absentes de la description Commons"
 ],
 [
 "Q766",
@@ -4149,7 +3945,7 @@
 "Q769",
 "Grenada",
 "Flag of Grenada.svg",
-"nom de fichier sans période"
+"dates Wikidata (1974–None) absentes de la description Commons"
 ],
 [
 "Q769782",
@@ -4197,7 +3993,7 @@
 "Q778",
 "Commonwealth of The Bahamas",
 "Flag of the Bahamas.svg",
-"nom de fichier sans période"
+"dates Wikidata (1973–None) absentes de la description Commons"
 ],
 [
 "Q778266",
@@ -4215,37 +4011,31 @@
 "Q781",
 "Antigua and Barbuda",
 "Flag of Antigua and Barbuda.svg",
-"nom de fichier sans période"
+"dates Wikidata (1967–None) absentes de la description Commons"
 ],
 [
 "Q783",
 "Honduras",
 "Flag of Honduras (1890s yellow star variant).svg",
-"nom de fichier sans période"
+"dates Wikidata (1898–1949) absentes de la description Commons"
 ],
 [
 "Q783",
 "Honduras",
 "Flag of Honduras (1949–2022, 2026–present).svg",
-"nom de fichier sans période"
-],
-[
-"Q783",
-"Honduras",
-"Flag of Honduras (1949–2022, 2026–present).svg",
-"nom de fichier sans période"
+"période 2026–… hors de l'existence de l'État sur la carte (1840–2024)"
 ],
 [
 "Q783",
 "Honduras",
 "Flag of the Federal Republic of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1825–1839) absentes de la description Commons"
 ],
 [
 "Q783",
 "Honduras",
 "Flag of the United Provinces of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1823–1824) absentes de la description Commons"
 ],
 [
 "Q784",
@@ -4257,7 +4047,7 @@
 "Q784",
 "Commonwealth of Dominica",
 "Flag of Dominica.svg",
-"nom de fichier sans période"
+"dates Wikidata (1990–None) absentes de la description Commons"
 ],
 [
 "Q786",
@@ -4281,13 +4071,13 @@
 "Q79",
 "Arab Republic of Egypt",
 "Flag of Egypt.svg",
-"nom de fichier sans période"
+"dates Wikidata (1983–None) absentes de la description Commons"
 ],
 [
 "Q79",
 "Arab Republic of Egypt",
 "Flag of Muhammad Ali.svg",
-"nom de fichier sans période"
+"dates Wikidata (1867–1881) absentes de la description Commons"
 ],
 [
 "Q79",
@@ -4299,13 +4089,13 @@
 "Q790",
 "Republic of Haiti",
 "Flag of Haiti.svg",
-"nom de fichier sans période"
+"dates Wikidata (1859–1964) absentes de la description Commons"
 ],
 [
 "Q790",
 "Republic of Haiti",
 "Flag of Haiti.svg",
-"nom de fichier sans période"
+"dates Wikidata (1986–None) absentes de la description Commons"
 ],
 [
 "Q792",
@@ -4322,50 +4112,38 @@
 [
 "Q792",
 "Republic of El Salvador",
-"Flag of El Salvador (April 1865).svg",
-"nom de fichier sans période"
-],
-[
-"Q792",
-"Republic of El Salvador",
-"Flag of El Salvador (June 1865).svg",
-"nom de fichier sans période"
+"Flag of El Salvador.svg",
+"dates Wikidata (1912–1921) absentes de la description Commons"
 ],
 [
 "Q792",
 "Republic of El Salvador",
 "Flag of El Salvador.svg",
-"nom de fichier sans période"
-],
-[
-"Q792",
-"Republic of El Salvador",
-"Flag of El Salvador.svg",
-"nom de fichier sans période"
+"dates Wikidata (1922–None) absentes de la description Commons"
 ],
 [
 "Q792",
 "Republic of El Salvador",
 "Flag of the Federal Republic of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1824–1841) absentes de la description Commons"
 ],
 [
 "Q792",
 "Republic of El Salvador",
 "Flag of the United Provinces of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1823–1824) absentes de la description Commons"
 ],
 [
 "Q794",
 "Islamic Republic of Iran",
 "First Flag of I.R.Iran.svg",
-"nom de fichier sans période"
+"dates Wikidata (1979–1980) absentes de la description Commons"
 ],
 [
 "Q794",
 "Islamic Republic of Iran",
 "Flag of Iran.svg",
-"nom de fichier sans période"
+"dates Wikidata (1980–None) absentes de la description Commons"
 ],
 [
 "Q796",
@@ -4377,7 +4155,7 @@
 "Q796",
 "Iraqi Republic",
 "Flag of Iraq.svg",
-"nom de fichier sans période"
+"dates Wikidata (2008–None) absentes de la description Commons"
 ],
 [
 "Q796583",
@@ -4401,25 +4179,25 @@
 "Q800",
 "Republic of Costa Rica",
 "Flag of Costa Rica (1824).svg",
-"nom de fichier sans période"
+"période 1824–1824 hors de l'existence de l'État sur la carte (1840–2024)"
 ],
 [
 "Q800",
 "Republic of Costa Rica",
 "Flag of Costa Rica (state).svg",
-"nom de fichier sans période"
+"dates Wikidata (1998–None) absentes de la description Commons"
 ],
 [
 "Q800",
 "Republic of Costa Rica",
 "Flag of Costa Rica.svg",
-"nom de fichier sans période"
+"dates Wikidata (1906–None) absentes de la description Commons"
 ],
 [
 "Q800",
 "Republic of Costa Rica",
 "Flag of the United Provinces of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1824–1824) absentes de la description Commons"
 ],
 [
 "Q801",
@@ -4437,7 +4215,7 @@
 "Q80702",
 "Spanish Empire",
 "Flag of Cross of Burgundy.svg",
-"nom de fichier sans période"
+"dates Wikidata (1506–1701) absentes de la description Commons"
 ],
 [
 "Q80702",
@@ -4454,26 +4232,14 @@
 [
 "Q80702",
 "Spanish Empire",
-"Flag of Spain (1785–1873, 1875–1931).svg",
-"nom de fichier sans période"
-],
-[
-"Q80702",
-"Spanish Empire",
-"Flag of Spain (1785–1873, 1875–1931).svg",
-"nom de fichier sans période"
-],
-[
-"Q80702",
-"Spanish Empire",
 "Pendón heráldico de los Reyes Catolicos de 1492-1504.svg",
-"nom de fichier sans période"
+"dates Wikidata (1492–1506) absentes de la description Commons"
 ],
 [
 "Q80702",
 "Spanish Empire",
 "Royal Banner of the Crown of Castille (15th Century Style).svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1500) absentes de la description Commons"
 ],
 [
 "Q810",
@@ -4485,37 +4251,37 @@
 "Q811",
 "Republic of Nicaragua",
 "Flag of Nicaragua (1858-1889 and 1893-1896).svg",
-"nom de fichier sans période"
+"dates Wikidata (1858–1889) absentes de la description Commons"
 ],
 [
 "Q811",
 "Republic of Nicaragua",
 "Flag of Nicaragua (1858-1889 and 1893-1896).svg",
-"nom de fichier sans période"
+"dates Wikidata (1893–1896) absentes de la description Commons"
 ],
 [
 "Q811",
 "Republic of Nicaragua",
 "Flag of Nicaragua.svg",
-"nom de fichier sans période"
+"dates Wikidata (1971–None) absentes de la description Commons"
 ],
 [
 "Q811",
 "Republic of Nicaragua",
 "Flag of the Federal Republic of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1824–1839) absentes de la description Commons"
 ],
 [
 "Q811",
 "Republic of Nicaragua",
 "Flag of the United Provinces of Central America.svg",
-"nom de fichier sans période"
+"dates Wikidata (1823–1824) absentes de la description Commons"
 ],
 [
 "Q813",
 "Kyrgyzstan",
 "Flag of Kyrgyzstan.svg",
-"nom de fichier sans période"
+"dates Wikidata (2023–None) absentes de la description Commons"
 ],
 [
 "Q815731",
@@ -4539,13 +4305,7 @@
 "Q817",
 "Kuwait",
 "Flag of Kuwait.svg",
-"nom de fichier sans période"
-],
-[
-"Q817",
-"Kuwait",
-"Maritime Ensign of Kuwait 1956-1961.svg",
-"nom de fichier sans période"
+"dates Wikidata (1961–None) absentes de la description Commons"
 ],
 [
 "Q818666",
@@ -4564,30 +4324,6 @@
 "Confederate States of America",
 "Flag of the Confederate States (1863–1865).svg",
 "licence non retenue : «  »"
-],
-[
-"Q81931",
-"Confederate States of America",
-"Flag of the Confederate States (1865).svg",
-"nom de fichier sans période"
-],
-[
-"Q81931",
-"Confederate States of America",
-"Flag of the Confederate States (July – November 1861).svg",
-"nom de fichier sans période"
-],
-[
-"Q81931",
-"Confederate States of America",
-"Flag of the Confederate States (March – May 1861).svg",
-"nom de fichier sans période"
-],
-[
-"Q81931",
-"Confederate States of America",
-"Flag of the Confederate States (May – July 1861).svg",
-"nom de fichier sans période"
 ],
 [
 "Q824489",
@@ -4611,25 +4347,25 @@
 "Q832554",
 "Argentine Confederation",
 "Flag of Argentina (1840).svg",
-"nom de fichier sans période"
+"dates Wikidata (1836–1852) absentes de la description Commons"
 ],
 [
 "Q832554",
 "Argentine Confederation",
 "Flag of Liga Federal.svg",
-"nom de fichier sans période"
+"dates Wikidata (1829–1836) absentes de la description Commons"
 ],
 [
 "Q832554",
 "Argentine Confederation",
 "Flag of the Argentine Confederation.svg",
-"nom de fichier sans période"
+"dates Wikidata (1852–1862) absentes de la description Commons"
 ],
 [
 "Q833",
 "Malaysia",
 "Flag of Malaysia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1963–None) absentes de la description Commons"
 ],
 [
 "Q836",
@@ -4701,25 +4437,25 @@
 "Q851",
 "Kingdom of Saudi Arabia",
 "Flag of Nejd (1921).svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1932) absentes de la description Commons"
 ],
 [
 "Q851",
 "Kingdom of Saudi Arabia",
 "Flag of Saudi Arabia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1973–None) absentes de la description Commons"
 ],
 [
 "Q851",
 "Kingdom of Saudi Arabia",
 "Flag of the Third Saudi State-01.svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1818) absentes de la description Commons"
 ],
 [
 "Q851",
 "Kingdom of Saudi Arabia",
 "Flag of the Third Saudi State-01.svg",
-"nom de fichier sans période"
+"dates Wikidata (None–1921) absentes de la description Commons"
 ],
 [
 "Q854",
@@ -4731,19 +4467,13 @@
 "Q858",
 "Ba'athist Syria",
 "Flag of Kingdom of Syria (1920-03-08 to 1920-07-24).svg",
-"nom de fichier sans période"
+"période 1920–1920 hors de l'existence de l'État sur la carte (1961–1966)"
 ],
 [
 "Q858",
 "Ba'athist Syria",
 "Flag of Syria (1930–1958, 1961–1963).svg",
-"nom de fichier sans période"
-],
-[
-"Q858",
-"Ba'athist Syria",
-"Flag of Syria (1930–1958, 1961–1963).svg",
-"nom de fichier sans période"
+"dates Wikidata (2011–1963) absentes de la description Commons"
 ],
 [
 "Q858",
@@ -4761,13 +4491,13 @@
 "Q858",
 "Ba'athist Syria",
 "Flag of Syria French mandate.svg",
-"nom de fichier sans période"
+"dates Wikidata (1920–1932) absentes de la description Commons"
 ],
 [
 "Q858",
 "Ba'athist Syria",
 "Flag of the French Mandate of Syria (1920).svg",
-"nom de fichier sans période"
+"période 1920–1920 hors de l'existence de l'État sur la carte (1961–1966)"
 ],
 [
 "Q858",
@@ -4821,7 +4551,7 @@
 "Q874",
 "Turkmenistan",
 "Flag of Turkmenistan.svg",
-"nom de fichier sans période"
+"dates Wikidata (2001–None) absentes de la description Commons"
 ],
 [
 "Q874",
@@ -4887,7 +4617,7 @@
 "Q889",
 "Afghanistan",
 "Flag of Afghanistan (1928).svg",
-"nom de fichier sans période"
+"période 1928–1928 hors de l'existence de l'État sur la carte (1978–2024)"
 ],
 [
 "Q889",
@@ -4899,7 +4629,7 @@
 "Q889",
 "Afghanistan",
 "Flag of Afghanistan (1929).svg",
-"nom de fichier sans période"
+"période 1929–1929 hors de l'existence de l'État sur la carte (1978–2024)"
 ],
 [
 "Q889",
@@ -4922,18 +4652,6 @@
 [
 "Q889",
 "Afghanistan",
-"Flag of Afghanistan (1978).svg",
-"nom de fichier sans période"
-],
-[
-"Q889",
-"Afghanistan",
-"Flag of Afghanistan (1992).svg",
-"nom de fichier sans période"
-],
-[
-"Q889",
-"Afghanistan",
 "Flag of Afghanistan (1992–2001).svg",
 "fin en désaccord (Wikidata 1996, nom du fichier 2001)"
 ],
@@ -4947,49 +4665,25 @@
 "Q889",
 "Afghanistan",
 "Flag of Afghanistan (2002–2004, variant with golden arms).svg",
-"nom de fichier sans période"
-],
-[
-"Q889",
-"Afghanistan",
-"Flag of Afghanistan (2004–2021, variant).svg",
-"nom de fichier sans période"
+"dates Wikidata (2002–2004) absentes de la description Commons"
 ],
 [
 "Q889",
 "Afghanistan",
 "Flag of Herat until 1842.svg",
-"nom de fichier sans période"
-],
-[
-"Q889",
-"Afghanistan",
-"Flag of Taliban (original).svg",
-"nom de fichier sans période"
+"dates Wikidata (1747–1862) absentes de la description Commons"
 ],
 [
 "Q889",
 "Afghanistan",
 "Flag of the Taliban.svg",
-"nom de fichier sans période"
-],
-[
-"Q889",
-"Afghanistan",
-"Flag of the Taliban.svg",
-"nom de fichier sans période"
+"dates Wikidata (1997–2001) absentes de la description Commons"
 ],
 [
 "Q890120",
 "Zimbabwe Rhodesia",
 "Flag of Rhodesia (1968–1979).svg",
 "début en désaccord (Wikidata 1979, nom du fichier 1968)"
-],
-[
-"Q890120",
-"Zimbabwe Rhodesia",
-"Flag of Zimbabwe Rhodesia (1979).svg",
-"nom de fichier sans période"
 ],
 [
 "Q891",
@@ -5007,13 +4701,13 @@
 "Q902",
 "People's Republic of Bangladesh",
 "Flag of Bangladesh (1971).svg",
-"nom de fichier sans période"
+"dates Wikidata (1971–1972) absentes de la description Commons"
 ],
 [
 "Q902",
 "People's Republic of Bangladesh",
 "Flag of Bangladesh.svg",
-"nom de fichier sans période"
+"dates Wikidata (1972–None) absentes de la description Commons"
 ],
 [
 "Q912382",
@@ -5061,19 +4755,19 @@
 "Q928",
 "Republic of the Philippines",
 "Flag of the Philippines (navy blue).svg",
-"nom de fichier sans période"
+"dates Wikidata (1936–1985) absentes de la description Commons"
 ],
 [
 "Q928",
 "Republic of the Philippines",
 "Flag of the Philippines (navy blue).svg",
-"nom de fichier sans période"
+"dates Wikidata (1986–1998) absentes de la description Commons"
 ],
 [
 "Q928",
 "Republic of the Philippines",
 "Flag of the Philippines.svg",
-"nom de fichier sans période"
+"dates Wikidata (1998–None) absentes de la description Commons"
 ],
 [
 "Q929",
@@ -5097,13 +4791,13 @@
 "Q945",
 "Togo",
 "Flag of Togo (3-2).svg",
-"nom de fichier sans période"
+"dates Wikidata (1960–None) absentes de la description Commons"
 ],
 [
 "Q948",
 "Republic of Tunisia",
 "Flag of Tunisia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1999–None) absentes de la description Commons"
 ],
 [
 "Q950240",
@@ -5115,7 +4809,7 @@
 "Q953",
 "Zambia",
 "Flag of Zambia.svg",
-"nom de fichier sans période"
+"dates Wikidata (1996–None) absentes de la description Commons"
 ],
 [
 "Q954",
@@ -5127,7 +4821,7 @@
 "Q954",
 "Republic of Zimbabwe",
 "Flag of Zimbabwe.svg",
-"nom de fichier sans période"
+"dates Wikidata (1979–None) absentes de la description Commons"
 ],
 [
 "Q956357",
@@ -5190,12 +4884,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q974",
-"Democratic Republic of the Congo",
-"Flag of the Democratic Republic of the Congo.svg",
-"nom de fichier sans période"
-],
-[
 "Q977",
 "Republic of Djibouti",
 "Flag of Djibouti.svg",
@@ -5205,13 +4893,13 @@
 "Q983",
 "Equatorial Guinea",
 "Flag of Equatorial Guinea (without coat of arms).svg",
-"nom de fichier sans période"
+"dates Wikidata (1968–1973) absentes de la description Commons"
 ],
 [
 "Q983",
 "Equatorial Guinea",
 "Flag of Equatorial Guinea.svg",
-"nom de fichier sans période"
+"dates Wikidata (1979–None) absentes de la description Commons"
 ],
 [
 "Q986",

@@ -223,3 +223,4 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Accès **immédiat** après inscription (rôle lecteur). Mail de confirmation par **code** (pas de blocage), **obligatoire pour demander à devenir contributeur** ; le code peut être renvoyé.
 - Nom d'utilisateur **choisi à l'inscription, unique (sans casse), non modifiable** (seul un admin peut le corriger). Connexion par **nom ou mail**. Mot de passe obligatoire, 8 caractères minimum.
 - Mails envoyés par un **SMTP personnalisé** (Resend recommandé) : il faut un nom de domaine à acheter. Détail : `docs/specs/comptes.md`.
+- **Drapeaux, dates Wikidata seules (2026-12-28)** : retenues seulement si la description du fichier Commons cite les mêmes années (cache `scripts/historique/commons_descriptions_annees.json`). Pas de contournement des limites de débit de Wikimedia.
