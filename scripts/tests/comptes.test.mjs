@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import * as v from "../../node_modules/.cache/comptes/comptes/validation.js";
+assert.equal(v.erreurNom("ab") !== null, true);
+assert.equal(v.erreurNom("a".repeat(21)) !== null, true);
+assert.equal(v.erreurNom("zoé") !== null, true);
+assert.equal(v.erreurNom("a b") !== null, true);
+assert.equal(v.erreurNom("Alice_01.x-y"), null);
+assert.equal(v.erreurEmail("a@b.fr"), null);
+assert.notEqual(v.erreurEmail("a@b"), null);
+assert.notEqual(v.erreurEmail("a b@c.fr"), null);
+assert.notEqual(v.erreurMotDePasse("1234567"), null);
+assert.equal(v.erreurMotDePasse("12345678"), null);
+assert.notEqual(v.erreurMotDePasse("é".repeat(40)), null); // 80 octets > 72
+assert.equal(v.forceMotDePasse(""), 0);
+assert.equal(v.forceMotDePasse("abc"), 1);
+assert.ok(v.forceMotDePasse("Abcdef12!xyzAA") >= 3);
+assert.equal(v.estAdresseMail("a@b.fr"), true);
+assert.equal(v.estAdresseMail("alice_01"), false);
+assert.equal(v.codeValide("123456"), true);
+assert.equal(v.codeValide("12 456"), false);
+assert.equal(v.secondesAvantRenvoi(null, 1000), 0);
+assert.equal(v.secondesAvantRenvoi(0, 10000), 50);
+assert.equal(v.secondesAvantRenvoi(0, 61000), 0);
+assert.ok(v.messageConnexion("identifiants").includes("incorrect"));
+console.log("comptes : tous les tests passent");

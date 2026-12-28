@@ -124,3 +124,11 @@ begin
 end $$;
 revoke all on function public.traiter_demande_contributeur(uuid, boolean, text) from public, anon;
 grant execute on function public.traiter_demande_contributeur(uuid, boolean, text) to authenticated;
+
+-- 7) Retrouver le mail d'un nom d'utilisateur : réservé à la fonction serveur « connexion » (jamais au navigateur)
+create or replace function public.email_de_identifiant(p_nom text) returns text
+language sql stable security definer set search_path to 'public' as $$
+  select u.email::text from public.profiles p join auth.users u on u.id = p.id where lower(p.username) = lower(p_nom) limit 1;
+$$;
+revoke all on function public.email_de_identifiant(text) from public, anon, authenticated;
+grant execute on function public.email_de_identifiant(text) to service_role;

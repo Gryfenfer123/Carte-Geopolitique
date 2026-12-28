@@ -1,4 +1,4 @@
-import { adresseRetourMail, avecDelai, erreurLienMail, interpreterInscription, messageAuthFrancais } from "./inscription";
+import { initComptes } from "./comptes/ecrans";
 import "./style.css";
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
@@ -47,7 +47,7 @@ import { initFriseAutoPlace } from "./friseAutoPlace";
 import { brancherPont } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
 import { habillerTimbre } from "./design/timbreLateral";
-import { peutEditer, normaliserRole, ROLE_LIBELLE } from "./design/access";
+import { peutEditer } from "./design/access";
 import { majParametres } from "./design/parametres";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
@@ -154,123 +154,33 @@ document.querySelectorAll<HTMLElement>("#legend .chip-toggle").forEach((chip) =>
 // Auth
 // ---------------------------------------------------------------------------
 
-type Profile = { id: string; username: string | null; role: string };
+type Profile = { id: string; username: string | null; role: string; email_verified_at?: string | null };
 
 let currentSession: Session | null = null;
 let currentProfile: Profile | null = null;
-let authMode: "signin" | "signup" = "signin";
 
 const authTrigger = document.getElementById("auth-trigger")! as HTMLButtonElement;
 const authPanel = document.getElementById("auth-panel")! as HTMLDivElement;
 const authPanelBody = document.getElementById("auth-panel-body")! as HTMLDivElement;
 const authClose = document.getElementById("auth-close")! as HTMLButtonElement;
 
-const frenchAuthError = messageAuthFrancais; // voir src/inscription.ts
-
-function renderAuthPanel() {
-  if (currentSession) {
-    const label = currentProfile?.username || currentSession.user.email || "Compte";
-    authPanelBody.innerHTML = `
-      <h3>Connecté</h3>
-      <p class="auth-user">${label}${
-      currentProfile ? ` <span class="role-tag">${ROLE_LIBELLE[normaliserRole(currentProfile.role)]}</span>` : ""
-    }</p>
-      <button id="auth-signout" class="auth-submit" type="button">Se déconnecter</button>
-    `;
-    document.getElementById("auth-signout")!.addEventListener("click", async () => {
-      await supabase.auth.signOut();
-    });
-    return;
-  }
-
-  const isSignup = authMode === "signup";
-  authPanelBody.innerHTML = `
-    <h3>${isSignup ? "Créer un compte" : "Se connecter"}</h3>
-    <form id="auth-form" class="auth-form">
-      <label>
-        E-mail
-        <input type="email" name="email" required autocomplete="email" />
-      </label>
-      <label>
-        Mot de passe
-        <input type="password" name="password" required autocomplete="${
-          isSignup ? "new-password" : "current-password"
-        }" minlength="6" />
-      </label>
-      <div class="auth-error" id="auth-error" hidden></div>
-      <button type="submit" class="auth-submit">${
-        isSignup ? "Créer le compte" : "Se connecter"
-      }</button>
-    </form>
-    <button type="button" class="auth-switch" id="auth-switch">${
-      isSignup
-        ? "Déjà un compte ? Se connecter"
-        : "Pas de compte ? Créer un compte"
-    }</button>
-  `;
-
-  document.getElementById("auth-switch")!.addEventListener("click", () => {
-    authMode = isSignup ? "signin" : "signup";
-    renderAuthPanel();
-  });
-
-  const form = document.getElementById("auth-form") as HTMLFormElement;
-  const errorBox = document.getElementById("auth-error")! as HTMLDivElement;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    errorBox.hidden = true;
-    const data = new FormData(form);
-    const email = String(data.get("email") || "").trim();
-    const password = String(data.get("password") || "");
-    const submitBtn = form.querySelector("button[type=submit]") as HTMLButtonElement;
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Patientez…";
-
-    const libelle = isSignup ? "Créer le compte" : "Se connecter";
-    try {
-      if (isSignup) {
-        const rep = await avecDelai(
-          supabase.auth.signUp({ email, password, options: { emailRedirectTo: adresseRetourMail(window.location) } }),
-          20000,
-        );
-        const res = interpreterInscription(rep, email);
-        if (res.type === "mail_envoye") {
-          authPanelBody.innerHTML = `<h3>Vérifiez votre boîte mail</h3>
-            <p>Le compte est créé. Un mail de confirmation a été envoyé à <strong></strong>.</p>
-            <p>Cliquez sur le lien du mail pour activer le compte, puis revenez ici pour vous connecter.
-            Pensez à regarder les courriers indésirables.</p>`;
-          authPanelBody.querySelector("strong")!.textContent = res.email;
-          return;
-        }
-        if (res.type === "deja_inscrit") {
-          errorBox.textContent = "Un compte existe déjà avec cette adresse e-mail. Connectez-vous (ou confirmez-la via le mail déjà reçu).";
-          errorBox.hidden = false;
-        } else if (res.type === "erreur") {
-          errorBox.textContent = res.message;
-          errorBox.hidden = false;
-        } else {
-          return; // connecté : onAuthStateChange met l'écran à jour
-        }
-      } else {
-        const { error } = await avecDelai(supabase.auth.signInWithPassword({ email, password }), 20000);
-        if (!error) return;
-        errorBox.textContent = frenchAuthError(error.message);
-        errorBox.hidden = false;
-      }
-    } catch (err) {
-      errorBox.textContent = frenchAuthError(err instanceof Error ? err.message : "");
-      errorBox.hidden = false;
-    }
-    submitBtn.disabled = false;
-    submitBtn.textContent = libelle;
-  });
-}
+// Écrans de compte (connexion, inscription, mot de passe oublié, mon compte) : voir src/comptes/ecrans.ts
+const comptes = initComptes({
+  supabase,
+  conteneur: authPanelBody,
+  etat: () => ({ session: currentSession, profil: currentProfile }),
+  recharger: async () => {
+    if (currentSession) await loadProfile(currentSession.user.id);
+    updateAuthTrigger();
+    comptes.afficher();
+  },
+});
+function renderAuthPanel() { comptes.afficher(); }
 
 async function loadProfile(userId: string) {
   const { data, error } = await supabase
     .from("profiles")
-    .select("id, username, role")
+    .select("*") // « * » : tolère l'ajout de colonnes (ex. email_verified_at) sans casser la connexion
     .eq("id", userId)
     .maybeSingle();
   if (error) {
@@ -305,8 +215,10 @@ authClose.addEventListener("click", () => {
   authPanel.hidden = true;
 });
 
-supabase.auth.onAuthStateChange(async (_event, session) => {
+supabase.auth.onAuthStateChange(async (event, session) => {
   currentSession = session;
+  if (event === "PASSWORD_RECOVERY") { authPanel.hidden = false; comptes.nouveauMotDePasse(); }
+  if (event === "SIGNED_OUT") comptes.deconnecte();
   if (session) {
     await loadProfile(session.user.id);
   } else {
@@ -319,13 +231,9 @@ supabase.auth.onAuthStateChange(async (_event, session) => {
   if (selectedCountry) showCountry(selectedCountry);
 });
 
-// Lien de confirmation expiré / déjà utilisé : on ouvre le panneau avec une explication claire.
-const erreurDuLien = erreurLienMail(window.location.hash);
-if (erreurDuLien) {
-  authMode = "signin";
+// Lien d'un mail expiré / déjà utilisé : le panneau s'ouvre avec une explication claire.
+if (comptes.lienEnErreur(window.location.hash)) {
   openAuthPanel();
-  const boite = document.getElementById("auth-error");
-  if (boite) { boite.textContent = erreurDuLien; boite.hidden = false; }
   history.replaceState(null, "", window.location.pathname + window.location.search);
 }
 

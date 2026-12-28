@@ -1,0 +1,21 @@
+/* Écrans de compte (connexion, inscription, mot de passe oublié, mon compte). Réutilise .auth-form / .auth-submit / .auth-error. */
+.cpt-champ-mdp { position: relative; display: block; }
+.cpt-champ-mdp input { width: 100%; padding-right: 74px; }
+.cpt-oeil { position: absolute; right: 6px; bottom: 5px; background: none; border: 0; color: var(--d-muted, #8a93a6); font: inherit; font-size: 12px; cursor: pointer; padding: 4px 6px; }
+.cpt-aide { font-size: 12px; color: var(--d-muted, #8a93a6); margin: 2px 0 0; line-height: 1.35; }
+.cpt-aide.is-ok { color: #4caf7a; }
+.cpt-aide.is-ko { color: #e0735f; }
+.cpt-force { height: 4px; border-radius: 2px; background: rgba(128,128,128,.25); overflow: hidden; margin-top: 4px; }
+.cpt-force > i { display: block; height: 100%; width: 0; background: #e0735f; transition: width .15s; }
+.cpt-force[data-n="2"] > i { background: #d9a441; }
+.cpt-force[data-n="3"] > i, .cpt-force[data-n="4"] > i { background: #4caf7a; }
+.cpt-lien { background: none; border: 0; color: var(--d-accent, #c9a24b); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 0 0; text-align: left; text-decoration: underline; }
+.cpt-lien[disabled] { opacity: .55; cursor: default; text-decoration: none; }
+.cpt-info { font-size: 13px; line-height: 1.45; margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: rgba(128,128,128,.14); }
+.cpt-info.is-ok { background: rgba(76,175,122,.16); }
+.cpt-info.is-attention { background: rgba(217,164,65,.18); }
+.cpt-bloc { border-top: 1px solid rgba(128,128,128,.3); margin-top: 12px; padding-top: 10px; }
+.cpt-bloc h4 { margin: 0 0 6px; font-size: 13px; }
+.cpt-ligne { font-size: 13px; margin: 2px 0; word-break: break-word; }
+.cpt-code { letter-spacing: .25em; text-align: center; font-size: 18px; }
+.auth-form textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; }

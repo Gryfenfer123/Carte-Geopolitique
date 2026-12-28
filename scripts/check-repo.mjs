@@ -72,6 +72,10 @@ if (existsSync(path.join(racine, "index.html"))) {
 // On ignore la documentation et ce script, qui citent ces mots pour les interdire.
 const exemptesSecrets = (f) => f.startsWith("docs/") || f === "CLAUDE.md" || f === "README.md" || f === ".env.example" || f === "scripts/check-repo.mjs";
 const motifSecret = /service_role|sb_secret_/;
+// Dans supabase/**/*.sql et *.ts, « service_role » est le NOM D'UN RÔLE de la base (ex. « grant … to service_role »), pas une clé :
+// on y cherche seulement les vraies clés (« sb_secret_ » ou un jeton JWT « eyJ….eyJ… »). Ailleurs, la règle reste stricte.
+const motifCle = /sb_secret_|eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}/;
+const nomDeRoleAutorise = (f) => /^supabase\/.*\.(sql|ts)$/.test(f) || f.startsWith("scripts/acces/");
 for (const f of fichiers) {
   if (exemptesSecrets(f)) continue;
   if (/\.(png|jpg|jpeg|gif|webp|ico|woff2?|pdf|zip)$/i.test(f)) continue;
@@ -81,7 +85,7 @@ for (const f of fichiers) {
   } catch {
     continue;
   }
-  if (motifSecret.test(contenu)) {
+  if (nomDeRoleAutorise(f) ? motifCle.test(contenu) : (motifSecret.test(contenu) || motifCle.test(contenu))) {
     erreurs.push(
       `Secret possible dans « ${f} » (« service_role » ou « sb_secret_ »). Retirer immédiatement, ` +
         `et changer la clé dans Supabase si elle a été publiée.`,

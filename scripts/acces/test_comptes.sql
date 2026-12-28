@@ -56,6 +56,11 @@ begin
   select role into v from public.profiles where id=a;
   out := array_append(out, '15 après acceptation, rôle = '||v||' (attendu contributor)');
   select count(*) into n from public.role_changes where user_id=a; out := array_append(out, '16 changement noté dans role_changes : '||n);
+  begin perform public.email_de_identifiant('Alice_01'); out := array_append(out, '17 EMAIL_DE_IDENTIFIANT APPELABLE PAR UN COMPTE (anormal)');
+  exception when others then out := array_append(out, '17 email_de_identifiant refusée aux comptes : OK'); end;
+  reset role;
+  set local role service_role;
+  out := array_append(out, '18 service_role retrouve le mail : '||coalesce(public.email_de_identifiant('alice_01'), 'NON'));
   reset role;
 
   raise exception E'TESTS acces_v3 (annulés)\n%', array_to_string(out, E'\n');

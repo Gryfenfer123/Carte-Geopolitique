@@ -33,6 +33,11 @@ export function messageAuthFrancais(message: string): string {
   if (m.includes("rate limit") || m.includes("too many") || m.includes("security purposes")) return "Trop de tentatives ou trop de mails envoyés. Attendez quelques minutes puis réessayez.";
   if (m.includes("signups not allowed") || m.includes("signup is disabled")) return "Les créations de compte sont fermées pour le moment.";
   if (m.includes("error sending") || m.includes("sending confirmation")) return "Le mail de confirmation n'a pas pu être envoyé. Réessayez plus tard ou prévenez l'administrateur.";
+  if (m.includes("database error saving new user") || m.includes("username_pris") || m.includes("username_invalide")) return "Ce nom d'utilisateur est déjà pris ou n'est pas valide. Choisissez-en un autre.";
+  if (m.includes("token has expired") || m.includes("otp_expired") || m.includes("invalid token")) return "Code incorrect ou expiré. Redemandez un code.";
+  if (m.includes("should be different") || m.includes("same as the old")) return "Le nouveau mot de passe doit être différent de l'ancien.";
+  if (m.includes("mail_non_confirme")) return "Confirmez d'abord votre adresse e-mail.";
+  if (m.includes("preuve_absente")) return "Le code n'a pas pu être vérifié. Redemandez un code.";
   if (m.includes("failed to fetch") || m.includes("network") || m.includes("délai")) return "Le serveur ne répond pas (connexion ou délai dépassé). Réessayez.";
   return "Une erreur est survenue. Veuillez réessayer.";
 }

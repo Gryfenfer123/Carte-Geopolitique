@@ -6,6 +6,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, verifierChangement, type Compte, type Role } from "./access";
+import { sectionDemandes } from "../comptes/demandesAdmin";
 import "./parametres.css";
 
 type Profil = { id: string; username: string | null; role: string } | null;
@@ -189,7 +190,8 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
     sJournal.appendChild(ul);
   }
 
-  corps.replaceChildren(sComptes, sMatrice, sJournal);
+  const sDemandes = await sectionDemandes(supabase, nom, () => void dessiner(supabase, moi));
+  corps.replaceChildren(sDemandes, sComptes, sMatrice, sJournal);
 }
 
 const ROLE_LABEL = (r: Role) => ROLE_LIBELLE[r];
