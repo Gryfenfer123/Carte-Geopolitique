@@ -1,0 +1,10 @@
+/* La colonne laisse passer les clics vers la carte ; seuls les encadrés qu'elle contient les prennent. */
+#infos-carte {
+  position: fixed; left: 142px; top: 80px; z-index: 600; width: 260px; max-height: calc(100vh - 170px);
+  display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+#infos-carte > * { pointer-events: auto; min-height: 0; overflow: auto; }
+#infos-carte > #couches-actives { flex: 0 1 auto; }
+@media (max-width: 700px) {
+  #infos-carte { left: 8px; top: auto; bottom: 150px; width: min(260px, calc(100vw - 16px)); max-height: 45vh; }
+}

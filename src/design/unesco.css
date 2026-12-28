@@ -10,7 +10,7 @@
 }
 .unesco-bien { cursor: pointer; }
 .unesco-legende {
-  position: absolute; z-index: 900; right: 16px; bottom: 76px; max-width: 292px; padding: 12px 14px 12px; box-sizing: border-box;
+  flex: 0 1 auto; padding: 12px 14px 12px; box-sizing: border-box;
   background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-1);
   font: 13px/1.4 var(--font-ui);
 }
@@ -25,7 +25,6 @@
 .ul-note { margin: 8px 0 0; font-size: 12px; color: var(--d-ink-2); }
 .ul-fermer { margin-top: 8px; padding: 4px 10px; font: 600 12.5px/1.2 var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); cursor: pointer; }
 .ul-fermer:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
-@media (max-width: 700px) { .unesco-legende { left: 12px; right: 12px; max-width: none; bottom: 76px; } }
 
 /* Fiche d'un bien ou d'un élément : les textes officiels gardent leurs paragraphes. */
 #fiche-element-view .fe-bref dd { white-space: pre-line; }

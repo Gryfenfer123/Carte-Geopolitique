@@ -1733,7 +1733,7 @@ brancherFichesUnesco({
   volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),
 });
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
-brancherLegendeUnesco(document.querySelector(".map-wrap")!);
+brancherLegendeUnesco();
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
 brancherOutreMer(map, {
   survol: showEntityTip,

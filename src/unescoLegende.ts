@@ -1,4 +1,5 @@
 // Légende des calques UNESCO : encadré sur la carte, visible seulement quand un calque est affiché.
+import { colonneInfos } from "./colonneInfos";
 import { chargerBiens, chargerElements } from "./unescoDonnees";
 import { changerUnesco, surChangementUnesco } from "./unescoEtat";
 import type { EtatUnesco } from "./unescoEtat";
@@ -20,11 +21,11 @@ function ligne(couleur: string, texte: string, nombre?: number): HTMLElement {
   return l;
 }
 
-export function brancherLegendeUnesco(hote: Element): void {
+export function brancherLegendeUnesco(): void {
   const boite = noeud("aside", "unesco-legende");
   boite.hidden = true;
   boite.setAttribute("aria-label", "Légende UNESCO");
-  hote.append(boite);
+  colonneInfos().append(boite);
   const comptes: { biens?: Record<CatBien, number>; listes?: Record<ListePCI, number> } = {};
 
   const dessiner = (e: EtatUnesco): void => {

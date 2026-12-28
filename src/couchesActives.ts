@@ -1,6 +1,7 @@
 // Liste « Affiché sur la carte » : la guerre ou bataille montrée depuis sa fiche, l'indicateur, les flux de réfugiés et les organisations activés, chacun avec
 // son × pour le retirer, et « Tout effacer » dès qu'il y en a plusieurs. Les couches de la « Légende »
 // (capitales, ports, câbles…) sont indépendantes : ce module n'y touche pas, ni au zoom, ni aux données.
+import { colonneInfos } from "./colonneInfos";
 import "./couchesActives.css";
 
 export function initCouchesActives(deps: {
@@ -20,7 +21,7 @@ export function initCouchesActives(deps: {
   boite.innerHTML = `
     <div class="couches-tete"><span>Affiché sur la carte</span><button type="button" class="couches-tout">Tout effacer</button></div>
     <div class="couches-donnees"></div>`;
-  document.body.appendChild(boite);
+  colonneInfos().prepend(boite); // toujours au-dessus des autres encadrés
   const tout = boite.querySelector<HTMLButtonElement>(".couches-tout")!;
   const donnees = boite.querySelector<HTMLElement>(".couches-donnees")!;
   // La légende des organisations (src/groups.ts, qui porte leurs ×) prend place dans la même boîte.
