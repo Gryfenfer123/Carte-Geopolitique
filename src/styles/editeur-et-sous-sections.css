@@ -1,37 +1,4 @@
-/* --- Éditeur de texte riche ------------------------------------------------ */
-.dossier-rt-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 2px; }
-.rt-group { display: flex; gap: 2px; }
-.rt-sep { width: 1px; align-self: stretch; background: var(--surface-border); margin: 0 2px; }
-.dossier-rt-toolbar button {
-  appearance: none; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface);
-  color: var(--text); font-family: inherit; font-size: 12px; min-width: 26px; height: 26px; padding: 0 6px; cursor: pointer;
-}
-.dossier-rt-toolbar button:hover { background: var(--surface-border); }
-.rt-color-wrap { position: relative; display: inline-flex; }
-.rt-color-btn { border-bottom: 3px solid var(--accent) !important; }
-.rt-color-input-hidden { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 26px; height: 26px; }
-.rt-fontsize-select {
-  font-family: inherit; font-size: 11.5px; color: var(--text); background-color: var(--surface);
-  border: 1px solid var(--surface-border); border-radius: 6px; height: 26px;
-}
-.dossier-rt-findbar { display: none; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
-.dossier-rt-findbar.open { display: flex; }
-.dossier-rt-findbar input {
-  font: 12.5px var(--font-ui); color: var(--text); background: var(--surface);
-  border: 1px solid var(--surface-border); border-radius: 6px; padding: 5px 8px;
-}
-
-/* L'éditeur reste volontairement à fond blanc (comme une feuille de papier),
-   quel que soit le thème du reste du site — demande explicite de Martin
-   ("fond blanc pendant l'écriture"), identique à .dossier-rt-editor dans
-   l'artifact source (background:#fff;color-scheme:light). */
-.dossier-rt-editor {
-  min-height: 180px; max-height: 55vh; overflow-y: auto; border: 1px solid var(--surface-border);
-  border-radius: 8px; padding: 12px 14px; background: #fff; color: #1a1a1a; color-scheme: light;
-  font-size: 14px; line-height: 1.55;
-}
-.dossier-rt-editor:empty:before { content: attr(data-placeholder); color: #8a8577; }
-.dossier-rt-editor:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* L'écran de rédaction est stylé par src/editeur/editeur.css ; ici, la mise en forme commune au texte saisi et affiché. */
 .dossier-rt-editor h2, .dossier-entry.text .entry-body h2, #dossier-read-body h2 { font-family: var(--font-display); font-size: 19px; margin: 10px 0 6px; }
 .dossier-rt-editor h3, .dossier-entry.text .entry-body h3, #dossier-read-body h3 { font-family: var(--font-display); font-size: 16px; margin: 8px 0 5px; }
 .dossier-rt-editor p, .dossier-entry.text .entry-body p, #dossier-read-body p { margin: 0 0 8px; }
@@ -162,3 +129,6 @@ li.rt-check[data-checked="true"]:after {
 .dossier-section-row.drop-zone-after { box-shadow: inset 0 -3px 0 0 var(--accent); }
 .dossier-section-row.drop-zone-inside { outline: 2px dashed var(--accent); outline-offset: -2px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .dossier-drop-hint { grid-column: 1 / -1; }
+
+/* Liens vers une adresse web dans un texte affiché (2026-12-28). */
+.entry-body a[href], #dossier-read-body a[href] { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

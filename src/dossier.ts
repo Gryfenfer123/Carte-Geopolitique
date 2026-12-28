@@ -34,6 +34,8 @@ import {
   extractYouTubeId,
   type DossierEntryLike,
 } from "./sanitize";
+import { initEditeurTexte, insererBloc, insererLienWeb, sortirDesParagraphes } from "./editeur/editeur";
+import { nettoyerCollage } from "./editeur/collage";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
 import { buildMatcher } from "./autoLinkMatcher";
@@ -939,7 +941,7 @@ export function initFicheDossierSystem(deps: {
   }
   // Champs de CONTENU : une modification de l'un d'eux archive la version
   // précédente dans l'historique — porté de updateDossierEntry().
-  async function updateEntry(id: string, data: Partial<Entry>) {
+  async function updateEntry(id: string, data: Partial<Entry>): Promise<boolean | void> {
     if (!currentOwner) return;
     const prev = currentEntries.find((e) => e.id === id);
     if (!prev || !canModify(prev)) return;
@@ -972,12 +974,14 @@ export function initFicheDossierSystem(deps: {
     if (data.status !== undefined) dbPatch.status = data.status;
     if (touchesContent) dbPatch.history = history;
     dbPatch.updated_at = new Date().toISOString();
+    let refuse = true;
     try {
-      await supabase.from("dossier_entries").update(dbPatch).eq("id", id);
+      refuse = !!(await supabase.from("dossier_entries").update(dbPatch).eq("id", id)).error;
     } catch {
-      /* ignore */
+      /* le bandeau d'erreur vient de dbGuard */
     }
     await loadEntries(currentOwner.type, currentOwner.id);
+    return !refuse;
   }
   async function deleteEntry(id: string) {
     if (!currentOwner) return;
@@ -2522,6 +2526,7 @@ export function initFicheDossierSystem(deps: {
   // Éditeur de texte riche — porté de initDossierRichTextToolbar()
   // -------------------------------------------------------------------------
   const editor = $("dossier-text-body");
+  const editeurUi = initEditeurTexte($("dossier-text-form"));
   const toolbar = $("dossier-rt-toolbar");
   function focusEditor() {
     editor.focus();
@@ -2530,24 +2535,6 @@ export function initFicheDossierSystem(deps: {
     const sel = window.getSelection();
     if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) return sel.getRangeAt(0).cloneRange();
     return null;
-  }
-  function restoreEditorRange(range: Range | null) {
-    focusEditor();
-    const sel = window.getSelection();
-    if (!sel) return;
-    sel.removeAllRanges();
-    if (range) {
-      try {
-        sel.addRange(range);
-        return;
-      } catch {
-        /* fallthrough */
-      }
-    }
-    const fallback = document.createRange();
-    fallback.selectNodeContents(editor);
-    fallback.collapse(false);
-    sel.addRange(fallback);
   }
   function currentTable(): HTMLElement | null {
     const sel = window.getSelection();
@@ -2575,9 +2562,8 @@ export function initFicheDossierSystem(deps: {
       for (let c = 0; c < cols; c++) html += "<td>&nbsp;</td>";
       html += "</tr>";
     }
-    html += "</tbody></table><p><br></p>";
-    restoreEditorRange(savedRange);
-    document.execCommand("insertHTML", false, html);
+    html += "</tbody></table>";
+    insererBloc(editor, savedRange, html);
     rtPushHistory();
     scheduleTextAutosave();
   }
@@ -2628,6 +2614,7 @@ export function initFicheDossierSystem(deps: {
   }
   function rtPushHistory() {
     if (rtHistorySuspend) return;
+    sortirDesParagraphes(editor);
     const html = editor.innerHTML;
     if (rtHistory[rtHistoryIndex] === html) return;
     rtHistory = rtHistory.slice(0, rtHistoryIndex + 1);
@@ -2641,7 +2628,7 @@ export function initFicheDossierSystem(deps: {
   }
   function updateWordCountLive() {
     const el = $("dossier-text-wordcount");
-    const text = (editor.textContent || "").trim();
+    const text = (editor.innerText || "").replace(/\n+/g, " ").trim(); // innerText : ne colle pas deux paragraphes en un seul mot
     const words = text ? text.split(/\s+/).length : 0;
     el.textContent = words + " mot" + (words > 1 ? "s" : "") + " · " + text.length + " caractère" + (text.length > 1 ? "s" : "");
   }
@@ -2706,8 +2693,7 @@ export function initFicheDossierSystem(deps: {
     scheduleTextAutosave();
   }
   function insertChecklist() {
-    focusEditor();
-    document.execCommand("insertHTML", false, '<ul class="rt-checklist"><li class="rt-check" data-checked="false"><br></li></ul><p><br></p>');
+    insererBloc(editor, captureEditorRange(), '<ul class="rt-checklist"><li class="rt-check" data-checked="false"><br></li></ul>');
     rtPushHistory();
     scheduleTextAutosave();
   }
@@ -2869,6 +2855,8 @@ export function initFicheDossierSystem(deps: {
       colorInput.click();
     } else if (btn.dataset.action === "hi-color") {
       hiColorInput.click();
+    } else if (btn.dataset.action === "web-link") {
+      await insererLienWeb(editor, customPrompt, customAlert);
     } else if (btn.dataset.action === "internal-link") {
       const sel = window.getSelection();
       const range = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
@@ -2993,7 +2981,7 @@ export function initFicheDossierSystem(deps: {
     const html = cd ? cd.getData("text/html") : "";
     const text = cd ? cd.getData("text/plain") : "";
     if (html) {
-      document.execCommand("insertHTML", false, sanitizeDossierHTML(html));
+      document.execCommand("insertHTML", false, sanitizeDossierHTML(nettoyerCollage(html)));
     } else if (text) {
       document.execCommand("insertText", false, text);
     }
@@ -3167,6 +3155,8 @@ export function initFicheDossierSystem(deps: {
       ($("dossier-text-save") as HTMLButtonElement).textContent = "Enregistrer";
       $("dossier-text-form").classList.add("open");
       $("dossier-inner").classList.add("dossier-inner-text-editing");
+      editeurUi.ouvrir(true);
+      updateWordCountLive();
     } else if (entry.type === "link") {
       ($("dossier-link-label") as HTMLInputElement).value = entry.label || "";
       ($("dossier-link-url") as HTMLInputElement).value = entry.link_url || "";
@@ -3224,7 +3214,9 @@ export function initFicheDossierSystem(deps: {
     const hasStructuralContent = /<(table|hr|ul class="rt-checklist"|ol|pre)/i.test(body);
     if (!bodyText && !hasStructuralContent) return true;
     if (editingEntryId) {
-      await updateEntry(editingEntryId, { title, body, category_id: category, section_id: sectionId, sources, tags, status });
+      editeurUi.etat("envoi");
+      const ok = await updateEntry(editingEntryId, { title, body, category_id: category, section_id: sectionId, sources, tags, status });
+      editeurUi.etat(ok === false ? "echec" : "enregistre");
     } else {
       if (deps.checkNewFiche && !(await deps.checkNewFiche(sectionId))) return false;
       const newId = await addEntry({ type: "text", title, body, category_id: category, section_id: sectionId, sources, tags, status });
@@ -3248,6 +3240,7 @@ export function initFicheDossierSystem(deps: {
     renderTagsEditor();
     $("dossier-text-form").classList.add("open");
     $("dossier-inner").classList.add("dossier-inner-text-editing");
+    editeurUi.ouvrir(false);
     deps.onNewTextFormChange?.(true);
   });
   $("dossier-text-cancel").addEventListener("click", closeDossierForms);
@@ -3263,7 +3256,7 @@ export function initFicheDossierSystem(deps: {
     if (textAutosaveTimer) window.clearTimeout(textAutosaveTimer);
     textAutosaveTimer = window.setTimeout(() => {
       saveTextForm();
-    }, 400);
+    }, 1000); // 1 s de pause : un long texte n'est pas renvoyé à chaque hésitation
   }
   function flushTextAutosave() {
     if (!editingEntryId) return;

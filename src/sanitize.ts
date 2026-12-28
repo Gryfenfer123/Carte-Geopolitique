@@ -22,11 +22,10 @@ export const DOSSIER_HTML_ALLOWED_TAGS: Record<string, string[]> = {
   TH: ["colspan", "rowspan"], TD: ["colspan", "rowspan"],
   // SPAN : seul vecteur de couleur / surlignage / taille de police.
   SPAN: ["style", "class"],
-  // Liens internes uniquement : jamais de href, jamais d'attributs on* —
-  // seuls data-entity-kind/data-entity-id (ancien mécanisme, pays) et
-  // data-link-target (nouveau, voir ci-dessous) survivent, validés ensuite
-  // par sanitizeDossierHTML() / sanitizeAttrValue().
-  A: ["data-entity-kind", "data-entity-id", "data-link-target"],
+  // Liens internes (data-entity-kind/id, data-link-target) et adresses web (href en
+  // http/https seulement, 2026-12-28, demande de Martin). Jamais d'attributs on* ;
+  // tout est validé par sanitizeDossierHTML() / sanitizeAttrValue().
+  A: ["data-entity-kind", "data-entity-id", "data-link-target", "href"],
 };
 
 // Kinds acceptés pour un lien interne <a data-entity-kind="...">. L'artifact
@@ -105,6 +104,7 @@ function sanitizeAttrValue(tag: string, name: string, value: string): string | n
     return rule && rule.test(String(value || "").trim()) ? String(value).trim() : null;
   }
   if (name === "data-checked") return value === "true" ? "true" : "false";
+  if (name === "href") return /^https?:\/\/[^\s]+$/i.test(value.trim()) ? value.trim() : null;
   if (name === "data-link-target") return sanitizedLinkTargetJSON(value);
   return value;
 }
@@ -164,7 +164,13 @@ export function sanitizeDossierHTML(html: string | null | undefined): string {
     // data-link-target a déjà été validé (ou retiré) par sanitizeAttrValue
     // ci-dessus — sa seule présence ici suffit à savoir qu'il est valide.
     const hasTargetLink = a.hasAttribute("data-link-target");
-    if (!hasEntityLink && !hasTargetLink) {
+    // Une adresse web s'ouvre toujours dans un autre onglet, sans accès à l'atlas.
+    const hasWebLink = !hasEntityLink && !hasTargetLink && a.hasAttribute("href");
+    if (hasWebLink) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    } else a.removeAttribute("href");
+    if (!hasEntityLink && !hasTargetLink && !hasWebLink) {
       while (a.firstChild) a.parentNode!.insertBefore(a.firstChild, a);
       a.parentNode!.removeChild(a);
     }

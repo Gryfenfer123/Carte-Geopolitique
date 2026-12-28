@@ -57,78 +57,10 @@ export const GABARIT_DOSSIER = `
           <div id="dossier-photo-status" class="muted"></div>
 
           <div id="dossier-text-form" class="dossier-form">
-            <input type="text" id="dossier-text-title" placeholder="Titre (optionnel)">
-            <div class="dossier-rt-toolbar" id="dossier-rt-toolbar">
-              <div class="rt-group">
-                <button type="button" data-action="undo" title="Annuler">&#8630;</button>
-                <button type="button" data-action="redo" title="Rétablir">&#8631;</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>G</b></button>
-                <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
-                <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
-                <button type="button" data-cmd="strikeThrough" title="Barré">S&#772;</button>
-                <button type="button" data-cmd="superscript" title="Exposant">x&sup2;</button>
-                <button type="button" data-cmd="subscript" title="Indice">x&#8322;</button>
-                <button type="button" data-action="inline-code" title="Code (en ligne)">&lt;/&gt;</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <span class="rt-color-wrap" title="Couleur du texte">
-                  <button type="button" data-action="text-color" class="rt-color-btn" id="dossier-rt-color-btn">A</button>
-                  <input type="color" id="dossier-rt-color-input" class="rt-color-input-hidden" value="#e8b34a">
-                </span>
-                <span class="rt-color-wrap" title="Couleur de surlignage">
-                  <button type="button" data-action="hi-color" class="rt-color-btn rt-hi-btn" id="dossier-rt-hicolor-btn">H</button>
-                  <input type="color" id="dossier-rt-hicolor-input" class="rt-color-input-hidden" value="#fff59d">
-                </span>
-                <select id="dossier-rt-fontsize" class="rt-fontsize-select" title="Taille du texte">
-                  <option value="">Taille…</option>
-                  <option value="rt-fs-sm">Petit</option>
-                  <option value="rt-fs-md">Normal</option>
-                  <option value="rt-fs-lg">Grand</option>
-                  <option value="rt-fs-xl">Très grand</option>
-                </select>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-block="h2" title="Titre 2">H2</button>
-                <button type="button" data-block="h3" title="Titre 3">H3</button>
-                <button type="button" data-block="p" title="Paragraphe normal">P</button>
-                <button type="button" data-block="blockquote" title="Citation">&#8220;&#8221;</button>
-                <button type="button" data-block="pre" title="Bloc de code">{ }</button>
-                <button type="button" data-action="hr" title="Ligne de séparation">&#8213;</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-cmd="justifyLeft" title="Aligner à gauche">&#8676;</button>
-                <button type="button" data-cmd="justifyCenter" title="Centrer">&#8596;</button>
-                <button type="button" data-cmd="justifyRight" title="Aligner à droite">&#8677;</button>
-                <button type="button" data-cmd="justifyFull" title="Justifier">&#9776;</button>
-                <button type="button" data-cmd="outdent" title="Diminuer le retrait">&#8676;&#9642;</button>
-                <button type="button" data-cmd="indent" title="Augmenter le retrait">&#8677;&#9642;</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-cmd="insertUnorderedList" title="Liste à puces">&bull; Liste</button>
-                <button type="button" data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
-                <button type="button" data-action="checklist" title="Liste à cocher">&#9745; Cases</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-action="table" title="Insérer un tableau">&#8862; Tableau</button>
-                <button type="button" data-action="table-row" title="Ajouter une ligne au tableau">+Ligne</button>
-                <button type="button" data-action="table-col" title="Ajouter une colonne au tableau">+Col.</button>
-                <button type="button" data-action="internal-link" title="Insérer un lien interne vers un pays">&#128279; Lien</button>
-                <button type="button" data-action="internal-link-entity" title="Insérer un lien vers une fiche, une catégorie ou un membre d'un arbre généalogique">&#128279; Fiche/membre</button>
-              </div>
-              <span class="rt-sep"></span>
-              <div class="rt-group">
-                <button type="button" data-action="find" title="Rechercher / remplacer" id="dossier-rt-find-btn">&#128269;</button>
-              </div>
-            </div>
-            <div class="dossier-rt-findbar" id="dossier-rt-findbar">
+            <section class="ed-redaction" aria-label="Rédaction">
+              <div class="ed-barre">
+                <div class="dossier-rt-toolbar" id="dossier-rt-toolbar" role="toolbar" aria-label="Mise en forme"><div class="rt-group" role="group" aria-label="Actions"><button type="button" class="ed-btn" data-action="undo" data-tip="Annuler (Ctrl+Z)" aria-label="Annuler (Ctrl+Z)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" class="ed-btn" data-action="redo" data-tip="Rétablir (Ctrl+Y)" aria-label="Rétablir (Ctrl+Y)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button></div><span class="rt-sep"></span><div class="rt-group" role="group" aria-label="Mise en forme"><button type="button" class="ed-btn" data-cmd="bold" data-tip="Gras (Ctrl+B)" aria-label="Gras (Ctrl+B)"><b>G</b></button><button type="button" class="ed-btn" data-cmd="italic" data-tip="Italique (Ctrl+I)" aria-label="Italique (Ctrl+I)"><i class="ed-i">I</i></button><button type="button" class="ed-btn" data-cmd="underline" data-tip="Souligné (Ctrl+U)" aria-label="Souligné (Ctrl+U)"><u>S</u></button><button type="button" class="ed-btn" data-cmd="strikeThrough" data-tip="Barré" aria-label="Barré"><s>S</s></button><span class="rt-color-wrap"><button type="button" class="ed-btn rt-color-btn" data-action="hi-color" id="dossier-rt-hicolor-btn" data-tip="Surlignage" aria-label="Surlignage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-4 4v3h3l4-4"/><path d="m9 11 7-7 4 4-7 7z"/></svg></button><input type="color" id="dossier-rt-hicolor-input" class="rt-color-input-hidden" value="#fff59d" tabindex="-1" aria-hidden="true"></span><span class="rt-color-wrap"><button type="button" class="ed-btn rt-color-btn" data-action="text-color" id="dossier-rt-color-btn" data-tip="Couleur du texte" aria-label="Couleur du texte">A</button><input type="color" id="dossier-rt-color-input" class="rt-color-input-hidden" value="#1b2447" tabindex="-1" aria-hidden="true"></span><div class="ed-menu"><button type="button" class="ed-btn ed-ouvre" data-tip="Autres mises en forme" aria-label="Autres mises en forme" aria-haspopup="true" aria-expanded="false">&hellip;<span class="ed-chevron">&#9662;</span></button><div class="ed-liste"><button type="button" class="ed-item" data-cmd="superscript">Exposant</button><button type="button" class="ed-item" data-cmd="subscript">Indice</button><button type="button" class="ed-item" data-action="inline-code">Code dans une phrase</button><select id="dossier-rt-fontsize" class="ed-taille" aria-label="Taille du texte"><option value="">Taille du texte…</option><option value="rt-fs-sm">Petit</option><option value="rt-fs-md">Normal</option><option value="rt-fs-lg">Grand</option><option value="rt-fs-xl">Très grand</option></select><div class="ed-titre-menu">Alignement</div><button type="button" class="ed-item" data-cmd="justifyLeft">À gauche</button><button type="button" class="ed-item" data-cmd="justifyCenter">Centré</button><button type="button" class="ed-item" data-cmd="justifyRight">À droite</button><button type="button" class="ed-item" data-cmd="justifyFull">Justifié</button><button type="button" class="ed-item" data-cmd="outdent">Diminuer le retrait</button><button type="button" class="ed-item" data-cmd="indent">Augmenter le retrait</button></div></div></div><span class="rt-sep"></span><div class="rt-group" role="group" aria-label="Structure"><button type="button" class="ed-btn" data-block="p" data-tip="Paragraphe" aria-label="Paragraphe">&para;</button><button type="button" class="ed-btn" data-block="h2" data-tip="Titre de partie (H2)" aria-label="Titre de partie (H2)">H2</button><button type="button" class="ed-btn" data-block="h3" data-tip="Sous-titre (H3)" aria-label="Sous-titre (H3)">H3</button><button type="button" class="ed-btn" data-block="blockquote" data-tip="Citation" aria-label="Citation"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17c2-1 3-3 3-5H4V7h5v5"/><path d="M15 17c2-1 3-3 3-5h-4V7h5v5"/></svg></button><button type="button" class="ed-btn" data-cmd="insertUnorderedList" data-tip="Liste à puces" aria-label="Liste à puces"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button type="button" class="ed-btn" data-cmd="insertOrderedList" data-tip="Liste numérotée" aria-label="Liste numérotée"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 4h1v5M4 9h2M4 14h2v2l-2 3h2"/></svg></button><div class="ed-menu"><button type="button" class="ed-btn ed-ouvre" data-tip="Autres blocs" aria-label="Autres blocs" aria-haspopup="true" aria-expanded="false">&hellip;<span class="ed-chevron">&#9662;</span></button><div class="ed-liste"><button type="button" class="ed-item" data-action="checklist">Liste à cocher</button><button type="button" class="ed-item" data-block="pre">Bloc de code</button></div></div></div><span class="rt-sep"></span><div class="rt-group" role="group" aria-label="Insertion"><div class="ed-menu"><button type="button" class="ed-btn ed-ouvre" data-tip="Tableau" aria-label="Tableau" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg><span class="ed-chevron">&#9662;</span></button><div class="ed-liste"><button type="button" class="ed-item" data-action="table">Insérer un tableau…</button><button type="button" class="ed-item" data-action="table-row">Ajouter une ligne</button><button type="button" class="ed-item" data-action="table-col">Ajouter une colonne</button></div></div><div class="ed-menu"><button type="button" class="ed-btn ed-ouvre" data-tip="Lien" aria-label="Lien" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span class="ed-chevron">&#9662;</span></button><div class="ed-liste"><button type="button" class="ed-item" data-action="web-link">Adresse web…</button><button type="button" class="ed-item" data-action="internal-link">Vers un pays…</button><button type="button" class="ed-item" data-action="internal-link-entity">Vers une fiche ou une personne…</button></div></div><button type="button" class="ed-btn" data-action="hr" data-tip="Ligne de séparation" aria-label="Ligne de séparation"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/></svg></button></div><span class="rt-sep"></span><div class="rt-group" role="group" aria-label="Recherche"><button type="button" class="ed-btn" data-action="find" id="dossier-rt-find-btn" data-tip="Rechercher et remplacer" aria-label="Rechercher et remplacer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button></div></div>
+                <div class="dossier-rt-findbar" id="dossier-rt-findbar">
               <input type="text" id="dossier-rt-find-input" placeholder="Rechercher…">
               <input type="text" id="dossier-rt-replace-input" placeholder="Remplacer par…">
               <button type="button" class="btn-small" id="dossier-rt-replace-one">Remplacer</button>
@@ -136,24 +68,37 @@ export const GABARIT_DOSSIER = `
               <span id="dossier-rt-find-status" class="muted"></span>
               <button type="button" class="btn-small" id="dossier-rt-find-close">&times;</button>
             </div>
-            <div id="dossier-text-body" class="dossier-rt-editor" contenteditable="true" data-placeholder="Texte…"></div>
-            <div id="dossier-text-wordcount" class="dossier-rt-wordcount"></div>
-            <select id="dossier-text-category"></select>
-            <select id="dossier-text-section"></select>
-            <div id="dossier-text-tags-wrap">
-              <span class="dossier-sources-label">Étiquettes (optionnel)</span>
-              <div id="dossier-text-tags-chips" class="dossier-tags-chips-edit"></div>
-              <input type="text" id="dossier-text-tags-input" placeholder="Ajouter une étiquette (Entrée ou virgule)…">
-            </div>
-            <div id="dossier-text-sources-wrap">
-              <span class="dossier-sources-label">Sources / citations (optionnel)</span>
+              </div>
+              <div class="ed-feuille">
+                <textarea id="dossier-text-title" rows="1" placeholder="Titre (optionnel)" aria-label="Titre (optionnel)"></textarea>
+                <div id="dossier-text-body" class="dossier-rt-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte" data-placeholder="Commencez à écrire…"></div>
+              </div>
+              <div class="ed-pied">
+                <span id="dossier-text-etat" role="status"></span>
+                <span id="dossier-text-wordcount" class="dossier-rt-wordcount"></span>
+              </div>
+            </section>
+            <section class="ed-carte">
+              <h3>Classement</h3>
+              <div class="ed-grille">
+                <label class="ed-champ">Dossier<select id="dossier-text-category"></select></label>
+                <label class="ed-champ">Sous-catégorie<select id="dossier-text-section"></select></label>
+              </div>
+              <div id="dossier-text-tags-wrap">
+                <span class="dossier-sources-label">Étiquettes (optionnel)</span>
+                <div id="dossier-text-tags-chips" class="dossier-tags-chips-edit"></div>
+                <input type="text" id="dossier-text-tags-input" placeholder="Ajouter une étiquette (Entrée ou virgule)…">
+              </div>
+            </section>
+            <section class="ed-carte" id="dossier-text-sources-wrap">
+              <h3>Sources et citations <span>(optionnel)</span></h3>
               <div id="dossier-text-sources-list"></div>
               <button type="button" id="dossier-text-source-add" class="btn-small">&#43; Source</button>
-            </div>
+            </section>
             <div class="dossier-form-actions">
               <label class="dossier-draft-toggle"><input type="checkbox" id="dossier-text-draft">Brouillon</label>
-              <button id="dossier-text-save" class="btn-primary">Ajouter</button>
               <button id="dossier-text-cancel" class="btn-small">Annuler</button>
+              <button id="dossier-text-save" class="btn-primary">Ajouter</button>
             </div>
           </div>
 
