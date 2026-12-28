@@ -41,3 +41,9 @@
 - Décision de Martin : barème de preuve maximal (`docs/sources/README.md`). Vérification globale ouverte par la France : `docs/audits/VERIF_FRANCE.md`.
 - Reste hors dépôt : instructions du projet claude.ai et documents `claude/lisez-moi-chaque-session.md` / `claude/contexte-complet-projet.md` (dire encore « Martin exécute les migrations »).
 - 2026-11-02 (précision de Martin) : désaccord entre spécialistes → convention enseignée retenue et notée ; énorme désaccord sans convention → rien écrit + question à Martin (`docs/sources/README.md` §3).
+
+## 2026-12-28 — Inscription / création de compte (correctif)
+- Constat (Martin) : après « Créer le compte », attente sans fin, aucune confirmation ; lien du mail qui ne mène nulle part.
+- Causes trouvées dans le code : (1) quand Supabase attend la confirmation par mail, `signUp` renvoie **sans session** et le site n'affichait rien (bouton bloqué sur « Patientez… ») ; (2) aucun `emailRedirectTo` : le lien du mail renvoie vers la « Site URL » réglée dans Supabase ; (3) lien expiré/déjà utilisé : l'erreur arrive dans l'adresse (`#error=otp_expired`) et n'était pas lue ; (4) pas de délai maximum d'attente ; (5) **base** : `handle_new_user()` utilisait la partie avant le @ comme nom, or `profiles.username` est UNIQUE → `alex@hotmail` puis `alex@gmail` faisait échouer la 2e inscription.
+- Corrigé : `src/inscription.ts` (logique pure, testée : `npm run test:inscription`) + `src/main.ts` (écran « Vérifiez votre boîte mail », message « compte déjà existant », messages d'erreur clairs, délai de 20 s, lien de retour = le site, message pour lien expiré) ; migration `supabase/acces/acces_v2.sql` **exécutée par Claude** (non destructive), essai annulé : deux adresses de même début reçoivent des noms différents, rôle « lecteur ».
+- **Reste à régler par Martin dans Supabase (Authentication, non modifiable depuis le connecteur)** : voir message de livraison (Site URL / Redirect URLs, envoi des mails).

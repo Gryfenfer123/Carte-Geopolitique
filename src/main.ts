@@ -1,3 +1,4 @@
+import { adresseRetourMail, avecDelai, erreurLienMail, interpreterInscription, messageAuthFrancais } from "./inscription";
 import "./style.css";
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
@@ -164,25 +165,7 @@ const authPanel = document.getElementById("auth-panel")! as HTMLDivElement;
 const authPanelBody = document.getElementById("auth-panel-body")! as HTMLDivElement;
 const authClose = document.getElementById("auth-close")! as HTMLButtonElement;
 
-function frenchAuthError(message: string): string {
-  const m = message.toLowerCase();
-  if (m.includes("invalid login credentials")) {
-    return "Adresse e-mail ou mot de passe incorrect.";
-  }
-  if (m.includes("user already registered") || m.includes("already registered")) {
-    return "Un compte existe déjà avec cette adresse e-mail.";
-  }
-  if (m.includes("password should be at least") || m.includes("at least 6")) {
-    return "Le mot de passe doit contenir au moins 6 caractères.";
-  }
-  if (m.includes("unable to validate email") || m.includes("invalid email")) {
-    return "Adresse e-mail invalide.";
-  }
-  if (m.includes("email not confirmed")) {
-    return "Adresse e-mail non confirmée. Vérifiez votre boîte de réception.";
-  }
-  return "Une erreur est survenue. Veuillez réessayer.";
-}
+const frenchAuthError = messageAuthFrancais; // voir src/inscription.ts
 
 function renderAuthPanel() {
   if (currentSession) {
@@ -244,17 +227,43 @@ function renderAuthPanel() {
     submitBtn.disabled = true;
     submitBtn.textContent = "Patientez…";
 
-    const { error } = isSignup
-      ? await supabase.auth.signUp({ email, password })
-      : await supabase.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      errorBox.textContent = frenchAuthError(error.message);
+    const libelle = isSignup ? "Créer le compte" : "Se connecter";
+    try {
+      if (isSignup) {
+        const rep = await avecDelai(
+          supabase.auth.signUp({ email, password, options: { emailRedirectTo: adresseRetourMail(window.location) } }),
+          20000,
+        );
+        const res = interpreterInscription(rep, email);
+        if (res.type === "mail_envoye") {
+          authPanelBody.innerHTML = `<h3>Vérifiez votre boîte mail</h3>
+            <p>Le compte est créé. Un mail de confirmation a été envoyé à <strong></strong>.</p>
+            <p>Cliquez sur le lien du mail pour activer le compte, puis revenez ici pour vous connecter.
+            Pensez à regarder les courriers indésirables.</p>`;
+          authPanelBody.querySelector("strong")!.textContent = res.email;
+          return;
+        }
+        if (res.type === "deja_inscrit") {
+          errorBox.textContent = "Un compte existe déjà avec cette adresse e-mail. Connectez-vous (ou confirmez-la via le mail déjà reçu).";
+          errorBox.hidden = false;
+        } else if (res.type === "erreur") {
+          errorBox.textContent = res.message;
+          errorBox.hidden = false;
+        } else {
+          return; // connecté : onAuthStateChange met l'écran à jour
+        }
+      } else {
+        const { error } = await avecDelai(supabase.auth.signInWithPassword({ email, password }), 20000);
+        if (!error) return;
+        errorBox.textContent = frenchAuthError(error.message);
+        errorBox.hidden = false;
+      }
+    } catch (err) {
+      errorBox.textContent = frenchAuthError(err instanceof Error ? err.message : "");
       errorBox.hidden = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = isSignup ? "Créer le compte" : "Se connecter";
     }
-    // On success, the onAuthStateChange listener updates the UI.
+    submitBtn.disabled = false;
+    submitBtn.textContent = libelle;
   });
 }
 
@@ -309,6 +318,16 @@ supabase.auth.onAuthStateChange(async (_event, session) => {
   // Refresh the selected country panel so the write form appears/disappears.
   if (selectedCountry) showCountry(selectedCountry);
 });
+
+// Lien de confirmation expiré / déjà utilisé : on ouvre le panneau avec une explication claire.
+const erreurDuLien = erreurLienMail(window.location.hash);
+if (erreurDuLien) {
+  authMode = "signin";
+  openAuthPanel();
+  const boite = document.getElementById("auth-error");
+  if (boite) { boite.textContent = erreurDuLien; boite.hidden = false; }
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 
 supabase.auth.getSession().then(async ({ data }) => {
   currentSession = data.session;

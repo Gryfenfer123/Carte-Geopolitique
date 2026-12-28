@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import * as m from "../../node_modules/.cache/inscription/inscription.js";
+const u = (identities, session) => ({ data: { user: { identities }, session }, error: null });
+assert.equal(m.interpreterInscription(u([{}], {}), "a@b.fr").type, "connecte");
+assert.deepEqual(m.interpreterInscription(u([{}], null), "a@b.fr"), { type: "mail_envoye", email: "a@b.fr" });
+assert.equal(m.interpreterInscription(u([], null), "a@b.fr").type, "deja_inscrit");
+assert.equal(m.interpreterInscription({ data: null, error: { message: "email rate limit exceeded" } }, "a@b.fr").message.includes("Attendez"), true);
+assert.equal(m.interpreterInscription({ data: { user: null, session: null }, error: null }, "a@b.fr").type, "erreur");
+assert.equal(m.adresseRetourMail({ origin: "https://x.github.io", pathname: "/Carte-Geopolitique/index.html" }), "https://x.github.io/Carte-Geopolitique/");
+assert.equal(m.adresseRetourMail({ origin: "http://localhost:5173", pathname: "/" }), "http://localhost:5173/");
+assert.ok(m.erreurLienMail("#error=access_denied&error_code=otp_expired").includes("expiré"));
+assert.equal(m.erreurLienMail("#access_token=abc"), null);
+await assert.rejects(m.avecDelai(new Promise(() => {}), 20), /délai/);
+assert.equal(await m.avecDelai(Promise.resolve(3), 50), 3);
+console.log("inscription : tous les tests passent");
