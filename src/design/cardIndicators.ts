@@ -1,7 +1,7 @@
 // Choix des chiffres d'un pays dans la petite carte : remplace les deux menus déroulants de l'ancienne fiche.
 //
-// Idée : une planche de neuf « timbres » (une catégorie chacun), puis TOUS les chiffres de la catégorie choisie
-// d'un seul coup, avec la place du pays parmi les autres. Un clic sur un chiffre colore la carte du monde avec lui
+// Idée : une planche de neuf « timbres » (une catégorie chacun). Aucun chiffre tant qu'on n'a pas choisi ;
+// un clic montre tous les chiffres de la catégorie (un second clic les range), avec la place du pays parmi les autres. Un clic sur un chiffre colore la carte du monde avec lui
 // (même état que le panneau Indicateurs : on appelle les mêmes fonctions, rien n'est dupliqué).
 import { formatOwidNumber } from "../indicators";
 import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT, NOM_COURT_CATEGORIE } from "./cardIcons";
@@ -112,8 +112,7 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
     const liste = el("div", "ci-liste");
     container.append(planche, liste);
 
-    const dejaChoisie = api.getSelected().cat;
-    let courante = cats.find((c) => c.id === dejaChoisie)?.id ?? cats.find((c) => c.indicators.some((i) => pays[i.id]))?.id ?? cats[0]?.id ?? "";
+    let courante = ""; // à l'ouverture d'une fiche, aucune catégorie : les chiffres restent rangés
 
     const onglets = new Map<string, HTMLButtonElement>();
     cats.forEach((c, i) => {
@@ -125,7 +124,7 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       b.title = c.label;
       b.innerHTML = (ICONE_CATEGORIE[c.id] ?? ICONE_CATEGORIE_DEFAUT) + '<span class="ci-tab-nom"></span>';
       (b.querySelector(".ci-tab-nom") as HTMLElement).textContent = NOM_COURT_CATEGORIE[c.id] ?? c.label;
-      b.addEventListener("click", () => choisir(c.id));
+      b.addEventListener("click", () => choisir(courante === c.id ? "" : c.id));
       cadre.appendChild(b);
       planche.appendChild(cadre);
       onglets.set(c.id, b);
@@ -147,7 +146,12 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       courante = id;
       const cat = cats!.find((c) => c.id === id);
       liste.replaceChildren();
-      if (!cat) return synchroniser();
+      if (!cat) {
+        const invite = el("p", "ci-aide");
+        invite.textContent = "Choisissez une catégorie pour voir ses chiffres.";
+        liste.appendChild(invite);
+        return synchroniser();
+      }
       const avec = cat.indicators.filter((i) => pays[i.id]);
       const sans = cat.indicators.filter((i) => !pays[i.id]);
 
@@ -158,7 +162,7 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       compte.textContent = `${avec.length} sur ${cat.indicators.length}`;
       entete.append(titre, compte);
       const aide = el("p", "ci-aide");
-      aide.textContent = "Cliquez sur un chiffre pour colorier la carte du monde.";
+      aide.textContent = "Cliquez sur un chiffre pour colorier la carte du monde. Un second clic sur la catégorie range ses chiffres.";
       liste.append(entete, aide);
 
       const lignes = el("div", "ci-lignes");

@@ -5,6 +5,7 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-28 — **Carte du pays, « Chiffres »** : à l'ouverture, aucune catégorie n'est choisie et aucun chiffre n'est affiché ; un clic sur un timbre montre ses chiffres, un second clic les range (demande de Martin).
 - 2026-12-28 — **Menu « Continents »** : recentre la carte (vol fluide) sur Afrique, Amérique du Nord, Amérique du Sud, Asie, Europe, Océanie ou Antarctique d'après leurs limites calculées sur les frontières (Natural Earth), avec « Vue mondiale » ; calques inchangés. Modules `continentsModel.ts` (calcul), `continentsCarte.ts` (menu), `npm run test:continents`. Étiquettes des océans : marge à gauche élargie pour éviter le menu.
   Prochaine étape : revue de Martin (cadrages jugés trop serrés ou trop larges ?).
 - 2026-12-28 — **Noms français des lacs et fleuves** (étiquette, panneau et fiche utilisent la même table `noms_lacs.json` / `noms_fleuves.json`) et **nouveau calque « Océans »** dans le panneau des calques (cinq océans, taille et position selon le zoom, évitent marqueurs, capitales et autres étiquettes ; indépendant des autres calques). Modules `oceansModel.ts` (logique), `oceansCarte.ts`, test `npm run test:oceans`. Demandes arrivées dans la conversation design alors qu'elles relèvent du chantier `carte`.
