@@ -38,6 +38,7 @@ import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initContinents } from "./continentsCarte";
+import { initZoneIles } from "./zoneIles";
 import { initFavoris } from "./favoris";
 import { cacherEpingle, epinglerSurAppui, remplirSurvol, type DonneeSurvol } from "./survolIndicateur";
 import { initCompareSystem } from "./comparateur";
@@ -1249,6 +1250,7 @@ function signalerEchecChargement() {
 map.on("click", (e) => {
   poiSystem.handleMapClick(e.latlng);
 });
+initZoneIles(map); // petites îles : zone de clic élargie en mer
 document.getElementById("toggle-pois")!.addEventListener("change", (e) => {
   poiSystem.setLayerVisible((e.target as HTMLInputElement).checked);
 });

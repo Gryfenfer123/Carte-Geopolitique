@@ -1,0 +1,12 @@
+/* Petites îles : curseur « cliquable » en mer près d'une île, et choix quand deux pays sont aussi proches. */
+.leaflet-container.sur-une-ile { cursor: pointer; }
+.choix-ile {
+  position: absolute; z-index: 1000; display: flex; flex-direction: column; gap: 2px; min-width: 180px; padding: 8px;
+  background: var(--d-paper); color: var(--d-ink); border: 1px solid var(--d-line); border-radius: var(--d-r-m); box-shadow: var(--d-elev-3);
+}
+.choix-ile span { font: 600 11px var(--font-ui); color: var(--d-ink-2); padding: 2px 8px 4px; }
+.choix-ile button {
+  appearance: none; border: 0; background: transparent; color: var(--d-ink); text-align: left; cursor: pointer;
+  font: 600 14px var(--font-ui); padding: 10px 8px; border-radius: var(--d-r-s);
+}
+.choix-ile button:hover, .choix-ile button:focus-visible { background: var(--d-sel); color: var(--d-on-sel); }
