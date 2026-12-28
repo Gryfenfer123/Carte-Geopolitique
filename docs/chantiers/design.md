@@ -41,3 +41,5 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
 
 - 2026-12-28 — **Fiches latérales harmonisées** : composant commun `habillerTimbre` (timbre dentelé, largeur, marges, ombre Jour/Nuit, mobile) appliqué à la fiche pays, au panneau des ports/bases/détroits, à la fiche complète d'élément et à la fiche de groupe ; ajoutés le même jour : calque Océans, menu Continents, noms français des lacs et fleuves.
   Prochaine étape : brancher les panneaux d'outils (indicateurs, arbres) si Martin le souhaite ; photos des dirigeants manquants.
+
+- 2026-12-28 — **Organisations : année de création à droite** dans l'en-tête (`groupHero.ts`, `groups.css`) : à gauche les données actuelles (pays au total, statuts), à droite la donnée historique, séparée par un filet en pointillé ; sur mobile les statuts passent sur deux colonnes et l'année reste à droite.

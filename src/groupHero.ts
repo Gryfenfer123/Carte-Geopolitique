@@ -45,30 +45,33 @@ export function createGroupHero(api: HeroApi) {
     }
 
     const buckets = statusBuckets(org.members);
+    // Deux ensembles dans un même bandeau : à gauche la donnée actuelle (membres), à droite la donnée historique (création).
     const stats = document.createElement("div");
     stats.className = "gh-stats";
+    const actuel = document.createElement("div");
+    actuel.className = "gh-actuel";
     const total = document.createElement("div");
     total.className = "gh-stat main";
     total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">pays au total</span>';
     (total.querySelector(".gh-num") as HTMLElement).textContent = String(visibleMemberCount(org.members));
-    stats.appendChild(total);
-    // Année de création : même chiffre, même police, même taille et même rang que « pays au total ».
-    if (org.foundedYear) {
-      const created = document.createElement("div");
-      created.className = "gh-stat main";
-      created.innerHTML = '<span class="gh-num"></span><span class="gh-lab">année de création</span>';
-      (created.querySelector(".gh-num") as HTMLElement).textContent = String(org.foundedYear);
-      if (org.foundedNote) created.title = org.foundedNote;
-      stats.appendChild(created);
-    }
+    actuel.appendChild(total);
     buckets.forEach((b) => {
       const s = document.createElement("div");
       s.className = "gh-stat";
       s.innerHTML = '<span class="gh-num"></span><span class="gh-lab"></span>';
       (s.querySelector(".gh-num") as HTMLElement).textContent = String(b.isos.length);
       (s.querySelector(".gh-lab") as HTMLElement).textContent = b.label;
-      stats.appendChild(s);
+      actuel.appendChild(s);
     });
+    stats.appendChild(actuel);
+    if (org.foundedYear) {
+      const created = document.createElement("div");
+      created.className = "gh-stat main gh-histo";
+      created.innerHTML = '<span class="gh-num"></span><span class="gh-lab">année de création</span>';
+      (created.querySelector(".gh-num") as HTMLElement).textContent = String(org.foundedYear);
+      if (org.foundedNote) created.title = org.foundedNote;
+      stats.appendChild(created);
+    }
     h.appendChild(stats);
     if (org.foundedYear && org.foundedNote) {
       const note = document.createElement("div");
