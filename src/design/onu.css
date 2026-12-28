@@ -1,0 +1,29 @@
+/* Maintien de la paix de l'ONU : casques sur la carte, légende et boutons du dossier. Bleu ONU = #418fde. */
+.onu-casque { background: none; border: 0; display: inline-block; cursor: pointer; }
+.onu-casque svg { width: 20px; height: 20px; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.onu-casque path { fill: #418fde; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.onu-casque.fini path { fill: #dbe9f8; stroke: #2f6397; }
+.onu-casque:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; border-radius: 4px; }
+.onu-legende {
+  position: absolute; z-index: 900; right: 16px; bottom: 76px; max-width: 292px; padding: 12px 14px; box-sizing: border-box;
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-1);
+  font: 13px/1.4 var(--font-ui);
+}
+.onu-legende[hidden] { display: none; }
+.onu-legende h3 { margin: 0 0 8px; font: 700 15px/1.2 var(--font-display); }
+.onu-legende p { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; }
+.onu-note { font-size: 12px; color: var(--d-ink-2); }
+.onu-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.onu-choix button, .onu-masquer {
+  cursor: pointer; padding: 6px 10px; font: 600 12.5px/1.2 var(--font-ui); color: var(--d-ink);
+  background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s);
+}
+.onu-choix button[aria-pressed="true"] { background: #1f5f9f; border-color: #1f5f9f; color: #fff; }
+.onu-choix button:focus-visible, .onu-masquer:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+.onu-masquer { margin-top: 8px; }
+.onu-barre { margin: 14px 0; }
+.onu-barre h3 { margin: 0 0 2px; font-size: 15px; }
+.onu-barre p { margin: 0 0 8px; font-size: 13px; max-width: 70ch; }
+.onu-barre p.onu-note { margin: 8px 0 0; }
+#fiche-element-view .fe-bref dd { white-space: pre-line; }
+@media (max-width: 700px) { .onu-legende { left: 12px; right: 12px; max-width: none; } }

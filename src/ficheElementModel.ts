@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -174,6 +174,18 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Identité", ["liste", "Liste d'inscription"], ["pays", "Pays ou communautés d'origine"], ["annee", "Année d'inscription"], ["domaines", "Domaines"], ["page", "Page officielle de l'UNESCO"]),
       s("Pratique, transmission et importance culturelle", ["description", "Description (texte officiel de l'UNESCO)"]),
       s("Lien avec le patrimoine mondial", ["whc", "Biens du patrimoine mondial liés"]),
+    ],
+  },
+  operation: {
+    singulier: "Opération de maintien de la paix",
+    pluriel: "Opérations de maintien de la paix",
+    calque: null, // calque piloté depuis le dossier de l'ONU (onuEtat.ts)
+    couleur: "#418fde",
+    sections: [
+      s("Identité", ["nom", "Nom officiel"], ["sigle", "Sigle"], ["lieu", "Lieu d'intervention"], ["creation", "Date de création"], ["fin", "Date de fin"], ["statut", "Statut actuel"]),
+      s("Mandat et objectifs", ["mandat", "Mandat"], ["objectifs", "Objectifs"]),
+      s("Contexte historique et politique", ["contexte", "Contexte"]),
+      s("Principales étapes", ["etapes", "Évolution"]),
     ],
   },
   poi: {

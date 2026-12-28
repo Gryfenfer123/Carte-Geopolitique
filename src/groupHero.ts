@@ -6,6 +6,7 @@
 
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
 import { barreUnesco, estUnesco } from "./unescoDossier";
+import { barreOnu, estOnu } from "./onuDossier";
 import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
 
 export type HeroApi = {
@@ -95,6 +96,14 @@ export function createGroupHero(api: HeroApi) {
     if (aDesMembres) h.appendChild(map);
 
     if (estUnesco(org.name)) h.appendChild(barreUnesco());
+    if (estOnu(org.name)) {
+      h.appendChild(
+        barreOnu(() => {
+          api.setHighlighted(org.id, false);
+          document.getElementById("groups-panel")?.classList.remove("open");
+        }),
+      );
+    }
 
     const members = document.createElement("div");
     members.className = "gh-members";

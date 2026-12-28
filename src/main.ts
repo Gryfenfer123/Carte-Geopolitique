@@ -4,6 +4,7 @@ import "./style.css";
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherUnescoCarte } from "./unescoCarte";
+import { brancherOnuCarte } from "./onuCarte";
 import { brancherFichesUnesco } from "./unescoFiches";
 import { creerPointPays } from "./unescoPays";
 import { brancherLegendeUnesco } from "./unescoLegende";
@@ -1793,6 +1794,7 @@ brancherFichesUnesco({
 });
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
 brancherLegendeUnesco(document.querySelector(".map-wrap")!);
+brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
 brancherOutreMer(map, document.getElementById("toggle-outremer") as HTMLInputElement, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,
