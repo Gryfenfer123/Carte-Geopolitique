@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { presenterArticle, retirerArticle } from "./lectureArticle";
 import { boutonCarteConflit } from "./conflits";
 import { boutonFavori, poserFavori, type PageFavorite } from "./favoris";
 import type { Dirigeant } from "./design/dirigeants";
@@ -2135,6 +2136,20 @@ export function initFicheDossierSystem(deps: {
     if (surLaCarte) $("dossier-read-title").after(surLaCarte);
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
     $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && isAdmin() ? "" : "none";
+    presenterArticle(infosArticle(entry));
+  }
+  function infosArticle(entry: Entry) {
+    const chemin: string[] = [];
+    for (let s = currentSections.find((x) => x.id === entry.section_id); s; s = currentSections.find((x) => x.id === s!.parent_section_id)) chemin.unshift(s.name);
+    const categorie = entry.category_id ? categoryDocs.get(entry.category_id)?.name : "";
+    if (categorie) chemin.unshift(categorie);
+    return {
+      dossier: currentOwner?.label ?? "",
+      chemin,
+      etiquettes: entry.tags || [],
+      creeeLe: dossierEntryDate(entry.created_at),
+      modifieeLe: dossierEntryDate(entry.updated_at),
+    };
   }
   // Bouton « Voir sur la frise » : visible seulement si la fiche est reliée à un point de frise.
   function refreshFriseButton(entryId: string) {
@@ -2179,8 +2194,10 @@ export function initFicheDossierSystem(deps: {
     body.appendChild(buildHemicycleWidget(h.parties || [], h.totalSeats, h));
     $("dossier-read-wordcount").style.display = "none";
     $("dossier-view").scrollTop = 0;
+    retirerArticle();
   }
   function closeEntryReadView() {
+    retirerArticle();
     majFavoriDossier();
     readingEntryId = null;
     $("dossier-entry-read-view").style.display = "none";

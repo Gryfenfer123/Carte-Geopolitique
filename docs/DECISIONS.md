@@ -242,3 +242,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Âge minimum 15 ans ; 2 cases à l'inscription ; version des textes enregistrée (`src/legal/version.ts`, à changer si les conditions changent beaucoup).
 - Suppression de compte : identité effacée, contributions gardées sans auteur ; export des données et demandes de retrait disponibles dans « Mon compte ».
 - Martin ne veut plus confirmer les migrations non destructives : Claude les exécute directement (la fenêtre de confirmation du connecteur Supabase reste un réglage de Martin).
+
+## 2026-12-29 — Lecture des fiches façon article (Martin)
+- La page de lecture met en forme à l'affichage, sans rien changer en base : un paragraphe court tout en gras ou souligné devient un titre ; les gris, noirs et blancs collés sont ignorés, les vraies couleurs gardées. Sommaire à partir de trois titres.
+- Le temps de lecture revient, **sous le titre** (il avait été retiré du bas des fiches le 2026-10-16). La date de création reste en bas.
