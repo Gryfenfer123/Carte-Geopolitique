@@ -36,7 +36,10 @@ export function boutonCarteConflit(entryId: string): HTMLButtonElement | null {
   b.type = "button";
   b.className = "btn-primary bouton-carte-conflit";
   b.innerHTML = PLAN + "<span>Afficher sur la carte</span>";
-  b.addEventListener("click", () => void afficher?.(c));
+  b.addEventListener("click", (e) => {
+    e.stopPropagation(); // sur une carte de la liste, ne pas ouvrir aussi la lecture
+    void afficher?.(c);
+  });
   return b;
 }
 

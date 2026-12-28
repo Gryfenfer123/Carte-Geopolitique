@@ -37,5 +37,6 @@
 .leaflet-tooltip.etiquette-conflit::before { display: none; }
 .leaflet-container path.zone-conflit { fill: #ff6b3d; fill-opacity: .22; stroke: #ff6b3d; stroke-width: 1.4; stroke-dasharray: 4 3; }
 /* Le bouton de la fiche : sur sa propre ligne, à droite, pour ne pas comprimer le titre. */
-.bouton-carte-conflit { display: flex; align-items: center; gap: 9px; width: fit-content; margin: -4px 0 16px auto; padding: 11px 20px; font-size: 14.5px; }
+.bouton-carte-conflit { display: flex; align-items: center; gap: 9px; width: fit-content; margin: 12px 0 0 auto; padding: 11px 20px; font-size: 14.5px; }
+#dossier-read-title + .bouton-carte-conflit { margin: -4px 0 16px auto; }
 .bouton-carte-conflit svg { flex: none; }
