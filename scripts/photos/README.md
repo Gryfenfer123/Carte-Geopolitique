@@ -21,3 +21,6 @@ aucune année ne peuvent pas être identifiées automatiquement.
 ## Cadrage et suivi
 - Chaque photo posée reçoit un cadrage (`#cadre=…`, voir `src/photoFraming.ts`) calculé d'après ses dimensions : pièces/sceaux et images en paysage = image entière, portraits hauts = visée plus haute.
 - Fiche de suivi : `python3 scripts/photos/suivi.py <export.json>` (export = id 8 car., name, dynasty, title, b, d, np, wiki). Garde les cases cochées. Ids cherchés sans résultat : `scripts/photos/etat-recherche.txt` (`id|raison`).
+
+## Remplacement des images d'origine inconnue (images_v2, 2026-12-28)
+`portraits-images-v2.txt` : `id|chemin|licence|auteur|Wikidata` des 530 portraits posés par `supabase/images/images_v2.sql`.

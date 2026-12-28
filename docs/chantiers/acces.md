@@ -63,4 +63,8 @@ Ordre des migrations du chantier : `acces_v2` exécutée, `acces_v3` (comptes) p
 **Toujours en attente** : envoi réel de mails (domaine + SMTP Resend à brancher par Martin), « Confirm email » à désactiver dans Supabase, Site URL / Redirect URLs, essai avec une vraie adresse. Pages légales, CAPTCHA, suppression de compte : étapes suivantes.
 
 ## 2026-12-28 — Images d'origine inconnue (demande n° 1 de Martin : « remplace-les par des images libres »)
-- Couvertures (39) : remplacées par des fichiers Wikimedia Commons, `supabase/images/images_v1.sql` (exécutée par Claude). Anciennes adresses et cadrages dans la table privée `images_remplacees` ; aucun fichier supprimé. Vérifié : 0 couverture téléversée restante, planche contact relue (Robert Ier, baptême de Clovis, cavalier de Magdebourg et portrait de Charlemagne non revus à l'œil). Portraits (833) : en cours.
+- Couvertures (39) : remplacées par des fichiers Wikimedia Commons, `supabase/images/images_v1.sql` (exécutée par Claude). Anciennes adresses et cadrages dans la table privée `images_remplacees` ; aucun fichier supprimé. Vérifié : 0 couverture téléversée restante, planche contact relue (Robert Ier, baptême de Clovis, cavalier de Magdebourg et portrait de Charlemagne non revus à l'œil). Portraits (833) : voir ci-dessous.
+
+- 2026-12-28 (demande n° 1, suite) : images_v2 exécutée — 530 portraits remplacés (contrôle en base : 530/530),
+  anciennes adresses dans `images_remplacees`. **Restent 303 fiches** avec une photo d'origine inconnue
+  (pas d'image libre fiable trouvée, ou candidate écartée au tri). Décision de Martin attendue : les garder ou les retirer.

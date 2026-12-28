@@ -155,3 +155,13 @@ Les noms de fichiers montrent des images récupérées sur le web, **sans licenc
 | 13ecd80d | [Provinces of Nepal german 2018.svg](https://commons.wikimedia.org/wiki/File:Provinces_of_Nepal_german_2018.svg) | CC BY-SA 4.0 | Finanzer |
 | c92e9c7e | [Karte Österreich Bundesländer.svg](https://commons.wikimedia.org/wiki/File:Karte_%C3%96sterreich_Bundesl%C3%A4nder.svg) | CC BY-SA 2.5 | Lencer |
 | 91d0ee41 | [Saintlouis.jpg](https://commons.wikimedia.org/wiki/File:Saintlouis.jpg) | Public domain | Anonyme |
+
+## Portraits de personnages (images_v2, 2026-12-28, demande n° 1)
+
+530 portraits d'origine inconnue remplacés. Liste complète (fiche, fichier Wikimedia Commons, licence, auteur,
+identifiant Wikidata) : `scripts/photos/portraits-images-v2.txt`. Page du fichier : `https://commons.wikimedia.org/wiki/File:<nom>`.
+Licences : Public domain (491), CC BY-SA 4.0 (11), CC BY-SA 3.0 (7), CC BY 2.0 (6), CC BY-SA 2.0 (5), CC0 (5), CC BY 4.0 (4), CC BY 3.0 (1). Les licences CC BY / CC BY-SA demandent de citer
+l'auteur à l'écran (page « Crédits des images » à faire).
+Méthode : image principale (propriété P18) de la fiche Wikidata correspondant au personnage ; tri à l'œil
+(monnaies, sceaux, médailles, statues, bustes, scènes, images illisibles et mineur vivant écartés).
+**Limite** : la ressemblance ou l'identité représentée n'est pas vérifiée une par une par une seconde source.
