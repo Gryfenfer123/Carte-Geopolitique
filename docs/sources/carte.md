@@ -139,3 +139,4 @@ Les stations viennent de la liste COMNAP (usage éducatif et non commercial, ré
 | 2026-12-28 | Fiche de l'Antarctique | IAATO (association des voyagistes antarctiques), chiffres 2024-2025 | https://iaato.org/node/74294 |
 | 2026-12-28 | Fiche de l'Antarctique | NASA, perte de glace de l'Antarctique 2002-2025 | https://svs.gsfc.nasa.gov/31158/ |
 | 2026-12-28 | Fiche de l'Antarctique | NASA, indicateur des calottes glaciaires | https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets |
+| 2026-12-28 | Contour cliquable de l'Antarctique (public/data/raw/ANTARCTIQUE.json, extrait de public/data/countries.geojson) | Natural Earth, pays (domaine public) | https://www.naturalearthdata.com/downloads/50m-cultural-vectors/ |
