@@ -301,3 +301,9 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - Résultat : 128 → 141 États, 269 périodes. Le reste affiche « Aucun drapeau référencé » (empires/dynasties sans drapeau, ou dates non confirmées).
 - Vérifié : `test:historique` (drapeaux inclus), `check:repo`, `build`. Non vérifié : affichage navigateur des nouvelles périodes ; images distantes dépendantes de Commons.
 - Reste : ajouts manuels sourcés pour les grands États modernes (France Ve, Allemagne, etc.), à décider avec Martin.
+
+## Livraison 17 — drapeaux « associés » : 312 États (440 périodes)
+- Demande de Martin : trouver un drapeau pour presque tout, comme sur Google. Nouveau palier **« associé »** : quand Wikidata ne donne qu'UN drapeau (sans date) pour un État, et que le nom du fichier Commons cite l'État, il est affiché sur toute l'existence de l'État, avec la mention « Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté) » — jamais « en vigueur ». Réservé aux États anciens (fin ≤ 1900) ou courts (≤ 60 ans).
+- Les drapeaux « en vigueur » restent ceux qui sont datés et confirmés.
+- Images : la plupart chargées depuis Commons (Wikimedia limite le débit des copies).
+- Vérifié : tests historique, check:repo, build ; fiche datée (Brésil 1850) et « aucun drapeau » (Angleterre 1300) dans le navigateur. Non vérifié : affichage navigateur d'un drapeau « associé » ; justesse historique de chaque drapeau associé (Wikidata + Commons, non revu un par un).

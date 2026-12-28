@@ -7,7 +7,8 @@
 // ---------------------------------------------------------------------------
 
 /** [début, fin (null = jusqu'à la fin de l'État), fichier image, licence, page Commons, titre du fichier] */
-export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string];
+export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string, nature?: "associe"];
+// nature « associe » : drapeau associé à l'État sans date établie (usage traditionnel ou reconstitué) ; absent = drapeau daté et confirmé.
 export type Drapeaux = { version: string; parQid: Record<string, PeriodeDrapeau[]> };
 
 /**

@@ -268,6 +268,27 @@ def main():
                 ecartes.append([q, sorted(noms[q])[0], f, "période chevauchant un autre drapeau du même État (ambigu)"])
             else:
                 retenus[q].append((a, b, f))
+    # Palier « associé » : États sans aucun drapeau daté retenu, dont Wikidata ne donne qu'UN drapeau (sans date). Il est affiché sur toute
+    # l'existence de l'État mais étiqueté « associé, non daté » (jamais « en vigueur »). Garde-fous : le nom du fichier doit citer l'État lui-même
+    # (écarte « Flag of Poland » pour des Polonais de 1830), et l'État doit être ancien (fin <= 1900) ou court (<= 60 ans).
+    mots_vides = set("flag of the and de du la le kingdom empire republic state states county duchy sultanate principality free city province united khanate dynasty banner standard war ensign svg png national old ancient period".split())
+    def mots(t): return {m for m in re.findall(r"[a-zà-ÿ]+", t.lower()) if m not in mots_vides and len(m) > 2}
+    sans_date = collections.defaultdict(set)
+    for q_, n_, f_, r_ in ecartes:
+        if r_.startswith("Wikidata sans date"):
+            sans_date[q_].add(f_)
+    associes = {}
+    for q_, fs in sans_date.items():
+        if q_ in retenus or q_ not in existence or len(fs) != 1:
+            continue
+        f_ = next(iter(fs))
+        d_, e_ = existence[q_]
+        if not (e_ <= 1900 or e_ - d_ <= 60) or not (mots(sorted(noms[q_])[0] if noms[q_] else "") & mots(f_)):
+            continue
+        if f_.lower().endswith(".svg"):
+            associes[q_] = (d_, None if e_ >= 2024 else e_, f_)
+    for q_, t_ in associes.items():
+        retenus[q_].append(t_)
     fichiers = sorted({f for v in retenus.values() for (_, _, f) in v})
     infos = commons(fichiers)
     os.makedirs(DOSSIER_IMG, exist_ok=True)
@@ -317,10 +338,12 @@ def main():
                 ecartes.append([q, sorted(noms[q])[0], f, t["ecart"]])
                 continue
             lignes.append([a, b, t["image"], t["licence"], t["page"], re.sub(r"\.[a-z]+$", "", f).replace("_", " ")])
+            if q in associes and associes[q][2] == f:
+                lignes[-1].append("associe")
         if lignes:
             par_qid[q] = lignes
     sortie = {"version": "1", "construit_le": datetime.date.today().isoformat(), "regle": "Wikidata (P41 daté) et nom du fichier Commons concordants ; voir scripts/historique/preparer_drapeaux.py",
-              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier"], "parQid": par_qid}
+              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier", "(optionnel) 'associe' = drapeau associé à l'État, non daté"], "parQid": par_qid}
     json.dump(sortie, open(os.path.join(DONNEES, "drapeaux.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     json.dump(sorted(ecartes), open(os.path.join(ICI, "drapeaux_ecartes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     # nettoyage : images qui ne servent plus

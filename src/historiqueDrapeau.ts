@@ -35,11 +35,16 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   const bloc = el("figure", p ? "fe-drapeau" : "fe-drapeau fe-drapeau-absent");
   if (!p) {
     bloc.append(el("figcaption", "fe-drapeau-legende", `Aucun drapeau référencé en ${formatAnnee(annee)}`));
-    bloc.title = "Un drapeau n'est affiché que s'il est établi pour cette année précise (voir la méthode en bas de la fiche).";
+    bloc.title = "Aucun drapeau (daté, ou associé à cet État) n'est référencé pour cette année.";
     return bloc;
   }
   const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
-  const legende = el("figcaption", "fe-drapeau-legende", `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `);
+  const associe = p[6] === "associe";
+  const legende = el(
+    "figcaption",
+    "fe-drapeau-legende",
+    associe ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté) · " : `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `,
+  );
   const lien = el("a", "fe-drapeau-source", "Wikimedia Commons");
   lien.href = p[4];
   lien.target = "_blank";
@@ -57,7 +62,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   img.addEventListener("error", () => {
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
-    legende.textContent = `Drapeau référencé pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
+    legende.textContent = `${associe ? "Drapeau associé" : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
     legende.append(lien);
   });
   bloc.append(img, legende);
