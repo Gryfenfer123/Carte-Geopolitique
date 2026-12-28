@@ -64,7 +64,7 @@
    (ce bloc est ici, après la règle de base, sinon celle-ci l'emporterait). */
 @media (max-width: 640px) {
   #fiche-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
-  /* Sous la carte : la rangée de boutons du bas (Légende, Satellite/Vectoriel, thème) doit rester visible. */
+  /* Sous la carte : la rangée de boutons du bas (Légende, thème) doit rester visible. */
   #fiche-panel .card-stamp { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
   .card-top { padding: 22px 18px 12px; }
   .card-body { padding: 0 18px 20px; }

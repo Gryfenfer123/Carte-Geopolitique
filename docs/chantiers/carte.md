@@ -4,6 +4,8 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-28 — Mode « Vectoriel » supprimé à la demande de Martin : bouton et bascule retirés, couche Esri gris sombre supprimée, satellite seul. Styles, outil de mesure et documentation nettoyés.
+
 - **2026-12-28 — outre-mers et valeur au survol (demande de Martin)** : case « Territoires d'outre-mer » dans la légende (**remplacée le 2026-12-28 par un bouton dans la fiche de chaque pays**, voir chantiers/design.md) (54 territoires, noms sans chevauchement, aperçu puis fiche avec le statut propre à chacun) : `src/outreMer.ts`, `scripts/carte/gen_outre_mer.py`. Indicateur affiché : survol ou toucher = pays, valeur entière, unité, année (`src/survolIndicateur.ts`). **Manque faute de source** : économie, géographie et chef-lieu des DROM ; économie/histoire des Açores, Madère, Canaries ; quelques îles inhabitées. Territoire antarctique britannique non repris (revendication gelée par le traité). **Non reçu** : la suite de la demande (organisations internationales, actualités). Chagos à revérifier début 2027.
 
 ### 2026-12-28 — Export : nouveau fond de carte, sur le modèle donné par Martin

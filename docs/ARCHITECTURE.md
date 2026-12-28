@@ -25,7 +25,7 @@ GitHub (branche main) ──push──▶ GitHub Actions : vérifie + construit 
 | Élément | Choix | Remarque |
 |---|---|---|
 | Construction | Vite 8 + TypeScript 6 | `npm run build` = `tsc` puis `vite build` |
-| Carte | Leaflet 1.9 + leaflet.vectorgrid | fonds Esri « World_Dark_Gray_Base » et « World_Imagery » |
+| Carte | Leaflet 1.9 | un seul fond Esri « World_Imagery » (satellite) |
 | Dessin | D3 7 + topojson-client | calque SVG recalé sur Leaflet par `geobridge.ts` |
 | Données | @supabase/supabase-js | authentification + tables + stockage de photos |
 | Export image | `html-to-image` (frises) ; assemblage `<canvas>` direct (carte) | `html2canvas` abandonné, voir `DECISIONS.md` |

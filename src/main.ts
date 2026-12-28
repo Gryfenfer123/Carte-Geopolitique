@@ -74,7 +74,7 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 // ---------------------------------------------------------------------------
 // Coquille HTML — reconstruite pour reprendre, ID pour ID et classe pour
 // classe, la structure de l'artifact source (Project Hailperry :
-// #stage/header/#bottom-panel+#legend/#controls/#style-switch/#search/
+// #stage/header/#bottom-panel+#legend/#controls/#search/
 // rangée d'icônes bas-droite/#tooltip/#source/#link-banner). Les panneaux
 // latéraux complexes (#fiche-panel, #groups-panel, #indicators-panel,
 // #appearance-panel, #chronologie-panel, #notions-panel, #link-editor,
@@ -319,7 +319,7 @@ const map = L.map("map", {
   zoom: 3,
   minZoom: 2,
   // Demande de Martin (2026-10-27) : plus de niveaux de zoom -> plafond relevé de 12 à 16
-  // (= dernier niveau du fond vectoriel Esri). Zoom en niveaux ENTIERS (zoomSnap 1) : un
+  // (valeur conservée de l'ancien plan Esri). Zoom en niveaux ENTIERS (zoomSnap 1) : un
   // essai à 0,5 laissait voir les joints entre tuiles (retour de Martin, 2026-10-27).
   maxZoom: 16,
   zoomSnap: 1,
@@ -338,24 +338,16 @@ const map = L.map("map", {
   // `worldCopyJump` ramène de toute façon le centre dans [-180 ; 180], donc on ne se perd pas.
   maxBounds: L.latLngBounds(L.latLng(-85, -540), L.latLng(85, 540)),
   maxBoundsViscosity: 0.8,
-  // Pas de contrôle Leaflet natif : les boutons +/-/réinitialiser et le
-  // sélecteur de fond de carte sont les nôtres (#controls, #style-switch),
+  // Pas de contrôle Leaflet natif : les boutons +/-/réinitialiser 
+  // sont les nôtres (#controls),
   // câblés plus bas, pour reprendre exactement le même habillage/placement
   // que l'artifact source plutôt que les contrôles par défaut de Leaflet.
   zoomControl: false,
 });
 
-// Deux fonds de carte, tous deux en tuiles Esri (gratuit, sans clé API) :
-// - "Vectoriel" : fond vectoriel gris sombre SANS libellés intégrés (Canvas
-//   World_Dark_Gray_Base) — un fond à libellés (OSM, Voyager...) les
-//   afficherait dans leur langue d'origine et on ne peut pas en changer la
-//   langue sans clé.
-// - "Satellite" : imagerie aérienne/satellite (World_Imagery), également
-//   sans libellés.
-// Les deux boutons #style-photo/#style-vector (câblés plus
-// bas) reprennent la sémantique Satellite/Vectoriel de l'artifact (le
-// troisième mode "Auto" — bascule satellite automatique au-delà d'un
-// certain zoom — a été retiré à la demande de Martin, 2026-10-02).
+// Un seul fond de carte : l'imagerie satellite Esri (World_Imagery, gratuite, sans
+// clé API, sans libellés intégrés). Le plan « Vectoriel » et la bascule de fond ont
+// été supprimés à la demande de Martin (2026-12-28).
 // `crossOrigin: "anonymous"` : nécessaire pour que l'export PNG de la carte
 // (#export-png-btn, voir mapExport.ts) puisse lire les
 // pixels de #map sans que le canvas ne soit "tainted" par ces tuiles
@@ -376,15 +368,6 @@ const map = L.map("map", {
 // — voir style.css : un className passé ici à L.tileLayer() atterrit sur
 // le <div> conteneur de toute la couche, pas sur chaque <img> de tuile,
 // donc ne sert à rien ici (pas besoin de l'option className).
-const vectorLayer = L.tileLayer(
-  "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-  {
-    attribution:
-      '&copy; <a href="https://www.esri.com">Esri</a> — Esri, HERE, Garmin, © OpenStreetMap contributors, GIS User Community',
-    maxZoom: 16,
-    crossOrigin: "anonymous",
-  }
-);
 const satelliteLayer = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {
@@ -401,59 +384,15 @@ document.getElementById("zoom-in")!.addEventListener("click", () => map.zoomIn()
 document.getElementById("zoom-out")!.addEventListener("click", () => map.zoomOut());
 document.getElementById("zoom-reset")!.addEventListener("click", () => map.setView([20, 10], 3, { animate: true }));
 
-// --- Bascule de fond de carte (#style-switch) : Satellite / Vectoriel ------
-// Le mode "Auto" (bascule satellite automatique au-delà d'un certain zoom)
-// a été retiré (demande de Martin, 2026-10-02) : seuls Satellite et
-// Vectoriel restent, chacun choisi explicitement par le bouton correspondant.
-type MapStyleMode = "satellite" | "vector";
-// Mode de base au chargement : satellite, pas vectoriel (demande de Martin,
-// 2026-10-03 : "Le mode de base quand on arrive sur la carte c'est
-// vectorielle, passe en satellite de base") — voir aussi satelliteLayer
-// ajoutée directement à la carte ci-dessus (au lieu de vectorLayer) et le
-// bouton "Satellite" marqué .active par défaut dans le HTML du header.
-let styleMode: MapStyleMode = "satellite";
-function isSatelliteActive(): boolean {
-  return styleMode === "satellite";
-}
-// Opacité du remplissage des pays (calque SVG gLand, voir redrawBorders) :
-// dans l'artifact source, ce remplissage EST le rendu du fond de carte
-// (il n'y a pas de tuiles dessous). Ici, avec de vraies tuiles, le garder
-// semi-opaque en permanence recouvrait l'imagerie satellite d'un voile
-// terne (signalé par Martin). On ne le garde donc semi-opaque qu'en mode
-// Vectoriel (où il remplace visuellement l'absence de relief des tuiles
-// Esri Dark Gray) ; en Satellite, les pays n'ont plus que leur contour.
-function currentLandFillOpacity(): number {
-  return isSatelliteActive() ? 0 : 0.5;
-}
-function applyStyleMode() {
-  const wantSatellite = isSatelliteActive();
-  if (wantSatellite) {
-    if (!map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
-    if (map.hasLayer(vectorLayer)) map.removeLayer(vectorLayer);
-  } else {
-    if (!map.hasLayer(vectorLayer)) vectorLayer.addTo(map);
-    if (map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
-  }
-  gLand.selectAll<SVGPathElement, unknown>("path:not(:hover)").attr("fill-opacity", currentLandFillOpacity());
-}
-const STYLE_BUTTON_IDS: Record<MapStyleMode, string> = {
-  satellite: "style-photo",
-  vector: "style-vector",
-};
-document.querySelectorAll<HTMLButtonElement>("#style-switch button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const mode = (Object.keys(STYLE_BUTTON_IDS) as MapStyleMode[]).find((m) => STYLE_BUTTON_IDS[m] === btn.id);
-    if (!mode) return;
-    styleMode = mode;
-    document.querySelectorAll("#style-switch button").forEach((b) => b.classList.toggle("active", b === btn));
-    applyStyleMode();
-  });
-});
+// Remplissage des pays (calque SVG gLand, voir redrawBorders) : invisible au repos pour
+// laisser voir l'imagerie (seuls les contours restent), teinté au survol.
+const LAND_FILL_OPACITY = 0;
+const LAND_FILL_OPACITY_HOVER = 0.35;
 
 // Detect tile load failures (e.g. sandboxed / offline environments) and show
 // a small notice instead of failing silently — the country layer underneath
-// still renders on the plain dark background either way. Wired to whichever
-// base layer is currently active.
+// still renders on the plain dark background either way. Wired to the
+// base layer.
 let tileErrorCount = 0;
 let tileLoadedOk = false;
 function watchTileLayer(layer: L.TileLayer) {
@@ -470,7 +409,6 @@ function watchTileLayer(layer: L.TileLayer) {
     if (note) note.style.display = "none";
   });
 }
-watchTileLayer(vectorLayer);
 watchTileLayer(satelliteLayer);
 map.on("baselayerchange", () => {
   tileErrorCount = 0;
@@ -791,14 +729,14 @@ function redrawBorders() {
         : null
     )
     .attr("fill", LAND_FILL)
-    .attr("fill-opacity", currentLandFillOpacity())
+    .attr("fill-opacity", LAND_FILL_OPACITY)
     .attr("stroke", LAND_BORDER)
     .attr("stroke-width", 0.7)
     .style("cursor", "pointer")
     .on("mouseover", function () {
       d3.select(this)
         .attr("fill", LAND_FILL_HOVER)
-        .attr("fill-opacity", Math.max(0.35, currentLandFillOpacity() + 0.35))
+        .attr("fill-opacity", LAND_FILL_OPACITY_HOVER)
         .attr("stroke", hoverStroke())
         .attr("stroke-width", 1.4);
     })
@@ -813,7 +751,7 @@ function redrawBorders() {
     .on("mouseout", function (_event, d) {
       d3.select(this)
         .attr("fill", LAND_FILL)
-        .attr("fill-opacity", currentLandFillOpacity())
+        .attr("fill-opacity", LAND_FILL_OPACITY)
         .attr("stroke", LAND_BORDER)
         .attr("stroke-width", 0.7);
       hideEntityTip();

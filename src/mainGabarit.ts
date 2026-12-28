@@ -69,11 +69,6 @@ export const GABARIT_APPLICATION = `
     </div>
     <div id="tooltip" class="panel"></div>
 
-    <div id="style-switch" class="panel">
-      <button id="style-photo" class="active" title="Toujours l'imagerie satellite">Satellite</button>
-      <button id="style-vector" title="Toujours le plan vectoriel">Vectoriel</button>
-    </div>
-
     <div id="info-toggle" class="panel">
       <button id="info-btn" title="Sources" aria-label="Sources"><svg class="icon-svg" style="width:17px;height:17px;" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></button>
     </div>
@@ -115,7 +110,7 @@ export const GABARIT_APPLICATION = `
       </div>
     </div>
 
-    <div id="source">Esri World Imagery / World Dark Gray &middot; Natural Earth (fronti&egrave;res, capitales) &middot; Lloyd's List / World Shipping Council 2024</div>
+    <div id="source">Esri World Imagery &middot; Natural Earth (fronti&egrave;res, capitales) &middot; Lloyd's List / World Shipping Council 2024</div>
 
     <div class="auth-panel" id="auth-panel" hidden>
       <button class="auth-close" id="auth-close" type="button" aria-label="Fermer">&times;</button>

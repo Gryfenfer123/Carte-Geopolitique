@@ -136,7 +136,6 @@ def scenarios(pg):
     yield "fermer l'export", "return __b('Fermer')"
     yield "retour carte", carte
     yield "zoom avant x4", "for(let i=0;i<4;i++){__id('zoom-in'); await new Promise(r=>setTimeout(r,350))}"
-    yield "vectoriel", "return __id('style-vector')"
     yield "thème", "return __id('theme-toggle')"
     yield "zoom arrière", "return __id('zoom-reset')"
     # Les plus gros écrans : le plus grand arbre et la plus grande frise

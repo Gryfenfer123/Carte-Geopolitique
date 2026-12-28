@@ -79,7 +79,7 @@ Détail module par module : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Sources de données et licences
 
-- Fonds de carte : tuiles Esri (World_Dark_Gray_Base, World_Imagery).
+- Fonds de carte : tuiles Esri (World_Imagery).
 - Frontières : jeu de données de pays (`public/data/countries.geojson`).
 - Indicateurs : compilés à partir de sources publiques (CIA Factbook, Banque mondiale,
   OMS/UNICEF, UNESCO, ITU, OCDE, FAS) ; voir `docs/DECISIONS.md`.

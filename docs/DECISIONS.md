@@ -228,3 +228,6 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-28 — Liberté de monétiser (Martin)
 - **Liberté de monétiser (précisé 2026-12-28)** : le site peut devenir payant (abonnement), accueillir de la publicité, et avoir une équipe, sans que les textes l'interdisent. Les Conditions de contribution l'annoncent d'avance ; les contributeurs sont protégés par des engagements (pas de revente à des tiers, mention de l'auteur…). **Avant le premier euro** : migrer l'hébergement (GitHub Pages interdit les sites commerciaux), auditer les licences (SIPRI, COMNAP, Esri), créer la structure, CGV / cookies selon le cas. Voir `docs/legal/README.md`.
 - **Drapeaux « associés » (2026-12-28, demande de Martin)** : un drapeau unique et non daté (Wikidata P41) est affiché, étiqueté « associé, non daté », pour les États anciens ou courts dont le nom de fichier cite l'État. Il n'est jamais présenté comme « en vigueur ».
+
+## 2026-12-28 — Un seul fond de carte (Martin)
+- Le mode **Vectoriel** est supprimé (bouton, couche de tuiles World_Dark_Gray_Base, bascule) ; il ne reste que l'imagerie **Satellite**. Remplace la décision du 2026-10-02 « deux fonds de carte ». Le zoom maximal reste 16 et les réglages « Fond de carte » des organisations (filtres sur le satellite) sont inchangés.

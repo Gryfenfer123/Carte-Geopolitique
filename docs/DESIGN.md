@@ -39,7 +39,7 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 ## Navigation : une seule porte d'entrée par fonction
 - **Menu de gauche** (`src/design/shell.ts`) : Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris ;
   puis les outils Exporter et Sources. Les boutons existants sont **déplacés** (mêmes identifiants, mêmes écouteurs).
-- **Bas gauche** : zoom, pastille « Légende » (calques seulement ; les couleurs sont dans « Paramètres » → « Apparence de la carte »), Satellite/Vectoriel, Jour/Nuit.
+- **Bas gauche** : zoom, pastille « Légende » (calques seulement ; les couleurs sont dans « Paramètres » → « Apparence de la carte »), Jour/Nuit.
 - **Haut** : marque + recherche à gauche ; Mode lecture + compte à droite.
 - **Frises et arbres ne sont PAS dans le menu** : ce sont des entrées d'un dossier de pays (Pays › Histoire › Dynastie…).
   Une chose = un seul endroit.

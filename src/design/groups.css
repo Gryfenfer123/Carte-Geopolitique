@@ -224,10 +224,8 @@ body[data-group-style] path.group-highlight-extra { fill-opacity: .95; }
 .gd-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--d-ink-2); margin: 10px 0 0; cursor: pointer; }
 
 /* ---------- carte allégée quand on explore les organisations ----------
-   Panneau Groupes (ou petite fiche) ouvert : on masque ce qui n'aide pas (légende générale, bascule de fond,
-   mode lecture). La croix du panneau les ramène. */
+   Panneau Groupes (ou petite fiche) ouvert : on masque ce qui n'aide pas (légende générale,    mode lecture). La croix du panneau les ramène. */
 body.groups-focus #legend-pill,
 body.groups-focus #legend,
-body.groups-focus #style-switch,
 body.groups-focus #theme-toggle,
 body.groups-focus #readonly-toggle-btn { display: none !important; }

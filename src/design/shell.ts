@@ -8,7 +8,7 @@
 // Règle de navigation (une seule porte d'entrée par fonction) :
 //   menu de gauche   = les « endroits » (Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris)
 //                      + les outils (Exporter, Sources) ;
-//   bas gauche       = réglages de la carte (zoom, légende des calques, Satellite/Vectoriel, Jour/Nuit) ;
+//   bas gauche       = réglages de la carte (zoom, légende des calques, Jour/Nuit) ;
 //   haut droite      = mode lecture et compte ;
 //   dossier d'un pays = frises et arbres vivent là, rangés dans leurs catégories (pas de doublon dans le menu).
 
@@ -166,9 +166,6 @@ export function initShell(): void {
   // La croix interne de l'ancienne légende referme aussi la pastille.
   document.getElementById("legend-collapse-btn")?.addEventListener("click", () => interrupteurLegende(false));
   dock.appendChild(pilule);
-
-  const fond = document.getElementById("style-switch");
-  if (fond) dock.appendChild(fond);
 
   const jourNuit = el("button", { id: "theme-toggle", class: "dock-round", type: "button" });
   const majBouton = () => {

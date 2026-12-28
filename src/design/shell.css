@@ -140,17 +140,6 @@ header.app-header,
 .dock-pill:active, .dock-round:active { transform: translateY(1px); }
 .dock-pill.active { background: var(--d-sel); color: var(--d-on-sel); }
 
-#style-switch {
-  position: static; display: flex; gap: 0; padding: 3px; height: 40px;
-  background: var(--d-paper); border-radius: var(--d-r-pill);
-  box-shadow: inset 0 0 0 2px var(--d-ink), var(--d-elev-2);
-}
-#style-switch button {
-  height: 34px; padding: 0 14px; border-radius: var(--d-r-pill);
-  font: 600 13px var(--font-ui); color: var(--d-ink); background: transparent;
-}
-#style-switch button.active { background: var(--d-ink); color: var(--d-paper); }
-#style-switch button:not(.active):hover { background: var(--d-paper-2); }
 
 /* Légende des calques : s'ouvre au-dessus de la pastille */
 #bottom-panel {

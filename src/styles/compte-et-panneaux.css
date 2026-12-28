@@ -364,7 +364,7 @@ path.special {
   cursor: pointer;
 }
 .city-label {
-  /* blanc avec contour sombre, quel que soit le thème : lisible sur le satellite comme sur le vectoriel */
+  /* blanc avec contour sombre, quel que soit le thème : lisible sur le satellite */
   fill: #fff;
   font-family: var(--font-ui);
   font-size: 11px;

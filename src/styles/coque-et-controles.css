@@ -3,7 +3,7 @@
    bascule de fond de carte, rangée d'icônes bas-droite, infobulle, puces de
    légende) — reconstruite ID pour ID / classe pour classe sur celle de
    l'artifact source (Project Hailperry, #stage/header/#bottom-panel/
-   #controls/#style-switch/#search/#tooltip/#source/#scale-hint/.chip),
+   #controls/#search/#tooltip/#source/#scale-hint/.chip),
    remplaçant l'ancienne coquille ad-hoc (.map-legend/.legend-chip/
    .entity-tooltip/aside.side-panel...) de ce portage. Toutes les positions
    `absolute` ci-dessous sont relatives à .map-wrap (voir plus haut) : dans
@@ -132,8 +132,6 @@
 }
 #tooltip.visible { opacity: 1; }
 
-/* --- Bascule de fond de carte Auto/Satellite/Vectoriel (bas-droite) ------- */
-#style-switch { right: 16px; bottom: 16px; display: flex; gap: 2px; padding: 3px; }
 /* Mode lecture GLOBAL (point 4b, 2026-10-03 ; repositionné 2026-10-03
    suivant, retour de Martin) — l'ancien bouton flottant (position:absolute,
    z-index:10700 pour rester cliquable par-dessus les overlays plein écran
@@ -154,13 +152,6 @@
   font-weight: 600; padding: 6px 12px; cursor: pointer; transition: border-color 0.15s, color 0.15s;
 }
 #readonly-toggle-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-#style-switch button {
-  appearance: none; border: none; background: transparent;
-  padding: 7px 11px; border-radius: 7px; font-family: inherit; font-size: 12px; color: var(--text);
-  cursor: pointer; white-space: nowrap;
-}
-#style-switch button.active { background: var(--accent); color: var(--d-on-accent); font-weight: 600; }
-#style-switch button:not(.active):hover { background: var(--surface-border); }
 
 /* --- Carte historique "à la GeAcron" (src/historicalMap.ts, demande de
    Martin, 2026-10-06) — rejoint la rangée d'icônes bas-droite existante
@@ -233,7 +224,7 @@
 
 /* --- Rangée d'icônes bas-droite (groupes/indicateurs/apparence/poi/
    export/comparateur/recherche-dossiers/notions/export-tout), empilée
-   au-dessus de #style-switch, mêmes décalages `right` que l'artifact. ---- */
+   en bas à droite, mêmes décalages `right` que l'artifact. ---- */
 #info-toggle, #groups-toggle, #indicators-toggle,
 #export-toggle,
 #compare-toggle, #notions-toggle, #historical-toggle {
