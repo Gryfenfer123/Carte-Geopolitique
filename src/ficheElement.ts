@@ -158,7 +158,7 @@ class EcranElement {
     if (mon !== this.tour) return;
 
     const titre = el("h2", "fe-titre", element.nom);
-    const identite = el("div", "fe-identite", el("p", "fe-surtitre", info.singulier), titre);
+    const identite = el("div", "fe-identite", el("p", "fe-surtitre", element.surtitre ?? info.singulier), titre);
     const actions = el("div", "fe-actions");
     if (element.lon !== null) {
       actions.append(
@@ -174,7 +174,7 @@ class EcranElement {
       modifier.title = "Modifier cette fiche";
       actions.append(modifier);
     }
-    actions.append(boutonFavori({ ref: `element:${ref.categorie}:${ref.slug}`, titre: element.nom, type: info.singulier, contexte: "Fiche de la carte" }));
+    actions.append(boutonFavori({ ref: `element:${ref.categorie}:${ref.slug}`, titre: element.nom, type: element.surtitre ?? info.singulier, contexte: "Fiche de la carte" }));
     const bandeau = el("div", "fe-bandeau", el("div", "fe-bandeau-in", identite, actions));
     bandeau.style.setProperty("--fe-couleur", info.couleur);
 

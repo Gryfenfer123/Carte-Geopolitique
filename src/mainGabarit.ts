@@ -22,6 +22,7 @@ export const GABARIT_APPLICATION = `
       <div id="legend">
         <span class="chip chip-static"><span class="swatch land"></span>Etats reconnus</span>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-disputed"><span class="swatch disputed"></span>Statut contesté</label>
+        <label class="chip chip-toggle"><input type="checkbox" id="toggle-outremer"><span class="dot" style="background:#5fd0c0"></span>Territoires d’outre-mer</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-cities"><span class="dot city"></span>Capitales</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-metropoles"><span class="dot metropole-dot"></span>Grandes métropoles</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-ports"><span class="dot"></span>Grands ports (Top 40)</label>

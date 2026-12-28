@@ -1,0 +1,8 @@
+/* Outre-mers : noms posés sur la carte (voir outreMer.ts). Le halo sombre les garde lisibles sur tous les fonds. */
+.om-nom { background: none; border: 0; }
+.om-nom span {
+  position: absolute; left: 7px; top: -8px; white-space: nowrap; cursor: pointer;
+  font-size: 11px; line-height: 16px; font-weight: 600; color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000;
+}
+.om-nom span:hover { text-decoration: underline; }

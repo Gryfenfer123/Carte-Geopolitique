@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -140,6 +140,18 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Enjeux géopolitiques et environnementaux", ["ressources", "Ressources naturelles potentielles"], ["strategie", "Enjeux stratégiques"], ["rechauffement", "Réchauffement climatique"], ["fonte", "Fonte des glaces"], ["biodiversite", "Protection de la biodiversité"], ["science", "Enjeux scientifiques internationaux"]),
     ],
   },
+  outremer: {
+    singulier: "Territoire ultramarin",
+    pluriel: "Outre-mers et territoires autonomes",
+    calque: "toggle-outremer",
+    couleur: "#5fd0c0",
+    sections: [
+      s("Statut et rattachement", ["statut", "Statut"], ["rattachement", "Rattachement politique et juridique"], ["administration", "Administration"], ["capitale", "Chef-lieu ou capitale"]),
+      s("Population et géographie", ["population", "Population"], ["superficie", "Superficie"], ["geographie", "Géographie"]),
+      s("Économie", ["economie", "Économie"]),
+      s("Histoire", ["histoire", "Repères historiques"], ["particularites", "Particularités"]),
+    ],
+  },
   poi: {
     singulier: "Point d'intérêt",
     pluriel: "Points d'intérêt",
@@ -166,6 +178,8 @@ export type ElementCarte = {
   categorie: Categorie;
   slug: string;
   nom: string;
+  /** Qualification propre à cet élément, affichée à la place du nom de la catégorie. */
+  surtitre?: string;
   donnees: Champ[]; // [libellé, valeur]
   note?: string | null;
   lon: number | null;

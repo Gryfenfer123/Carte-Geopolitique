@@ -5,6 +5,7 @@ import { brancherVilles } from "./villes";
 import { brancherAntarctique } from "./antarctiqueCarte";
 import { nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
 import { brancherFichesLieux, apercuLieu } from "./fichesLieux";
+import { brancherOutreMer } from "./outreMer";
 import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
@@ -28,6 +29,7 @@ import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initContinents } from "./continentsCarte";
 import { initFavoris } from "./favoris";
+import { cacherEpingle, epinglerSurAppui, remplirSurvol, type DonneeSurvol } from "./survolIndicateur";
 import { initCompareSystem } from "./comparateur";
 import "./classement.css"; // le code du classement est chargé à la demande, son style reste à sa place
 import "./croisement.css";
@@ -669,6 +671,10 @@ const flux = initFlux({
   getPays: () => getAllCountryRefs().map((c) => ({ iso: c.isoA3, nom: c.name })),
   choisirAucunIndicateur: () => indicatorsSystem.selectIndicator("refugies", null),
 });
+indicatorsSystem.onSelectionChange(() => {
+  hideEntityTip();
+  cacherEpingle();
+});
 indicatorsSystem.onSelectionChange(() => flux.surChoix(indicatorsSystem.getSelected().cat, indicatorsSystem.getSelected().ind));
 // Liste « Affiché sur la carte », avec un × par élément (src/couchesActives.ts).
 couches = initCouchesActives({ indicateurs: indicatorsSystem, flux, groupes: groupsSystem, conflit: conflitAffiche });
@@ -791,7 +797,13 @@ function redrawBorders() {
         .attr("stroke-width", 1.4);
     })
     // Un territoire contesté porte son propre nom, même calque éteint.
-    .on("mousemove", (event, d) => showEntityTip(event, survolTerritoire(pointGeo(event)) ?? frenchCountryName(d.properties.name)))
+    .on("mousemove", (event, d) => {
+      const nom = frenchCountryName(d.properties.name);
+      const territoire = survolTerritoire(pointGeo(event));
+      // Indicateur affiché : la valeur est celle du pays qui porte la couleur, même sur un territoire contesté.
+      const donnee = indicatorsSystem.donneeSurvol(d.properties as never);
+      showEntityTip(event, territoire ?? nom, donnee && { ...donnee, libelle: territoire ? `${donnee.libelle} (donnée : ${nom})` : donnee.libelle });
+    })
     .on("mouseout", function (_event, d) {
       d3.select(this)
         .attr("fill", LAND_FILL)
@@ -808,6 +820,7 @@ function redrawBorders() {
       if (poiSystem.isPlacementActive()) return;
       if (linksSystem?.handleMapCountryClick(d.properties.iso_a3)) return;
       if (groupsSystem.handleMapCountryClick(d.properties.iso_a3)) return;
+      epinglerSurAppui(frenchCountryName(d.properties.name), indicatorsSystem.donneeSurvol(d.properties as never));
       showCountry(d.properties);
     })
     // Double-clic (point 7, 2026-10-03) : ouvre directement le dossier
@@ -1058,12 +1071,14 @@ const pointGeo = (event: MouseEvent): [number, number] => {
   const p = map.mouseEventToLatLng(event);
   return [p.lng, p.lat];
 };
-function showEntityTip(event: MouseEvent, label: string) {
+function showEntityTip(event: MouseEvent, label: string, donnee: DonneeSurvol | null = null) {
   const wrap = document.querySelector(".map-wrap")! as HTMLElement;
   const b = wrap.getBoundingClientRect();
   tooltipEl.style.left = event.clientX - b.left + "px";
   tooltipEl.style.top = event.clientY - b.top - 12 + "px";
-  tooltipEl.textContent = label;
+  if (!remplirSurvol(tooltipEl, label, donnee)) tooltipEl.textContent = label;
+  // Près du haut de la carte, l'infobulle (plus grande avec un indicateur) passe sous le pointeur.
+  tooltipEl.style.transform = event.clientY - b.top < 160 ? "translate(-50%, 24px)" : "";
   tooltipEl.classList.add("visible");
 }
 function hideEntityTip() {
@@ -1764,6 +1779,11 @@ brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputEle
   capitales: () => cities,
   survol: showEntityTip,
   finSurvol: hideEntityTip,
+});
+brancherOutreMer(map, document.getElementById("toggle-outremer") as HTMLInputElement, {
+  survol: showEntityTip,
+  finSurvol: hideEntityTip,
+  occupe: () => poiSystem.isPlacementActive(),
 });
 brancherAntarctique(map, {
   survol: showEntityTip,

@@ -19,3 +19,7 @@
 - `nb_ambassades` retiré (aucun fichier source récupérable).
 - Effectifs militaires : dernière année 2020.
 - Tables Supabase `indicators` / `indicator_values` inutilisées par le site.
+
+## Dernières nouvelles (la plus récente en haut)
+
+- **2026-12-28 (chantier carte)** : au survol ou au toucher d'un pays, la carte montre la valeur de l'indicateur affiché (`donneeSurvol` ajouté dans `src/indicators.ts`, affichage dans `src/survolIndicateur.ts`).

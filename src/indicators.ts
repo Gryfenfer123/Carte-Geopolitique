@@ -566,8 +566,23 @@ export function initIndicatorsSystem(deps: {
     return formatOwidNumber(v, decimals);
   }
 
+  // Valeur de l'indicateur affiché, pour le survol de la carte (src/survolIndicateur.ts). Même pays que la couleur.
+  function donneeSurvol(props: SovFeatureLike["properties"]) {
+    const meta = owidIndicatorMeta(selected.cat, selected.ind);
+    if (!meta) return null;
+    const e = owidEntry(countryIso3(props), selected.ind);
+    return {
+      libelle: meta.label,
+      // Au survol : le nombre entier, sans arrondi en millions ou milliards (demande de Martin : « valeur exacte »).
+      valeur: !e || e.v === null ? null : meta.unit === "oui/non" ? formatCountryIndicatorValue(e.v, 0, meta.unit) : e.v.toLocaleString("fr-FR", { maximumFractionDigits: meta.decimals }),
+      unite: meta.unit === "oui/non" ? "" : meta.unit,
+      annee: e ? e.y : null,
+    };
+  }
+
   return {
     ready,
+    donneeSurvol,
     openPanel: () => $("indicators-panel").classList.add("open"),
     closePanel: () => $("indicators-panel").classList.remove("open"),
     openAppearancePanel: () => $("appearance-panel").classList.add("open"),

@@ -75,6 +75,7 @@ export function pageHorsCatalogue(deps: DepsPages, c: Carte): Page | null {
   const [genre, a, b] = [c.ref.slice(0, c.ref.indexOf(":")), ...c.ref.slice(c.ref.indexOf(":") + 1).split(/[:|](?=[^:|]*$)/)];
   const base = { ref: c.ref, titre: c.titre, type: c.type, contexte: c.contexte, extrait: c.extrait };
   if (!b) return null;
+  if (genre === "element" && a === "outremer") return { ...base, ouvrir: () => import("./outreMer").then((m) => m.ouvrirFicheOutreMer(b)) };
   if (genre === "element") return { ...base, ouvrir: () => import("./ficheElement").then((m) => m.ouvrirEcranElement(a as Categorie, b, deps.fiches)) };
   if (genre === "etat") return { ...base, ouvrir: () => deps.ouvrirEtat(a, b) };
   if (genre === "evenement") return { ...base, ouvrir: () => deps.ouvrirEvenement(a, b) };
