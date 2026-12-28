@@ -5,11 +5,12 @@ import type { GenreFait } from "./keyInfo";
 const SVG = (inner: string, taille = 22) =>
   `<svg class="icon-svg" viewBox="0 0 24 24" width="${taille}" height="${taille}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 
-/** Une icône par genre d'info clé (monnaie, fête nationale, langues). */
+/** Une icône par genre d'info clé (monnaie, fête nationale, langues, hymne). */
 export const ICONE_FAIT: Record<GenreFait, string> = {
   monnaie: SVG('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/>'),
   fete: SVG('<path d="M5 21V4"/><path d="M5 5h12l-2.2 3.6L17 12H5"/>'),
   langues: SVG('<path d="M4 5.5h16v10.5H12l-4.5 3.5V16H4Z"/><path d="M8 9.5h8"/><path d="M8 12.5h5"/>'),
+  hymne: SVG('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
   autre: SVG('<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.5"/>'),
 };
 

@@ -151,3 +151,21 @@ Conventions de calcul (dans `src/continentsModel.ts`, testées par `npm run test
 - Les continents qui chevauchent l'antiméridien (Asie : Tchoukotka) sont cadrés sur le plus petit arc de longitudes.
 - Antarctique : latitude limitée à 85° S, limite de la projection de la carte.
 - Zoom : entier (comme le reste de la carte), plafonné à 6, avec marges pour le menu de gauche, les boutons du bas et un éventuel panneau ouvert à droite.
+
+## Hymnes nationaux (2026-12-28, demande de Martin ; migration `design_v9`, 197 pays)
+
+Une ligne « Hymne national : titre dans la langue d'origine (traduction française) » est ajoutée dans les Infos clés, juste sous « Langue(s) parlée(s) » (à la fin si cette ligne manque). **Ligne écrite pour 197 pays sur 199** : pas de ligne pour le Sahara occidental (territoire sans hymne reconnu), la Mauritanie (aucun titre fiable : le Factbook n'en donne pas) ni la ligne technique `-99` (doublon de la France dans les données de la carte, sans texte).
+
+| Ce qui est utilisé | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Titre, traduction et statut de l'hymne de chaque pays (rubrique « National anthem(s) » : titre, auteurs, date d'adoption, remarques), lus dans les 254 fiches du jeu de données | CIA World Factbook, rubrique Gouvernement › Hymne national (jeu `factbook/factbook.json`, lu le 2026-12-28) | https://github.com/factbook/factbook.json ; https://www.cia.gov/the-world-factbook/field/national-anthem | Domaine public (CC0) | Institutionnelle |
+| Recoupement et cas particuliers (hymne royal ≠ hymne national, changements récents, statut de fait) | Wikipédia, « List of national anthems » et pages « National anthem of … » ; nationalanthems.info ; presse (AP, Fox News pour le Nigeria, North Africa Post pour le Niger) | https://en.wikipedia.org/wiki/List_of_national_anthems ; https://nationalanthems.info/ne.htm | Wikipédia CC BY-SA (piste, jamais preuve) | Pistes ; chaque désaccord avec le Factbook est tranché ci-dessous |
+
+**Où je n'ai PAS suivi le Factbook** (il donne parfois l'hymne royal à la place de l'hymne national, ou un titre générique) :
+- Royaumes du Commonwealth (Antigua-et-Barbuda, Australie, Bahamas, Belize, Canada, Grenade, Jamaïque, Îles Salomon, Saint-Christophe-et-Niévès, Sainte-Lucie, Saint-Vincent, Tuvalu, Papouasie-Nouvelle-Guinée) : le Factbook y met « God Save the King » (hymne royal) ; j'ai écrit l'hymne propre au pays. Royaume-Uni : « God Save the King ». Nouvelle-Zélande : les deux hymnes, de statut égal (note du Factbook).
+- Danemark : deux hymnes de statut égal (« Der er et yndigt land » et l'hymne royal « Kong Christian… »), comme l'indique le Factbook. Norvège : hymne national « Ja, vi elsker dette landet » (le Factbook ne donne que l'hymne royal). Suède : « Du gamla, du fria » (hymne de fait, jamais fixé par une loi) ; le Factbook ne donne que l'hymne royal. Luxembourg : « Ons Heemecht » (le Factbook donne « De Wilhelmus », hymne grand-ducal). Thaïlande : « Phleng Chat Thai » (le Factbook donne l'hymne royal).
+- Autres corrections : Afrique du Sud (hymne composite), Bolivie, Espagne (« Marcha Real », sans paroles), Suisse (« Cantique suisse », quatre titres selon la langue).
+- **Afghanistan** : aucun hymne fixé par les textes depuis août 2021 ; le Factbook donne encore « Milli Surood » (hymne de l'ancienne République, abandonné) ; je note l'hymne de fait des talibans (nasheed « Dā də bātorāno kor »), source : Wikipédia + nationalanthems.info (**deux pistes seulement : à relire**).
+- Changements récents pris en compte : Nigeria (retour à « Nigeria, We Hail Thee », mai 2024), Niger (« L'Honneur de la Patrie », juin 2023). L'hymne de la Confédération des États du Sahel (« Sahel Benkan », 2025) est celui de l'AES, pas celui des trois pays.
+
+**À relire par Martin** (titre ou traduction moins certains, conforme au Factbook mais sans seconde source solide) : Émirats (« Ishy Bilady »), Arabie saoudite, Oman, Yémen, Maroc, Palestine (« Fidāʾī », absente du Factbook), Taïwan (le titre officiel est celui de l'hymne du Kuomintang), Kosovo (« Europe », sans paroles), Bosnie-Herzégovine (sans paroles officielles), Israël (hymne de fait avant 2004), Corée du Sud (« Aegukga », statut de fait). Les traductions françaises sont les miennes (littérales) ; les titres de langue d'origine sont donnés en alphabet latin usuel.

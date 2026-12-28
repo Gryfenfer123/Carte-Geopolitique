@@ -44,3 +44,6 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
   Prochaine étape : brancher les panneaux d'outils (indicateurs, arbres) si Martin le souhaite ; photos des dirigeants manquants.
 
 - 2026-12-28 — **Organisations : année de création à droite** dans l'en-tête (`groupHero.ts`, `groups.css`) : à gauche les données actuelles (pays au total, statuts), à droite la donnée historique, séparée par un filet en pointillé ; sur mobile les statuts passent sur deux colonnes et l'année reste à droite.
+
+- 2026-12-28 — **Hymne national dans les Infos clés** : nouvelle ligne sous « Langue(s) parlée(s) » (icône note de musique), 197 pays renseignés (`design_v9`, exécutée et contrôlée dans la base : 197 lignes, 0 en double), Iran remis au même format ; `keyInfo.ts` reconnaît le libellé « Hymne » (et la faute « Hymne nationale »). Sources et cas particuliers : `docs/sources/design.md`.
+  Prochaine étape : relecture par Martin des cas listés en fin de section ; Mauritanie, Sahara occidental sans ligne.

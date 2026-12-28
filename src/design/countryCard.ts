@@ -98,8 +98,8 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   const zoneEdition = el("div", "card-edit");
   const aideEdition = el("p", "card-aide");
   aideEdition.textContent = "Une information par ligne, sous la forme « Libellé : valeur ».";
-  infos.placeholder = "Monnaie : …\nFête nationale : …\nLangue(s) parlée(s) : …";
-  infos.rows = 4;
+  infos.placeholder = "Monnaie : …\nFête nationale : …\nLangue(s) parlée(s) : …\nHymne national : …";
+  infos.rows = 5;
   zoneEdition.append(aideEdition, infos);
   const modifier = el("button", "card-act edit-control");
   modifier.type = "button";

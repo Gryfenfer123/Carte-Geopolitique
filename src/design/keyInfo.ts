@@ -4,10 +4,11 @@
 //   Monnaie : Couronne islandaise
 //   Fête nationale : 17 juin
 //   Langue(s) parlée(s) : Islandais
+//   Hymne national : Ísland ögrum skorið (« Islande, aux flancs découpés »)
 // POURQUOI on ne change pas le format : le texte reste modifiable tel quel dans la fiche (même champ, même enregistrement) ;
 // la carte du pays se contente de le LIRE pour l'afficher en lignes lisibles.
 
-export type GenreFait = "monnaie" | "fete" | "langues" | "autre";
+export type GenreFait = "monnaie" | "fete" | "langues" | "hymne" | "autre";
 
 export interface Fait {
   /** Libellé tel qu'écrit (vide pour une ligne libre sans « : »). */
@@ -26,6 +27,7 @@ function genreDe(libelle: string): GenreFait {
   if (n.startsWith("monnaie") || n.startsWith("devise")) return "monnaie";
   if (n.startsWith("fetenationale") || n === "fete") return "fete";
   if (n.startsWith("langue")) return "langues";
+  if (n.startsWith("hymne")) return "hymne"; // « Hymne national » (et la faute « Hymne nationale » déjà saisie pour l'Iran)
   return "autre";
 }
 
