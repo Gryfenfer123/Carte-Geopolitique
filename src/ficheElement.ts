@@ -3,6 +3,7 @@
 
 import { CATEGORIES } from "./ficheElementModel";
 import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte, Section } from "./ficheElementModel";
+import { noteCorrigee, preparerNotes } from "./notesCarte";
 
 /** Ce que la carte fournit à l'écran. */
 export type CarteFiches = {
@@ -12,9 +13,6 @@ export type CarteFiches = {
   /** Contenu fourni par la carte elle-même (métropoles, capitales, territoires) au lieu d'un fichier par catégorie. */
   contenu?: (categorie: Categorie, slug: string) => Promise<ContenuFiche | undefined>;
 };
-
-/** Ces fiches s'ouvrent sur le côté : la carte reste visible. */
-const LATERALES: Categorie[] = ["metropole", "capitale", "territoire", "antarctique"];
 
 type Ref = { categorie: Categorie; slug: string };
 
@@ -98,9 +96,6 @@ class EcranElement {
     if (!this.estOuverte()) this.declencheur = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.carte = carte;
     this.pile = [{ categorie, slug }];
-    const cote = LATERALES.includes(categorie);
-    this.racine.classList.toggle("fe-cote", cote);
-    this.racine.setAttribute("aria-modal", String(!cote));
     this.racine.classList.add("open");
     this.racine.focus({ preventScroll: true });
     void this.rendre();
@@ -144,6 +139,7 @@ class EcranElement {
     let contenu: ContenuFiche | undefined;
     let echec = false;
     try {
+      await preparerNotes();
       contenu = carte.contenu ? await carte.contenu(ref.categorie, ref.slug) : (await chargerContenu(ref.categorie))[ref.slug];
     } catch {
       echec = true;
@@ -167,7 +163,7 @@ class EcranElement {
     const corps = el("div", "fe-corps");
     if (echec) corps.append(el("p", "fe-ecarte", "Le contenu sourcé n'a pas pu être chargé (connexion réseau ?)."));
     if (contenu?.avertissement) corps.append(el("p", "fe-ecarte", contenu.avertissement));
-    const bref = this.enBref(element);
+    const bref = this.enBref(element, noteCorrigee(ref.categorie, ref.slug) ?? element.note);
     if (bref) corps.append(bref);
     if (!contenu && !echec) {
       corps.append(el("p", "fe-ecarte", "Cette fiche n'est pas encore documentée. Les rubriques prévues sont listées ci-dessous ; elles seront remplies avec leurs sources."));
@@ -181,11 +177,11 @@ class EcranElement {
     if (this.pile.length > 1) titre.focus({ preventScroll: true });
   }
 
-  private enBref(element: ElementCarte): HTMLElement | null {
-    if (element.donnees.length === 0 && !element.note) return null;
+  private enBref(element: ElementCarte, note: string | null | undefined): HTMLElement | null {
+    if (element.donnees.length === 0 && !note) return null;
     const dl = el("dl", "fe-bref");
     for (const [libelle, valeur] of element.donnees) dl.append(el("dt", null, libelle), el("dd", null, valeur));
-    if (element.note) dl.append(el("dt", null, "Note de la carte"), el("dd", null, element.note));
+    if (note) dl.append(el("dt", null, "Note de la carte"), el("dd", null, note));
     return el("section", "fe-section", el("h3", null, "Repères de la carte"), dl);
   }
 

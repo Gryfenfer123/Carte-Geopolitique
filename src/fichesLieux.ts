@@ -1,7 +1,9 @@
-// Fiches latérales des métropoles, des capitales, des territoires contestés et de l'Antarctique (demande de Martin, 2026-12-28).
+// Aperçus et fiches des métropoles, des capitales, des territoires contestés et de l'Antarctique (demande de Martin, 2026-12-28).
 // Même écran que les autres fiches (ficheElement.ts) ; ce module lui fournit les données de ces trois catégories.
 import * as d3 from "d3";
+import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
+import { CATEGORIES } from "./ficheElementModel";
 import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte } from "./ficheElementModel";
 import { lireVille, population, slugVille, villeDeLaCapitale } from "./villesModel";
 import type { LigneVille, Ville } from "./villesModel";
@@ -113,8 +115,27 @@ const carteLieux: CarteFiches = {
     categorie === "antarctique" ? ficheAntarctique[slug] : categorie === "territoire" ? fichesTerritoires[slug] : contenuVille(categorie, slug),
 };
 
-export function ouvrirFicheLieu(categorie: CategorieLieu, slug: string): void {
-  void Promise.all([preparer(), import("./ficheElement")])
-    .then(([, ecran]) => ecran.ouvrirEcranElement(categorie, slug, carteLieux))
-    .catch((e) => console.error("Fiche : chargement impossible", e));
+/** Encadré d'aperçu d'une métropole, d'une capitale, d'un territoire ou de l'Antarctique. */
+export function apercuLieu(categorie: CategorieLieu, slug: string): void {
+  void preparer()
+    .then(() => {
+      const element = carteLieux.trouver(categorie, slug);
+      if (!element) return;
+      const champs =
+        categorie === "territoire" ? fichesTerritoires[slug]?.champs : categorie === "antarctique" ? ficheAntarctique[slug]?.champs : contenuVille(categorie, slug)?.champs;
+      const lignes: [string, string][] = [];
+      const ajoute = (libelle: string, texte: string | undefined) => { if (texte) lignes.push([libelle, texte]); };
+      if (categorie === "territoire") {
+        ajoute("Souveraineté revendiquée", champs?.souverainete?.texte);
+        ajoute("Contrôle effectif", champs?.controle?.texte);
+      } else if (categorie === "antarctique") {
+        ajoute("Statut", champs?.statut?.texte.split(". ")[0] + ".");
+      } else {
+        ajoute("Pays", champs?.pays?.texte);
+        ajoute("Zone urbaine (ONU)", champs?.urbaine?.texte.split(" (")[0]);
+      }
+      montrerApercu({ categorie, slug, nom: element.nom, type: CATEGORIES[categorie].singulier, lignes, note: element.note, carte: carteLieux });
+    })
+    .catch((e) => console.error("Aperçu : chargement impossible", e));
+
 }

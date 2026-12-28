@@ -3,7 +3,7 @@ import { brancherConflits } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherAntarctique } from "./antarctiqueCarte";
 import { nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
-import { brancherFichesLieux, ouvrirFicheLieu } from "./fichesLieux";
+import { brancherFichesLieux, apercuLieu } from "./fichesLieux";
 import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
@@ -21,7 +21,7 @@ import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
 import { cleFleuve, nomLac, creerCarteFiches, type DonneesCarte } from "./ficheElementCarte";
-import { boutonFicheElement } from "./ficheElementLien";
+import { brancherApercu, montrerApercu } from "./apercu";
 import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
@@ -546,22 +546,12 @@ type CountryProps = {
   continent: string;
 };
 
-const panelTitle = document.getElementById("infra-panel-title")!;
 const panelBody = document.getElementById("infra-panel-body")!;
 document.getElementById("infra-panel-close")!.addEventListener("click", () => {
   document.getElementById("infra-panel")!.classList.remove("open");
 });
 
 let selectedCountry: CountryProps | null = null;
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 // ---------------------------------------------------------------------------
 // Fiche pays + dossier complet — porté de l'artifact source dans
@@ -1152,24 +1142,22 @@ function hideEntityTip() {
 // L'artifact ouvre ici une "fiche" complète (dossier persistant, hors
 // périmètre de ce portage). On affiche à la place, dans le même panneau
 // latéral que les pays, un résumé minimal de l'entité cliquée.
-function showInfraEntity(kindLabel: string, name: string, lines: [string, string][], fiche?: [Categorie, string]) {
+function showInfraEntity(kindLabel: string, name: string, lines: [string, string][], fiche: [Categorie, string]) {
+  montrerApercu({
+    categorie: fiche[0],
+    slug: fiche[1],
+    nom: name,
+    type: kindLabel,
+    lignes: lines.filter(([k]) => k !== "Note"),
+    note: lines.find(([k]) => k === "Note")?.[1],
+    carte: carteFiches,
+  });
+}
+brancherApercu(() => {
   selectedCountry = null;
   selectionLayer.select(null);
   closeOtherSidePanels("infra-panel");
-  document.getElementById("infra-panel")!.classList.add("open");
-  panelTitle.textContent = name;
-  panelBody.classList.remove("empty");
-  panelBody.innerHTML = `
-    <dl>
-      <dt>Type</dt>
-      <dd>${escapeHtml(kindLabel)}</dd>
-      ${lines
-        .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
-        .join("")}
-    </dl>
-  `;
-  if (fiche) panelBody.appendChild(boutonFicheElement(fiche[0], fiche[1], carteFiches));
-}
+});
 
 const carteFiches = creerCarteFiches({
   donnees: () => ({
@@ -1335,8 +1323,8 @@ const poiSystem = initPoiSystem({
     linksSystem?.exitLinkMode();
     if (groupsSystem.isMapAddModeActive()) groupsSystem.exitMapAddMode();
   },
-  closeOtherSidePanels: (exceptId) => closeOtherSidePanels(exceptId),
-  boutonFiche: (id) => boutonFicheElement("poi", id, carteFiches),
+  apercu: (poi, actions) =>
+    montrerApercu({ categorie: "poi", slug: poi.id, nom: poi.name, type: "Point d'intérêt", note: poi.note, carte: carteFiches, ...actions }),
   openAuthPanel: () => openAuthPanel(),
   showBanner: (text) => {
     const banner = document.getElementById("link-banner");
@@ -1512,7 +1500,7 @@ function redrawInfraLayers() {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
         hideEntityTip();
-        ouvrirFicheLieu("territoire", slugify(nomTerritoire(d.properties)));
+        apercuLieu("territoire", slugify(nomTerritoire(d.properties)));
       });
   }
 
@@ -1749,7 +1737,7 @@ function redrawInfraLayers() {
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        ouvrirFicheLieu("capitale", capitalSlug(d));
+        apercuLieu("capitale", capitalSlug(d));
       });
   }
 }
@@ -1850,8 +1838,7 @@ brancherAntarctique(map, {
   // Placement d'un point d'intérêt en cours : le clic sert à le poser (map.on("click")).
   occupe: () => poiSystem.isPlacementActive(),
   ouvrir: () => {
-    closeOtherSidePanels("fiche-element-view");
-    ouvrirFicheLieu("antarctique", "antarctique");
+    apercuLieu("antarctique", "antarctique");
   },
 });
 brancherConflits(map, document.getElementById("toggle-conflits") as HTMLInputElement, {
@@ -2064,7 +2051,7 @@ function selectStaticSearchEntry(entry: StaticSearchEntry) {
     const d = cities.find((c) => capitalSlug(c) === entry.id);
     if (!d) return;
     flyToLonLat([d.lon, d.lat], 7);
-    ouvrirFicheLieu("capitale", capitalSlug(d));
+    apercuLieu("capitale", capitalSlug(d));
   }
 }
 

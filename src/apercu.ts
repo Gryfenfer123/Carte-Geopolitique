@@ -1,0 +1,123 @@
+// Petit encadré d'aperçu d'un élément de la carte (demande de Martin, 2026-12-28) : nom, type, informations
+// synthétiques, « Ouvrir la fiche ». La fiche complète (ficheElement.ts) ne s'ouvre qu'avec ce bouton.
+// L'encadré est l'ancien panneau #infra-panel, réduit à la hauteur de son contenu (design/apercu.css).
+import "./design/apercu.css";
+import { boutonFicheElement } from "./ficheElementLien";
+import type { CarteFiches } from "./ficheElement";
+import type { Categorie } from "./ficheElementModel";
+import { enregistrerNote, noteCorrigee, preparerNotes } from "./notesCarte";
+
+export type Apercu = {
+  categorie: Categorie;
+  slug: string;
+  nom: string;
+  type: string;
+  lignes?: [string, string][];
+  note?: string | null;
+  carte: CarteFiches;
+  /** Pour les points d'intérêt, dont la note vit dans leur propre table. */
+  enregistrer?: (texte: string) => Promise<void>;
+  supprimer?: () => Promise<boolean>;
+};
+
+let preparer: () => void = () => {};
+/** La carte dit comment libérer le côté droit (autres panneaux, pays sélectionné). */
+export const brancherApercu = (avant: () => void): void => void (preparer = avant);
+
+let tour = 0; // une réponse en retard ne doit pas écraser l'aperçu demandé ensuite
+
+const panneau = () => document.getElementById("infra-panel")!;
+
+function noeud<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
+  const e = document.createElement(balise);
+  e.className = classe;
+  e.textContent = texte;
+  return e;
+}
+function bouton(classe: string, texte: string, surClic: () => void): HTMLButtonElement {
+  const b = noeud("button", classe, texte);
+  b.type = "button";
+  b.addEventListener("click", surClic);
+  return b;
+}
+const CRAYON =
+  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+export function montrerApercu(a: Apercu): void {
+  const mon = ++tour;
+  preparer();
+  panneau().classList.add("open");
+  dessiner(a);
+  if (!a.enregistrer) {
+    void preparerNotes().then(() => {
+      // Ne redessine que si une correction existe et que rien d'autre n'a été demandé entre-temps.
+      if (mon === tour && noteCorrigee(a.categorie, a.slug) !== undefined) dessiner(a);
+    });
+  }
+}
+
+function noteDe(a: Apercu): string {
+  return (a.enregistrer ? a.note : noteCorrigee(a.categorie, a.slug) ?? a.note) ?? "";
+}
+
+function dessiner(a: Apercu): void {
+  document.getElementById("infra-panel-title")!.textContent = a.nom;
+  const corps = document.getElementById("infra-panel-body")!;
+  corps.classList.remove("empty");
+  corps.replaceChildren(noeud("p", "ap-type", a.type));
+
+  if (a.lignes?.length) {
+    const dl = noeud("dl", "ap-lignes");
+    for (const [libelle, valeur] of a.lignes) dl.append(noeud("dt", "", libelle), noeud("dd", "", valeur));
+    corps.append(dl);
+  }
+  const note = noteDe(a);
+  if (note) corps.append(noeud("p", "ap-note", note));
+
+  const modifier = bouton("ap-modifier edit-control", "", () => editer(a));
+  modifier.innerHTML = CRAYON;
+  modifier.title = "Modifier la note";
+  modifier.setAttribute("aria-label", "Modifier la note");
+  const actions = noeud("div", "ap-actions");
+  actions.append(boutonFicheElement(a.categorie, a.slug, a.carte), modifier);
+  corps.append(actions);
+}
+
+function editer(a: Apercu): void {
+  const corps = document.getElementById("infra-panel-body")!;
+  const champ = noeud("textarea", "ap-champ");
+  champ.rows = 5;
+  champ.maxLength = 2000;
+  champ.value = noteDe(a);
+  champ.setAttribute("aria-label", "Note de " + a.nom);
+  const etat = noeud("p", "ap-etat", a.enregistrer ? "" : "Laisser vide pour revenir à la note d'origine.");
+
+  const valider = bouton("btn-primary", "Enregistrer", () => {
+    valider.disabled = true;
+    const texte = champ.value.trim();
+    const suite = a.enregistrer
+      ? a.enregistrer(texte).then(() => void (a.note = texte))
+      : enregistrerNote(a.categorie, a.slug, texte);
+    suite
+      .then(() => dessiner(a))
+      .catch((e) => {
+        console.error("Note non enregistrée :", e);
+        etat.textContent = "Échec de l'enregistrement (droits ou connexion).";
+        valider.disabled = false;
+      });
+  });
+  const actions = noeud("div", "ap-actions");
+  actions.append(valider, bouton("btn-small", "Annuler", () => dessiner(a)));
+  corps.replaceChildren(noeud("p", "ap-type", a.type), champ, etat, actions);
+  if (a.supprimer) {
+    const del = bouton("btn-small ap-supprimer", "Supprimer ce point d'intérêt", () => {
+      del.disabled = true;
+      void a.supprimer!().then((ok) => {
+        if (ok) panneau().classList.remove("open");
+        else del.disabled = false;
+      });
+    });
+    corps.append(del);
+  }
+  champ.focus();
+}

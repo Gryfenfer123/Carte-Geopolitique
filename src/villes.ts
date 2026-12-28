@@ -2,7 +2,7 @@
 import L from "leaflet";
 import { lireVille, rayonVille, slugVille, villeDeLaCapitale, villeVisible } from "./villesModel";
 import type { LigneVille, Ville } from "./villesModel";
-import { ouvrirFicheLieu } from "./fichesLieux";
+import { apercuLieu } from "./fichesLieux";
 import type { Capitale } from "./fichesLieux";
 
 export type OptionsVilles = {
@@ -33,7 +33,7 @@ export function brancherVilles(map: L.Map, caseACocher: HTMLInputElement, o: Opt
       point.on("click", (e) => {
         L.DomEvent.stopPropagation(e.originalEvent);
         o.finSurvol();
-        ouvrirFicheLieu("metropole", slugVille(v));
+        apercuLieu("metropole", slugVille(v));
       });
       calque.addLayer(point);
     }

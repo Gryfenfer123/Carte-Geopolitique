@@ -64,12 +64,8 @@ export function initPoiSystem(deps: {
   // src/groups.ts (ajout de pays à un groupe) et src/links.ts (création de
   // lien), qui s'annulent mutuellement entre eux de la même façon.
   onBeforeMapAddMode?: () => void;
-  // Panneau latéral partagé (#infra-panel) déjà câblé dans main.ts (titre/
-  // corps/fermeture/closeOtherSidePanels) — on le réutilise pour afficher un
-  // POI cliqué (avec un bouton Supprimer), au lieu de dupliquer un panneau.
-  closeOtherSidePanels: (exceptId: string) => void;
-  /** Bouton « Ouvrir la fiche » du point d\'intérêt (ficheElementLien.ts). */
-  boutonFiche: (id: string) => HTMLElement;
+  // Encadré d'aperçu (src/apercu.ts), avec la modification de la note et la suppression.
+  apercu: (poi: PoiEntry, actions: { enregistrer: (texte: string) => Promise<void>; supprimer: () => Promise<boolean> }) => void;
   // Ouvre le panneau de connexion (réutilise #auth-trigger) quand on tente
   // de créer un POI sans être connecté.
   openAuthPanel: () => void;
@@ -280,51 +276,18 @@ export function initPoiSystem(deps: {
     return true;
   }
 
-  // --- Affichage/suppression d'un POI cliqué (réutilise #infra-panel) ---
+  // --- Aperçu d'un POI cliqué (note modifiable et suppression, réservées aux éditeurs) ---
+  async function enregistrerNotePoi(poi: PoiEntry, texte: string): Promise<void> {
+    if (!isAdmin()) throw new Error("Droits d'édition insuffisants");
+    const { error } = await supabase.from("map_features").update({ note: texte || null }).eq("id", poi.id);
+    if (error) throw error;
+    poi.note = texte || null;
+  }
   function showPoi(poi: PoiEntry) {
-    deps.closeOtherSidePanels("infra-panel");
-    const panel = document.getElementById("infra-panel")!;
-    const title = document.getElementById("infra-panel-title")!;
-    const body = document.getElementById("infra-panel-body")!;
-    panel.classList.add("open");
-    title.textContent = poi.name;
-    body.classList.remove("empty");
-    body.replaceChildren();
-
-    const dl = document.createElement("dl");
-    const dt = document.createElement("dt");
-    dt.textContent = "Type";
-    const dd = document.createElement("dd");
-    dd.textContent = "Point d'intérêt";
-    dl.append(dt, dd);
-    if (poi.note) {
-      const dt2 = document.createElement("dt");
-      dt2.textContent = "Note";
-      const dd2 = document.createElement("dd");
-      dd2.textContent = poi.note;
-      dl.append(dt2, dd2);
-    }
-    body.appendChild(dl);
-    body.appendChild(deps.boutonFiche(poi.id));
-
-    if (isAdmin()) {
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "btn-small edit-control";
-      delBtn.style.marginTop = "10px";
-      delBtn.textContent = "Supprimer ce point d'intérêt";
-      delBtn.addEventListener("click", async () => {
-        delBtn.disabled = true;
-        const ok = await deletePoi(poi);
-        if (ok) {
-          panel.classList.remove("open");
-        } else {
-          delBtn.disabled = false;
-          delBtn.textContent = "Échec de la suppression — réessayer";
-        }
-      });
-      body.appendChild(delBtn);
-    }
+    deps.apercu(poi, {
+      enregistrer: (texte) => enregistrerNotePoi(poi, texte),
+      supprimer: () => deletePoi(poi),
+    });
   }
 
   // --- Calque carte -------------------------------------------------------

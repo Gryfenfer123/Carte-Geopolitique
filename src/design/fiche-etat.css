@@ -142,8 +142,3 @@
 .pont-bloc:empty { display: none; }
 .pont-titre { margin: 0 0 6px; font: 600 11.5px/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-ink-2); }
 #historical-view .pont-retour { position: absolute; top: 64px; right: 14px; z-index: 1200; }
-
-/* Fiche latérale (métropoles, capitales, territoires contestés) : mêmes codes, la carte reste visible à gauche. */
-#fiche-element-view.fe-cote { left: auto; width: min(480px, 100%); border-left: 1.5px solid var(--d-ink); box-shadow: var(--d-elev-1); }
-#fiche-element-view.fe-cote .fe-bref { grid-template-columns: 1fr; gap: 2px; }
-#fiche-element-view.fe-cote .fe-bref dd { margin-bottom: 10px; }
