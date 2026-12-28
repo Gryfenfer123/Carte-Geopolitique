@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 
 const memoire = new Map();
-globalThis.localStorage = { getItem: (k) => memoire.get(k) ?? null, setItem: (k, v) => memoire.set(k, String(v)), removeItem: (k) => memoire.delete(k) };
+globalThis.localStorage = { getItem: (k) => memoire.get(k) ?? null, setItem: (k, v) => memoire.set(k, String(v)), removeItem: (k) => memoire.delete(k), key: (i) => [...memoire.keys()][i] ?? null, get length() { return memoire.size; } };
 globalThis.window = globalThis;
 
 const M = await import("../../node_modules/.cache/tableau/tableauModel.js");
@@ -62,16 +62,14 @@ const attendre = () => new Promise((r) => setTimeout(r, 3)); // deux écritures 
 const nouveau = () => creerStockage(base, () => {}, (x) => (recu = x));
 let recu = null;
 
-// Un favori ajouté sans compte rejoint le compte à la connexion, même si le compte a déjà un tableau.
+// Sans compte : rien n'est gardé, et rien ne passe au premier qui se connecte.
 let s = nouveau();
 const anonyme = await s.charger(null);
 anonyme.cartes.push(carte("anon", 0, 0));
 s.enregistrer(anonyme);
+assert.equal(memoire.size, 0);
 ligne = { user_id: "u1", data: avec("compte"), updated_at: "2026-01-01T00:00:00.000Z" };
-assert.deepEqual(refs(await s.charger("u1")), ["anon", "compte"]);
-await s.envoyer();
-assert.deepEqual(refs(ligne.data), ["anon", "compte"]);
-assert.equal(memoire.get("atlas-tableau:anonyme"), undefined);
+assert.deepEqual(refs(await s.charger("u1")), ["compte"]);
 
 // Deux appareils : le second ne doit pas effacer ce que le premier vient d'ajouter.
 const telephone = await s.charger("u1");
@@ -80,8 +78,8 @@ await attendre();
 telephone.cartes.push(carte("tel", 0, 0));
 s.enregistrer(telephone);
 await s.envoyer();
-assert.deepEqual(refs(ligne.data), ["anon", "compte", "pc", "tel"]);
-assert.deepEqual(refs(recu), ["anon", "compte", "pc", "tel"], "l'écran reçoit la version réunie");
+assert.deepEqual(refs(ligne.data), ["compte", "pc", "tel"]);
+assert.deepEqual(refs(recu), ["compte", "pc", "tel"], "l'écran reçoit la version réunie");
 
 // Retour sur l'onglet : un retrait fait ailleurs apparaît.
 ligne = { ...ligne, data: avec("pc"), updated_at: "2026-03-03T00:00:00.000Z" };
@@ -100,4 +98,42 @@ assert.deepEqual(refs(await nouveau().charger("u1")), ["hors", "pc"], "rouvert p
 erreur = { code: "XX" };
 memoire.clear();
 assert.equal(await nouveau().charger("u2"), null, "compte illisible sans copie : on n'écrit rien");
+// Deux comptes sur le même appareil : chacun le sien, et la copie du précédent est effacée une fois envoyée.
+const parCompte = new Map([["u1", avec("de-u1")], ["u2", avec("de-u2")]]);
+let lente = null;
+const deux = {
+  from: () => {
+    let qui = null;
+    const r = {
+      select: () => r,
+      eq: (k, v) => (k === "user_id" && (qui = v), r),
+      maybeSingle: async () => {
+        if (qui === "u1" && lente) await lente.promesse;
+        return { data: { data: structuredClone(parCompte.get(qui)), updated_at: "2026-04-04T00:00:00.000Z" }, error: null };
+      },
+    };
+    return r;
+  },
+};
+erreur = null;
+memoire.clear();
+const m = creerStockage(deux, () => {}, () => {});
+assert.deepEqual(refs(await m.charger("u1")), ["de-u1"]);
+assert.deepEqual(refs(await m.charger("u2")), ["de-u2"]);
+assert.deepEqual([...memoire.keys()], ["atlas-tableau:u2"], "la copie du compte précédent ne reste pas");
+await m.charger(null);
+assert.equal(memoire.size, 0, "déconnexion : plus rien sur l'appareil");
+assert.deepEqual(refs(await m.charger("u1")), ["de-u1"], "à la reconnexion, on retrouve les siens");
+// Changement de compte pendant que la lecture du premier n'est pas finie.
+await m.charger(null);
+let ouvrir;
+lente = { promesse: new Promise((ok) => (ouvrir = ok)) };
+const premier = m.charger("u1");
+await attendre();
+const second = m.charger("u2");
+assert.deepEqual(refs(await second), ["de-u2"]);
+ouvrir();
+assert.equal(await premier, null, "la réponse arrivée trop tard est ignorée");
+assert.deepEqual([...memoire.keys()], ["atlas-tableau:u2"]);
+assert.deepEqual(refs(JSON.parse(memoire.get("atlas-tableau:u2")).data), ["de-u2"]);
 console.log("✔ tableau : tous les tests passent");

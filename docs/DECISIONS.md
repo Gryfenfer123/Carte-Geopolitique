@@ -199,5 +199,11 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Demande de Martin** (audit) : le même bouton sur toutes les pages. **Une page est en favori si, et seulement si, sa carte est sur le tableau** : pas de doublon possible, bouton et tableau toujours d'accord.
 - Les favoris sont personnels. L'ancienne étoile commune des entrées (`dossier_entries.favorite`, réservée aux modérateurs) n'est plus affichée ; la colonne est conservée.
 - Le tableau s'ouvre en plein écran, comme la vue historique. Les dossiers, arbres, frises et fiches s'ouvrent par-dessus.
-- Deux appareils : les changements sont fusionnés, pas écrasés. Les favoris posés sans être connecté rejoignent le compte à la connexion.
+- Deux appareils : les changements sont fusionnés, pas écrasés. (La reprise des favoris posés sans compte est abandonnée : voir ci-dessous.)
 - 2026-12-28 — Taux de change : source Frankfurter (banques centrales, gratuite, sans clé) ; actualisation par la base elle-même (pg_cron), sans serveur ni secret ; graphique = UNE série « 1 monnaie A = x monnaie B » (pas deux courbes à échelles différentes), échelle logarithmique au-delà d'un facteur 20.
+
+## 2026-12-28 — Favoris strictement personnels : il faut un compte
+- **Demande de Martin** : aucun favori partagé entre comptes. Sans connexion, rien n'est enregistré ; le bouton propose de se connecter.
+- La copie sur l'appareil est rangée par compte et effacée au changement de compte ou à la déconnexion (sauf changement pas encore envoyé).
+- Les favoris posés sans compte avant ce jour ne sont plus lus ni attribués à quelqu'un ; ils ne sont pas détruits.
+- Une carte = une référence vers la page commune (avec titre et court extrait pour l'affichage), jamais une copie de la page.

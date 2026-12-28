@@ -2215,7 +2215,7 @@ ficheDeps.onOpenFriseEntry = (entry) => {
   void friseSystem.openForEntry(entry.id);
 };
 
-initFavoris(supabase); // boutons « Favori » des pages et tableau
+initFavoris(supabase, openAuthPanel); // boutons « Favori » des pages et tableau
 const searchSystem = initSearchSystem({
   supabase,
   getSession: () => currentSession,

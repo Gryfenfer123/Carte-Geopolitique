@@ -15,7 +15,8 @@ let t: Tableau = vide();
 let pret = false; // faux tant que le tableau n'est pas lu : rien ne doit être enregistré par-dessus
 let uid: string | null = null;
 let chargement: { pour: string | null; fin: Promise<boolean> } | null = null;
-let dernierEtat: Etat = "appareil";
+let dernierEtat: Etat = "deconnecte";
+let connexion: () => void = () => {};
 const ecouteursEtat = new Set<(e: Etat) => void>();
 /** `externe` : le changement ne vient pas du tableau (bouton d'une page, autre appareil, autre compte). */
 const ecouteurs = new Set<(externe: boolean) => void>();
@@ -35,17 +36,18 @@ async function charger(): Promise<boolean> {
   const moi = await utilisateur();
   if (chargement && chargement.pour === moi) return chargement.fin;
   pret = false;
+  if (uid !== moi) fermerAnnonce(); // « Annuler » ne doit jamais agir sur le compte suivant
   uid = moi;
   t = vide();
   prevenir(true);
-  const fin = stockage.charger(moi).then((lu) => {
-    if (uid !== moi) return false;
+  const fin: Promise<boolean> = stockage.charger(moi).then((lu) => {
+    if (chargement?.fin !== fin) return false;
     if (!lu) {
       chargement = null; // le prochain clic réessaie
       return false;
     }
     t = lu;
-    pret = true;
+    pret = !!moi; // sans compte, le tableau reste vide et rien ne s’écrit
     prevenir(true);
     return true;
   });
@@ -53,8 +55,9 @@ async function charger(): Promise<boolean> {
   return fin;
 }
 
-export function initFavoris(client: SupabaseClient): void {
+export function initFavoris(client: SupabaseClient, ouvrirConnexion: () => void): void {
   supabase = client;
+  connexion = ouvrirConnexion;
   stockage = creerStockage(
     client,
     (e) => {
@@ -84,6 +87,7 @@ export const favoris = {
   tableau: (): Tableau => t,
   pret: (): boolean => pret,
   compte: (): string | null => uid,
+  seConnecter: (): void => connexion(),
   envoyer: (): Promise<void> => stockage.envoyer(),
   rafraichir: (): Promise<void> => stockage.rafraichir(),
   enregistrer(): void {
@@ -134,20 +138,29 @@ async function basculer(page: PageFavorite): Promise<void> {
     annonce("Impossible de lire vos favoris pour le moment. Rien n'a été modifié.");
     return;
   }
+  const moi = uid;
+  if (!moi) {
+    annonce("Connectez-vous pour enregistrer vos favoris", { libelle: "Se connecter", faire: connexion });
+    return;
+  }
   const cartes = t.cartes.filter((c) => c.ref === page.ref);
   if (cartes.length) {
     const ids = new Set(cartes.map((c) => c.id));
     const liens = t.liens.filter((l) => ids.has(l.de) || ids.has(l.vers));
     retirer(t, ids);
     modifie();
-    annonce("Retiré des favoris", () => {
-      remettre(cartes, liens);
-      modifie();
+    annonce("Retiré des favoris", {
+      libelle: "Annuler",
+      faire: () => {
+        if (uid !== moi || !pret) return;
+        remettre(cartes, liens);
+        modifie();
+      },
     });
   } else {
     ajouter(page);
     modifie();
-    annonce(uid ? "Ajouté aux favoris" : "Ajouté aux favoris de cet appareil (connectez-vous pour les retrouver ailleurs)");
+    annonce("Ajouté aux favoris");
   }
 }
 
@@ -191,7 +204,10 @@ export function poserFavori(zone: HTMLElement, page: PageFavorite | null): void 
 }
 
 let minuterieAnnonce: number | undefined;
-function annonce(message: string, annuler?: () => void): void {
+function fermerAnnonce(): void {
+  document.getElementById("fav-annonce")?.classList.remove("open");
+}
+function annonce(message: string, action?: { libelle: string; faire: () => void }): void {
   let boite = document.getElementById("fav-annonce");
   if (!boite) {
     boite = document.createElement("div");
@@ -200,19 +216,19 @@ function annonce(message: string, annuler?: () => void): void {
     document.body.appendChild(boite);
   }
   boite.replaceChildren(message);
-  if (annuler) {
+  if (action) {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = "Annuler";
+    b.textContent = action.libelle;
     b.addEventListener("click", () => {
-      annuler();
-      boite!.classList.remove("open");
+      action.faire();
+      fermerAnnonce();
     });
     boite.append(b);
   }
   boite.classList.add("open");
   window.clearTimeout(minuterieAnnonce);
-  minuterieAnnonce = window.setTimeout(() => boite!.classList.remove("open"), annuler ? 6000 : 3000);
+  minuterieAnnonce = window.setTimeout(() => boite!.classList.remove("open"), action ? 6000 : 3000);
 }
 
 /** Le tableau est en plein écran : à appeler avant de montrer quelque chose sur la carte. */

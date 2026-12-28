@@ -22,3 +22,6 @@
 }
 #fav-annonce.open { display: flex; }
 #fav-annonce button { font: 700 13px var(--font-ui); color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px; }
+
+/* La fenêtre de connexion doit passer devant le tableau et les fiches en plein écran. */
+body .auth-panel { position: fixed; z-index: 10800; }

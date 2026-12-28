@@ -105,7 +105,7 @@ export function initTableau(deps: DepsTableau) {
   const messages: Record<Etat, string> = {
     enregistre: "Enregistré sur votre compte",
     "en-cours": "Enregistrement…",
-    appareil: "Enregistré sur cet appareil seulement (connectez-vous pour le retrouver ailleurs)",
+    deconnecte: "Non connecté",
     "hors-ligne": "Compte injoignable : enregistré sur cet appareil",
     erreur: "Impossible d'enregistrer",
   };
@@ -209,7 +209,9 @@ export function initTableau(deps: DepsTableau) {
       e.classList.toggle("source", relierDepuis === c.id);
     });
     dessinerLiens();
-    accueil.textContent = !pret ? "Chargement de votre tableau…" : "Votre espace de réflexion est vide. Ajoutez des pages avec « + Pages », puis déplacez-les, reliez-les et regroupez-les.";
+    if (!favoris.compte()) {
+      accueil.replaceChildren("Vos favoris sont personnels : connectez-vous pour retrouver les vôtres. ", bouton("Se connecter", "Se connecter", () => favoris.seConnecter(), "tb-btn tb-plein"));
+    } else accueil.textContent = !pret ? "Chargement de votre tableau…" : "Votre espace de réflexion est vide. Ajoutez des pages avec « + Pages », puis déplacez-les, reliez-les et regroupez-les.";
     accueil.hidden = pret && (t.cartes.length > 0 || t.espaces.length > 0);
     bAnnuler.disabled = !annulations.length;
     for (const b of [bAjouter, bEspace]) b.disabled = !pret;
