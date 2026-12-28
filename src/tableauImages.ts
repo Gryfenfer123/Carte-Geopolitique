@@ -6,7 +6,15 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { flagSvgSpan, loadCountryNameData } from "./countryNames";
 import { parsePhotoFraming } from "./photoFraming";
 
-export type Visuel = { genre: "drapeau"; creer: () => HTMLElement | null } | { genre: "portrait" | "illustration"; src: string; style: string };
+export type Visuel =
+  | { genre: "drapeau"; creer: () => HTMLElement | null }
+  | { genre: "portrait" | "illustration" | "logo" | "drapeau-org"; src: string; style: string };
+
+/** public/data/organisations/visuels.json (script scripts/favoris/visuels_organisations.py) : nom du groupe → logo OU drapeau officiel libre de droits. */
+type VisuelOrg = { genre: "logo" | "drapeau"; fichier: string };
+let visuelsOrg: Promise<Record<string, VisuelOrg>> | null = null;
+const lireVisuelsOrg = () =>
+  (visuelsOrg ??= fetch(`${import.meta.env.BASE_URL}data/organisations/visuels.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
 
 /** Où trouver l'image selon le début de la référence d'une carte. */
 const TABLES: Record<string, { table: string; image: string; cadrage?: string; genre: "portrait" | "illustration" }> = {
@@ -22,10 +30,12 @@ export async function chargerVisuels(supabase: SupabaseClient, isoPays: (slug: s
   const out = new Map<string, Visuel | null>();
   const parTable = new Map<string, { ref: string; id: string }[]>();
   const pays: { ref: string; slug: string }[] = [];
+  const groupes: { ref: string; id: string }[] = [];
   for (const ref of refs) {
     const i = ref.indexOf(":");
     const genre = ref.slice(0, i), id = ref.slice(i + 1);
     if (genre === "country") pays.push({ ref, slug: id });
+    else if (genre === "group") groupes.push({ ref, id });
     else if (TABLES[genre]) (parTable.get(genre) ?? parTable.set(genre, []).get(genre)!).push({ ref, id });
     else out.set(ref, null);
   }
@@ -35,6 +45,17 @@ export async function chargerVisuels(supabase: SupabaseClient, isoPays: (slug: s
     for (const p of pays) {
       const iso = isoPays(p.slug);
       out.set(p.ref, flagSvgSpan(p.slug, iso) ? { genre: "drapeau", creer: () => flagSvgSpan(p.slug, iso) } : null);
+    }
+  };
+  // Organisations : logo officiel, sinon drapeau officiel (toujours une image libre de droits, voir docs/sources/favoris.md) ; sinon rien.
+  const organisations = async () => {
+    if (!groupes.length) return;
+    const [{ data, error }, table] = await Promise.all([supabase.from("groups").select("id, name").in("id", groupes.map((g) => g.id)), lireVisuelsOrg()]);
+    if (error) return;
+    const noms = new Map((data ?? []).map((g) => [String(g.id), String(g.name)]));
+    for (const g of groupes) {
+      const v = (table as Record<string, VisuelOrg>)[noms.get(g.id) ?? ""];
+      out.set(g.ref, v ? { genre: v.genre === "logo" ? "logo" : "drapeau-org", src: `${import.meta.env.BASE_URL}data/organisations/${v.fichier}`, style: "" } : null);
     }
   };
   const lire = async ([genre, demandes]: [string, { ref: string; id: string }[]]) => {
@@ -55,7 +76,7 @@ export async function chargerVisuels(supabase: SupabaseClient, isoPays: (slug: s
       out.set(d.ref, { genre: t.genre, src: c.src, style: c.style || position });
     }
   };
-  await Promise.all([drapeaux().catch(() => {}), ...[...parTable].map((e) => lire(e).catch(() => {}))]);
+  await Promise.all([drapeaux().catch(() => {}), organisations().catch(() => {}), ...[...parTable].map((e) => lire(e).catch(() => {}))]);
   return out;
 }
 

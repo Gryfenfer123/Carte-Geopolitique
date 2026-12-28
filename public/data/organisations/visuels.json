@@ -1,0 +1,38 @@
+{
+ "ASEAN": {
+  "code": "asean",
+  "fichier": "drapeau-asean.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ },
+ "Ligue arabe": {
+  "code": "arab",
+  "fichier": "drapeau-arab.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ },
+ "ONU (Organisation des Nations unies)": {
+  "code": "un",
+  "fichier": "drapeau-un.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ },
+ "OTAN": {
+  "code": "nato",
+  "fichier": "drapeau-nato.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ },
+ "Union africaine": {
+  "code": "afu",
+  "fichier": "drapeau-afu.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ },
+ "Union européenne": {
+  "code": "eu",
+  "fichier": "drapeau-eu.svg",
+  "genre": "drapeau",
+  "source": "flag-icons 7.10.0 (MIT)"
+ }
+}
