@@ -2,6 +2,7 @@
 // l'avance, les afficher d'un seul coup, et alléger les nouvelles avant envoi.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { connexionConfortable } from "./memoireDonnees";
+import { preparerTousLesPortraits } from "./portraitsEnFond";
 
 const chargements = new Map<string, Promise<void>>();
 const pretes = new Set<string>();
@@ -74,7 +75,8 @@ export function garderLesImages() {
 }
 
 /** Images des dossiers, par paliers après l'ouverture du site : d'abord les bannières de catégorie
- *  (elles servent à tous les dossiers), puis les couvertures de rubrique et les photos des textes. */
+ *  (elles servent à tous les dossiers), puis les couvertures de rubrique et les photos des textes,
+ *  et enfin, bien après le reste, les portraits de tous les arbres (src/portraitsEnFond.ts). */
 export function demarrerPrechargementBannieres(client: SupabaseClient) {
   if (!connexionConfortable()) return;
   window.addEventListener("load", () => {
@@ -85,6 +87,8 @@ export function demarrerPrechargementBannieres(client: SupabaseClient) {
       await prechargerImages((rubriques.data || []).map((s) => s.cover_image_url as string));
       const textes = await client.from("dossier_entries").select("photo_url").not("photo_url", "is", null);
       await prechargerImages((textes.data || []).map((t) => t.photo_url as string));
+      // Après la carte historique (≈ 9 s) : laisser passer tout ce qui sert d'abord.
+      setTimeout(() => void preparerTousLesPortraits(client).catch(() => {}), 10_000);
     }, 4_000);
   });
 }

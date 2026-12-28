@@ -165,6 +165,10 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Ordre : carte et frontières → contenu de la base (≈ 2 s) → code des arbres/frises/carte historique (3 s) → bannières (4 s) puis images des dossiers → tracés de l'année de départ de la carte historique (≈ 9 s, ≈ 2 Mo).
 - Volontairement **pas** d'avance : les portraits de tous les arbres (≈ 200 à 300 Mo, estimation) et toutes les époques historiques (≈ 25 Mo) : ils se chargent à l'ouverture de l'arbre ou de l'époque. À revoir si Martin le demande.
 
+## 2026-12-28 — Les portraits de tous les arbres en dernier palier
+- **Réponse de Martin** (tableau de bord) : « oui, après avoir chargé tout le reste ». Remplace le « pas d'avance » ci-dessus pour les portraits.
+- Ordinateur et bonne connexion, image gardée sur l'appareil seulement (`portraitsEnFond.ts`), environ 3 400 portraits, ≈ 200 à 300 Mo la première fois (estimation), 2 à la fois avec pause pour ne pas être refusé par Wikimedia ; reprise à la visite suivante ; rien si le disque a moins de 800 Mo libres pour le site.
+
 ## 2026-12-27 — Présentation du comparateur de pays
 - **Demande de Martin** : même richesse, présentation plus claire ; une couleur par pays partout ; les 13 catégories en vrais titres ; pas de petits textes. « Un véritable outil d'analyse des pays ».
 - Plein écran au lieu du panneau latéral. Couleurs dans `tokens.css` (`--d-pays-1` à `4`), partagées avec « Classement et évolution » (contrastes et daltonisme contrôlés ; lettre A à D en plus de la couleur).

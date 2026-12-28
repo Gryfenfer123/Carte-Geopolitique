@@ -3,7 +3,7 @@
 // base : jamais aux fichiers du site, qui ne peut donc pas rester bloqué sur une ancienne version.
 // Retrait : remplacer ce fichier par un « self.registration.unregister() » + caches.delete(CACHE).
 const CACHE = "atlas-images-v1";
-const MAXIMUM = 4000; // au-delà, les plus anciennes sont retirées
+const MAXIMUM = 8000; // au-delà, les plus anciennes sont retirées (≈ 3 400 portraits + les autres images)
 const A_REVOIR = 30 * 24 * 3600 * 1000; // Wikimedia peut remplacer un fichier : on revérifie
 let ajouts = 0;
 
