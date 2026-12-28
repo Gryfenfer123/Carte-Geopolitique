@@ -151,3 +151,12 @@ Les stations viennent de la liste COMNAP (usage éducatif et non commercial, ré
 Les couleurs des fonds (Atlas, Presse, Bleu doux, Nuit, Ancien, Noir et blanc) sont des choix graphiques,
 pas des données. « Noir et blanc » utilise la palette `Greys` de ColorBrewer.
 
+## Crimée rattachée à l'Ukraine (2026-12-28, décision de Martin)
+
+Natural Earth dessine la Crimée en Russie (contrôle de fait). Les deux fonds de frontières
+(`public/data/raw/SOV.json`, `public/data/countries.geojson`) sont corrigés par
+`scripts/carte/crimee_ukraine.cjs` : le contour ne change pas, seul son rattachement. Elle reste listée
+dans les territoires contestés.
+Sources : Assemblée générale de l'ONU, résolution 68/262 (https://docs.un.org/fr/A/RES/68/262) et
+résolution 80/223 (https://digitallibrary.un.org/record/4098518/files/A_RES_80_223-EN.pdf).
+
