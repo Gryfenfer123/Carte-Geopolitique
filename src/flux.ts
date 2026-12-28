@@ -35,16 +35,12 @@ export function initFlux(deps: {
   const choix = bloc.querySelector("select")!;
   const liste = bloc.querySelector("ol")!;
 
-  const bandeau = document.createElement("div");
-  bandeau.id = "flux-bandeau";
-  bandeau.hidden = true;
-  const texte = document.createElement("span");
-  const fermer = document.createElement("button");
-  fermer.type = "button";
-  fermer.textContent = "×";
-  fermer.title = "Retirer les flux de la carte";
-  bandeau.append(texte, fermer);
-  document.body.appendChild(bandeau);
+  let resume: { titre: string; detail: string } | null = null; // ce que montre la carte, pour src/couchesActives.ts
+  const ecouteurs: (() => void)[] = [];
+  function annoncer(r: typeof resume) {
+    resume = r;
+    ecouteurs.forEach((cb) => cb());
+  }
 
   // Nom du pays d'après les tracés de la carte, à défaut le code.
   const noms = () => new Map(deps.getPays().map((p) => [p.iso, frenchCountryName(p.nom)]));
@@ -80,10 +76,12 @@ export function initFlux(deps: {
       .attr("fill", (_d, i) => (isoDe(i) === iso ? "#1b3c69" : v.has(isoDe(i)) ? couleur(v.get(isoDe(i))!) : null));
     deps.gCalque.style("display", null);
 
-    const titre = sens === "accueil" ? "Réfugiés accueillis : d'où ils viennent" : "Réfugiés partis : où ils sont";
+    const titre = sens === "accueil" ? "réfugiés accueillis, d'où ils viennent" : "réfugiés partis, où ils sont";
     const total = d3.sum(v.values());
-    texte.textContent = `${nom.get(iso) ?? iso} (en bleu) — ${titre} · ${formatOwidNumber(total, 0)} en ${f.annee} · plus foncé = plus nombreux · HCR`;
-    bandeau.hidden = false;
+    annoncer({
+      titre: `${nom.get(iso) ?? iso} : ${titre}`,
+      detail: `${formatOwidNumber(total, 0)} en ${f.annee} · pays choisi en bleu · plus foncé = plus nombreux · HCR`,
+    });
     liste.replaceChildren(
       ...[...v.entries()]
         .sort((a, b) => b[1] - a[1])
@@ -101,7 +99,7 @@ export function initFlux(deps: {
   function arreter() {
     if (!actif) return;
     actif = null;
-    bandeau.hidden = true;
+    annoncer(null);
     liste.replaceChildren();
     bloc.querySelectorAll("button[data-sens]").forEach((b) => b.setAttribute("aria-pressed", "false"));
     deps.gCalque.style("display", "none");
@@ -125,7 +123,6 @@ export function initFlux(deps: {
     b.addEventListener("click", () => lancer(choix.value, b.dataset.sens as Sens))
   );
   choix.addEventListener("change", () => actif && lancer(choix.value, actif.sens));
-  fermer.addEventListener("click", arreter);
   document.getElementById("indicator-clear")!.addEventListener("click", arreter);
 
   return {
@@ -144,5 +141,8 @@ export function initFlux(deps: {
       }
     },
     redessiner: () => void dessiner(),
+    arreter,
+    resume: () => resume,
+    onChange: (cb: () => void) => void ecouteurs.push(cb),
   };
 }

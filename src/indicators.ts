@@ -576,6 +576,7 @@ export function initIndicatorsSystem(deps: {
     renderFicheIndicator: renderFicheIndicatorWidget,
     // Pilotage du choix d'indicateur par un autre module (même état que le panneau Indicateurs : la carte se colore pareil).
     getSelected: () => ({ cat: selected.cat, ind: selected.ind }),
+    getSelectedLabel: () => owidIndicatorMeta(selected.cat, selected.ind)?.label ?? null,
     selectIndicator: (catId: string | null, indId: string | null) => setSelectedIndicator(catId, indId),
     onSelectionChange: (cb: () => void) => void selectionListeners.push(cb),
     onFicheClose: () => {

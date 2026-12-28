@@ -160,7 +160,10 @@ export function initGroupsSystem(deps: {
   legendHost.setAttribute("aria-label", "Légende des organisations surlignées");
   root.appendChild(legendHost);
   while (root.firstChild) document.body.appendChild(root.firstChild);
-  const legend = createGroupLegend(legendHost);
+  const legend = createGroupLegend(legendHost, (id) => {
+    setHighlighted(id, false);
+    if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
+  });
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const banner = document.getElementById("link-banner");
   function showBanner(text: string) {
@@ -1019,6 +1022,14 @@ export function initGroupsSystem(deps: {
     // En-tête de la page d'une organisation (appelé par dossier.ts à chaque ouverture de dossier).
     onOwnerOpened: (type: string, id: string) => hero.onOwnerOpened(type, id),
     redrawHighlights: renderGroupHighlights,
+    // Liste « Affiché sur la carte » (src/couchesActives.ts) : compter et tout retirer.
+    highlightedCount: () => visibleGroups.size,
+    clearHighlights: () => {
+      visibleGroups.clear();
+      renderGroupHighlights();
+      if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
+      deps.onVisibleGroupsChanged?.();
+    },
     renderFicheGroups: renderFicheGroupsWidget,
     // Pour la recherche unifiée (src/search.ts) — porté de
     // buildGroupSearchEntries() : liste plate {id,name,color,members}.

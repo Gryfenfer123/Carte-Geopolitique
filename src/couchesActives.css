@@ -1,0 +1,18 @@
+/* Liste « Affiché sur la carte » (src/couchesActives.ts), à droite du menu de gauche. */
+#couches-actives {
+  position: fixed; left: 142px; top: 80px; z-index: 600; width: 230px; max-height: calc(100vh - 170px); overflow: auto;
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
+  padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font: 12px var(--font-ui);
+}
+#couches-actives[hidden], #couches-actives [hidden] { display: none; }
+.couches-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--d-ink); opacity: .85; font-size: 11px; }
+.couches-tout { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.couche { display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-items: center; padding: 4px 0; border-top: 1px solid var(--d-line); font-weight: 600; }
+.couche small { grid-column: 1 / -1; font-weight: 400; opacity: .8; }
+.couche-x { flex: none; margin-left: auto; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: inherit; font: 18px/1 var(--font-ui); cursor: pointer; }
+.couche-x:hover, .couche-x:focus-visible { background: var(--d-well); }
+/* La légende des organisations, rangée dans la boîte : plus de cadre ni de position propres. */
+#couches-actives .group-legend { position: static; width: auto; max-height: none; overflow: visible; border: 0; border-top: 1px solid var(--d-line); border-radius: 0; box-shadow: none; padding: 6px 0 0; background: none; }
+@media (max-width: 700px) {
+  #couches-actives { left: 8px; right: auto; top: auto; bottom: 150px; width: min(250px, calc(100vw - 16px)); max-height: 30vh; }
+}

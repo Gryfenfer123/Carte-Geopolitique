@@ -26,6 +26,7 @@ import { creerOceans } from "./oceansCarte";
 import { initCompareSystem } from "./comparateur";
 import { initClassement, type Ouverture } from "./classement";
 import { initFlux } from "./flux";
+import { initCouchesActives } from "./couchesActives";
 import { initMapExport } from "./mapExport";
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
@@ -721,7 +722,9 @@ const groupsSystem = initGroupsSystem({
   resolveGroupClickForLink: (id, name) => linksSystem?.handleGroupClick(id, name) ?? false,
   renderGroupLinks: (container, groupId, name) => linksSystem?.renderFicheLinksWidget(container, "group", groupId, name),
   onEditorClosed: () => linksSystem?.clearEntityLinks(),
+  onVisibleGroupsChanged: () => couches?.actualiser(),
 });
+let couches: ReturnType<typeof initCouchesActives> | null = null; // créé après les indicateurs (plus bas)
 const indicatorsSystem = initIndicatorsSystem({
   supabase,
   getSession: () => currentSession,
@@ -740,6 +743,8 @@ const flux = initFlux({
   choisirAucunIndicateur: () => indicatorsSystem.selectIndicator("refugies", null),
 });
 indicatorsSystem.onSelectionChange(() => flux.surChoix(indicatorsSystem.getSelected().cat, indicatorsSystem.getSelected().ind));
+// Liste « Affiché sur la carte », avec un × par élément (src/couchesActives.ts).
+couches = initCouchesActives({ indicateurs: indicatorsSystem, flux, groupes: groupsSystem });
 indicatorsRedraw = () => {
   indicatorsSystem.redrawOnMapChange();
   flux.redessiner();

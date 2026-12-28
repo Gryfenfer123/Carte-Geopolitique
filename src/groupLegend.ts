@@ -14,7 +14,8 @@ export function legendRows(members: Map<string, MemberStatus>): MemberStatus[] {
   return usedStatuses(members);
 }
 
-export function createGroupLegend(host: HTMLElement) {
+/** `onRemove` : bouton × à côté du nom, pour retirer l'organisation directement depuis la carte. */
+export function createGroupLegend(host: HTMLElement, onRemove?: (id: string) => void) {
   function render(orgs: LegendOrg[]) {
     host.innerHTML = "";
     host.hidden = orgs.length === 0;
@@ -27,6 +28,15 @@ export function createGroupLegend(host: HTMLElement) {
       dot.className = "gl-dot";
       dot.style.background = o.color;
       title.append(dot, document.createTextNode(o.name));
+      if (onRemove) {
+        const x = document.createElement("button");
+        x.type = "button";
+        x.className = "couche-x";
+        x.textContent = "×";
+        x.title = x.ariaLabel = `Retirer ${o.name} de la carte`;
+        x.addEventListener("click", () => onRemove(o.id));
+        title.appendChild(x);
+      }
       block.appendChild(title);
       legendRows(o.members).forEach((st) => {
         const row = document.createElement("div");
