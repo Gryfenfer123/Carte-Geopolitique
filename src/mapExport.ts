@@ -5,6 +5,8 @@
 // L'outil d'export (données, dessin, éditeur) n'est téléchargé qu'au premier clic.
 import type { MapExportDeps } from "./mapData";
 
+import { estErreurMiseAJour, rechargerPourMiseAJour } from "./miseAJour";
+
 export function initMapExport(deps: MapExportDeps) {
   let opening = false;
   deps.button.addEventListener("click", async () => {
@@ -23,6 +25,13 @@ export function initMapExport(deps: MapExportDeps) {
       openMapEditor({ lands, atlas, indicator, items, groups: groupBlocks(), countries, flags }, deps.showBanner);
     } catch (err) {
       console.error("Export de la carte échoué :", err);
+      if (estErreurMiseAJour(err)) {
+        // Le site a été mis à jour depuis l'ouverture de cette page : on recharge (une fois) au lieu d'afficher une erreur technique.
+        deps.showBanner("Le site vient d'être mis à jour : la page se recharge, puis relancez l'export.");
+        if (rechargerPourMiseAJour()) return;
+        deps.showBanner("Le site a été mis à jour : rechargez la page avec Ctrl+F5, puis relancez l'export.");
+        return;
+      }
       deps.showBanner("Export impossible : " + (err instanceof Error ? err.message : "erreur inconnue"));
     } finally {
       opening = false;

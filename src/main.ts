@@ -1,6 +1,8 @@
 import { initComptes } from "./comptes/ecrans";
 import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
+import { surveillerMiseAJour } from "./miseAJour";
+surveillerMiseAJour();
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherUnescoCarte } from "./unescoCarte";
