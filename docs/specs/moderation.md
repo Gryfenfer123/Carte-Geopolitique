@@ -16,10 +16,23 @@ s'applique pas pour tout le monde.* Choix de Martin : **ajouts ET modifications 
   s'auto-valider). Lecture : `validated` pour tous ; `pending` seulement pour son auteur et les modérateurs+. Les lignes enfants d'une ligne
   en attente (entrées dans une section, membres d'un arbre…) sont en attente aussi. Valider = passer à `validated` (par lot : « tout valider pour cet auteur »).
 - **Modification / suppression** : l'original **n'est pas touché**. Un déclencheur enregistre la proposition (table, ligne, nouvelles valeurs
-  ou « suppression », auteur) dans `propositions`, puis annule l'opération. Valider = appliquer ; refuser = classer avec un motif.
+  ou « suppression », auteur) dans `journal_modifications` (statut `en_attente`), puis annule l'opération. Valider = appliquer ; refuser = classer avec un motif.
 - **Rien n'est perdu** : refuser un ajout le garde en `rejected` (visible de l'auteur et des modérateurs, supprimable par un modérateur).
 - Un modérateur qui agit lui-même n'est jamais mis en attente. L'historique des fiches existant (colonne `history`) continue.
 - Fichiers (photos, bucket `dossier-photos`) : l'envoi reste permis aux contributeurs ; un fichier n'apparaît nulle part tant que la fiche qui l'utilise est en attente.
+
+## Journal des modifications (« logs ») — demande de Martin, 2026-12-28
+Un outil pour voir **toutes** les modifications, **en attente** comme **effectives** (et refusées).
+- Table `journal_modifications` remplie **par la base elle-même** (déclencheurs sur les mêmes tables, impossible à contourner depuis le navigateur) :
+  date, auteur (nom du compte et rôle), action (ajout / modification / suppression), table et ligne concernées, valeurs **avant / après**,
+  **statut** (`en_attente`, `appliquée`, `refusée`), validateur, date de validation, motif de refus.
+- Un modérateur/administrateur qui agit directement : une ligne `appliquée` tout de suite. Un contributeur : `en_attente`, puis `appliquée` ou `refusée` après décision.
+  Le journal est la même donnée que la file « À valider » (un seul registre, pas deux : la proposition = une ligne du journal `en_attente`).
+- Lecture : modérateurs et administrateurs voient tout ; un contributeur voit seulement ses propres lignes ; les lecteurs n'y ont pas accès.
+  Le journal **ne s'efface pas** (aucune suppression possible, même pour un administrateur, sauf migration explicite).
+- Écran « Journal » : liste du plus récent au plus ancien, filtres (statut, auteur, type d'action, table/pays, période), clic sur une ligne = avant/après
+  et lien vers la fiche concernée ; bouton Valider / Refuser sur les lignes en attente ; export CSV.
+- Historique des lignes existantes : pas de reconstitution du passé (non sourcé) ; le journal commence à la date de la migration. L'historique des fiches (`history`) reste consultable.
 
 ## Interface (à faire dans le même chantier)
 - Contributeur : message clair après chaque action (« enregistré, en attente de validation par un modérateur »), pastille « en attente » sur ses ajouts,
@@ -28,7 +41,7 @@ s'applique pas pour tout le monde.* Choix de Martin : **ajouts ET modifications 
 - Le garde-fou `dbGuard` ne doit plus afficher « refusé / 0 ligne » pour une proposition enregistrée.
 
 ## Étapes et vérifications prévues
-1. Migration `acces_v1` : colonnes `validation`/`proposed_by` sur les tables que les contributeurs peuvent alimenter (≈ 25), table `propositions`,
+1. Migration `acces_v1` : table `journal_modifications` (unifie propositions et journal), colonnes `validation`/`proposed_by` sur les tables que les contributeurs peuvent alimenter (≈ 25), 
    déclencheurs, nouvelles règles de lecture. Idempotente, **aucune donnée supprimée** (toutes les lignes actuelles = `validated`).
 2. Test en base dans une transaction annulée, avec de faux comptes lecteur / contributeur / modérateur : ce que chacun voit et peut faire.
 3. Écrans (contributeur + panneau modérateur), puis test navigateur sur les trois tailles d'écran.
