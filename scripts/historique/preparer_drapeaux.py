@@ -232,9 +232,10 @@ def main():
             continue
         if i["mime"].startswith("text"):
             i["mime"] = "image/svg+xml" if f.lower().endswith(".svg") else "image/autre"  # ancienne mesure refusée : la taille est vérifiée au téléchargement
-        if i["mime"] != "image/svg+xml" or i["taille"] > TAILLE_SVG_MAX:
-            table[f] = {"ecart": f"image trop lourde ou non vectorielle ({i['mime']}, {i['taille']} octets)"}
+        if i["mime"] != "image/svg+xml":
+            table[f] = {"ecart": f"image non vectorielle ({i['mime']})"}
             continue
+        page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(i["titre_commons"].replace(" ", "_"))
         url = i["url"].split("?")[0]
         ext = ".svg"
         local = nom_local(f, ext)
@@ -249,15 +250,14 @@ def main():
                     break
                 print(f"  téléchargement refusé pour {local} (essai {essai + 1}), attente…", flush=True)
                 time.sleep(45)
-            if not svg_valide(data):
-                table[f] = {"ecart": "téléchargement invalide"}
-                continue
-            if len(data) > TAILLE_SVG_MAX:
-                table[f] = {"ecart": f"image trop lourde ({len(data)} octets)"}
+            if not svg_valide(data) or len(data) > TAILLE_SVG_MAX:
+                # Image non copiable ici (serveur d'images limité, ou fichier lourd) : le navigateur la chargera lui-même depuis Commons
+                # (adresse « Special:FilePath », miniature). Licence et période sont vérifiées de la même façon.
+                table[f] = {"image": "", "licence": i["licence"], "page": page}
                 continue
             open(chemin, "wb").write(data)
-            time.sleep(15)
-        table[f] = {"image": local, "licence": i["licence"], "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(i["titre_commons"].replace(" ", "_"))}
+            time.sleep(5)
+        table[f] = {"image": local, "licence": i["licence"], "page": page}
     par_qid = {}
     for q, liste in sorted(retenus.items()):
         lignes = []
@@ -270,11 +270,11 @@ def main():
         if lignes:
             par_qid[q] = lignes
     sortie = {"version": "1", "construit_le": datetime.date.today().isoformat(), "regle": "Wikidata (P41 daté) et nom du fichier Commons concordants ; voir scripts/historique/preparer_drapeaux.py",
-              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier", "licence", "page Commons", "titre du fichier"], "parQid": par_qid}
+              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier"], "parQid": par_qid}
     json.dump(sortie, open(os.path.join(DONNEES, "drapeaux.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     json.dump(sorted(ecartes), open(os.path.join(ICI, "drapeaux_ecartes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     # nettoyage : images qui ne servent plus
-    utiles = {l[2] for v in par_qid.values() for l in v}
+    utiles = {l[2] for v in par_qid.values() for l in v if l[2]}
     for f in os.listdir(DOSSIER_IMG):
         if f not in utiles:
             os.remove(os.path.join(DOSSIER_IMG, f))

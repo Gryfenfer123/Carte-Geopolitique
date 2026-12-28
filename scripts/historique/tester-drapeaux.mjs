@@ -43,13 +43,13 @@ for (const [q, liste] of Object.entries(dr.parQid)) {
   tri.forEach((p, i) => {
     periodes++;
     const [debut, fin, fichier, licence, page, titre] = p;
-    fichiersUtiles.add(fichier);
+    if (fichier) fichiersUtiles.add(fichier);
     verifier(Number.isInteger(debut) && (fin === null || (Number.isInteger(fin) && debut <= fin)), `${nom} : période incohérente ${debut}–${fin}`);
     const e = existence.get(q);
     if (e) verifier(debut <= e[1] && (fin === null || fin >= e[0]), `${nom} : période ${debut}–${fin} hors de l'existence sur la carte (${e[0]}–${e[1]})`);
     const f = path.join(dossier, "drapeaux", fichier);
-    verifier(existsSync(f), `${nom} : image absente ${fichier}`);
-    if (existsSync(f)) {
+    if (fichier) verifier(existsSync(f), `${nom} : image absente ${fichier}`);
+    if (fichier && existsSync(f)) {
       const texteSvg = readFileSync(f, "utf8");
       const vraiSvg = /^\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[\s\S]*?>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/.test(texteSvg) && /<\/svg>\s*$/.test(texteSvg) && !/Wikimedia Error|<html/i.test(texteSvg.slice(0, 1500));
       verifier(fichier.endsWith(".svg") && vraiSvg, `${nom} : ${fichier} n'est pas un vrai fichier SVG (page d'erreur ou fichier tronqué ?)`);

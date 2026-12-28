@@ -38,12 +38,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
     bloc.title = "Un drapeau n'est affiché que s'il est établi pour cette année précise (voir la méthode en bas de la fiche).";
     return bloc;
   }
-  const img = el("img", "fe-drapeau-img");
-  img.src = BASE + "drapeaux/" + p[2];
   const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
-  img.alt = `Drapeau de ${nomEtat} (${periode})`;
-  img.loading = "lazy";
-  img.decoding = "async";
   const legende = el("figcaption", "fe-drapeau-legende", `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `);
   const lien = el("a", "fe-drapeau-source", "Wikimedia Commons");
   lien.href = p[4];
@@ -51,6 +46,20 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   lien.rel = "noopener noreferrer";
   lien.title = `Fichier « ${p[5]} » — licence : ${p[3]}`;
   legende.append(lien);
+  const img = el("img", "fe-drapeau-img");
+  // Image copiée sur le site, sinon chargée par le navigateur depuis Wikimedia Commons (miniature de la page du fichier)
+  img.src = p[2] ? BASE + "drapeaux/" + p[2] : p[4].replace("/wiki/File:", "/wiki/Special:FilePath/") + "?width=320";
+  img.alt = `Drapeau de ${nomEtat} (${periode})`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  // Si Commons ne répond pas : on le dit au lieu de laisser une image cassée
+  img.addEventListener("error", () => {
+    img.remove();
+    bloc.classList.add("fe-drapeau-absent");
+    legende.textContent = `Drapeau référencé pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
+    legende.append(lien);
+  });
   bloc.append(img, legende);
   return bloc;
 }

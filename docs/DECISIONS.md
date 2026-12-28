@@ -215,3 +215,6 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Un drapeau est retenu aussi quand Wikidata l'associe à l'État **sans date** mais que le **nom du fichier Commons donne la période** (deux indications indépendantes : à qui + quand), toujours recoupé avec l'existence de l'État sur la carte et sans chevauchement. Les dates Wikidata **seules** restent refusées (erreurs constatées).
 - Une image n'est acceptée que si c'est un **vrai SVG lisible** (la page d'erreur de Wikimedia contient aussi « <svg ») ; le test du dépôt applique le même contrôle.
 - Licence « Attribution » (modèle d'attribution, pas une licence) refusée ; « self » reconnu quand il contient une licence libre.
+
+## 2026-12-28 — Drapeaux : image distante autorisée
+- Quand une image de drapeau ne peut pas être copiée dans `public/data/historique/drapeaux/` (serveur d'images de Wikimedia qui limite le débit, fichier lourd), la fiche la charge depuis Wikimedia Commons (`Special:FilePath`, miniature). Usage normal de Commons ; le visiteur contacte Wikimedia. Repli visible si l'image ne charge pas.
