@@ -93,7 +93,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `poi.ts` | Points d'intérêt posés sur la carte | 459 |
 | `couchesActives.ts` | Liste « Affiché sur la carte » : retirer indicateur, flux, organisations depuis la carte | 80 |
 | `croisement.ts` (+ `croisementModel.ts`) | Vue « un pays, plusieurs indicateurs » de Classement et évolution | 230 |
-| `boutonClassement.ts` | Bouton « Classement et évolution » de la carte du pays | 30 |
+| `boutonClassement.ts` | Bouton discret « Classement et évolution » de la carte du pays, entre « Chiffres » et « Liens » |
 | `flux.ts` / `flux.css` | Flux de réfugiés pays à pays sur la carte (catégorie Migrations) ; dessine sur le calque des indicateurs, après eux ; données `public/data/raw/flux_refugies.json` | 160 / 15 |
 | `comparateur.ts`, `comparateurModel.ts`, `design/comparateur.css` | Comparateur plein écran de 2 à 4 pays : couleur fixe par pays, sommaire des catégories, une carte par indicateur (barres, rang, année), lien vers l'évolution | 260 |
 | `classement.ts` / `classementModel.ts` / `evolution.ts` / `classement.css` | Écran « Classement et évolution » (bouton du panneau Indicateurs, ou clic sur un indicateur dans Comparer ; événement `classement:ouvrir`) / logique pure / courbes d3 + tableau ; séries lues à la demande dans `public/data/raw/series/<id>.json` | 210 / 45 / 110 / 70 |
