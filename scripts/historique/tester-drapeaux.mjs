@@ -33,7 +33,7 @@ for (const l of index.lignes) {
   existence.set(q, [Math.min(e[0], l[1]), Math.max(e[1], l[2])]);
   noms.set(q, index.noms[index.meta[l[0]][0]]);
 }
-const LICENCE_LIBRE = /^(public domain|pd\b|pd-|cc0|cc[- ]by(-sa)?\b)/i;
+const LICENCE_LIBRE = /^(public domain|pd\b|pd-|cc0|cc[- ]zero|cc[- ]by(-sa)?\b)/i;
 let periodes = 0;
 const fichiersUtiles = new Set();
 for (const [q, liste] of Object.entries(dr.parQid)) {
@@ -50,7 +50,9 @@ for (const [q, liste] of Object.entries(dr.parQid)) {
     const f = path.join(dossier, "drapeaux", fichier);
     verifier(existsSync(f), `${nom} : image absente ${fichier}`);
     if (existsSync(f)) {
-      verifier(fichier.endsWith(".svg") && readFileSync(f, "utf8").slice(0, 3000).includes("<svg"), `${nom} : ${fichier} n'est pas un SVG`);
+      const texteSvg = readFileSync(f, "utf8");
+      const vraiSvg = /^\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[\s\S]*?>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/.test(texteSvg) && /<\/svg>\s*$/.test(texteSvg) && !/Wikimedia Error|<html/i.test(texteSvg.slice(0, 1500));
+      verifier(fichier.endsWith(".svg") && vraiSvg, `${nom} : ${fichier} n'est pas un vrai fichier SVG (page d'erreur ou fichier tronqué ?)`);
       verifier(statSync(f).size <= 60_000, `${nom} : ${fichier} trop lourd`);
     }
     verifier(LICENCE_LIBRE.test(licence), `${nom} : licence non libre « ${licence} »`);

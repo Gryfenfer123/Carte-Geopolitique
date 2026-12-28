@@ -211,3 +211,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-28 — « Liens entre pays » : retirés du site, code conservé
 - **Demande de Martin** : la partie n'est pas développée et n'a pas trouvé sa place. Elle est masquée par `src/fonctionsMasquees.ts` (légende, frise des liens, rubrique des fiches pays et groupes, recherche).
 - **Aucune suppression sans demander à Martin** (code, styles, table `country_links`, données), ménage compris.
+## 2026-12-28 — Drapeaux : règle élargie et contrôle d'image strict
+- Un drapeau est retenu aussi quand Wikidata l'associe à l'État **sans date** mais que le **nom du fichier Commons donne la période** (deux indications indépendantes : à qui + quand), toujours recoupé avec l'existence de l'État sur la carte et sans chevauchement. Les dates Wikidata **seules** restent refusées (erreurs constatées).
+- Une image n'est acceptée que si c'est un **vrai SVG lisible** (la page d'erreur de Wikimedia contient aussi « <svg ») ; le test du dépôt applique le même contrôle.
+- Licence « Attribution » (modèle d'attribution, pas une licence) refusée ; « self » reconnu quand il contient une licence libre.

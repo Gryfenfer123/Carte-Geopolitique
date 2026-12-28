@@ -13,7 +13,7 @@ Puis :
   - les énoncés sans dates, ou dont le nom de fichier n'a pas de période, ne sont PAS retenus (ils restent dans drapeaux_ecartes.json avec la raison).
 Wikidata et Commons sont ici des pistes recoupées entre elles, pas des preuves : voir docs/sources/historique_drapeaux.md.
 
-Usage : python3 scripts/historique/preparer_drapeaux.py [--rafraichir]   (--rafraichir : redemande Wikidata ; sinon utilise wikidata_drapeaux_brut.json)
+Usage : python3 scripts/historique/preparer_drapeaux.py [--rafraichir] [--hors-ligne : aucune nouvelle requête d images, on garde seulement celles déjà téléchargées et valides]   (--rafraichir : redemande Wikidata ; sinon utilise wikidata_drapeaux_brut.json)
 Idempotent. Nécessite l'accès réseau à query.wikidata.org, commons.wikimedia.org et upload.wikimedia.org.
 """
 import json, os, re, subprocess, sys, time, urllib.parse, collections, datetime
@@ -23,8 +23,19 @@ DONNEES = os.path.join(ICI, "..", "..", "public", "data", "historique")
 BRUT = os.path.join(ICI, "wikidata_drapeaux_brut.json")
 DOSSIER_IMG = os.path.join(DONNEES, "drapeaux")
 UA = "CarteGeopolitique/1.0 (etudiant)"
-LICENCES_OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[- ]by(-sa)?\b|cc[- ]zero|attribution|no restrictions)", re.I)
+LICENCES_OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[- ]by(-sa)?\b|cc[- ]zero)", re.I)
 TAILLE_SVG_MAX = 60_000
+
+
+def svg_valide(data):
+    """Vrai seulement pour un vrai fichier SVG lisible (et non la page d'erreur HTML de Wikimedia, qui contient aussi « <svg »)."""
+    import xml.etree.ElementTree as ET
+    if len(data) < 100 or b"Wikimedia Error" in data[:4000] or b"<html" in data[:600].lower():
+        return False
+    try:
+        return ET.fromstring(data).tag.endswith("}svg") or ET.fromstring(data).tag == "svg"
+    except ET.ParseError:
+        return False
 
 
 def curl(args, timeout=120):
@@ -68,9 +79,13 @@ def retenir(fichier, s, e, rang):
     """Renvoie (debut, fin|None) ou (None, raison)."""
     if rang.endswith("DeprecatedRank"):
         return None, "énoncé Wikidata déprécié"
-    if s is None and e is None:
-        return None, "Wikidata sans date"
     p = periode_du_nom(fichier)
+    if s is None and e is None:
+        # Wikidata dit « c'est un drapeau de cet État » (sans date) ; la période vient du nom du fichier Commons (ex. « Flag of Japan (1870–1999).svg »).
+        # Deux indications indépendantes (qui est le propriétaire / quelle période), et la période est de toute façon recoupée avec l'existence de l'État.
+        if p is None:
+            return None, "Wikidata sans date et nom de fichier sans période"
+        return (p[0], p[1]), None
     if p is None:
         return None, "nom de fichier sans période"
     a, b = p
@@ -103,7 +118,7 @@ def commons(fichiers):
     import hashlib
     infos = json.load(open(CACHE_COMMONS, encoding="utf8")) if os.path.exists(CACHE_COMMONS) else {}
     for n, t in enumerate(sorted(fichiers)):
-        if t in infos and (not (infos[t] and infos[t]["mime"].startswith("text")) or "--sans-attente" in sys.argv):
+        if t in infos:
             continue
         nom = t.replace(" ", "_")
         h = hashlib.md5(nom.encode("utf8")).hexdigest()
@@ -134,13 +149,10 @@ def commons(fichiers):
         if re.match(r"\s*#REDIRECT", texte, re.I):
             infos[t] = None
             continue
-        libre = LIBRES.search(texte)
+        libre = LIBRES.search(texte) or re.search(r"\{\{\s*self\s*\|[^}]*?(cc-by-sa-[0-9.]+|cc-by-[0-9.]+|cc-zero|PD-[A-Za-z0-9-]+)", texte, re.I)
         interdit = NON_LIBRES.search(texte)
-        entete = curl(["-I", url_img], 60).decode("latin1", "replace")
-        m = re.search(r"content-length:\s*(\d+)", entete, re.I)
-        mime = re.search(r"content-type:\s*([^\s;]+)", entete, re.I)
         infos[t] = dict(
-            url=url_img, taille=int(m.group(1)) if m else 10**9, mime=(mime.group(1).lower() if mime else ""),
+            url=url_img, taille=0, mime=("image/svg+xml" if nom.lower().endswith(".svg") else "image/autre"),
             licence=libre.group(1) if libre else "", restrictions=("modèle non libre ou de suppression : " + interdit.group(1)) if interdit else "",
             titre_commons=t.replace("_", " "),
         )
@@ -219,8 +231,7 @@ def main():
             table[f] = {"ecart": f"licence non retenue : « {i['licence']} » {i['restrictions']}".strip()}
             continue
         if i["mime"].startswith("text"):
-            table[f] = {"ecart": "taille de l'image non mesurée (limite de débit de Wikimedia) : à refaire plus tard"}
-            continue
+            i["mime"] = "image/svg+xml" if f.lower().endswith(".svg") else "image/autre"  # ancienne mesure refusée : la taille est vérifiée au téléchargement
         if i["mime"] != "image/svg+xml" or i["taille"] > TAILLE_SVG_MAX:
             table[f] = {"ecart": f"image trop lourde ou non vectorielle ({i['mime']}, {i['taille']} octets)"}
             continue
@@ -228,19 +239,24 @@ def main():
         ext = ".svg"
         local = nom_local(f, ext)
         chemin = os.path.join(DOSSIER_IMG, local)
+        if os.path.exists(chemin) and not svg_valide(open(chemin, "rb").read()):
+            os.remove(chemin)
         if not os.path.exists(chemin):
             data = b""
-            for essai in range(8):  # le serveur d'images limite aussi le débit : on patiente
+            for essai in range(0 if '--hors-ligne' in sys.argv else 2):  # le serveur d'images limite aussi le débit : on patiente
                 data = curl([url], 60)
-                if len(data) > 100 and b"<svg" in data[:3000]:
+                if svg_valide(data):
                     break
                 print(f"  téléchargement refusé pour {local} (essai {essai + 1}), attente…", flush=True)
-                time.sleep(min(30 * (essai + 1), 240))
-            if not (len(data) > 100 and b"<svg" in data[:3000]):
+                time.sleep(45)
+            if not svg_valide(data):
                 table[f] = {"ecart": "téléchargement invalide"}
                 continue
+            if len(data) > TAILLE_SVG_MAX:
+                table[f] = {"ecart": f"image trop lourde ({len(data)} octets)"}
+                continue
             open(chemin, "wb").write(data)
-            time.sleep(1)
+            time.sleep(15)
         table[f] = {"image": local, "licence": i["licence"], "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(i["titre_commons"].replace(" ", "_"))}
     par_qid = {}
     for q, liste in sorted(retenus.items()):
