@@ -616,7 +616,17 @@ const countryCard = initCountryCard({
   getFeature: (iso) => isoA3ToFeature.get(iso) as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined,
 });
 
+// L'Antarctique n'est pas un État : sa fiche propre remplace la fiche pays (demande de Martin, 2026-12-28).
+function ouvrirAntarctique(): void {
+  closeOtherSidePanels("fiche-element-view");
+  ouvrirFicheLieu("antarctique", "antarctique");
+}
+
 async function showCountry(props: CountryProps) {
+  if (props.iso_a3 === "ATA") {
+    ouvrirAntarctique();
+    return;
+  }
   selectedCountry = props;
   selectionLayer.select((isoA3ToFeature.get(props.iso_a3) as unknown as Parameters<typeof selectionLayer.select>[0]) ?? null);
   closeOtherSidePanels("fiche-panel");
@@ -894,6 +904,7 @@ function redrawBorders() {
       if (poiSystem.isPlacementActive()) return;
       if (linksSystem?.handleMapCountryClick(d.properties.iso_a3)) return;
       if (groupsSystem.handleMapCountryClick(d.properties.iso_a3)) return;
+      if (d.properties.iso_a3 === "ATA") return ouvrirAntarctique();
       const c = getAllCountryRefs().find((x) => x.isoA3 === d.properties.iso_a3);
       if (c) void ficheDossier.openDossier(c);
     });
@@ -1965,7 +1976,7 @@ function buildStaticSearchEntries(): StaticSearchEntry[] {
       kind: "country",
       id: slugifyLocal(props.name || props.admin),
       label: fr || props.name,
-      sub: "Pays",
+      sub: props.iso_a3 === "ATA" ? "Continent" : "Pays",
       matchText: normalizeSearch([props.name, props.admin, fr].filter(Boolean).join(" ")),
     });
   });

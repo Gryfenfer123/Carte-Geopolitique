@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -126,6 +126,18 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Informations générales", ["localisation", "Localisation"], ["superficie", "Superficie"], ["population", "Population (année de référence)"], ["villes", "Principales villes"], ["geographie", "Géographie physique"]),
       s("Le différend", ["origine", "Apparition du différend"], ["etapes", "Principales étapes"], ["actuelle", "Situation actuelle"]),
       s("Enjeux géopolitiques", ["strategie", "Importance stratégique"], ["ressources", "Ressources et économie"], ["militaire", "Enjeux militaires"], ["frontieres", "Enjeux maritimes ou frontaliers"], ["organisations", "Positions des organisations internationales"], ["evenements", "Événements récents"]),
+    ],
+  },
+  antarctique: {
+    singulier: "Continent à statut particulier",
+    pluriel: "Antarctique",
+    calque: "",
+    couleur: "#7fb8d8",
+    sections: [
+      s("Situation politique et juridique", ["statut", "Statut juridique"], ["souverainete", "Souveraineté"], ["traite", "Le Traité sur l'Antarctique"], ["dates", "Signature et entrée en vigueur"], ["parties", "États parties"], ["revendications", "Revendications historiques"], ["gel", "Les revendications depuis le Traité"], ["fonctionnement", "Fonctionnement du système du Traité"]),
+      s("Informations générales", ["superficie", "Superficie"], ["localisation", "Localisation"], ["physique", "Caractéristiques physiques"], ["regions", "Principales régions"], ["reliefs", "Montagnes et reliefs"], ["climat", "Climat"], ["faune", "Faune et flore"], ["calotte", "Calotte glaciaire"]),
+      s("Présence humaine et activités", ["stations", "Stations scientifiques permanentes"], ["etats", "Principaux États présents"], ["recherche", "Recherche scientifique"], ["saisons", "Activités saisonnières"], ["tourisme", "Tourisme"], ["environnement", "Enjeux environnementaux"]),
+      s("Enjeux géopolitiques et environnementaux", ["ressources", "Ressources naturelles potentielles"], ["strategie", "Enjeux stratégiques"], ["rechauffement", "Réchauffement climatique"], ["fonte", "Fonte des glaces"], ["biodiversite", "Protection de la biodiversité"], ["science", "Enjeux scientifiques internationaux"]),
     ],
   },
   poi: {

@@ -14,7 +14,7 @@ export type CarteFiches = {
 };
 
 /** Ces fiches s'ouvrent sur le côté : la carte reste visible. */
-const LATERALES: Categorie[] = ["metropole", "capitale", "territoire"];
+const LATERALES: Categorie[] = ["metropole", "capitale", "territoire", "antarctique"];
 
 type Ref = { categorie: Categorie; slug: string };
 
@@ -174,7 +174,7 @@ class EcranElement {
     }
     for (const section of info.sections) corps.append(this.section(section, contenu));
     if (contenu) corps.append(this.sources(contenu));
-    corps.append(this.voisins(ref, carte));
+    if (carte.lister(ref.categorie).length > 1) corps.append(this.voisins(ref, carte));
     this.corps.replaceChildren(bandeau, corps);
     this.racine.scrollTop = 0;
     titre.tabIndex = -1;

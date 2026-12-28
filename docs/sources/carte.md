@@ -111,3 +111,31 @@ Aucune donnée ajoutée. La légende reprend ce que le dépôt sait déjà (`src
 | 2026-12-28 | Fiches des territoires contestés (complément) | New Straits Times, les îles Kouriles (août 2026) | https://www.nst.com.my/amp/opinion/columnists/2026/08/1510707/kuril-islands-strategic-chain-heart-russia-japan-dispute | Faits repris et reformulés | Presse ou institut de recherche reconnu (source seule pour certains faits) |
 | 2026-12-28 | Fiches des territoires contestés (complément) | The Moscow Times, protestation japonaise contre des manœuvres russes (5 août 2026) | https://www.themoscowtimes.com/2026/08/05/japan-protests-russian-military-drills-near-disputed-kuril-islands-a93423/pdf | Faits repris et reformulés | Presse ou institut de recherche reconnu (source seule pour certains faits) |
 | 2026-12-28 | Fiches des territoires contestés (complément) | Council on Foreign Relations, « Somaliland » | https://www.cfr.org/backgrounders/somaliland-horn-africas-breakaway-state | Faits repris et reformulés | Presse ou institut de recherche reconnu (source seule pour certains faits) |
+
+## Fiche de l’Antarctique (2026-12-28)
+
+Les stations viennent de la liste COMNAP (usage éducatif et non commercial, référence « COMNAP ») ; le dépôt utilisé n’est plus mis à jour (mars 2024). Les autres sources : faits reformulés.
+
+| Date | Ce qui a été fait | Source | Lien précis |
+| --- | --- | --- | --- |
+| 2026-12-28 | Fiche de l'Antarctique | Nations unies, Recueil des traités, vol. 402, no 5778 : Traité sur l'Antarctique | https://treaties.un.org/doc/Publication/UNTS/volume%20402/volume-402-i-5778-french.pdf |
+| 2026-12-28 | Fiche de l'Antarctique | CIA World Factbook (archive 2023), Antarctique | https://www.cia.gov/the-world-factbook/about/archives/2023/countries/antarctica |
+| 2026-12-28 | Fiche de l'Antarctique | Université d'Oslo, texte du Traité (entrée en vigueur le 23 juin 1961) | https://jus.uio.no/english/services/library/treaties/01/1-11/antarctic-treaty.html |
+| 2026-12-28 | Fiche de l'Antarctique | Secrétariat du Traité sur l'Antarctique, liste des Parties | https://www.ats.aq/devAS/Parties?lang=e |
+| 2026-12-28 | Fiche de l'Antarctique | Division antarctique australienne, les revendications territoriales | https://www.antarctica.gov.au/about-antarctica/law-and-treaty/history/antarctic-territorial-claims/ |
+| 2026-12-28 | Fiche de l'Antarctique | National Science Foundation (États-Unis), positions des États sur la souveraineté | https://nsf.gov/geo/opp/antarct/anttrty.jsp |
+| 2026-12-28 | Fiche de l'Antarctique | Geographical (Royal Geographical Society), qui revendique l'Antarctique | https://geographical.co.uk/news/can-any-country-claim-antarctica-unpacking-the-antarctic-treaty |
+| 2026-12-28 | Fiche de l'Antarctique | Nuclear Threat Initiative, « Antarctic Treaty » | https://nti.org/?p=24544 |
+| 2026-12-28 | Fiche de l'Antarctique | Division antarctique australienne, le Protocole de Madrid | https://www.antarctica.gov.au/about-antarctica/law-and-treaty/the-madrid-protocol/ |
+| 2026-12-28 | Fiche de l'Antarctique | Opinio Juris, réunion consultative d'Hiroshima de 2026 | https://opiniojuris.org/2026/08/20/the-2026-deadlock-over-consultative-status-under-the-antarctic-treaty/ |
+| 2026-12-28 | Fiche de l'Antarctique | National Science Foundation, la calotte glaciaire | https://www.nsf.gov/geo/opp/antarct/science/icesheet.jsp |
+| 2026-12-28 | Fiche de l'Antarctique | Live Science, repères sur l'Antarctique (d'après le British Antarctic Survey) | https://www.livescience.com/43881-amazing-antarctica-facts.html |
+| 2026-12-28 | Fiche de l'Antarctique | Discovering Antarctica (Royal Geographical Society et British Antarctic Survey), grands ensembles physiques | https://discoveringantarctica.org.uk/oceans-atmosphere-landscape/ice-land-and-sea/key-physical-features/ |
+| 2026-12-28 | Fiche de l'Antarctique | Division antarctique australienne, météo et climat | https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/ |
+| 2026-12-28 | Fiche de l'Antarctique | Royal Museums Greenwich, explorer l'Antarctique | https://www.rmg.co.uk/discover/explore/exploring-antarctica |
+| 2026-12-28 | Fiche de l'Antarctique | TES, présentation de l'Antarctique (flore et faune) | https://www.tes.com/news/some-it-cold |
+| 2026-12-28 | Fiche de l'Antarctique | COMNAP, liste des installations antarctiques (version 3.5.0, mars 2024, usage éducatif) | https://github.com/PolarGeospatialCenter/comnap-antarctic-facilities |
+| 2026-12-28 | Fiche de l'Antarctique | CIA World Factbook (archive 2024), Antarctique : stations et population | https://www.cia.gov/the-world-factbook/about/archives/2024/countries/antarctica |
+| 2026-12-28 | Fiche de l'Antarctique | IAATO (association des voyagistes antarctiques), chiffres 2024-2025 | https://iaato.org/node/74294 |
+| 2026-12-28 | Fiche de l'Antarctique | NASA, perte de glace de l'Antarctique 2002-2025 | https://svs.gsfc.nasa.gov/31158/ |
+| 2026-12-28 | Fiche de l'Antarctique | NASA, indicateur des calottes glaciaires | https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets |

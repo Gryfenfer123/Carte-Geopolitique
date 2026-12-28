@@ -1,4 +1,4 @@
-// Fiches latérales des métropoles, des capitales et des territoires contestés (demande de Martin, 2026-12-28).
+// Fiches latérales des métropoles, des capitales, des territoires contestés et de l'Antarctique (demande de Martin, 2026-12-28).
 // Même écran que les autres fiches (ficheElement.ts) ; ce module lui fournit les données de ces trois catégories.
 import * as d3 from "d3";
 import type { CarteFiches } from "./ficheElement";
@@ -15,7 +15,7 @@ export type OptionsLieux = {
   slug: (nom: string) => string;
   volVers: (lonlat: [number, number], zoom: number) => void;
 };
-export type CategorieLieu = "metropole" | "capitale" | "territoire";
+export type CategorieLieu = "metropole" | "capitale" | "territoire" | "antarctique";
 
 let options: OptionsLieux | null = null;
 export const brancherFichesLieux = (o: OptionsLieux): void => void (options = o);
@@ -28,12 +28,14 @@ const json = async <T>(chemin: string): Promise<T> => {
 let villes: Ville[] = [];
 let regions: Record<string, [string, number | null]> = {};
 let fichesTerritoires: ContenuCategorie = {};
+let ficheAntarctique: ContenuCategorie = {};
 let pret: Promise<unknown> | null = null;
 function preparer(): Promise<unknown> {
   pret ??= Promise.all([
     json<LigneVille[]>("data/raw/VILLES.json").then((v) => (villes = v.map(lireVille))),
     json<typeof regions>("data/raw/VILLES_REGIONS.json").then((r) => (regions = r)),
     json<ContenuCategorie>("data/fiches/territoire.json").then((c) => (fichesTerritoires = c)),
+    json<ContenuCategorie>("data/fiches/antarctique.json").then((c) => (ficheAntarctique = c)),
   ]).catch((e) => {
     pret = null; // permet de réessayer
     throw e;
@@ -82,6 +84,7 @@ function contenuVille(categorie: Categorie, slug: string): ContenuFiche | undefi
 const carteLieux: CarteFiches = {
   trouver(categorie, slug): ElementCarte | null {
     const o = options!;
+    if (categorie === "antarctique") return { categorie, slug, nom: "Antarctique", donnees: [], lon: 0, lat: -78, zoom: 3 };
     if (categorie === "territoire") {
       const t = territoires().find((x) => o.slug(nomTerritoire(x.properties)) === slug);
       if (!t) return null;
@@ -94,6 +97,7 @@ const carteLieux: CarteFiches = {
   lister(categorie) {
     const o = options!;
     const tri = (l: { slug: string; nom: string }[]) => [...new Map(l.map((x) => [x.slug, x])).values()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    if (categorie === "antarctique") return [{ slug: "antarctique", nom: "Antarctique" }];
     if (categorie === "territoire") return tri(territoires().map((t) => ({ slug: o.slug(nomTerritoire(t.properties)), nom: nomTerritoire(t.properties) })));
     if (categorie === "capitale") return tri(o.capitales().map((c) => ({ slug: o.slug(c.n), nom: c.n })));
     // Métropoles : les 100 plus peuplées (la liste complète compte plus de 2 000 villes), sans les capitales.
@@ -101,11 +105,12 @@ const carteLieux: CarteFiches = {
     return tri(villes.filter((v) => !capitales.has(v)).slice(0, 100).map((v) => ({ slug: slugVille(v), nom: v.nom })));
   },
   voir(e) {
-    const caseCalque = document.getElementById({ metropole: "toggle-metropoles", capitale: "toggle-cities", territoire: "toggle-disputed" }[e.categorie as CategorieLieu]) as HTMLInputElement | null;
+    const caseCalque = document.getElementById({ metropole: "toggle-metropoles", capitale: "toggle-cities", territoire: "toggle-disputed" }[e.categorie as Exclude<CategorieLieu, "antarctique">] ?? "") as HTMLInputElement | null;
     if (caseCalque && !caseCalque.checked) caseCalque.click();
     if (e.lon !== null && e.lat !== null) options!.volVers([e.lon, e.lat], e.zoom);
   },
-  contenu: async (categorie, slug) => (categorie === "territoire" ? fichesTerritoires[slug] : contenuVille(categorie, slug)),
+  contenu: async (categorie, slug) =>
+    categorie === "antarctique" ? ficheAntarctique[slug] : categorie === "territoire" ? fichesTerritoires[slug] : contenuVille(categorie, slug),
 };
 
 export function ouvrirFicheLieu(categorie: CategorieLieu, slug: string): void {
