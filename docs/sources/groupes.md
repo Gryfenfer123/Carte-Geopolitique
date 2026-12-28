@@ -267,3 +267,92 @@ Niveaux de preuve : A = source de référence faisant autorité pour cette donn�
 - Îles Cook et Niue (membres de l'OMS) et Porto Rico / Tokelau (membres associés) ne sont pas dans la table des pays de la carte : ils sont cités dans le texte, sans surlignage.
 
 **À mettre à jour** : OMS — décision de l'Assemblée sur le retrait des États-Unis, texte final de la résolution sur l'Argentine, élection du successeur de M. Tedros (mai 2027), entrée en vigueur de l'Accord sur les pandémies ; FMI — tout nouvel adhérent (liste officielle).
+
+## Sept organisations (groupes_v13, 2026-12-28)
+
+Niveau A = site de l'organisation ou de l'ONU ; « piste » = source secondaire (Wikipédia et autres), non probante à elle seule, à recouper.
+Listes de membres : OIM = liste officielle (174, comptage recoupé) ; Banque mondiale = PDF officiel (189 BIRD) ; UNESCO, FAO, OIT = total officiel retrouvé à partir des 193 membres de l'ONU moins les non-membres (OIT : non-membres tirés de sources secondaires, total officiel concordant).
+Logos : non ajoutés (emblèmes protégés).
+Licence : faits repris et reformulés, aucune reproduction de texte.
+
+
+### ONU (Organisation des Nations unies)
+
+- ONU — Charte des Nations unies (signée le 26 juin 1945, en vigueur le 24 octobre 1945) — https://www.un.org/en/charter-united-nations/index.html — fiable
+- Publications des Nations unies — Basic Facts (siège à New York) — https://issuu.com/unpublications/docs/basicfacts/24 — fiable
+- ONU — Désignation du Secrétaire général — https://www.un.org/en/sg-selection-and-appointment — fiable
+- ONU Info — Catherine Pollard, Secrétaire générale par intérim (23 décembre 2026) — https://news.un.org/en/story/2026/12/1169065 — fiable
+- Bibliothèque de l’ONU — emblème : usage réservé (résolution 92 (I)) — https://research.un.org/en/maps/flags?web=1 — fiable
+- Archives nationales des États-Unis — Charte et Déclaration de 1942 — https://www.archives.gov/milestone-documents/united-nations-charter — fiable
+- Wikipédia — États observateurs ; piste, à recouper — https://en.wikipedia.org/wiki/United_Nations_General_Assembly_observers — piste (fiabilité moyenne)
+- Wikipédia — 193 États membres ; piste, à recouper — https://en.wikipedia.org/wiki/Enlargement_of_the_United_Nations — piste (fiabilité moyenne)
+- Bibliothèque de l’ONU — Groupe de la Banque mondiale, statut des cinq institutions — https://research.un.org/en/docs/unsystem/worldbank — fiable
+- OIM — organisation apparentée aux Nations unies (2016) — https://www.iom.int/news/iom-becomes-related-organization-un — fiable
+- ONU — Histoire — https://www.un.org/en/about-us/history-of-the-un — fiable
+
+### UNESCO (Organisation des Nations unies pour l’éducation, la science et la culture)
+
+- Bibliothèque de l’ONU — UNESCO : dates et organes — https://research.un.org/en/docs/unsystem/unesco — fiable
+- Annuaire de l’ONU 1946-47 — siège de l’UNESCO à Paris — https://cdn.un.org/unyearbook/yun/chapter_pdf/1946-47YUN/1946-47_P2_SEC3.pdf — fiable
+- Commission britannique pour l’UNESCO — Khaled El-Enany, en fonction le 15 novembre 2025 — https://unesco.org.uk/news/unesco-elects-new-director-general — fiable
+- UNESCO — Acte constitutif (organes) — https://webarchive.unesco.org/web/20190611091250/http:/portal.unesco.org/es/files/16835/1066818100116nov1945.pdf/16nov1945.pdf — fiable
+- UNESCO — Liste des États membres (194) et membres associés — https://pax.unesco.org/countries/ListeMS.html — fiable
+- UNESCO — États membres (194 et 12 associés, Palestine en 2011) — https://www.unesco.org/en/member-states-portal/about — fiable
+- Département d’État des États-Unis — retrait de l’UNESCO au 31 décembre 2026 — https://www.state.gov/releases/office-of-the-spokesperson/2025/07/the-united-states-withdraws-from-the-united-nations-educational-scientific-and-cultural-organization-unesco — fiable
+- UNESCO — retrait du Nicaragua au 31 décembre 2026 — https://www.unesco.org/en/articles/unesco-statement-following-nicaraguas-decision-withdraw-organization — fiable
+- Arab News — l’UNESCO gère la liste du patrimoine mondial ; piste — https://www.arabnews.pk/node/2621649/middle-east — piste (fiabilité moyenne)
+- Reference.org — retraits de 2018 et retour de 2023 ; piste — https://reference.org/facts/Member_states_of_UNESCO/9rfXq8La — piste (fiabilité moyenne)
+
+### UNICEF (Fonds des Nations unies pour l’enfance)
+
+- UNICEF — Histoire 1946-1979 — https://www.unicef.org/eca/stories/emerging-ashes-war-19461979 — fiable
+- UNICEF — 75 ans — https://www.unicef.org/fr/a-propos-unicef/unicef-75ans — fiable
+- ONU — Catherine Russell, directrice générale de l’UNICEF — https://www.un.org/sg/en/appointments/unicef/catherine-russell — fiable
+- Wikipédia — UNICEF (conseil de 36 membres, financement) ; piste, à recouper — https://en.wikipedia.org/wiki/UNICEF — piste (fiabilité moyenne)
+- Model Diplomat — UNICEF (contributions volontaires) ; piste, à recouper — https://modeldiplomat.com/learn/glossary/un-childrens-fund — piste (fiabilité moyenne)
+- Prix Nobel — UNICEF, 1965 — https://nobelprize.org/prizes/peace/1965/unicef/speedread — fiable
+
+### OIT (Organisation internationale du travail)
+
+- OIT — Histoire — https://www.ilo.org/about-ilo/history-ilo — fiable
+- OIT — 100 ans : Philadelphie 1944, institution spécialisée en 1945-1946, Nobel 1969 — https://www.ilo.org/resource/news/100-years-fighting-social-justice — fiable
+- OIT — Gilbert F. Houngbo réélu (16 novembre 2026) — https://www.ilo.org/resource/news/gilbert-f-houngbo-re-elected-director-general-international-labour — fiable
+- Prix Nobel — OIT : création par le traité de Versailles, délégations tripartites — https://nobelprize.org/nobel_prizes/peace/laureates/1969/labour-history.html — fiable
+- Wikipédia — États de l’ONU non membres de l’OIT ; piste, concorde avec le total officiel (187) — https://en.wikipedia.org/wiki/International_Labour_Organization — piste (fiabilité moyenne)
+- OIT — 187 États membres — https://www.ilo.org/about-ilo/how-ilo-works/member-states — fiable
+- OIT — retrait du Nicaragua au 28 février 2027 — https://www.ilo.org/sites/default/files/2026-03/GB356-INS-17-[NORMES-260220-001]-EN.pdf — fiable
+
+### FAO (Organisation des Nations unies pour l’alimentation et l’agriculture)
+
+- FAO — fondation à Québec le 16 octobre 1945 — https://openknowledge.fao.org/server/api/core/bitstreams/02e3c6af-7df7-4a38-a7de-85a037e32e64/content/intro.html — fiable
+- FAO — Chronologie (siège à Rome en 1951, Codex, Journée mondiale de l’alimentation) — https://www.fao.org/unfao/histo-e.htm — fiable
+- FAO — Qu Dongyu réélu (mandat 2023-2027) — https://www.fao.org/newsroom/detail/qu-dongyu-of-china-re-elected-fao-director-general — fiable
+- Wikipédia — FAO (Conférence tous les deux ans, Conseil de 49 membres) ; piste, à recouper — https://en.wikipedia.org/wiki/Food_and_Agriculture_Organization — piste (fiabilité moyenne)
+- FAO — 193 États membres, l’Union européenne et deux membres associés (4 février 2026) — https://www.fao.org/legal/home/Membership-of-FAO/en — fiable
+- FAO — 70 ans : peste bovine, Codex — https://www.fao.org/fileadmin/user_upload/faoweb/e-books/70Years/70EN.epub — fiable
+- FAO at 75 — projet commun FAO-UNICEF — https://www.fao.org/3/cb1182en/cb1182en.pdf — fiable
+
+### OIM (Organisation internationale pour les migrations)
+
+- OIM — Constitution, organes et siège — https://www.iom.int:443/constitution-and-basic-texts-governing-bodies — fiable
+- OIM — organisation apparentée aux Nations unies (2016) — https://www.iom.int/news/iom-becomes-related-organization-un — fiable
+- OIM — Amy Pope, directrice générale depuis le 1er octobre 2023 — https://www.iom.int/director-general?page=1 — fiable
+- OIM — le Directeur général — https://www.iom.int/iom-director-general — fiable
+- OIM — 174 États membres — https://www.iom.int/member-states — fiable
+- OIM — membres et 8 États observateurs — https://www.iom.int/members-and-observers — fiable
+- OIM — relations avec les organisations — https://www.iom.int/intergovernmental-organizations — fiable
+- UNRIC — l’OIM coordonne le Réseau des Nations unies sur les migrations — https://unric.org/en/unbt-agencies/iom/ — fiable
+- OIM — Histoire et changements de nom — https://www.iom.int:443/iom-history — fiable
+
+### Banque mondiale
+
+- Banque mondiale — les cinq institutions, rôles, président — https://libguides.worldbank.org/WBGInfoguide/basics — fiable
+- Banque mondiale — Who We Are (mission) — https://www.worldbank.org/ext/en/who-we-are — fiable
+- Banque mondiale — Ajay Banga, président (mandat à partir du 2 juin 2023) — https://www.worldbank.org/en/news/press-release/2023/05/03/ajay-banga-selected-14th-president-of-the-world-bank — fiable
+- BIRD — Information Statement 2026 (25 administrateurs, 189 membres) — https://thedocs.worldbank.org/en/doc/a5772e33d8fdb8e5297588da6c7f2aba-0340012026/original/IBRD-FY26-Information-Statement.pdf — fiable
+- Wikipédia — gouverneurs et votes ; piste — https://en.wikipedia.org/wiki/World_Bank_Group — piste (fiabilité moyenne)
+- Banque mondiale — membres des cinq institutions (BIRD 189, IFC 186, IDA 175, MIGA 182, CIRDI 159) — https://thedocs.worldbank.org/en/doc/e1e53583aa3e0e462e2962515955dd2c-0330032020/original/MembershipAll.pdf — fiable
+- MarketsWiki — condition d’adhésion au FMI ; piste — https://www.marketswiki.com/wiki/World_Bank, — piste (fiabilité moyenne)
+- Banque mondiale — Histoire (IFC 1956, IDA 1960, MIGA 1988) — https://www.worldbank.org/en/about/history — fiable
+- Bibliothèque de l’ONU — Groupe de la Banque mondiale, statut des cinq institutions — https://research.un.org/en/docs/unsystem/worldbank — fiable
+- Banque mondiale — premier prêt à la France en 1947 — https://www.worldbank.org/en/news/speech/2019/07/16/remarks-world-bank-group-president-david-malpass-bretton-woods-anniversary — fiable

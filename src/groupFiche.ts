@@ -90,7 +90,9 @@ export function createGroupFiche(api: GroupFicheApi) {
     const total = el("div", "gh-stat main");
     total.appendChild(el("span", "gh-num", String(visibleMemberCount(org.members))));
     total.appendChild(el("span", "gh-lab", "pays au total"));
-    stats.appendChild(total);
+    // Certains organismes n'ont pas d'États membres (ex. UNICEF) : ni compteur ni bouton carte.
+    const aDesMembres = org.members.size > 0;
+    if (aDesMembres) stats.appendChild(total);
     buckets.forEach((b) => {
       const s = el("div", "gh-stat");
       s.appendChild(el("span", "gh-num", String(b.isos.length)));
@@ -109,7 +111,7 @@ export function createGroupFiche(api: GroupFicheApi) {
       api.setHighlighted(org.id, true);
       api.focus(org.id);
     });
-    p.appendChild(map);
+    if (aDesMembres) p.appendChild(map);
 
     const members = el("div", "gh-members");
     renderMemberBuckets(members, buckets, org.color || "#999", api.country, (iso3) => {

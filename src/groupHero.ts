@@ -54,7 +54,9 @@ export function createGroupHero(api: HeroApi) {
     total.className = "gh-stat main";
     total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">pays au total</span>';
     (total.querySelector(".gh-num") as HTMLElement).textContent = String(visibleMemberCount(org.members));
-    actuel.appendChild(total);
+    // Certains organismes n'ont pas d'États membres (ex. UNICEF, fonds de l'ONU) : ni compteur ni bouton carte.
+    const aDesMembres = org.members.size > 0;
+    if (aDesMembres) actuel.appendChild(total);
     buckets.forEach((b) => {
       const s = document.createElement("div");
       s.className = "gh-stat";
@@ -89,7 +91,7 @@ export function createGroupHero(api: HeroApi) {
       document.getElementById("dossier-view")?.classList.remove("open");
       api.focus(org.id);
     });
-    h.appendChild(map);
+    if (aDesMembres) h.appendChild(map);
 
     const members = document.createElement("div");
     members.className = "gh-members";
