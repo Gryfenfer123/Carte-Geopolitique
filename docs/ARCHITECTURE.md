@@ -66,7 +66,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `sanitize.ts` | Liste blanche du texte riche — **la frontière de sécurité contre le HTML dangereux** | 231 |
 | `groups.ts` | Groupes géopolitiques (OTAN, BRICS…) et leurs surbrillances | 865 |
 | `indicators.ts` | Indicateurs (carte colorée + valeurs dans la fiche), depuis les JSON statiques | 560 |
-| `links.ts` / `linkIndex.ts` | Liens entre pays/groupes tracés sur la carte ; index global de toutes les entités nommées | 916 / 194 |
+| `links.ts` / `linkIndex.ts` | Liens entre pays/groupes (**masqués**, `fonctionsMasquees.ts` : ne pas supprimer sans Martin) ; index global de toutes les entités nommées | 916 / 194 |
 | `search.ts` | Barre de recherche (noms + contenu des dossiers) | 734 |
 | `encyclopedie.ts` | Encyclopédie (notions), semis initial | 95 |
 | `genealogy.ts` / `genealogyLayers.ts` / `genealogyLod.ts` | Arbres généalogiques interactifs ; mise en page en couches par dates (bouton « Organiser par dates ») ; niveaux de détail selon le zoom ; `genealogyBus.ts` = tracé des traits parent→enfant en peigne ; `genealogyLayersWorker.ts` = calcul en thread séparé. `genealogyLayout.ts` = ancienne mise en page (encore utilisée pour les dates `yearToY` et le sexe probable) | 2 700 / 380 / 20 |

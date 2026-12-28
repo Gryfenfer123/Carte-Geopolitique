@@ -207,3 +207,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - La copie sur l'appareil est rangée par compte et effacée au changement de compte ou à la déconnexion (sauf changement pas encore envoyé).
 - Les favoris posés sans compte avant ce jour ne sont plus lus ni attribués à quelqu'un ; ils ne sont pas détruits.
 - Une carte = une référence vers la page commune (avec titre et court extrait pour l'affichage), jamais une copie de la page.
+
+## 2026-12-28 — « Liens entre pays » : retirés du site, code conservé
+- **Demande de Martin** : la partie n'est pas développée et n'a pas trouvé sa place. Elle est masquée par `src/fonctionsMasquees.ts` (légende, frise des liens, rubrique des fiches pays et groupes, recherche).
+- **Aucune suppression sans demander à Martin** (code, styles, table `country_links`, données), ménage compris.

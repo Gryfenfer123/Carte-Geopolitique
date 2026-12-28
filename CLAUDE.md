@@ -36,6 +36,8 @@ Martin **ne programme pas** : il décrit en français, tu fais, tu expliques sim
    `docs/sources/<chantier>.md` au moment du travail ; **rien n'est pris s'il n'est pas sourcé**.
 9. **Docs dans le même commit** que le changement (`docs/`).
 10. **Irréversible = demander d'abord** (suppression de données, changement de droits). Une migration non destructive s'exécute directement.
+11. **Partie « Liens entre pays » : masquée, à garder.** `src/fonctionsMasquees.ts` la cache du site. **Demander à Martin
+   avant toute suppression** (code, styles, table `country_links`, données), y compris pendant un ménage et même si cela paraît inutilisé.
 
 ## Commandes
 

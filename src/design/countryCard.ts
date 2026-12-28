@@ -7,6 +7,7 @@
 // tampon de source, bouton « Ouvrir le dossier »). Les infos clés sont AFFICHÉES en lignes lisibles ; le texte d'origine
 // (une ligne « Libellé : valeur ») reste le champ de saisie de l'administrateur, derrière le bouton « Modifier ».
 import { ICONE_FAIT } from "./cardIcons";
+import { LIENS_ENTRE_PAYS_VISIBLES } from "../fonctionsMasquees";
 import type { Dirigeant } from "./dirigeants";
 import { estPrincipal } from "./dirigeants";
 import { habillerLigne } from "./dirigeantsCarte";
@@ -116,7 +117,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   const sChiffres = rubrique("chiffres", "Chiffres");
   sChiffres.corps.appendChild(chiffresConteneur);
 
-  const sLiens = rubrique("liens", "Liens");
+  const sLiens = rubrique("liens", LIENS_ENTRE_PAYS_VISIBLES ? "Liens" : "Subdivisions");
   sLiens.corps.appendChild(liens);
 
   const sPoi = rubrique("poi", "Points d'intérêt");

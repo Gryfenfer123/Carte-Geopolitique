@@ -26,6 +26,7 @@ import { peutEditer } from "./design/access";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { LINK_CATEGORY_META } from "./indicators";
+import { LIENS_ENTRE_PAYS_VISIBLES } from "./fonctionsMasquees";
 
 // Subdivisions administratives par pays (demande de Martin, 2026-10-16,
 // voir supabase/schema_v26.sql) — logiquement sans rapport avec les liens,
@@ -561,32 +562,38 @@ export function initLinksSystem(deps: {
   function renderFicheLinksWidget(container: HTMLElement, kind: LinkEntityKind, id: string, label: string) {
     currentEntity = { kind, id };
     container.innerHTML = "";
+    // Liens masqués (src/fonctionsMasquees.ts) : il ne reste que le réglage des subdivisions, pour les pays qui en ont.
+    if (!LIENS_ENTRE_PAYS_VISIBLES && !(kind === "country" && SUBDIVISION_AVAILABLE_TYPES[id])) return;
     const section = document.createElement("div");
     section.className = "links-section";
 
-    const header = document.createElement("div");
-    header.className = "fiche-links-header";
-    const title = document.createElement("span");
-    title.textContent = "Liens";
-    const newBtn = document.createElement("button");
-    newBtn.type = "button";
-    newBtn.className = "btn-small edit-control";
-    newBtn.textContent = "+ Nouveau lien";
-    newBtn.addEventListener("click", () => enterLinkModeFor(kind, id, label));
-    header.appendChild(title);
-    header.appendChild(newBtn);
-    section.appendChild(header);
+    if (LIENS_ENTRE_PAYS_VISIBLES) {
+      const header = document.createElement("div");
+      header.className = "fiche-links-header";
+      const title = document.createElement("span");
+      title.textContent = "Liens";
+      const newBtn = document.createElement("button");
+      newBtn.type = "button";
+      newBtn.className = "btn-small edit-control";
+      newBtn.textContent = "+ Nouveau lien";
+      newBtn.addEventListener("click", () => enterLinkModeFor(kind, id, label));
+      header.appendChild(title);
+      header.appendChild(newBtn);
+      section.appendChild(header);
+    }
 
     if (kind === "country") {
-      const visLabel = document.createElement("label");
-      visLabel.className = "fiche-links-visibility";
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = !isCountryLinksHidden(id);
-      cb.addEventListener("change", () => setCountryLinksHidden(id, !cb.checked));
-      visLabel.appendChild(cb);
-      visLabel.appendChild(document.createTextNode("Afficher les liens de ce pays sur la carte"));
-      section.appendChild(visLabel);
+      if (LIENS_ENTRE_PAYS_VISIBLES) {
+        const visLabel = document.createElement("label");
+        visLabel.className = "fiche-links-visibility";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !isCountryLinksHidden(id);
+        cb.addEventListener("change", () => setCountryLinksHidden(id, !cb.checked));
+        visLabel.appendChild(cb);
+        visLabel.appendChild(document.createTextNode("Afficher les liens de ce pays sur la carte"));
+        section.appendChild(visLabel);
+      }
 
       // Subdivisions administratives (demande de Martin, 2026-10-16) — pas
       // de contrôle affiché si ce pays n'a pas de données disponibles (voir
@@ -628,6 +635,11 @@ export function initLinksSystem(deps: {
         });
         section.appendChild(subWrap);
       }
+    }
+
+    if (!LIENS_ENTRE_PAYS_VISIBLES) {
+      container.appendChild(section);
+      return;
     }
 
     const timelineWrap = document.createElement("div");
@@ -897,6 +909,9 @@ export function initLinksSystem(deps: {
       else deps.gLinksLayer.selectAll("*").remove();
     }
   });
+
+  // Masqué (src/fonctionsMasquees.ts) : la case de la légende reste dans la page, invisible.
+  if (!LIENS_ENTRE_PAYS_VISIBLES) $("toggle-all-links-row").style.display = "none";
 
   // -------------------------------------------------------------------
   // Bootstrap

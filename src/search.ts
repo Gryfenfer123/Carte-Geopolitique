@@ -21,6 +21,7 @@
 // visible ; voir PORT_STATUS.md).
 // ---------------------------------------------------------------------------
 
+import { LIENS_ENTRE_PAYS_VISIBLES } from "./fonctionsMasquees";
 import { peutEditer } from "./design/access";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind, MiniDossierKind } from "./dossier";
@@ -323,7 +324,7 @@ export function initSearchSystem(deps: {
   // supplémentaire — voir le commentaire de PORT_STATUS.md).
   const linkCategoryLabel = new Map(LINK_CATEGORY_META.map((m) => [m.id, m.label]));
   function buildLinkEntries(): UnifiedSearchResult[] {
-    if (!dossierIndexCache) return [];
+    if (!LIENS_ENTRE_PAYS_VISIBLES || !dossierIndexCache) return [];
     return dossierIndexCache.links
       .filter((r) => !!r.entity_a_id && !!r.entity_b_id) // lignes pré-v7 non migrées
       .map((r) => {
