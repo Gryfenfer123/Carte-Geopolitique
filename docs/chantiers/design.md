@@ -5,6 +5,8 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-28 — **Noms français des lacs et fleuves** (étiquette, panneau et fiche utilisent la même table `noms_lacs.json` / `noms_fleuves.json`) et **nouveau calque « Océans »** dans le panneau des calques (cinq océans, taille et position selon le zoom, évitent marqueurs, capitales et autres étiquettes ; indépendant des autres calques). Modules `oceansModel.ts` (logique), `oceansCarte.ts`, test `npm run test:oceans`. Demandes arrivées dans la conversation design alors qu'elles relèvent du chantier `carte`.
+  Prochaine étape : Martin relit les noms (liste dans `docs/sources/design.md`) ; fiches mers si besoin.
 - 2026-12-27 — **Dirigeants : dates, intitulés, 5 changements** (`design_v8`) : 197 dates affichées sur 335 (151 recoupées par 2 sources + Macron, Lecornu officiels) ; intitulés au féminin pour 8 femmes ; Israël, Estonie, Roumanie, Laos, Maroc mis à jour (anciens dirigeants gardés en historique). Reste : photos manquantes (43), 40 désaccords de dates, Paraguay/Serbie/Mongolie/Mali à vérifier.
   Prochaine étape : photos, puis mise à jour automatique.
 - 2026-12-27 — **Nouveau menu du panneau Indicateurs** (demande de Martin : même style que les fiches pays) : timbres de catégories, légende et boutons de l'indicateur actif épinglés, liste cliquable ; 2e clic = retirer. Vérifié en navigateur (bureau et mobile : choix, changement de catégorie, retrait) ; non vérifié : sur le site en ligne.

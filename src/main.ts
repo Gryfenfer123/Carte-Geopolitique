@@ -18,10 +18,11 @@ import { initLinksSystem, type LinkEntityKind } from "./links";
 import { ensureEncyclopedieSeed } from "./encyclopedie";
 import { initSearchSystem, normalizeSearch, type StaticSearchEntry } from "./search";
 import { frenchCountryName, loadCountryNames, loadCountryNameData } from "./countryNames";
-import { cleFleuve, creerCarteFiches, type DonneesCarte } from "./ficheElementCarte";
+import { cleFleuve, nomLac, creerCarteFiches, type DonneesCarte } from "./ficheElementCarte";
 import { boutonFicheElement } from "./ficheElementLien";
 import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
+import { creerOceans } from "./oceansCarte";
 import { initCompareSystem } from "./comparateur";
 import { initClassement, type Ouverture } from "./classement";
 import { initFlux } from "./flux";
@@ -1207,6 +1208,8 @@ const gLakes = overlayG.append("g").attr("id", "lakes-layer").style("display", "
 // (SUBDIVISION_MIN_ZOOM) croisé avec la liste des pays activés dans leur
 // fiche, comme les capitales (CITY_LABEL_MIN_ZOOM) ci-dessous.
 const gSubdivisions = overlayG.append("g").attr("id", "subdivisions-layer").style("display", "none");
+// Noms des océans (option « Océans » de la légende, indépendante des autres calques) — voir oceansCarte.ts.
+const gOceans = overlayG.append("g").attr("id", "oceans-layer").style("display", "none").style("pointer-events", "none");
 // Liens entre pays/groupes (diplomatie/conflit/économie/culture/autre) —
 // dessiné en dernier, au-dessus de tous les autres calques, comme gLinks
 // dans l'artifact (~2862, ajouté après tous les autres groupes SVG).
@@ -1570,7 +1573,7 @@ function redrawInfraLayers() {
       .attr("class", "river-hit")
       .attr("data-slug", riverSlug)
       .attr("d", (d) => pipelineLine(d.points))
-      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mousemove", (event, d) => showEntityTip(event, cleFleuve(d.name)))
       .on("mouseleave", hideEntityTip)
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
@@ -1585,12 +1588,12 @@ function redrawInfraLayers() {
       .join("path")
       .attr("class", "lake")
       .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
-      .on("mousemove", (event, d) => showEntityTip(event, d.name))
+      .on("mousemove", (event, d) => showEntityTip(event, nomLac(d.name)))
       .on("mouseleave", hideEntityTip)
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        showInfraEntity("Lac", d.name, [], ["lac", slugify(d.name)]);
+        showInfraEntity("Lac", nomLac(d.name), [], ["lac", slugify(nomLac(d.name))]);
       });
   }
 
@@ -1858,6 +1861,29 @@ document.getElementById("toggle-cables")!.addEventListener("change", (e) => {
   setLayerVisible(gCables, show);
   setLayerVisible(gCablesHit, show);
   redrawInfraLayers();
+});
+// Océans : les autres éléments visibles servent d'obstacles pour que les noms ne les recouvrent pas.
+const oceans = creerOceans({
+  map,
+  groupe: gOceans,
+  projeter: (lonlat) => projectLonLat(lonlat),
+  obstacles: () => {
+    const marqueur = (l: { lon: number; lat: number }) => ({ lonlat: [l.lon, l.lat] as [number, number], w: 22, h: 22 });
+    const liste: { lonlat: [number, number]; w: number; h: number; dx?: number; dy?: number }[] = [];
+    if (calqueVisible(gCities)) {
+      const etiquettes = map.getZoom() >= CITY_LABEL_MIN_ZOOM;
+      cities.forEach((c) => liste.push({ lonlat: [c.lon, c.lat], w: etiquettes ? 12 + c.n.length * 6.5 : 12, h: 16, dx: -6, dy: -8 }));
+    }
+    if (calqueVisible(gPorts)) ports.forEach((x) => liste.push(marqueur(x)));
+    if (calqueVisible(gStraits)) straits.forEach((x) => liste.push(marqueur(x)));
+    if (calqueVisible(gBases)) bases.forEach((x) => liste.push(marqueur(x)));
+    if (calqueVisible(gNatural)) naturalFeatures.forEach((x) => liste.push(marqueur(x)));
+    poiSystem.liste().forEach((x) => liste.push(marqueur(x)));
+    return liste;
+  },
+});
+document.getElementById("toggle-oceans")!.addEventListener("change", (e) => {
+  oceans.afficher((e.target as HTMLInputElement).checked);
 });
 document.getElementById("toggle-rivers-lakes")!.addEventListener("change", (e) => {
   const show = (e.target as HTMLInputElement).checked;

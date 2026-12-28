@@ -1,0 +1,13 @@
+/* Noms des océans : lettres espacées et inclinées, clair avec contour sombre (lisible sur le satellite comme sur le vectoriel). */
+.ocean-label {
+  fill: #dcecfb;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: #0b2a4a;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}

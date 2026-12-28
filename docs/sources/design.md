@@ -122,3 +122,17 @@ Intitulés au féminin : faits dans `design_v8` (8 personnes).
 | Maroc : Fatima Ezzahra El Mansouri cheffe du gouvernement, nommée le 29 sept. 2026 (gouvernement installé le 16 oct.) | Ministère de la Maison royale (communiqué repris par Morocco World News), AP/PBS ; maroc.ma pour le 16 oct. | https://www.maroc.ma/index.php/en/news/hm-king-chairs-new-government-appointment-ceremony | Officielle + AP |
 
 Ce qui reste masqué (volontairement) : les 40 désaccords entre Rulers et Wikidata (ex. Amedi, Asadov, Mitsotakis…) et les dates à source unique, tant qu'une source officielle ne tranche pas. À vérifier avant modification : Paraguay, Serbie, Mongolie, Mali (Premier ministre) et autres écarts relevés.
+
+## Noms français des lacs et fleuves, calque « Océans » (2026-12-28, demande de Martin)
+
+Fichiers : `public/data/fiches/noms_lacs.json` (lacs) et `noms_fleuves.json` (fleuves) : nom d'origine du fond de carte → nom français. Un nom sans règle est conservé tel quel (ex. IJsselmeer, Tonlé Sap, Laguna Madre, Mar Chiquita, Kovdozero, Segozero, Topozero, Vygozero, Barrage d'Itaipu).
+
+| Ce qui a été fait | Source | Lien | Fiabilité |
+|---|---|---|---|
+| Noms canadiens : Grand lac des Esclaves, Grand lac de l'Ours, Lac à la Pluie, Lac Érié, Lac Ontario, Rivière de la Paix, Fleuve Saint-Laurent, Océan Pacifique | Ressources naturelles Canada, « Toponymes d'intérêt pancanadien » (noms approuvés en français et en anglais) | https://ressources-naturelles.canada.ca/toponymes-dinteret-pancanadien | Officielle |
+| Idem, avec les formes « Lac à la Pluie », « Grand lac de l'Ours », « Fleuve Columbia » | Ressources naturelles Canada, « Noms géographiques du Canada approuvés en anglais et en français » (2006) | https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/earthsciences/pdf/namesef_nomsaf2006.pdf | Officielle |
+| Autres noms (Amour, Irtych, Léna, Ienisseï, Oural, Zambèze, Orénoque, Salouen, Oubangui, Brahmapoutre, Euphrate, Tigre, Danube, Rhin, Dniepr, Lac Tchad, Lac Baïkal, Lac Issyk-Koul, etc.) | Usage courant des ouvrages de géographie en français (atlas et encyclopédies) | — | **Non revérifiés un par un** : à relire par Martin |
+
+Règles : on traduit les mots génériques (lake → lac, reservoir → réservoir) et on garde le nom propre ; les noms propres ne sont pas traduits littéralement. Fleuves fusionnés quand ce sont les mêmes (Donau/Danube, Chang Jiang/Jinsha/Yangtze, Heilong Jiang/Amur…). Les noms d'origine restent visibles dans la fiche (« Noms d'origine dans les données »). Typographie : on garde la majuscule du générique en tête d'intitulé (« Lac Supérieur »).
+
+Océans : cinq noms (Pacifique, Atlantique, Indien, Arctique, Austral) ; les positions candidates en pleine eau sont des choix de présentation, pas des données. Le nom « Océan Pacifique » est confirmé par Ressources naturelles Canada (lien ci-dessus).

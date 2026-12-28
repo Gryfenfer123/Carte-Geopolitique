@@ -30,7 +30,7 @@ export type OptionsCarte = {
   volVers: (lonlat: Point, zoom: number) => void;
 };
 
-/** Noms anglais (Natural Earth) des segments de fleuves : « Donau » et « Danube » sont le même fleuve → une seule fiche. */
+/** Noms français des segments de fleuves (données Natural Earth en langues d'origine) : « Donau » et « Danube » sont le même fleuve → une seule fiche. */
 let nomsFleuves: Record<string, string> = {};
 export const nomsFleuvesPrets: Promise<void> = fetch(import.meta.env.BASE_URL + "data/fiches/noms_fleuves.json")
   .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {}))
@@ -38,6 +38,14 @@ export const nomsFleuvesPrets: Promise<void> = fetch(import.meta.env.BASE_URL + 
   .catch(() => {});
 
 export const cleFleuve = (nom: string): string => nomsFleuves[nom] ?? nom;
+
+/** Noms français des lacs : une seule table pour l'étiquette de la carte, le panneau et la fiche. */
+let nomsLacs: Record<string, string> = {};
+export const nomsLacsPrets: Promise<void> = fetch(import.meta.env.BASE_URL + "data/fiches/noms_lacs.json")
+  .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {}))
+  .then((n) => void (nomsLacs = n))
+  .catch(() => {});
+export const nomLac = (nom: string): string => nomsLacs[nom] ?? nom;
 
 const milieu = (points: Point[]): Point => points[Math.floor(points.length / 2)] ?? points[0];
 const aPlat = (points: Point[] | Point[][]): Point[] => (Array.isArray(points[0]?.[0]) ? (points as Point[][]).flat() : (points as Point[]));
@@ -54,7 +62,7 @@ export function creerCarteFiches(o: OptionsCarte): CarteFiches {
     if (categorie === "base") return parNom(d.bases);
     if (categorie === "zone") return parNom(d.naturalFeatures);
     if (categorie === "cable") return parNom(d.cables);
-    if (categorie === "lac") return parNom(d.lakes);
+    if (categorie === "lac") return parNom(d.lakes.map((l) => ({ name: nomLac(l.name) })));
     if (categorie === "fleuve") return parNom(d.rivers.map((r) => ({ name: cleFleuve(r.name) })));
     return sansDoublons(d.pois.map((p) => ({ slug: p.id, nom: p.name })));
   }
@@ -107,17 +115,17 @@ export function creerCarteFiches(o: OptionsCarte): CarteFiches {
       return x ? element(x.name, milieu(aPlat(x.points)), 4, [["Propriétaire", x.owner]], x.note) : null;
     }
     if (categorie === "lac") {
-      const x = d.lakes.find(meme);
+      const x = d.lakes.find((l) => o.slug(nomLac(l.name)) === slug);
       if (!x) return null;
       const centre = d3.geoCentroid(x as unknown as GeoJSON.GeoJSON) as Point;
-      return element(x.name, centre, 7, []); // pas de pays déduit : un lac est souvent partagé
+      return element(nomLac(x.name), centre, 7, []); // pas de pays déduit : un lac est souvent partagé
     }
     if (categorie === "fleuve") {
       const segments = d.rivers.filter((r) => o.slug(cleFleuve(r.name)) === slug);
       if (!segments.length) return null;
       const long = segments.reduce((a, b) => (b.points.length > a.points.length ? b : a));
       const noms = [...new Set(segments.map((r) => r.name))].join(" · ");
-      return element(cleFleuve(segments[0].name), milieu(long.points), 5, [["Noms affichés sur la carte", noms]]);
+      return element(cleFleuve(segments[0].name), milieu(long.points), 5, [["Noms d’origine dans les données", noms]]);
     }
     const p = d.pois.find((x) => x.id === slug);
     return p ? element(p.name, [p.lon, p.lat], 7, pays([p.lon, p.lat]), p.note) : null;
