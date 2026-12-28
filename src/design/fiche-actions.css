@@ -1,0 +1,15 @@
+/* Fiche d'État : boutons d'action du bandeau (« Voir sur la carte… », « Comparer… ») — même hauteur, même cadre, texte centré. */
+.fe-actions > .btn-primary,
+.fe-actions > .btn-small {
+  box-sizing: border-box; min-height: 40px; padding: 0 18px; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  font: 600 13px/1.25 var(--font-ui); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m);
+  white-space: nowrap; min-width: 200px;
+}
+.fe-actions > .btn-primary { border-color: var(--d-btn-bg); }
+.fe-actions { align-items: stretch; gap: 10px; }
+/* Écran étroit : les boutons se partagent la ligne à parts égales, ou passent l'un sous l'autre s'ils ne tiennent pas */
+@media (max-width: 560px) {
+  .fe-actions > .btn-primary,
+  .fe-actions > .btn-small { flex: 1 1 150px; min-width: 0; white-space: normal; padding: 6px 12px; }
+}

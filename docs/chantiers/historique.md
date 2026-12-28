@@ -262,3 +262,9 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **À décider avec Martin** : (1) date avant laquelle ne rien afficher (reconstitutions) ; (2) étendre la couverture par des ajouts à la main avec source solide (règle 8 assouplie : un texte de loi ou une source de référence suffit), États les plus consultés d'abord.
 - **Déploiement du commit `02d8d61`** : réussi (tests, construction, mise en ligne verts). **Vérifié sur le site en ligne** : Brésil en 1930 → drapeau 1889–1960 affiché (image chargée, texte alternatif correct). L'erreur « 404 » de la console vient d'une table de la base (`timeline_reigns`), sans rapport avec les drapeaux.
 - **À FAIRE PAR MARTIN :** dire s'il veut une date avant laquelle ne rien afficher (drapeaux reconstitués) et s'il veut étendre la couverture (29 États) par des ajouts à la main sourcés.
+
+## 2026-12-28 — Fiche d'État : boutons d'action alignés (livraison 11)
+- **Demande de Martin (2026-12-28)** : « Voir sur la carte en… » et « Comparer… et… » parfaitement alignés, même hauteur, mêmes dimensions/marges, texte centré, responsive.
+- **Cause** : les deux boutons venaient de deux styles différents (`btn-primary` sans cadre, 35 px ; `btn-small` avec cadre, ≈ 30 px). **Fait** : nouveau `src/design/fiche-actions.css` (limité à `.fe-actions`) : hauteur 40 px, cadre 1,5 px, texte centré, même police, même largeur (200 px) sur ordinateur ; sur écran étroit (≤ 560 px) ils se partagent la ligne à parts égales ou passent l'un sous l'autre.
+- **Vérifié** (Chrome, site construit) : à 1280 px, jour et nuit, les deux boutons ont même ordonnée, même hauteur (40 px) et même largeur (200 px) ; à 375 px même ordonnée, mêmes 169 × 46,5 px ; captures relues. `npm run check:repo`, `npm run build`.
+- **Non vérifié** : largeurs intermédiaires (le test à 900 px n'a pas trouvé d'État à cliquer), cas du troisième bouton « retour » quand il existe, vrai téléphone, site en ligne (voir ci-dessous).
