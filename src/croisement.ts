@@ -1,7 +1,6 @@
 // Vue « un pays, plusieurs indicateurs » de l'écran « Classement et évolution » (src/classement.ts).
 import * as d3 from "d3";
 import { classer, surAnnees, type Points } from "./classementModel";
-import "./croisement.css";
 import { echelles } from "./croisementModel";
 import type { OwidCategory, OwidData, OwidIndicator } from "./design/owid";
 import { formatOwidNumber } from "./indicators";

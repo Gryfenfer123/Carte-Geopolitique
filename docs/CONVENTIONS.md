@@ -67,6 +67,9 @@ visuel sans navigateur.
 - **Logique pure à part** : les calculs (dates, mises en page, règles) vont dans un fichier sans
   DOM ni Supabase, sur le modèle de `friseModel.ts` / `genealogyLayout.ts`. C'est ce qui rend
   le code testable.
+- **Écran ou outil ouvert au clic** (rien à montrer au démarrage) : son code se charge à la demande
+  (`import()`, branché dans `ecransDifferes.ts`) ; **son style reste importé au démarrage, à sa place
+  dans `main.ts`**, sinon l'ordre des règles change et l'apparence avec.
 - **Minimalisme** : la solution la plus simple qui répond à la demande. Pas de « au cas où », pas
   de couche d'abstraction sans besoin actuel, pas de fonctionnalité que Martin n'a pas demandée
   (une fonctionnalité inventée au portage initial a dû être retirée).

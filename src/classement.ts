@@ -1,5 +1,4 @@
 // Écran « Classement et évolution » : tous les pays classés pour un indicateur, et les courbes des pays choisis.
-import "./classement.css";
 import { classer, territoiresHorsCarte, type Points } from "./classementModel";
 import { creerCroisement } from "./croisement";
 import { flagSvgSpan, frenchCountryName } from "./countryNames";
@@ -22,7 +21,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", texte = "")
   return e;
 }
 
-export function initClassement(deps: { getPays: () => PaysClasse[] }) {
+export function initClassement(deps: { getPays: () => PaysClasse[] }, place?: ChildNode) {
   const series = new Map<string, Promise<Record<string, Points>>>();
   const teintes = new Map<string, number>(); // pays choisi → sa couleur, qu'il garde tant qu'il reste affiché
   let data: OwidData = {};
@@ -82,7 +81,8 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     getPeriode: () => Number(periode.value),
   });
   ecran.append(tete, corps, croisement.element);
-  document.body.appendChild(ecran);
+  if (place) place.before(ecran);
+  else document.body.appendChild(ecran);
 
   // Les pays de la carte, plus (pour « Monde » seulement) les territoires sans tracé : mêmes rangs que sur la fiche.
   function tousLesPays(): PaysClasse[] {

@@ -8,7 +8,6 @@ import { REGIONS } from "./mapRegions";
 import { defaultPalette, PALETTES } from "./mapStyle";
 import { createScene, HEIGHT, WIDTH, type Data, type Settings } from "./mapScene";
 import type { Method } from "./mapLegendModel";
-import "./mapEditor.css";
 
 const MAX_INSETS = 6;
 

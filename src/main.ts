@@ -26,15 +26,18 @@ import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initCompareSystem } from "./comparateur";
-import { initClassement, type Ouverture } from "./classement";
+import "./classement.css"; // le code du classement est chargé à la demande, son style reste à sa place
+import "./croisement.css";
+import type { Ouverture } from "./classement";
 import { initBoutonClassement } from "./boutonClassement";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
 import { initMapExport } from "./mapExport";
+import "./mapEditor.css"; // idem pour l'éditeur d'export
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
 import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossiers";
-import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes, tableauDiffere } from "./ecransDifferes";
+import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes, tableauDiffere, classementDiffere } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
 import { brancherPont } from "./pontHistoire";
@@ -2284,10 +2287,11 @@ function showTransientBanner(text: string) {
 }
 
 // Classement et évolution des indicateurs (src/classement.ts), ouvert depuis Indicateurs et Comparer.
-const classement = initClassement({
-  getPays: () => getAllCountryRefs().map((c, i) => ({ iso: c.isoA3, nom: c.name, slug: c.slug, iso2: c.iso2, props: sovFeatures[i].properties as Record<string, unknown> })),
-});
-document.addEventListener("classement:ouvrir", (e) => void classement.ouvrir((e as CustomEvent<Ouverture>).detail));
+const ouvrirClassement = classementDiffere(
+  { getPays: () => getAllCountryRefs().map((c, i) => ({ iso: c.isoA3, nom: c.name, slug: c.slug, iso2: c.iso2, props: sovFeatures[i].properties as Record<string, unknown> })) },
+  () => showTransientBanner("Impossible d'ouvrir le classement : vérifiez la connexion et réessayez."),
+);
+document.addEventListener("classement:ouvrir", (e) => ouvrirClassement((e as CustomEvent<Ouverture>).detail));
 
 // Export de la carte en image, avec légende (src/mapExport.ts).
 initMapExport({

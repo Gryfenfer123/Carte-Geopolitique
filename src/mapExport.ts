@@ -2,9 +2,8 @@
 // Bouton « Exporter » : rassemble ce qui est affiché puis ouvre l'éditeur (src/mapEditor.ts).
 // ---------------------------------------------------------------------------
 
-import { groupBlocks, groupItems, loadIndicator, loadTerritories, type MapExportDeps } from "./mapData";
-import { loadFlags } from "./mapScene";
-import { openMapEditor } from "./mapEditor";
+// L'outil d'export (données, dessin, éditeur) n'est téléchargé qu'au premier clic.
+import type { MapExportDeps } from "./mapData";
 
 export function initMapExport(deps: MapExportDeps) {
   let opening = false;
@@ -12,6 +11,8 @@ export function initMapExport(deps: MapExportDeps) {
     if (opening) return;
     opening = true;
     try {
+      const [{ groupBlocks, groupItems, loadIndicator, loadTerritories }, { loadFlags }, { openMapEditor }] =
+        await Promise.all([import("./mapData"), import("./mapScene"), import("./mapEditor")]);
       const lands = await loadTerritories();
       const indicator = await loadIndicator(deps, lands);
       const items = groupItems();

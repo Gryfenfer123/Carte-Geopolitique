@@ -129,6 +129,11 @@ def scenarios(pg):
     yield "quitter l'historique", "return __id('historical-toggle-btn')"
     yield "encyclopédie", "return __id('notions-btn')"
     yield "favoris", "return __id('favorites-toggle-btn')"
+    # Outils chargés à la première utilisation
+    yield "classement", "document.dispatchEvent(new CustomEvent('classement:ouvrir',{detail:{}}))"
+    yield "fermer classement", "const e=document.querySelector('.clt-fermer'); if(e)e.click(); return !!e"
+    yield "éditeur d'export", "return __id('export-png-btn')"
+    yield "fermer l'export", "return __b('Fermer')"
     yield "retour carte", carte
     yield "zoom avant x4", "for(let i=0;i<4;i++){__id('zoom-in'); await new Promise(r=>setTimeout(r,350))}"
     yield "vectoriel", "return __id('style-vector')"

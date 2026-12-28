@@ -5,6 +5,7 @@ import { uneSeuleFois } from "./chargementDiffere";
 import type { initGenealogySystem } from "./genealogy";
 import type { initTimelineSystem } from "./frise";
 import type { DepsPages } from "./tableauPages";
+import type { initClassement, Ouverture } from "./classement";
 
 type Arbre = ReturnType<typeof initGenealogySystem>;
 type Frise = ReturnType<typeof initTimelineSystem>;
@@ -50,6 +51,13 @@ export function tableauDiffere(deps: DepsPages, echec: () => void) {
   return () => void charger().then((t) => t.ouvrir()).catch(() => {});
 }
 
+/** Classement et évolution des indicateurs : le code n'est téléchargé qu'à la première ouverture. */
+export function classementDiffere(deps: Parameters<typeof initClassement>[0], echec: () => void) {
+  const place = ancre("classement");
+  const charger = uneSeuleFois(async () => (await import("./classement")).initClassement(deps, place), echec);
+  return (demande: Ouverture) => void charger().then((c) => c.ouvrir(demande)).catch(() => {});
+}
+
 /** Pose le bouton « Vue historique » (l'écran lui-même n'est créé qu'au premier clic). */
 export function installerHistorique(echec: () => void) {
   const place = ancre("vue historique");
@@ -91,7 +99,7 @@ export function installerHistorique(echec: () => void) {
 export function prechargerEcransDifferes() {
   window.addEventListener("load", () => {
     setTimeout(() => {
-      for (const precharger of [() => import("./genealogy"), () => import("./frise"), () => import("./historicalMap")]) void precharger().catch(() => {});
+      for (const precharger of [() => import("./genealogy"), () => import("./frise"), () => import("./historicalMap"), () => import("./classement"), () => import("./mapEditor")]) void precharger().catch(() => {});
     }, 3000);
   });
 }
