@@ -1795,7 +1795,7 @@ brancherFichesUnesco({
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
 brancherLegendeUnesco(document.querySelector(".map-wrap")!);
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
-brancherOutreMer(map, document.getElementById("toggle-outremer") as HTMLInputElement, {
+brancherOutreMer(map, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,
   occupe: () => poiSystem.isPlacementActive(),

@@ -1,5 +1,5 @@
-// Outre-mers, dépendances et territoires autonomes (demande de Martin, 2026-12-28) : calque à cocher, noms sur la carte,
-// encadré d'aperçu et fiche. Chaque territoire garde SON statut (propriété « type ») : aucune qualification uniforme.
+// Outre-mers, dépendances et territoires autonomes (demande de Martin, 2026-12-28) : affichage PAR PAYS (bouton dans la fiche du
+// pays, voir outreMerFiche.ts ; plus de case dans la légende), noms sur la carte, encadré d'aperçu et fiche. Chaque territoire garde SON statut (propriété « type ») : aucune qualification uniforme.
 // Tracés : public/data/raw/OUTRE_MER.json ; fiches sourcées : public/data/fiches/outremer.json (scripts/carte/gen_outre_mer.py).
 import * as d3 from "d3";
 import L from "leaflet";
@@ -17,7 +17,6 @@ export type OptionsOutreMer = {
   occupe: () => boolean;
 };
 
-const CASE = "toggle-outremer";
 const AU_REPOS: L.PathOptions = { color: "#5fd0c0", weight: 1.2, fillColor: "#5fd0c0", fillOpacity: 0.28 };
 const AU_SURVOL: L.PathOptions = { weight: 2, fillOpacity: 0.5 };
 
@@ -25,6 +24,23 @@ let traits: Trait[] = [];
 let fiches: ContenuCategorie = {};
 let pret: Promise<void> | null = null;
 let carteLeaflet: L.Map | null = null;
+
+// État dont les territoires sont montrés (null = aucun). Commandé par le bouton de la fiche pays (outreMerFiche.ts).
+let montre: string | null = null;
+const abonnes = new Set<(etat: string | null) => void>();
+let appliquerAffichage: () => void = () => {};
+export const outreMerMontre = (): string | null => montre;
+export const surChangementOutreMer = (f: (etat: string | null) => void): (() => void) => {
+  abonnes.add(f);
+  return () => abonnes.delete(f);
+};
+/** Montre les seuls territoires rattachés à cet État (nom tel que dans OUTRE_MER.json) ; null = tout masquer. */
+export function afficherOutreMer(etat: string | null): void {
+  if (etat === montre) return;
+  montre = etat;
+  for (const f of abonnes) f(montre);
+  appliquerAffichage();
+}
 
 const json = async <T>(chemin: string): Promise<T> => {
   const r = await fetch(import.meta.env.BASE_URL + chemin);
@@ -60,8 +76,8 @@ export const carteOutreMer: CarteFiches = {
   },
   lister: () => traits.map((t) => ({ slug: t.properties.slug, nom: t.properties.nom })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")),
   voir(e) {
-    const c = document.getElementById(CASE) as HTMLInputElement | null;
-    if (c && !c.checked) c.click();
+    const etat = trouver(e.slug)?.properties.etat;
+    if (etat) afficherOutreMer(etat); // le territoire demandé doit être visible : on montre ceux de son État
     if (e.lon !== null && e.lat !== null) carteLeaflet?.flyTo([e.lat, e.lon], e.zoom);
   },
   contenu: async (_categorie, slug) => fiches[slug],
@@ -86,7 +102,7 @@ function apercu(t: Trait): void {
   });
 }
 
-export function brancherOutreMer(map: L.Map, caseACocher: HTMLInputElement, o: OptionsOutreMer): void {
+export function brancherOutreMer(map: L.Map, o: OptionsOutreMer): void {
   carteLeaflet = map;
   const volet = map.createPane("outremer");
   volet.style.zIndex = "420"; // au-dessus des pays (400)
@@ -94,7 +110,9 @@ export function brancherOutreMer(map: L.Map, caseACocher: HTMLInputElement, o: O
   voletNoms.style.zIndex = "620";
   const rendu = L.svg({ pane: "outremer", padding: 0.3 });
   const calque = L.layerGroup();
-  let noms: { marqueur: L.Marker; texte: string; point: L.LatLng }[] = [];
+  let noms: { marqueur: L.Marker; texte: string; point: L.LatLng; etat: string }[] = [];
+  let formes: { etat: string; couches: L.Layer[] }[] = [];
+  let construit = false;
 
   const texteCourt = (nom: string) => nom.split(" (")[0];
 
@@ -130,15 +148,15 @@ export function brancherOutreMer(map: L.Map, caseACocher: HTMLInputElement, o: O
       etiquette.textContent = texteCourt(t.properties.nom);
       const marqueur = L.marker(point, { icon: L.divIcon({ className: "om-nom", html: etiquette, iconSize: [0, 0] }), pane: "outremer-noms", keyboard: false });
       brancher(marqueur, t, surligner);
-      calque.addLayer(forme).addLayer(repere);
-      noms.push({ marqueur, texte: texteCourt(t.properties.nom), point });
+      formes.push({ etat: t.properties.etat, couches: [forme, repere] });
+      noms.push({ marqueur, texte: texteCourt(t.properties.nom), point, etat: t.properties.etat });
     }
   }
 
   function placerNoms(): void {
-    if (!caseACocher.checked) return;
+    if (!montre) return;
     const cadre = map.getBounds().pad(0.2);
-    const visibles = noms.filter((n) => cadre.contains(n.point));
+    const visibles = noms.filter((n) => n.etat === montre && cadre.contains(n.point));
     const places = nomsSansChevauchement(visibles.map((n) => ({ ...map.latLngToContainerPoint(n.point), texte: n.texte })));
     const gardes = new Set(visibles.filter((_n, i) => places.has(i)));
     for (const n of noms) {
@@ -147,20 +165,33 @@ export function brancherOutreMer(map: L.Map, caseACocher: HTMLInputElement, o: O
     }
   }
 
-  caseACocher.addEventListener("change", () => {
-    if (!caseACocher.checked) {
+  // Met la carte d'accord avec « montre » : seuls les territoires de cet État sont sur la carte.
+  function appliquer(): void {
+    o.finSurvol();
+    if (!montre) {
+      calque.clearLayers();
       calque.remove();
-      o.finSurvol();
       return;
     }
+    const etat = montre;
     preparer()
       .then(() => {
-        if (!caseACocher.checked) return;
-        if (!noms.length) construire();
+        if (montre !== etat) return; // la demande a changé pendant le chargement
+        if (!construit) {
+          construire();
+          construit = true;
+        }
+        calque.clearLayers();
+        for (const f of formes) if (f.etat === etat) f.couches.forEach((c) => calque.addLayer(c));
         calque.addTo(map);
+        // Si un de ces territoires est hors de la vue (ex. outre-mers français depuis l'Europe), on cadre l'ensemble.
+        const points = noms.filter((n) => n.etat === etat).map((n) => n.point);
+        if (points.length && !points.every((pt) => map.getBounds().contains(pt))) map.fitBounds(L.latLngBounds(points), { padding: [60, 60], maxZoom: 4 });
         placerNoms();
       })
       .catch((e) => console.error("Outre-mers : chargement impossible", e));
-  });
+  }
+  appliquerAffichage = appliquer;
+
   map.on("moveend zoomend", placerNoms);
 }

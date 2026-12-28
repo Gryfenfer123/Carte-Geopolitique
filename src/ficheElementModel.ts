@@ -143,7 +143,7 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
   outremer: {
     singulier: "Territoire ultramarin",
     pluriel: "Outre-mers et territoires autonomes",
-    calque: "toggle-outremer",
+    calque: null, // pas de case : l'affichage se commande depuis la fiche du pays (outreMerFiche.ts) ou « Voir sur la carte » (carteOutreMer.voir)
     couleur: "#5fd0c0",
     sections: [
       s("Statut et rattachement", ["statut", "Statut"], ["rattachement", "Rattachement politique et juridique"], ["administration", "Administration"], ["capitale", "Chef-lieu ou capitale"]),

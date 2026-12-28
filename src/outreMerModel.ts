@@ -17,3 +17,16 @@ export function nomsSansChevauchement(liste: Etiquette[]): Set<number> {
   });
   return gardes;
 }
+
+/**
+ * Pays dont la fiche propose « Afficher les territoires d'outre-mer » : code ISO du pays → nom de l'État tel qu'écrit dans
+ * public/data/raw/OUTRE_MER.json (propriété « etat »). Le rattachement vient de CE fichier (sourcé), jamais de la distance :
+ * un pays absent de cette liste n'a pas de bouton. Le test scripts/tests/outreMerPays.test.mjs vérifie l'accord avec le fichier.
+ */
+export const ETAT_DU_PAYS: Readonly<Record<string, string>> = {
+  FRA: "France", GBR: "Royaume-Uni", USA: "États-Unis", NLD: "Pays-Bas", DNK: "Danemark",
+  NOR: "Norvège", NZL: "Nouvelle-Zélande", AUS: "Australie", PRT: "Portugal", ESP: "Espagne",
+};
+
+/** Nom de l'État dont les territoires sont à montrer pour ce pays, ou null s'il n'en a pas. */
+export const etatDuPays = (isoA3: string | undefined | null): string | null => (isoA3 && ETAT_DU_PAYS[isoA3]) || null;
