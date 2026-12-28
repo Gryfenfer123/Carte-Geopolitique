@@ -39,3 +39,12 @@
 .ap-liste-item:hover { border-color: var(--d-ink); }
 .ap-liste-item:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
 .ap-liste-sous { font-weight: 400; font-size: 12px; color: var(--d-ink-2); }
+
+/* Barre de boutons du dossier UNESCO (haut de la page de l'organisation) */
+.unesco-barre { margin: 14px 0; display: grid; gap: 14px; }
+.unesco-barre .ub-groupe h3 { margin: 0 0 2px; font-size: 15px; }
+.unesco-barre .ub-groupe p { margin: 0 0 8px; font-size: 13px; opacity: .75; }
+.unesco-barre .ub-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.unesco-barre button { cursor: pointer; padding: 8px 12px; border: 1.5px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 14px; }
+.unesco-barre button.on { background: #00897b; border-color: #00897b; color: #fff; }
+.unesco-barre button:focus-visible { outline: 3px solid #00897b; outline-offset: 2px; }

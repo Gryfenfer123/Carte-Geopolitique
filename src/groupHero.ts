@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------------------
 
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
+import { barreUnesco, estUnesco } from "./unescoDossier";
 import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
 
 export type HeroApi = {
@@ -92,6 +93,8 @@ export function createGroupHero(api: HeroApi) {
       api.focus(org.id);
     });
     if (aDesMembres) h.appendChild(map);
+
+    if (estUnesco(org.name)) h.appendChild(barreUnesco());
 
     const members = document.createElement("div");
     members.className = "gh-members";
