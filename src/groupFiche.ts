@@ -5,6 +5,7 @@
 // Dessin seulement : les données et les actions viennent de groups.ts (via `api`). Styles : src/design/groups.css.
 // ---------------------------------------------------------------------------
 
+import { habillerTimbre } from "./design/timbreLateral";
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
 import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
 
@@ -52,8 +53,9 @@ export function createGroupFiche(api: GroupFicheApi) {
     const org = api.getOrg(orgId);
     if (!org) return;
     OTHER_PANELS.forEach((id) => document.getElementById(id)?.classList.remove("open"));
-    const p = panel();
-    p.innerHTML = "";
+    const panneau = panel();
+    const p = habillerTimbre(panneau); // même timbre que la fiche d'un pays ; p = la feuille intérieure
+    p.replaceChildren();
     const x = el("button", "close-x", "×");
     x.type = "button";
     x.setAttribute("aria-label", "Fermer");
@@ -112,7 +114,7 @@ export function createGroupFiche(api: GroupFicheApi) {
       else api.openCountry(iso3);
     });
     p.appendChild(members);
-    p.classList.add("open");
+    panneau.classList.add("open");
     p.scrollTop = 0;
   }
 

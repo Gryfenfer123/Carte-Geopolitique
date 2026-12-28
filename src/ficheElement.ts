@@ -1,6 +1,7 @@
 // Écran « fiche » d'un élément de la carte — même langage graphique que la fiche d'un État historique (classes .fe de
 // design/fiche-etat.css). Chargé à la demande (ficheElementLien.ts). Tout texte venant des données passe par textContent.
 
+import { feuilleTimbre, habillerTimbre } from "./design/timbreLateral";
 import { CATEGORIES } from "./ficheElementModel";
 import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte, Section } from "./ficheElementModel";
 import { noteCorrigee, preparerNotes } from "./notesCarte";
@@ -66,6 +67,7 @@ class EcranElement {
     this.racine.setAttribute("aria-label", "Fiche d'un élément de la carte");
     this.racine.tabIndex = -1;
     this.racine.append(this.haut, this.corps);
+    feuilleTimbre(this.racine); // le contenu est rangé dans la feuille du timbre (voir ouvrir)
     document.body.append(this.racine);
     document.addEventListener(
       "keydown",
@@ -96,6 +98,7 @@ class EcranElement {
     if (!this.estOuverte()) this.declencheur = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.carte = carte;
     this.pile = [{ categorie, slug }];
+    habillerTimbre(this.racine, "plein"); // même timbre que les fiches latérales
     this.racine.classList.add("open");
     this.racine.focus({ preventScroll: true });
     void this.rendre();
@@ -173,6 +176,7 @@ class EcranElement {
     if (carte.lister(ref.categorie).length > 1) corps.append(this.voisins(ref, carte));
     this.corps.replaceChildren(bandeau, corps);
     this.racine.scrollTop = 0;
+    this.racine.querySelector<HTMLElement>(":scope > .timbre-feuille")?.scrollTo(0, 0);
     titre.tabIndex = -1;
     if (this.pile.length > 1) titre.focus({ preventScroll: true });
   }

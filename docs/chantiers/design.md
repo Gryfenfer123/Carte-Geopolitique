@@ -38,3 +38,6 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
 
 - 2026-12-27 — **Dirigeants refaits** : hiérarchie fonction/nom, photo + « en poste depuis… » au survol/toucher, liaison Wikidata sûre (293/335 reliés, 47 dates confirmées), `design_v6`/`v7`. Script : `scripts/dirigeants/`.
   Prochaine étape : mise à jour automatique planifiée (discussion « actualisation » avec Martin) ; examiner `ecarts.md`.
+
+- 2026-12-28 — **Fiches latérales harmonisées** : composant commun `habillerTimbre` (timbre dentelé, largeur, marges, ombre Jour/Nuit, mobile) appliqué à la fiche pays, au panneau des ports/bases/détroits, à la fiche complète d'élément et à la fiche de groupe ; ajoutés le même jour : calque Océans, menu Continents, noms français des lacs et fleuves.
+  Prochaine étape : brancher les panneaux d'outils (indicateurs, arbres) si Martin le souhaite ; photos des dirigeants manquants.

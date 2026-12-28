@@ -43,6 +43,7 @@ import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
 import { brancherPont } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
+import { habillerTimbre } from "./design/timbreLateral";
 import { peutEditer, normaliserRole, ROLE_LIBELLE } from "./design/access";
 import { majParametres } from "./design/parametres";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
@@ -1209,6 +1210,7 @@ const gLakes = overlayG.append("g").attr("id", "lakes-layer").style("display", "
 // — pas de chip de légende dédiée : purement piloté par le niveau de zoom
 // (SUBDIVISION_MIN_ZOOM) croisé avec la liste des pays activés dans leur
 // fiche, comme les capitales (CITY_LABEL_MIN_ZOOM) ci-dessous.
+habillerTimbre(document.getElementById("infra-panel")!); // même timbre que la fiche d'un pays
 const gSubdivisions = overlayG.append("g").attr("id", "subdivisions-layer").style("display", "none");
 // Noms des océans (option « Océans » de la légende, indépendante des autres calques) — voir oceansCarte.ts.
 const gOceans = overlayG.append("g").attr("id", "oceans-layer").style("display", "none").style("pointer-events", "none");

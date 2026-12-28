@@ -1,0 +1,56 @@
+/* ===========================================================================
+   Fiches latérales « timbre » (composant commun, src/design/timbreLateral.ts).
+   Même traitement que la fiche d'un pays (#fiche-panel) : bord dentelé (.d-perfo, base.css), ombre portée par le
+   panneau, même largeur, mêmes marges et mêmes dents. Un seul endroit à modifier pour toutes les fiches latérales.
+   =========================================================================== */
+:root { --timbre-largeur: 392px; --timbre-dent: 3.7px; --timbre-pas: 13px; --timbre-haut: 68px; --timbre-bord: 16px; }
+
+/* Panneau extérieur : porte l'ombre (le masque de la feuille la couperait). */
+:root .timbre-lateral, #fiche-panel {
+  top: var(--timbre-haut); right: var(--timbre-bord); bottom: auto; left: auto;
+  width: min(var(--timbre-largeur), calc(100vw - 2 * var(--timbre-bord)));
+  max-height: calc(100vh - var(--timbre-haut) - var(--timbre-bord));
+  max-height: calc(100dvh - var(--timbre-haut) - var(--timbre-bord));
+  padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; z-index: 22;
+  filter: drop-shadow(0 1px 0 rgba(var(--d-sh), 0.3)) drop-shadow(0 9px 14px rgba(var(--d-sh), 0.34));
+}
+:root[data-theme="nuit"] .timbre-lateral, :root[data-theme="nuit"] #fiche-panel {
+  filter: drop-shadow(0 0 0.8px rgba(243, 235, 221, 0.9)) drop-shadow(0 10px 16px rgba(3, 8, 24, 0.5));
+}
+
+/* Feuille intérieure : le papier dentelé ; c'est elle qui défile, la barre reste donc dans le timbre. */
+.timbre-feuille.d-perfo {
+  --r: var(--timbre-dent); --s: var(--timbre-pas);
+  position: relative; box-sizing: border-box; padding: 24px 22px 22px;
+  max-height: calc(100vh - var(--timbre-haut) - var(--timbre-bord));
+  max-height: calc(100dvh - var(--timbre-haut) - var(--timbre-bord));
+  overflow-x: hidden; overflow-y: auto; scrollbar-width: thin;
+  background: var(--d-paper); color: var(--d-ink);
+}
+.timbre-lateral > .timbre-feuille > .close-x { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.timbre-lateral > .timbre-feuille > h2 { margin-right: 34px; }
+
+/* Petits écrans : le timbre prend la largeur de l'écran (mêmes marges de chaque côté) */
+@media (max-width: 700px) {
+  :root .timbre-lateral { left: var(--timbre-bord); width: auto; z-index: 26; }
+}
+
+/* Écran d'élément (src/ficheElement.ts) : « cote » = panneau à droite, « plein » = grande fiche, même timbre et mêmes marges. */
+#fiche-element-view.timbre-lateral, #fiche-element-view.timbre-plein {
+  position: fixed; display: none; z-index: 10700; border: 0; box-shadow: none; background: none; overflow: visible; padding: 0;
+  filter: drop-shadow(0 1px 0 rgba(var(--d-sh), 0.3)) drop-shadow(0 9px 14px rgba(var(--d-sh), 0.34));
+}
+:root[data-theme="nuit"] #fiche-element-view.timbre-lateral, :root[data-theme="nuit"] #fiche-element-view.timbre-plein {
+  filter: drop-shadow(0 0 0.8px rgba(243, 235, 221, 0.9)) drop-shadow(0 10px 16px rgba(3, 8, 24, 0.5));
+}
+#fiche-element-view.timbre-lateral.open, #fiche-element-view.timbre-plein.open { display: block; }
+#fiche-element-view.timbre-lateral { width: min(var(--timbre-largeur), calc(100vw - 2 * var(--timbre-bord))); }
+#fiche-element-view.timbre-plein { inset: var(--timbre-bord); width: auto; }
+#fiche-element-view.timbre-plein > .timbre-feuille { height: 100%; max-height: none; }
+#fiche-element-view > .timbre-feuille { padding: 0; }
+#fiche-element-view .fe-haut { top: 0; margin: 0; padding: 12px 14px 8px; border-bottom: 1.5px dashed var(--d-line); }
+#fiche-element-view.timbre-lateral .fe-bandeau-in, #fiche-element-view.timbre-lateral .fe-corps { padding-left: 18px; padding-right: 18px; }
+@media (max-width: 700px) {
+  #fiche-element-view.timbre-lateral { left: var(--timbre-bord); width: auto; }
+  #fiche-element-view.timbre-plein { inset: 8px; }
+}

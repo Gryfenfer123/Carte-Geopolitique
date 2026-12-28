@@ -86,6 +86,18 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 - **Chiffres** : une planche de 9 catégories (onglets dentelés) ; la catégorie ouverte liste ses indicateurs (valeur, unité, année, barre, rang « 22e/216 »). Cliquer un chiffre colorie la carte du monde (même état que le panneau Indicateurs).
 - **Échelle typographique de la carte** : titres de rubrique Bodoni 700 18 px ; noms et chiffres Bodoni 700 17–19 px ; libellés Bricolage 600 12 px ; valeurs 14–15 px ; texte courant 13,5–14 px. Seules les deux polices de la charte sont autorisées (contrôle automatisé en test : liste des polices hors charte = vide).
 
+## Fiches latérales : un seul composant « timbre »
+
+Toute fiche qui s'ouvre sur le côté (pays, port, base, détroit, câble, fleuve, lac, capitale, métropole, territoire, groupe)
+porte **le même timbre** : bord dentelé, même épaisseur de dents, même largeur (392 px), mêmes marges (16 px), même ombre (Jour et Nuit), même comportement sur mobile (≤ 700 px : pleine largeur avec marges de 16 px).
+
+- Composant : `src/design/timbreLateral.ts` (`habillerTimbre(panneau, forme)`) + `src/design/timbre.css` (tailles et ombre, **un seul endroit**).
+- Principe : le contenu du panneau est rangé dans une « feuille » (`.timbre-feuille.d-perfo`) ; c'est elle qui défile ; l'ombre est portée par le panneau (le masque dentelé la couperait).
+- **Règle : une nouvelle fiche latérale appelle `habillerTimbre(...)` ; on ne recopie jamais les bordures à la main.**
+- `forme = "cote"` (panneau à droite) ou `"plein"` (grande fiche d'élément qui occupe l'écran : même timbre, marges de 16 px) ;.
+- Branché sur : `#fiche-panel` (pays), `#infra-panel` (ports, bases, détroits…), `#fiche-element-view` (fiche complète d'un élément), fiche de groupe (`groupFiche.ts`).
+- Pas encore branchés (panneaux d'outils, pas des fiches géographiques) : indicateurs, groupes (liste), arbres, éditeur de liens. Un appel suffit pour les adopter.
+
 ## Bouton Retour du navigateur
 - **Retour = fermer la couche du dessus** (carte du pays, dossier, page de catégorie, vue de lecture, arbre, frise, mode historique, comparaison de deux cartes, fiche d'un État historique (au-dessus de la comparaison), panneau, fenêtre de connexion). Un dernier Retour quitte le site.
 - La hauteur de l'historique du navigateur est égale au nombre de couches ouvertes (une entrée par couche). Fermer par un bouton du site redescend l'historique d'autant. « Avancer » est ignoré. Passer d'un panneau à un autre n'ajoute pas d'étape.
