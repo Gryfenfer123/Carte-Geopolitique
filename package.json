@@ -17,7 +17,8 @@
     "test:historique": "node --experimental-strip-types scripts/historique/tester-modele.mjs && node --experimental-strip-types scripts/historique/tester-couleurs.mjs && node --experimental-strip-types scripts/historique/tester-fiche.mjs && node --experimental-strip-types scripts/historique/tester-comparaison.mjs && node --experimental-strip-types scripts/historique/tester-noms-liens.mjs && node --experimental-strip-types scripts/historique/tester-drapeaux.mjs",
     "test:dirigeants": "tsc src/design/dirigeants.ts --ignoreConfig --outDir node_modules/.cache/dirigeants --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/dirigeants/package.json && node scripts/tests/dirigeants.test.mjs",
     "test:oceans": "tsc src/oceansModel.ts --ignoreConfig --outDir node_modules/.cache/oceans --module esnext --target es2020 && echo '{\"type\":\"module\"}' > node_modules/.cache/oceans/package.json && node scripts/tests/oceans.test.mjs",
-    "test:continents": "tsc src/continentsModel.ts --ignoreConfig --outDir node_modules/.cache/continents --module esnext --target es2020 --lib es2020,dom --moduleResolution bundler --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/continents/package.json && node scripts/tests/continents.test.mjs"
+    "test:continents": "tsc src/continentsModel.ts --ignoreConfig --outDir node_modules/.cache/continents --module esnext --target es2020 --lib es2020,dom --moduleResolution bundler --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/continents/package.json && node scripts/tests/continents.test.mjs",
+    "test:devises": "tsc src/devisesModel.ts --ignoreConfig --outDir node_modules/.cache/devises --module esnext --target es2020 --lib es2020,dom && echo '{\"type\":\"module\"}' > node_modules/.cache/devises/package.json && node scripts/tests/devises.test.mjs"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

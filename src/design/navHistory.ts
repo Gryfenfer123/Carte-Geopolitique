@@ -47,6 +47,7 @@ function lireCouchesOuvertes(): Cle[] {
   if (ouvert("comparaison-view")) res.push("comparaison"); // comparaison de deux cartes (par-dessus la carte historique)
   if (ouvert("fiche-etat-view")) res.push("fiche-etat"); // fiche d'un État historique (par-dessus la carte historique et la comparaison)
   if (ouvert("fiche-element-view")) res.push("fiche-element"); // fiche d'un élément de la carte (port, détroit…)
+  if (ouvert("devises-view")) res.push("devises"); // comparaison de monnaies, par-dessus la carte du pays
   return res;
 }
 
@@ -77,6 +78,8 @@ function fermer(cle: Cle): void {
     cliquer("fiche-etat-close");
   } else if (cle === "fiche-element") {
     cliquer("fiche-element-close");
+  } else if (cle === "devises") {
+    cliquer("devises-close");
   }
 }
 
@@ -204,6 +207,7 @@ export function initNavHistory(options: Options = {}): void {
     ["historical-toggle-btn", CLASSE],
     ["comparaison-view", CLASSE],
     ["fiche-etat-view", CLASSE],
+    ["devises-view", CLASSE],
     ["auth-panel", CACHE],
   ];
   const obs = new MutationObserver(planifier);

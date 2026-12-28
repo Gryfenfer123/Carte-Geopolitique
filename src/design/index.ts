@@ -20,6 +20,7 @@ import "./fiche-etat.css";
 import "./timbre.css";
 import "./fiche-drapeau.css";
 import "./fiche-actions.css";
+import "./devises.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";
 export { initShell } from "./shell";

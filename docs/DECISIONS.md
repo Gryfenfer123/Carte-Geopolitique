@@ -200,3 +200,4 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Les favoris sont personnels. L'ancienne étoile commune des entrées (`dossier_entries.favorite`, réservée aux modérateurs) n'est plus affichée ; la colonne est conservée.
 - Le tableau s'ouvre en plein écran, comme la vue historique. Les dossiers, arbres, frises et fiches s'ouvrent par-dessus.
 - Deux appareils : les changements sont fusionnés, pas écrasés. Les favoris posés sans être connecté rejoignent le compte à la connexion.
+- 2026-12-28 — Taux de change : source Frankfurter (banques centrales, gratuite, sans clé) ; actualisation par la base elle-même (pg_cron), sans serveur ni secret ; graphique = UNE série « 1 monnaie A = x monnaie B » (pas deux courbes à échelles différentes), échelle logarithmique au-delà d'un facteur 20.

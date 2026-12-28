@@ -1,0 +1,85 @@
+/* Fenêtre « Comparer des monnaies » (src/devises.ts) et son bouton dans la carte du pays. Jetons de tokens.css uniquement. */
+.devises-ouvrir {
+  appearance: none; align-self: flex-start; margin-top: 6px; display: inline-flex; gap: 6px; cursor: pointer;
+  background: transparent; color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill);
+  padding: 4px 11px; font: 600 12px/1.2 var(--font-ui);
+}
+.devises-ouvrir:hover { background: var(--d-paper-2); }
+
+.dv { display: none; position: fixed; inset: 0; z-index: 10600; background: rgba(var(--d-sh), 0.55); align-items: center; justify-content: center; padding: 16px; }
+.dv.open { display: flex; }
+.dv-boite {
+  width: min(760px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--d-paper); color: var(--d-ink); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); font-family: var(--font-ui);
+}
+.dv-boite:focus { outline: 0; }
+.dv-boite button:focus-visible, .dv-boite select:focus-visible, .dv-boite input:focus-visible, .dv-boite svg:focus-visible, .dv-boite a:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+.dv-haut { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; border-bottom: 1.5px solid var(--d-line); }
+.dv-haut h2 { margin: 0; font: 700 22px/1.2 var(--font-display); }
+.dv-haut .close-x { position: static; }
+.dv-corps { overflow-y: auto; overscroll-behavior: contain; padding: 16px 22px 22px; }
+.dv-message { margin: 0 0 10px; font-size: 14px; }
+.dv-message:empty { display: none; }
+
+.dv-paire { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+.dv-choix, .dv-champ { display: flex; flex-direction: column; gap: 4px; min-width: 0; font: 600 12px/1.3 var(--font-ui); color: var(--d-ink-2); }
+.dv-choix.dv-a span, .dv-choix.dv-b span { border-left: 10px solid var(--d-pays-1); padding-left: 6px; }
+.dv-choix.dv-b span { border-left-color: var(--d-pays-2); }
+.dv-boite select, .dv-boite input {
+  width: 100%; box-sizing: border-box; height: 38px; padding: 0 10px; background: var(--d-well); color: var(--d-ink);
+  border: 1.5px solid var(--d-line); border-radius: var(--d-r-m); font: 500 14px var(--font-ui);
+}
+.dv-boite input[aria-invalid="true"] { border-color: var(--d-danger); }
+.dv-inverser { height: 38px; width: 42px; cursor: pointer; background: transparent; color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); font: 600 17px var(--font-ui); }
+.dv-inverser:hover { background: var(--d-paper-2); }
+
+.dv-resume { margin: 18px 0 12px; }
+.dv-resume p { margin: 0; }
+.dv-taux { font: 700 clamp(22px, 4vw, 29px)/1.2 var(--font-ui); overflow-wrap: anywhere; }
+.dv-inverse { font-size: 13px; color: var(--d-ink-2); }
+.dv-variation { margin-top: 4px !important; font: 600 14px/1.4 var(--font-ui); }
+
+.dv-periodes { display: flex; flex-wrap: wrap; gap: 6px; }
+.dv-periodes button { cursor: pointer; padding: 5px 12px; background: transparent; color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: var(--d-r-pill); font: 600 12px var(--font-ui); }
+.dv-periodes button[aria-pressed="true"] { background: var(--d-btn-bg); color: var(--d-btn-fg); border-color: var(--d-btn-bg); }
+.dv-lecture { margin: 12px 0 6px; font-size: 12.5px; line-height: 1.45; color: var(--d-ink-2); }
+
+.dv-graphe { position: relative; }
+.dv-dessin { width: 100%; min-height: 220px; }
+.dv-dessin svg { display: block; touch-action: pan-y; }
+.dv-vide { margin: 0; padding: 80px 10px; text-align: center; font-size: 13px; color: var(--d-ink-2); }
+.dv-grille { stroke: var(--d-line-2); stroke-width: 1; }
+.dv-axe { fill: var(--d-ink-2); font: 11px var(--font-ui); }
+.dv-courbe { fill: none; stroke: var(--d-pays-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dv-repere { stroke: var(--d-ink-2); stroke-width: 1; }
+.dv-point { fill: var(--d-pays-1); stroke: var(--d-paper); stroke-width: 2; }
+.dv-bulle {
+  position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
+  padding: 8px 11px; background: var(--d-paper); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); font-size: 12.5px;
+}
+.dv-bulle[hidden] { display: none; }
+.dv-bulle span { border-left: 4px solid var(--d-pays-1); padding-left: 6px; }
+.dv-bulle span.dv-b { border-left-color: var(--d-pays-2); }
+
+.dv-limites { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.dv-limites li { padding: 7px 11px; border-left: 4px solid var(--d-ink); background: var(--d-paper-2); border-radius: var(--d-r-s); font-size: 12.5px; line-height: 1.45; }
+
+.dv-convertir { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--d-line); }
+.dv-convertir h3 { margin: 0 0 10px; font: 700 18px/1.2 var(--font-display); }
+.dv-form { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+.dv-resultat { display: block; margin-top: 14px; font: 700 clamp(19px, 3.4vw, 25px)/1.3 var(--font-ui); overflow-wrap: anywhere; }
+.dv-applique { margin: 4px 0 0; font-size: 12.5px; color: var(--d-ink-2); }
+.dv-maj { margin: 18px 0 0; font: 600 12.5px/1.45 var(--font-ui); }
+.dv-retard { color: var(--d-danger); }
+.dv-source { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--d-ink-2); }
+.dv-source a { color: var(--d-ink); }
+
+@media (max-width: 620px) {
+  .dv { padding: 0; }
+  .dv-boite { height: 100%; border-radius: 0; }
+  .dv-corps, .dv-haut { padding-left: 14px; padding-right: 14px; }
+  .dv-paire { grid-template-columns: minmax(0, 1fr); }
+  .dv-paire .dv-inverser { justify-self: center; }
+  .dv-form { grid-template-columns: minmax(0, 1fr); }
+  .dv-form .dv-inverser { justify-self: center; }
+}

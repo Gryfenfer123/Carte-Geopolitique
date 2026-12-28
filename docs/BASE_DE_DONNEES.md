@@ -36,6 +36,7 @@ Ce fichier devient la référence de l'état réel ; les `schema_vN.sql` restent
 | Carte | `map_features` (ports, détroits, bases, câbles, pipelines, points d'intérêt), `historical_territory_links` |
 | Généalogie | `genealogy_members`, `genealogy_relations`, `genealogy_member_statuses` |
 | Frises | `timeline_events`, `timeline_event_fiches`, `timeline_placements`, `timeline_categories` ; `timeline_items` = **ancien prototype, abandonné, volontairement non supprimé** |
+| Monnaies | `devises`, `taux_devises`, `devises_etat` (lecture publique ; écriture seulement par la tâche automatique) |
 | Réglages | `app_settings` |
 | Fichiers | bucket de stockage public en lecture : `dossier-photos` |
 
@@ -321,3 +322,5 @@ RLS**. Règles :
 - `supabase/favoris/favoris_v1.sql` (2026-12-27, **exécutée**, accord de Martin, contrôlée) : table `favorite_boards` (un tableau blanc par compte ; RLS : chacun lit, crée et modifie le sien seulement ; rien pour les visiteurs).
 | carte_v1 | Carte : table `carte_notes` (notes corrigées des éléments de la carte ; lecture pour tous, écriture modérateurs) — ajout seul, idempotente — **exécutée par Claude le 2026-12-28** |
 - 2026-12-28 : la colonne `dossier_entries.favorite` n’est plus utilisée par le site (conservée, rien supprimé). Aucune migration.
+- `supabase/devises/devises_v1.sql` (2026-12-28, **exécutée**, ajout seulement) : extensions `http` et `pg_cron`, tables `devises` / `taux_devises` / `devises_etat` (RLS, lecture publique), fonctions d'actualisation (interdites aux visiteurs et aux comptes), tâche `devises-actualisation` deux fois par jour.
+- `supabase/devises/devises_v2.sql` (2026-12-28, **exécutée**) : règle de l'alerte « plusieurs taux » (au moins deux sources écartées) ; une fonction remplacée, aucune donnée supprimée.

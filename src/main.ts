@@ -32,6 +32,7 @@ import "./classement.css"; // le code du classement est chargé à la demande, s
 import "./croisement.css";
 import type { Ouverture } from "./classement";
 import { initBoutonClassement } from "./boutonClassement";
+import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
 import { initMapExport } from "./mapExport";
@@ -768,8 +769,10 @@ void installerMenuIndicateurs({
   onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
 });
 const boutonClassement = initBoutonClassement();
+const devisesCarte = initDevisesCarte(supabase, () => showTransientBanner("La fenêtre des monnaies n'a pas pu être chargée."));
 ficheDeps.renderFicheIndicator = (container, country) => {
   boutonClassement.pays(country.isoA3);
+  devisesCarte.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
 };
