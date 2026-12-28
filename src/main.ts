@@ -44,6 +44,8 @@ import { cacherEpingle, epinglerSurAppui, remplirSurvol, type DonneeSurvol } fro
 import { initCompareSystem } from "./comparateur";
 import "./classement.css"; // le code du classement est chargé à la demande, son style reste à sa place
 import "./croisement.css";
+import "./styles/retourLecture.css";
+import { initRetourLecture } from "./retourLecture";
 import type { Ouverture } from "./classement";
 import { initBoutonClassement } from "./boutonClassement";
 import { initBoutonOutreMer } from "./outreMerFiche";
@@ -491,6 +493,7 @@ const ficheDeps: Parameters<typeof initFicheDossierSystem>[0] = {
   getAllCountries: getAllCountryRefs,
 };
 const ficheDossier = initFicheDossierSystem(ficheDeps);
+initRetourLecture({ appliquer: ficheDossier.appliquerReprise }); // bouton « Retour à la lecture » après un lien interne
 // Petite carte « timbre » du pays cliqué : range la fiche existante dans un volet « Fiche rapide » (src/design/countryCard.ts).
 const countryCard = initCountryCard({
   getFeature: (iso) => isoA3ToFeature.get(iso) as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined,

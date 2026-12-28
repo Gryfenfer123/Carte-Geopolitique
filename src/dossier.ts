@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { cleLecture, type Reprise } from "./retourLectureModel";
 import { presenterArticle, retirerArticle } from "./lectureArticle";
 import { boutonCarteConflit } from "./conflits";
 import { boutonFavori, poserFavori, type PageFavorite } from "./favoris";
@@ -78,6 +79,8 @@ export type CountryRef = {
 // plus bas) plutôt que d'être unique par pays/groupe — un dossier peut
 // ainsi avoir plusieurs arbres indépendants (un par dynastie/section). Le
 // genealogy_members.owner_id correspondant est alors l'id de l'entrée.
+/** Endroit de lecture d'un dossier, retenu avant de suivre un lien interne (voir retourLecture.ts). */
+export type ReprisePage = { owner: DossierOwnerRef; mode: "sommaire" | "categorie" | "lecture"; categorie: string; chemin: string[]; entree: string | null; defilement: number; modeLecture: boolean; ficheSlug: string | null };
 export type DossierOwnerKind = "country" | "group" | "encyclopedie" | "port" | "strait" | "pipeline" | "base" | "cable" | "entry";
 // Dossiers de groupes : depuis le 2026-11-02 (demande de Martin) ils ont leurs
 // propres grandes catégories (espace 'group', voir supabase/groupes/groupes_v1.sql),
@@ -1085,12 +1088,53 @@ export function initFicheDossierSystem(deps: {
       await deps.openGenealogyMember?.(target.ownerType, target.ownerId, target.memberId);
     }
   }
+  // Retour à la lecture : état exact de la page de dossier lue (dossier, page, passage, défilement), et son rétablissement.
+  function capturerReprise(): Reprise<ReprisePage> | null {
+    if (!currentOwner || !$("dossier-view").classList.contains("open")) return null;
+    const entree = readingEntryId && $("dossier-entry-read-view").style.display !== "none" ? readingEntryId : null;
+    const mode = entree ? "lecture" : $("dossier-theme-view").style.display !== "none" ? "categorie" : "sommaire";
+    const page: ReprisePage = {
+      owner: currentOwner,
+      mode,
+      categorie: activeCategory,
+      chemin: activeSectionPath.slice(),
+      entree,
+      defilement: $("dossier-view").scrollTop,
+      modeLecture: $("dossier-theme-view").classList.contains("reading-mode"),
+      ficheSlug: $("fiche-panel").classList.contains("open") ? (currentFicheCountry?.slug ?? null) : null, // fiche du pays ouverte sous le dossier
+    };
+    const titre = entree ? $("dossier-read-title").textContent || "" : $("dossier-theme-heading").textContent || "";
+    return { cle: cleLecture({ type: currentOwner.type, ...page, id: currentOwner.id }), titre: [titre, currentOwner.label].filter((t, i, l) => t && l.indexOf(t) === i).join(" — "), donnees: page };
+  }
+  async function appliquerReprise(page: ReprisePage): Promise<void> {
+    if (page.ficheSlug && !($("fiche-panel").classList.contains("open") && currentFicheCountry?.slug === page.ficheSlug)) {
+      const c = deps.getAllCountries().find((x) => x.slug === page.ficheSlug);
+      if (c) await openFiche(c);
+    }
+    await openDossierForOwner(page.owner);
+    if (currentOwner?.id !== page.owner.id) return;
+    if (page.mode !== "sommaire") {
+      showThemeView(page.categorie);
+      if (page.chemin.length) openSectionPath(page.chemin);
+      if (page.modeLecture) $("dossier-theme-view").classList.add("reading-mode");
+    }
+    if (page.entree) {
+      const e = currentEntries.find((x) => x.id === page.entree);
+      if (e) (e.type === "hemicycle" ? openHemicycleReadView : openEntryReadView)(e);
+    }
+    const poser = () => ($("dossier-view").scrollTop = page.defilement);
+    poser();
+    requestAnimationFrame(() => requestAnimationFrame(poser));
+    setTimeout(poser, 200); // la mise en page (images, polices) peut finir après
+  }
   function wireLinkClicks(container: HTMLElement) {
     container.addEventListener("click", (e) => {
       const a = (e.target as HTMLElement).closest("a[data-link-target]") as HTMLElement | null;
       if (!a) return;
       e.preventDefault();
       e.stopPropagation();
+      const reprise = capturerReprise(); // retour à la lecture : on retient l'endroit AVANT de quitter (src/retourLecture.ts)
+      if (reprise) document.dispatchEvent(new CustomEvent<Reprise<ReprisePage>>("atlas:avant-lien", { detail: reprise }));
       try {
         void resolveLinkTarget(JSON.parse(a.dataset.linkTarget!) as LinkTarget);
       } catch {
@@ -3970,5 +4014,6 @@ export function initFicheDossierSystem(deps: {
     // fiche →" de la fiche d'un membre, sans avoir à dupliquer la logique
     // de résolution owner_type → bon dossier (déjà dans resolveLinkTarget).
     openLinkTarget: resolveLinkTarget,
+    appliquerReprise,
   };
 }

@@ -1,0 +1,17 @@
+/* Bouton « Retour à la lecture » : flottant en bas au centre, au-dessus de l'arbre et de la frise (10500), sous les boîtes de dialogue (20000). */
+#retour-lecture {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 15000;
+  display: flex; align-items: stretch; max-width: min(520px, calc(100vw - 24px));
+  background: var(--surface, #fff); color: var(--text, #111); border: 1px solid var(--d-line, rgba(0,0,0,.2)); border-radius: 999px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.22); overflow: hidden;
+}
+#retour-lecture[hidden] { display: none; }
+#retour-lecture button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#retour-lecture .rl-retour { display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 16px; min-width: 0; text-align: left; }
+#retour-lecture .rl-fleche { font-size: 18px; line-height: 1; }
+#retour-lecture .rl-textes { display: flex; flex-direction: column; min-width: 0; }
+#retour-lecture .rl-titre { font-weight: 600; font-size: 14px; }
+#retour-lecture .rl-detail { font-size: 12px; opacity: .72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#retour-lecture .rl-oublier { padding: 0 14px 0 8px; font-size: 20px; opacity: .6; border-left: 1px solid var(--d-line, rgba(0,0,0,.12)); }
+#retour-lecture button:hover { background: rgba(127,127,127,.14); }
+#retour-lecture button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
