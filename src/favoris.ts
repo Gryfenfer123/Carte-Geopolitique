@@ -110,7 +110,7 @@ function placeSuivante(w: number, h: number): { x: number; y: number } {
   const colonnes = window.innerWidth < 720 ? 1 : 4;
   for (let rang = 0; rang < 200; rang++) {
     const x = x0 + (rang % colonnes) * (w + 32), y = y0 + Math.floor(rang / colonnes) * 192;
-    if (!t.cartes.some((c) => x < c.x + c.w + 24 && x + w + 24 > c.x && y < c.y + c.h + 24 && y + h + 24 > c.y)) return { x, y };
+    if (![...t.cartes, ...t.textes].some((c) => x < c.x + c.w + 24 && x + w + 24 > c.x && y < c.y + c.h + 24 && y + h + 24 > c.y)) return { x, y };
   }
   return { x: x0, y: y0 };
 }
@@ -125,7 +125,7 @@ function ajouter(page: PageFavorite): void {
 }
 function remettre(cartes: Carte[], liens: Lien[]): void {
   for (const c of cartes) if (!t.cartes.some((x) => x.ref === c.ref)) t.cartes.push(c);
-  const ids = new Set(t.cartes.map((c) => c.id));
+  const ids = new Set([...t.cartes, ...t.textes].map((c) => c.id));
   for (const l of liens) if (ids.has(l.de) && ids.has(l.vers) && !t.liens.some((x) => x.id === l.id)) t.liens.push(l);
 }
 function modifie(): void {

@@ -14,7 +14,7 @@ type Local = { data: Tableau; base: string | null; socle: Tableau | null; enAtte
 const PREFIXE = "atlas-tableau:";
 const cle = (uid: string) => PREFIXE + uid;
 const copie = (t: Tableau): Tableau => JSON.parse(JSON.stringify(t)) as Tableau;
-const rempli = (t: Tableau) => t.cartes.length > 0 || t.espaces.length > 0;
+const rempli = (t: Tableau) => t.cartes.length > 0 || t.espaces.length > 0 || t.textes.length > 0;
 
 function lireLocal(uid: string): Local | null {
   try {

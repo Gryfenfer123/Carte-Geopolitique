@@ -15,6 +15,8 @@ export type DepsPages = {
   ouvrirResultat: (r: UnifiedSearchResult) => unknown;
   /** Ouvre le dossier d'un pays repéré par son nom de carte ; faux si introuvable. */
   ouvrirPays: (slug: string) => boolean;
+  /** Code à deux lettres du pays (pour son drapeau). */
+  isoPays: (slug: string) => string | null;
   ouvrirEncyclopedie: () => unknown;
   ouvrirArbre: (entryId: string) => unknown;
   ouvrirFrise: (entryId: string) => unknown;

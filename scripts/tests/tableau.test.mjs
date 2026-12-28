@@ -17,6 +17,26 @@ assert.ok(M.lier(t, "a", "b"));
 M.lier(t, "b", "a");
 assert.equal(t.liens.length, 1, "un seul lien par paire");
 assert.equal(M.lire(JSON.parse(JSON.stringify(t))).cartes.length, 2);
+// Zones de texte : relues en entier, reliables, emportées par un espace, réunies entre appareils.
+{
+  const u = M.vide();
+  u.cartes.push(carte("a", 600, 0));
+  u.espaces.push({ id: "e", nom: "E", description: "", couleur: 1, x: 0, y: 0, w: 500, h: 400 });
+  const z = { id: "z", html: "<p><b>x</b></p>", taille: 20, couleur: "#c0392b", fond: "", align: "center", devant: false, x: 20, y: 20, w: 200, h: 100 };
+  u.textes.push(z);
+  assert.ok(M.lier(u, "z", "a"), "un texte se relie à une carte");
+  const relu = M.lire(JSON.parse(JSON.stringify(u)));
+  assert.deepEqual(relu.textes, [z]);
+  assert.equal(relu.liens.length, 1);
+  assert.deepEqual(M.contenu(u, "e"), ["z"]);
+  const socle = M.lire({ cartes: u.cartes });
+  assert.equal(M.fusion(socle, relu, socle).textes.length, 1, "texte ajouté ici : gardé");
+  assert.equal(M.fusion(socle, socle, relu).textes.length, 1, "texte ajouté ailleurs : gardé");
+  assert.equal(M.fusion(relu, socle, relu).textes.length, 0, "texte retiré ici : retiré");
+  assert.deepEqual(M.lire({ cartes: [] }).textes, [], "ancien tableau sans texte : relu sans erreur");
+  M.retirer(relu, new Set(["z"]));
+  assert.equal(relu.textes.length + relu.liens.length, 0);
+}
 assert.equal(M.lire({ cartes: [null, {}], liens: [{ de: "x", vers: "y" }] }).liens.length, 0, "données abîmées écartées");
 M.retirer(t, new Set(["a"]));
 assert.equal(t.liens.length, 0, "retirer une carte retire ses liens");

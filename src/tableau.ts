@@ -6,15 +6,19 @@
 
 import "./tableau.css";
 import {
-  CARTE_MIN, ESPACE_MIN, NB_TEINTES, TEINTE_PAR_TYPE, cadrer, contenu, identifiant, lier, placeLibre, retirer, tracer, vide, zoomer,
-  type Carte, type Espace, type Rect, type Tableau,
+  CARTE_MIN, ESPACE_MIN, NB_TEINTES, TEINTE_PAR_TYPE, TEXTE_MIN, cadrer, contenu, identifiant, lier, noeuds, placeLibre, retirer, tracer, vide, zoomer,
+  type Carte, type Espace, type Rect, type Tableau, type Texte,
 } from "./tableauModel";
 import { favoris } from "./favoris";
 import type { Etat } from "./tableauStore";
+import { barreTexte, commencerSaisie, contenuSaisi, corpsDe, creerZone, majZone } from "./tableauTexte";
+import { poserVisuel, type Visuel } from "./tableauImages";
 
 export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; surLaCarte?: boolean; ouvrir: () => unknown };
 /** `horsCatalogue` : pages qui ne sont pas dans la recherche (fiches de la carte, États, événements). */
-export type DepsTableau = { pages: () => Promise<Page[]>; horsCatalogue: (c: Carte) => Page | null };
+export type DepsTableau = { pages: () => Promise<Page[]>; horsCatalogue: (c: Carte) => Page | null;
+  /** Images déjà présentes sur le site pour ces références de cartes. */
+  visuels: (refs: string[]) => Promise<Map<string, Visuel | null>> };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -54,6 +58,9 @@ export function initTableau(deps: DepsTableau) {
   let espacePresse = false;
   let dernierClic = { id: "", quand: 0 };
   const doigts = new Map<number, { x: number; y: number }>();
+  let saisie: { id: string; avant: string } | null = null; // zone de texte en cours d'écriture
+  const images = new Map<string, Visuel | null>();
+  const imagesDemandees = new Set<string>();
 
   // --- structure --------------------------------------------------------------
   const racine = el("div", "tableau");
@@ -65,13 +72,14 @@ export function initTableau(deps: DepsTableau) {
   const outils = el("div", "tb-outils");
   const bAjouter = bouton("+ Pages", "Ajouter des pages du site au tableau", () => tiroir(!tiroirEl.classList.contains("open")), "tb-btn tb-plein");
   const bEspace = bouton("+ Espace", "Créer un espace thématique", creerEspace);
+  const bTexte = bouton("T Texte", "Ajouter une zone de texte", creerTexte);
   const bAnnuler = bouton("Annuler", "Annuler la dernière modification (Ctrl+Z)", annuler);
   const bVoir = bouton("Tout voir", "Recadrer sur tout le tableau", toutVoir);
   const bMoins = bouton("−", "Dézoomer", () => zoomCentre(1 / 1.2));
   const niveau = bouton("100 %", "Revenir à 100 %", () => zoomCentre(1 / t.vue.z), "tb-btn tb-niveau");
   const bPlus = bouton("+", "Zoomer", () => zoomCentre(1.2));
   const fermer = bouton("", "Fermer les favoris", () => fermerTableau(), "tb-btn close-x");
-  outils.append(bAjouter, bEspace, bAnnuler, bVoir, bMoins, niveau, bPlus, fermer);
+  outils.append(bAjouter, bEspace, bTexte, bAnnuler, bVoir, bMoins, niveau, bPlus, fermer);
   barre.append(titre, etat, outils);
 
   const surface = el("div", "tb-surface");
@@ -84,7 +92,9 @@ export function initTableau(deps: DepsTableau) {
   liens.setAttribute("width", "1");
   liens.setAttribute("height", "1");
   const coucheCartes = el("div");
-  monde.append(coucheEspaces, liens, coucheCartes);
+  const textesDerriere = el("div", "tb-couche");
+  const textesDevant = el("div", "tb-couche");
+  monde.append(coucheEspaces, textesDerriere, liens, coucheCartes, textesDevant);
   const rectangle = el("div", "tb-rectangle");
   const accueil = el("div", "tb-vide");
   surface.append(monde, rectangle, accueil);
@@ -115,7 +125,9 @@ export function initTableau(deps: DepsTableau) {
   });
 
   // --- état -------------------------------------------------------------------
-  const photo = () => JSON.stringify({ cartes: t.cartes, espaces: t.espaces, liens: t.liens });
+  const photo = () => JSON.stringify({ cartes: t.cartes, espaces: t.espaces, liens: t.liens, textes: t.textes });
+  /** Tout ce qui se déplace sur le tableau. */
+  const elements = (): (Rect & { id: string })[] => [...t.cartes, ...t.espaces, ...t.textes];
   function memoriser(avant = photo()) {
     annulations.push(avant);
     if (annulations.length > 60) annulations.shift();
@@ -125,6 +137,7 @@ export function initTableau(deps: DepsTableau) {
     dessiner();
   }
   function annuler() {
+    quitterSaisie();
     const avant = annulations.pop();
     if (!avant) return;
     Object.assign(t, JSON.parse(avant));
@@ -207,14 +220,25 @@ export function initTableau(deps: DepsTableau) {
       e.querySelector(".tb-extrait")!.textContent = page?.extrait ?? c.extrait;
       e.classList.toggle("choisi", selection.has(c.id));
       e.classList.toggle("source", relierDepuis === c.id);
+      poserVisuel(e, images.get(c.ref));
     });
+    for (const [couche, devant] of [[textesDerriere, false], [textesDevant, true]] as const) {
+      synchroniser<Texte>(couche, t.textes.filter((z) => z.devant === devant), creerTexteDom, (e, z) => {
+        placer(e, z);
+        e.style.zIndex = String(t.textes.indexOf(z) + 1);
+        majZone(e, z, saisie?.id === z.id);
+        e.classList.toggle("choisi", selection.has(z.id));
+        e.classList.toggle("source", relierDepuis === z.id);
+      });
+    }
     dessinerLiens();
+    void illustrer();
     if (!favoris.compte()) {
       accueil.replaceChildren("Vos favoris sont personnels : connectez-vous pour retrouver les vôtres. ", bouton("Se connecter", "Se connecter", () => favoris.seConnecter(), "tb-btn tb-plein"));
     } else accueil.textContent = !pret ? "Chargement de votre tableau…" : "Votre espace de réflexion est vide. Ajoutez des pages avec « + Pages », puis déplacez-les, reliez-les et regroupez-les.";
-    accueil.hidden = pret && (t.cartes.length > 0 || t.espaces.length > 0);
+    accueil.hidden = pret && (t.cartes.length > 0 || t.espaces.length > 0 || t.textes.length > 0);
     bAnnuler.disabled = !annulations.length;
-    for (const b of [bAjouter, bEspace]) b.disabled = !pret;
+    for (const b of [bAjouter, bEspace, bTexte]) b.disabled = !pret;
     racine.classList.toggle("relie", !!relierDepuis);
   }
   function chemin(classe: string, d: string, id?: string): SVGPathElement {
@@ -227,7 +251,7 @@ export function initTableau(deps: DepsTableau) {
   function dessinerLiens() {
     liens.replaceChildren();
     const fleches = new Map(t.liens.map((l) => [l.id, l.fleche]));
-    for (const tr of tracer(t.cartes, t.liens)) {
+    for (const tr of tracer(noeuds(t), t.liens)) {
       const choisi = selection.has(tr.id) ? " choisi" : "";
       // Un liseré couleur du fond sous chaque trait : au croisement, on voit lequel passe dessus.
       liens.append(chemin("tb-lisere", tr.d), chemin("tb-trait" + choisi, tr.d), chemin("tb-cible", tr.d, tr.id));
@@ -246,7 +270,7 @@ export function initTableau(deps: DepsTableau) {
       }
     }
     if (geste?.genre === "lier") {
-      const c = t.cartes.find((x) => x.id === (geste as { de: string }).de);
+      const c = noeuds(t).find((x) => x.id === (geste as { de: string }).de);
       if (c) liens.appendChild(chemin("tb-trait tb-provisoire", `M${c.x + c.w / 2} ${c.y + c.h / 2}L${geste.x} ${geste.y}`));
     }
   }
@@ -264,7 +288,33 @@ export function initTableau(deps: DepsTableau) {
     const carte = ids.length === 1 ? t.cartes.find((c) => c.id === ids[0]) : undefined;
     const espace = ids.length === 1 ? t.espaces.find((c) => c.id === ids[0]) : undefined;
     const lien = ids.length === 1 ? t.liens.find((c) => c.id === ids[0]) : undefined;
-    if (carte) {
+    const zone = ids.length === 1 ? t.textes.find((c) => c.id === ids[0]) : undefined;
+    if (zone) {
+      inspecteur.append(
+        ...barreTexte(zone, {
+          regler: (maj) => { memoriser(); maj(); change(); inspecter(); },
+          formater: (commande) => {
+            if (saisie?.id !== zone.id) {
+              ecrire(zone.id);
+              const corps = corpsDe(domTexte(zone.id)!);
+              getSelection()?.selectAllChildren(corps);
+            }
+            document.execCommand(commande);
+            noterSaisie();
+          },
+          modifier: () => ecrire(zone.id),
+          devant: (oui) => {
+            quitterSaisie();
+            memoriser();
+            zone.devant = oui;
+            t.textes.splice(t.textes.indexOf(zone), 1);
+            if (oui) t.textes.push(zone); else t.textes.unshift(zone);
+            change();
+          },
+        }),
+        bouton("Relier", "Relier à une carte ou à un texte", () => { quitterSaisie(); relierDepuis = zone.id; dessiner(); inspecter(); }),
+      );
+    } else if (carte) {
       inspecteur.append(
         bouton("Ouvrir", "Ouvrir la page", () => ouvrir(carte.id)),
         bouton("Relier", "Relier à une autre carte", () => { relierDepuis = carte.id; dessiner(); inspecter(); }),
@@ -305,11 +355,92 @@ export function initTableau(deps: DepsTableau) {
   }
   function retirerSelection() {
     if (!selection.size) return;
+    quitterSaisie();
     memoriser();
     retirer(t, selection);
     selection = new Set();
     change();
     inspecter();
+  }
+
+  // --- zones de texte -----------------------------------------------------------
+  const domTexte = (id: string) => monde.querySelector<HTMLElement>(`.tb-texte[data-id="${id}"]`);
+  function creerTexteDom(): HTMLElement {
+    const e = creerZone();
+    corpsDe(e).addEventListener("input", noterSaisie);
+    return e;
+  }
+  function noterSaisie() {
+    const zone = saisie && t.textes.find((z) => z.id === saisie!.id);
+    const dom = zone && domTexte(zone.id);
+    if (!zone || !dom) return;
+    const html = contenuSaisi(corpsDe(dom));
+    dom.classList.toggle("trop-long", html === null);
+    if (html === null) return;
+    zone.html = html;
+    if (pret) favoris.enregistrer();
+  }
+  /** Passe en mode saisie : la zone ne se déplace plus, on écrit dedans. */
+  function ecrire(id: string) {
+    if (saisie?.id === id) return;
+    quitterSaisie();
+    selection = new Set([id]);
+    saisie = { id, avant: photo() };
+    dessiner();
+    const dom = domTexte(id);
+    if (dom) commencerSaisie(corpsDe(dom));
+    inspecter();
+    degager(id);
+  }
+  /** La barre de mise en forme ne doit pas cacher la zone où l'on écrit (petits écrans). */
+  function degager(id: string) {
+    const zone = domTexte(id)?.getBoundingClientRect();
+    if (!zone) return;
+    const barreRect = inspecteur.getBoundingClientRect(), fond = surface.getBoundingClientRect();
+    const trop = Math.min(zone.bottom - barreRect.top + 10, zone.top - fond.top - 10);
+    if (trop > 0) {
+      t.vue = { ...t.vue, y: t.vue.y - trop };
+      vueChangee();
+    }
+  }
+  function quitterSaisie() {
+    if (!saisie) return;
+    noterSaisie();
+    const { id, avant } = saisie;
+    saisie = null;
+    if (photo() !== avant) memoriser(avant);
+    const dom = domTexte(id);
+    if (dom) { corpsDe(dom).blur(); getSelection()?.removeAllRanges(); }
+    dessiner();
+  }
+  function creerTexte() {
+    if (!pret) return;
+    quitterSaisie();
+    tiroir(false);
+    memoriser();
+    const m = centre(), w = 260, h = 120;
+    let x = Math.round(m.x - w / 2), y = Math.round(m.y - h / 2);
+    // Une zone déjà exactement là : on décale pour qu'on voie la nouvelle.
+    while (t.textes.some((z) => Math.abs(z.x - x) < 12 && Math.abs(z.y - y) < 12)) { x += 28; y += 28; }
+    const z: Texte = { id: identifiant(), html: "", taille: 16, couleur: "", fond: "", align: "left", devant: true, x, y, w, h };
+    t.textes.push(z);
+    change();
+    ecrire(z.id);
+  }
+
+  // --- images des cartes ----------------------------------------------------------
+  async function illustrer() {
+    const refs = t.cartes.map((c) => c.ref).filter((r) => !images.has(r) && !imagesDemandees.has(r));
+    if (!refs.length) return;
+    for (const r of refs) imagesDemandees.add(r);
+    try {
+      const lues = await deps.visuels(refs);
+      for (const [r, v] of lues) images.set(r, v);
+      for (const r of refs) if (lues.has(r)) imagesDemandees.delete(r);
+      if (lues.size && racine.classList.contains("open")) dessiner();
+    } catch {
+      /* sans image pour l'instant : on réessaiera à la prochaine ouverture */
+    }
   }
 
   // --- actions ----------------------------------------------------------------
@@ -326,7 +457,7 @@ export function initTableau(deps: DepsTableau) {
     vueChangee();
   }
   function toutVoir() {
-    t.vue = cadrer([...t.cartes, ...t.espaces], surface.clientWidth, surface.clientHeight);
+    t.vue = cadrer(elements(), surface.clientWidth, surface.clientHeight);
     vueChangee();
   }
   function creerEspace() {
@@ -366,6 +497,7 @@ export function initTableau(deps: DepsTableau) {
     const c = t.cartes.find((x) => x.id === id);
     const page = c && pageDe(c);
     if (!page) return;
+    quitterSaisie();
     void favoris.envoyer();
     tiroir(false);
     if (page.surLaCarte) fermerTableau(); // le tableau est en plein écran : on le retire pour voir la carte
@@ -431,6 +563,9 @@ export function initTableau(deps: DepsTableau) {
 
   // --- souris, pavé tactile, doigts ----------------------------------------------
   surface.addEventListener("wheel", (e) => {
+    // Un long texte en cours d'écriture défile dans sa zone.
+    const long = (e.target as Element).closest(".tb-texte.saisie .tb-texte-corps");
+    if (long && !e.ctrlKey && !e.metaKey && long.scrollHeight > long.clientHeight) return;
     e.preventDefault();
     const r = surface.getBoundingClientRect();
     const pas = e.deltaMode === 1 ? 16 : 1;
@@ -442,6 +577,13 @@ export function initTableau(deps: DepsTableau) {
   surface.addEventListener("pointerdown", (e) => {
     const cible = e.target as Element;
     if (cible.closest("button") || !pret) return;
+    const dansZone = cible.closest<HTMLElement>(".tb-texte");
+    if (saisie) {
+      // Dans la zone en cours d'écriture, la souris et le doigt servent à placer le curseur et à sélectionner.
+      if (dansZone?.dataset.id === saisie.id && cible.closest(".tb-texte-corps")) return;
+      quitterSaisie();
+      inspecter();
+    }
     surface.focus({ preventScroll: true });
     doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     surface.setPointerCapture(e.pointerId);
@@ -458,7 +600,7 @@ export function initTableau(deps: DepsTableau) {
       return;
     }
     if (e.button !== 0) return;
-    const carte = cible.closest<HTMLElement>(".tb-carte");
+    const carte = cible.closest<HTMLElement>(".tb-carte, .tb-texte");
     const cadre = cible.closest<HTMLElement>(".tb-espace");
     const id = carte?.dataset.id ?? cadre?.dataset.id;
     if (relierDepuis && carte) {
@@ -475,7 +617,7 @@ export function initTableau(deps: DepsTableau) {
     } else if (carte && cible.classList.contains("tb-port")) {
       geste = { genre: "lier", de: id!, x: m.x, y: m.y };
     } else if (id && cible.classList.contains("tb-taille")) {
-      const r = [...t.cartes, ...t.espaces].find((x) => x.id === id)!;
+      const r = elements().find((x) => x.id === id)!;
       geste = { genre: "taille", x0: m.x, y0: m.y, w: r.w, h: r.h, id, bouge: false, avant: photo() };
       selection = new Set([id]);
       dessiner();
@@ -490,7 +632,7 @@ export function initTableau(deps: DepsTableau) {
       if (!selection.has(id!)) selection = new Set([id!]);
       const ids = new Set(selection);
       for (const s of selection) for (const x of contenu(t, s)) ids.add(x);
-      const depart = new Map([...t.cartes, ...t.espaces].filter((x) => ids.has(x.id)).map((x) => [x.id, { x: x.x, y: x.y }]));
+      const depart = new Map(elements().filter((x) => ids.has(x.id)).map((x) => [x.id, { x: x.x, y: x.y }]));
       geste = { genre: "deplacer", x0: m.x, y0: m.y, depart, id: id!, bouge: false, avant: photo() };
       dessiner();
       inspecter();
@@ -522,15 +664,14 @@ export function initTableau(deps: DepsTableau) {
       if (!geste.bouge && Math.hypot(dx, dy) * t.vue.z < 4) return;
       geste.bouge = true;
       if (geste.genre === "deplacer") {
-        for (const x of [...t.cartes, ...t.espaces]) {
+        for (const x of elements()) {
           const d = geste.depart.get(x.id);
           if (d) { x.x = Math.round(d.x + dx); x.y = Math.round(d.y + dy); }
         }
       } else {
         const id = geste.id;
-        const carte = t.cartes.find((x) => x.id === id);
-        const x = carte ?? t.espaces.find((y) => y.id === id)!;
-        const min = carte ? CARTE_MIN : ESPACE_MIN;
+        const x = elements().find((y) => y.id === id)!;
+        const min = t.cartes.some((y) => y.id === id) ? CARTE_MIN : t.textes.some((y) => y.id === id) ? TEXTE_MIN : ESPACE_MIN;
         x.w = Math.max(min.w, Math.round(geste.w + dx));
         x.h = Math.max(min.h, Math.round(geste.h + dy));
       }
@@ -539,7 +680,7 @@ export function initTableau(deps: DepsTableau) {
       const r = { x: Math.min(m.x, geste.x0), y: Math.min(m.y, geste.y0), w: Math.abs(m.x - geste.x0), h: Math.abs(m.y - geste.y0) };
       placer(rectangle, { x: r.x * t.vue.z + t.vue.x, y: r.y * t.vue.z + t.vue.y, w: r.w * t.vue.z, h: r.h * t.vue.z });
       rectangle.classList.add("open");
-      selection = new Set([...t.cartes, ...t.espaces].filter((c) => c.x >= r.x && c.y >= r.y && c.x + c.w <= r.x + r.w && c.y + c.h <= r.y + r.h).map((c) => c.id));
+      selection = new Set(elements().filter((c) => c.x >= r.x && c.y >= r.y && c.x + c.w <= r.x + r.w && c.y + c.h <= r.y + r.h).map((c) => c.id));
       dessiner();
     } else if (geste.genre === "lier") {
       geste.x = m.x;
@@ -564,10 +705,13 @@ export function initTableau(deps: DepsTableau) {
       change();
     } else if (g.genre === "deplacer") {
       // Deux clics rapprochés sur la même carte : ouvrir la page.
-      if (dernierClic.id === g.id && e.timeStamp - dernierClic.quand < 400) ouvrir(g.id);
+      if (dernierClic.id === g.id && e.timeStamp - dernierClic.quand < 400) {
+        if (t.textes.some((z) => z.id === g.id)) ecrire(g.id);
+        else ouvrir(g.id);
+      }
       dernierClic = { id: g.id, quand: e.timeStamp };
     } else if (g.genre === "lier") {
-      const sur = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".tb-carte");
+      const sur = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".tb-carte, .tb-texte");
       if (sur && sur.dataset.id !== g.de) {
         const avant = photo();
         const l = lier(t, g.de, sur.dataset.id!);
@@ -586,13 +730,14 @@ export function initTableau(deps: DepsTableau) {
     if (!racine.classList.contains("open")) return;
     // Une page ouverte par-dessus le tableau garde son clavier.
     if (document.querySelector("#dossier-view.open, #genealogy-view.open, #timeline-view.open")) return;
-    const saisie = (e.target as Element).matches("input, textarea, select, [contenteditable=true]");
+    const enChamp = (e.target as Element).matches("input, textarea, select, [contenteditable=true]");
     if (e.key === "Escape") {
-      if (tiroirEl.classList.contains("open")) tiroir(false);
+      if (saisie) { quitterSaisie(); inspecter(); surface.focus({ preventScroll: true }); }
+      else if (tiroirEl.classList.contains("open")) tiroir(false);
       else { relierDepuis = null; selection.clear(); dessiner(); inspecter(); }
       return;
     }
-    if (saisie) return;
+    if (enChamp) return;
     if (e.key === " " && e.target === surface) {
       espacePresse = true;
       e.preventDefault();
@@ -608,7 +753,7 @@ export function initTableau(deps: DepsTableau) {
       const ids = new Set(selection);
       for (const s of selection) for (const x of contenu(t, s)) ids.add(x);
       memoriser();
-      for (const x of [...t.cartes, ...t.espaces]) {
+      for (const x of elements()) {
         if (!ids.has(x.id)) continue;
         x.x += e.key === "ArrowLeft" ? -pas : e.key === "ArrowRight" ? pas : 0;
         x.y += e.key === "ArrowUp" ? -pas : e.key === "ArrowDown" ? pas : 0;
@@ -625,6 +770,7 @@ export function initTableau(deps: DepsTableau) {
       t = favoris.tableau();
       selection.clear();
       relierDepuis = null;
+      saisie = null;
     }
     pret = favoris.pret();
   }
@@ -633,13 +779,15 @@ export function initTableau(deps: DepsTableau) {
     if (externe) {
       annulations = []; // annuler ne doit pas défaire un favori ajouté ou retiré ailleurs
       reprendre();
-      selection = new Set([...selection].filter((id) => [...t.cartes, ...t.espaces, ...t.liens].some((x) => x.id === id)));
+      selection = new Set([...selection].filter((id) => [...elements(), ...t.liens].some((x) => x.id === id)));
+      if (saisie && !t.textes.some((z) => z.id === saisie!.id)) saisie = null;
       inspecter();
     }
     dessiner();
   });
 
   function fermerTableau() {
+    quitterSaisie();
     racine.classList.remove("open");
     tiroir(false);
     void favoris.envoyer();
@@ -648,6 +796,7 @@ export function initTableau(deps: DepsTableau) {
     if (racine.classList.contains("open")) return;
     racine.classList.add("open");
     annulations = [];
+    images.clear(); // les images du site ont pu changer depuis la dernière visite
     reprendre();
     dessiner();
     inspecter();
@@ -661,11 +810,11 @@ export function initTableau(deps: DepsTableau) {
     reprendre();
     dessiner();
     // Des cartes existent mais aucune n'est à l'écran (ajoutées depuis une page) : on les montre.
-    const visible = [...t.cartes, ...t.espaces].some((r) => {
+    const visible = elements().some((r) => {
       const x = r.x * t.vue.z + t.vue.x, y = r.y * t.vue.z + t.vue.y;
       return x < surface.clientWidth - 40 && y < surface.clientHeight - 40 && x + r.w * t.vue.z > 40 && y + r.h * t.vue.z > 40;
     });
-    if ((t.cartes.length || t.espaces.length) && !visible) toutVoir();
+    if (elements().length && !visible) toutVoir();
   }
   return { ouvrir: ouvrirTableau, fermer: fermerTableau };
 }

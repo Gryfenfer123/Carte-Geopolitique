@@ -2152,6 +2152,7 @@ const ouvrirTableau = tableauDiffere(
       if (c) void ficheDossier.openDossier(c);
       return !!c;
     },
+    isoPays: (slug) => getAllCountryRefs().find((x) => x.slug === slug)?.iso2 ?? null,
     ouvrirEncyclopedie: () => ficheDossier.openEncyclopedieDossier(),
     ouvrirArbre: (id) => openOwnerTree("entry", id),
     ouvrirFrise: (id) => friseSystem.openForEntry(id),

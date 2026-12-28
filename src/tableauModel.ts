@@ -5,8 +5,11 @@
 export type Carte = { id: string; ref: string; titre: string; type: string; contexte: string; extrait: string; teinte: number; x: number; y: number; w: number; h: number };
 export type Espace = { id: string; nom: string; description: string; couleur: number; x: number; y: number; w: number; h: number };
 export type Lien = { id: string; de: string; vers: string; fleche: boolean };
+/** Zone de texte libre. `couleur`/`fond` vides = couleurs du thème (Jour/Nuit). `devant` : au-dessus des cartes ou derrière. */
+export type Texte = { id: string; html: string; taille: number; couleur: string; fond: string; align: Alignement; devant: boolean; x: number; y: number; w: number; h: number };
+export type Alignement = "left" | "center" | "right";
 export type Vue = { x: number; y: number; z: number };
-export type Tableau = { version: 1; cartes: Carte[]; espaces: Espace[]; liens: Lien[]; vue: Vue };
+export type Tableau = { version: 1; cartes: Carte[]; espaces: Espace[]; liens: Lien[]; textes: Texte[]; vue: Vue };
 export type Rect = { x: number; y: number; w: number; h: number };
 
 export const ZOOM_MIN = 0.2;
@@ -14,8 +17,10 @@ export const ZOOM_MAX = 2.5;
 export const CARTE_MIN = { w: 160, h: 80 };
 export const ESPACE_MIN = { w: 240, h: 160 };
 export const NB_TEINTES = 6;
+export const TEXTE_MIN = { w: 120, h: 48 };
+export const TAILLES_TEXTE = [12, 14, 16, 20, 24, 32, 44, 60];
 
-export const vide = (): Tableau => ({ version: 1, cartes: [], espaces: [], liens: [], vue: { x: 0, y: 0, z: 1 } });
+export const vide = (): Tableau => ({ version: 1, cartes: [], espaces: [], liens: [], textes: [], vue: { x: 0, y: 0, z: 1 } });
 export const TEINTE_PAR_TYPE: Record<string, number> = { Pays: 1, Organisation: 2, Groupe: 2, Texte: 3, Photo: 5, Lien: 5, Personne: 6, Arbre: 6, Frise: 4, Événement: 4, Encyclopédie: 4, "Sous-catégorie": 4 };
 export const identifiant = (): string => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 
@@ -44,7 +49,16 @@ export function lire(brut: unknown): Tableau {
       w: Math.max(ESPACE_MIN.w, nombre(e.w, 520)), h: Math.max(ESPACE_MIN.h, nombre(e.h, 360)),
     });
   }
-  const ids = new Set(t.cartes.map((c) => c.id));
+  const couleur = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
+  for (const z of liste(b.textes)) {
+    if (!texte(z.id)) continue;
+    t.textes.push({
+      id: texte(z.id), html: texte(z.html, 20000), taille: Math.min(96, Math.max(10, nombre(z.taille, 16))), couleur: couleur(z.couleur), fond: couleur(z.fond),
+      align: z.align === "center" || z.align === "right" ? z.align : "left", devant: z.devant !== false, x: nombre(z.x, 0), y: nombre(z.y, 0),
+      w: Math.max(TEXTE_MIN.w, nombre(z.w, 260)), h: Math.max(TEXTE_MIN.h, nombre(z.h, 120)),
+    });
+  }
+  const ids = new Set([...t.cartes, ...t.textes].map((c) => c.id));
   for (const l of liste(b.liens)) {
     const de = texte(l.de), vers = texte(l.vers);
     if (ids.has(de) && ids.has(vers) && de !== vers) t.liens.push({ id: texte(l.id) || identifiant(), de, vers, fleche: l.fleche !== false });
@@ -82,7 +96,7 @@ export function contenu(t: Tableau, espaceId: string): string[] {
   const e = t.espaces.find((x) => x.id === espaceId);
   if (!e) return [];
   return [
-    ...t.cartes.filter((c) => centreDans(c, e)).map((c) => c.id),
+    ...[...t.cartes, ...t.textes].filter((c) => centreDans(c, e)).map((c) => c.id),
     ...t.espaces.filter((x) => x.id !== e.id && x.w * x.h < e.w * e.h && centreDans(x, e)).map((x) => x.id),
   ];
 }
@@ -90,12 +104,16 @@ export function contenu(t: Tableau, espaceId: string): string[] {
 export function retirer(t: Tableau, ids: Set<string>): void {
   t.cartes = t.cartes.filter((c) => !ids.has(c.id));
   t.espaces = t.espaces.filter((e) => !ids.has(e.id));
+  t.textes = t.textes.filter((z) => !ids.has(z.id));
   t.liens = t.liens.filter((l) => !ids.has(l.id) && !ids.has(l.de) && !ids.has(l.vers));
 }
 
-/** Relie deux cartes ; un seul lien par paire. Renvoie le lien (nouveau ou déjà là). */
+/** Ce qu'un lien peut relier : cartes et zones de texte. */
+export const noeuds = (t: Tableau): (Rect & { id: string })[] => [...t.cartes, ...t.textes];
+
+/** Relie deux cartes ou zones de texte ; un seul lien par paire. Renvoie le lien (nouveau ou déjà là). */
 export function lier(t: Tableau, de: string, vers: string): Lien | null {
-  if (de === vers || !t.cartes.some((c) => c.id === de) || !t.cartes.some((c) => c.id === vers)) return null;
+  if (de === vers || !noeuds(t).some((c) => c.id === de) || !noeuds(t).some((c) => c.id === vers)) return null;
   const deja = t.liens.find((l) => (l.de === de && l.vers === vers) || (l.de === vers && l.vers === de));
   if (deja) return deja;
   const lien = { id: identifiant(), de, vers, fleche: true };
@@ -141,7 +159,7 @@ const point = ([p, q, r, s]: [Pt, Pt, Pt, Pt], t: number): Pt => {
 
 export type Trace = { id: string; d: string; milieu: Pt; depart: Pt; arrivee: Pt; sens: Pt };
 
-export function tracer(cartes: Carte[], liens: Lien[]): Trace[] {
+export function tracer(cartes: (Rect & { id: string })[], liens: Lien[]): Trace[] {
   const parId = new Map(cartes.map((c) => [c.id, c]));
   const choix = liens.flatMap((l) => {
     const a = parId.get(l.de), b = parId.get(l.vers);
@@ -163,7 +181,7 @@ export function tracer(cartes: Carte[], liens: Lien[]): Trace[] {
     return [{ l, a, b, ca: meilleur!.ca, cb: meilleur!.cb, fa: 0.5, fb: 0.5 }];
   });
   const ports = new Map<string, { ordre: number; poser: (f: number) => void }[]>();
-  const inscrire = (carte: Carte, cote: Cote, autre: Carte, poser: (f: number) => void) => {
+  const inscrire = (carte: Rect & { id: string }, cote: Cote, autre: Rect, poser: (f: number) => void) => {
     const cle = carte.id + cote;
     const ordre = cote === "h" || cote === "b" ? autre.x + autre.w / 2 : autre.y + autre.h / 2;
     if (!ports.has(cle)) ports.set(cle, []);
@@ -208,7 +226,7 @@ export function fusion(socle: Tableau, ici: Tableau, ailleurs: Tableau): Tableau
     if (deja) remplacee.set(c.id, deja.id);
     else cartes.push(c);
   }
-  const t: Tableau = { version: 1, cartes, espaces: reunir(socle.espaces, ici.espaces, ailleurs.espaces), liens: [], vue: ici.cartes.length || ici.espaces.length ? ici.vue : ailleurs.vue };
+  const t: Tableau = { version: 1, cartes, espaces: reunir(socle.espaces, ici.espaces, ailleurs.espaces), liens: [], textes: reunir(socle.textes, ici.textes, ailleurs.textes), vue: ici.cartes.length || ici.espaces.length || ici.textes.length ? ici.vue : ailleurs.vue };
   for (const l of reunir(socle.liens, ici.liens, ailleurs.liens)) {
     const lien = lier(t, remplacee.get(l.de) ?? l.de, remplacee.get(l.vers) ?? l.vers);
     if (lien) lien.fleche = l.fleche;

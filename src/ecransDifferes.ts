@@ -45,8 +45,8 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
 /** Tableau blanc « Favoris » : le code n'est téléchargé qu'au premier clic. */
 export function tableauDiffere(deps: DepsPages, echec: () => void) {
   const charger = uneSeuleFois(async () => {
-    const [{ initTableau }, { listerPages, pageHorsCatalogue }] = await Promise.all([import("./tableau"), import("./tableauPages")]);
-    return initTableau({ pages: () => listerPages(deps), horsCatalogue: (c) => pageHorsCatalogue(deps, c) });
+    const [{ initTableau }, { listerPages, pageHorsCatalogue }, { chargerVisuels }] = await Promise.all([import("./tableau"), import("./tableauPages"), import("./tableauImages")]);
+    return initTableau({ pages: () => listerPages(deps), horsCatalogue: (c) => pageHorsCatalogue(deps, c), visuels: (refs) => chargerVisuels(deps.supabase, deps.isoPays, refs) });
   }, echec);
   return () => void charger().then((t) => t.ouvrir()).catch(() => {});
 }
