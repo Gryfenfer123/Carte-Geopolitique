@@ -18,7 +18,7 @@ export const chargerElements = unefois<ElementPCI[]>(async () => lireElements(aw
 
 export type FicheBien = {
   en: string; pays: string[]; iso: string[]; annee: number; autres: string | null; cat: "C" | "N" | "M"; crit: string | null; ha: number | null;
-  nc: number; transfr: boolean; peril: boolean; periln: string | null; region: string | null; presentation: string | null;
+  crit_incomplet: boolean; nc: number; transfr: boolean; peril: boolean; periln: string | null; region: string | null; presentation: string | null;
   ouv: { texte?: string; synthese?: string; criteres?: string[]; integrite?: string; authenticite?: string; protection?: string } | null;
 };
 export type FicheElement = { en: string; liste: "RL" | "USL" | "Art18"; annee: number; iso: string[]; description: string | null; description_en: string | null; url: string; domaines: string | null; whc: string | null };

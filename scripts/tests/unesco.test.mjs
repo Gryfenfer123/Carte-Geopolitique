@@ -49,4 +49,23 @@ const t = bullesParPays(elements, "toutes");
 assert.equal(t.reduce((s, b) => s + b.total, 0), elements.reduce((s, e) => s + e.p.length, 0));
 assert.equal(bullesParPays(elements, "USL").reduce((s, b) => s + b.elements.length, 0), elements.filter((e) => e.l === "USL").reduce((s, e) => s + e.p.length, 0));
 assert.deepEqual(["RL", "USL", "Art18"].map((l) => elements.filter((e) => e.l === l).length), [768, 92, 43]);
+// critères : le jeu ouvert de l'UNESCO n'a jamais le critère (vi) ; l'importateur le retrouve dans la déclaration de valeur universelle exceptionnelle
+const fiches = {};
+for (let n = 0; n < 19; n++) Object.assign(fiches, JSON.parse(fs.readFileSync(new URL(`../../public/data/fiches/patrimoine/${n}.json`, import.meta.url))));
+const crit = (id) => fiches[id].crit;
+assert.equal(crit(86), "(i), (iii), (vi)"); // Memphis et sa nécropole
+assert.equal(crit(31), "(vi)"); // Auschwitz-Birkenau
+assert.equal(crit(775), "(vi)"); // Mémorial de la paix d'Hiroshima
+assert.equal(crit(252), "(i)"); // Taj Mahal
+assert.equal(crit(150), "(vii), (viii), (x)"); // Mammoth Cave
+assert.equal(fiches[148].crit_incomplet, true); // vieille ville de Jérusalem : pas de déclaration disponible
+const cult = new Set(["i", "ii", "iii", "iv", "v", "vi"]), nat = new Set(["vii", "viii", "ix", "x"]);
+for (const [id, f] of Object.entries(fiches)) {
+  const r = new Set((f.crit ?? "").replace(/[() ]/g, "").split(",").filter(Boolean));
+  assert.ok(r.size > 0, "critères absents : " + id);
+  const aCult = [...r].some((x) => cult.has(x)), aNat = [...r].some((x) => nat.has(x));
+  if (f.cat === "N") assert.ok(!aCult && aNat, "naturel : " + id);
+  if (f.cat === "M" && !f.crit_incomplet) assert.ok(aCult && aNat, "mixte : " + id);
+  if (f.cat === "C" && !f.crit_incomplet) assert.ok(aCult && !aNat, "culturel : " + id);
+}
 console.log("unesco : OK", { biens: biens.length, points: tous.length, amasZoom2: regrouper(tous, 2).length, bulles: t.length });

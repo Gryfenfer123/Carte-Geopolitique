@@ -47,6 +47,20 @@ CAT = {"Cultural": "C", "Natural": "N", "Mixed": "M"}
 ROM = "(?:i|ii|iii|iv|v|vi|vii|viii|ix|x)"
 COUPE = re.compile(r"(?:(?<=[.!?])\s+|^)((?i:Brief synthesis|Brief description)|Criterion \(" + ROM + r"\)|Integrity|Authenticity|Protection and management requirements)(?=[\s:A-Z(])")
 
+ROMAINS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+
+def criteres(a, texte_ouv):
+    """Critères d'inscription. ATTENTION : le jeu de données ouvert whc001 n'indique JAMAIS le critère (vi) (ni pour Auschwitz ou Hiroshima,
+    inscrits au seul titre du (vi)). On le retrouve dans la Déclaration de valeur universelle exceptionnelle, où chaque critère retenu a
+    son intertitre « Criterion (vi) ». Sans cette déclaration (45 biens), le critère (vi) est invérifiable : on le dit (champ incomplet)."""
+    s = set()
+    for t in (a["cultural_criteria"] or "").split(",") + (a["natural_criteria"] or "").split(","):
+        t = t.strip()
+        if len(t) > 1 and t[1:].isdigit(): s.add(ROMAINS[int(t[1:]) - 1])
+    j = a["justification_en"] or ""
+    if re.search(r"Criteri(?:on|a)\s*\((?:[ivx]+\)[\s,and&(]*)*\(?vi\)", j) or re.search(r"Criterion \(vi\)", j): s.add("vi")
+    return ", ".join("(" + r + ")" for r in ROMAINS if r in s) or None, not a["justification_en"]
+
 def decouper_ouv(j):
     """Déclaration de valeur universelle exceptionnelle (anglais officiel) découpée selon ses intertitres ; sinon texte entier."""
     j = (j or "").strip()
@@ -81,10 +95,11 @@ def pm():
         iso = [iso3(c) for c in a["iso_codes"]] if isinstance(a["iso_codes"], list) else []
         index.append({"i": i, "n": a["name_fr"] or a["name_en"], "c": CAT[a["category"]], "a": int(a["date_inscribed"][:4]),
                       "d": 1 if str(a["danger"]).lower() == "true" else 0, "p": iso, "k": pts})
+        crit, incomplet = criteres(a, None)
         fiche = {
             "en": a["name_en"], "pays": a["states_names"] if isinstance(a["states_names"], list) else [], "iso": iso,
             "annee": int(a["date_inscribed"][:4]), "autres": a["secondary_dates"] if a["secondary_dates"] not in (None, a["date_inscribed"][:4]) else None,
-            "cat": CAT[a["category"]], "crit": a["criteria_txt"], "ha": a["area_hectares"], "nc": a["components_count"] or len(comp),
+            "cat": CAT[a["category"]], "crit": crit, "crit_incomplet": incomplet, "ha": a["area_hectares"], "nc": a["components_count"] or len(comp),
             "transfr": str(a["transboundary"]).lower() == "true", "peril": str(a["danger"]).lower() == "true",
             "periln": a["danger_list"] if a["danger_list"] not in (None, "None") else None,
             "region": a["region"], "presentation": texte(a["short_description_fr"]) or None, 
