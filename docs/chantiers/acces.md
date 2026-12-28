@@ -61,3 +61,6 @@ Ordre des migrations du chantier : `acces_v2` exécutée, `acces_v3` (comptes) p
 ### 2026-12-28 (soir) — comptes : base + fonction en place
 `acces_v3` exécutée (accord de Martin à chaque confirmation du connecteur) ; test annulé 18/18 ; fonction `connexion` déployée et testée (inconnu / mauvais mot de passe / mauvaise action / « oubli » = réponses attendues). Écrans poussés avec ce commit.
 **Toujours en attente** : envoi réel de mails (domaine + SMTP Resend à brancher par Martin), « Confirm email » à désactiver dans Supabase, Site URL / Redirect URLs, essai avec une vraie adresse. Pages légales, CAPTCHA, suppression de compte : étapes suivantes.
+
+## 2026-12-28 — Images d'origine inconnue (demande n° 1 de Martin : « remplace-les par des images libres »)
+- Couvertures (39) : remplacées par des fichiers Wikimedia Commons, `supabase/images/images_v1.sql` (exécutée par Claude). Anciennes adresses et cadrages dans la table privée `images_remplacees` ; aucun fichier supprimé. Vérifié : 0 couverture téléversée restante, planche contact relue (Robert Ier, baptême de Clovis, cavalier de Magdebourg et portrait de Charlemagne non revus à l'œil). Portraits (833) : en cours.

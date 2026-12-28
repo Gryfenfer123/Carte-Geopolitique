@@ -110,3 +110,48 @@ Les noms de fichiers montrent des images récupérées sur le web, **sans licenc
 3. **Photos récentes (≈ 33 + dates inconnues)** : à retirer tant qu'on n'a pas une photo à licence libre (Commons) ; mineurs et personnes vivantes en priorité.
 4. **Règle pour toutes les conversations** : n'ajouter une image que si elle vient de Wikimedia Commons (ou est créée par Martin), avec page du fichier, auteur et licence notés ici.
 5. **Site** : ajouter une page « Crédits des images » (lien, auteur, licence) alimentée par ce registre.
+
+## Couvertures remplacées le 2026-12-28 (demande de Martin, images_v1)
+39 images d'origine inconnue remplacées par des fichiers Wikimedia Commons (licence lue par l'API Commons). Anciennes adresses gardées dans la table `images_remplacees` ; fichiers d'origine non supprimés. Les CC BY / CC BY-SA imposent de citer l'auteur (page « Crédits des images » à faire).
+
+| Fiche (id) | Fichier Commons | Licence | Auteur |
+|---|---|---|---|
+| 428a2e75 | [Eugène Delacroix - La liberté guidant le peuple.jpg](https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg) | Public domain | Eugène Delacroix |
+| 6e964868 | [Mercator 1569 world map composite.jpg](https://commons.wikimedia.org/wiki/File:Mercator_1569_world_map_composite.jpg) | Public domain | Gerardus Mercator |
+| 97607770 | [Dorchester Review for sale on newsstand.jpg](https://commons.wikimedia.org/wiki/File:Dorchester_Review_for_sale_on_newsstand.jpg) | CC BY-SA 4.0 | Huntingleaf |
+| 2ca7de52 | [Long Room Interior, Trinity College Dublin, Ireland - Diliff.jpg](https://commons.wikimedia.org/wiki/File:Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg) | CC BY-SA 4.0 | Diliff |
+| 2e9d4603 | [Justitia-ffm001.jpg](https://commons.wikimedia.org/wiki/File:Justitia-ffm001.jpg) | CC BY-SA 3.0 | Dontworry |
+| 30b0c2ca | [Tokyo Shibuya Scramble Crossing 2021-04-27.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2021-04-27.jpg) | CC BY-SA 4.0 | しんぎんぐきゃっと |
+| 3cbe97d6 | [United Nations General Assembly Hall (3).jpg](https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_Hall_%283%29.jpg) | CC BY-SA 3.0 | Basil D Soufi |
+| 51b4b939 | [No Known Restrictions Trading Floor, New York Stock Exchange (Highsmith LOC) (6718386525).jpg](https://commons.wikimedia.org/wiki/File:No_Known_Restrictions_Trading_Floor%2C_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718386525%29.jpg) | Public domain | Carol M. Highsmith |
+| 0711f0c3 | [David - The Death of Socrates.jpg](https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg) | Public domain | Jacques-Louis David |
+| c4290674 | [Vintage laboratory glassware.jpg](https://commons.wikimedia.org/wiki/File:Vintage_laboratory_glassware.jpg) | CC BY 4.0 | LukaszKatlewa |
+| 2b141c73 | [Ceiling of the Grande Galerie, Louvre, Paris.jpg](https://commons.wikimedia.org/wiki/File:Ceiling_of_the_Grande_Galerie%2C_Louvre%2C_Paris.jpg) | CC0 | Wilfredo Rodríguez |
+| e4a967c3 | [Iranian Baluchi children playing beach soccer. South kerman 01.jpg](https://commons.wikimedia.org/wiki/File:Iranian_Baluchi_children_playing_beach_soccer._South_kerman_01.jpg) | CC BY-SA 4.0 | Mostafameraji |
+| c6e1480e | [Seats (48343957577).jpg](https://commons.wikimedia.org/wiki/File:Seats_%2848343957577%29.jpg) | CC BY 2.0 | Sam Howzit |
+| 4f35b721 | [Assemblée Nationale - Hémicycle.JPG](https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale_-_H%C3%A9micycle.JPG) | CC BY-SA 3.0 | Sunala |
+| 0cde28bc | [Basilique Sainte-Thérèse de Lisieux-2876.jpg](https://commons.wikimedia.org/wiki/File:Basilique_Sainte-Th%C3%A9r%C3%A8se_de_Lisieux-2876.jpg) | CC BY-SA 4.0 | Raimond Spekking |
+| 57201b2a | [Royal Coat of Arms of Valois France.svg](https://commons.wikimedia.org/wiki/File:Royal_Coat_of_Arms_of_Valois_France.svg) | CC BY-SA 3.0 | Sodacan |
+| 770794da | [David - Napoleon crossing the Alps - Malmaison2.jpg](https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg) | Public domain | Jacques-Louis David |
+| cb30cb93 | [Robert Ier roi des Francs.jpg](https://commons.wikimedia.org/wiki/File:Robert_Ier_roi_des_Francs.jpg) | Public domain | Anonyme |
+| 4f910ba4 | [Master Of Saint Gilles - The Baptism of Clovis - WGA14482.jpg](https://commons.wikimedia.org/wiki/File:Master_Of_Saint_Gilles_-_The_Baptism_of_Clovis_-_WGA14482.jpg) | Public domain | Maître de saint Gilles |
+| f82b2907 | [Charlemagne Louvre OA8260 n1.jpg](https://commons.wikimedia.org/wiki/File:Charlemagne_Louvre_OA8260_n1.jpg) | Public domain | Marie-Lan Nguyen |
+| 3665f662 | [Frankish Empire 481 to 814-fr.svg](https://commons.wikimedia.org/wiki/File:Frankish_Empire_481_to_814-fr.svg) | CC BY-SA 3.0 | Sémhur |
+| 60426ae7 | [Sacre de Philippe Auguste.jpg](https://commons.wikimedia.org/wiki/File:Sacre_de_Philippe_Auguste.jpg) | Public domain | Anonyme |
+| 3adf3d78 | [The Field of the Cloth of Gold.jpg](https://commons.wikimedia.org/wiki/File:The_Field_of_the_Cloth_of_Gold.jpg) | Public domain | Anonyme |
+| ab6165d2 | [Portrait of Louis XIV of France in Coronation Robes (by Hyacinthe Rigaud) - Louvre Museum.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Louis_XIV_of_France_in_Coronation_Robes_%28by_Hyacinthe_Rigaud%29_-_Louvre_Museum.jpg) | Public domain | Hyacinthe Rigaud |
+| 40714aff | [Rudolf von Habsburg Speyer.jpg](https://commons.wikimedia.org/wiki/File:Rudolf_von_Habsburg_Speyer.jpg) | CC BY-SA 3.0 | Haselburg-müller |
+| 7897ac82 | [Charlemagne-by-Durer.jpg](https://commons.wikimedia.org/wiki/File:Charlemagne-by-Durer.jpg) | Public domain | Albrecht Dürer |
+| 2e110483 | [Friedrich-barbarossa-und-soehne-welfenchronik 1-1000x1540.jpg](https://commons.wikimedia.org/wiki/File:Friedrich-barbarossa-und-soehne-welfenchronik_1-1000x1540.jpg) | Public domain | Anonyme (Chronique des Welf) |
+| d96335e2 | [Alter Markt (Magdeburg-Altstadt).Magdeburger Reiter edit.jpg](https://commons.wikimedia.org/wiki/File:Alter_Markt_%28Magdeburg-Altstadt%29.Magdeburger_Reiter_edit.jpg) | CC BY-SA 3.0 de | Ajepbah ; retouche Crisco 1492 |
+| b7c4c6a6 | [Braunschweig Burglöwe.JPG](https://commons.wikimedia.org/wiki/File:Braunschweig_Burgl%C3%B6we.JPG) | CC0 | Zairon |
+| 301b9c78 | [Aerial view of Hohenzollern Castle (2017).jpg](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hohenzollern_Castle_%282017%29.jpg) | CC BY-SA 4.0 | Olga Ernst |
+| 4f726329 | [COA Wettin.svg](https://commons.wikimedia.org/wiki/File:COA_Wettin.svg) | CC BY-SA 4.0 | Wereszczyński |
+| 5860ffc3 | [Speyer - Altstadt - Altpörtel - Blick auf Domfassade und Kirchtürme mit Abendsonne.jpg](https://commons.wikimedia.org/wiki/File:Speyer_-_Altstadt_-_Altp%C3%B6rtel_-_Blick_auf_Domfassade_und_Kircht%C3%BCrme_mit_Abendsonne.jpg) | CC BY-SA 4.0 | Roman Eisele |
+| 9925f2fb | [Charles IV-John Ocko votive picture-fragment.jpg](https://commons.wikimedia.org/wiki/File:Charles_IV-John_Ocko_votive_picture-fragment.jpg) | Public domain | Entourage de maître Théodoric |
+| f3a71164 | [Coat of arms of the House of Wittelsbach (Bavaria).svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_House_of_Wittelsbach_%28Bavaria%29.svg) | CC BY-SA 4.0 | voir la page Commons |
+| 3a8c7d65 | [Alphonse-Marie-Adolphe de Neuville - Les dernières cartouches (1873).jpg](https://commons.wikimedia.org/wiki/File:Alphonse-Marie-Adolphe_de_Neuville_-_Les_derni%C3%A8res_cartouches_%281873%29.jpg) | Public domain | Alphonse de Neuville |
+| 10f212f1 | [Provinces of Ireland.svg](https://commons.wikimedia.org/wiki/File:Provinces_of_Ireland.svg) | CC BY-SA 3.0 | Caomhan27 |
+| 13ecd80d | [Provinces of Nepal german 2018.svg](https://commons.wikimedia.org/wiki/File:Provinces_of_Nepal_german_2018.svg) | CC BY-SA 4.0 | Finanzer |
+| c92e9c7e | [Karte Österreich Bundesländer.svg](https://commons.wikimedia.org/wiki/File:Karte_%C3%96sterreich_Bundesl%C3%A4nder.svg) | CC BY-SA 2.5 | Lencer |
+| 91d0ee41 | [Saintlouis.jpg](https://commons.wikimedia.org/wiki/File:Saintlouis.jpg) | Public domain | Anonyme |
