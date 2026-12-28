@@ -4,14 +4,29 @@ Demande de Martin (2026-12-28) : *ce que fait un contributeur est la même chose
 chaque action doit être validée par un modérateur ou un administrateur ; en attendant, ça se met « en attente » et ne
 s'applique pas pour tout le monde.* Choix de Martin : **ajouts ET modifications ensemble**.
 
+## Deux précisions de Martin (2026-12-28, 01h42) — elles PRIMENT sur le reste de ce document
+1. **La structure est réservée aux administrateurs, jamais aux contributeurs ni aux modérateurs** : fiches (création/suppression d'une fiche pays ou groupe),
+   catégories, sections, **emplacement des éléments** (déplacer, réordonner, changer de section), légendes/catégories de frises, réglages du site.
+   Les contributeurs ne touchent qu'au **contenu** : un texte (nouveau ou modifié), une frise (événements), un arbre (membres, liens), une photo ou un lien dans un
+   emplacement qui existe déjà. Appliqué en base : un contributeur qui tente de modifier la structure est **refusé** (pas mis en attente) ; une modification d'un
+   élément existant ne peut pas changer son emplacement (`section_id`, position).
+   *Interprétation à confirmer* : créer une **entrée de contenu** (texte, frise, arbre) dans une section existante = contenu (permis, en attente) ; créer la section elle-même = structure (admin).
+2. **Pas de déluge de notifications** : l'unité à valider est une **contribution** (« nouveau texte X », « nouvelle frise Y », « modifications de l'arbre Z »), jamais un clic.
+   Toutes les actions d'un même auteur sur un même objet (texte, frise, arbre) sont **regroupées automatiquement** dans une seule contribution, ouverte tant que l'auteur continue
+   (30 minutes sans action = elle se referme et part en validation). Le modérateur voit **une ligne par contribution** (auteur, objet, nombre de changements) avec Valider / Refuser
+   pour le tout, et peut ouvrir le détail avant/après. Aucune alerte par e-mail ni par message à chaque action : seulement un compteur « À valider (n contributions) ».
+   Le journal garde le détail ligne à ligne ; l'écran principal ne montre que les contributions.
+
 ## Règles (ce que voit chaque rôle)
 | Rôle | Peut faire | Ce que les autres voient |
 |---|---|---|
 | Lecteur | lire, favoris | — |
-| Contributeur | ajouter, modifier, supprimer **comme un modérateur** | **rien tant que ce n'est pas validé** ; lui voit ses propres ajouts « en attente » |
-| Modérateur / Administrateur | tout, **sans validation** ; valident ou refusent les actions des contributeurs | tout |
+| Contributeur | ajouter, modifier, supprimer **du contenu** (pas la structure) | **rien tant que ce n'est pas validé** ; lui voit ses propres ajouts « en attente » |
+| Modérateur | tout le contenu, **sans validation** ; valide ou refuse les contributions | tout |
+| Administrateur | en plus : **la structure**, les comptes, les rôles, les réglages | tout |
 
 ## Mécanisme (tout en base, le navigateur ne fait qu'afficher : la vraie barrière est la RLS)
+- **Regroupement** : chaque action est rattachée à une contribution (table `contributions`: auteur, objet racine = texte / frise / arbre, ouverture, fermeture, statut) ; le journal pointe vers elle.
 - **Ajout** : la ligne est créée avec `validation = 'pending'` et `proposed_by = auteur` (déclencheur obligatoire : le client ne peut pas
   s'auto-valider). Lecture : `validated` pour tous ; `pending` seulement pour son auteur et les modérateurs+. Les lignes enfants d'une ligne
   en attente (entrées dans une section, membres d'un arbre…) sont en attente aussi. Valider = passer à `validated` (par lot : « tout valider pour cet auteur »).
