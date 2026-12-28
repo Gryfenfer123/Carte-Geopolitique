@@ -16,7 +16,11 @@ const PALIERS: [zoomMax: number, popMin: number, parPays: number][] = [
   [7, 300, 5],
 ];
 
+/** Une capitale est déjà dessinée par la couche « Capitales » : on ne la redessine pas comme métropole (aucun doublon sur la carte). */
+export const estMetropoleSeule = (v: Ville): boolean => !v.capitale;
+
 export function villeVisible(v: Ville, zoom: number): boolean {
+  if (!estMetropoleSeule(v)) return false;
   const palier = PALIERS.find(([z]) => zoom <= z);
   if (!palier) return true; // zoom rapproché : toute la liste
   return v.pop >= palier[1] || v.rangPays <= palier[2];
