@@ -1,4 +1,4 @@
-// Liste « Affiché sur la carte » : l'indicateur, les flux de réfugiés et les organisations activés, chacun avec
+// Liste « Affiché sur la carte » : la guerre ou bataille montrée depuis sa fiche, l'indicateur, les flux de réfugiés et les organisations activés, chacun avec
 // son × pour le retirer, et « Tout effacer » dès qu'il y en a plusieurs. Les couches de la « Légende »
 // (capitales, ports, câbles…) sont indépendantes : ce module n'y touche pas, ni au zoom, ni aux données.
 import "./couchesActives.css";
@@ -11,6 +11,7 @@ export function initCouchesActives(deps: {
     onSelectionChange: (cb: () => void) => void;
   };
   flux: { resume: () => { titre: string; detail: string } | null; arreter: () => void; onChange: (cb: () => void) => void };
+  conflit: { resume: () => { titre: string } | null; arreter: () => void; retourFiche: () => void; onChange: (cb: () => void) => void };
   groupes: { highlightedCount: () => number; clearHighlights: () => void };
 }) {
   const boite = document.createElement("section");
@@ -52,6 +53,17 @@ export function initCouchesActives(deps: {
     const indicateur = deps.indicateurs.getSelectedLabel();
     const flux = deps.flux.resume();
     const lignes: HTMLElement[] = [];
+    const conflit = deps.conflit.resume();
+    if (conflit) {
+      const l = ligne(conflit.titre, null, deps.conflit.arreter);
+      const retour = document.createElement("button");
+      retour.type = "button";
+      retour.className = "couche-retour";
+      retour.textContent = "← Revenir à la fiche";
+      retour.addEventListener("click", deps.conflit.retourFiche);
+      l.appendChild(retour);
+      lignes.push(l);
+    }
     if (indicateur) lignes.push(ligne(indicateur, null, retirerIndicateur));
     if (flux) lignes.push(ligne(flux.titre, flux.detail, deps.flux.arreter));
     donnees.replaceChildren(...lignes);
@@ -61,12 +73,14 @@ export function initCouchesActives(deps: {
   }
 
   tout.addEventListener("click", () => {
+    deps.conflit.arreter();
     deps.flux.arreter();
     if (deps.indicateurs.getSelected().ind) retirerIndicateur();
     deps.groupes.clearHighlights();
   });
   deps.indicateurs.onSelectionChange(actualiser);
   deps.flux.onChange(actualiser);
+  deps.conflit.onChange(actualiser);
   actualiser();
   return { actualiser };
 }

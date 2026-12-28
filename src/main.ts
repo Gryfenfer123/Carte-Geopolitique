@@ -1,5 +1,5 @@
 import "./style.css";
-import { brancherConflits } from "./conflits";
+import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherAntarctique } from "./antarctiqueCarte";
 import { nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
@@ -742,7 +742,7 @@ const flux = initFlux({
 });
 indicatorsSystem.onSelectionChange(() => flux.surChoix(indicatorsSystem.getSelected().cat, indicatorsSystem.getSelected().ind));
 // Liste « Affiché sur la carte », avec un × par élément (src/couchesActives.ts).
-couches = initCouchesActives({ indicateurs: indicatorsSystem, flux, groupes: groupsSystem });
+couches = initCouchesActives({ indicateurs: indicatorsSystem, flux, groupes: groupsSystem, conflit: conflitAffiche });
 indicatorsRedraw = () => {
   indicatorsSystem.redrawOnMapChange();
   flux.redessiner();
@@ -1843,9 +1843,8 @@ brancherAntarctique(map, {
     apercuLieu("antarctique", "antarctique");
   },
 });
-brancherConflits(map, document.getElementById("toggle-conflits") as HTMLInputElement, {
-  survol: showEntityTip,
-  finSurvol: hideEntityTip,
+brancherConflits(map, {
+  degager: () => closeOtherSidePanels(""),
   ouvrirFiche: (conflit) =>
     void ficheDossier.openLinkTarget({ kind: "entry", ownerType: "country", ownerId: conflit.pays, categoryId: conflit.categorie, entryId: conflit.id, read: true } as Parameters<typeof ficheDossier.openLinkTarget>[0]),
 });

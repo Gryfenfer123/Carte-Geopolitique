@@ -30,11 +30,12 @@
 .leaflet-container path.metropole:hover { fill: #fff; stroke-width: 2; }
 .dot.metropole-dot { background: #ffd23f; border-color: #241a08; }
 
-/* Guerres et batailles : petit éclat, lisible sans dominer la carte. */
-.symbole-conflit svg { display: block; fill: #ff6b3d; stroke: #3a1206; stroke-width: 1.2; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); cursor: pointer; }
+/* Guerres et batailles : affichées à la demande depuis leur fiche (conflits.ts). */
+.symbole-conflit svg { display: block; fill: #ff6b3d; stroke: #3a1206; stroke-width: 1.2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); cursor: pointer; }
 .symbole-conflit:hover svg { fill: #ffb347; }
-.symbole-conflit b { position: absolute; top: -7px; right: -9px; min-width: 15px; padding: 0 3px; border-radius: 8px; background: #3a1206; color: #fff; font: 700 10px/15px sans-serif; text-align: center; }
+.leaflet-tooltip.etiquette-conflit { background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-s); font: 600 12.5px var(--font-ui); }
+.leaflet-tooltip.etiquette-conflit::before { display: none; }
 .leaflet-container path.zone-conflit { fill: #ff6b3d; fill-opacity: .22; stroke: #ff6b3d; stroke-width: 1.4; stroke-dasharray: 4 3; }
-.dot.conflit-dot { background: #ff6b3d; border-color: #3a1206; }
-.bouton-carte-conflit { display: inline-block; margin: 8px 8px 0 0; padding: 5px 12px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .85em; cursor: pointer; }
-.bouton-carte-conflit:hover { background: rgba(255,107,61,.18); }
+/* Le bouton de la fiche : sur sa propre ligne, à droite, pour ne pas comprimer le titre. */
+.bouton-carte-conflit { display: flex; align-items: center; gap: 9px; width: fit-content; margin: -4px 0 16px auto; padding: 11px 20px; font-size: 14.5px; }
+.bouton-carte-conflit svg { flex: none; }

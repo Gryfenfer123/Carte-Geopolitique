@@ -9,6 +9,8 @@
 .couches-tout { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .couche { display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-items: center; padding: 4px 0; border-top: 1px solid var(--d-line); font-weight: 600; }
 .couche small { grid-column: 1 / -1; font-weight: 400; opacity: .8; }
+.couche-retour { grid-column: 1 / -1; justify-self: start; margin-top: 4px; padding: 5px 10px; border: 1px solid var(--d-line); border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.couche-retour:hover { background: var(--d-well); }
 .couche-x { flex: none; margin-left: auto; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: inherit; font: 18px/1 var(--font-ui); cursor: pointer; }
 .couche-x:hover, .couche-x:focus-visible { background: var(--d-well); }
 /* La légende des organisations, rangée dans la boîte : plus de cadre ni de position propres. */
