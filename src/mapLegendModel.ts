@@ -69,7 +69,7 @@ export function classLabels(breaks: number[], format: (v: number) => string): st
   if (!breaks.length) return ["Toutes les valeurs"];
   return [
     "moins de " + format(breaks[0]),
-    ...breaks.slice(1).map((b, i) => `de ${format(breaks[i])} à moins de ${format(b)}`),
+    ...breaks.slice(1).map((b, i) => `${format(breaks[i])} – ${format(b)}`),
     format(breaks[breaks.length - 1]) + " et plus",
   ];
 }

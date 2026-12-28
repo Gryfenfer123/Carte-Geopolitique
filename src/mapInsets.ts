@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 
 import type { Rect } from "./mapCards";
-import { FONT } from "./mapStyle";
+import { FONT, type Look } from "./mapLooks";
 
 export const INSET = { w: 330, h: 290 };
 
@@ -30,11 +30,11 @@ export function placeInset(at: [number, number], taken: Rect[], busy: (r: Rect) 
 }
 
 /** Trait court du pays au bord le plus proche de l'encadré, puis l'encadré lui-même. */
-export function drawInset(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement, r: Rect, at: [number, number], name: string, value: string) {
+export function drawInset(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement, r: Rect, at: [number, number], name: string, value: string, look: Look) {
   const end: [number, number] = [Math.max(r.x, Math.min(at[0], r.x + r.w)), Math.max(r.y, Math.min(at[1], r.y + r.h))];
   const angle = Math.atan2(end[1] - at[1], end[0] - at[0]);
   ctx.save();
-  ctx.strokeStyle = "#1a1714";
+  ctx.strokeStyle = look.ink;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.arc(at[0], at[1], 12, 0, 2 * Math.PI);
@@ -42,9 +42,9 @@ export function drawInset(ctx: CanvasRenderingContext2D, image: HTMLCanvasElemen
   ctx.lineTo(end[0], end[1]);
   ctx.stroke();
   ctx.drawImage(image, r.x, r.y);
-  ctx.fillStyle = "rgba(255,255,255,0.94)";
+  ctx.fillStyle = look.panel;
   ctx.fillRect(r.x, r.y + r.h - 82, r.w, 82);
-  ctx.fillStyle = "#1a1714";
+  ctx.fillStyle = look.ink;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = `700 28px ${FONT}`;

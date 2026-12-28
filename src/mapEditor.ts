@@ -5,11 +5,22 @@
 
 import { frenchCountryName } from "./countryNames";
 import { REGIONS } from "./mapRegions";
+import { LOOKS } from "./mapLooks";
 import { defaultPalette, PALETTES } from "./mapStyle";
-import { createScene, HEIGHT, WIDTH, type Data, type Settings } from "./mapScene";
+import { createScene, HEIGHT, WIDTH, type Data, type Settings, type Shift } from "./mapScene";
 import type { Method } from "./mapLegendModel";
 
 const MAX_INSETS = 6;
+const PREFS = "export-carte";
+
+type Prefs = { look?: string; names?: boolean; values?: boolean };
+function readPrefs(): Prefs {
+  try {
+    return JSON.parse(localStorage.getItem(PREFS) || "{}") as Prefs;
+  } catch {
+    return {};
+  }
+}
 
 type Attrs = Partial<Record<"class" | "type" | "text" | "placeholder", string>>;
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...children: Node[]): HTMLElementTagNameMap[K] {
@@ -21,8 +32,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ..
 
 export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   const defaultTitle = data.indicator?.label ?? (data.groups.map((g) => g.title).join(" · ") || "Carte du monde");
+  const prefs = readPrefs();
   const settings: Settings = {
     region: REGIONS[0],
+    look: LOOKS.find((l) => l.id === prefs.look) ?? LOOKS[0],
+    names: prefs.names ?? true,
+    values: prefs.values ?? false,
     title: defaultTitle,
     subtitle: null,
     insets: [],
@@ -41,12 +56,34 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   const notice = el("p", { class: "me-notice" });
   const overlay = el("div", { class: "me-overlay" }, el("div", { class: "me-stage" }, canvas), side);
 
+  // Au plus un redessin par image d'écran : molette et souris envoient bien plus d'événements que cela.
+  let frame = 0;
+  let pending: Shift | undefined;
+  let stale = false; // le fond doit être recalculé
+  const paintNow = () => {
+    frame = 0;
+    if (stale) {
+      stale = false;
+      scene.update(settings);
+      const out = scene.outOfFrame();
+      notice.textContent = out.length ? "Hors de la zone ou du cadre, pas de loupe : " + out.join(", ") : "";
+      subtitle.placeholder = scene.subtitle();
+    }
+    scene.draw(ctx, pending);
+  };
+  const schedule = (shift?: Shift) => {
+    pending = shift;
+    frame ||= requestAnimationFrame(paintNow);
+  };
   const render = () => {
-    scene.update(settings);
-    scene.draw(ctx);
-    const out = scene.outOfFrame();
-    notice.textContent = out.length ? "Hors de la zone ou du cadre, pas de loupe : " + out.join(", ") : "";
-    subtitle.placeholder = scene.subtitle();
+    stale = true;
+    schedule();
+  };
+  // Pendant la frappe, on attend une courte pause avant de recalculer.
+  let timer = 0;
+  const renderSoon = (delay = 180) => {
+    clearTimeout(timer);
+    timer = window.setTimeout(render, delay);
   };
 
   // --- Panneau de réglages ---------------------------------------------------
@@ -97,18 +134,27 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   const subtitle = el("input", { type: "text" });
   title.addEventListener("input", () => {
     settings.title = title.value;
-    render();
+    renderSoon();
   });
   subtitle.addEventListener("input", () => {
     settings.subtitle = subtitle.value || null;
-    render();
+    renderSoon();
   });
 
-  const zoom = (factor: number) => {
+  // Zoom autour d'un point de l'image : l'ancien fond est agrandi tout de suite, redessiné net à la pause.
+  let preview: Shift = { k: 1, x: 0, y: 0 };
+  const zoom = (factor: number, px = WIDTH / 2, py = HEIGHT / 2) => {
     const k = Math.max(0.6, Math.min(8, settings.view.k * factor));
     const f = k / settings.view.k;
-    settings.view = { k, dx: settings.view.dx * f, dy: settings.view.dy * f };
-    render();
+    if (f === 1) return;
+    settings.view = { k, dx: (px - WIDTH / 2) * (1 - f) + f * settings.view.dx, dy: (py - HEIGHT / 2) * (1 - f) + f * settings.view.dy };
+    preview = { k: preview.k * f, x: px + f * (preview.x - px), y: py + f * (preview.y - py) };
+    schedule(preview);
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      preview = { k: 1, x: 0, y: 0 };
+      render();
+    }, 200);
   };
 
   const names = data.lands.map((f) => ({ iso: f.properties.iso_a3, name: frenchCountryName(f.properties.name) }));
@@ -140,6 +186,8 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   });
 
   const close = () => {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
     overlay.remove();
     document.removeEventListener("keydown", onKey);
   };
@@ -147,6 +195,13 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   document.addEventListener("keydown", onKey);
 
   const download = () => {
+    // L'image doit correspondre aux derniers réglages, même si l'aperçu n'a pas encore suivi.
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    preview = { k: 1, x: 0, y: 0 };
+    pending = undefined;
+    stale = true;
+    paintNow();
     canvas.toBlob((blob) => {
       if (!blob) return showBanner("Export impossible : image vide");
       const url = URL.createObjectURL(blob);
@@ -162,9 +217,45 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
 
   const ind = data.indicator;
   const classing = ind && !scene.symbols() && ind.entries.size && ind.unit !== "oui/non";
+  const save = () => {
+    try {
+      localStorage.setItem(PREFS, JSON.stringify({ look: settings.look.id, names: settings.names, values: settings.values }));
+    } catch {
+      /* le choix du fond n'est alors pas retenu */
+    }
+  };
+  const looks = el("div", { class: "me-looks" });
+  const renderLooks = () =>
+    looks.replaceChildren(
+      ...LOOKS.map((l) => {
+        const swatch = el("span", { class: "me-swatch" });
+        swatch.style.background = `linear-gradient(135deg, ${l.sea} 50%, ${l.land} 50%)`;
+        const b = button(l.label, () => {
+          settings.look = l;
+          save();
+          renderLooks();
+          render();
+        }, l === settings.look ? "me-on" : "");
+        b.prepend(swatch);
+        return b;
+      })
+    );
+  const check = (label: string, key: "names" | "values") => {
+    const box = el("input", { type: "checkbox" });
+    box.checked = settings[key];
+    box.addEventListener("change", () => {
+      settings[key] = box.checked;
+      save();
+      render();
+    });
+    return el("label", { class: "me-check" }, box, document.createTextNode(label));
+  };
+  renderLooks();
+
   side.append(
     el("div", { class: "me-head" }, el("h2", { text: "Exporter en image" }), button("Fermer", close)),
     section("Zone", zones, regions),
+    section("Fond de carte", looks, check("Noms des pays et des mers", "names"), ...(ind && ind.unit !== "oui/non" ? [check("Valeur sous chaque pays", "values")] : [])),
     section("Titre", title, subtitle),
     ...(classing
       ? [
@@ -179,14 +270,14 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
     section("Loupes", country, list, chips, notice),
     section(
       "Cadrage",
-      el("div", { class: "me-row" }, button("Zoom +", () => zoom(1.2)), button("Zoom −", () => zoom(1 / 1.2)), button("Tout remettre en place", () => {
+      el("div", { class: "me-row" }, button("Zoom +", () => zoom(1.25)), button("Zoom −", () => zoom(1 / 1.25)), button("Tout remettre en place", () => {
         settings.view = { k: 1, dx: 0, dy: 0 };
         settings.moved.clear();
         render();
       })),
-      el("p", { text: "Glisse la carte pour recadrer. Glisse le titre, la légende ou une loupe pour les déplacer." })
+      el("p", { text: "Glisse la carte pour recadrer, molette pour zoomer. Glisse le titre, la légende ou une loupe pour les déplacer." })
     ),
-    button("Télécharger l'image", download, "me-primary")
+    el("div", { class: "me-foot" }, button("Télécharger l'image", download, "me-primary"))
   );
 
   // --- Glisser sur l'aperçu --------------------------------------------------
@@ -214,8 +305,8 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
       r.x = Math.max(0, Math.min(p.x - drag.dx, WIDTH - r.w));
       r.y = Math.max(0, Math.min(p.y - drag.dy, HEIGHT - r.h));
       settings.moved.set(drag.key, { x: r.x, y: r.y });
-      scene.draw(ctx);
-    } else scene.draw(ctx, { x: p.x - drag.x, y: p.y - drag.y });
+      schedule();
+    } else schedule({ k: 1, x: p.x - drag.x, y: p.y - drag.y });
   });
   canvas.addEventListener("pointerup", (e) => {
     const p = point(e);
@@ -223,13 +314,16 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
       settings.view.dx += p.x - drag.x;
       settings.view.dy += p.y - drag.y;
       render();
-    }
+    } else if (drag?.key) render(); // les noms se réorganisent autour du cartouche déplacé
     drag = null;
   });
   canvas.addEventListener("pointercancel", () => (drag = null));
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1);
+    // Proportionnel au geste (pavé tactile comme molette), borné pour les molettes à grands crans.
+    const delta = Math.max(-100, Math.min(100, e.deltaY * (e.deltaMode === 1 ? 30 : 1)));
+    const p = point(e);
+    zoom(Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.002)), p.x, p.y);
   }, { passive: false });
 
   renderZones();

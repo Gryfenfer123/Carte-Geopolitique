@@ -5,6 +5,7 @@
 
 import * as d3 from "d3";
 import { owidCategories, owidData } from "./design/owid";
+import type { Atlas } from "./mapBackdrop";
 
 export type CountryRef = { isoA3: string; slug: string; iso2: string | null };
 export type MapExportDeps = {
@@ -55,6 +56,33 @@ export function loadTerritories(): Promise<Territory[]> {
       throw err;
     });
   return territories;
+}
+
+let atlas: Promise<Atlas> | null = null;
+
+const json = <T>(path: string): Promise<T> =>
+  fetch(import.meta.env.BASE_URL + path).then((r) => {
+    if (!r.ok) throw new Error(path + " illisible (HTTP " + r.status + ")");
+    return r.json() as Promise<T>;
+  });
+
+/** Noms des pays et des mers, et contours des lacs, posés sur le fond de la carte exportée. */
+export function loadAtlas(): Promise<Atlas> {
+  atlas ??= Promise.all([json<Omit<Atlas, "lakes">>("data/export/noms.json"), json<GeoJSON.Geometry[]>("data/raw/LAKES.json")])
+    .then(([noms, lakes]) => ({
+      ...noms,
+      // d3 lit les contours sur une sphère : un anneau tourné à l'envers couvrirait le reste du globe.
+      lakes: lakes.map((l) => {
+        const g = { type: l.type, coordinates: (l as GeoJSON.Polygon).coordinates } as GeoJSON.Polygon;
+        if (d3.geoArea(g) > 2 * Math.PI) g.coordinates = (g.type as string) === "MultiPolygon" ? (g.coordinates as unknown as GeoJSON.Position[][][]).map((p) => p.map((r) => [...r].reverse())) as never : g.coordinates.map((r) => [...r].reverse());
+        return g;
+      }),
+    }))
+    .catch((err) => {
+      atlas = null;
+      throw err;
+    });
+  return atlas;
 }
 
 export function groupItems(): GroupItem[] {

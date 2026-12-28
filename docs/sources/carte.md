@@ -140,3 +140,14 @@ Les stations viennent de la liste COMNAP (usage éducatif et non commercial, ré
 | 2026-12-28 | Fiche de l'Antarctique | NASA, perte de glace de l'Antarctique 2002-2025 | https://svs.gsfc.nasa.gov/31158/ |
 | 2026-12-28 | Fiche de l'Antarctique | NASA, indicateur des calottes glaciaires | https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets |
 | 2026-12-28 | Contour cliquable de l'Antarctique (public/data/raw/ANTARCTIQUE.json, extrait de public/data/countries.geojson) | Natural Earth, pays (domaine public) | https://www.naturalearthdata.com/downloads/50m-cultural-vectors/ |
+
+## Fonds et noms de la carte exportée (2026-12-28)
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Noms français des pays et point où les écrire ; noms français des mers et océans (`public/data/export/noms.json`, construit par `scripts/carte/gen_export_fond.py`) | Natural Earth 5.1.2, « admin 0 countries » (NAME_FR, LABEL_X/Y, LABELRANK) et « geography marine polys » 1:50m | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson | Domaine public | jeu cartographique de référence ; la position d'un nom de mer est calculée par le script |
+| Contours des lacs dessinés à l'export | fichier déjà utilisé par la carte à l'écran (`public/data/raw/LAKES.json`) | voir plus haut | — | repris tel quel |
+
+Les couleurs des fonds (Atlas, Presse, Bleu doux, Nuit, Ancien, Noir et blanc) sont des choix graphiques,
+pas des données. « Noir et blanc » utilise la palette `Greys` de ColorBrewer.
+

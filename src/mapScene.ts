@@ -5,12 +5,14 @@
 
 import * as d3 from "d3";
 import { flagSvgSpan, frenchCountryName } from "./countryNames";
+import { paintLabels, paintLakes, paintSea, type Atlas } from "./mapBackdrop";
 import { mainPolygon } from "./groupMarkers";
 import { boxOutline, inRegion, type Region } from "./mapRegions";
 import { drawLegend, drawTitle, hatch, legendLayout, titleLayout, type Rect } from "./mapCards";
 import { drawInset, INSET, placeInset } from "./mapInsets";
 import { yearRange } from "./mapLegendModel";
-import { buildTheme, FONT, isSymbolMap, LAND, OUTSIDE, SEA, valueText, type Classing, type Theme } from "./mapStyle";
+import { FONT, type Look } from "./mapLooks";
+import { buildTheme, isSymbolMap, valueText, type Classing, type Theme } from "./mapStyle";
 import type { Block, CountryRef, GroupItem, Indicator, Territory } from "./mapData";
 
 export const WIDTH = 3200;
@@ -18,6 +20,7 @@ export const HEIGHT = 1800;
 
 export type Data = {
   lands: Territory[];
+  atlas: Atlas;
   indicator: Indicator | null;
   groups: Block[];
   items: GroupItem[];
@@ -25,8 +28,12 @@ export type Data = {
   flags: Map<string, HTMLImageElement>;
 };
 export type Point = { x: number; y: number };
+export type Shift = { k: number; x: number; y: number };
 export type Settings = Classing & {
   region: Region;
+  look: Look;
+  names: boolean; // noms des pays et des mers
+  values: boolean; // valeur écrite sous chaque nom
   title: string;
   subtitle: string | null; // null : sous-titre automatique
   insets: string[];
@@ -63,7 +70,12 @@ function frame(region: Region, view: Settings["view"], leftRoom: number): d3.Geo
   const box = region.box ?? { west: -179.99, east: 179.99, south: -58, north: 84 };
   const projection = d3.geoEqualEarth().rotate([region.box ? -(box.west + box.east) / 2 : 0, 0]);
   const outline: GeoJSON.MultiPoint = { type: "MultiPoint", coordinates: boxOutline(box, 72) };
-  projection.fitExtent(region.box ? [[leftRoom, 40], [WIDTH - 40, HEIGHT - 40]] : [[20, 200], [WIDTH - 20, HEIGHT - 20]], outline);
+  if (!region.box) projection.fitExtent([[20, 200], [WIDTH - 20, HEIGHT - 20]], outline);
+  else {
+    // La zone est centrée sur l'image ; on ne la pousse à droite que si la légende la recouvrirait.
+    projection.fitExtent([[40, 40], [WIDTH - 40, HEIGHT - 40]], outline);
+    if (d3.geoPath(projection).bounds(outline)[0][0] < leftRoom) projection.fitExtent([[leftRoom, 40], [WIDTH - 40, HEIGHT - 40]], outline);
+  }
   const [tx, ty] = projection.translate();
   return projection
     .scale(projection.scale() * view.k)
@@ -73,7 +85,7 @@ function frame(region: Region, view: Settings["view"], leftRoom: number): d3.Geo
 const canvasOf = (w: number, h: number) => Object.assign(document.createElement("canvas"), { width: w, height: h });
 
 /** Dessine les pays, les organisations et les cercles (carte principale comme loupes). */
-function paint(ctx: CanvasRenderingContext2D, projection: d3.GeoProjection, data: Data, region: Region, theme: Theme | null, symbols: boolean) {
+function paint(ctx: CanvasRenderingContext2D, projection: d3.GeoProjection, data: Data, region: Region, theme: Theme | null, look: Look) {
   const path = d3.geoPath(projection, ctx);
   const trace = (f: GeoJSON.Feature | GeoJSON.Geometry) => {
     ctx.beginPath();
@@ -85,16 +97,17 @@ function paint(ctx: CanvasRenderingContext2D, projection: d3.GeoProjection, data
     const known = data.indicator?.entries.has(iso);
     const missing = studied && !!data.indicator && !known;
     trace(f);
-    ctx.fillStyle = !studied ? OUTSIDE : missing ? "#ffffff" : (theme?.fills?.get(iso) ?? LAND);
+    ctx.fillStyle = !studied ? look.outside : missing ? look.panel : (theme?.fills?.get(iso) ?? look.land);
     ctx.fill();
     if (missing) {
-      ctx.fillStyle = hatch(ctx);
+      ctx.fillStyle = hatch(ctx, look.hatch);
       ctx.fill();
     }
-    ctx.strokeStyle = studied ? "#55514a" : "#c2beb6";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = studied ? look.border : look.borderOutside;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
   }
+  paintLakes(ctx, projection, data.atlas, look);
   // Organisations : la première remplit le pays, les suivantes le rayent. Chaque territoire est traité à
   // part, pour que le Groenland suive la zone étudiée et pas le continent du Danemark.
   const style = document.body.dataset.groupStyle || "aplat";
@@ -128,7 +141,10 @@ function paint(ctx: CanvasRenderingContext2D, projection: d3.GeoProjection, data
     ctx.stroke();
     ctx.restore();
   }
-  if (!symbols || !theme || !data.indicator) return;
+}
+
+function paintCircles(ctx: CanvasRenderingContext2D, projection: d3.GeoProjection, data: Data, region: Region, theme: Theme | null) {
+  if (!theme || !data.indicator) return;
   const byIso = new Map(data.lands.map((f) => [f.properties.iso_a3, f]));
   for (const c of theme.circles) {
     const f = byIso.get(c.iso);
@@ -180,19 +196,21 @@ export function createScene(data: Data) {
   let legendSize = { w: 0, h: 0, u: 30 };
   let title = { text: "", sub: "", size: 72 };
   let outOfFrame: string[] = [];
+  let look: Look;
 
   /** Redessine le fond et recalcule les tailles ; les positions choisies à la main sont conservées. */
   function update(s: Settings) {
     const years = yearRange(
       data.lands.filter((f) => inRegion(s.region, f.properties)).flatMap((f) => data.indicator?.entries.get(f.properties.iso_a3)?.y ?? [])
     );
-    const theme = data.indicator ? buildTheme(data.indicator, s, years) : null;
+    look = s.look;
+    const theme = data.indicator ? buildTheme(data.indicator, s, years, look) : null;
     blocks = [...(theme ? [theme.block] : []), ...data.groups];
     if (data.groups.length > 1 && document.body.dataset.groupStyle !== "drapeaux" && data.items.some((i) => i.slot > 0)) {
       blocks.push({ title: "Plusieurs organisations", lines: ["Un pays rayé appartient aussi à l'organisation de la couleur des rayures."], rows: [] });
     }
-    if (s.region.box) blocks.push({ title: "", lines: [], rows: [{ label: "Hors de la zone étudiée", color: OUTSIDE, rank: 0 }] });
-    legendSize = legendLayout(blocks, HEIGHT - 260);
+    if (s.region.box) blocks.push({ title: "", lines: [], rows: [{ label: "Hors de la zone étudiée", color: look.outside, rank: 0 }] });
+    legendSize = legendLayout(blocks, HEIGHT - 260, look);
 
     const extra = data.indicator && data.groups.length ? data.groups.map((g) => g.title).join(", ") : "";
     const sub = s.subtitle ?? [s.region.label, years, extra].filter(Boolean).join(" · ");
@@ -200,15 +218,9 @@ export function createScene(data: Data) {
     title = { text: s.title, sub, size: t.size };
 
     const projection = frame(s.region, s.view, blocks.length ? legendSize.w + 60 : 40);
-    const ctx = base.getContext("2d", { willReadFrequently: true })!;
-    ctx.fillStyle = SEA;
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    paint(ctx, projection, data, s.region, theme, true);
-    ctx.font = `22px ${FONT}`;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "bottom";
-    ctx.fillStyle = "#6b6f76";
-    ctx.fillText("Frontières : Natural Earth · Projection Equal Earth (surfaces justes)", WIDTH - 16, HEIGHT - 10);
+    const ctx = base.getContext("2d")!;
+    paintSea(ctx, projection, data.lands, look, WIDTH, HEIGHT, !s.region.box);
+    paint(ctx, projection, data, s.region, theme, look);
 
     boxes.clear();
     const put = (key: string, x: number, y: number, w: number, h: number) => {
@@ -221,13 +233,18 @@ export function createScene(data: Data) {
 
     insets = [];
     outOfFrame = [];
-    const pixels = ctx.getImageData(0, 0, WIDTH, HEIGHT).data;
-    const empty = [SEA, OUTSIDE].map((c) => d3.rgb(c));
+    // Pour placer les loupes : on repère les zones vides sur une petite copie du fond (bien plus rapide).
+    const SCALE = 8;
+    const small = canvasOf(WIDTH / SCALE, HEIGHT / SCALE);
+    const sctx = small.getContext("2d", { willReadFrequently: true })!;
+    if (s.insets.length) sctx.drawImage(base, 0, 0, small.width, small.height);
+    const pixels = s.insets.length ? sctx.getImageData(0, 0, small.width, small.height).data : new Uint8ClampedArray();
+    const empty = [look.sea, look.outside, look.page].map((c) => d3.rgb(c));
     const busy = (r: Rect) => {
       let n = 0;
       for (let i = 0; i < 6; i++) {
         for (let j = 0; j < 5; j++) {
-          const o = (Math.round(r.y + (r.h * j) / 4) * WIDTH + Math.round(r.x + (r.w * i) / 5)) * 4;
+          const o = (Math.floor((r.y + (r.h * j) / 4) / SCALE) * small.width + Math.floor((r.x + (r.w * i) / 5) / SCALE)) * 4;
           if (!empty.some((c) => Math.abs(pixels[o] - c.r) + Math.abs(pixels[o + 1] - c.g) + Math.abs(pixels[o + 2] - c.b) < 8)) n++;
         }
       }
@@ -247,7 +264,7 @@ export function createScene(data: Data) {
       }
       const image = canvasOf(INSET.w, INSET.h);
       const ictx = image.getContext("2d")!;
-      ictx.fillStyle = SEA;
+      ictx.fillStyle = look.sea;
       ictx.fillRect(0, 0, INSET.w, INSET.h);
       const zoom = d3.geoEqualEarth().rotate([-lon, 0]).fitExtent([[75, 35], [INSET.w - 75, INSET.h - 100]], polygon);
       // Plafond d'agrandissement : un micro-État garde un peu de son voisinage.
@@ -257,11 +274,11 @@ export function createScene(data: Data) {
         const [tx, ty] = zoom.translate();
         zoom.translate([tx + INSET.w / 2 - c[0], ty + (INSET.h - 82) / 2 - c[1]]);
       }
-      paint(ictx, zoom.clipExtent([[0, 0], [INSET.w, INSET.h]]), data, s.region, theme, false);
+      paint(ictx, zoom.clipExtent([[0, 0], [INSET.w, INSET.h]]), data, s.region, theme, look);
       // Contour appuyé : le pays agrandi se distingue même s'il a la couleur de ses voisins.
       ictx.beginPath();
       d3.geoPath(zoom, ictx)(polygon);
-      ictx.strokeStyle = "#1a1714";
+      ictx.strokeStyle = look.ink;
       ictx.lineWidth = 3.5;
       ictx.stroke();
       const value = data.indicator ? valueText(data.indicator, iso) : "";
@@ -270,19 +287,35 @@ export function createScene(data: Data) {
       anchors.push(at);
       insets.push({ iso, image, at, name, value });
     }
+    if (s.names) {
+      paintLabels(ctx, projection, data.lands, data.atlas, look, {
+        studied: (f) => inRegion(s.region, f.properties),
+        value: s.values && data.indicator ? (iso) => (data.indicator!.entries.has(iso) ? valueText(data.indicator!, iso) : "") : null,
+        taken: [...boxes.values()],
+        width: WIDTH,
+        height: HEIGHT,
+      });
+    }
+    paintCircles(ctx, projection, data, s.region, theme);
+    ctx.font = `24px ${FONT}`;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillStyle = look.ink2;
+    ctx.fillText("Fond : Natural Earth · Projection Equal Earth (surfaces justes)", WIDTH - 16, HEIGHT - 10);
   }
 
-  /** Compose l'image. `shift` décale le seul fond pendant un recadrage à la souris. */
-  function draw(ctx: CanvasRenderingContext2D, shift: Point = { x: 0, y: 0 }) {
-    ctx.fillStyle = SEA;
+  /** Compose l'image. `v` déplace et agrandit le seul fond pendant un recadrage (le net revient ensuite). */
+  function draw(ctx: CanvasRenderingContext2D, v: Shift = { k: 1, x: 0, y: 0 }) {
+    const at = (p: [number, number]): [number, number] => [p[0] * v.k + v.x, p[1] * v.k + v.y];
+    ctx.fillStyle = look.page;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.drawImage(base, shift.x, shift.y);
+    ctx.drawImage(base, v.x, v.y, WIDTH * v.k, HEIGHT * v.k);
     for (const i of insets) {
-      drawInset(ctx, i.image, boxes.get("inset:" + i.iso)!, [i.at[0] + shift.x, i.at[1] + shift.y], i.name, i.value);
+      drawInset(ctx, i.image, boxes.get("inset:" + i.iso)!, at(i.at), i.name, i.value, look);
     }
     const legend = boxes.get("legend");
-    if (legend) drawLegend(ctx, blocks, legend, legendSize.u);
-    drawTitle(ctx, title.text, title.sub, boxes.get("title")!, title.size);
+    if (legend) drawLegend(ctx, blocks, legend, legendSize.u, look);
+    drawTitle(ctx, title.text, title.sub, boxes.get("title")!, title.size, look);
   }
 
   return {

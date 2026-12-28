@@ -7,11 +7,8 @@ import * as d3 from "d3";
 import { formatOwidNumber } from "./indicators";
 import { classBreaks, classIndex, classLabels, divergingBreaks, TOTALS, type Method } from "./mapLegendModel";
 import type { Block, Indicator, LegendRow } from "./mapData";
+import type { Look } from "./mapLooks";
 
-export const SEA = "#eef4f8";
-export const OUTSIDE = "#e7e5e1"; // hors de la zone étudiée
-export const LAND = "#c9c4b9"; // non membre, ou fond sous les cercles
-export const FONT = "'IBM Plex Sans', system-ui, sans-serif";
 const CIRCLE = "#c0392b";
 const CIRCLE_NEG = "#2166ac";
 const MAX_RADIUS = 95;
@@ -36,7 +33,10 @@ export type Classing = { count: number; method: Method; palette: string };
 export type Circle = { iso: string; r: number; color: string };
 export type Theme = { fills: Map<string, string> | null; circles: Circle[]; block: Block };
 
-const shortUnit = (unit: string) => (unit.startsWith("%") ? "%" : unit.split("(")[0].trim());
+const shortUnit = (unit: string) => {
+  const u = unit.startsWith("%") ? "%" : unit.split("(")[0].trim();
+  return u === "années" ? "ans" : u; // « 41,8 ans »
+};
 
 export function valueText(ind: Indicator, iso: string): string {
   const e = ind.entries.get(iso);
@@ -48,14 +48,15 @@ export function valueText(ind: Indicator, iso: string): string {
 export const isSymbolMap = (ind: Indicator) => TOTALS.has(ind.id);
 
 /** Paliers et cercles sont calculés sur le MONDE entier : ils gardent le même sens d'une région à l'autre. */
-export function buildTheme(ind: Indicator, c: Classing, years: string): Theme {
+export function buildTheme(ind: Indicator, c: Classing, years: string, look: Look): Theme {
   const values = Array.from(ind.entries.values(), (e) => e.v);
   const lines = ["Source : " + ind.source, (years.includes(" ") ? "Années : " : "Année : ") + years];
-  const noData: LegendRow = { label: "Pas de donnée", color: "#ffffff", rank: 0, hatch: true };
+  const noData: LegendRow = { label: "Pas de donnée", color: look.panel, rank: 0, hatch: true };
+  const member = look.grays ? "#525252" : "#2c7fb8";
   const format = (v: number) => formatOwidNumber(v, Number.isInteger(v) ? 0 : ind.decimals);
   if (ind.unit === "oui/non") {
-    const fills = new Map(Array.from(ind.entries, ([iso, e]) => [iso, e.v ? "#2c7fb8" : LAND]));
-    const rows = [{ label: "Membre", color: "#2c7fb8", rank: 0 }, { label: "Non membre", color: LAND, rank: 0 }];
+    const fills = new Map(Array.from(ind.entries, ([iso, e]) => [iso, e.v ? member : look.land]));
+    const rows = [{ label: "Membre", color: member, rank: 0 }, { label: "Non membre", color: look.land, rank: 0 }];
     return { fills, circles: [], block: { title: "Légende", lines, rows } };
   }
   const signed = Math.min(...values) < 0 && Math.max(...values) > 0;
@@ -76,7 +77,8 @@ export function buildTheme(ind: Indicator, c: Classing, years: string): Theme {
   }
   const breaks = signed ? divergingBreaks(values, c.count, c.method) : classBreaks(values, c.count, c.method);
   const n = Math.max(3, breaks.length + 1);
-  const scheme = signed ? d3.schemeRdBu[n] : (PALETTES.find((p) => p.id === c.palette) ?? PALETTES[0]).scheme[n];
+  const chosen = (PALETTES.find((p) => p.id === c.palette) ?? PALETTES[0]).scheme;
+  const scheme = look.grays ? d3.schemeGreys[n] : signed ? d3.schemeRdBu[n] : chosen[n];
   const fills = new Map(Array.from(ind.entries, ([iso, e]) => [iso, scheme[classIndex(e.v, breaks)]]));
   const rows = classLabels(breaks, format).map((label, i) => ({ label, color: scheme[i], rank: 0 }));
   return { fills, circles: [], block: { title: "Unité : " + ind.unit, lines, rows: [...rows, noData] } };
