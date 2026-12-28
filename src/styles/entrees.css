@@ -240,7 +240,9 @@
 .dossier-read-topbar { display: flex; justify-content: space-between; margin-bottom: 18px; }
 #dossier-read-card { border: none !important; box-shadow: none !important; padding: 0 !important; cursor: default; }
 #dossier-read-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 6px 0 14px; color: var(--text); }
-#dossier-read-meta { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+/* Date de création : petit encadré discret en bas de la fiche, sous le contenu. */
+#dossier-read-meta { width: fit-content; margin: 36px 0 0 auto; padding: 5px 10px; border: 1px solid var(--d-line); border-radius: 8px; font-size: 11.5px; line-height: 1.3; color: var(--d-ink-2); }
+#dossier-read-meta:empty { display: none; }
 #dossier-read-wordcount { font-size: 11.5px; color: var(--text-dim); margin-top: 18px; }
 
 /* --- Sélecteur d'entité / historique (modales) ------------------------------ */

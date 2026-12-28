@@ -225,11 +225,12 @@ export const GABARIT_DOSSIER = `
             <button id="dossier-read-edit" class="btn-small">&#9998; Modifier</button>
           </div>
           <div id="dossier-read-card" class="dossier-entry text">
-            <div class="entry-meta" id="dossier-read-meta"></div>
             <div class="entry-title" id="dossier-read-title"></div>
             <button type="button" id="dossier-read-genealogy-link-banner" class="genealogy-link-banner" style="display:none;"></button>
             <div class="entry-body" id="dossier-read-body" style="display:block;"></div>
             <div class="entry-wordcount" id="dossier-read-wordcount" style="display:none;"></div>
+            <!-- Date de création : en bas de la fiche, discrète (demande de Martin, 2026-12-28). -->
+            <div id="dossier-read-meta"></div>
           </div>
         </div>
       </div>

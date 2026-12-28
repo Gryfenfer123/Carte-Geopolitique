@@ -291,6 +291,11 @@ function dossierEntryDate(ts: string | null | undefined): string {
     return "";
   }
 }
+/** Mention du bas d'une fiche ; vide (donc masquée) si la date est inconnue. */
+function dateDeCreation(ts: string | null | undefined): string {
+  const date = dossierEntryDate(ts);
+  return date ? "Fiche créée le " + date : "";
+}
 // Teintes de la direction artistique (src/design/tokens.css, jetons --d-cat-N) : elles suivent le thème Jour/Nuit.
 // Aplat (deux fois la même teinte) : le relief vient du motif de .dsc-banner-pattern, pas d'un dégradé.
 const CATEGORY_BANNER_PALETTE: [string, string][] = [
@@ -2095,7 +2100,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-inner").classList.remove("dossier-inner-wide", "dossier-inner-text-editing");
     $("dossier-entry-read-view").style.display = "block";
     $("dossier-read-title").textContent = entry.title || entryPlainText(entry as DossierEntryLike).slice(0, 60) || "Sans titre";
-    $("dossier-read-meta").textContent = dossierEntryDate(entry.created_at);
+    $("dossier-read-meta").textContent = dateDeCreation(entry.created_at);
     renderGenealogyLinkBanner($("dossier-read-genealogy-link-banner"), entry.title || null);
     $("dossier-read-body").innerHTML = autoLinkEntryBody(sanitizeDossierHTML(entry.body || ""));
     // Nombre de mots / temps de lecture retirés du bas de la vue de lecture
@@ -2108,7 +2113,7 @@ export function initFicheDossierSystem(deps: {
     refreshFriseButton(entry.id);
     $("dossier-entry-read-view").querySelector(".bouton-carte-conflit")?.remove();
     const surLaCarte = boutonCarteConflit(entry.id);
-    if (surLaCarte) $("dossier-read-meta").after(surLaCarte);
+    if (surLaCarte) $("dossier-read-title").after(surLaCarte);
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
     $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && isAdmin() ? "" : "none";
   }
@@ -2144,7 +2149,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-inner").classList.remove("dossier-inner-wide", "dossier-inner-text-editing");
     $("dossier-entry-read-view").style.display = "block";
     $("dossier-read-title").textContent = h.title || entry.title || "Hémicycle";
-    $("dossier-read-meta").textContent = dossierEntryDate(entry.created_at);
+    $("dossier-read-meta").textContent = dateDeCreation(entry.created_at);
     $("dossier-read-genealogy-link-banner").style.display = "none";
     $("dossier-read-frise").style.display = "none";
     $("dossier-read-place-frise").style.display = "none";

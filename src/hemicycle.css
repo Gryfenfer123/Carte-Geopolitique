@@ -92,7 +92,8 @@
   cursor: default; max-width: 720px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 40px) 40px;
 }
 #dossier-read-card:has(.hemicycle-widget):hover { transform: none; }
-#dossier-read-card:has(.hemicycle-widget) :is(#dossier-read-title, #dossier-read-meta) { text-align: center; }
+#dossier-read-card:has(.hemicycle-widget) #dossier-read-title { text-align: center; }
+#dossier-read-card:has(.hemicycle-widget) #dossier-read-meta { margin-right: auto; }
 #dossier-read-card:has(.hemicycle-widget) #dossier-read-title { margin-bottom: 28px; }
 #dossier-read-card:has(.hemicycle-widget) #dossier-read-body { max-height: none; overflow: visible; }
 #dossier-hemicycle-preview { padding: 16px 4px; }
