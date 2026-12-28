@@ -225,4 +225,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Mails envoyés par un **SMTP personnalisé** (Resend recommandé) : il faut un nom de domaine à acheter. Détail : `docs/specs/comptes.md`.
 - **Drapeaux, dates Wikidata seules (2026-12-28)** : retenues seulement si la description du fichier Commons cite les mêmes années (cache `scripts/historique/commons_descriptions_annees.json`). Pas de contournement des limites de débit de Wikimedia.
 
+## 2026-12-28 — Liberté de monétiser (Martin)
 - **Liberté de monétiser (précisé 2026-12-28)** : le site peut devenir payant (abonnement), accueillir de la publicité, et avoir une équipe, sans que les textes l'interdisent. Les Conditions de contribution l'annoncent d'avance ; les contributeurs sont protégés par des engagements (pas de revente à des tiers, mention de l'auteur…). **Avant le premier euro** : migrer l'hébergement (GitHub Pages interdit les sites commerciaux), auditer les licences (SIPRI, COMNAP, Esri), créer la structure, CGV / cookies selon le cas. Voir `docs/legal/README.md`.
