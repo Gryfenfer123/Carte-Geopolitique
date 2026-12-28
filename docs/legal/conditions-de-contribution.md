@@ -22,25 +22,29 @@ Ce que vous écrivez **reste à vous**. Vous gardez votre droit d'auteur et votr
 ## 4. Ce que vous accordez au site (la licence)
 En contribuant, vous accordez à l'éditeur du site une **licence** :
 - **non exclusive** (vous restez libre de réutiliser vous-même votre contribution) ;
-- **gratuite**, valable dans **le monde entier** et **pour la durée des droits** ;
-- **limitée au service « Carte Géopolitique »** : l'afficher, la conserver, la sauvegarder, la corriger, la mettre en forme, l'intégrer aux cartes, fiches, recherches, exports et impressions du site, la traduire et l'adapter à ce service.
+- **gratuite pour le site** (vous ne recevez pas de rémunération), valable dans **le monde entier** et **pour la durée des droits** ;
+- **limitée au service « Carte Géopolitique » et à ses évolutions** : l'**afficher** et la **reproduire** (écran, sauvegardes, copies techniques, exports et impressions proposés aux utilisateurs), la **corriger, mettre en forme, traduire et adapter** à ce service, l'**intégrer** aux cartes, fiches, recherches et fonctions du site.
+- valable **quel que soit le modèle économique du service** : accès gratuit, **abonnement** (une partie gratuite, une partie payante), **publicité** (avec ou sans formule pour la retirer), partenariats ou dons. **Le site peut donc devenir payant ou afficher de la publicité : vous l'acceptez en contribuant, en connaissance de cause.** Ces revenus servent à faire vivre et développer le site (hébergement, développement, équipe) ; l'objectif n'est pas lucratif au sens d'un enrichissement personnel [À CONFIRMER avec Martin : formulation exacte de l'objectif].
+- utilisable par les **personnes qui font fonctionner le site** : salariés, prestataires, développeurs, hébergeurs, et la **structure juridique** (association ou société) qui reprendra l'édition, dans les limites du § 5.
 
-**Ce que le site s'interdit :**
-- vendre, louer ou céder vos contributions à des **tiers pour leur propre usage** (autres sites, éditeurs, bases de données) ;
+**Ce que le site s'interdit, quel que soit son modèle économique :**
+- vendre, louer, concéder ou donner vos contributions **à des tiers pour leur propre usage** (autres sites, éditeurs, bases de données revendues, jeux de données) ;
 - les utiliser pour **entraîner des systèmes d'intelligence artificielle de tiers** sans votre accord [À CONFIRMER avec Martin] ;
-- les laisser **sans vous citer** quand le site affiche l'auteur d'une contribution.
-Les prestataires techniques qui font fonctionner le site (hébergeurs, sauvegardes) sont autorisés à les stocker, uniquement pour cela.
+- les présenter **sans vous citer** lorsque le site affiche l'auteur d'une contribution, ou les modifier d'une façon qui **dénature** votre propos ou porte atteinte à votre réputation.
+Les prestataires techniques (hébergeurs, sauvegardes, envoi de mails) peuvent les stocker, uniquement pour faire fonctionner le service.
 
-## 5. Si le site change de nature (offre payante, nouvelle structure)
-- **Nouvelle structure** : si l'édition passe à une association ou à une société, elle reprend **toutes** ces conditions et ces engagements. Vous êtes informé **30 jours avant**.
-- **Offre payante ou changement important** (par exemple une partie du contenu devient payante, ou le site change de but) : vous êtes informé **par e-mail 30 jours avant**. Pendant **60 jours à compter de l'information**, vous pouvez **retirer vos contributions** sans avoir à justifier votre demande. Vos contributions ne sont pas placées dans une offre payante sans votre accord pendant ce délai.
+## 5. Quand le site évolue
+- **Nouvelle structure** (association ou société) : elle reprend **toutes** ces conditions et ces engagements. Vous êtes informé **au moins 30 jours avant** le changement d'éditeur. Les mentions légales sont mises à jour le jour même.
+- **Nouvelle offre** (abonnement, publicité, partenariat…) : vous en êtes informé **à l'avance** (message dans le site et, si possible, par e-mail). Ce n'est **pas à lui seul** un motif de retrait, car il est annoncé ici et accepté d'avance.
+- **Atteinte à vos garanties** : si le site manque à l'un de ses engagements du § 4 (vente à des tiers, IA de tiers, absence de mention de l'auteur, dénaturation), vous pouvez **retirer** les contributions concernées **sans avoir à justifier autre chose**, et nous corrigeons.
+- **Changement complet de nature** (le site cesse d'être un atlas d'étude collaboratif, ou change de but) : vous êtes informé **30 jours avant** et pouvez **retirer** vos contributions pendant **60 jours** à compter de cette information.
 
 ## 6. Retirer une contribution
 Le principe : un atlas collaboratif ne peut pas se vider à chaque départ. **Le retrait n'est donc pas automatique.** Il est accordé sur demande, pour un **motif légitime**, par exemple :
 - atteinte à vos **droits** (droit d'auteur) ou à votre **vie privée** ;
 - **erreur** que vous démontrez, que vous ne pouvez pas faire corriger autrement ;
 - contenu **illicite**, danger, harcèlement ou menace pour une personne ;
-- **changement de nature** du site (§ 5).
+- **manquement du site à ses engagements** ou **changement complet de nature** du site (§ 5).
 **Ne justifient pas** un retrait : le simple départ, un désaccord, le passage à un autre site, l'absence de motif. Dans ces cas, vous pouvez en revanche demander que votre **nom soit retiré** (« Ancien contributeur »), le contenu restant.
 **Comment faire :** écrire à **[À COMPLÉTER : adresse e-mail de contact]** en indiquant la contribution et le motif (formulaire à venir dans « Mon compte »). Réponse **sous un mois**, décision par un administrateur.
 *Vos droits légaux ne sont pas supprimés par ces conditions* : en droit français, un auteur garde un droit de retrait ou de repentir, qui ne peut être écarté à l'avance. Il l'exerce alors en indemnisant le site du préjudice que ce retrait lui cause (article L121-4 du Code de la propriété intellectuelle).

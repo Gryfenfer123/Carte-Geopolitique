@@ -3,14 +3,14 @@
 *Version du [À COMPLÉTER : date de mise en ligne] — brouillon.*
 
 ## Éditeur du site
-**Carte Géopolitique** (atlas interactif des relations internationales) est édité, à titre **non professionnel**, par ses deux cofondateurs :
+**Carte Géopolitique** (atlas interactif des relations internationales) est édité, **à ce jour à titre non professionnel** (aucune activité commerciale), par ses deux cofondateurs :
 - [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »] 
 - [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »]
 
 **Directeur de la publication :** [À COMPLÉTER : nom, prénom].
 **Contact :** [À COMPLÉTER : adresse e-mail de contact] (réclamations, signalement de contenu, exercice des droits sur les données personnelles).
 
-*Une structure (association ou société) pourra reprendre l'édition du site. Cette page sera alors mise à jour et les contributeurs seront informés (voir les Conditions de contribution).*
+*Si le site devient payant ou accueille de la publicité, ou si une structure (association ou société) reprend l'édition, cette page sera mise à jour avec l'identité complète de l'éditeur (dénomination, siège, immatriculation) et les contributeurs seront informés (voir les Conditions de contribution).*
 
 ## Hébergement
 - **Site (pages et code) :** GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (entité européenne : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas).

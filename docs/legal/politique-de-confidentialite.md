@@ -16,7 +16,8 @@ Les éditeurs du site (voir Mentions légales). Contact pour toute question ou d
 | **Favoris** (tableau de favoris) | Retrouver vos éléments | 6-1-b | Tant que le compte existe |
 | **Preuve d'acceptation** des textes (date, version) | Pouvoir prouver votre accord | Intérêt légitime (6-1-f) | Tant que le compte existe |
 | **Adresse IP et journaux techniques** | Sécurité, lutte contre les abus et les inscriptions automatiques, fonctionnement | Intérêt légitime (6-1-f) ; obligation légale pour les hébergeurs (conservation 1 an) | Selon les hébergeurs (voir § 4) |
-Nous ne collectons **pas** : publicité, statistiques de fréquentation, profilage, ni aucune donnée sensible. Nous ne vendons aucune donnée.
+Aujourd'hui, le site ne contient **ni publicité, ni statistiques de fréquentation, ni profilage**, et nous ne collectons aucune donnée sensible. Nous ne vendons aucune donnée.
+**Si une publicité ou un outil de mesure d'audience est ajouté plus tard**, nous mettrons d'abord en place un bandeau vous permettant de **refuser**, nous mettrons cette page à jour et nous vous préviendrons.
 
 ## 3. Cookies et stockage dans votre navigateur
 Le site n'utilise **que des éléments strictement nécessaires** au service demandé (ils n'exigent pas de consentement et il n'y a donc pas de bandeau) : votre **session de connexion**, vos **réglages d'affichage** (thème, fonds de carte, calques, échelle des frises, styles de groupes, export de carte) et une **copie locale des données de l'atlas** pour le rendre plus rapide (stockage local du navigateur et base « atlas-contenu »). Vous pouvez les effacer à tout moment dans les réglages de votre navigateur.
