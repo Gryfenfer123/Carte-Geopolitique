@@ -94,6 +94,16 @@
 .tableau .tb-palette { align-items: center; flex-wrap: wrap; justify-content: center; }
 .tableau .tb-couleur-libre { width: 30px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 
+/* Fenêtre d'export PDF */
+.tableau .tb-export { width: min(440px, calc(100vw - 24px)); padding: 20px; border: 1px solid var(--d-line); border-radius: var(--d-r-m); background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-1); }
+.tableau .tb-export::backdrop { background: rgba(10, 12, 24, 0.45); }
+.tableau .tb-export h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.tableau .tb-export label { display: flex; gap: 10px; padding: 10px 0; cursor: pointer; }
+.tableau .tb-export small { display: block; color: var(--d-ink-2); }
+.tableau .tb-export-etat { min-height: 1.4em; margin: 8px 0; }
+.tableau .tb-export-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.tableau .tb-export .plein { background: var(--d-ink); color: var(--d-paper); }
+
 .tableau .choisi { outline: 2px solid var(--d-ink); outline-offset: 2px; }
 .tableau .tb-carte.source, .tableau.relie .tb-carte:hover { outline: 2px dashed var(--d-ink); outline-offset: 3px; }
 .tableau .tb-ouvrir {
@@ -148,6 +158,7 @@
   .tableau .tb-barre { gap: 8px; padding-left: 12px; }
   .tableau .tb-etat { order: 3; flex-basis: 100%; }
   .tableau .tb-titre { margin-right: auto; }
+  .tableau .tb-long { display: none; }
   .tableau .tb-inspecteur { max-height: 36%; overflow-y: auto; width: calc(100% - 16px); justify-content: flex-start; }
 }
 /* Écran tactile : pas de survol, les commandes d'une carte choisie restent visibles. */

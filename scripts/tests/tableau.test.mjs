@@ -68,6 +68,21 @@ assert.deepEqual(refs(M.fusion(avec("a", "b"), avec("a", "b", "c"), avec("b", "d
   assert.equal(u.liens.length, 0);
 }
 
+// --- export PDF : découpage en pages et fichier ---
+{
+  const P = await import("../../node_modules/.cache/tableau/tableauPagination.js");
+  const { ecrirePdf } = await import("../../node_modules/.cache/tableau/pdfImages.js");
+  const b = (id, x, y, w = 240, h = 112) => ({ id, x, y, w, h });
+  const boites = [b("a", 0, 0), b("b", 500, 20), b("c", 2000, 0), b("d", 0, 900), b("grand", 0, 2000, 3000, 2000)];
+  const pages = P.paginer(boites, 1200, 800);
+  assert.deepEqual(pages.map((p) => p.ids), [["a", "b"], ["c"], ["d"], ["grand"]]);
+  assert.ok(pages.slice(0, 3).every((p) => p.w <= 1200 && p.h <= 800));
+  const pdf = Buffer.from(ecrirePdf([{ largeur: 100, hauteur: 50, jpeg: new Uint8Array([255, 216, 255, 217]), pxLargeur: 1, pxHauteur: 1 }])).toString("latin1");
+  assert.ok(pdf.startsWith("%PDF-1.4") && pdf.endsWith("%%EOF\n"));
+  const table = Number(pdf.match(/startxref\n(\d+)/)[1]);
+  assert.equal(pdf.slice(table, table + 4), "xref", "la table des objets est à la position annoncée");
+}
+
 // --- sauvegarde, avec une fausse base (une ligne par compte, envoi refusé si la date a bougé) ---
 let ligne = null, erreur = null;
 const base = {

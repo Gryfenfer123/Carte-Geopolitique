@@ -1,5 +1,7 @@
 # Sources du chantier favoris
 
+2026-12-29 : export PDF, aucune donnée ajoutée. Logiciel ajouté : modern-screenshot 4.7.0, https://github.com/qq15725/modern-screenshot, licence MIT (paquet npm officiel).
+
 2026-12-28 : couleur des liens et exemplaires multiples, aucune donnée ajoutée.
 
 2026-12-28 : audit du bouton et plein écran, aucune donnée ajoutée.

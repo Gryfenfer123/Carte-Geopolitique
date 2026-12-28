@@ -80,7 +80,9 @@ export function initTableau(deps: DepsTableau) {
   const niveau = bouton("100 %", "Revenir à 100 %", () => zoomCentre(1 / t.vue.z), "tb-btn tb-niveau");
   const bPlus = bouton("+", "Zoomer", () => zoomCentre(1.2));
   const fermer = bouton("", "Fermer les favoris", () => fermerTableau(), "tb-btn close-x");
-  outils.append(bAjouter, bEspace, bTexte, bAnnuler, bVoir, bMoins, niveau, bPlus, fermer);
+  const bPdf = bouton("Exporter en PDF", "Télécharger le tableau en PDF", () => void exporter());
+  bPdf.innerHTML = '<span class="tb-long">Exporter en </span>PDF';
+  outils.append(bAjouter, bEspace, bTexte, bAnnuler, bPdf, bVoir, bMoins, niveau, bPlus, fermer);
   barre.append(titre, etat, outils);
 
   const surface = el("div", "tb-surface");
@@ -473,6 +475,26 @@ export function initTableau(deps: DepsTableau) {
       if (lues.size && racine.classList.contains("open")) dessiner();
     } catch {
       /* sans image pour l'instant : on réessaiera à la prochaine ouverture */
+    }
+  }
+
+  // --- export PDF -----------------------------------------------------------------
+  async function exporter() {
+    quitterSaisie();
+    if (!pret || !elements().length) return;
+    selection.clear(); // le PDF montre le tableau, pas la sélection en cours
+    relierDepuis = null;
+    dessiner();
+    inspecter();
+    bPdf.disabled = true;
+    try {
+      // Laisser aux images des cartes le temps d'arriver.
+      for (let i = 0; i < 40 && (imagesDemandees.size || [...coucheCartes.querySelectorAll("img")].some((x) => !x.complete)); i++) await new Promise((ok) => setTimeout(ok, 200));
+      const { ouvrirExport } = await import("./tableauExport");
+      const style = getComputedStyle(racine);
+      ouvrirExport({ monde, liens, tableau: t, fond: style.backgroundColor, encre: style.color });
+    } finally {
+      bPdf.disabled = false;
     }
   }
 
