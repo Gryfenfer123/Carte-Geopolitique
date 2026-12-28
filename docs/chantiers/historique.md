@@ -318,3 +318,8 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - Vérifié : `test:historique` (nouveau test des clés), `check:repo`, `build` ; navigateur avec une base SIMULÉE (ouverture, bouton, passage en modification, alerte de sortie, annulation, enregistrement + confirmation, persistance après rechargement, autre État non touché, retour à l'origine).
 - Non vérifié : enregistrement sur la VRAIE base avec un compte modérateur (la base réelle refuse bien les visiteurs non connectés : erreur de droits correctement affichée, texte conservé) ; téléphone.
 - Non fait (volontairement) : le nom de l'État (titre de la fiche) n'est pas modifiable (il vient des données et sert de repère partout).
+
+## Livraison 19 — « Éire » devient « Irlande »
+- Demande de Martin (2026-12-28). Le nom français de l'État « Éire » (1937–2024) est « Irlande » (correction enregistrée dans `corrections_noms_fr.json`, appliquée à `noms_fr.json`). Le nom d'origine Cliopatria « Éire » reste le repère interne (clés, couleurs, lignées) : il n'est plus affiché.
+- Même source d'affichage pour la carte, la fiche, les listes de la comparaison et les panneaux. « État libre d'Irlande » (1922–1937) et les autres noms ne changent pas.
+- Vérifié : tests historique, check:repo, build ; fiche de 1950 = « Irlande » ; liste de comparaison = « État libre d'Irlande » + « Irlande ». Non vérifié : contrôle visuel de la carte dans le navigateur.
