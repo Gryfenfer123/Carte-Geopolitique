@@ -26,6 +26,7 @@ import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initCompareSystem } from "./comparateur";
 import { initClassement, type Ouverture } from "./classement";
+import { initBoutonClassement } from "./boutonClassement";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
 import { initMapExport } from "./mapExport";
@@ -769,7 +770,9 @@ void installerMenuIndicateurs({
   selectIndicator: (cat, ind) => indicatorsSystem.selectIndicator(cat, ind),
   onSelectionChange: (cb) => indicatorsSystem.onSelectionChange(cb),
 });
+const boutonClassement = initBoutonClassement();
 ficheDeps.renderFicheIndicator = (container, country) => {
+  boutonClassement.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
 };

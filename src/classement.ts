@@ -1,6 +1,7 @@
 // Écran « Classement et évolution » : tous les pays classés pour un indicateur, et les courbes des pays choisis.
 import "./classement.css";
 import { classer, territoiresHorsCarte, type Points } from "./classementModel";
+import { creerCroisement } from "./croisement";
 import { flagSvgSpan, frenchCountryName } from "./countryNames";
 import { owidCategories, owidData, type OwidCategory, type OwidData, type OwidIndicator } from "./design/owid";
 import { dessinerEvolution } from "./evolution";
@@ -10,7 +11,7 @@ import { normalizeSearch } from "./search";
 
 export type PaysClasse = { iso: string; nom: string; slug: string; iso2: string | null; props: Record<string, unknown> };
 // places : rang du pays dans le comparateur (0 = A…), pour que sa couleur le suive jusqu'aux courbes.
-export type Ouverture = { indicateur?: string | null; pays?: string[]; places?: number[] };
+export type Ouverture = { indicateur?: string | null; pays?: string[]; places?: number[]; vue?: "indicateurs" };
 
 const MAX = 4; // au-delà, les courbes ne se distinguent plus
 
@@ -48,7 +49,11 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
   sens.type = "button";
   const fermer = el("button", "clt-bouton clt-fermer", "Fermer");
   fermer.type = "button";
-  tete.append(el("h2", "", "Classement et évolution"), choix, region, periode, sens, fermer);
+  // Deux vues : un indicateur pour plusieurs pays (le classement), ou un pays pour plusieurs indicateurs.
+  const vues = el("div", "clt-vues");
+  const [vuePays, vueInd] = ["Classement des pays", "Croiser des indicateurs"].map((t) => vues.appendChild(el("button", "clt-bouton", t)));
+  vuePays.type = vueInd.type = "button";
+  tete.append(el("h2", "", "Classement et évolution"), vues, choix, region, periode, sens, fermer);
 
   const corps = el("div", "clt-corps");
   const gauche = el("div", "clt-liste");
@@ -63,7 +68,20 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
   const source = el("p", "clt-source");
   droite.append(el("h3"), puces, graphe, source);
   corps.append(gauche, droite);
-  ecran.append(tete, corps);
+  const chargerSeries = (id: string) => {
+    let s = series.get(id);
+    if (!s) {
+      s = fetch(`${import.meta.env.BASE_URL}data/raw/series/${id}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      series.set(id, s);
+    }
+    return s;
+  };
+  const croisement = creerCroisement({
+    chargerSeries,
+    getPays: () => tousLesPays().map((p) => ({ iso: p.iso, nom: nomPays(p) })),
+    getPeriode: () => Number(periode.value),
+  });
+  ecran.append(tete, corps, croisement.element);
   document.body.appendChild(ecran);
 
   // Les pays de la carte, plus (pour « Monde » seulement) les territoires sans tracé : mêmes rangs que sur la fiche.
@@ -127,12 +145,7 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     const ind = indicateur();
     if (!ind) return;
     const id = courant;
-    let s = series.get(id);
-    if (!s) {
-      s = fetch(`${import.meta.env.BASE_URL}data/raw/series/${id}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-      series.set(id, s);
-    }
-    const points = await s;
+    const points = await chargerSeries(id);
     if (id !== courant) return; // l'indicateur a changé pendant le chargement
     (droite.firstChild as HTMLElement).textContent = ind.unit === "oui/non" || ind.label.includes(ind.unit) ? ind.label : `${ind.label} (${ind.unit})`;
     const noms = new Map(tousLesPays().map((p) => [p.iso, nomPays(p)]));
@@ -162,13 +175,28 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     source.append("Source : ", lien, ` (${ind.controle}). ${ouiNon ? "Liste à jour : pas d'évolution à tracer." : "Une année sans chiffre, ou contredite par une autre source, reste vide."}`);
   }
 
+  function montrer(indicateurs: boolean, iso?: string, indicateur: string | null = courant) {
+    corps.hidden = choix.hidden = region.hidden = indicateurs;
+    croisement.element.hidden = !indicateurs;
+    vuePays.setAttribute("aria-pressed", String(!indicateurs));
+    vueInd.setAttribute("aria-pressed", String(indicateurs));
+    if (indicateurs) {
+      sens.hidden = true;
+      croisement.afficher(cats, data, { pays: iso ?? teintes.keys().next().value, indicateur });
+    } else {
+      liste();
+      void detail();
+    }
+  }
+  vuePays.addEventListener("click", () => montrer(false));
+  vueInd.addEventListener("click", () => montrer(true));
   choix.addEventListener("change", () => {
     courant = choix.value;
     liste();
     void detail();
   });
   region.addEventListener("change", liste);
-  periode.addEventListener("change", () => void detail());
+  periode.addEventListener("change", () => (corps.hidden ? croisement.redessiner() : void detail()));
   filtre.addEventListener("input", liste);
   sens.addEventListener("click", () => {
     croissant = !croissant;
@@ -201,8 +229,7 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }) {
     }
     filtre.value = "";
     ecran.hidden = false;
-    liste();
-    void detail();
+    montrer(o.vue === "indicateurs", o.pays?.[0], o.indicateur ?? null);
   }
 
   return { ouvrir };

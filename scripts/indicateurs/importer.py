@@ -124,6 +124,7 @@ PLAN = {
     "chomage": (W("SL.UEM.TOTL.ZS", "modèle de l'OIT"), I("LUR"), IND, 2.5, .25, {}),
     "gini": (W("SI.POV.GINI"), O("economic-inequality-gini-index", "reprise Banque mondiale"), COPIE, .015, 0, {"facteur": .01}),
     "pauvrete_extreme": (W("SI.POV.DDAY"), O("share-of-population-in-extreme-poverty", "reprise Banque mondiale"), COPIE, 1, .1, {}),
+    "dette_publique_pct_pib": (I("GGXWDG_NGDP"), None, AUCUN, 0, 0, {}),
     "inflation": (I("PCPIPCH"), W("FP.CPI.TOTL.ZG"), IND, 2, .2, {}),
     "balance_commerciale_pct_pib": (W("NE.RSB.GNFS.ZS"), S("ONU, comptes nationaux (UNSD)", UNSD, lambda: s.unsd_pct(["Exports"], ["Imports"])), IND, 4, .2, {}),
     "reserves_change_pct_pib": (S("Banque mondiale (réserves / PIB)", "https://data.worldbank.org/indicator/FI.RES.TOTL.CD", reserves_pct), None, AUCUN, 0, 0, {}),

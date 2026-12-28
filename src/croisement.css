@@ -1,0 +1,29 @@
+/* Vue « un pays, plusieurs indicateurs » (src/croisement.ts). Couleur ET pointillé distinguent les courbes. */
+.crx { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px; }
+.crx[hidden] { display: none; }
+.crx-t0 { --crx: var(--d-pays-1); --tirets: none; }
+.crx-t1 { --crx: var(--d-pays-2); --tirets: 9 4; }
+.crx-t2 { --crx: var(--d-pays-3); --tirets: 2 4; }
+.crx-t3 { --crx: var(--d-pays-4); --tirets: 12 4 2 4; }
+.crx-t4 { --crx: var(--d-ink); --tirets: 5 3; }
+.crx-outils { display: flex; flex-wrap: wrap; gap: 10px; }
+.crx-outils select { max-width: 100%; }
+.crx-puces { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.crx-puce { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--d-line-2); border-left: 4px solid var(--crx); border-radius: var(--d-r-m); font-size: 13px; }
+.crx-puce > i { width: 18px; border-top: 3px dashed var(--crx); }
+.crx-puce small { grid-column: 1 / -1; color: var(--d-ink-2); }
+#classement .crx-x { width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: inherit; font-size: 18px; }
+#classement .crx-x:hover { background: var(--d-hover); }
+.crx-serie path { fill: none; stroke: var(--crx); stroke-width: 3; stroke-dasharray: var(--tirets); stroke-linejoin: round; }
+.crx-serie circle { fill: var(--crx); stroke: var(--d-paper); stroke-width: 1.5; }
+.crx-efface { opacity: .25; }
+.crx-puce.crx-efface { opacity: .55; }
+.crx .clt-graphe { max-width: 960px; margin-inline: auto; }
+.crx .clt-bulle { white-space: normal; width: max-content; max-width: min(300px, 70%); }
+.crx-point { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--crx); }
+.crx-proche { font-weight: 700; }
+.crx-defile { overflow-x: auto; }
+@media (max-width: 760px) {
+  /* Sur téléphone, la bulle passe sous le graphique pour ne pas le cacher. */
+  .crx .clt-bulle { position: static; transform: none; width: auto; max-width: none; margin-top: 8px; }
+}
