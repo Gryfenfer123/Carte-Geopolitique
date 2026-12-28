@@ -55,3 +55,7 @@ Fait (code) : `src/comptes/` (`validation.ts` pur + testé, `serveur.ts`, `ecran
 Vérifié : `test:comptes`, `test:inscription`, `check:repo`, `build` ; parcours complet inscription → code → demande contributeur sur ordinateur et mobile avec réponses Supabase **simulées** (aucune erreur console).
 **Non vérifié / en attente** : exécution de `acces_v3.sql` (connecteur : confirmation de Martin en attente), déploiement de la fonction `connexion`, envoi réel de mails (SMTP à brancher par Martin), lien « mot de passe oublié » réel, écran « nouveau mot de passe ».
 Ordre des migrations du chantier : `acces_v2` exécutée, `acces_v3` (comptes) puis `acces_v1` (modération, toujours à tester) — v1 et v3 ne touchent pas aux mêmes objets.
+
+### 2026-12-28 (soir) — comptes : base + fonction en place
+`acces_v3` exécutée (accord de Martin à chaque confirmation du connecteur) ; test annulé 18/18 ; fonction `connexion` déployée et testée (inconnu / mauvais mot de passe / mauvaise action / « oubli » = réponses attendues). Écrans poussés avec ce commit.
+**Toujours en attente** : envoi réel de mails (domaine + SMTP Resend à brancher par Martin), « Confirm email » à désactiver dans Supabase, Site URL / Redirect URLs, essai avec une vraie adresse. Pages légales, CAPTCHA, suppression de compte : étapes suivantes.
