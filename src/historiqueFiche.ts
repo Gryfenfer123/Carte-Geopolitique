@@ -301,9 +301,6 @@ class EcranFiche {
     const lignes = indexerLignes(this.donnees!.index).parMeta.get(etat.meta) ?? [];
     const anneeCarte = anneeLaPlusProche(lignes, etat.anneeReference) ?? etat.anneeReference;
     const identite = el("div", "fe-identite", el("p", "fe-surtitre", "État historique"), titre);
-    if (etat.nom !== etat.nomSource) {
-      identite.append(el("p", "fe-origine", `Nom d'origine (source, en anglais) : ${etat.nomSource}${etat.traduction ? " — traduction française proposée, à confirmer" : ""}`));
-    }
     identite.append(el("p", "fe-periode", formatExistence(etat.existence.debut, etat.existence.fin)));
     const actions = el("div", "fe-actions");
     const message = el("p", "fe-message");

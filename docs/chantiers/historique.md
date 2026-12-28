@@ -274,3 +274,9 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **Fait** (`src/design/fiche-actions.css`) : sur ordinateur (> 800 px) les deux boutons forment une colonne de 200 px calée à droite en haut du bandeau ; de 800 px à l'écran de téléphone ils passent sous le titre, côte à côte (ou l'un sous l'autre s'ils ne tiennent pas).
 - **Vérifié** (Chrome, site construit) : 1280 px titre court et titre de 90 caractères (le titre se replie sur 4 lignes sans toucher les boutons), 1000, 760 et 375 px ; aucun défilement horizontal ; captures relues.
 - **Non vérifié** : vrai téléphone, présence du bouton « retour » en plus des deux, site en ligne (voir fin du journal).
+
+## 2026-12-28 — Fiche d'État : mention « Nom d'origine » retirée du bandeau (livraison 13)
+- **Demande de Martin** : plus de « Nom d'origine (source, en anglais)… traduction proposée, à confirmer » sous le titre ; garder le seul nom français.
+- **Fait** : ligne supprimée dans `historiqueFiche.ts` + style `.fe-origine` retiré. **Les données ne bougent pas** (`nomSource`, `traduction` restent dans le modèle : utilisés pour les frises, les couleurs, le cadrage). Le bloc « Références » garde ses liens Wikipédia/Wikidata.
+- **Conséquence à connaître** : l'avertissement « traduction à confirmer » n'est plus visible dans l'interface ; la liste des ≈ 350 noms à confirmer reste dans la tâche `historique-03` du tableau de bord et dans les sources.
+- **Vérifié** (Chrome, site construit) : fiche « République brésilienne » sans aucune mention d'origine ; `typecheck`, `check:repo`, `build`. **Non vérifié** : site en ligne (voir fin du journal).
