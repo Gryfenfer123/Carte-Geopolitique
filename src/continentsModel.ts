@@ -5,6 +5,7 @@
 //  - le cadrage suit la MASSE TERRESTRE PRINCIPALE (voir `morceaux`) : noyau (≥ 1 % du continent) + îles de plus de 8 000 km²
 //    à moins de 600 km de la masse ; les archipels et territoires d'outre-mer lointains n'étirent plus le cadre
 //    (Svalbard, Açores, Hawaï, Guyane, Fidji, Nouvelle-Calédonie…).
+//  - Amérique du Nord : aucune île polaire ne fixe le cadre, même grande (archipel arctique canadien, Groenland).
 
 import { geoArea, geoBounds } from "d3";
 
@@ -151,6 +152,8 @@ function procheDuNoyau(m: Morceau, noyau: GeoJSON.Position[], limite: number): b
  *     (sauf les îles polaires hors noyau : Svalbard, Nouvelle-Zemble… ; l'Antarctique n'est pas concerné, il est tout noyau) ;
  *  3. les îles proches : tout morceau de plus de 8 000 km² à 600 km au plus de cette masse (Sicile, Irlande, Tasmanie, Philippines, Cuba…) ;
  *  4. tout le reste est écarté : archipels et territoires d'outre-mer éloignés (Svalbard, Açores, Hawaï, Fidji, Guyane…).
+ * Exception : en Amérique du Nord, les îles polaires sont écartées même quand elles sont assez grandes pour faire partie
+ * du noyau (Baffin, Ellesmere, Victoria, Groenland) : en projection Mercator elles repoussaient le cadre jusqu'à 83° N.
  */
 function morceaux(entites: EntiteContinent[], cle: string): Boite4[] {
   const tous: Morceau[] = [];
@@ -163,7 +166,9 @@ function morceaux(entites: EntiteContinent[], cle: string): Boite4[] {
     for (const x of russie) for (const p of polygones(x.geometry)) tous.push({ poly: p, filtre, surface: surfaceBandes(p, bandes) });
   }
   for (const x of autres) for (const p of polygones(x.geometry)) tous.push({ poly: p, surface: surfaceKm2(p) });
-  const grands = tous.filter((m) => m.surface >= SURFACE_MIN_KM2 && sommets(m).length > 0);
+  const grands = tous.filter(
+    (m) => m.surface >= SURFACE_MIN_KM2 && sommets(m).length > 0 && !(cle === "North America" && estPolaire(m)),
+  );
   const total = grands.reduce((t, m) => t + m.surface, 0);
   // 1. noyau : les morceaux qui pèsent au moins 1 % du continent
   const masse = grands.filter((m) => m.surface >= total * PART_NOYAU);

@@ -16,7 +16,7 @@ for (const c of CONTINENTS) assert.ok(B[c.id], "boîte pour " + c.nom);
 const cas = [
   ["europe", 2.35, 48.86, "Paris"], ["europe", -21.9, 64.1, "Reykjavik"], ["europe", 37.6, 55.75, "Moscou"],
   ["afrique", 36.8, -1.29, "Nairobi"], ["afrique", -17.4, 14.7, "Dakar"], ["afrique", 47.5, -18.9, "Antananarivo"],
-  ["amerique-nord", -74, 40.7, "New York"], ["amerique-nord", -149.9, 61.2, "Anchorage"], ["amerique-nord", -51.7, 64.2, "Nuuk"], ["amerique-nord", -79.5, 9, "Panama"],
+  ["amerique-nord", -74, 40.7, "New York"], ["amerique-nord", -149.9, 61.2, "Anchorage"], ["amerique-nord", -79.5, 9, "Panama"],
   ["amerique-sud", -58.4, -34.6, "Buenos Aires"], ["amerique-sud", -67.7, -53.8, "Terre de Feu"],
   ["asie", 77.2, 28.6, "Delhi"], ["asie", 139.7, 35.7, "Tokyo"], ["asie", 104, 1.3, "Singapour"], ["asie", 129.7, 62, "Iakoutsk"], ["asie", -170, 66, "Tchoukotka"],
   ["oceanie", 151.2, -33.9, "Sydney"], ["oceanie", 174.8, -41.3, "Wellington"], ["oceanie", 147, -6.7, "Papouasie"],
@@ -43,4 +43,9 @@ for (const [id, lon, lat, nom] of [
 ]) assert.ok(contient(B[id], lon, lat), nom + " est une île proche : doit être dans la boîte " + id);
 assert.ok(B.asie.nord < 78, "ni la Terre du Nord ni les îles de Nouvelle-Sibérie n'étirent l'Asie : " + B.asie.nord);
 assert.ok(B.oceanie.est < 179, "ni Fidji ni les îles du Pacifique n'étirent l'Océanie : " + B.oceanie.est);
+// Amérique du Nord : le cadre suit les terres continentales, pas les îles de l'Arctique
+assert.ok(B["amerique-nord"].nord < 73, "ni l'archipel arctique ni le Groenland ne fixent le nord : " + B["amerique-nord"].nord);
+assert.ok(B["amerique-nord"].est < -50, "le Groenland ne tire pas le cadre vers l'est : " + B["amerique-nord"].est);
+for (const [lon, lat, nom] of [[-156.7, 71.3, "Utqiaġvik (nord de l'Alaska)"], [-52.7, 47.6, "Terre-Neuve"], [-82, 24.6, "Floride"]])
+  assert.ok(contient(B["amerique-nord"], lon, lat), nom + " doit rester dans le cadre");
 console.log("continents : OK");

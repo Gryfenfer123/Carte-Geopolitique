@@ -246,3 +246,6 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-29 — Lecture des fiches façon article (Martin)
 - La page de lecture met en forme à l'affichage, sans rien changer en base : un paragraphe court tout en gras ou souligné devient un titre ; les gris, noirs et blancs collés sont ignorés, les vraies couleurs gardées. Sommaire à partir de trois titres.
 - Le temps de lecture revient, **sous le titre** (il avait été retiré du bas des fiches le 2026-10-16). La date de création reste en bas.
+
+## 2026-12-29 — Cadrage de l'Amérique du Nord (Martin)
+- Le cadre suit les terres continentales : les îles arctiques et le Groenland ne le fixent plus (ils restent sur la carte, partiellement visibles en haut).

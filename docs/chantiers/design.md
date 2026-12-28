@@ -5,6 +5,7 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-29 — Cadrage « Amérique du Nord » resserré sur les terres continentales (îles arctiques et Groenland ne fixent plus le cadre), demande de Martin.
 - 2026-12-28 — **Menu « Continents » : cadrage au plus près** (demande de Martin) : continent entier, centré dans la place réellement libre (menus et panneau ouvert déduits), zoom fractionnaire pour ces vues, Antarctique posé au-dessus des boutons. Modules `continentsCarte.ts`, `continentsModel.ts`.
   Prochaine étape : revue de Martin sur son écran.
 - 2026-12-28 — **Dirigeants : dates de prise de fonction manquantes** (demande de Martin, migrations `design_v11` et `design_v12`, exécutées) : 123 dates ajoutées, 13 lignes restent sans date (motifs dans `docs/sources/design.md`). Aucun changement de code.
