@@ -2,7 +2,7 @@
 // La boîte d'un continent est calculée sur la géométrie de ses pays, pas fixée à la main.
 // Conventions (notées dans docs/sources/design.md) :
 //  - Russie : coupée à l'Oural (60° E) entre l'Europe et l'Asie ;
-//  - le cadrage suit la MASSE TERRESTRE PRINCIPALE (voir `morceaux`) : noyau (≥ 1 % du continent) + îles de plus de 10 000 km²
+//  - le cadrage suit la MASSE TERRESTRE PRINCIPALE (voir `morceaux`) : noyau (≥ 1 % du continent) + îles de plus de 8 000 km²
 //    à moins de 600 km de la masse ; les archipels et territoires d'outre-mer lointains n'étirent plus le cadre
 //    (Svalbard, Açores, Hawaï, Guyane, Fidji, Nouvelle-Calédonie…).
 
@@ -21,11 +21,11 @@ export const CONTINENTS: Continent[] = [
 
 export const OURAL_LON = 60;
 const KM2 = 6371 * 6371;
-const SURFACE_MIN_KM2 = 10000;
+const SURFACE_MIN_KM2 = 8000; // garde la Crète et la Corse
 const PART_NOYAU = 0.01; // un morceau pèse au moins 1 % de la surface du continent : il fait partie de la masse principale
 const CERCLE_POLAIRE = 66.5;
 const DISTANCE_CONTIGU_KM = 40; // morceaux qui se touchent (frontière terrestre) ou séparés par un simple détroit
-const DISTANCE_ILE_PROCHE_KM = 600; // une île de plus de 10 000 km² à 600 km ou moins de la masse principale en fait partie
+const DISTANCE_ILE_PROCHE_KM = 600; // une île de plus de 8 000 km² à 600 km ou moins de la masse principale en fait partie
 const LAT_MAX_CARTE = 85; // limite de la projection de la carte (Web Mercator)
 
 export type EntiteContinent = { continent: string; iso: string; geometry: GeoJSON.Geometry };
@@ -149,7 +149,7 @@ function procheDuNoyau(m: Morceau, noyau: GeoJSON.Position[], limite: number): b
  *  1. le noyau : les morceaux dont la surface pèse au moins 1 % du continent (les grands pays, les grandes îles) ;
  *  2. ce qui y est rattaché de proche en proche à 40 km ou moins (frontières terrestres, détroits : Amérique centrale, Balkans…) ;
  *     (sauf les îles polaires hors noyau : Svalbard, Nouvelle-Zemble… ; l'Antarctique n'est pas concerné, il est tout noyau) ;
- *  3. les îles proches : tout morceau de plus de 10 000 km² à 600 km au plus de cette masse (Sicile, Irlande, Tasmanie, Philippines, Cuba…) ;
+ *  3. les îles proches : tout morceau de plus de 8 000 km² à 600 km au plus de cette masse (Sicile, Irlande, Tasmanie, Philippines, Cuba…) ;
  *  4. tout le reste est écarté : archipels et territoires d'outre-mer éloignés (Svalbard, Açores, Hawaï, Fidji, Guyane…).
  */
 function morceaux(entites: EntiteContinent[], cle: string): Boite4[] {

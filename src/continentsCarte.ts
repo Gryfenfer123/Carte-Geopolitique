@@ -27,13 +27,66 @@ const charger = (): Promise<EntiteContinent[]> =>
 const SVG_GLOBE =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg>';
 
-/** Place libre dans la fenêtre : le menu de gauche, les boutons du bas et un éventuel panneau ouvert à droite. */
-function marges(): { hautGauche: L.PointExpression; basDroite: L.PointExpression } {
-  let droite = 40;
+/** Limites de déplacement de la carte (les mêmes que dans main.ts). */
+const LIMITES = L.latLngBounds([-85, -540], [85, 540]);
+const JEU = 10; // px laissés entre le continent et le bord de la zone libre
+const ZOOM_MIN_ETROIT = 0.5; // petits écrans : seuil sous le minimum habituel (2), pour que le continent tienne en entier
+
+const rect = (sel: string): DOMRect | null => {
+  const r = document.querySelector<HTMLElement>(sel)?.getBoundingClientRect();
+  return r && r.width > 0 && r.height > 0 ? r : null;
+};
+
+/** Marges = ce que les menus cachent réellement, mesuré à l'écran (barre du haut, menu, pastilles, panneau ouvert). */
+function marges(carte: HTMLElement): { hautGauche: L.Point; basDroite: L.Point } {
+  const c = carte.getBoundingClientRect();
+  let gauche = 0;
+  let droite = 0;
+  let haut = 0;
+  let bas = 0;
+  for (const sel of ["#shell-top-left", "#shell-top-right"]) {
+    const r = rect(sel);
+    if (r) haut = Math.max(haut, r.bottom - c.top);
+  }
+  for (const sel of ["#rail", "#shell-dock"]) {
+    const r = rect(sel);
+    if (!r) continue;
+    if (r.height > r.width) gauche = Math.max(gauche, r.right - c.left); // colonne sur le côté
+    else bas = Math.max(bas, c.bottom - r.top); // barre en bas
+  }
   document.querySelectorAll<HTMLElement>(".panel.side-panel.open, #groups-panel.open").forEach((p) => {
-    droite = Math.max(droite, Math.min(p.offsetWidth + 30, window.innerWidth * 0.5));
+    droite = Math.max(droite, Math.min(p.offsetWidth + 20, c.width * 0.5));
   });
-  return { hautGauche: [110, 80], basDroite: [droite, 90] };
+  return { hautGauche: L.point(gauche + JEU, haut + JEU), basDroite: L.point(droite + JEU, bas + JEU) };
+}
+
+function limiter(map: L.Map, oui: boolean) {
+  if (Boolean(map.options.maxBounds) !== oui) map.setMaxBounds((oui ? LIMITES : null) as L.LatLngBounds);
+}
+
+/** Amène la carte au plus près de la boîte, centrée dans la zone libre. Le zoom est ici fractionnaire. */
+function cadrer(map: L.Map, b: Boite, anime: boolean) {
+  const bornes = L.latLngBounds([b.sud, b.ouest], [b.nord, b.est]);
+  const { hautGauche, basDroite } = marges(map.getContainer());
+  const pas = map.options.zoomSnap;
+  const minimum = map.getMinZoom();
+  map.options.zoomSnap = 0; // le reste du temps la carte garde des niveaux entiers
+  map.options.minZoom = ZOOM_MIN_ETROIT;
+  const zoom = Math.min(7, map.getBoundsZoom(bornes, false, hautGauche.add(basDroite)));
+  map.options.minZoom = Math.min(minimum, zoom);
+  // centre calculé dans la projection de la carte (Mercator), décalé pour tenir compte des marges inégales
+  const sudOuest = map.project(bornes.getSouthWest(), zoom);
+  const milieu = sudOuest
+    .add(map.project(bornes.getNorthEast(), zoom))
+    .divideBy(2)
+    .add(basDroite.subtract(hautGauche).divideBy(2));
+  // Antarctique : rien n'existe sous 85° S. On le pose juste au-dessus des menus du bas (au lieu de le centrer sur du vide)
+  // et on lève la limite de déplacement, sinon la carte remonterait et le cacherait derrière eux.
+  const polaire = b.sud <= -84;
+  if (polaire) milieu.y = sudOuest.y + basDroite.y - map.getSize().y / 2;
+  limiter(map, !polaire);
+  map.flyTo(map.unproject(milieu, zoom), zoom, { animate: anime, duration: 1.4 });
+  map.options.zoomSnap = pas;
 }
 
 export function initContinents({ map }: Options) {
@@ -106,6 +159,7 @@ export function initContinents({ map }: Options) {
     ouvrir(false);
     if (id === "monde") {
       marquer("monde");
+      limiter(map, true);
       map.flyTo(VUE_MONDE.centre, VUE_MONDE.zoom, { animate: !mouvementReduit(), duration: 1.4 });
       return;
     }
@@ -120,20 +174,21 @@ export function initContinents({ map }: Options) {
     pilule.classList.remove("occupe");
     const b = boites.get(id);
     if (!b) return;
-    const m = marges();
     marquer(id);
-    map.flyToBounds(L.latLngBounds([b.sud, b.ouest], [b.nord, b.est]), {
-      paddingTopLeft: m.hautGauche,
-      paddingBottomRight: m.basDroite,
-      maxZoom: 6,
-      animate: !mouvementReduit(),
-      duration: 1.4,
-    });
+    cadrer(map, b, !mouvementReduit());
   }
 
   // dès que la personne déplace elle-même la carte, la sélection n'a plus de sens
   map.on("dragstart", () => marquer(null));
+  map.on("dragend", () => limiter(map, true)); // après l'Antarctique, la limite revient dès qu'on déplace la carte
   // le bouton ↺ ramène aussi à la vue mondiale
-  document.getElementById("zoom-reset")?.addEventListener("click", () => marquer("monde"));
+  document.getElementById("zoom-reset")?.addEventListener("click", () => {
+    marquer("monde");
+    limiter(map, true);
+  });
+  // le seuil de zoom abaissé sur petit écran est rétabli dès qu'on rezoome
+  map.on("zoomend", () => {
+    if (map.getZoom() >= 2 && map.getMinZoom() < 2) map.options.minZoom = 2;
+  });
   return { aller };
 }
