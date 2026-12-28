@@ -1,4 +1,5 @@
 import { initComptes } from "./comptes/ecrans";
+import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
@@ -178,6 +179,7 @@ const comptes = initComptes({
   },
 });
 function renderAuthPanel() { comptes.afficher(); }
+suivreThemeDuCompte(supabase); // mode clair / sombre propre à chaque compte (src/comptes/apparence.ts)
 
 async function loadProfile(userId: string) {
   const { data, error } = await supabase

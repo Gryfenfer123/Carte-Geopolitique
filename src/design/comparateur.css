@@ -109,3 +109,5 @@
   .cmpt-sommaire { display: none; }
   .cmpt-contenu { overflow: visible; padding-inline: 12px; }
 }
+/* En Nuit, le papier est trop clair pour se lire sur la pastille rouge : lettre en bleu le plus sombre. */
+:root[data-theme="nuit"] .cmpt-lettre { color: var(--d-well); }

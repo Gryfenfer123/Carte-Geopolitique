@@ -2,6 +2,7 @@
 // Tout le texte saisi ou venant de la base est posé avec textContent : jamais interprété comme du HTML.
 // Voir docs/specs/comptes.md. La base reste la vraie barrière (acces_v3.sql) ; ce fichier ne fait que l'interface.
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
+import { blocApparence } from "./apparence";
 import { ROLE_LIBELLE, normaliserRole } from "../design/access";
 import { adresseRetourMail, avecDelai, erreurLienMail, interpreterInscription, messageAuthFrancais } from "../inscription";
 import { connexionServeur, oubliServeur } from "./serveur";
@@ -296,6 +297,8 @@ export function initComptes(o: Options) {
       noeuds.push(bloc);
       void blocDemande(zone, verifie);
     }
+
+    noeuds.push(blocApparence());
 
     const mdpBloc = el("details", "cpt-bloc");
     mdpBloc.append(el("summary", undefined, "Changer mon mot de passe"),

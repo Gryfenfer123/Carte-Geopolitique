@@ -1,10 +1,10 @@
 /* Écrans de compte (connexion, inscription, mot de passe oublié, mon compte). Réutilise .auth-form / .auth-submit / .auth-error. */
 .cpt-champ-mdp { position: relative; display: block; }
 .cpt-champ-mdp input { width: 100%; padding-right: 74px; }
-.cpt-oeil { position: absolute; right: 6px; bottom: 5px; background: none; border: 0; color: var(--d-muted, #8a93a6); font: inherit; font-size: 12px; cursor: pointer; padding: 4px 6px; }
-.cpt-aide { font-size: 12px; color: var(--d-muted, #8a93a6); margin: 2px 0 0; line-height: 1.35; }
-.cpt-aide.is-ok { color: #4caf7a; }
-.cpt-aide.is-ko { color: #e0735f; }
+.cpt-oeil { position: absolute; right: 6px; bottom: 5px; background: none; border: 0; color: var(--d-ink-2); font: inherit; font-size: 12px; cursor: pointer; padding: 4px 6px; }
+.cpt-aide { font-size: 12px; color: var(--d-ink-2); margin: 2px 0 0; line-height: 1.35; }
+.cpt-aide.is-ok { color: var(--d-ok); }
+.cpt-aide.is-ko { color: var(--d-danger); }
 .cpt-force { height: 4px; border-radius: 2px; background: rgba(128,128,128,.25); overflow: hidden; margin-top: 4px; }
 .cpt-force > i { display: block; height: 100%; width: 0; background: #e0735f; transition: width .15s; }
 .cpt-force[data-n="2"] > i { background: #d9a441; }
@@ -21,3 +21,6 @@
 .auth-form textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; }
 .cpt-inactif .auth-form { opacity: .45; pointer-events: none; filter: grayscale(1); }
 .cpt-inactif .cpt-info { opacity: 1; font-weight: 600; }
+.cpt-apparence { border: 0; border-top: 1px solid var(--d-line); margin-inline: 0; padding-inline: 0; min-width: 0; }
+.cpt-apparence legend { font-weight: 600; font-size: 13px; padding: 0; }
+.cpt-apparence label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 18px 4px 0; font-size: 13px; cursor: pointer; }

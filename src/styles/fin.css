@@ -20,7 +20,7 @@
   font-size: 13px; width: 22px; height: 22px; border-radius: 6px; flex: none;
 }
 .group-members-toggle:hover, .group-del:hover { background: var(--surface-border); color: var(--accent); }
-.group-del:hover { color: #c0433a; }
+.group-del:hover { color: var(--d-danger); }
 .group-members-editor { padding: 6px 4px 10px 30px; display: flex; flex-direction: column; gap: 6px; }
 .group-editor-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
 .group-editor-meta input[type="text"] {
@@ -60,7 +60,7 @@
    2026-10-16) — voir renderFicheGroupsWidget/groups.ts. */
 .member-chip-clickable { cursor: pointer; }
 .member-chip-clickable:hover { border-color: var(--accent); }
-.member-chip button:hover { color: #c0433a; }
+.member-chip button:hover { color: var(--d-danger); }
 .groups-new { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
 .groups-new input[type="text"] {
   flex: 1; min-width: 120px; box-sizing: border-box; font: 12.5px var(--font-ui); color: var(--text);
@@ -116,7 +116,7 @@ path.no-data { fill: rgba(255, 255, 255, 0.04) !important; }
    double curseur (~558-618, 717-778 dans l'artifact source).
    ========================================================================= */
 .btn-danger {
-  appearance: none; border: none; border-radius: 7px; background: transparent; color: #c0433a;
+  appearance: none; border: none; border-radius: 7px; background: transparent; color: var(--d-danger);
   font-weight: 600; font-family: inherit; font-size: 12.5px; padding: 8px 14px; margin-top: 12px; cursor: pointer;
 }
 .btn-danger:hover { text-decoration: underline; }
@@ -606,7 +606,7 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
   border-left: 1px dashed var(--text-dim); border-right: 1px dashed var(--text-dim);
 }
 .tl-gap.colored { background-color: color-mix(in srgb, var(--tl-color) 22%, transparent); }
-.tl-issues { margin: 14px 0 0; font-size: 12.5px; color: #b3402a; max-width: 640px; white-space: normal; }
+.tl-issues { margin: 14px 0 0; font-size: 12.5px; color: var(--d-danger); max-width: 640px; white-space: normal; }
 .edit-control.tl-tool { display: inline-block; }
 body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-point { display: none; }
 
@@ -649,7 +649,7 @@ body.read-only-mode #timeline-add-period, body.read-only-mode #timeline-add-poin
 .tl-swatch.selected { border-color: var(--text); }
 .tl-sides { display: flex; gap: 8px; }
 .tl-note { margin: 0 0 10px; font-size: 12px; color: var(--text-dim); }
-.tl-error { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; color: #b3402a; }
+.tl-error { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; color: var(--d-danger); }
 .tl-actions { display: flex; align-items: center; gap: 8px; }
 .tl-spacer { flex: 1; }
 .tl-primary { background: var(--accent); color: var(--d-on-accent); border-color: var(--accent); }

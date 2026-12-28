@@ -5,7 +5,7 @@
 .set-section:first-of-type { border-top: 0; padding-top: 4px; }
 .set-section h3 { font: 700 16px/1.2 var(--font-display); color: var(--d-ink); margin: 0 0 6px; }
 .set-help { font: 400 12.5px/1.45 var(--font-ui); color: var(--d-ink-2); margin: 0 0 10px; }
-.set-error { color: var(--d-coral-ink, #b3382c); }
+.set-error { color: var(--d-danger); }
 .set-users { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .set-user { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center;
   background: var(--d-paper-2); border-radius: var(--d-r-s); padding: 10px 12px; }
