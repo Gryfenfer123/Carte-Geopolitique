@@ -7,9 +7,11 @@ import {
   couleurSombre,
   defaultHemicyclePartyRow,
   disposerSieges,
+  elusDuGroupe,
   pourcentage,
   separerPresidence,
   type HemicycleParty,
+  type ListeElus,
 } from "./hemicycleModele";
 
 export * from "./hemicycleModele";
@@ -17,10 +19,24 @@ export * from "./hemicycleModele";
 const NS = "http://www.w3.org/2000/svg";
 const sieges = (n: number) => (n > 1 ? "sièges" : "siège");
 
+// Listes d'élus : chargées à la demande, une seule fois par chambre.
+const listes = new Map<string, Promise<ListeElus | null>>();
+function chargerListe(cle: string): Promise<ListeElus | null> {
+  let p = listes.get(cle);
+  if (!p) {
+    p = fetch(`${import.meta.env?.BASE_URL ?? "/"}data/hemicycles/${encodeURIComponent(cle)}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<ListeElus>) : null))
+      .catch(() => null);
+    listes.set(cle, p);
+    void p.then((l) => l || listes.delete(cle));
+  }
+  return p;
+}
+
 export function buildHemicycleWidget(
   parties: HemicycleParty[],
   totalOverride: number | null | undefined,
-  infos: { president?: string; source?: string } = {}
+  infos: { president?: string; source?: string; elus?: string } = {}
 ): HTMLElement {
   const wrap = document.createElement("div");
   wrap.className = "hemicycle-widget";
@@ -122,7 +138,22 @@ export function buildHemicycleWidget(
     legend.appendChild(row);
   });
 
-  // Souris et doigt : le nom du parti s'affiche au-dessus du siège désigné.
+  // Noms des élus : un par siège de leur groupe (le rang n'est pas la place
+  // réelle dans la salle). Sans liste, la bulle n'indique que le parti.
+  let elus: string[][] = [];
+  const noteElus = document.createElement("div");
+  noteElus.className = "hemicycle-source";
+  if (infos.elus) {
+    void chargerListe(infos.elus).then((l) => {
+      if (!l) return;
+      elus = groupes.map((g) => (g.vacant ? [] : elusDuGroupe(l, g.name)));
+      if (!elus.some((e) => e.length)) return;
+      const date = l.maj.split("-").reverse().join("/");
+      noteElus.textContent = `Noms des élus : ${l.source}, au ${date}. Rangés par ordre alphabétique dans chaque groupe (ce n’est pas leur place dans la salle).`;
+    });
+  }
+
+  // Souris et doigt : l'élu (ou le parti) s'affiche au-dessus du siège désigné.
   const designer = (e: MouseEvent) => {
     const siege = (e.target as Element).closest<SVGCircleElement>(".hemicycle-seat");
     if (!siege) {
@@ -133,7 +164,15 @@ export function buildHemicycleWidget(
     const gi = Number(siege.dataset.groupe);
     const g = groupes[gi];
     const rect = svgWrap.getBoundingClientRect();
-    tip.textContent = `${g.name} — ${g.seats} ${sieges(g.seats)} (${pourcentage(g.seats, total)})`;
+    const personne = elus[gi]?.[points[gi].indexOf(siege)];
+    const parti = `${g.name} — ${g.seats} ${sieges(g.seats)} (${pourcentage(g.seats, total)})`;
+    if (personne) {
+      const fort = document.createElement("strong");
+      fort.textContent = personne;
+      const detail = document.createElement("span");
+      detail.textContent = g.name;
+      tip.replaceChildren(fort, detail);
+    } else tip.textContent = parti;
     tip.style.top = e.clientY - rect.top - 8 + "px";
     tip.classList.add("open");
     // La bulle reste dans le cadre, même près d'un bord.
@@ -164,6 +203,7 @@ export function buildHemicycleWidget(
     wrap.appendChild(bloc);
   }
   wrap.appendChild(legend);
+  if (infos.elus) wrap.appendChild(noteElus);
   if (source) {
     const pied = document.createElement("div");
     pied.className = "hemicycle-source";

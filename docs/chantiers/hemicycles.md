@@ -1,6 +1,8 @@
 # Chantier « hemicycles » (assemblées, sénats) — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-28 — **Noms des élus au survol** (demande de Martin : tous les pays qui ont des données, sinon rien) : listes officielles en fichiers `public/data/hemicycles/`, France (Assemblée 574, Sénat 348). Vérifié : build + 574 noms distincts au survol en navigateur isolé ; non vérifié : site en ligne.
+  Prochaine étape : Royaume-Uni, Canada, Allemagne, Italie, Pologne, puis les autres pays.
 - 2026-12-27 — **Nouvelle présentation** (demande de Martin, point 10) : module aéré, légende une ligne par groupe (sièges et part alignés), présidence sous le perchoir (nouveau champ ; « Président : X » des anciennes fiches reconnu). Vérifié : build + captures Jour/Nuit hors site.
   Prochaine étape : Martin regarde sur le site ; puis remplissage de tous les pays.
 - 2026-12-27 — **Outil refait** (demande de Martin : d'abord l'outil) : dessin pleine largeur avec total au centre, parti mis en avant au survol/clic, saisie qui ne perd plus de ligne en silence. Vérifié : build + essais en navigateur isolé ; non vérifié : dans le site connecté.

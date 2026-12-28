@@ -97,3 +97,7 @@
 #dossier-read-card:has(.hemicycle-widget) #dossier-read-title { margin-bottom: 28px; }
 #dossier-read-card:has(.hemicycle-widget) #dossier-read-body { max-height: none; overflow: visible; }
 #dossier-hemicycle-preview { padding: 16px 4px; }
+
+.hemicycle-tooltip strong { display: block; font-size: 14px; }
+.hemicycle-tooltip span { display: block; color: var(--text-dim); }
+.hemicycle-source:empty { display: none; }

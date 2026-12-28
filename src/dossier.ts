@@ -3310,7 +3310,7 @@ export function initFicheDossierSystem(deps: {
     const { parties, totalSeats, president, source } = saisie;
     const category = ($("dossier-hemicycle-category") as HTMLSelectElement).value || null;
     const sectionId = ($("dossier-hemicycle-section") as HTMLSelectElement).value || null;
-    const hemicycle: HemicycleData = { title, parties, totalSeats, president, source };
+    const hemicycle: HemicycleData = { title, parties, totalSeats, president, source, elus: currentEntries.find((e) => e.id === editingEntryId)?.hemicycle?.elus };
     if (editingEntryId) {
       await updateEntry(editingEntryId, { title, hemicycle, category_id: category, section_id: sectionId });
     } else {

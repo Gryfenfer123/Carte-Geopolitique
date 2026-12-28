@@ -7,7 +7,29 @@ export type HemicycleData = {
   totalSeats?: number | null;
   source?: string;
   president?: string;
+  // Clé d'une liste d'élus (public/data/hemicycles/<clé>.json).
+  elus?: string;
 };
+
+export type ListeElus = {
+  source: string;
+  maj: string;
+  // Nom officiel du groupe -> élus, par ordre alphabétique.
+  groupes: Record<string, string[]>;
+  // Libellé utilisé dans la fiche -> nom officiel, quand ils diffèrent.
+  alias?: Record<string, string>;
+};
+
+const simplifier = (t: string) =>
+  t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+// Élus du parti affiché sous ce nom ; liste vide si on ne les connaît pas.
+export function elusDuGroupe(liste: ListeElus, nom: string): string[] {
+  const voulu = simplifier(nom);
+  const alias = Object.entries(liste.alias || {}).find(([a]) => simplifier(a) === voulu)?.[1];
+  const officiel = simplifier(alias || nom);
+  return Object.entries(liste.groupes).find(([g]) => simplifier(g) === officiel)?.[1] || [];
+}
 
 export const HEMICYCLE_PALETTE = [
   "#5b9fe0", "#e35c50", "#3fbf8f", "#f2a63c", "#7d6fd9",
