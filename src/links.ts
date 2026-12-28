@@ -845,7 +845,7 @@ export function initLinksSystem(deps: {
     ($("link-date-end") as HTMLInputElement).value = opts.dateEnd || "";
     $("link-save-status").textContent = "";
     $("link-delete").style.display = "inline-block";
-    ["groups-panel", "indicators-panel", "appearance-panel"].forEach((pid) =>
+    ["groups-panel", "indicators-panel", "settings-panel"].forEach((pid) =>
       document.getElementById(pid)?.classList.remove("open")
     );
     linkEditor.classList.add("open");

@@ -11,7 +11,7 @@ header.app-header,
 #legend-expand-btn,
 #legend-collapse-btn,
 #export-toggle, #compare-toggle, #info-toggle, #groups-toggle, #indicators-toggle,
-#appearance-toggle, #notions-toggle, #historical-toggle,
+#notions-toggle, #historical-toggle,
 .shell-hidden { display: none !important; }
 
 /* ---------- Bandeaux flottants du haut ---------- */
@@ -163,12 +163,6 @@ header.app-header,
   content: "Calques de la carte"; flex: 0 0 100%;
   font: 700 17px/1.1 var(--font-display); color: var(--d-ink); margin-bottom: 4px;
 }
-#legend .legend-appearance {
-  margin-left: auto; appearance: none; background: transparent; color: var(--d-ink); cursor: pointer;
-  border: 1.5px dashed var(--d-line); border-radius: var(--d-r-pill); padding: 5px 12px 5px 9px;
-  display: inline-flex; align-items: center; gap: 7px; font: 600 12px var(--font-ui);
-}
-#legend .legend-appearance:hover { border-style: solid; border-color: var(--d-ink); background: var(--d-paper-2); }
 #timeline-bar { border-top: 1.5px dashed var(--d-line); padding-top: 12px; }
 .timeline-top { display: flex; justify-content: space-between; font: 600 12.5px var(--font-ui); color: var(--d-ink); margin-bottom: 8px; }
 .rs-track { height: 6px; background: var(--d-line-2); border-radius: 3px; }

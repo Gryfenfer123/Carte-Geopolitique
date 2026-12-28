@@ -30,7 +30,6 @@ const ICONES = {
   sources: SVG('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/>'),
   lune: SVG('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>', 20),
   soleil: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 20),
-  palette: SVG('<circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c1.8 0 3.2-1.4 3.2-3.2A9.7 9.7 0 0 0 12 2Z"/>', 16),
 };
 
 // Petit timbre : la marque du site (bord dentelé, trois strates de papier).
@@ -52,7 +51,6 @@ export const PANNEAUX: { id: string; rail: string }[] = [
   { id: "favorites-panel", rail: "favoris" },
   { id: "sources-panel", rail: "sources" },
   { id: "settings-panel", rail: "parametres" },
-  { id: "appearance-panel", rail: "" },
   { id: "infra-panel", rail: "" },
   { id: "fiche-panel", rail: "" },
 ];
@@ -186,17 +184,9 @@ export function initShell(): void {
   dock.appendChild(jourNuit);
   stage.appendChild(dock);
 
-  // « Apparence » (couleurs de la carte) : un réglage de calques, donc rangé avec la légende — plus de bouton à part.
-  const apparence = document.getElementById("appearance-btn");
-  if (apparence && legendePanel) {
-    apparence.classList.add("legend-appearance");
-    apparence.innerHTML = `${ICONES.palette}<span>Couleurs de la carte</span>`;
-    legendePanel.querySelector("#legend")?.appendChild(apparence);
-  }
-
   // --- retrait de l'ancienne coquille (les éléments utiles ont été déplacés ci-dessus) ----------------
   document.querySelector("header.app-header")?.remove();
-  for (const id of ["export-toggle", "compare-toggle", "info-toggle", "groups-toggle", "indicators-toggle", "appearance-toggle", "notions-toggle", "historical-toggle"]) {
+  for (const id of ["export-toggle", "compare-toggle", "info-toggle", "groups-toggle", "indicators-toggle", "notions-toggle", "historical-toggle"]) {
     const w = document.getElementById(id);
     if (w && !w.querySelector("button")) w.remove();
     else if (w && id !== "historical-toggle") w.classList.add("shell-hidden");

@@ -24,7 +24,7 @@ export type GroupFicheApi = {
 
 const PANEL_ID = "group-fiche-panel";
 /** Les autres panneaux latéraux, à fermer quand celui-ci s'ouvre (ils occupent la même place). */
-const OTHER_PANELS = ["groups-panel", "indicators-panel", "appearance-panel", "infra-panel", "fiche-panel", "compare-panel"];
+const OTHER_PANELS = ["groups-panel", "indicators-panel", "settings-panel", "infra-panel", "fiche-panel", "compare-panel"];
 
 export function createGroupFiche(api: GroupFicheApi) {
   function panel(): HTMLElement {

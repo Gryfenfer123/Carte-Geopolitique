@@ -236,7 +236,8 @@ supabase.auth.onAuthStateChange(async (event, session) => {
   renderAuthPanel();
   applyReadOnlyState();
   // Refresh the selected country panel so the write form appears/disappears.
-  if (selectedCountry) showCountry(selectedCountry);
+  // « USER_UPDATED » = un réglage personnel enregistré : ne pas rouvrir la fiche par-dessus les Paramètres.
+  if (selectedCountry && event !== "USER_UPDATED") showCountry(selectedCountry);
 });
 
 // Lien d'un mail expiré / déjà utilisé : le panneau s'ouvre avec une explication claire.
@@ -727,7 +728,7 @@ ficheDeps.onFicheClose = () => {
 // emplacement à l'écran (haut-droite) : un seul ouvert à la fois, comme
 // closeOtherSidePanels() dans l'artifact (~8308).
 function closeOtherSidePanels(exceptId: string) {
-  ["groups-panel", "indicators-panel", "appearance-panel", "infra-panel", "fiche-panel", "compare-panel", "group-fiche-panel"].forEach((id) => {
+  ["groups-panel", "indicators-panel", "settings-panel", "infra-panel", "fiche-panel", "compare-panel", "group-fiche-panel"].forEach((id) => {
     if (id !== exceptId) document.getElementById(id)?.classList.remove("open");
   });
 }
@@ -738,10 +739,6 @@ document.getElementById("groups-btn")!.addEventListener("click", () => {
 document.getElementById("indicators-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("indicators-panel");
   indicatorsSystem.openPanel();
-});
-document.getElementById("appearance-btn")!.addEventListener("click", () => {
-  closeOtherSidePanels("appearance-panel");
-  indicatorsSystem.openAppearancePanel();
 });
 document.getElementById("notions-btn")!.addEventListener("click", async () => {
   await ensureEncyclopedieSeed(supabase, () => currentSession);

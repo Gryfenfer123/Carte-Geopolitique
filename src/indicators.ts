@@ -18,9 +18,10 @@
 // extraits du même artifact, sont chargés de la même façon.
 // ---------------------------------------------------------------------------
 
-import { peutEditer } from "./design/access";
 import * as d3 from "d3";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { rangementCouleurs } from "./couleursPerso";
+import { ecarts, fusion } from "./couleursPersoModel";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 type OwidCategory = { id: string; label: string; indicators: OwidIndicatorMeta[] };
@@ -164,13 +165,12 @@ export function initIndicatorsSystem(deps: {
       <button id="indicator-ranking" class="btn-small" style="margin-top:16px;margin-right:8px;">Classement et évolution</button>
       <button id="indicator-clear" class="btn-small" style="margin-top:16px;">Retirer de la carte</button>
     </div>
-    <div id="appearance-panel" class="panel side-panel">
-      <button class="close-x" id="appearance-close" aria-label="Fermer">&times;</button>
-      <h2>Apparence</h2>
-      <p class="muted">Toutes les couleurs et dégradés utilisés sur la carte, personnalisables. Les changements s'appliquent immédiatement et sont sauvegardés.</p>
+    <details id="appearance-section" class="set-section" hidden>
+      <summary>Apparence de la carte</summary>
+      <p class="muted">Couleurs et dégradés de la carte. Les changements s'appliquent immédiatement et ne concernent que vous (gardés dans votre compte, ou dans ce navigateur sans compte).</p>
       <div id="appearance-body"></div>
-      <button id="appearance-reset" class="btn-small edit-control" style="margin-top:16px;">Réinitialiser toutes les couleurs</button>
-    </div>
+      <button id="appearance-reset" class="btn-small" style="margin-top:16px;">Revenir aux couleurs du site</button>
+    </details>
   `;
   while (root.firstChild) document.body.appendChild(root.firstChild);
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -198,19 +198,17 @@ export function initIndicatorsSystem(deps: {
     deps.onLinkColorsChanged?.();
   }
 
-  // Seuls les comptes qui peuvent éditer enregistrent l'apparence globale (pendant RLS : schema_v13.sql).
-  let saveAppearanceTimer: number | null = null;
+  // Les choix sont personnels (src/couleursPerso.ts) : « siteAppearance » = ce que voit tout le monde par défaut.
+  let siteAppearance: Appearance = { indicatorGradients: {}, linkColors: {}, mapColors: {} };
+  let pret = false;
+  const rangement = rangementCouleurs(supabase, (perso) => {
+    if (!pret) return;
+    appearance = fusion(siteAppearance, perso);
+    applyAppearance();
+    renderAppearancePanel();
+  });
   function saveAppearance() {
-    const session = deps.getSession();
-    if (!session || !peutEditer(deps.getProfile()?.role)) return; // un réglage d'affichage : enregistré aussi en mode lecture
-    if (saveAppearanceTimer) window.clearTimeout(saveAppearanceTimer);
-    saveAppearanceTimer = window.setTimeout(async () => {
-      try {
-        await supabase.from("app_settings").upsert({ id: "appearance", value: appearance, updated_by: session.user.id });
-      } catch {
-        /* best-effort */
-      }
-    }, 400);
+    rangement.enregistrer(ecarts(siteAppearance, appearance));
   }
 
   async function loadAppearance() {
@@ -234,6 +232,9 @@ export function initIndicatorsSystem(deps: {
     } catch {
       /* garde les valeurs par défaut */
     }
+    siteAppearance = JSON.parse(JSON.stringify(appearance));
+    appearance = fusion(siteAppearance, rangement.lire());
+    pret = true;
     applyAppearance();
     renderAppearancePanel();
   }
@@ -306,13 +307,12 @@ export function initIndicatorsSystem(deps: {
 
   $("appearance-reset").addEventListener("click", () => {
     // eslint-disable-next-line no-alert
-    if (!window.confirm("Réinitialiser toutes les couleurs et dégradés par défaut ?")) return;
-    appearance = JSON.parse(JSON.stringify(defaultAppearance));
+    if (!window.confirm("Abandonner vos couleurs et revenir à celles du site ?")) return;
+    appearance = JSON.parse(JSON.stringify(siteAppearance));
     applyAppearance();
     renderAppearancePanel();
     saveAppearance();
   });
-  $("appearance-close").addEventListener("click", () => $("appearance-panel").classList.remove("open"));
 
   function owidIndicatorMeta(catId: string | null, indId: string | null): OwidIndicatorMeta | null {
     if (!catId || !indId) return null;
@@ -585,8 +585,6 @@ export function initIndicatorsSystem(deps: {
     donneeSurvol,
     openPanel: () => $("indicators-panel").classList.add("open"),
     closePanel: () => $("indicators-panel").classList.remove("open"),
-    openAppearancePanel: () => $("appearance-panel").classList.add("open"),
-    closeAppearancePanel: () => $("appearance-panel").classList.remove("open"),
     redrawOnMapChange: () => applyIndicatorToMap(),
     renderFicheIndicator: renderFicheIndicatorWidget,
     // Pilotage du choix d'indicateur par un autre module (même état que le panneau Indicateurs : la carte se colore pareil).

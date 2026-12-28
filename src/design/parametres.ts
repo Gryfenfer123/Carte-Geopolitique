@@ -1,8 +1,9 @@
-// Onglet « Paramètres » (administrateurs) : comptes et rôles, tableau « qui peut quoi », journal des changements de rôle.
+// Onglet « Paramètres » : « Apparence de la carte » pour tout le monde ; comptes et rôles, tableau « qui peut quoi »
+// et journal des changements de rôle pour les seuls administrateurs.
 //
 // POURQUOI un module à part : main.ts, dossier.ts et style.css ne doivent pas grossir (CONVENTIONS). main.ts n'appelle ici
 // qu'UNE fonction (`majParametres`) quand le compte change. La vraie barrière reste la base (RLS, design_v5.sql) :
-// ce panneau n'existe que pour les administrateurs, mais même un panneau forcé à la main ne pourrait rien changer.
+// ces rubriques ne sont dessinées que pour les administrateurs, et même forcées à la main elles ne changeraient rien.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, verifierChangement, type Compte, type Role } from "./access";
@@ -36,6 +37,8 @@ function creerPanneau(): HTMLElement {
   croix.setAttribute("aria-label", "Fermer");
   croix.addEventListener("click", () => p.classList.remove("open"));
   p.append(croix, noeud("h2", undefined, "Paramètres"));
+  const couleurs = document.getElementById("appearance-section"); // créée par src/indicators.ts, réutilisée telle quelle
+  if (couleurs) { couleurs.hidden = false; p.appendChild(couleurs); }
   p.appendChild(noeud("div", "set-body"));
   document.body.appendChild(p); // au <body> comme la fiche pays : le menu de gauche (shell.ts) repère ainsi le panneau ouvert
   // Le contenu (liste des comptes) se recharge à chaque ouverture : jamais une liste périmée.
@@ -51,7 +54,7 @@ function creerBouton(): HTMLElement | null {
   const b = noeud("button", "rail-item");
   b.type = "button";
   b.dataset.rail = "parametres";
-  b.title = "Paramètres : comptes et droits (administrateurs)";
+  b.title = "Paramètres";
   b.setAttribute("aria-label", "Paramètres");
   b.innerHTML = `${ICONE}<span class="rail-label">Paramètres</span>`;
   b.addEventListener("click", () => {
@@ -196,18 +199,12 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
 
 const ROLE_LABEL = (r: Role) => ROLE_LIBELLE[r];
 
-/** À appeler quand le compte change (connexion, déconnexion). Montre l'onglet aux administrateurs, le retire aux autres. */
+/** À appeler quand le compte change (connexion, déconnexion). Les rubriques d'administration suivent le rôle. */
 export function majParametres(supabase: SupabaseClient, profil: Profil): void {
   const admin = !!profil && peutAdministrer(profil.role);
-  if (!admin) {
-    panneau?.classList.remove("open");
-    bouton?.remove();
-    bouton = null;
-    courant = null;
-    panneau?.querySelector(".set-body")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
-    return;
-  }
-  courant = { supabase, moi: profil! };
   if (!panneau) panneau = creerPanneau();
   if (!bouton || !bouton.isConnected) bouton = creerBouton();
+  courant = admin ? { supabase, moi: profil! } : null;
+  if (!admin) panneau.querySelector(".set-body")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
+  else if (panneau.classList.contains("open")) void dessiner(supabase, profil!);
 }

@@ -235,7 +235,7 @@
    export/comparateur/recherche-dossiers/notions/export-tout), empilée
    au-dessus de #style-switch, mêmes décalages `right` que l'artifact. ---- */
 #info-toggle, #groups-toggle, #indicators-toggle,
-#appearance-toggle, #export-toggle,
+#export-toggle,
 #compare-toggle, #notions-toggle, #historical-toggle {
   /* z-index explicite : sans lui, ces conteneurs (empilement "auto") se
      retrouvaient sous #bottom-panel (la légende, qui peut s'étendre sur
@@ -245,7 +245,7 @@
   z-index: 23;
 }
 #info-toggle button, #groups-toggle button, #indicators-toggle button,
-#appearance-toggle button, #export-toggle button,
+#export-toggle button,
 #compare-toggle button, #notions-toggle button {
   appearance: none; border: none; background: transparent;
   width: 34px; height: 34px; border-radius: 7px;
@@ -253,7 +253,7 @@
   display: flex; align-items: center; justify-content: center;
 }
 #info-toggle button:hover, #groups-toggle button:hover, #indicators-toggle button:hover,
-#appearance-toggle button:hover, #export-toggle button:hover,
+#export-toggle button:hover,
 #compare-toggle button:hover, #notions-toggle button:hover { background: var(--surface-border); }
 
 /* BUG (2026-10-03, re-signalé par Martin : "réordonne bien les menus en
@@ -267,7 +267,6 @@
 #info-toggle { right: 16px; bottom: 56px; }
 #groups-toggle { right: 62px; bottom: 56px; }
 #indicators-toggle { right: 108px; bottom: 56px; }
-#appearance-toggle { right: 154px; bottom: 56px; }
 #export-toggle { right: 200px; bottom: 56px; }
 #compare-toggle { right: 246px; bottom: 56px; }
 #notions-toggle { right: 292px; bottom: 56px; }
