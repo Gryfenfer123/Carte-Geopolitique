@@ -47,3 +47,6 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
 
 - 2026-12-28 — **Hymne national dans les Infos clés** : nouvelle ligne sous « Langue(s) parlée(s) » (icône note de musique), 197 pays renseignés (`design_v9`, exécutée et contrôlée dans la base : 197 lignes, 0 en double), Iran remis au même format ; `keyInfo.ts` reconnaît le libellé « Hymne » (et la faute « Hymne nationale »). Sources et cas particuliers : `docs/sources/design.md`.
   Prochaine étape : relecture par Martin des cas listés en fin de section ; Mauritanie, Sahara occidental sans ligne.
+
+- 2026-12-28 — **Vue par continent recentrée sur la masse terrestre principale** (`continentsModel.ts`) : noyau + rattachements contigus + îles proches (≤ 600 km), îles polaires et outre-mer lointain écartés ; Europe : zoom 3 → 4. Test `npm run test:continents` étendu (Sicile, Irlande, Tasmanie, Cuba, Timor… dedans ; Svalbard, Fidji… dehors).
+  Limite connue : le zoom de la carte reste en niveaux entiers (décision du 2026-10-27, joints entre tuiles) : un continent peut donc laisser de la marge autour de lui.

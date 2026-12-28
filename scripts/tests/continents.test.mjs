@@ -32,4 +32,15 @@ assert.ok(B.oceanie.est < 180 && B.oceanie.ouest > 100, "Océanie raisonnable : 
 assert.ok(B.afrique.ouest > -20, "les îles du Cap-Vert n'étirent pas l'Afrique");
 assert.ok(B.antarctique.sud >= -85 && B.antarctique.ouest === -180 && B.antarctique.est === 180, "Antarctique : tout le tour, limité par la projection");
 assert.ok(B.asie.est > 180, "l'Asie chevauche l'antiméridien (Tchoukotka)");
+// masse terrestre principale : les îles proches y sont, les îles lointaines et polaires non
+assert.ok(B.europe.nord < 72, "ni le Svalbard ni la Nouvelle-Zemble n'étirent l'Europe vers le nord : " + B.europe.nord);
+assert.ok(B.europe.ouest < -20, "l'Islande reste dans l'Europe");
+for (const [id, lon, lat, nom] of [
+  ["europe", 14, 37.5, "Sicile"], ["europe", -8, 53.5, "Irlande"], ["europe", 9, 40, "Sardaigne"],
+  ["oceanie", 146.5, -42, "Tasmanie"], ["amerique-nord", -79, 22, "Cuba"], ["amerique-nord", -72.5, 19, "Haïti"],
+  ["asie", 125, -9, "Timor"], ["asie", 80.7, 7.5, "Sri Lanka"], ["asie", 121, 24, "Taïwan"], ["asie", 143, 43, "Hokkaido"],
+  ["afrique", 47.5, -19, "Madagascar"],
+]) assert.ok(contient(B[id], lon, lat), nom + " est une île proche : doit être dans la boîte " + id);
+assert.ok(B.asie.nord < 78, "ni la Terre du Nord ni les îles de Nouvelle-Sibérie n'étirent l'Asie : " + B.asie.nord);
+assert.ok(B.oceanie.est < 179, "ni Fidji ni les îles du Pacifique n'étirent l'Océanie : " + B.oceanie.est);
 console.log("continents : OK");
