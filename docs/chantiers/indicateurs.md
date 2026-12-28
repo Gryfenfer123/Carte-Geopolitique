@@ -1,5 +1,6 @@
 # Journal — chantier indicateurs
 
+- 2026-12-28 — Fiche pays : « Classement et évolution » remis en valeur (fond coloré, bordure, icône, sous-titre), au même endroit, entre « Chiffres » et « Liens » (demande de Martin). Prochaine étape : son avis à l’écran.
 - 2026-12-28 — Retour de Martin : le bouton « Classement et évolution » de la fiche pays devient discret, placé entre « Chiffres » et « Liens ».
 - 2026-12-28 — Bouton « Classement et évolution » bien visible sur la fiche pays ; vue « Croiser des indicateurs » (`croisement.ts`, 5 courbes, bulle au survol) ; dette publique (FMI). Prochaine étape : la fin de la demande de Martin, message coupé (« une valeur pour… »).
 - 2026-12-28 — Liste « Affiché sur la carte » avec × et « Tout effacer » (`couchesActives.ts` ; petit ajout dans `groups.ts`/`groupLegend.ts`, chantier groupes, à la demande de Martin). Prochaine étape : bouton « Classement et évolution » et courbes à plusieurs indicateurs.

@@ -1,7 +1,14 @@
-/* Carte du pays : bouton « Classement et évolution » (src/boutonClassement.ts). Volontairement discret. */
+/* Carte du pays : bouton « Classement et évolution » (src/boutonClassement.ts). Outil d'analyse : bien visible, distinct des liens. */
 .bouton-classement {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; margin: 6px 0; padding: 6px 10px; cursor: pointer;
-  background: none; color: var(--d-ink-2); border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); font: 13px var(--font-ui);
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 16px 0 4px; padding: 10px 14px 10px 10px; cursor: pointer; text-align: left;
+  background: var(--d-sel); color: var(--d-on-sel); border: 2px solid var(--d-ink); border-radius: var(--d-r-m); font-family: var(--font-ui);
+  box-shadow: 0 3px 0 rgba(var(--d-sh), 0.45); transition: transform 0.08s, box-shadow 0.08s, filter 0.12s;
 }
-.bouton-classement:hover { background: var(--d-hover); color: var(--d-ink); }
-.bouton-classement:focus-visible { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+.bouton-classement:hover { filter: brightness(1.06); }
+.bouton-classement:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(var(--d-sh), 0.45); }
+.bouton-classement:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 3px; }
+.bc-ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--d-r-s); background: var(--d-btn-bg); color: var(--d-btn-fg); }
+.bc-texte { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.bc-titre { font: 700 17px/1.15 var(--font-display); }
+.bc-sous { font: 600 12px/1.25 var(--font-ui); opacity: 0.85; }
+.bc-fleche { flex: none; font-size: 20px; line-height: 1; }
