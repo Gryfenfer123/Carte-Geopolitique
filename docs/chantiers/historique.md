@@ -268,3 +268,9 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **Cause** : les deux boutons venaient de deux styles différents (`btn-primary` sans cadre, 35 px ; `btn-small` avec cadre, ≈ 30 px). **Fait** : nouveau `src/design/fiche-actions.css` (limité à `.fe-actions`) : hauteur 40 px, cadre 1,5 px, texte centré, même police, même largeur (200 px) sur ordinateur ; sur écran étroit (≤ 560 px) ils se partagent la ligne à parts égales ou passent l'un sous l'autre.
 - **Vérifié** (Chrome, site construit) : à 1280 px, jour et nuit, les deux boutons ont même ordonnée, même hauteur (40 px) et même largeur (200 px) ; à 375 px même ordonnée, mêmes 169 × 46,5 px ; captures relues. `npm run check:repo`, `npm run build`.
 - **Non vérifié** : largeurs intermédiaires (le test à 900 px n'a pas trouvé d'État à cliquer), cas du troisième bouton « retour » quand il existe, vrai téléphone, site en ligne (voir ci-dessous).
+
+## 2026-12-28 — Fiche d'État : boutons d'action à droite, l'un sous l'autre (livraison 12)
+- **Demande de Martin** : décaler « Voir sur la carte… » et « Comparer… » vers la droite, ne plus comprimer le titre, les superposer si cela aide ; vérifier titres longs et écrans variés.
+- **Fait** (`src/design/fiche-actions.css`) : sur ordinateur (> 800 px) les deux boutons forment une colonne de 200 px calée à droite en haut du bandeau ; de 800 px à l'écran de téléphone ils passent sous le titre, côte à côte (ou l'un sous l'autre s'ils ne tiennent pas).
+- **Vérifié** (Chrome, site construit) : 1280 px titre court et titre de 90 caractères (le titre se replie sur 4 lignes sans toucher les boutons), 1000, 760 et 375 px ; aucun défilement horizontal ; captures relues.
+- **Non vérifié** : vrai téléphone, présence du bouton « retour » en plus des deux, site en ligne (voir fin du journal).

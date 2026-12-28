@@ -8,6 +8,14 @@
 }
 .fe-actions > .btn-primary { border-color: var(--d-btn-bg); }
 .fe-actions { align-items: stretch; gap: 10px; }
+/* Ordinateur : colonne à droite du bandeau (un bouton au-dessus de l'autre), le titre garde toute la place restante */
+.fe-actions { flex: 0 0 200px; flex-direction: column; flex-wrap: nowrap; margin-left: auto; align-self: flex-start; }
+.fe-actions > .btn-primary, .fe-actions > .btn-small { width: 100%; }
+/* Écran moyen : les boutons passent sous le titre, côte à côte */
+@media (max-width: 800px) {
+  .fe-actions { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; margin-left: 0; }
+  .fe-actions > .btn-primary, .fe-actions > .btn-small { width: auto; flex: 1 1 180px; }
+}
 /* Écran étroit : les boutons se partagent la ligne à parts égales, ou passent l'un sous l'autre s'ils ne tiennent pas */
 @media (max-width: 560px) {
   .fe-actions > .btn-primary,
