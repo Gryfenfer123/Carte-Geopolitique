@@ -36,7 +36,7 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
   return {
     openForEntry: async (id: string) => (await charger()).openForEntry(id),
     openForFiche: async (id: string) => (await charger()).openForFiche(id),
-    showFriseAt: async (friseId: string, eventId: string) => (await charger()).showFriseAt(friseId, eventId),
+    showFriseAt: async (friseId: string, eventId: string, avecFiche?: boolean) => (await charger()).showFriseAt(friseId, eventId, avecFiche),
     closeView: async () => (await charger()).closeView(),
     placeFiche: async (id: string, titre: Parameters<Frise["placeFiche"]>[1]) => (await charger()).placeFiche(id, titre),
   };
@@ -45,8 +45,8 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
 /** Tableau blanc « Favoris » : le code n'est téléchargé qu'au premier clic. */
 export function tableauDiffere(deps: DepsPages, echec: () => void) {
   const charger = uneSeuleFois(async () => {
-    const [{ initTableau }, { listerPages }] = await Promise.all([import("./tableau"), import("./tableauPages")]);
-    return initTableau({ supabase: deps.supabase, pages: () => listerPages(deps) });
+    const [{ initTableau }, { listerPages, pageHorsCatalogue }] = await Promise.all([import("./tableau"), import("./tableauPages")]);
+    return initTableau({ pages: () => listerPages(deps), horsCatalogue: (c) => pageHorsCatalogue(deps, c) });
   }, echec);
   return () => void charger().then((t) => t.ouvrir()).catch(() => {});
 }

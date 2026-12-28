@@ -49,6 +49,7 @@ export const GABARIT_ARBRE = `
            nom (demande de Martin, 2026-10-03) — voir renderFicheLinkBanner. -->
       <button type="button" id="gen-m-fiche-link-banner" class="genealogy-link-banner" style="display:none;"></button>
       <h2 id="gen-member-heading">Membre</h2>
+      <div id="gen-m-favori" class="fav-zone"></div>
       <label class="field-label">Nom</label>
       <input type="text" id="gen-m-name" maxlength="160">
       <label class="field-label">Photo</label>

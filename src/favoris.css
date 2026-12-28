@@ -1,0 +1,24 @@
+/* Bouton « Favori » des pages et son message (src/favoris.ts). Jetons de design uniquement. */
+.fav-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 34px; padding: 5px 14px;
+  font: 600 13px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1px solid var(--d-line-2);
+  border-radius: var(--d-r-pill); cursor: pointer; vertical-align: middle;
+}
+.fav-btn:hover { background: var(--d-paper-2); }
+.fav-btn.actif { background: var(--d-sel); color: var(--d-on-sel); border-color: var(--d-ink); }
+.fav-btn.actif svg { fill: currentColor; }
+.fav-btn.fav-compact { min-height: 0; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+@media (pointer: coarse) { .fav-btn { min-height: 44px; } .fav-btn.fav-compact { width: 40px; height: 40px; min-height: 0; } }
+.fav-zone:not(:empty) { display: block; margin: 8px 0 12px; }
+/* Sur une carte d'un dossier : toujours visible (les écrans tactiles n'ont pas de survol), en haut à gauche. */
+.dossier-entry .fav-compact { position: absolute; top: 8px; left: 8px; z-index: 2; }
+.dossier-entry:has(.fav-compact) { padding-top: 44px; }
+@media (pointer: coarse) { .dossier-entry:has(.fav-compact) { padding-top: 54px; } }
+
+#fav-annonce {
+  display: none; position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20600;
+  align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 16px;
+  background: var(--d-btn-bg); color: var(--d-btn-fg); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); font: 13px var(--font-ui);
+}
+#fav-annonce.open { display: flex; }
+#fav-annonce button { font: 700 13px var(--font-ui); color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px; }

@@ -27,38 +27,77 @@ const eventail = [carte("s", 0, 0), carte("u", 600, -200), carte("v", 600, 0), c
 const departs = M.tracer(eventail, ["u", "v", "w"].map((v) => ({ id: v, de: "s", vers: v, fleche: true }))).map((x) => x.depart.x + "," + x.depart.y);
 assert.equal(new Set(departs).size, 3);
 
-// --- sauvegarde, avec une fausse base ---
-let ligne = null, horloge = 0, erreur = null;
+// --- réunir deux versions ---
+const avec = (...ids) => ({ ...M.vide(), cartes: ids.map((i) => carte(i, 0, 0)) });
+const refs = (x) => (x?.cartes ?? []).map((c) => c.id).sort();
+assert.deepEqual(refs(M.fusion(avec("a", "b"), avec("a", "b", "c"), avec("b", "d"))), ["b", "c", "d"], "ajouts des deux côtés gardés, retrait d'ailleurs respecté");
+assert.deepEqual(refs(M.fusion(M.vide(), avec("a"), { ...M.vide(), cartes: [{ ...carte("z", 0, 0), ref: "r:a" }] })), ["a"], "jamais deux fois la même page");
+assert.equal(M.lire({ cartes: [carte("a", 0, 0), { ...carte("z", 0, 0), ref: "r:a" }] }).cartes.length, 1);
+
+// --- sauvegarde, avec une fausse base (une ligne par compte, envoi refusé si la date a bougé) ---
+let ligne = null, erreur = null;
 const base = {
-  from: () => ({
-    select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: erreur ? null : ligne, error: erreur }) }) }),
-    upsert: (v) => ({ select: () => ({ single: async () => {
-      if (erreur) return { data: null, error: erreur };
-      ligne = { data: v.data, updated_at: "t" + ++horloge };
-      return { data: ligne, error: null };
-    } }) }),
-  }),
+  from: () => {
+    const f = {};
+    let action = null;
+    const requete = {
+      select: () => requete,
+      eq: (k, v) => ((f[k] = v), requete),
+      update: (l) => ((action = ["update", l]), requete),
+      insert: (l) => ((action = ["insert", l]), requete),
+      maybeSingle: async () => (erreur ? { data: null, error: erreur } : { data: ligne && structuredClone(ligne), error: null }),
+      then: (ok, non) => {
+        let r;
+        if (erreur) r = { data: null, error: erreur };
+        else if (action[0] === "insert") r = ligne ? { data: null, error: { code: "23505" } } : ((ligne = structuredClone(action[1])), { data: [{ updated_at: ligne.updated_at }], error: null });
+        else if (ligne && ligne.updated_at === f.updated_at) r = ((ligne = { ...ligne, ...structuredClone(action[1]) }), { data: [{ updated_at: ligne.updated_at }], error: null });
+        else r = { data: [], error: null };
+        return Promise.resolve(r).then(ok, non);
+      },
+    };
+    return requete;
+  },
 };
-const avec = (id) => ({ ...M.vide(), cartes: [carte(id, 0, 0)] });
-const noms = (x) => x.cartes.map((c) => c.id);
-let s = creerStockage(base, () => {});
-s.enregistrer(avec("anonyme"));                       // avant connexion
-assert.deepEqual(noms(await s.charger("u1")), ["anonyme"], "le tableau préparé avant connexion est repris");
+const attendre = () => new Promise((r) => setTimeout(r, 3)); // deux écritures n'ont jamais la même date
+const nouveau = () => creerStockage(base, () => {}, (x) => (recu = x));
+let recu = null;
+
+// Un favori ajouté sans compte rejoint le compte à la connexion, même si le compte a déjà un tableau.
+let s = nouveau();
+const anonyme = await s.charger(null);
+anonyme.cartes.push(carte("anon", 0, 0));
+s.enregistrer(anonyme);
+ligne = { user_id: "u1", data: avec("compte"), updated_at: "2026-01-01T00:00:00.000Z" };
+assert.deepEqual(refs(await s.charger("u1")), ["anon", "compte"]);
 await s.envoyer();
-assert.deepEqual(noms(ligne.data), ["anonyme"]);
-ligne = { data: avec("autre-appareil"), updated_at: "t99" };
-s = creerStockage(base, () => {});
-assert.deepEqual(noms(await s.charger("u1")), ["autre-appareil"], "le compte, plus récent, l'emporte");
-erreur = { code: "XX", message: "réseau" };
-s.enregistrer(avec("hors-ligne"));
+assert.deepEqual(refs(ligne.data), ["anon", "compte"]);
+assert.equal(memoire.get("atlas-tableau:anonyme"), undefined);
+
+// Deux appareils : le second ne doit pas effacer ce que le premier vient d'ajouter.
+const telephone = await s.charger("u1");
+ligne = { ...ligne, data: { ...ligne.data, cartes: [...ligne.data.cartes, carte("pc", 0, 0)] }, updated_at: "2026-02-02T00:00:00.000Z" };
+await attendre();
+telephone.cartes.push(carte("tel", 0, 0));
+s.enregistrer(telephone);
 await s.envoyer();
-assert.deepEqual(noms(ligne.data), ["autre-appareil"]);
+assert.deepEqual(refs(ligne.data), ["anon", "compte", "pc", "tel"]);
+assert.deepEqual(refs(recu), ["anon", "compte", "pc", "tel"], "l'écran reçoit la version réunie");
+
+// Retour sur l'onglet : un retrait fait ailleurs apparaît.
+ligne = { ...ligne, data: avec("pc"), updated_at: "2026-03-03T00:00:00.000Z" };
+await s.rafraichir();
+assert.deepEqual(refs(recu), ["pc"]);
+
+// Hors ligne : gardé sur l'appareil, envoyé ensuite, y compris après fermeture du site.
+erreur = { code: "XX" };
+const hl = await s.charger("u1");
+hl.cartes.push(carte("hors", 0, 0));
+s.enregistrer(hl);
+await s.envoyer();
 erreur = null;
-s = creerStockage(base, () => {});
-assert.deepEqual(noms(await s.charger("u1")), ["hors-ligne"]);
-await s.envoyer();
-assert.deepEqual(noms(ligne.data), ["hors-ligne"], "le travail fait hors ligne est envoyé ensuite");
+assert.deepEqual(refs(await nouveau().charger("u1")), ["hors", "pc"], "rouvert plus tard : rien n'est perdu");
+
 erreur = { code: "XX" };
 memoire.clear();
-assert.equal(await creerStockage(base, () => {}).charger("u2"), null, "compte illisible sans copie : on n'écrit rien");
+assert.equal(await nouveau().charger("u2"), null, "compte illisible sans copie : on n'écrit rien");
 console.log("✔ tableau : tous les tests passent");

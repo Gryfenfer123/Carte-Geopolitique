@@ -700,11 +700,10 @@ export function initSearchSystem(deps: {
     auCalme(() => searchIndexAll());
   }
 
-  /** Toutes les pages connues de la recherche, et les entrées étoilées : sert au tableau Favoris (tableauPages.ts). */
+  /** Toutes les pages connues de la recherche : sert au tableau Favoris (tableauPages.ts). */
   async function catalogue() {
     await Promise.all([ensureDossierIndexLoaded(true), ensureLinkIndexLoaded(supabase, !isLinkIndexFresh())]);
-    const favoris = new Set((dossierIndexCache?.entries ?? []).filter((r) => r.favorite).map((r) => r.id));
-    return { pages: searchIndexAll(), favoris };
+    return searchIndexAll();
   }
 
   return { catalogue, ouvrirResultat: selectResult, renderSourcesPanel, preparer };

@@ -87,7 +87,8 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   ouvrir.removeAttribute("style");
 
   const haut = el("div", "card-top");
-  haut.append(tete, chiffres, ouvrir);
+  const favori = $("fiche-favori"); // bouton « Favori » (src/favoris.ts)
+  haut.append(tete, chiffres, ouvrir, ...(favori ? [favori] : []));
 
   // --- rubriques ----------------------------------------------------------------------------------------------
   const sInfos = rubrique("infos", "Infos clés");

@@ -149,27 +149,25 @@
    `.dossier-entry` (où ce comportement a du sens — ailleurs le bouton
    doit rester visible en permanence, via l'inline
    `style="position:static;opacity:1;"` déjà en place). */
-.entry-del, .entry-edit, .entry-replace-photo, .entry-fav, .entry-history {
+.entry-del, .entry-edit, .entry-replace-photo, .entry-history {
   display: inline-flex; align-items: center; justify-content: center;
   appearance: none; border: none; background: transparent; cursor: pointer;
   font-size: 15px; color: var(--text-dim); width: 24px; height: 24px; border-radius: 6px;
   transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
 }
-.entry-del:hover, .entry-edit:hover, .entry-replace-photo:hover, .entry-fav:hover, .entry-history:hover {
+.entry-del:hover, .entry-edit:hover, .entry-replace-photo:hover, .entry-history:hover {
   background: var(--surface-border); color: var(--accent);
 }
 .dossier-entry .entry-del, .dossier-entry .entry-edit, .dossier-entry .entry-replace-photo,
-.dossier-entry .entry-fav, .dossier-entry .entry-history {
+.dossier-entry .entry-history {
   position: absolute; top: 8px; opacity: 0;
 }
 .dossier-entry:hover .entry-del, .dossier-entry:hover .entry-edit, .dossier-entry:hover .entry-replace-photo,
-.dossier-entry:hover .entry-fav, .dossier-entry:hover .entry-history { opacity: 1; }
+.dossier-entry:hover .entry-history { opacity: 1; }
 .dossier-entry .entry-del { right: 8px; }
 .dossier-entry .entry-edit { right: 34px; }
 .dossier-entry .entry-replace-photo { right: 60px; }
-.dossier-entry .entry-fav { right: 86px; }
 .dossier-entry .entry-history { right: 112px; }
-.dossier-entry .entry-fav.active { opacity: 1; color: var(--accent); }
 .dossier-entry .entry-meta { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 12px; }
 .dossier-entry .entry-date-hover { opacity: 0; transition: opacity 120ms ease; }
 .dossier-entry:hover .entry-date-hover { opacity: 1; }
@@ -184,7 +182,7 @@
 #dossier-theme-view.reading-mode .entry-preview { display: none; }
 #dossier-theme-view.reading-mode .entry-body { display: block; font-size: 14px; line-height: 1.65; }
 #dossier-theme-view.reading-mode .entry-del, #dossier-theme-view.reading-mode .entry-edit,
-#dossier-theme-view.reading-mode .entry-replace-photo, #dossier-theme-view.reading-mode .entry-fav,
+#dossier-theme-view.reading-mode .entry-replace-photo,
 #dossier-theme-view.reading-mode .entry-history, #dossier-theme-view.reading-mode .dossier-add-bar,
 #dossier-theme-view.reading-mode .dossier-section-actions { display: none !important; }
 #dossier-theme-view.reading-mode #dossier-inner { max-width: 680px; }

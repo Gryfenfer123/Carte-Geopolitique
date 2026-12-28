@@ -194,3 +194,9 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Année de changement = nouveau drapeau ; périodes qui se chevauchent pour un même État = les deux écartées ; image libre (domaine public/CC0/CC BY/CC BY-SA lu sur Commons), SVG ≤ 60 Ko, copiée dans `public/data/historique/drapeaux/` (pas de lien direct vers Commons) avec lien vers la page source.
 - Le site ne sait pas si un territoire était un État souverain à l'époque : on ne l'affirme pas, la mention « aucun drapeau référencé » reste neutre.
 - Wikidata/Commons = pistes recoupées entre elles (règle 8) ; extension de la couverture seulement avec source solide, à la demande de Martin.
+
+## 2026-12-28 — Favoris : un seul bouton « ★ Favori », plein écran
+- **Demande de Martin** (audit) : le même bouton sur toutes les pages. **Une page est en favori si, et seulement si, sa carte est sur le tableau** : pas de doublon possible, bouton et tableau toujours d'accord.
+- Les favoris sont personnels. L'ancienne étoile commune des entrées (`dossier_entries.favorite`, réservée aux modérateurs) n'est plus affichée ; la colonne est conservée.
+- Le tableau s'ouvre en plein écran, comme la vue historique. Les dossiers, arbres, frises et fiches s'ouvrent par-dessus.
+- Deux appareils : les changements sont fusionnés, pas écrasés. Les favoris posés sans être connecté rejoignent le compte à la connexion.

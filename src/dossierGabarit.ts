@@ -8,6 +8,7 @@ export const GABARIT_DOSSIER = `
         <svg class="icon-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
         Ouvrir le dossier complet
       </button>
+      <div id="fiche-favori" class="fav-zone"></div>
       <label class="field-label">Dirigeants</label>
       <div id="fiche-leaders-list"></div>
       <button type="button" id="fiche-leaders-add" class="btn-small edit-control">&#43; Ajouter un dirigeant</button>
@@ -28,6 +29,7 @@ export const GABARIT_DOSSIER = `
         <button id="dossier-back" class="btn-small">&larr; Retour à la carte</button>
         <h1 id="dossier-title"><span id="dossier-title-flag" style="margin-right:8px;"></span><span id="dossier-title-text">Pays</span></h1>
         <div id="dossier-subtitle" class="muted">Dossier complet</div>
+        <div id="dossier-favori" class="fav-zone"></div>
 
         <div id="dossier-summary">
           <div id="dossier-summary-themes"></div>
@@ -222,6 +224,7 @@ export const GABARIT_DOSSIER = `
             <button id="dossier-read-back" class="btn-small">&larr; Retour</button>
             <button id="dossier-read-frise" class="btn-small" style="display:none;">Voir sur la frise</button>
             <button id="dossier-read-place-frise" class="btn-small" style="display:none;">Placer sur une frise</button>
+            <span id="dossier-read-favori"></span>
             <button id="dossier-read-edit" class="btn-small">&#9998; Modifier</button>
           </div>
           <div id="dossier-read-card" class="dossier-entry text">

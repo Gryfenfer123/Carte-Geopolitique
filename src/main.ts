@@ -26,6 +26,7 @@ import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initContinents } from "./continentsCarte";
+import { initFavoris } from "./favoris";
 import { initCompareSystem } from "./comparateur";
 import "./classement.css"; // le code du classement est chargé à la demande, son style reste à sa place
 import "./croisement.css";
@@ -2211,6 +2212,7 @@ ficheDeps.onOpenFriseEntry = (entry) => {
   void friseSystem.openForEntry(entry.id);
 };
 
+initFavoris(supabase); // boutons « Favori » des pages et tableau
 const searchSystem = initSearchSystem({
   supabase,
   getSession: () => currentSession,
@@ -2245,6 +2247,9 @@ const ouvrirTableau = tableauDiffere(
     ouvrirArbre: (id) => openOwnerTree("entry", id),
     ouvrirFrise: (id) => friseSystem.openForEntry(id),
     nomDossier: getOwnerLabel,
+    fiches: carteFiches,
+    ouvrirEtat: (nom, id) => import("./historiqueFiche").then((m) => m.ouvrirFicheParNom(nom, id)).catch(signalerEchecChargement),
+    ouvrirEvenement: (friseId, eventId) => friseSystem.showFriseAt(friseId, eventId, true),
   },
   signalerEchecChargement,
 );

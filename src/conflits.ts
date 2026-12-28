@@ -2,6 +2,7 @@
 // Pas de case dans la légende (demande de Martin, 2026-12-28) : un seul événement à la fois, temporaire,
 // retiré depuis la liste « Affiché sur la carte » (couchesActives.ts).
 import L from "leaflet";
+import { fermerTableauFavoris } from "./favoris";
 import { conflitDeLaFiche } from "./conflitsModel";
 import type { Conflit } from "./conflitsModel";
 
@@ -91,6 +92,7 @@ export function brancherConflits(map: L.Map, o: OptionsConflits): void {
     prevenir();
     document.getElementById("dossier-back")?.click();
     o.degager();
+    fermerTableauFavoris(); // en plein écran, il cacherait la carte
 
     const plusieurs = c.points.length > 1;
     const limites = L.latLngBounds(c.points.map((p) => [p.lat, p.lon] as [number, number]));

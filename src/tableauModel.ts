@@ -16,6 +16,7 @@ export const ESPACE_MIN = { w: 240, h: 160 };
 export const NB_TEINTES = 6;
 
 export const vide = (): Tableau => ({ version: 1, cartes: [], espaces: [], liens: [], vue: { x: 0, y: 0, z: 1 } });
+export const TEINTE_PAR_TYPE: Record<string, number> = { Pays: 1, Organisation: 2, Groupe: 2, Texte: 3, Photo: 5, Lien: 5, Personne: 6, Arbre: 6, Frise: 4, Événement: 4, Encyclopédie: 4, "Sous-catégorie": 4 };
 export const identifiant = (): string => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 
 const nombre = (v: unknown, defaut: number): number => (typeof v === "number" && Number.isFinite(v) ? v : defaut);
@@ -29,7 +30,7 @@ export function lire(brut: unknown): Tableau {
   const b = brut as Record<string, unknown>;
   const liste = (v: unknown) => (Array.isArray(v) ? (v.filter((e) => e && typeof e === "object") as Record<string, unknown>[]) : []);
   for (const c of liste(b.cartes)) {
-    if (!texte(c.id) || !texte(c.ref)) continue;
+    if (!texte(c.id) || !texte(c.ref) || t.cartes.some((x) => x.ref === texte(c.ref))) continue; // une page n'y est qu'une fois
     t.cartes.push({
       id: texte(c.id), ref: texte(c.ref), titre: texte(c.titre), type: texte(c.type), contexte: texte(c.contexte), extrait: texte(c.extrait),
       teinte: teinte(c.teinte), x: nombre(c.x, 0), y: nombre(c.y, 0),
@@ -180,4 +181,37 @@ export function tracer(cartes: Carte[], liens: Lien[]): Trace[] {
     const k = courbe(ancre(a, ca, fa), ca, ancre(b, cb, fb), cb);
     return { id: l.id, d: `M${n(k[0].x)} ${n(k[0].y)}C${n(k[1].x)} ${n(k[1].y)} ${n(k[2].x)} ${n(k[2].y)} ${n(k[3].x)} ${n(k[3].y)}`, milieu: point(k, 0.5), depart: k[0], arrivee: k[3], sens: NORMALE[cb] };
   });
+}
+
+// --- Réunir deux versions du même tableau -------------------------------------
+// « socle » = la dernière version connue des deux côtés. Ce qui a changé ici est gardé, ce qui a changé ailleurs
+// aussi ; un retrait l'emporte sur un déplacement. Une page n'y figure jamais deux fois.
+
+export function fusion(socle: Tableau, ici: Tableau, ailleurs: Tableau): Tableau {
+  const reunir = <T extends { id: string }>(s: T[], a: T[], b: T[]): T[] => {
+    const avant = new Map(s.map((x) => [x.id, JSON.stringify(x)]));
+    const la = new Map(b.map((x) => [x.id, x]));
+    const moi = new Set(a.map((x) => x.id));
+    const out: T[] = [];
+    for (const x of a) {
+      const y = la.get(x.id);
+      if (y) out.push(avant.get(x.id) === JSON.stringify(x) ? y : x);
+      else if (!avant.has(x.id)) out.push(x); // ajouté ici
+    }
+    for (const y of b) if (!moi.has(y.id) && !avant.has(y.id)) out.push(y); // ajouté ailleurs
+    return out;
+  };
+  const cartes: Carte[] = [];
+  const remplacee = new Map<string, string>();
+  for (const c of reunir(socle.cartes, ici.cartes, ailleurs.cartes)) {
+    const deja = cartes.find((x) => x.ref === c.ref);
+    if (deja) remplacee.set(c.id, deja.id);
+    else cartes.push(c);
+  }
+  const t: Tableau = { version: 1, cartes, espaces: reunir(socle.espaces, ici.espaces, ailleurs.espaces), liens: [], vue: ici.cartes.length || ici.espaces.length ? ici.vue : ailleurs.vue };
+  for (const l of reunir(socle.liens, ici.liens, ailleurs.liens)) {
+    const lien = lier(t, remplacee.get(l.de) ?? l.de, remplacee.get(l.vers) ?? l.vers);
+    if (lien) lien.fleche = l.fleche;
+  }
+  return t;
 }

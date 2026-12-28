@@ -42,6 +42,7 @@
 // jamais de framework.
 // ---------------------------------------------------------------------------
 
+import { poserFavori } from "./favoris";
 import { peutEditer } from "./design/access";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
@@ -1844,6 +1845,7 @@ export function initGenealogySystem(deps: {
     const m = id ? members.find((x) => x.id === id) || null : null;
     renderFicheLinkBanner(m?.name || null);
     $("gen-member-heading").textContent = m ? "Modifier le membre" : "Nouveau membre";
+    poserFavori($("gen-m-favori"), m ? { ref: "genealogy-member:" + m.id, titre: m.name || "Sans nom", type: "Personne" } : null);
     ($("gen-m-name") as HTMLInputElement).value = m?.name || "";
     ($("gen-m-birth") as HTMLInputElement).value = m?.birth_year != null ? String(m.birth_year) : "";
     ($("gen-m-death") as HTMLInputElement).value = m?.death_year != null ? String(m.death_year) : "";
@@ -1874,6 +1876,7 @@ export function initGenealogySystem(deps: {
     setMemberFieldsDisabled(true);
     renderFicheLinkBanner(m.name || null);
     $("gen-member-heading").textContent = m.name;
+    poserFavori($("gen-m-favori"), { ref: "genealogy-member:" + m.id, titre: m.name || "Sans nom", type: "Personne" });
     ($("gen-m-name") as HTMLInputElement).value = m.name || "";
     ($("gen-m-birth") as HTMLInputElement).value = m.birth_year != null ? String(m.birth_year) : "";
     ($("gen-m-death") as HTMLInputElement).value = m.death_year != null ? String(m.death_year) : "";

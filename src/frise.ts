@@ -21,6 +21,7 @@
 // l'appli, voir dossier.ts::isAdmin et schema_v13/v28).
 // ---------------------------------------------------------------------------
 
+import { boutonFavori } from "./favoris";
 import { peutEditer } from "./design/access";
 import { GABARIT_FRISE } from "./friseGabarit";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
@@ -2004,6 +2005,7 @@ export function initTimelineSystem(deps: {
     d.className = "tl-card-date";
     d.textContent = dateRangeText(p) + " · " + categoryName(p.categoryId);
     content.append(h, d);
+    if (frise) content.appendChild(boutonFavori({ ref: `evenement:${frise.id}:${p.eventId}`, titre: p.title, type: "Événement", contexte: [dateRangeText(p), frise.title].filter(Boolean).join(" · ") }));
     const excerpt = document.createElement("p");
     excerpt.className = "tl-panel-text";
     content.appendChild(excerpt);
@@ -2535,11 +2537,15 @@ export function initTimelineSystem(deps: {
   }
 
   // Ouvre une frise et met un point en évidence (depuis le dialogue des placements).
-  async function showFriseAt(friseId: string, eventId: string) {
+  async function showFriseAt(friseId: string, eventId: string, avecFiche = false) {
     if ($("timeline-view").classList.contains("open")) await goTo(friseId);
     else await openFromDossier(friseId);
     const pt = points.find((p) => p.eventId === eventId);
-    if (pt) setTimeout(() => focusPoint(pt), 80);
+    if (pt) setTimeout(() => {
+      focusPoint(pt);
+      const el = avecFiche ? pointEls.get(pt.eventId) : undefined;
+      if (el) openPointCard(pt, el); // depuis les favoris : la page de l'événement, avec son bouton
+    }, 80);
   }
   const immersive = initFriseImmersive({
     main: $("timeline-main"),

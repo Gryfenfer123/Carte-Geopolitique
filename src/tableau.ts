@@ -5,17 +5,17 @@
 // de gauche (design/shell.ts) et le bouton Retour (design/navHistory.ts) le reconnaissent sans changement.
 
 import "./tableau.css";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  CARTE_MIN, ESPACE_MIN, NB_TEINTES, cadrer, contenu, identifiant, lier, placeLibre, retirer, tracer, vide, zoomer,
+  CARTE_MIN, ESPACE_MIN, NB_TEINTES, TEINTE_PAR_TYPE, cadrer, contenu, identifiant, lier, placeLibre, retirer, tracer, vide, zoomer,
   type Carte, type Espace, type Rect, type Tableau,
 } from "./tableauModel";
-import { creerStockage, type Etat } from "./tableauStore";
+import { favoris } from "./favoris";
+import type { Etat } from "./tableauStore";
 
-export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; favori: boolean; ouvrir: () => unknown };
-export type DepsTableau = { supabase: SupabaseClient; pages: () => Promise<Page[]> };
+export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; surLaCarte?: boolean; ouvrir: () => unknown };
+/** `horsCatalogue` : pages qui ne sont pas dans la recherche (fiches de la carte, États, événements). */
+export type DepsTableau = { pages: () => Promise<Page[]>; horsCatalogue: (c: Carte) => Page | null };
 
-const TEINTE_PAR_TYPE: Record<string, number> = { Pays: 1, Organisation: 2, Groupe: 2, Texte: 3, Photo: 5, Lien: 5, Personne: 6, Arbre: 6, Frise: 4, Encyclopédie: 4, "Sous-catégorie": 4 };
 const SVG_NS = "http://www.w3.org/2000/svg";
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -45,7 +45,6 @@ type Geste =
 export function initTableau(deps: DepsTableau) {
   let t: Tableau = vide();
   let pret = false; // faux tant que le tableau n'est pas lu : rien ne doit être enregistré par-dessus
-  let uid: string | null = null;
   let selection = new Set<string>();
   let relierDepuis: string | null = null;
   let geste: Geste | null = null;
@@ -71,11 +70,7 @@ export function initTableau(deps: DepsTableau) {
   const bMoins = bouton("−", "Dézoomer", () => zoomCentre(1 / 1.2));
   const niveau = bouton("100 %", "Revenir à 100 %", () => zoomCentre(1 / t.vue.z), "tb-btn tb-niveau");
   const bPlus = bouton("+", "Zoomer", () => zoomCentre(1.2));
-  const fermer = bouton("×", "Fermer les favoris", () => {
-    racine.classList.remove("open");
-    tiroir(false);
-    void stockage.envoyer();
-  }, "tb-btn close-x");
+  const fermer = bouton("", "Fermer les favoris", () => fermerTableau(), "tb-btn close-x");
   outils.append(bAjouter, bEspace, bAnnuler, bVoir, bMoins, niveau, bPlus, fermer);
   barre.append(titre, etat, outils);
 
@@ -114,7 +109,7 @@ export function initTableau(deps: DepsTableau) {
     "hors-ligne": "Compte injoignable : enregistré sur cet appareil",
     erreur: "Impossible d'enregistrer",
   };
-  const stockage = creerStockage(deps.supabase, (e) => {
+  favoris.surEtat((e) => {
     etat.textContent = messages[e];
     etat.dataset.etat = e;
   });
@@ -126,7 +121,7 @@ export function initTableau(deps: DepsTableau) {
     if (annulations.length > 60) annulations.shift();
   }
   function change() {
-    if (pret) stockage.enregistrer(t);
+    if (pret) favoris.enregistrer();
     dessiner();
   }
   function annuler() {
@@ -141,8 +136,10 @@ export function initTableau(deps: DepsTableau) {
   function vueChangee() {
     appliquerVue();
     window.clearTimeout(minuterieVue);
-    minuterieVue = window.setTimeout(() => pret && stockage.enregistrer(t), 600);
+    minuterieVue = window.setTimeout(() => pret && favoris.enregistrer(), 600);
   }
+
+  const pageDe = (c: Carte): Page | null => parRef.get(c.ref) ?? deps.horsCatalogue(c);
 
   // --- dessin -----------------------------------------------------------------
   function appliquerVue() {
@@ -202,7 +199,7 @@ export function initTableau(deps: DepsTableau) {
     });
     synchroniser<Carte>(coucheCartes, t.cartes, creerCarte, (e, c) => {
       placer(e, c);
-      const page = parRef.get(c.ref);
+      const page = pageDe(c);
       e.style.setProperty("--teinte", `var(--d-cat-${c.teinte})`);
       e.querySelector(".tb-type")!.textContent = c.type;
       e.querySelector(".tb-nom")!.textContent = page?.titre ?? c.titre;
@@ -365,10 +362,11 @@ export function initTableau(deps: DepsTableau) {
   }
   function ouvrir(id: string) {
     const c = t.cartes.find((x) => x.id === id);
-    const page = c && parRef.get(c.ref);
+    const page = c && pageDe(c);
     if (!page) return;
-    void stockage.envoyer();
+    void favoris.envoyer();
     tiroir(false);
+    if (page.surLaCarte) fermerTableau(); // le tableau est en plein écran : on le retire pour voir la carte
     void page.ouvrir();
   }
 
@@ -393,14 +391,13 @@ export function initTableau(deps: DepsTableau) {
       }
     };
     const correspond = (p: Page) => !q || sansAccents(p.titre + " " + p.contexte + " " + p.type).includes(q);
-    section("★ Pages étoilées", pages.filter((p) => p.favori && correspond(p)));
     if (q) {
-      const trouvees = pages.filter((p) => !p.favori && correspond(p));
+      const trouvees = pages.filter(correspond);
       trouvees.sort((a, b) => Number(!sansAccents(a.titre).startsWith(q)) - Number(!sansAccents(b.titre).startsWith(q)));
       section("Résultats", trouvees.slice(0, 60));
       if (!listePages.childElementCount) listePages.appendChild(el("p", "muted", "Aucune page trouvée."));
     } else {
-      section("Pays", pages.filter((p) => p.type === "Pays" && !p.favori).sort((a, b) => a.titre.localeCompare(b.titre, "fr")));
+      section("Pays", pages.filter((p) => p.type === "Pays").sort((a, b) => a.titre.localeCompare(b.titre, "fr")));
     }
   }
   async function chargerPages() {
@@ -618,43 +615,55 @@ export function initTableau(deps: DepsTableau) {
     }
   });
   document.addEventListener("keyup", (e) => { if (e.key === " ") espacePresse = false; });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") void stockage.envoyer(); });
-  window.addEventListener("online", () => { if (stockage.enAttente()) void stockage.envoyer(); });
 
-  // --- ouverture et changement de compte ------------------------------------------
-  let chargement = 0;
-  async function charger() {
-    const numero = ++chargement;
-    const { data } = await deps.supabase.auth.getSession();
-    const moi = data.session?.user.id ?? null;
-    if (moi !== uid) annulations = [];
-    uid = moi;
-    pret = false;
-    selection.clear();
-    relierDepuis = null;
-    t = vide();
+  // --- ouverture, fermeture, changements venus d'ailleurs --------------------------
+  /** Reprend le tableau tel que les favoris le connaissent. */
+  function reprendre() {
+    if (t !== favoris.tableau()) {
+      t = favoris.tableau();
+      selection.clear();
+      relierDepuis = null;
+    }
+    pret = favoris.pret();
+  }
+  favoris.surChangement((externe) => {
+    if (!racine.classList.contains("open")) return;
+    if (externe) {
+      annulations = []; // annuler ne doit pas défaire un favori ajouté ou retiré ailleurs
+      reprendre();
+      selection = new Set([...selection].filter((id) => [...t.cartes, ...t.espaces, ...t.liens].some((x) => x.id === id)));
+      inspecter();
+    }
+    dessiner();
+  });
+
+  function fermerTableau() {
+    racine.classList.remove("open");
+    tiroir(false);
+    void favoris.envoyer();
+  }
+  async function ouvrirTableau() {
+    if (racine.classList.contains("open")) return;
+    racine.classList.add("open");
+    annulations = [];
+    reprendre();
     dessiner();
     inspecter();
-    const lu = await stockage.charger(moi);
-    if (numero !== chargement) return;
-    if (!lu) {
+    void chargerPages();
+    if (!(await favoris.charger())) {
       accueil.textContent = "Impossible de lire votre tableau pour le moment. Fermez puis rouvrez les favoris : rien n'a été modifié.";
       accueil.hidden = false;
       return;
     }
-    t = lu;
-    pret = true;
+    await favoris.rafraichir();
+    reprendre();
     dessiner();
+    // Des cartes existent mais aucune n'est à l'écran (ajoutées depuis une page) : on les montre.
+    const visible = [...t.cartes, ...t.espaces].some((r) => {
+      const x = r.x * t.vue.z + t.vue.x, y = r.y * t.vue.z + t.vue.y;
+      return x < surface.clientWidth - 40 && y < surface.clientHeight - 40 && x + r.w * t.vue.z > 40 && y + r.h * t.vue.z > 40;
+    });
+    if ((t.cartes.length || t.espaces.length) && !visible) toutVoir();
   }
-  // Jamais d'appel à la base directement dans ce rappel (blocage connu de Supabase) : on le repousse.
-  deps.supabase.auth.onAuthStateChange((_e, session) => {
-    if ((session?.user.id ?? null) !== uid && racine.classList.contains("open")) setTimeout(() => void charger(), 0);
-  });
-
-  function ouvrirTableau() {
-    if (racine.classList.contains("open")) return;
-    racine.classList.add("open");
-    void charger().then(chargerPages);
-  }
-  return { ouvrir: ouvrirTableau };
+  return { ouvrir: ouvrirTableau, fermer: fermerTableau };
 }

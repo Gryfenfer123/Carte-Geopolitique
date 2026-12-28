@@ -59,6 +59,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `geobridge.ts` | Pont D3 ⇄ Leaflet (projection des coordonnées) | 36 |
 | `supabase.ts` | Création du client Supabase à partir des variables `VITE_…` | 20 |
 | `dossier.ts` | **Cœur** : fiche pays, dossiers (catégories → sous-catégories → entrées texte / photo / lien / hémicycle / généalogie / frise), recadrage d'images, permissions (`isAdmin`) | 4 487 |
+| `favoris.ts` + `favoris.css` | État unique des favoris et bouton « ★ Favori » posé sur toutes les pages (`boutonFavori` / `poserFavori`) ; favori = carte présente sur le tableau | `favorite_boards` |
 | `tableau.ts` + `tableauModel.ts` + `tableauStore.ts` + `tableauPages.ts` + `tableau.css` | Espace « Favoris » : tableau blanc infini personnel. Modèle et tracé des liens sans DOM ; sauvegarde appareil + `favorite_boards` ; pages tirées du catalogue de `search.ts`. Chargé au premier clic. Tests : `npm run test:tableau` | `favorite_boards` |
 | `hemicycle.ts` + `hemicycleModele.ts` + `hemicycle.css` | Hémicycles : calcul de la disposition et contrôle de saisie (sans DOM), dessin, légende, lignes de saisie | — |
 | `sanitize.ts` | Liste blanche du texte riche — **la frontière de sécurité contre le HTML dangereux** | 231 |

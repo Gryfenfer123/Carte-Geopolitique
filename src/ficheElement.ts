@@ -2,6 +2,7 @@
 // design/fiche-etat.css). Chargé à la demande (ficheElementLien.ts). Tout texte venant des données passe par textContent.
 
 import { feuilleTimbre, habillerTimbre } from "./design/timbreLateral";
+import { boutonFavori, fermerTableauFavoris } from "./favoris";
 import { CATEGORIES } from "./ficheElementModel";
 import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte, Section } from "./ficheElementModel";
 import { noteCorrigee, preparerNotes } from "./notesCarte";
@@ -156,10 +157,12 @@ class EcranElement {
       actions.append(
         bouton("Voir sur la carte", "btn-primary", () => {
           this.fermer();
+          fermerTableauFavoris();
           carte.voir(element);
         }),
       );
     }
+    actions.append(boutonFavori({ ref: `element:${ref.categorie}:${ref.slug}`, titre: element.nom, type: info.singulier, contexte: "Fiche de la carte" }));
     const bandeau = el("div", "fe-bandeau", el("div", "fe-bandeau-in", identite, actions));
     bandeau.style.setProperty("--fe-couleur", info.couleur);
 

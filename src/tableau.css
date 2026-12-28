@@ -1,14 +1,13 @@
 /* Tableau blanc « Favoris » (src/tableau.ts). Jetons de design uniquement : suit Jour et Nuit. */
+/* Plein écran, comme la vue historique. Sous les dossiers, arbres, frises et fiches (9999 et plus) : une page
+   ouverte depuis une carte passe par-dessus, et la refermer ramène au tableau. */
 #favorites-panel.tableau {
-  display: none; position: fixed; z-index: 22; left: 124px; top: 68px; right: 16px; bottom: 16px;
-  flex-direction: column; overflow: hidden; background: var(--d-paper); color: var(--d-ink);
-  border-radius: var(--d-r-l); box-shadow: var(--d-elev-2);
+  display: none; position: fixed; inset: 0; z-index: 9990; flex-direction: column; overflow: hidden;
+  background: var(--d-paper); color: var(--d-ink);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 #favorites-panel.tableau.open { display: flex; }
-/* Les réglages de la carte n'ont pas de sens sur le tableau. */
-body:has(#favorites-panel.open) :is(#legend-pill, #style-switch, #bottom-panel, #controls) { display: none; }
-
-.tableau .tb-barre { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--d-line-2); flex-wrap: wrap; }
+.tableau .tb-barre { display: flex; align-items: center; gap: 12px; padding: 12px 64px 12px 20px; border-bottom: 1px solid var(--d-line-2); flex-wrap: wrap; }
 .tableau .tb-titre { margin: 0; font: 700 20px/1.2 var(--font-display); }
 .tableau .tb-etat { font-size: 12px; color: var(--d-ink-2); flex: 1; min-width: 0; }
 .tableau .tb-outils { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
@@ -22,7 +21,7 @@ body:has(#favorites-panel.open) :is(#legend-pill, #style-switch, #bottom-panel, 
 .tableau .tb-plein:hover { background: var(--d-btn-bg); opacity: 0.9; }
 .tableau .tb-niveau { min-width: 62px; }
 .tableau .tb-danger { color: var(--d-danger); }
-.tableau .tb-btn.close-x { position: static; font-size: 18px; line-height: 1; margin-left: 8px; }
+.tableau .tb-btn.close-x { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 16px; width: 38px; height: 38px; padding: 0; }
 
 .tableau .tb-corps { position: relative; flex: 1; min-height: 0; display: flex; }
 .tableau .tb-surface {
@@ -106,5 +105,9 @@ body:has(#favorites-panel.open) :is(#legend-pill, #style-switch, #bottom-panel, 
 .tableau .tb-page.posee { opacity: 0.6; }
 
 @media (max-width: 720px) {
-  #favorites-panel.tableau { left: 88px; right: 8px; bottom: 8px; }
+  .tableau .tb-barre { gap: 8px; padding-left: 12px; }
+  .tableau .tb-etat { order: 3; flex-basis: 100%; }
+  .tableau .tb-titre { margin-right: auto; }
 }
+/* Écran tactile : pas de survol, les commandes d'une carte choisie restent visibles. */
+@media (pointer: coarse) { .tableau .tb-carte.choisi .tb-port { opacity: 1; } .tableau .tb-btn { min-height: 38px; } }

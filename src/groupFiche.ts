@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------------
 
 import { habillerTimbre } from "./design/timbreLateral";
+import { boutonFavori } from "./favoris";
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
 import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
 
@@ -80,6 +81,9 @@ export function createGroupFiche(api: GroupFicheApi) {
     title.appendChild(dot);
     title.appendChild(document.createTextNode(org.name));
     p.appendChild(title);
+    const favori = el("div", "fav-zone");
+    favori.appendChild(boutonFavori({ ref: "group:" + org.id, titre: org.name, type: "Groupe" }));
+    p.appendChild(favori);
 
     const buckets = statusBuckets(org.members);
     const stats = el("div", "gh-stats");

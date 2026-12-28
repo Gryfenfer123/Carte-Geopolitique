@@ -21,6 +21,7 @@
 // ---------------------------------------------------------------------------
 
 import { boutonCarteConflit } from "./conflits";
+import { boutonFavori, poserFavori, type PageFavorite } from "./favoris";
 import type { Dirigeant } from "./design/dirigeants";
 import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
@@ -969,7 +970,6 @@ export function initFicheDossierSystem(deps: {
     if (data.tags !== undefined) dbPatch.tags = data.tags;
     if (data.sources !== undefined) dbPatch.sources = data.sources;
     if (data.status !== undefined) dbPatch.status = data.status;
-    if (data.favorite !== undefined) dbPatch.favorite = data.favorite;
     if (touchesContent) dbPatch.history = history;
     dbPatch.updated_at = new Date().toISOString();
     try {
@@ -1202,19 +1202,7 @@ export function initFicheDossierSystem(deps: {
         }
       }
     }
-    const fav = document.createElement("button");
-    fav.type = "button";
-    fav.className = "entry-fav" + (entry.favorite ? " active" : "");
-    fav.title = entry.favorite ? "Retirer des favoris" : "Marquer comme favori";
-    fav.innerHTML =
-      '<svg class="icon-svg" style="width:14px;height:14px;" viewBox="0 0 24 24" width="14" height="14" fill="' +
-      (entry.favorite ? "currentColor" : "none") +
-      '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-    fav.addEventListener("click", (e) => {
-      e.stopPropagation();
-      updateEntry(entry.id, { favorite: !entry.favorite });
-    });
-    div.appendChild(fav);
+    div.appendChild(boutonFavori(pageEntree(entry), true));
     if (entry.history && entry.history.length) {
       const hist = document.createElement("button");
       hist.type = "button";
@@ -1779,6 +1767,7 @@ export function initFicheDossierSystem(deps: {
     ($("dossier-add-section-btn") as HTMLButtonElement).textContent = "+ " + sectionLevelLabel(activeSectionPath.length) + " dans cet onglet";
     updateHemicycleButtonVisibility();
     updateThemeNavButtons();
+    majFavoriDossier();
   }
 
   // Flèches "thème précédent/suivant" en bas à droite de #dossier-theme-view
@@ -2006,12 +1995,36 @@ export function initFicheDossierSystem(deps: {
     const deepest = activeSectionPath[activeSectionPath.length - 1] || "";
     ($("dossier-entry-section") as HTMLSelectElement).value = deepest;
   }
+  // --- favoris personnels (src/favoris.ts) : la page affichée, et chacune de ses fiches ---
+  function pageEntree(entry: Entry): PageFavorite {
+    const grand = entry.type === "genealogy" || entry.type === "frise";
+    const types: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle", genealogy: "Arbre", frise: "Frise" };
+    return {
+      ref: (grand ? "entry:" : "dossier-entry:") + entry.id,
+      titre: entry.title || entry.caption || entry.label || (entry.body ? entryPlainText(entry as DossierEntryLike).slice(0, 60) : "") || types[entry.type],
+      type: types[entry.type],
+      contexte: currentOwner?.label ?? "",
+    };
+  }
+  function pageDossier(): PageFavorite | null {
+    const o = currentOwner;
+    if (!o) return null;
+    const sec = activeSectionPath.length ? currentSections.find((s) => s.id === activeSectionPath[activeSectionPath.length - 1]) : undefined;
+    if (sec) return { ref: "section:" + sec.id, titre: sec.name, type: "Sous-catégorie", contexte: o.label };
+    if (o.type === "encyclopedie") return { ref: "encyclopedie", titre: "Encyclopédie", type: "Encyclopédie" };
+    if (o.type === "country") return { ref: "country:" + (o.flagSlug || o.id), titre: o.label, type: "Pays" };
+    const types: Record<string, string> = { group: "Groupe", port: "Port", strait: "Détroit", pipeline: "Pipeline", base: "Base militaire", cable: "Câble", capital: "Capitale" };
+    return { ref: o.type + ":" + o.id, titre: o.label, type: types[o.type] ?? "Lieu" };
+  }
+  const majFavoriDossier = () => poserFavori($("dossier-favori"), pageDossier());
+
   function showDossierSummary() {
     $("dossier-entry-read-view").style.display = "none";
     $("dossier-summary").style.display = "";
     $("dossier-theme-view").style.display = "none";
     $("dossier-inner").classList.add("dossier-inner-wide");
     activeSectionPath = [];
+    majFavoriDossier();
     renderDossierSummary();
   }
   function showThemeView(catId: string) {
@@ -2095,6 +2108,8 @@ export function initFicheDossierSystem(deps: {
   // -------------------------------------------------------------------------
   function openEntryReadView(entry: Entry) {
     readingEntryId = entry.id;
+    poserFavori($("dossier-favori"), null); // une seule étoile à l'écran : celle de la fiche lue
+    poserFavori($("dossier-read-favori"), pageEntree(entry));
     $("dossier-summary").style.display = "none";
     $("dossier-theme-view").style.display = "none";
     $("dossier-inner").classList.remove("dossier-inner-wide", "dossier-inner-text-editing");
@@ -2148,6 +2163,8 @@ export function initFicheDossierSystem(deps: {
     $("dossier-theme-view").style.display = "none";
     $("dossier-inner").classList.remove("dossier-inner-wide", "dossier-inner-text-editing");
     $("dossier-entry-read-view").style.display = "block";
+    poserFavori($("dossier-favori"), null); // une seule étoile à l'écran : celle de la fiche lue
+    poserFavori($("dossier-read-favori"), pageEntree(entry));
     $("dossier-read-title").textContent = h.title || entry.title || "Hémicycle";
     $("dossier-read-meta").textContent = dateDeCreation(entry.created_at);
     $("dossier-read-genealogy-link-banner").style.display = "none";
@@ -2160,6 +2177,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-view").scrollTop = 0;
   }
   function closeEntryReadView() {
+    majFavoriDossier();
     readingEntryId = null;
     $("dossier-entry-read-view").style.display = "none";
     $("dossier-theme-view").style.display = "";
@@ -3575,6 +3593,8 @@ export function initFicheDossierSystem(deps: {
       flagEl.appendChild(dot);
     }
     $("dossier-title-text").textContent = owner.label;
+    activeSectionPath = [];
+    majFavoriDossier();
     $("dossier-subtitle").textContent = "Dossier complet";
     $("dossier-entries").innerHTML = '<p class="muted">Chargement…</p>';
     $("dossier-photo-status").textContent = "";
@@ -3811,6 +3831,7 @@ export function initFicheDossierSystem(deps: {
   async function openFiche(country: CountryRef) {
     flushFicheSave();
     currentFicheCountry = country;
+    poserFavori($("fiche-favori"), { ref: "country:" + country.slug, titre: frenchCountryName(country.name), type: "Pays" });
     fichePanel.classList.add("open");
     const titleEl = $("fiche-title");
     titleEl.textContent = "";
