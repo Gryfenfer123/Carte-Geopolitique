@@ -126,6 +126,7 @@
 .tableau .tb-champ, .tableau .tb-recherche { font: 13px var(--font-ui); color: var(--d-ink); background: var(--d-well); border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); padding: 6px 10px; }
 .tableau .tb-champ-long { width: min(320px, 100%); }
 .tableau .tb-couleurs { display: flex; gap: 6px; }
+.tableau .tb-temoin { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 50%; background: var(--d-ink-2); }
 .tableau .tb-pastille { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--d-line); padding: 0; cursor: pointer; }
 
 .tableau .tb-tiroir {

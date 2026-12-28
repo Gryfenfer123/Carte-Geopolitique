@@ -4,7 +4,8 @@
 
 export type Carte = { id: string; ref: string; titre: string; type: string; contexte: string; extrait: string; teinte: number; x: number; y: number; w: number; h: number };
 export type Espace = { id: string; nom: string; description: string; couleur: number; x: number; y: number; w: number; h: number };
-export type Lien = { id: string; de: string; vers: string; fleche: boolean };
+/** `couleur` vide = couleur du thème (Jour/Nuit). */
+export type Lien = { id: string; de: string; vers: string; fleche: boolean; couleur: string };
 /** Zone de texte libre. `couleur`/`fond` vides = couleurs du thème (Jour/Nuit). `devant` : au-dessus des cartes ou derrière. */
 export type Texte = { id: string; html: string; taille: number; couleur: string; fond: string; align: Alignement; devant: boolean; x: number; y: number; w: number; h: number };
 export type Alignement = "left" | "center" | "right";
@@ -35,7 +36,7 @@ export function lire(brut: unknown): Tableau {
   const b = brut as Record<string, unknown>;
   const liste = (v: unknown) => (Array.isArray(v) ? (v.filter((e) => e && typeof e === "object") as Record<string, unknown>[]) : []);
   for (const c of liste(b.cartes)) {
-    if (!texte(c.id) || !texte(c.ref) || t.cartes.some((x) => x.ref === texte(c.ref))) continue; // une page n'y est qu'une fois
+    if (!texte(c.id) || !texte(c.ref) || t.cartes.some((x) => x.id === texte(c.id))) continue; // « id » = l'exemplaire, « ref » = la page
     t.cartes.push({
       id: texte(c.id), ref: texte(c.ref), titre: texte(c.titre), type: texte(c.type), contexte: texte(c.contexte), extrait: texte(c.extrait),
       teinte: teinte(c.teinte), x: nombre(c.x, 0), y: nombre(c.y, 0),
@@ -61,7 +62,7 @@ export function lire(brut: unknown): Tableau {
   const ids = new Set([...t.cartes, ...t.textes].map((c) => c.id));
   for (const l of liste(b.liens)) {
     const de = texte(l.de), vers = texte(l.vers);
-    if (ids.has(de) && ids.has(vers) && de !== vers) t.liens.push({ id: texte(l.id) || identifiant(), de, vers, fleche: l.fleche !== false });
+    if (ids.has(de) && ids.has(vers) && de !== vers) t.liens.push({ id: texte(l.id) || identifiant(), de, vers, fleche: l.fleche !== false, couleur: couleur(l.couleur) });
   }
   const v = (b.vue ?? {}) as Record<string, unknown>;
   t.vue = { x: nombre(v.x, 0), y: nombre(v.y, 0), z: borner(nombre(v.z, 1)) };
@@ -116,7 +117,7 @@ export function lier(t: Tableau, de: string, vers: string): Lien | null {
   if (de === vers || !noeuds(t).some((c) => c.id === de) || !noeuds(t).some((c) => c.id === vers)) return null;
   const deja = t.liens.find((l) => (l.de === de && l.vers === vers) || (l.de === vers && l.vers === de));
   if (deja) return deja;
-  const lien = { id: identifiant(), de, vers, fleche: true };
+  const lien = { id: identifiant(), de, vers, fleche: true, couleur: "" };
   t.liens.push(lien);
   return lien;
 }
@@ -203,7 +204,7 @@ export function tracer(cartes: (Rect & { id: string })[], liens: Lien[]): Trace[
 
 // --- Réunir deux versions du même tableau -------------------------------------
 // « socle » = la dernière version connue des deux côtés. Ce qui a changé ici est gardé, ce qui a changé ailleurs
-// aussi ; un retrait l'emporte sur un déplacement. Une page n'y figure jamais deux fois.
+// aussi ; un retrait l'emporte sur un déplacement. Chaque exemplaire d'une page se suit par son « id ».
 
 export function fusion(socle: Tableau, ici: Tableau, ailleurs: Tableau): Tableau {
   const reunir = <T extends { id: string }>(s: T[], a: T[], b: T[]): T[] => {
@@ -219,17 +220,10 @@ export function fusion(socle: Tableau, ici: Tableau, ailleurs: Tableau): Tableau
     for (const y of b) if (!moi.has(y.id) && !avant.has(y.id)) out.push(y); // ajouté ailleurs
     return out;
   };
-  const cartes: Carte[] = [];
-  const remplacee = new Map<string, string>();
-  for (const c of reunir(socle.cartes, ici.cartes, ailleurs.cartes)) {
-    const deja = cartes.find((x) => x.ref === c.ref);
-    if (deja) remplacee.set(c.id, deja.id);
-    else cartes.push(c);
-  }
-  const t: Tableau = { version: 1, cartes, espaces: reunir(socle.espaces, ici.espaces, ailleurs.espaces), liens: [], textes: reunir(socle.textes, ici.textes, ailleurs.textes), vue: ici.cartes.length || ici.espaces.length || ici.textes.length ? ici.vue : ailleurs.vue };
+  const t: Tableau = { version: 1, cartes: reunir(socle.cartes, ici.cartes, ailleurs.cartes), espaces: reunir(socle.espaces, ici.espaces, ailleurs.espaces), liens: [], textes: reunir(socle.textes, ici.textes, ailleurs.textes), vue: ici.cartes.length || ici.espaces.length || ici.textes.length ? ici.vue : ailleurs.vue };
   for (const l of reunir(socle.liens, ici.liens, ailleurs.liens)) {
-    const lien = lier(t, remplacee.get(l.de) ?? l.de, remplacee.get(l.vers) ?? l.vers);
-    if (lien) lien.fleche = l.fleche;
+    const lien = lier(t, l.de, l.vers);
+    if (lien) Object.assign(lien, { fleche: l.fleche, couleur: l.couleur });
   }
   return t;
 }

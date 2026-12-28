@@ -1,5 +1,7 @@
 # Sources du chantier favoris
 
+2026-12-28 : couleur des liens et exemplaires multiples, aucune donnée ajoutée.
+
 2026-12-28 : audit du bouton et plein écran, aucune donnée ajoutée.
 
 Aucune donnée, image ni texte extérieur : le tableau ne fait qu’afficher des pages déjà présentes sur le site.

@@ -124,7 +124,7 @@ function ajouter(page: PageFavorite): void {
   });
 }
 function remettre(cartes: Carte[], liens: Lien[]): void {
-  for (const c of cartes) if (!t.cartes.some((x) => x.ref === c.ref)) t.cartes.push(c);
+  for (const c of cartes) if (!t.cartes.some((x) => x.id === c.id)) t.cartes.push(c);
   const ids = new Set([...t.cartes, ...t.textes].map((c) => c.id));
   for (const l of liens) if (ids.has(l.de) && ids.has(l.vers) && !t.liens.some((x) => x.id === l.id)) t.liens.push(l);
 }

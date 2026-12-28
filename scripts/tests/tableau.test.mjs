@@ -51,8 +51,22 @@ assert.equal(new Set(departs).size, 3);
 const avec = (...ids) => ({ ...M.vide(), cartes: ids.map((i) => carte(i, 0, 0)) });
 const refs = (x) => (x?.cartes ?? []).map((c) => c.id).sort();
 assert.deepEqual(refs(M.fusion(avec("a", "b"), avec("a", "b", "c"), avec("b", "d"))), ["b", "c", "d"], "ajouts des deux côtés gardés, retrait d'ailleurs respecté");
-assert.deepEqual(refs(M.fusion(M.vide(), avec("a"), { ...M.vide(), cartes: [{ ...carte("z", 0, 0), ref: "r:a" }] })), ["a"], "jamais deux fois la même page");
-assert.equal(M.lire({ cartes: [carte("a", 0, 0), { ...carte("z", 0, 0), ref: "r:a" }] }).cartes.length, 1);
+// La même page en plusieurs exemplaires : chacun a son « id » et se retire seul.
+{
+  const u = M.vide();
+  u.cartes.push(carte("a", 0, 0), { ...carte("z", 400, 0), ref: "r:a" }, { ...carte("y", 800, 0), ref: "r:a" });
+  assert.equal(M.lire(u).cartes.length, 3);
+  assert.equal(M.fusion(M.vide(), u, M.vide()).cartes.length, 3);
+  const lien = M.lier(u, "a", "z");
+  M.lier(u, "y", "z");
+  lien.couleur = "#c0392b";
+  assert.deepEqual(M.lire(u).liens.map((l) => l.couleur), ["#c0392b", ""], "chaque lien garde sa couleur");
+  assert.equal(M.fusion(M.vide(), u, M.vide()).liens[0].couleur, "#c0392b");
+  assert.equal(M.lire({ cartes: u.cartes, liens: [{ de: "a", vers: "z", couleur: "rouge;x" }] }).liens[0].couleur, "", "couleur abîmée écartée");
+  M.retirer(u, new Set(["z"]));
+  assert.deepEqual(u.cartes.map((c) => c.id), ["a", "y"]);
+  assert.equal(u.liens.length, 0);
+}
 
 // --- sauvegarde, avec une fausse base (une ligne par compte, envoi refusé si la date a bougé) ---
 let ligne = null, erreur = null;

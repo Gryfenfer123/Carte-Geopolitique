@@ -5,7 +5,7 @@
 import { sanitizeDossierHTML } from "./sanitize";
 import { TAILLES_TEXTE, type Alignement, type Texte } from "./tableauModel";
 
-const COULEURS = ["#1f2430", "#ffffff", "#c0392b", "#d97706", "#2e7d32", "#1d5fbf", "#7b3fa0"];
+export const COULEURS = ["#1f2430", "#ffffff", "#c0392b", "#d97706", "#2e7d32", "#1d5fbf", "#7b3fa0"];
 const FONDS = ["#fff3b0", "#ffd9d2", "#d8f0d2", "#d6e8ff", "#ecdffa", "#ffffff", "#1f2430"];
 /** Au-delà, la saisie n'est plus enregistrée (le tableau entier a une taille limite). */
 export const TEXTE_MAX = 20000;
@@ -103,7 +103,7 @@ function bouton(texte: string, titre: string, action: () => void, actif = false)
   return b;
 }
 
-function palette(nom: string, choisie: string, liste: string[], choisir: (c: string) => void): HTMLElement {
+export function palette(nom: string, choisie: string, liste: string[], choisir: (c: string) => void, apercu?: (c: string) => void): HTMLElement {
   const g = document.createElement("div");
   g.className = "tb-couleurs tb-palette";
   const etiquette = document.createElement("span");
@@ -123,6 +123,7 @@ function palette(nom: string, choisie: string, liste: string[], choisir: (c: str
   libre.title = nom + " : autre couleur";
   libre.setAttribute("aria-label", libre.title);
   libre.addEventListener("change", () => choisir(libre.value));
+  if (apercu) libre.addEventListener("input", () => apercu(libre.value));
   g.appendChild(libre);
   return g;
 }

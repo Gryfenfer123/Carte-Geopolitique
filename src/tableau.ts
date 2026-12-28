@@ -7,11 +7,11 @@
 import "./tableau.css";
 import {
   CARTE_MIN, ESPACE_MIN, NB_TEINTES, TEINTE_PAR_TYPE, TEXTE_MIN, cadrer, contenu, identifiant, lier, noeuds, placeLibre, retirer, tracer, vide, zoomer,
-  type Carte, type Espace, type Rect, type Tableau, type Texte,
+  type Carte, type Espace, type Lien, type Rect, type Tableau, type Texte,
 } from "./tableauModel";
 import { favoris } from "./favoris";
 import type { Etat } from "./tableauStore";
-import { barreTexte, commencerSaisie, contenuSaisi, corpsDe, creerZone, majZone } from "./tableauTexte";
+import { COULEURS, barreTexte, palette, commencerSaisie, contenuSaisi, corpsDe, creerZone, majZone } from "./tableauTexte";
 import { poserVisuel, type Visuel } from "./tableauImages";
 
 export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; surLaCarte?: boolean; ouvrir: () => unknown };
@@ -59,6 +59,7 @@ export function initTableau(deps: DepsTableau) {
   let dernierClic = { id: "", quand: 0 };
   const doigts = new Map<number, { x: number; y: number }>();
   let saisie: { id: string; avant: string } | null = null; // zone de texte en cours d'écriture
+  let couleursDe: string | null = null; // lien dont les couleurs sont dépliées
   const images = new Map<string, Visuel | null>();
   const imagesDemandees = new Set<string>();
 
@@ -251,22 +252,29 @@ export function initTableau(deps: DepsTableau) {
   function dessinerLiens() {
     liens.replaceChildren();
     const fleches = new Map(t.liens.map((l) => [l.id, l.fleche]));
+    const couleurs = new Map(t.liens.map((l) => [l.id, l.couleur]));
     for (const tr of tracer(noeuds(t), t.liens)) {
       const choisi = selection.has(tr.id) ? " choisi" : "";
       // Un liseré couleur du fond sous chaque trait : au croisement, on voit lequel passe dessus.
-      liens.append(chemin("tb-lisere", tr.d), chemin("tb-trait" + choisi, tr.d), chemin("tb-cible", tr.d, tr.id));
+      const couleur = couleurs.get(tr.id) ?? "";
+      const trait = chemin("tb-trait" + choisi, tr.d);
+      trait.style.stroke = couleur;
+      liens.append(chemin("tb-lisere", tr.d), trait, chemin("tb-cible", tr.d, tr.id));
       for (const p of fleches.get(tr.id) ? [tr.depart] : [tr.depart, tr.arrivee]) {
         const rond = document.createElementNS(SVG_NS, "circle");
         rond.setAttribute("class", "tb-bout" + choisi);
         rond.setAttribute("cx", String(p.x));
         rond.setAttribute("cy", String(p.y));
         rond.setAttribute("r", "3.5");
+        rond.style.fill = couleur;
         liens.appendChild(rond);
       }
       // La pointe reste hors de la carte (les traits passent sous les cartes).
       if (fleches.get(tr.id)) {
         const { x, y } = tr.arrivee, { x: nx, y: ny } = tr.sens;
-        liens.appendChild(chemin("tb-pointe" + choisi, `M${x} ${y}L${x + nx * 12 - ny * 6} ${y + ny * 12 + nx * 6}L${x + nx * 12 + ny * 6} ${y + ny * 12 - nx * 6}Z`));
+        const pointe = chemin("tb-pointe" + choisi, `M${x} ${y}L${x + nx * 12 - ny * 6} ${y + ny * 12 + nx * 6}L${x + nx * 12 + ny * 6} ${y + ny * 12 - nx * 6}Z`);
+        pointe.style.fill = couleur;
+        liens.appendChild(pointe);
       }
     }
     if (geste?.genre === "lier") {
@@ -346,12 +354,37 @@ export function initTableau(deps: DepsTableau) {
     } else if (lien) {
       inspecteur.append(
         bouton(lien.fleche ? "Sans flèche" : "Avec flèche", "Afficher ou masquer le sens du lien", () => { memoriser(); lien.fleche = !lien.fleche; change(); inspecter(); }),
+        boutonCouleur(lien),
         bouton("Inverser", "Inverser le sens du lien", () => { memoriser(); [lien.de, lien.vers] = [lien.vers, lien.de]; lien.fleche = true; change(); inspecter(); }),
       );
     } else {
       inspecteur.append(el("span", "", ids.length + " éléments"));
     }
+    if (lien && couleursDe === lien.id) inspecteur.append(paletteLien(lien));
     inspecteur.append(bouton(lien && ids.length === 1 ? "Supprimer le lien" : "Retirer du tableau", "Retirer du tableau (la page reste sur le site)", retirerSelection, "tb-btn tb-danger"));
+  }
+  /** « Couleur » : ouvre les couleurs proposées et le choix libre, pour ce lien seulement. */
+  function boutonCouleur(lien: Lien): HTMLButtonElement {
+    const b = bouton("Couleur", "Changer la couleur de ce lien", () => { couleursDe = couleursDe === lien.id ? null : lien.id; inspecter(); });
+    b.setAttribute("aria-expanded", String(couleursDe === lien.id));
+    const temoin = el("span", "tb-temoin");
+    temoin.style.background = lien.couleur;
+    b.prepend(temoin);
+    return b;
+  }
+  function paletteLien(lien: Lien): HTMLElement {
+    let avant = "";
+    return palette("Lien", lien.couleur, COULEURS, (c) => {
+      memoriser(avant || photo());
+      lien.couleur = c;
+      change();
+      inspecter();
+    }, (c) => {
+      // Aperçu pendant qu'on cherche sa teinte : le sélecteur reste ouvert.
+      avant ||= photo();
+      lien.couleur = c;
+      dessinerLiens();
+    });
   }
   function retirerSelection() {
     if (!selection.size) return;
@@ -430,7 +463,7 @@ export function initTableau(deps: DepsTableau) {
 
   // --- images des cartes ----------------------------------------------------------
   async function illustrer() {
-    const refs = t.cartes.map((c) => c.ref).filter((r) => !images.has(r) && !imagesDemandees.has(r));
+    const refs = [...new Set(t.cartes.map((c) => c.ref))].filter((r) => !images.has(r) && !imagesDemandees.has(r));
     if (!refs.length) return;
     for (const r of refs) imagesDemandees.add(r);
     try {
@@ -472,24 +505,23 @@ export function initTableau(deps: DepsTableau) {
     inspecteur.querySelector("input")?.select();
   }
   function montrer(r: Rect) {
+    const x = r.x * t.vue.z + t.vue.x, y = r.y * t.vue.z + t.vue.y;
+    if (x >= 0 && y >= 0 && x + r.w * t.vue.z <= surface.clientWidth && y + r.h * t.vue.z <= surface.clientHeight) return;
     t.vue = { z: t.vue.z, x: surface.clientWidth / 2 - (r.x + r.w / 2) * t.vue.z, y: surface.clientHeight / 2 - (r.y + r.h / 2) * t.vue.z };
     vueChangee();
   }
   function ajouter(page: Page, ou?: { x: number; y: number }) {
     if (!pret) return;
-    let c = t.cartes.find((x) => x.ref === page.ref);
-    if (c) {
-      montrer(c); // déjà sur le tableau : on l'y montre plutôt que de la doubler
-    } else {
-      memoriser();
-      const w = 240, h = page.extrait ? 160 : 112;
-      const m = ou ?? centre();
-      const p = placeLibre(t.cartes, m.x - w / 2, m.y - h / 2, w, h);
-      c = { id: identifiant(), ref: page.ref, titre: page.titre, type: page.type, contexte: page.contexte, extrait: page.extrait, teinte: TEINTE_PAR_TYPE[page.type] ?? 1, ...p, w, h };
-      t.cartes.push(c);
-    }
+    // La même page peut être posée autant de fois qu'on veut : chaque exemplaire a son propre « id ».
+    memoriser();
+    const w = 240, h = page.extrait ? 160 : 112;
+    const m = ou ?? centre();
+    const p = placeLibre(t.cartes, m.x - w / 2, m.y - h / 2, w, h);
+    const c: Carte = { id: identifiant(), ref: page.ref, titre: page.titre, type: page.type, contexte: page.contexte, extrait: page.extrait, teinte: TEINTE_PAR_TYPE[page.type] ?? 1, ...p, w, h };
+    t.cartes.push(c);
     selection = new Set([c.id]);
     change();
+    montrer(c);
     inspecter();
     listerPages();
   }
@@ -512,13 +544,14 @@ export function initTableau(deps: DepsTableau) {
       return;
     }
     const q = sansAccents(recherche.value.trim());
-    const poses = new Set(t.cartes.map((c) => c.ref));
+    const poses = new Map<string, number>();
+    for (const c of t.cartes) poses.set(c.ref, (poses.get(c.ref) ?? 0) + 1);
     const section = (nom: string, liste: Page[]) => {
       if (!liste.length) return;
       listePages.appendChild(el("h3", "", nom));
       for (const p of liste) {
         const b = bouton("", "Ajouter « " + p.titre + " »", () => ajouter(p), "tb-page" + (poses.has(p.ref) ? " posee" : ""));
-        b.append(el("strong", "", p.titre), el("span", "", p.type + (p.contexte ? " · " + p.contexte : "") + (poses.has(p.ref) ? " · déjà sur le tableau" : "")));
+        b.append(el("strong", "", p.titre), el("span", "", p.type + (p.contexte ? " · " + p.contexte : "") + (poses.has(p.ref) ? " · sur le tableau × " + poses.get(p.ref) : "")));
         b.draggable = true;
         b.addEventListener("dragstart", (e) => e.dataTransfer?.setData("text/x-atlas-page", p.ref));
         listePages.appendChild(b);
