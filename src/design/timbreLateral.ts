@@ -13,16 +13,10 @@ export function feuilleTimbre(panneau: HTMLElement): HTMLElement {
   return feuille;
 }
 
-export type FormeTimbre = "cote" | "plein";
-
-/**
- * Met l'habillage timbre : « cote » = panneau à droite (fiche d'un pays, d'un détroit…), « plein » = grande fiche
- * qui occupe l'écran avec les mêmes marges de chaque côté. Les écrans qui passent de l'un à l'autre rappellent la fonction.
- */
-export function habillerTimbre(panneau: HTMLElement, forme: FormeTimbre = "cote"): HTMLElement {
+/** Met l'habillage timbre sur un panneau latéral (fiche d'un pays, aperçu d'un élément, fiche de groupe). */
+export function habillerTimbre(panneau: HTMLElement): HTMLElement {
   const feuille = feuilleTimbre(panneau);
-  panneau.classList.toggle("timbre-lateral", forme === "cote");
-  panneau.classList.toggle("timbre-plein", forme === "plein");
+  panneau.classList.add("timbre-lateral");
   feuille.classList.add("d-perfo");
   return feuille;
 }

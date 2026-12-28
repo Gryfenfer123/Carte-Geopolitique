@@ -91,11 +91,11 @@ suit donc le thème sans être réécrit ; en retouchant un écran, préférer l
 Toute fiche qui s'ouvre sur le côté (pays, port, base, détroit, câble, fleuve, lac, capitale, métropole, territoire, groupe)
 porte **le même timbre** : bord dentelé, même épaisseur de dents, même largeur (392 px), mêmes marges (16 px), même ombre (Jour et Nuit), même comportement sur mobile (≤ 700 px : pleine largeur avec marges de 16 px).
 
-- Composant : `src/design/timbreLateral.ts` (`habillerTimbre(panneau, forme)`) + `src/design/timbre.css` (tailles et ombre, **un seul endroit**).
+- Composant : `src/design/timbreLateral.ts` (`habillerTimbre(panneau)`) + `src/design/timbre.css` (tailles et ombre, **un seul endroit**).
 - Principe : le contenu du panneau est rangé dans une « feuille » (`.timbre-feuille.d-perfo`) ; c'est elle qui défile ; l'ombre est portée par le panneau (le masque dentelé la couperait).
 - **Règle : une nouvelle fiche latérale appelle `habillerTimbre(...)` ; on ne recopie jamais les bordures à la main.**
-- `forme = "cote"` (panneau à droite) ou `"plein"` (grande fiche d'élément qui occupe l'écran : même timbre, marges de 16 px) ;.
-- Branché sur : `#fiche-panel` (pays), `#infra-panel` (ports, bases, détroits…), `#fiche-element-view` (fiche complète d'un élément), fiche de groupe (`groupFiche.ts`).
+- **Exception voulue (demande de Martin, 2026-12-28)** : la fiche COMPLÈTE d'un élément (`#fiche-element-view`, plein écran) n'a **pas** de timbre : fenêtre classique, sans bordure décorative. Le timbre reste sur l'aperçu (`#infra-panel`) et les autres fiches latérales.
+- Branché sur : `#fiche-panel` (pays), `#infra-panel` (ports, bases, détroits…), fiche de groupe (`groupFiche.ts`).
 - Pas encore branchés (panneaux d'outils, pas des fiches géographiques) : indicateurs, groupes (liste), arbres, éditeur de liens. Un appel suffit pour les adopter.
 
 ## Bouton Retour du navigateur
@@ -116,3 +116,11 @@ et de **légende** restent des données de la base : on ne les remplace jamais.
 2. N'utiliser que des jetons. Tester en **Jour et en Nuit**.
 3. Texte en minuscules avec majuscule initiale (pas de petites capitales partout) ; titres et chiffres en `--font-display`.
 4. Contraste : texte ≥ 4,5:1, éléments d'interface ≥ 3:1 (WCAG 2.2, critères 1.4.3 et 1.4.11).
+
+## Fiches d'éléments modifiables (un seul éditeur)
+
+Bouton « Modifier » (classe `edit-control`, masqué en mode lecture) dans la fiche complète de tout élément (capitales, métropoles, territoires, ports, détroits, fleuves, lacs, pipelines, bases, zones naturelles, câbles, Antarctique, points d'intérêt). Un seul mécanisme :
+- `src/ficheEditionModel.ts` (logique pure, testée par `npm run test:ficheedition`), `src/ficheEditionStore.ts` (table `carte_fiches`, relue après chaque écriture), `src/ficheEditionUi.ts` (éditeur), style `src/design/fiche-edition.css`.
+- Format : une liste de rubriques, chacune avec des lignes « intitulé / texte » ; on peut modifier, ajouter, supprimer lignes et rubriques. Un texte modifié perd son numéro de source ; les sources d'origine restent affichées.
+- Sans ligne en base, la fiche d'origine (`public/data/fiches`) s'affiche ; « Revenir à la fiche d'origine » (confirmation en deux clics) retire seulement la version modifiée de cet élément.
+- Texte brut uniquement (affiché par `textContent`, jamais en HTML). Droits : écriture modérateur/administrateur (RLS, `design_v10`), comme `carte_notes`.

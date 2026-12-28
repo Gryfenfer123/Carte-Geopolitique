@@ -1,7 +1,10 @@
 // Écran « fiche » d'un élément de la carte — même langage graphique que la fiche d'un État historique (classes .fe de
 // design/fiche-etat.css). Chargé à la demande (ficheElementLien.ts). Tout texte venant des données passe par textContent.
 
-import { feuilleTimbre, habillerTimbre } from "./design/timbreLateral";
+import { editeurFiche } from "./ficheEditionUi";
+import { chargerFiche, enregistrerFiche, retablirFiche } from "./ficheEditionStore";
+import { sectionsDepart } from "./ficheEditionModel";
+import type { SectionEd } from "./ficheEditionModel";
 import { boutonFavori, fermerTableauFavoris } from "./favoris";
 import { CATEGORIES } from "./ficheElementModel";
 import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte, Section } from "./ficheElementModel";
@@ -68,7 +71,6 @@ class EcranElement {
     this.racine.setAttribute("aria-label", "Fiche d'un élément de la carte");
     this.racine.tabIndex = -1;
     this.racine.append(this.haut, this.corps);
-    feuilleTimbre(this.racine); // le contenu est rangé dans la feuille du timbre (voir ouvrir)
     document.body.append(this.racine);
     document.addEventListener(
       "keydown",
@@ -99,7 +101,6 @@ class EcranElement {
     if (!this.estOuverte()) this.declencheur = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.carte = carte;
     this.pile = [{ categorie, slug }];
-    habillerTimbre(this.racine, "plein"); // même timbre que les fiches latérales
     this.racine.classList.add("open");
     this.racine.focus({ preventScroll: true });
     void this.rendre();
@@ -127,7 +128,7 @@ class EcranElement {
     this.haut.replaceChildren(...[retour, el("span", "fe-haut-titre", titre), fermer].filter((n): n is HTMLElement => !!n));
   }
 
-  private async rendre(): Promise<void> {
+  private async rendre(edition = false): Promise<void> {
     const ref = this.pile[this.pile.length - 1];
     const carte = this.carte;
     if (!ref || !carte) return;
@@ -142,8 +143,14 @@ class EcranElement {
     this.corps.replaceChildren(el("p", "fe-etat-vide", "Chargement de la fiche…"));
     let contenu: ContenuFiche | undefined;
     let echec = false;
+    let perso: SectionEd[] | null = null;
+    let persoEchec = false;
     try {
       await preparerNotes();
+      perso = await chargerFiche(ref.categorie, ref.slug).catch(() => {
+        persoEchec = true;
+        return null;
+      });
       contenu = carte.contenu ? await carte.contenu(ref.categorie, ref.slug) : (await chargerContenu(ref.categorie))[ref.slug];
     } catch {
       echec = true;
@@ -162,24 +169,53 @@ class EcranElement {
         }),
       );
     }
+    if (!edition) {
+      const modifier = bouton("Modifier", "btn-small edit-control fe-modifier", () => void this.rendre(true));
+      modifier.title = "Modifier cette fiche";
+      actions.append(modifier);
+    }
     actions.append(boutonFavori({ ref: `element:${ref.categorie}:${ref.slug}`, titre: element.nom, type: info.singulier, contexte: "Fiche de la carte" }));
     const bandeau = el("div", "fe-bandeau", el("div", "fe-bandeau-in", identite, actions));
     bandeau.style.setProperty("--fe-couleur", info.couleur);
 
     const corps = el("div", "fe-corps");
+    if (edition) {
+      const depart = perso ?? sectionsDepart(element, noteCorrigee(ref.categorie, ref.slug) ?? element.note, contenu, info);
+      const fin = () => {
+        // on recharge depuis la base : ce qui s'affiche est ce qui est réellement enregistré
+        void this.rendre(false);
+      };
+      corps.append(
+        editeurFiche({
+          sections: depart,
+          modifiee: !!perso,
+          enregistrer: async (sections) => void (await enregistrerFiche(ref.categorie, ref.slug, sections), fin()),
+          retablir: async () => void (await retablirFiche(ref.categorie, ref.slug), fin()),
+          annuler: fin,
+        }),
+      );
+      if (contenu) corps.append(this.sources(contenu));
+      this.corps.replaceChildren(bandeau, corps);
+      this.racine.scrollTop = 0;
+      return;
+    }
+    if (persoEchec) corps.append(el("p", "fe-ecarte", "La version modifiée de cette fiche n'a pas pu être chargée (connexion réseau ?)."));
     if (echec) corps.append(el("p", "fe-ecarte", "Le contenu sourcé n'a pas pu être chargé (connexion réseau ?)."));
     if (contenu?.avertissement) corps.append(el("p", "fe-ecarte", contenu.avertissement));
-    const bref = this.enBref(element, noteCorrigee(ref.categorie, ref.slug) ?? element.note);
-    if (bref) corps.append(bref);
-    if (!contenu && !echec) {
-      corps.append(el("p", "fe-ecarte", "Cette fiche n'est pas encore documentée. Les rubriques prévues sont listées ci-dessous ; elles seront remplies avec leurs sources."));
+    if (perso) {
+      for (const sec of perso) corps.append(this.sectionModifiee(sec));
+    } else {
+      const bref = this.enBref(element, noteCorrigee(ref.categorie, ref.slug) ?? element.note);
+      if (bref) corps.append(bref);
+      if (!contenu && !echec) {
+        corps.append(el("p", "fe-ecarte", "Cette fiche n'est pas encore documentée. Les rubriques prévues sont listées ci-dessous ; elles seront remplies avec leurs sources."));
+      }
+      for (const section of info.sections) corps.append(this.section(section, contenu));
     }
-    for (const section of info.sections) corps.append(this.section(section, contenu));
     if (contenu) corps.append(this.sources(contenu));
     if (carte.lister(ref.categorie).length > 1) corps.append(this.voisins(ref, carte));
     this.corps.replaceChildren(bandeau, corps);
     this.racine.scrollTop = 0;
-    this.racine.querySelector<HTMLElement>(":scope > .timbre-feuille")?.scrollTo(0, 0);
     titre.tabIndex = -1;
     if (this.pile.length > 1) titre.focus({ preventScroll: true });
   }
@@ -208,6 +244,16 @@ class EcranElement {
     if (dl.childNodes.length > 0) bloc.append(dl);
     if (manquants.length > 0) bloc.append(el("p", "fe-note", `Pas encore documenté : ${manquants.join(" · ")}.`));
     return bloc;
+  }
+
+  /** Une rubrique de la version modifiée : mêmes lignes « libellé / texte », avec le renvoi de source quand il est gardé. */
+  private sectionModifiee(sec: SectionEd): HTMLElement {
+    const dl = el("dl", "fe-bref");
+    for (const lg of sec.lignes) {
+      const renvois = lg.s?.length ? el("sup", "fe-renvoi", lg.s.map((i) => `[${i + 1}]`).join("")) : null;
+      dl.append(el("dt", null, lg.l), el("dd", "fe-ed-lecture", lg.t, renvois ? " " : null, renvois));
+    }
+    return el("section", "fe-section", el("h3", null, sec.titre), dl);
   }
 
   private sources(contenu: ContenuFiche): HTMLElement {

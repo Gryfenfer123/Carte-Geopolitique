@@ -2,7 +2,7 @@
 
 Périmètre : l'identité visuelle de **tout** le site (direction artistique « Poste de l'Atlas »,
 thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au clic sur un pays, et
-l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
+l'habillage de chaque écran. Migrations : `design_v1` à `design_v10` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
 - 2026-12-28 — **Carte du pays, « Chiffres »** : à l'ouverture, aucune catégorie n'est choisie et aucun chiffre n'est affiché ; un clic sur un timbre montre ses chiffres, un second clic les range (demande de Martin).
@@ -50,3 +50,7 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v5` (infos cl�
 
 - 2026-12-28 — **Vue par continent recentrée sur la masse terrestre principale** (`continentsModel.ts`) : noyau + rattachements contigus + îles proches (≤ 600 km), îles polaires et outre-mer lointain écartés ; Europe : zoom 3 → 4. Test `npm run test:continents` étendu (Sicile, Irlande, Tasmanie, Cuba, Timor… dedans ; Svalbard, Fidji… dehors).
   Limite connue : le zoom de la carte reste en niveaux entiers (décision du 2026-10-27, joints entre tuiles) : un continent peut donc laisser de la marge autour de lui.
+
+- 2026-12-28 — **Fiches des éléments de la carte : fiche complète sans timbre + modification commune** (demande de Martin). Les 10 catégories demandées (territoires contestés, métropoles, capitales, ports, détroits, fleuves, pipelines, bases, zones naturelles, câbles) avaient déjà l'aperçu au clic + « Ouvrir la fiche » (`apercu.ts`) : rien à étendre. Fiche complète : timbre retiré (fenêtre classique). Modification : bouton « Modifier », éditeur unique (`ficheEdition*.ts`), table `carte_fiches` (**design_v10**, exécutée par moi, 4 règles d'accès contrôlées, aller-retour d'une ligne d'essai vérifié puis supprimée).
+  Vérifié : `typecheck`, `check:repo`, `build`, `test:ficheedition`, navigateur d'essai avec base simulée (modifier, ajouter une information et une rubrique, enregistrer, fermer, rouvrir : le texte est là ; retour à l'origine ; téléphone). Non vérifié : enregistrement réel avec un compte modérateur dans le vrai site (aucune connexion possible depuis mon espace), déploiement.
+  Source : aucune donnée ajoutée (le contenu saisi par les modérateurs est de leur responsabilité ; la fiche rappelle d'indiquer la source dans le texte).

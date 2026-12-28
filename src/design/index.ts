@@ -17,6 +17,7 @@ import "./groups.css";
 import "./comparaison.css";
 import "./comparateur.css";
 import "./fiche-etat.css";
+import "./fiche-edition.css";
 import "./timbre.css";
 import "./fiche-drapeau.css";
 import "./fiche-actions.css";

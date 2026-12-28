@@ -1,0 +1,26 @@
+/* Édition des fiches d'éléments (src/ficheEditionUi.ts) : un seul éditeur pour toutes les catégories.
+   Jetons --d-* uniquement ; même langage que les rubriques de la fiche (.fe-section). */
+.fe-edition { display: grid; gap: 16px; }
+.fe-ed-liste { display: grid; gap: 16px; }
+.fe-ed-rubrique { padding: 16px 16px 14px; background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-m); display: grid; gap: 12px; }
+.fe-ed-entete { display: flex; gap: 10px; align-items: center; }
+.fe-ed-titre { flex: 1 1 auto; min-width: 0; font: 700 18px/1.2 var(--font-display); }
+.fe-ed-lignes { display: grid; gap: 12px; }
+.fe-ed-ligne { display: grid; grid-template-columns: minmax(150px, 230px) 1fr auto; gap: 8px 12px; align-items: start; }
+.fe-ed-libelle, .fe-ed-titre, .fe-ed-texte {
+  box-sizing: border-box; width: 100%; padding: 7px 9px; color: var(--d-ink); background: var(--d-paper);
+  border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); font-family: var(--font-ui);
+}
+.fe-ed-libelle { font: 600 14px/1.3 var(--font-ui); }
+.fe-ed-texte { font: 14px/1.45 var(--font-ui); resize: vertical; }
+.fe-ed-libelle:focus-visible, .fe-ed-titre:focus-visible, .fe-ed-texte:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
+.fe-ed-ajout { justify-self: start; }
+.fe-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; bottom: 0; padding: 10px 0; background: var(--d-paper); }
+.fe-ed-message { margin: 0; min-height: 1.3em; font-size: 13.5px; color: var(--d-ink-2); }
+.fe-ed-reset { margin-left: auto; }
+.fe-ed-lecture { white-space: pre-line; }
+@media (max-width: 700px) {
+  .fe-ed-ligne { grid-template-columns: 1fr; }
+  .fe-ed-rubrique { padding: 12px 11px; }
+  .fe-ed-reset { margin-left: 0; }
+}
