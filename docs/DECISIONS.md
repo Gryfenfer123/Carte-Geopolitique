@@ -218,3 +218,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 ## 2026-12-28 — Drapeaux : image distante autorisée
 - Quand une image de drapeau ne peut pas être copiée dans `public/data/historique/drapeaux/` (serveur d'images de Wikimedia qui limite le débit, fichier lourd), la fiche la charge depuis Wikimedia Commons (`Special:FilePath`, miniature). Usage normal de Commons ; le visiteur contacte Wikimedia. Repli visible si l'image ne charge pas.
+
+## 2026-12-28 — Comptes (Martin)
+- Accès **immédiat** après inscription (rôle lecteur). Mail de confirmation par **code** (pas de blocage), **obligatoire pour demander à devenir contributeur** ; le code peut être renvoyé.
+- Nom d'utilisateur **choisi à l'inscription, unique (sans casse), non modifiable** (seul un admin peut le corriger). Connexion par **nom ou mail**. Mot de passe obligatoire, 8 caractères minimum.
+- Mails envoyés par un **SMTP personnalisé** (Resend recommandé) : il faut un nom de domaine à acheter. Détail : `docs/specs/comptes.md`.
