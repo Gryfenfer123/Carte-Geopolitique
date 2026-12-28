@@ -222,7 +222,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     dot.style.background = o.color || "#999";
     open.appendChild(dot);
     open.appendChild(el("span", "gd-name", o.name));
-    open.appendChild(el("span", "gd-count", String(visibleMemberCount(o.members))));
+    // Sans États membres (ex. UNICEF), ni compteur à zéro ni bouton de surlignage.
+    open.appendChild(el("span", "gd-count", o.members.size > 0 ? String(visibleMemberCount(o.members)) : "—"));
     open.addEventListener("click", () => select(o.id));
     const eye = el("button", "gd-eye");
     eye.type = "button";
@@ -231,6 +232,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     eye.setAttribute("aria-pressed", String(on));
     eye.title = on ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
     eye.setAttribute("aria-label", eye.title);
+    if (o.members.size === 0) eye.style.visibility = "hidden";
     eye.addEventListener("click", () => {
       api.setHighlighted(o.id, !api.isHighlighted(o.id));
       // On ne redessine pas la liste : on met seulement l'œil (et le compteur) à jour sur place.
@@ -262,7 +264,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     title.appendChild(dot);
     title.appendChild(document.createTextNode(o.name));
     head.appendChild(title);
-    head.appendChild(el("div", "gd-total", visibleMemberCount(o.members) + " pays"));
+    const aDesMembres = o.members.size > 0;
+    head.appendChild(el("div", "gd-total", aDesMembres ? visibleMemberCount(o.members) + " pays" : "Sans États membres"));
     host.appendChild(head);
 
     const actions = el("div", "gd-actions");
@@ -282,10 +285,10 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     dossier.type = "button";
     dossier.textContent = "Ouvrir le dossier complet";
     dossier.addEventListener("click", () => api.openDossier(o.id));
-    actions.appendChild(show);
+    if (aDesMembres) actions.appendChild(show);
     actions.appendChild(dossier);
     host.appendChild(actions);
-    host.appendChild(styleRow());
+    if (aDesMembres) host.appendChild(styleRow());
 
     const buckets = statusBuckets(o.members);
     if (buckets.some((b) => b.rank > 0)) {

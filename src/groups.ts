@@ -609,7 +609,8 @@ export function initGroupsSystem(deps: {
     return c ? { name: frenchCountryName(c.name), slug: c.slug, iso2: c.iso2 } : null;
   }
   function setHighlighted(id: string, on: boolean) {
-    if (on) visibleGroups.add(id);
+    // Rien à colorier pour un organisme sans États membres (ex. UNICEF) : pas d'entrée en légende.
+    if (on && groupDocs.get(id)?.members.size !== 0) visibleGroups.add(id);
     else visibleGroups.delete(id);
     renderGroupHighlights();
     deps.onVisibleGroupsChanged?.();
