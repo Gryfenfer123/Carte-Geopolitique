@@ -13,6 +13,10 @@ export type Apercu = {
   nom: string;
   type: string;
   lignes?: [string, string][];
+  /** Liste d'éléments cliquables (clic sur la bulle d'un pays du patrimoine immatériel) ; chaque entrée ouvre son propre aperçu. */
+  liste?: { libelle: string; sous?: string; ouvrir: () => void }[];
+  /** Pas de bouton « Ouvrir la fiche » ni de note modifiable (l'encadré ne représente pas un élément unique). */
+  sansFiche?: boolean;
   note?: string | null;
   carte: CarteFiches;
   /** Pour les points d'intérêt, dont la note vit dans leur propre table. */
@@ -71,6 +75,18 @@ function dessiner(a: Apercu): void {
     for (const [libelle, valeur] of a.lignes) dl.append(noeud("dt", "", libelle), noeud("dd", "", valeur));
     corps.append(dl);
   }
+  if (a.liste?.length) {
+    const ul = noeud("ul", "ap-liste");
+    for (const e of a.liste) {
+      const b = bouton("ap-liste-item", e.libelle, e.ouvrir);
+      if (e.sous) b.append(noeud("span", "ap-liste-sous", e.sous));
+      const li = document.createElement("li");
+      li.append(b);
+      ul.append(li);
+    }
+    corps.append(ul);
+  }
+  if (a.sansFiche) return;
   const note = noteDe(a);
   if (note) corps.append(noeud("p", "ap-note", note));
 

@@ -3,6 +3,10 @@ import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
 import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
+import { brancherUnescoCarte } from "./unescoCarte";
+import { brancherFichesUnesco } from "./unescoFiches";
+import { creerPointPays } from "./unescoPays";
+import { brancherLegendeUnesco } from "./unescoLegende";
 import { brancherAntarctique } from "./antarctiqueCarte";
 import { nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
 import { brancherFichesLieux, apercuLieu } from "./fichesLieux";
@@ -1782,6 +1786,16 @@ brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputEle
   survol: showEntityTip,
   finSurvol: hideEntityTip,
 });
+// Patrimoine mondial et patrimoine immatériel de l'UNESCO : boutons du dossier UNESCO (unescoEtat.ts), aperçus et fiches.
+brancherFichesUnesco({
+  nomPays: (iso3) => {
+    const c = getAllCountryRefs().find((x) => x.isoA3 === iso3);
+    return c ? frenchCountryName(c.name) : iso3 === "FRA" ? "France" : iso3 === "NOR" ? "Norvège" : iso3;
+  },
+  volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),
+});
+brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
+brancherLegendeUnesco(document.querySelector(".map-wrap")!);
 brancherOutreMer(map, document.getElementById("toggle-outremer") as HTMLInputElement, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,

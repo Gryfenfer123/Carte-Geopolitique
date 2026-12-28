@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -150,6 +150,30 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Population et géographie", ["population", "Population"], ["superficie", "Superficie"], ["geographie", "Géographie"]),
       s("Économie", ["economie", "Économie"]),
       s("Histoire", ["histoire", "Repères historiques"], ["particularites", "Particularités"]),
+    ],
+  },
+  patrimoine: {
+    singulier: "Bien du patrimoine mondial",
+    pluriel: "Biens du patrimoine mondial",
+    calque: null, // calque piloté depuis le dossier UNESCO (unescoEtat.ts)
+    couleur: "#e08a1e",
+    sections: [
+      s("Identité", ["nom", "Nom officiel"], ["pays", "Pays concernés"], ["inscription", "Date d'inscription"], ["categorie", "Catégorie"], ["criteres", "Critères d'inscription"], ["composition", "Composition du bien"], ["superficie", "Superficie"]),
+      s("Présentation historique et géographique", ["presentation", "Présentation (texte officiel de l'UNESCO)"]),
+      s("Valeur patrimoniale", ["synthese", "Valeur universelle exceptionnelle : synthèse (texte officiel, en anglais)"], ["justification", "Justification des critères (texte officiel, en anglais)"], ["integrite", "Intégrité (texte officiel, en anglais)"], ["authenticite", "Authenticité (texte officiel, en anglais)"]),
+      s("État de conservation et menaces", ["peril", "Liste du patrimoine mondial en péril"]),
+      s("Protection et gestion", ["protection", "Exigences de protection et de gestion (texte officiel, en anglais)"]),
+    ],
+  },
+  immateriel: {
+    singulier: "Élément du patrimoine culturel immatériel",
+    pluriel: "Éléments du patrimoine culturel immatériel",
+    calque: null,
+    couleur: "#d9534f",
+    sections: [
+      s("Identité", ["liste", "Liste d'inscription"], ["pays", "Pays ou communautés d'origine"], ["annee", "Année d'inscription"], ["domaines", "Domaines"], ["page", "Page officielle de l'UNESCO"]),
+      s("Pratique, transmission et importance culturelle", ["description", "Description (texte officiel de l'UNESCO)"]),
+      s("Lien avec le patrimoine mondial", ["whc", "Biens du patrimoine mondial liés"]),
     ],
   },
   poi: {
