@@ -1,0 +1,32 @@
+# Mentions légales
+
+*Version du [À COMPLÉTER : date de mise en ligne] — brouillon.*
+
+## Éditeur du site
+**Carte Géopolitique** (atlas interactif des relations internationales) est édité, à titre **non professionnel**, par ses deux cofondateurs :
+- [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »] 
+- [À COMPLÉTER : nom, prénom — ou « identité communiquée à l'hébergeur »]
+
+**Directeur de la publication :** [À COMPLÉTER : nom, prénom].
+**Contact :** [À COMPLÉTER : adresse e-mail de contact] (réclamations, signalement de contenu, exercice des droits sur les données personnelles).
+
+*Une structure (association ou société) pourra reprendre l'édition du site. Cette page sera alors mise à jour et les contributeurs seront informés (voir les Conditions de contribution).*
+
+## Hébergement
+- **Site (pages et code) :** GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (entité européenne : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas).
+- **Base de données et comptes :** Supabase — Supabase, Inc. [À COMPLÉTER : adresse exacte à copier depuis supabase.com/privacy]. Les données sont hébergées dans la région **Paris (France, UE)**.
+- [À COMPLÉTER : téléphone des hébergeurs si exigé — non requis pour un éditeur non professionnel qui a transmis son identité à l'hébergeur].
+
+## Contenus et propriété intellectuelle
+- La **structure du site, le code et la charte graphique** appartiennent à leurs auteurs.
+- Les **contributions** (textes, arbres, frises, fiches) restent la propriété de leurs auteurs et sont utilisées par le site selon les **Conditions de contribution**.
+- Les **données et images venant de tiers** (fonds de cartes Esri, Natural Earth, GeoNames, Nations unies, Wikimedia Commons, etc.) sont sous leurs propres licences, indiquées dans la page **Sources** du site. Toute reprise de ces contenus doit respecter ces licences.
+
+## Signaler un contenu
+Toute personne qui estime qu'un contenu est illicite (diffamation, atteinte à la vie privée ou au droit d'auteur, etc.) peut le signaler à l'adresse de contact ci-dessus en indiquant : le lien de la page, la description du contenu, les raisons du signalement et son identité. Le contenu manifestement illicite est retiré rapidement.
+
+## Données personnelles
+Voir la **Politique de confidentialité**.
+
+## Droit applicable
+Droit français. En cas de litige, les tribunaux français sont compétents, sous réserve des règles protectrices applicables.

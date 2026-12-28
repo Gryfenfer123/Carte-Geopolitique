@@ -1,0 +1,17 @@
+# Registre des traitements de données personnelles (RGPD, art. 30) — document INTERNE, non publié
+
+Responsable : les éditeurs (voir mentions légales). Tenu par Claude à la demande de Martin ; à mettre à jour à chaque nouvelle fonction qui touche aux comptes.
+
+| # | Traitement | Finalité | Données | Personnes | Base légale | Destinataires / sous-traitants | Durée | Sécurité |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Comptes | Créer, connecter, sécuriser | e-mail, nom, empreinte du mot de passe, date de création, date de confirmation du mail | Inscrits (≥15 ans) | Service demandé (6-1-b) | Supabase (UE-Paris) | Vie du compte ; **inactivité 3 ans → suppression** (à mettre en place) | HTTPS, RLS, mots de passe hachés |
+| 2 | Rôles et demandes | Droits d'écriture | rôle, historique des changements de rôle, demandes de contributeur (message ≤500 car.) | Inscrits | 6-1-b | Admins | Vie du compte | fonctions réservées aux admins (RPC) |
+| 3 | Contributions et journal de modération | Alimenter, relire, corriger l'atlas | contenus, auteur (identifiant), dates, avant/après | Contributeurs | 6-1-b + 6-1-f | Admins, modérateurs | Contenus conservés ; auteur **anonymisé** à la suppression du compte | RLS, journal non effaçable |
+| 4 | Favoris | Confort | tableau de favoris | Inscrits | 6-1-b | — | Vie du compte | RLS (chacun le sien) |
+| 5 | Preuve d'acceptation | Preuve du consentement/acceptation | date + version des textes | Inscrits | 6-1-f | — | Vie du compte | — |
+| 6 | Mails transactionnels | Code de confirmation, mot de passe oublié | e-mail | Inscrits | 6-1-b | [Resend — à venir] | Selon prestataire | TLS, domaine authentifié (SPF/DKIM/DMARC) |
+| 7 | Anti-abus | Éviter inscriptions automatiques | IP, jeton CAPTCHA | Visiteurs qui s'inscrivent | 6-1-f | [Cloudflare Turnstile — à venir] | Selon prestataire | — |
+| 8 | Journaux d'hébergement | Sécurité, obligations des hébergeurs | IP, requêtes | Visiteurs | 6-1-f / obligation légale | GitHub, Supabase | Selon hébergeurs (≈1 an max.) | — |
+
+Transferts hors UE : GitHub (États-Unis), Supabase Inc., [Resend], [Cloudflare] — clauses contractuelles types / Data Privacy Framework (à vérifier à la signature de chaque contrat).
+Points ouverts : durée de vie des codes (réglage Supabase), politique d'inactivité à automatiser, contrat de sous-traitance (DPA) à accepter chez Supabase et Resend, étude d'impact **non nécessaire** (pas de données sensibles ni de profilage).
