@@ -26,9 +26,9 @@
 
 
 /* Grandes métropoles : points discrets, un peu plus francs au survol. */
-.leaflet-container path.metropole { fill: #ffd9a0; fill-opacity: .9; stroke: #3a2a18; stroke-width: 1; stroke-opacity: .85; cursor: pointer; }
+.leaflet-container path.metropole { fill: #ffd23f; fill-opacity: 1; stroke: #241a08; stroke-width: 1.6; stroke-opacity: 1; cursor: pointer; }
 .leaflet-container path.metropole:hover { fill: #fff; stroke-width: 2; }
-.dot.metropole-dot { background: #ffd9a0; border-color: #3a2a18; }
+.dot.metropole-dot { background: #ffd23f; border-color: #241a08; }
 
 /* Guerres et batailles : petit éclat, lisible sans dominer la carte. */
 .symbole-conflit svg { display: block; fill: #ff6b3d; stroke: #3a1206; stroke-width: 1.2; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); cursor: pointer; }

@@ -158,7 +158,7 @@ input[type="range"] { accent-color: var(--d-ink); }
 .chip.chip-toggle.active .swatch.disputed { border-color: var(--d-on-sel); }
 .chip.chip-toggle.active .line-swatch { border-top-color: var(--d-on-sel); }
 .chip.chip-toggle:focus-within { outline: 2px solid var(--d-focus); outline-offset: 2px; }
-.chip .dot.city { background: var(--d-ink); border-color: var(--d-paper); }
+.chip .dot.city { background: #e0202b; border-color: var(--d-paper); }
 .role-tag {
   text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 600; color: var(--d-ink);
   background: var(--d-sel); border: 0; border-radius: var(--d-r-pill); padding: 2px 9px;

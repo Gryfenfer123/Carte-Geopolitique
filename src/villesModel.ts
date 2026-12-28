@@ -16,37 +16,33 @@ const PALIERS: [zoomMax: number, popMin: number, parPays: number][] = [
   [7, 300, 5],
 ];
 
-/** Une capitale est déjà dessinée par la couche « Capitales » : on ne la redessine pas comme métropole (aucun doublon sur la carte). */
-export const estMetropoleSeule = (v: Ville): boolean => !v.capitale;
-
 export function villeVisible(v: Ville, zoom: number): boolean {
-  if (!estMetropoleSeule(v)) return false;
   const palier = PALIERS.find(([z]) => zoom <= z);
   if (!palier) return true; // zoom rapproché : toute la liste
   return v.pop >= palier[1] || v.rangPays <= palier[2];
 }
 
-/** Rayon du point en pixels : plus gros pour les grandes villes et les zooms proches, toujours discret. */
+/** Rayon du point en pixels : bien visible, un peu plus gros pour les très grandes villes, toujours sous la taille d'une capitale (6). */
 export function rayonVille(v: Ville, zoom: number): number {
-  const base = v.pop >= 10000 ? 3.6 : v.pop >= 5000 ? 3 : v.pop >= 1000 ? 2.5 : 2;
-  return base + Math.max(0, Math.min(zoom, 8) - 3) * 0.3;
+  const base = v.pop >= 10000 ? 5.2 : v.pop >= 5000 ? 4.8 : 4.2;
+  return zoom >= 7 ? base + 0.6 : base;
+}
+
+export const slugVille = (v: Ville): string => `${v.iso}-${v.lon.toFixed(2)}-${v.lat.toFixed(2)}`;
+
+const plat = (s: string) => s.normalize("NFD").replace(/[^a-z0-9]/gi, "").toLowerCase();
+
+/** La ville de l'ONU qui est la capitale affichée sur la carte : même nom à proximité, sinon la « capitale » ONU la plus proche.
+ *  La proximité seule ne suffit pas (Kinshasa et Brazzaville se font face). */
+export function villeDeLaCapitale(c: { n: string; lon: number; lat: number }, villes: Ville[]): Ville | null {
+  // Micro-États enclavés ou voisins d'une capitale : ne pas leur attribuer les chiffres de celle-ci.
+  if (c.n === "Cité du Vatican" || c.n === "Saint-Marin") return null;
+  const ecart = (v: Ville) => Math.hypot(v.lon - c.lon, v.lat - c.lat);
+  const proches = villes.filter((v) => ecart(v) < 0.45).sort((a, b) => ecart(a) - ecart(b));
+  return proches.find((v) => plat(v.nom) === plat(c.n)) ?? proches.find((v) => v.capitale && ecart(v) < 0.3) ?? null;
 }
 
 export function population(milliers: number): string {
   if (milliers >= 1000) return (milliers / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + (milliers >= 2000 ? " millions" : " million");
   return (milliers * 1000).toLocaleString("fr-FR") + " habitants";
-}
-
-const rang = (n: number) => (n === 1 ? "1re" : n + "e");
-
-export function lignesVille(v: Ville, pays: string): [string, string][] {
-  const lignes: [string, string][] = [
-    ["Pays", pays],
-    ["Population (2025)", population(v.pop) + " (estimation ONU)"],
-    ["Ce qui est compté", "La ville au sens du « degré d'urbanisation » de l'ONU : la zone urbaine dense et continue, au-delà des limites de la commune. Ce n'est pas l'aire métropolitaine."],
-    ["Statut", v.capitale ? "Capitale nationale" : "Ville (pas capitale nationale)"],
-    ["Poids démographique", `${rang(v.rangMonde)} ville du monde, ${rang(v.rangPays)} du pays par la population`],
-  ];
-  if (v.pop2000) lignes.push(["En 2000", population(v.pop2000) + " (même définition)"]);
-  return lignes;
 }

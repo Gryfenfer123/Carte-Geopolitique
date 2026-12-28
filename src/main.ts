@@ -1,7 +1,8 @@
 import "./style.css";
 import { brancherConflits } from "./conflits";
 import { brancherVilles } from "./villes";
-import { blocSources, ficheTerritoire, nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
+import { nomTerritoire, preparerTerritoires, survolTerritoire } from "./territoires";
+import { brancherFichesLieux, ouvrirFicheLieu } from "./fichesLieux";
 import { GABARIT_APPLICATION } from "./mainGabarit";
 import L from "leaflet";
 import { installTileSeamFix } from "./tileSeamFix";
@@ -1502,9 +1503,8 @@ function redrawInfraLayers() {
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        const f = ficheTerritoire(d.properties);
-        showInfraEntity("Territoire contesté", f.nom, f.lignes);
-        panelBody.appendChild(blocSources(f.sources));
+        hideEntityTip();
+        ouvrirFicheLieu("territoire", slugify(nomTerritoire(d.properties)));
       });
   }
 
@@ -1720,11 +1720,11 @@ function redrawInfraLayers() {
       .data(cities)
       .join((enter) => {
         const g = enter.append("g").attr("class", "city").attr("data-slug", capitalSlug);
-        g.append("circle").attr("class", "city-dot").attr("r", 2);
+        g.append("circle").attr("class", "city-dot").attr("r", 6);
         g.append("text")
           .attr("class", "city-label")
-          .attr("x", 5)
-          .attr("y", 3.5)
+          .attr("x", 9)
+          .attr("y", 4)
           .text((d) => d.n);
         return g;
       });
@@ -1741,7 +1741,7 @@ function redrawInfraLayers() {
       .on("click", (event, d) => {
         if (consumePoiPlacementClick(event)) { event.stopPropagation(); return; }
         event.stopPropagation();
-        showInfraEntity("Capitale", d.n, d.note ? [["Note", d.note]] : []);
+        ouvrirFicheLieu("capitale", capitalSlug(d));
       });
   }
 }
@@ -1817,17 +1817,24 @@ document.getElementById("toggle-disputed")!.addEventListener("change", (e) => {
   redrawInfraLayers();
   redrawBorders();
 });
-brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputElement, {
+brancherFichesLieux({
+  capitales: () => cities,
   nomPays: (iso) => {
     const c = getAllCountryRefs().find((x) => x.isoA3 === iso);
     return c ? frenchCountryName(c.name) : iso;
   },
+  paysAuPoint: (lonlat) => {
+    const f = sovFeatures.find((x) => d3.geoContains(x as unknown as GeoJSON.GeoJSON, lonlat));
+    const nom = f ? (f.properties as unknown as CountryProps).name : null;
+    return nom ? frenchCountryName(nom) || nom : null;
+  },
+  slug: slugify,
+  volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),
+});
+brancherVilles(map, document.getElementById("toggle-metropoles") as HTMLInputElement, {
+  capitales: () => cities,
   survol: showEntityTip,
   finSurvol: hideEntityTip,
-  fiche: (nom, lignes, sources) => {
-    showInfraEntity("Métropole", nom, lignes);
-    panelBody.appendChild(blocSources(sources));
-  },
 });
 brancherConflits(map, document.getElementById("toggle-conflits") as HTMLInputElement, {
   survol: showEntityTip,
@@ -2038,7 +2045,7 @@ function selectStaticSearchEntry(entry: StaticSearchEntry) {
     const d = cities.find((c) => capitalSlug(c) === entry.id);
     if (!d) return;
     flyToLonLat([d.lon, d.lat], 7);
-    showInfraEntity("Capitale", d.n, d.note ? [["Note", d.note]] : []);
+    ouvrirFicheLieu("capitale", capitalSlug(d));
   }
 }
 

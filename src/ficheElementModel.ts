@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -19,6 +19,13 @@ export type InfoCategorie = {
 };
 
 const s = (titre: string, ...champs: Champ[]): Section => ({ titre, champs });
+
+const sectionsVille: Section[] = [
+  s("Identité", ["pays", "Pays"], ["region", "Région ou subdivision administrative"], ["politique", "Importance politique et administrative"]),
+  s("Population (un périmètre par ligne)", ["urbaine", "Zone urbaine continue"], ["commune", "Ville-centre (commune)"], ["agglomeration", "Agglomération"], ["metropolitaine", "Aire métropolitaine"], ["evolution", "Évolution"], ["poids", "Poids démographique"]),
+  s("Économie et échanges", ["economie", "Importance économique"], ["activites", "Principales activités"], ["echanges", "Rôle dans les échanges internationaux"]),
+  s("Culture, géographie, histoire", ["culture", "Importance culturelle"], ["geographie", "Particularités géographiques"], ["histoire", "Éléments historiques essentiels"]),
+];
 
 export const CATEGORIES: Record<Categorie, InfoCategorie> = {
   port: {
@@ -105,6 +112,20 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
     sections: [
       s("Géographie", ["pays", "Pays riverains"], ["superficie", "Superficie"], ["bassin", "Bassin hydrographique"]),
       s("Enjeux", ["economie", "Importance économique"], ["ecologie", "Importance écologique"], ["histoire", "Importance historique"]),
+    ],
+  },
+  metropole: { singulier: "Métropole", pluriel: "Grandes métropoles", calque: "toggle-metropoles", couleur: "#ffd23f", sections: sectionsVille },
+  capitale: { singulier: "Capitale", pluriel: "Capitales", calque: "toggle-cities", couleur: "#e0202b", sections: sectionsVille },
+  territoire: {
+    singulier: "Territoire contesté",
+    pluriel: "Territoires contestés",
+    calque: "toggle-disputed",
+    couleur: "var(--d-cat-4)",
+    sections: [
+      s("Souveraineté et contrôle", ["souverainete", "Souveraineté revendiquée"], ["controle", "Contrôle ou administration effective"], ["reconnaissance", "Reconnaissance internationale"], ["juridique", "Statut juridique international"]),
+      s("Informations générales", ["localisation", "Localisation"], ["superficie", "Superficie"], ["population", "Population (année de référence)"], ["villes", "Principales villes"], ["geographie", "Géographie physique"]),
+      s("Le différend", ["origine", "Apparition du différend"], ["etapes", "Principales étapes"], ["actuelle", "Situation actuelle"]),
+      s("Enjeux géopolitiques", ["strategie", "Importance stratégique"], ["ressources", "Ressources et économie"], ["militaire", "Enjeux militaires"], ["frontieres", "Enjeux maritimes ou frontaliers"], ["organisations", "Positions des organisations internationales"], ["evenements", "Événements récents"]),
     ],
   },
   poi: {

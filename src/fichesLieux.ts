@@ -1,0 +1,115 @@
+// Fiches latérales des métropoles, des capitales et des territoires contestés (demande de Martin, 2026-12-28).
+// Même écran que les autres fiches (ficheElement.ts) ; ce module lui fournit les données de ces trois catégories.
+import * as d3 from "d3";
+import type { CarteFiches } from "./ficheElement";
+import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte } from "./ficheElementModel";
+import { lireVille, population, slugVille, villeDeLaCapitale } from "./villesModel";
+import type { LigneVille, Ville } from "./villesModel";
+import { nomTerritoire, territoires } from "./territoires";
+
+export type Capitale = { n: string; lon: number; lat: number; note?: string };
+export type OptionsLieux = {
+  capitales: () => Capitale[];
+  nomPays: (iso: string) => string;
+  paysAuPoint: (lonlat: [number, number]) => string | null;
+  slug: (nom: string) => string;
+  volVers: (lonlat: [number, number], zoom: number) => void;
+};
+export type CategorieLieu = "metropole" | "capitale" | "territoire";
+
+let options: OptionsLieux | null = null;
+export const brancherFichesLieux = (o: OptionsLieux): void => void (options = o);
+
+const json = async <T>(chemin: string): Promise<T> => {
+  const r = await fetch(import.meta.env.BASE_URL + chemin);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return (await r.json()) as T;
+};
+let villes: Ville[] = [];
+let regions: Record<string, [string, number | null]> = {};
+let fichesTerritoires: ContenuCategorie = {};
+let pret: Promise<unknown> | null = null;
+function preparer(): Promise<unknown> {
+  pret ??= Promise.all([
+    json<LigneVille[]>("data/raw/VILLES.json").then((v) => (villes = v.map(lireVille))),
+    json<typeof regions>("data/raw/VILLES_REGIONS.json").then((r) => (regions = r)),
+    json<ContenuCategorie>("data/fiches/territoire.json").then((c) => (fichesTerritoires = c)),
+  ]).catch((e) => {
+    pret = null; // permet de réessayer
+    throw e;
+  });
+  return pret;
+}
+
+const ONU = { titre: "Nations unies, World Urbanization Prospects 2025 (fichier F21, CC BY 3.0 IGO)", url: "https://population.un.org/wup/downloads", consulte: "2026-12-27" };
+const GEONAMES = { titre: "GeoNames, villes et divisions administratives (CC BY 4.0)", url: "https://download.geonames.org/export/dump/", consulte: "2026-12-28" };
+const NATURAL_EARTH = { titre: "Natural Earth, lieux habités (capitales et noms)", url: "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/", consulte: "2026-12-27" };
+
+const regionDe = (nom: string, lon: number, lat: number) => regions[`${nom}|${lon.toFixed(2)}|${lat.toFixed(2)}`];
+
+/** Ville de l'ONU et point de la carte correspondant à un identifiant de fiche. */
+function lieu(categorie: Categorie, slug: string): { nom: string; lon: number; lat: number; ville: Ville | null; note?: string } | null {
+  const o = options!;
+  if (categorie === "capitale") {
+    const c = o.capitales().find((x) => o.slug(x.n) === slug);
+    return c ? { nom: c.n, lon: c.lon, lat: c.lat, note: c.note, ville: villeDeLaCapitale(c, villes) } : null;
+  }
+  const v = villes.find((x) => slugVille(x) === slug);
+  return v ? { nom: v.nom, lon: v.lon, lat: v.lat, ville: v } : null;
+}
+
+function contenuVille(categorie: Categorie, slug: string): ContenuFiche | undefined {
+  const l = lieu(categorie, slug);
+  if (!l) return undefined;
+  const o = options!;
+  const champs: ContenuFiche["champs"] = {};
+  const ajoute = (cle: string, texte: string | null | undefined, s: number) => { if (texte) champs[cle] = { texte, s: [s] }; };
+  const v = l.ville;
+  const pays = v ? o.nomPays(v.iso) : o.paysAuPoint([l.lon, l.lat]);
+  const [region, altitude] = regionDe(l.nom, l.lon, l.lat) ?? (v ? regionDe(v.nom, v.lon, v.lat) : undefined) ?? [null, null];
+  ajoute("pays", pays, v ? 0 : 2);
+  ajoute("region", region, 1);
+  ajoute("politique", categorie === "capitale" ? `Capitale${pays ? " (" + pays + ")" : ""}.` : null, 2);
+  if (v) {
+    ajoute("urbaine", `${population(v.pop)} en 2025 (estimation ONU, « degré d'urbanisation » : zone urbaine dense et continue). Ce n'est ni la population de la commune ni celle de l'aire métropolitaine.`, 0);
+    ajoute("evolution", v.pop2000 ? `${population(v.pop2000)} en 2000, même périmètre.` : null, 0);
+    ajoute("poids", `${v.rangPays === 1 ? "1re" : v.rangPays + "e"} ville de son pays et ${v.rangMonde === 1 ? "1re" : v.rangMonde + "e"} du monde par la population urbaine.`, 0);
+  }
+  ajoute("geographie", `Latitude ${l.lat.toFixed(2)}°, longitude ${l.lon.toFixed(2)}°${altitude !== null ? `, altitude d'environ ${altitude} m` : ""}.`, 1);
+  return { sources: [ONU, GEONAMES, NATURAL_EARTH], champs };
+}
+
+const carteLieux: CarteFiches = {
+  trouver(categorie, slug): ElementCarte | null {
+    const o = options!;
+    if (categorie === "territoire") {
+      const t = territoires().find((x) => o.slug(nomTerritoire(x.properties)) === slug);
+      if (!t) return null;
+      const [lon, lat] = d3.geoCentroid(t as unknown as GeoJSON.GeoJSON);
+      return { categorie, slug, nom: nomTerritoire(t.properties), donnees: [], lon, lat, zoom: 5 };
+    }
+    const l = lieu(categorie, slug);
+    return l ? { categorie, slug, nom: l.nom, donnees: [], note: l.note, lon: l.lon, lat: l.lat, zoom: 8 } : null;
+  },
+  lister(categorie) {
+    const o = options!;
+    const tri = (l: { slug: string; nom: string }[]) => [...new Map(l.map((x) => [x.slug, x])).values()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    if (categorie === "territoire") return tri(territoires().map((t) => ({ slug: o.slug(nomTerritoire(t.properties)), nom: nomTerritoire(t.properties) })));
+    if (categorie === "capitale") return tri(o.capitales().map((c) => ({ slug: o.slug(c.n), nom: c.n })));
+    // Métropoles : les 100 plus peuplées (la liste complète compte plus de 2 000 villes), sans les capitales.
+    const capitales = new Set(o.capitales().map((c) => villeDeLaCapitale(c, villes)));
+    return tri(villes.filter((v) => !capitales.has(v)).slice(0, 100).map((v) => ({ slug: slugVille(v), nom: v.nom })));
+  },
+  voir(e) {
+    const caseCalque = document.getElementById({ metropole: "toggle-metropoles", capitale: "toggle-cities", territoire: "toggle-disputed" }[e.categorie as CategorieLieu]) as HTMLInputElement | null;
+    if (caseCalque && !caseCalque.checked) caseCalque.click();
+    if (e.lon !== null && e.lat !== null) options!.volVers([e.lon, e.lat], e.zoom);
+  },
+  contenu: async (categorie, slug) => (categorie === "territoire" ? fichesTerritoires[slug] : contenuVille(categorie, slug)),
+};
+
+export function ouvrirFicheLieu(categorie: CategorieLieu, slug: string): void {
+  void Promise.all([preparer(), import("./ficheElement")])
+    .then(([, ecran]) => ecran.ouvrirEcranElement(categorie, slug, carteLieux))
+    .catch((e) => console.error("Fiche : chargement impossible", e));
+}

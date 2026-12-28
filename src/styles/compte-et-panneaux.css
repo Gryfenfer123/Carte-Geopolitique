@@ -357,9 +357,10 @@ path.special {
 }
 
 .city-dot {
-  fill: #fff;
-  stroke: #0b1224;
-  stroke-width: 1px;
+  /* capitales : gros point rouge cerclé de blanc (demande de Martin, 2026-12-28) */
+  fill: #e0202b;
+  stroke: #fff;
+  stroke-width: 2px;
   cursor: pointer;
 }
 .city-label {

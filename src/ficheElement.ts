@@ -9,7 +9,12 @@ export type CarteFiches = {
   trouver: (categorie: Categorie, slug: string) => ElementCarte | null;
   lister: (categorie: Categorie) => { slug: string; nom: string }[];
   voir: (element: ElementCarte) => void;
+  /** Contenu fourni par la carte elle-même (métropoles, capitales, territoires) au lieu d'un fichier par catégorie. */
+  contenu?: (categorie: Categorie, slug: string) => Promise<ContenuFiche | undefined>;
 };
+
+/** Ces fiches s'ouvrent sur le côté : la carte reste visible. */
+const LATERALES: Categorie[] = ["metropole", "capitale", "territoire"];
 
 type Ref = { categorie: Categorie; slug: string };
 
@@ -93,6 +98,9 @@ class EcranElement {
     if (!this.estOuverte()) this.declencheur = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.carte = carte;
     this.pile = [{ categorie, slug }];
+    const cote = LATERALES.includes(categorie);
+    this.racine.classList.toggle("fe-cote", cote);
+    this.racine.setAttribute("aria-modal", String(!cote));
     this.racine.classList.add("open");
     this.racine.focus({ preventScroll: true });
     void this.rendre();
@@ -136,7 +144,7 @@ class EcranElement {
     let contenu: ContenuFiche | undefined;
     let echec = false;
     try {
-      contenu = (await chargerContenu(ref.categorie))[ref.slug];
+      contenu = carte.contenu ? await carte.contenu(ref.categorie, ref.slug) : (await chargerContenu(ref.categorie))[ref.slug];
     } catch {
       echec = true;
     }
