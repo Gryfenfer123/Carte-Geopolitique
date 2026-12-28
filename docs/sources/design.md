@@ -123,6 +123,139 @@ Intitulés au féminin : faits dans `design_v8` (8 personnes).
 
 Ce qui reste masqué (volontairement) : les 40 désaccords entre Rulers et Wikidata (ex. Amedi, Asadov, Mitsotakis…) et les dates à source unique, tant qu'une source officielle ne tranche pas. À vérifier avant modification : Paraguay, Serbie, Mongolie, Mali (Premier ministre) et autres écarts relevés.
 
+## Dirigeants — dates de prise de fonction manquantes (`design_v11` et `design_v12`, 2026-12-28)
+
+Demande de Martin. Même règle que ci-dessus : date officielle de prise de fonction (serment, investiture ou acte de nomination quand il vaut entrée en fonction), jamais la date de l'élection ou de la désignation. 123 dates affichées en plus (109 ci-dessous + 14 lignes « Charles III », avènement le 8 septembre 2022 : Factbook et Wikidata).
+
+Sources répétées, consultées le 2026-12-28 : « Factbook » = copie du CIA World Factbook (https://github.com/factbook/factbook.json, domaine public, dernière mise à jour 2026-09-11) ; « Rulers » = https://www.rulers.org/ (pages par pays) ; « Wikidata » = propriété P580 (https://www.wikidata.org/, CC0), jamais seule.
+
+| Pays | Dirigeant | Date | Sources concordantes |
+|---|---|---|---|
+| AFG | Haibatullah Akhundzada | 2021-08-15 | Factbook ; Wikidata |
+| AGO | João Lourenço | 2017-09-26 | Factbook ; Rulers |
+| ALB | Edi Rama | 2013-09-15 | Rulers ; Wikidata |
+| AND | Xavier Espot Zamora | 2019-05-16 | Factbook ; Wikidata ; Rulers |
+| ARE | Mohammed ben Zayed Al Nahyan | 2022-05-14 | Wikidata ; [officiel : ministère des Affaires étrangères des Émirats](https://www.mofa.gov.ae/en/mediahub/news/2022/5/14/14-05-2022-uae) |
+| ATG | Gaston Browne | 2014-06-13 | Rulers ; Wikidata |
+| AZE | Ali Asadov | 2019-10-08 | Factbook ; Rulers |
+| BDI | Nestor Ntahontuye | 2025-08-05 | Factbook ; Rulers |
+| BEL | Bart De Wever | 2025-02-03 | Factbook ; Rulers ; Wikidata |
+| BEL | Philippe | 2013-07-21 | Factbook ; Rulers ; Wikidata |
+| BEN | Romuald Wadagni | 2026-05-24 | Rulers ; Wikidata |
+| BFA | Ibrahim Traoré | 2022-09-30 | Factbook ; Rulers |
+| BFA | Jean Emmanuel Ouédraogo | 2024-12-09 | Factbook ; Rulers |
+| BGD | Mirza Fakhrul Islam Alamgir | 2026-08-21 | Rulers ; Wikidata |
+| BGD | Tarique Rahman | 2026-02-17 | Rulers ; Wikidata |
+| BGR | Roumen Radev | 2026-05-08 | Rulers ; Wikidata |
+| BHR | Hamad ben Issa Al Khalifa | 1999-03-06 | Factbook ; Wikidata ; Rulers |
+| BHR | Salman ben Hamad Al Khalifa | 2020-11-11 | Factbook ; Rulers ; Wikidata |
+| BLR | Alexandre Tourchine | 2025-03-10 | Wikidata ; [officiel : présidence du Bélarus](https://president.gov.by/en/events/kadrovye-naznacenia-1741610871) |
+| BLZ | Johnny Briceño | 2020-11-12 | Factbook ; Rulers ; Wikidata |
+| BOL | Rodrigo Paz | 2025-11-08 | Factbook ; Rulers ; Wikidata |
+| BRB | Jeffrey Bostic | 2025-11-30 | Factbook ; Rulers |
+| BRB | Mia Mottley | 2018-05-25 | Factbook ; Rulers ; Wikidata |
+| BRN | Hassanal Bolkiah | 1967-10-05 | Factbook ; Wikidata |
+| BTN | Jigme Khesar Namgyel Wangchuck | 2006-12-14 | Factbook ; Rulers |
+| BWA | Duma Boko | 2024-11-01 | Factbook ; Rulers ; Wikidata |
+| CAF | Félix Moloua | 2022-02-07 | Wikidata ; décret (AFP/Le360, Financial Afrik) |
+| CAN | Louise Arbour | 2026-06-08 | Rulers ; Wikidata |
+| CHE | Guy Parmelin | 2026-01-01 | Factbook ; Rulers |
+| CIV | Robert Beugré Mambé | 2023-10-17 | Factbook ; Rulers |
+| COD | Félix Tshisekedi | 2019-01-24 | Wikidata ; officiel : presidence.cd |
+| COD | Judith Suminwa | 2024-06-12 | Rulers ; Wikidata |
+| COG | Anatole Collinet Makosso | 2021-05-12 | Factbook ; Wikidata |
+| COM | Azali Assoumani | 2016-05-26 | Factbook ; Rulers |
+| CRI | Laura Fernández | 2026-05-08 | Rulers ; Wikidata |
+| CUB | Miguel Díaz-Canel | 2019-10-10 | Rulers ; CIDOB et presse |
+| DJI | Abdoulkader Kamil Mohamed | 2013-04-01 | Factbook ; Rulers ; Wikidata |
+| DJI | Ismaïl Omar Guelleh | 1999-05-08 | Factbook ; Rulers ; Wikidata |
+| DMA | Roosevelt Skerrit | 2004-01-08 | Factbook ; Rulers ; Wikidata |
+| DMA | Sylvanie Burton | 2023-10-02 | Factbook ; Rulers ; Wikidata |
+| DNK | Frederik X | 2024-01-14 | Factbook ; Rulers ; Wikidata |
+| DNK | Mette Frederiksen | 2019-06-27 | Factbook ; Rulers ; Wikidata |
+| DOM | Luis Abinader | 2020-08-16 | Rulers ; Wikidata |
+| EGY | Mostafa Madbouly | 2018-06-14 | Wikidata ; [Ahram Online](https://english.ahram.org.eg/News/303001.aspx) (serment ; chargé de former le gouvernement le 7) |
+| FJI | Naiqama Lalabalavu | 2024-11-12 | Factbook ; Rulers |
+| GIN | Bah Oury | 2024-02-27 | Factbook ; Wikidata |
+| GIN | Mamadi Doumbouya | 2026-01-17 | Factbook ; AP et Al Jazeera (investiture comme président ; la date de 2021 était la prise de pouvoir) |
+| GNB | Horta Inta-A | 2025-11-27 | Factbook ; Rulers |
+| GNB | Ilídio Vieira Té | 2025-11-28 | Factbook ; Rulers |
+| GRC | Kyriákos Mitsotákis | 2023-06-26 | Factbook ; Rulers |
+| HRV | Zoran Milanović | 2020-02-18 | Factbook ; Rulers |
+| HUN | Péter Magyar | 2026-05-09 | Rulers ; Al Jazeera, Reuters, ambassade de Hongrie |
+| IRQ | Ali al-Zaidi | 2026-05-14 | Rulers ; [Al Jazeera](https://www.aljazeera.com/news/2026/5/14/iraqs-parliament-approves-new-ali-al-zaidi-government), [The National](https://thenationalnews.com/news/mena/2026/05/14/iraqi-parliament-votes-on-thursday-in-key-step-towards-installing-government/) (serment ; désigné le 27 avril) |
+| IRQ | Nizar Amedi | 2026-04-12 | Rulers ; Wikidata |
+| ITA | Giorgia Meloni | 2022-10-22 | Factbook ; Rulers |
+| JAM | Andrew Holness | 2016-03-03 | Factbook ; Rulers |
+| JOR | Abdallah II | 1999-02-07 | Factbook ; Wikidata |
+| JOR | Jafar Hassan | 2024-09-18 | Rulers ; Wikidata |
+| KGZ | Sadyr Japarov | 2021-01-28 | Factbook ; Rulers ; Wikidata |
+| KHM | Hun Manet | 2023-08-22 | Factbook ; Rulers |
+| KNA | Terrance Drew | 2022-08-06 | Rulers ; Wikidata ; officiel : sknis.gov.kn |
+| KOS | Albin Kurti (Premier ministre) | 2021-03-22 | Rulers ; Wikidata |
+| KWT | Ahmad al-Abdullah al-Sabah | 2024-05-15 | Factbook ; Wikidata |
+| KWT | Mishal al-Ahmad al-Jaber al-Sabah | 2023-12-16 | Factbook ; Rulers ; Wikidata |
+| LAO | Thongloun Sisoulith | 2021-03-22 | Factbook ; Rulers |
+| LBY | Abdel Hamid Dbeibah | 2021-03-15 | Rulers ; Wikidata |
+| LBY | Mohamed al-Menfi | 2021-03-15 | Wikidata ; Libya Herald, AP (serment) |
+| LCA | Philip J. Pierre | 2021-07-28 | Factbook ; Rulers ; Wikidata |
+| MDG | Mamitiana Rajaonarison | 2026-03-15 | Wikidata ; APAnews, Reuters, Al Jazeera (nomination) |
+| MEX | Claudia Sheinbaum | 2024-10-01 | Factbook ; Rulers |
+| MMR | Min Aung Hlaing | 2026-04-10 | Al Jazeera, CGTN (serment comme président) |
+| MRT | Mokhtar Ould Djay | 2024-08-02 | Factbook ; Wikidata |
+| MUS | Dharam Gokhool | 2024-12-07 | Factbook ; Rulers |
+| MUS | Navin Ramgoolam | 2024-11-13 | Factbook ; Rulers |
+| MWI | Peter Mutharika | 2025-10-04 | Factbook ; Rulers |
+| NIC | Rosario Murillo | 2025-02-18 | Rulers ; Wikidata |
+| NPL | Balen Shah | 2026-03-27 | Rulers ; Wikidata |
+| NRU | David Adeang | 2023-10-30 | Factbook ; Rulers |
+| PAK | Shehbaz Sharif | 2024-03-04 | Rulers ; Dawn, Geo, AP (serment du mandat en cours) |
+| SAU | Mohammed ben Salmane | 2022-09-27 | Rulers ; Wikidata |
+| SDN | Kamil Idris | 2025-05-31 | Rulers ; Sudan Tribune (serment ; nommé le 19 mai) |
+| SEN | Ahmadou Al Aminou Lo | 2026-05-25 | [officiel : Primature du Sénégal](https://primature.sn/le-gouvernement/monsieur-ahmadou-alhaminou-mohamed-lo) |
+| SLB | Matthew Wale | 2026-05-15 | Rulers ; Wikidata |
+| SMR | Gerardo Giovagnoli | 2026-10-01 | Rulers ; Rulers ; entrée en fonction des capitaines-régents le 1er octobre |
+| SMR | William Casali | 2026-10-01 | Rulers ; Wikidata |
+| SOM | Hassan Cheikh Mohamoud | 2022-05-23 | Factbook ; Rulers |
+| STP | Américo Ramos | 2025-01-12 | Factbook ; Wikidata |
+| SVN | Janez Janša | 2026-06-04 | Wikidata ; officiel : gov.si (passation le 4 juin ; élu le 22 mai) |
+| SVN | Nataša Pirc Musar | 2022-12-23 | Factbook ; Rulers |
+| SWZ | Russell Dlamini | 2023-11-06 | Factbook ; Rulers |
+| SYR | Ahmed al-Charaa | 2025-01-29 | Wikidata ; presse internationale (annonce du 29 janvier) |
+| TCD | Allamaye Halina | 2024-05-23 | Factbook ; Wikidata ; [Tchadinfos](https://tchadinfos.com/2024/05/23/tchad-lambassadeur-allamaye-halina-nomme-pm/) (décret) |
+| TCD | Mahamat Idriss Déby | 2024-05-23 | [Le360 avec AFP](https://afrique.le360.ma/politique/tchad-lambassadeur-allamaye-halina-nomme-premier-ministre_2B2DFWIFPZHHFBU5X4BEJRQM3I) (serment ; élection le 6 mai) |
+| THA | Anutin Charnvirakul | 2025-09-07 | Rulers ; Wikidata |
+| THA | Vajiralongkorn (Rama X) | 2016-12-01 | Factbook ; Rulers |
+| TJK | Emomali Rahmon | 1994-11-16 | Factbook ; [université tadjike](https://www.uidt.tj/en/news/248?id=248) (premier serment) |
+| TUR | Recep Tayyip Erdoğan | 2014-08-28 | Factbook ; Rulers |
+| UGA | Yoweri Museveni | 1986-01-29 | Wikidata ; officiel : statehouse.go.ug |
+| USA | JD Vance | 2025-01-20 | Wikidata ; officiel : investiture fixée au 20 janvier par la Constitution (20e amendement) |
+| UZB | Abdulla Aripov | 2016-12-14 | Factbook ; Rulers |
+| UZB | Chavkat Mirziyoïev | 2016-12-14 | Wikidata ; [UzDaily](https://www.uzdaily.uz/articles-id-30874.htm) (serment) |
+| VAT | Raffaella Petrini | 2025-03-01 | Wikidata ; [officiel : vaticanstate.va](https://vaticanstate.va/fr/tag-manager/suor-raffaella-petrini.html?start=100) |
+| VCT | Godwin Friday | 2025-11-28 | Rulers ; [iWitness News / CMC](https://www.iwnsvg.com/2025/11/29/new-pm-promises-inclusive-prayerful-governance/) (serment) |
+| VNM | Lê Minh Hưng | 2026-04-07 | Rulers ; Wikidata |
+| VUT | Jotham Napat | 2025-02-11 | Factbook ; Rulers |
+| WSM | La'auli Leuatea Schmidt | 2025-09-16 | Factbook ; Rulers |
+| YEM | Mehdi Hussein al-Machat | 2018-04-25 | Wikidata ; [Rulers, avril 2018](https://rulers.org/2018-04.html) (serment) |
+| YEM | Rachad al-Alimi | 2022-04-19 | Factbook ; Rulers |
+| ZAF | Cyril Ramaphosa | 2018-02-15 | Wikidata ; [officiel : gov.za](https://www.gov.za/about-government/contact-directory/presidency/matamela-cyril-ramaphosa-mr) |
+
+**Laissés sans date (volontairement)** :
+
+| Qui | Pourquoi |
+|---|---|
+| Mohammed ben Rachid Al Maktoum (Émirats) | Deux sources officielles divergent : 5 janvier ou 11 février 2006 |
+| Tô Lâm (Vietnam) | Deux fonctions dans une même ligne : parti (2024) et présidence (7 avril 2026) |
+| Mohammad Hassan Akhund (Afghanistan) | 7 septembre 2021 (par intérim) ou 2023 selon la source |
+| Ali Lamine Zeine (Niger), Manuel Osa Nsue Nsua (Guinée équatoriale) | Sources en désaccord de quelques jours |
+| Kim Jong Un (Corée du Nord) | Titre créé en 2016, date en base (2011) non confirmée |
+| Yémen : Zindani, Mouftah, al-Houthi | Désaccord ou source unique |
+| Conseil fédéral suisse « 7 membres » | Organe collégial, pas de date |
+| Santiago Peña, Ukhnaagiin Khürelsükh, Radomir Saicic | **Ligne périmée ou prématurée** (voir ci-dessous) |
+
+**Changements de dirigeants repérés, non appliqués (hors de la demande)** : Paraguay, Pedro Alliana a prêté serment le 6 novembre 2026 après la destitution de Peña (AP, Reuters) ; Mongolie, Sandagiin Byambatsogt assure l'intérim depuis le 19 novembre 2026 (AP) ; Serbie, Saicic a gagné l'élection du 27 décembre 2026 mais n'est pas entré en fonction, l'intérim est assuré par Aleksandar Čupić depuis le 19 novembre 2026 (Balkan Insight, Al Jazeera, Euronews).
+
 ## Noms français des lacs et fleuves, calque « Océans » (2026-12-28, demande de Martin)
 
 Fichiers : `public/data/fiches/noms_lacs.json` (lacs) et `noms_fleuves.json` (fleuves) : nom d'origine du fond de carte → nom français. Un nom sans règle est conservé tel quel (ex. IJsselmeer, Tonlé Sap, Laguna Madre, Mar Chiquita, Kovdozero, Segozero, Topozero, Vygozero, Barrage d'Itaipu).

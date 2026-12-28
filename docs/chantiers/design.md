@@ -2,9 +2,11 @@
 
 Périmètre : l'identité visuelle de **tout** le site (direction artistique « Poste de l'Atlas »,
 thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au clic sur un pays, et
-l'habillage de chaque écran. Migrations : `design_v1` à `design_v10` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
+l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-28 — **Dirigeants : dates de prise de fonction manquantes** (demande de Martin, migrations `design_v11` et `design_v12`, exécutées) : 123 dates ajoutées, 13 lignes restent sans date (motifs dans `docs/sources/design.md`). Aucun changement de code.
+  Prochaine étape : avec l'accord de Martin, mettre à jour les dirigeants du Paraguay, de Mongolie et de Serbie.
 - 2026-12-28 — **Carte du pays, « Chiffres »** : à l'ouverture, aucune catégorie n'est choisie et aucun chiffre n'est affiché ; un clic sur un timbre montre ses chiffres, un second clic les range (demande de Martin).
 - 2026-12-28 — **Menu « Continents »** : recentre la carte (vol fluide) sur Afrique, Amérique du Nord, Amérique du Sud, Asie, Europe, Océanie ou Antarctique d'après leurs limites calculées sur les frontières (Natural Earth), avec « Vue mondiale » ; calques inchangés. Modules `continentsModel.ts` (calcul), `continentsCarte.ts` (menu), `npm run test:continents`. Étiquettes des océans : marge à gauche élargie pour éviter le menu.
   Prochaine étape : revue de Martin (cadrages jugés trop serrés ou trop larges ?).
