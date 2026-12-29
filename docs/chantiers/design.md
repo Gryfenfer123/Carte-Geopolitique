@@ -98,3 +98,13 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 - 2026-12-29 : encadré « Maintien de la paix » dans la fiche de l'ONU (voir `onu.md`) — mise en forme seule, contenu inchangé.
 
 - 2026-12-29 — **Toutes les sources regroupées dans la page « Sources »** (demande de Martin). Retiré de l'affichage (rien n'est supprimé en base) : ligne « Sources : » sous les entrées de dossier, « Source : » sous les hémicycles, sources des règnes sur les cartes de frise, source des indicateurs (fiche pays, panneau Indicateurs, classement, croisement, comparateur), notes de provenance des ressources, du convertisseur de monnaies, de la carte historique et de la comparaison historique, « Sources qui justifient cette lignée » (déplacé dans la section « Sources » de la fiche d'un État historique). Ajouté à la page « Sources » pour ne rien perdre : sources des hémicycles, des règnes de frise, des indicateurs (regroupées par organisme) et « Autres sources du site » (`src/sourcesIntegrees.ts`). Règle ajoutée dans `docs/CONVENTIONS.md` §7. Gardés volontairement : section « Sources » des fiches d'éléments, crédits d'images, mention des PDF, légendes des cartes exportées en image.
+- 2026-12-29 : **confirmation renforcée de toutes les suppressions** (demande de Martin, conversation « Global 5 »). Module commun
+  `confirmerSuppression.ts` (+ `.css`) : rappel et étendue, Annuler / Échap, bouton rouge à maintenir 3 s avec remplissage
+  (souris, doigt, stylet, Entrée/Espace) ; relâcher, sortir du bouton ou changer de fenêtre remet à zéro ; une seule fenêtre à
+  la fois ; message « Suppression effectuée » quand la base a effacé (`dbGuard.ts`). Branché sur : fiches, sous-catégories,
+  thèmes, couverture, étiquettes, sources, dirigeants, organisations et leurs membres, liens entre pays, points d'intérêt et
+  notes, frises (périodes, points, catégories, règnes, fiches déliées), arbres (membres, liens, statuts, légende), hémicycles,
+  tableau des favoris, images d'un texte, rubriques d'une fiche, couleurs personnelles, compte. Logique de suppression et droits
+  inchangés. Non branché (affichage seulement) : calques, comparaison, encarts de l'éditeur de plan.
+  Vérifié : `check:repo`, `build`, test navigateur (clic, relâchement, sortie, clavier, doigt, Échap) et suppression d'un thème
+  avec base simulée. Non vérifié : chaque bouton un par un sur le site en ligne.

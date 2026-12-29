@@ -30,6 +30,7 @@ import { LINK_CATEGORY_META } from "./indicators";
 import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
 import { tamponMemoire } from "./memoireDonnees";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -736,6 +737,7 @@ export function initSearchSystem(deps: {
         del.title = "Supprimer cette source";
         del.textContent = "✕";
         del.addEventListener("click", async () => {
+          if (!(await confirmerSuppression({ titre: "Supprimer cette source ?", details: s.label }))) return;
           await deleteSiteSource(s.id);
           void renderSourcesPanel();
         });

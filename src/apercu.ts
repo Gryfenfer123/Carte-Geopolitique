@@ -8,6 +8,7 @@ import type { CarteFiches } from "./ficheElement";
 import type { Categorie } from "./ficheElementModel";
 import { enregistrerNote, noteCorrigee, preparerNotes } from "./notesCarte";
 import { afficherVersion, chargerVersion, editerEncadre, versionConnue, type EditionEncadre } from "./apercuEdition";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type Apercu = {
   categorie: Categorie;
@@ -145,8 +146,11 @@ function editer(a: Apercu): void {
   const etat = noeud("p", "ap-etat", a.enregistrer ? "" : "Laisser vide pour revenir à la note d'origine.");
 
   const valider = bouton("btn-primary", "Enregistrer", () => {
-    valider.disabled = true;
     const texte = champ.value.trim();
+    const aEffacer = a.enregistrer ? a.note : noteCorrigee(a.categorie, a.slug);
+    void (async () => {
+    if (!texte && aEffacer && !(await confirmerSuppression({ titre: "Effacer la note de « " + a.nom + " » ?" }))) return;
+    valider.disabled = true;
     const suite = a.enregistrer
       ? a.enregistrer(texte).then(() => void (a.note = texte))
       : enregistrerNote(a.categorie, a.slug, texte);
@@ -157,6 +161,7 @@ function editer(a: Apercu): void {
         etat.textContent = "Échec de l'enregistrement (droits ou connexion).";
         valider.disabled = false;
       });
+    })();
   });
   const actions = noeud("div", "ap-actions");
   actions.append(valider, bouton("btn-small", "Annuler", () => dessiner(a)));

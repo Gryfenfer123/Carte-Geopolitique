@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { AGE_MINIMUM, VERSION_CONDITIONS } from "../legal/version";
 import { ouvrirPageLegale } from "../legal/pages";
 import { messageAuthFrancais } from "../inscription";
+import { confirmerSuppression } from "../confirmerSuppression";
 
 function n<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string) {
   const e = document.createElement(tag);
@@ -109,6 +110,7 @@ export function blocDonnees(supabase: SupabaseClient, email: string, apresSuppre
     bs.disabled = true;
     const v = await supabase.auth.signInWithPassword({ email, password: mdp.value });  // re-vérifie le mot de passe
     if (v.error) { es.textContent = "Mot de passe incorrect."; es.hidden = false; bs.disabled = false; return; }
+    if (!(await confirmerSuppression({ titre: "Supprimer définitivement votre compte ?", details: "Vos informations personnelles sont effacées et vous êtes déconnecté. C'est irréversible." }))) { bs.disabled = false; return; }
     const r = await supabase.rpc("supprimer_mon_compte");
     if (r.error) { es.textContent = messageAuthFrancais(r.error.message); es.hidden = false; bs.disabled = false; return; }
     await supabase.auth.signOut();

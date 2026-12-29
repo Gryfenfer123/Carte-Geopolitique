@@ -55,6 +55,7 @@ import { lienSur } from "./liensSurs";
 import { allegerImage, appliquerBanniere, OPTIONS_ENVOI, prechargerImages } from "./imagesDossiers";
 import { comparerTitres } from "./triTitres";
 import { supprimerTheme, supprimerSousCategorie } from "./suppressionDossiers";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -781,12 +782,7 @@ export function initFicheDossierSystem(deps: {
   async function deleteSection(id: string) {
     const sec = currentSections.find((s) => s.id === id);
     if (!sec || !canModify(sec)) return;
-    if (
-      !(await customConfirm(
-        "Supprimer la sous-section « " + sec.name + " » ? Ses entrées et ses sous-sections ne sont pas effacées : elles remontent d'un niveau."
-      ))
-    )
-      return;
+    if (!(await confirmerSuppression({ titre: "Supprimer la sous-catégorie « " + sec.name + " » ?", details: "Ses fiches et ses sous-catégories ne sont pas effacées : elles remontent d'un niveau." }))) return;
     if (!(await supprimerSousCategorie(supabase, id))) return;
     const parent = sec.parent_section_id || null;
     currentSections = currentSections.filter((s) => s.id !== id);
@@ -998,7 +994,8 @@ export function initFicheDossierSystem(deps: {
     if (!currentOwner) return;
     const entry = currentEntries.find((e) => e.id === id);
     if (!entry || !canModify(entry)) return;
-    if (!(await customConfirm("Supprimer cette entrée du dossier ?"))) return;
+    const details = ({ frise: "La frise, les points placés dessus et les périodes qu'elle affiche sont concernés. Les fiches restent.", genealogy: "La carte d'ouverture de cet arbre est retirée du dossier.", hemicycle: "L'hémicycle et ses groupes sont supprimés.", photo: "La photo est retirée du dossier." } as Record<string, string>)[entry.type] ?? "Son contenu et son historique sont supprimés avec elle.";
+    if (!(await confirmerSuppression({ titre: "Supprimer « " + (entry.title || "cette fiche") + " » ?", details }))) return;
     try {
       await supabase.from("dossier_entries").delete().eq("id", id);
     } catch {
@@ -1257,6 +1254,7 @@ export function initFicheDossierSystem(deps: {
           removeCover.title = "Retirer la couverture";
           removeCover.addEventListener("click", async (e) => {
             e.stopPropagation();
+            if (!(await confirmerSuppression({ titre: "Retirer la couverture de cette fiche ?", details: "La fiche et son texte restent.", retrait: true }))) return;
             await updateEntry(entry.id, { photo_url: null });
             renderDossierEntries();
           });
@@ -2509,7 +2507,9 @@ export function initFicheDossierSystem(deps: {
       rm.style.cssText = "position:static;opacity:1;";
       rm.innerHTML = TRASH_ICON_SVG;
       rm.title = "Retirer cette source";
-      rm.addEventListener("click", () => {
+      rm.addEventListener("click", async () => {
+        const s = editingSourcesDraft[idx];
+        if ((s?.label || s?.url) && !(await confirmerSuppression({ titre: "Retirer cette source ?", details: s.label || s.url, retrait: true }))) return;
         editingSourcesDraft.splice(idx, 1);
         renderSourcesEditor();
         scheduleTextAutosave();
@@ -2527,15 +2527,16 @@ export function initFicheDossierSystem(deps: {
   function renderTagsEditor() {
     const wrap = $("dossier-text-tags-chips");
     wrap.innerHTML = "";
-    editingTagsDraft.forEach((tag, idx) => {
+    editingTagsDraft.forEach((tag) => {
       const chip = document.createElement("span");
       chip.className = "dossier-tag-chip-edit";
       chip.textContent = tag;
       const rm = document.createElement("button");
       rm.type = "button";
       rm.textContent = "×";
-      rm.addEventListener("click", () => {
-        editingTagsDraft.splice(idx, 1);
+      rm.addEventListener("click", async () => {
+        if (!(await confirmerSuppression({ titre: "Retirer l’étiquette « " + tag + " » ?", retrait: true }))) return;
+        editingTagsDraft.splice(editingTagsDraft.indexOf(tag), 1);
         renderTagsEditor();
         scheduleTextAutosave();
       });
@@ -3836,7 +3837,8 @@ export function initFicheDossierSystem(deps: {
       statusInp.addEventListener("blur", persist);
       nameInp.addEventListener("blur", persist);
       rm.addEventListener("click", async () => {
-        currentLeaders.splice(idx, 1);
+        if ((leader.id || leader.name) && !(await confirmerSuppression({ titre: "Supprimer ce dirigeant de la fiche pays ?", details: [leader.status, leader.name].filter(Boolean).join(" : ") }))) return;
+        currentLeaders.splice(currentLeaders.indexOf(leader), 1);
         renderLeadersList();
         if (leader.id) {
           try {

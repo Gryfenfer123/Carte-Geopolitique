@@ -15,6 +15,7 @@ import { buildDateFields } from "./friseDateFields";
 import { dateToDecimal, formatFriseDate, dateSortKey, type FriseDate } from "./friseModel";
 import { assignLanes, isReignVerified, type ReignSource } from "./friseReignModel";
 import { deleteReign, saveReign, searchMembers, type MemberRef, type Reign } from "./friseReigns";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type FriseReignsDeps = {
   supabase: SupabaseClient;
@@ -105,7 +106,7 @@ export function initFriseReigns(deps: FriseReignsDeps) {
 
   async function remove(r: Reign) {
     closeCard();
-    if (!window.confirm("Supprimer le règne de « " + r.member.name + " » de cette frise ?\nLe membre de l'arbre n'est pas touché.")) return;
+    if (!(await confirmerSuppression({ titre: "Supprimer le règne de « " + r.member.name + " » de cette frise ?", details: "Le membre de l’arbre n’est pas touché." }))) return;
     const err = await deps.supabase.from("timeline_reigns").delete().eq("id", r.id);
     if (err.error) return deps.showBanner?.("Échec : " + err.error.message);
     await deps.onChanged();

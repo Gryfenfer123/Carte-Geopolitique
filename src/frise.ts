@@ -55,6 +55,7 @@ import {
   type Period,
   type Segment,
 } from "./friseModel";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 // --- Types -------------------------------------------------------------------
 
@@ -1384,9 +1385,7 @@ export function initTimelineSystem(deps: {
       label = p.name;
     }
     if (!rowId) return;
-    const ok = await customConfirm(
-      "Retirer « " + label + " » de la frise ?\nLa sous-catégorie et tout son contenu sont conservés dans le dossier ; elle cesse seulement d'apparaître dans la frise."
-    );
+    const ok = await confirmerSuppression({ titre: "Retirer « " + label + " » de la frise ?", details: "La sous-catégorie et tout son contenu restent dans le dossier. Ses dates et sa couleur de période sont effacées.", retrait: true });
     if (!ok) return;
     const { error } = await supabase
       .from("dossier_sections")
@@ -1810,7 +1809,7 @@ export function initTimelineSystem(deps: {
   async function deletePoint() {
     const pt = editingPoint;
     if (!pt || !frise) return;
-    const ok = await customConfirm("Supprimer le point « " + pt.title + " » de la frise ?\nSa fiche reste dans le dossier.");
+    const ok = await confirmerSuppression({ titre: "Supprimer le point « " + pt.title + " » de la frise ?", details: "Sa fiche reste dans le dossier." });
     if (!ok) return;
     const r = await supabase.from("timeline_placements").delete().eq("frise_entry_id", frise.id).eq("event_id", pt.eventId);
     if (r.error) return showPointError("Échec : " + r.error.message);
@@ -2171,6 +2170,7 @@ export function initTimelineSystem(deps: {
         un.textContent = "Délier";
         un.title = "Retirer cette fiche de l'événement (la fiche reste dans le dossier)";
         un.addEventListener("click", async () => {
+          if (!(await confirmerSuppression({ titre: "Délier cette fiche de l'événement ?", details: "La fiche reste dans le dossier.", retrait: true }))) return;
           const r = await supabase.from("timeline_event_fiches").delete().eq("entry_id", f.id);
           if (r.error) return showFichesError("Échec : " + r.error.message);
           p.fiches = p.fiches.filter((x) => x.id !== f.id);
@@ -2292,6 +2292,8 @@ export function initTimelineSystem(deps: {
       names.add(n.toLowerCase());
     }
     const keep = new Set(catDraft.filter((c) => !c.isNew).map((c) => c.id));
+    const retirees = categories.filter((c) => !keep.has(c.id));
+    if (retirees.length && !(await confirmerSuppression({ titre: "Supprimer " + retirees.length + " catégorie(s) de frise ?", details: retirees.map((c) => c.name).join(", ") + "\nLes points qui les utilisent restent, sans catégorie, sur toutes les frises." }))) return;
     for (const old of categories) {
       if (!keep.has(old.id)) {
         const r = await supabase.from("timeline_categories").delete().eq("id", old.id);

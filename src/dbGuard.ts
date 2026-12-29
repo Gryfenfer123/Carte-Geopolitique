@@ -73,6 +73,8 @@ export const guardedFetch: typeof fetch = async (input, init) => {
   const range = res.headers.get("Content-Range"); // « */3 » ou « 0-2/3 »
   const total = range?.split("/")[1];
   const affectedRows = total && total !== "*" ? Number(total) : null;
+  // Signal « effacement réussi » (confirmerSuppression.ts affiche alors un retour visuel).
+  if (res.ok && affectedRows !== 0 && (method === "DELETE" || /\/rpc\/supprimer_/.test(url))) window.dispatchEvent(new Event("atlas:supprime"));
   if (res.ok) {
     report({ method, url, status: res.status, affectedRows });
   } else {

@@ -278,5 +278,11 @@
  "Marchés et institutions": "市场与机构",
  "Découpage administratif": "行政区划",
  "Noms de quartiers (repères)": "街区名称",
- "Monument, quartier, rue…": "古迹、街区、街道…"
+ "Monument, quartier, rue…": "古迹、街区、街道…",
+  "Maintenir pour supprimer": "长按删除",
+  "Maintenir pour retirer": "长按移除",
+  "Continuez… {} s": "继续按住… {} 秒",
+  "Cette suppression peut être définitive.": "此删除可能无法撤销。",
+  "Vérifiez avant de confirmer.": "确认前请核对。",
+  "Suppression effectuée": "已删除"
 }

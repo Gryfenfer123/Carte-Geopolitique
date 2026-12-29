@@ -35,6 +35,7 @@ import {
   type FriseRef,
   type PlacementOptions,
 } from "./friseEvents";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type FriseMultiDeps = {
   supabase: SupabaseClient;
@@ -175,6 +176,7 @@ export function initFriseMulti(deps: FriseMultiDeps) {
         rm.type = "button";
         rm.title = "Retirer le point de cette frise (la fiche et les autres frises ne changent pas)";
         rm.addEventListener("click", async () => {
+          if (!(await confirmerSuppression({ titre: "Retirer le point de cette frise ?", details: "La fiche et les autres frises ne changent pas.", retrait: true }))) return;
           const err = await removePlacement(supabase, p.friseId, ev.id);
           if (err) return fail(err);
           await deps.onChanged();

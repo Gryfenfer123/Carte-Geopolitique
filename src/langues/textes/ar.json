@@ -278,5 +278,11 @@
  "Marchés et institutions": "الأسواق والمؤسسات",
  "Découpage administratif": "التقسيم الإداري",
  "Noms de quartiers (repères)": "أسماء الأحياء",
- "Monument, quartier, rue…": "معلم، حي، شارع…"
+ "Monument, quartier, rue…": "معلم، حي، شارع…",
+  "Maintenir pour supprimer": "اضغط مطوّلًا للحذف",
+  "Maintenir pour retirer": "اضغط مطوّلًا للإزالة",
+  "Continuez… {} s": "استمر في الضغط… {} ث",
+  "Cette suppression peut être définitive.": "قد يكون هذا الحذف نهائيًا.",
+  "Vérifiez avant de confirmer.": "تحقّق قبل التأكيد.",
+  "Suppression effectuée": "تم الحذف"
 }

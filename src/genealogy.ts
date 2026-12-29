@@ -63,6 +63,7 @@ import * as d3 from "d3";
 import type { DossierOwnerKind, DossierOwnerRef } from "./dossier";
 import { customConfirm, TRASH_ICON_SVG } from "./dossier";
 import { ensureLinkIndexLoaded, isLinkIndexFresh, findLinkTargetForName, type LinkTarget } from "./linkIndex";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 // --- Types -------------------------------------------------------------
 
@@ -964,6 +965,7 @@ export function initGenealogySystem(deps: {
   async function removeMemberStatus(statusRowId: string) {
     const memberId = currentStatusMemberId();
     if (!memberId || !isAdmin()) return;
+    if (!(await confirmerSuppression({ titre: "Retirer ce statut du membre ?", retrait: true }))) return;
     await supabase.from("genealogy_member_statuses").delete().eq("id", statusRowId);
     memberStatuses.set(memberId, (memberStatuses.get(memberId) || []).filter((s) => s.id !== statusRowId));
     renderMemberStatusChips();
@@ -1497,7 +1499,7 @@ export function initGenealogySystem(deps: {
   }
   async function deleteLegendItem(id: string) {
     if (!isAdmin()) return;
-    if (!(await customConfirm("Supprimer cette entrée de légende ? Les membres/liens qui l'utilisaient perdront juste leur couleur."))) return;
+    if (!(await confirmerSuppression({ titre: "Supprimer cette entrée de légende ?", details: "Les membres et les liens qui l'utilisaient restent, mais perdent cette couleur." }))) return;
     await supabase.from("genealogy_legend_items").delete().eq("id", id);
     legendItems = legendItems.filter((it) => it.id !== id);
     renderLegendManagerList();
@@ -1788,7 +1790,7 @@ export function initGenealogySystem(deps: {
 
   async function deleteRelation(id: string) {
     if (!isAdmin()) return;
-    if (!(await customConfirm("Supprimer ce lien ?"))) return;
+    if (!(await confirmerSuppression({ titre: "Supprimer ce lien de l'arbre ?", details: "Les deux personnes restent." }))) return;
     await supabase.from("genealogy_relations").delete().eq("id", id);
     relations = relations.filter((r) => r.id !== id);
     renderLinks();
@@ -2394,7 +2396,7 @@ export function initGenealogySystem(deps: {
   // (correctif 2026-10-22).
   async function removeForeignMemberFromThisTree(memberId: string) {
     if (!currentOwner || !isAdmin()) return;
-    if (!(await customConfirm("Retirer ce membre de cet arbre ? Il restera inchangé dans son arbre d'origine."))) return;
+    if (!(await confirmerSuppression({ titre: "Retirer ce membre de cet arbre ?", details: "Il reste inchangé dans son arbre d'origine.", retrait: true }))) return;
     // BUG signalé par Martin, 2026-10-06 : "si je supprime un membre d'un
     // arbre, dans un arbre qui n'est pas le sien, il ne doit y avoir aucun
     // impact sur les liens de son arbre d'origine". Avant ce correctif, on
@@ -2485,8 +2487,9 @@ export function initGenealogySystem(deps: {
 
   $("gen-m-delete").addEventListener("click", async () => {
     if (!editingMemberId || !isAdmin()) return;
-    if (!(await customConfirm("Supprimer ce membre et tous ses liens ?"))) return;
     const id = editingMemberId;
+    const nb = relations.filter((r) => r.member_a_id === id || r.member_b_id === id).length;
+    if (!(await confirmerSuppression({ titre: "Supprimer « " + (members.find((m) => m.id === id)?.name ?? "ce membre") + " » ?", details: "Ses liens (" + nb + " affiché(s) ici) et ses statuts sont supprimés avec lui, y compris dans les autres arbres où il apparaît." }))) return;
     await supabase.from("genealogy_relations").delete().or("member_a_id.eq." + id + ",member_b_id.eq." + id);
     await supabase.from("genealogy_members").delete().eq("id", id);
     members = members.filter((m) => m.id !== id);

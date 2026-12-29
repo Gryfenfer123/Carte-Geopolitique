@@ -2,6 +2,7 @@
 // La base efface en cascade tout ce qui est rattaché : on déplace donc d'abord, dans la même opération
 // (fonctions supprimer_theme / supprimer_sous_categorie, supabase/dossiers/dossiers_v2.sql).
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 type Theme = { id: string; name: string };
 
@@ -32,30 +33,18 @@ function echec(message: string): null {
   return null;
 }
 
-/** Fenêtre de confirmation. Rend undefined si on annule. */
-function demander(nom: string, contenu: string, autres: Theme[]): Promise<string | null | undefined> {
-  const d = document.createElement("dialog");
-  d.className = "supprimer-theme";
-  d.innerHTML = `<form method="dialog"><p></p><label hidden>Déplacer son contenu vers <select><option value="">Choisir un thème…</option></select></label>
-    <div><button value="non" class="btn-small">Annuler</button><button value="oui" class="btn-small">Supprimer le thème</button></div></form>`;
-  d.querySelector("p")!.textContent = contenu
-    ? `Le thème « ${nom} » contient ${contenu}. Rien ne sera effacé : choisissez le thème qui les recevra, puis « ${nom} » sera supprimé définitivement.`
-    : `Supprimer définitivement le thème « ${nom} » ? Il est vide.`;
-  const select = d.querySelector("select")!;
-  const oui = d.querySelector<HTMLButtonElement>('button[value="oui"]')!;
-  if (contenu) {
-    d.querySelector("label")!.hidden = false;
-    for (const t of autres) select.add(new Option(t.name, t.id));
-    oui.disabled = true;
-    select.addEventListener("change", () => (oui.disabled = !select.value));
-  }
-  d.addEventListener("keydown", (e) => e.stopPropagation());
-  document.body.appendChild(d);
-  d.showModal();
-  return new Promise((resolve) =>
-    d.addEventListener("close", () => {
-      d.remove();
-      resolve(d.returnValue === "oui" ? select.value || null : undefined);
-    }),
-  );
+/** Fenêtre de confirmation commune, avec le choix du thème d'accueil s'il n'est pas vide. Rend undefined si on annule. */
+async function demander(nom: string, contenu: string, autres: Theme[]): Promise<string | null | undefined> {
+  const champ = document.createElement("label");
+  champ.textContent = "Déplacer son contenu vers";
+  const select = document.createElement("select");
+  select.add(new Option("Choisir un thème…", ""));
+  for (const t of autres) select.add(new Option(t.name, t.id));
+  champ.append(select);
+  const oui = await confirmerSuppression({
+    titre: `Supprimer le thème « ${nom} » ?`,
+    details: contenu ? `Il contient ${contenu}. Rien ne sera effacé : le thème choisi les reçoit.` : "Il est vide.",
+    ...(contenu ? { champ, pret: () => !!select.value } : {}),
+  });
+  return oui ? select.value || null : undefined;
 }

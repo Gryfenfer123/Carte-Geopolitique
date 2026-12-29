@@ -27,6 +27,7 @@ import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { LINK_CATEGORY_META } from "./indicators";
 import { LIENS_ENTRE_PAYS_VISIBLES } from "./fonctionsMasquees";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type LinkEntityKind = "country" | "group";
 export type LinkEntityRef = { kind: LinkEntityKind; id: string; label: string };
@@ -755,7 +756,7 @@ export function initLinksSystem(deps: {
   $("link-delete").addEventListener("click", async () => {
     if (!editingLinkId) return;
     // eslint-disable-next-line no-alert
-    if (!window.confirm("Supprimer ce lien ?")) return;
+    if (!(await confirmerSuppression({ titre: "Supprimer ce lien entre pays ?" }))) return;
     if (linkSaveTimer) {
       window.clearTimeout(linkSaveTimer);
       linkSaveTimer = null;

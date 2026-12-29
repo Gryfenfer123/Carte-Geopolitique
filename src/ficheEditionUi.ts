@@ -2,6 +2,7 @@
 // Tout passe par value / textContent : aucun HTML venant de la saisie n'est interprété.
 import { LIMITES, memeContenu } from "./ficheEditionModel";
 import type { SectionEd } from "./ficheEditionModel";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 type LigneEd = { l: string; t: string; t0: string; s?: number[] };
 type SectionEtat = { titre: string; lignes: LigneEd[] };
@@ -51,7 +52,7 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
   const dessiner = (): void => {
     notifier();
     liste.replaceChildren();
-    etat.forEach((sec, i) => {
+    etat.forEach((sec) => {
       const bloc = n("section", "fe-ed-rubrique");
       const titre = n("input", "fe-ed-titre");
       titre.type = "text";
@@ -59,14 +60,15 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
       titre.maxLength = LIMITES.titre;
       titre.setAttribute("aria-label", "Titre de la rubrique");
       titre.addEventListener("input", () => (sec.titre = titre.value));
-      const retirer = bouton("btn-small fe-ed-retirer", "Supprimer la rubrique", () => {
-        etat.splice(i, 1);
+      const retirer = bouton("btn-small fe-ed-retirer", "Supprimer la rubrique", async () => {
+        if ((sec.titre.trim() || sec.lignes.some((l) => l.l.trim() || l.t.trim())) && !(await confirmerSuppression({ titre: "Supprimer la rubrique « " + (sec.titre || "sans titre") + " » ?", details: sec.lignes.length + " information(s) partent avec elle.", retrait: true }))) return;
+        etat.splice(etat.indexOf(sec), 1);
         dessiner();
       });
       bloc.append(n("div", "fe-ed-entete"), n("div", "fe-ed-lignes"));
       bloc.firstElementChild!.append(titre, retirer);
       const zone = bloc.lastElementChild!;
-      sec.lignes.forEach((lg, j) => {
+      sec.lignes.forEach((lg) => {
         const ligne = n("div", "fe-ed-ligne");
         const lib = n("input", "fe-ed-libelle");
         lib.type = "text";
@@ -80,8 +82,9 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
         txt.maxLength = LIMITES.texte;
         txt.setAttribute("aria-label", "Texte de l'information");
         txt.addEventListener("input", () => (lg.t = txt.value));
-        const del = bouton("btn-small fe-ed-del", "Supprimer", () => {
-          sec.lignes.splice(j, 1);
+        const del = bouton("btn-small fe-ed-del", "Supprimer", async () => {
+          if ((lg.l.trim() || lg.t.trim()) && !(await confirmerSuppression({ titre: "Supprimer cette information ?", details: lg.l || lg.t.slice(0, 80), retrait: true }))) return;
+          sec.lignes.splice(sec.lignes.indexOf(lg), 1);
           dessiner();
         });
         del.setAttribute("aria-label", "Supprimer cette information");
@@ -118,13 +121,8 @@ export function editeurFiche(o: OptionsEditeur): HTMLElement {
   });
   actions.append(valider, bouton("btn-small", "Annuler", o.annuler));
   if (o.modifiee) {
-    let armee = false;
-    const reset = bouton("btn-small fe-ed-reset", "Revenir à la fiche d'origine", () => {
-      if (!armee) {
-        armee = true;
-        reset.textContent = "Confirmer : effacer toutes les modifications de cette fiche";
-        return;
-      }
+    const reset = bouton("btn-small fe-ed-reset", "Revenir à la fiche d'origine", async () => {
+      if (!(await confirmerSuppression({ titre: "Revenir à la fiche d'origine ?", details: "Toutes les modifications de cette fiche sont effacées." }))) return;
       reset.disabled = true;
       o.retablir().catch((e: unknown) => {
         message.textContent = "Échec : " + (e instanceof Error ? e.message : "droits ou connexion");

@@ -1,0 +1,18 @@
+.sup-fenetre { width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; padding: 22px; border: 1px solid var(--d-ink, #1b2447); border-radius: 14px; background: var(--d-paper, #fffbf2); color: var(--d-ink, #1b2447); }
+.sup-fenetre::backdrop { background: rgba(5, 8, 16, 0.6); }
+.sup-fenetre h3 { margin: 0 0 10px; font-size: 1.15rem; }
+.sup-fenetre p { margin: 0 0 10px; white-space: pre-line; line-height: 1.45; }
+.sup-fenetre label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.sup-alerte { color: #b3261e; font-weight: 600; }
+[data-theme="nuit"] .sup-alerte { color: #ffb4a9; }
+.sup-actions { display: flex; flex-direction: column-reverse; gap: 10px; margin-top: 16px; }
+.sup-annuler, .sup-maintenir { min-height: 46px; border-radius: 10px; font: inherit; cursor: pointer; }
+.sup-annuler { border: 1px solid currentColor; background: transparent; color: inherit; }
+.sup-maintenir { position: relative; overflow: hidden; border: 2px solid #8c1d16; background: #c8362d; color: #fff; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sup-maintenir:disabled { opacity: 0.45; cursor: not-allowed; }
+.sup-jauge { position: absolute; inset: 0; background: #6e0f0a; transform: scaleX(0); transform-origin: left; }
+/* Le remplissage est un retour indispensable : il reste animé même avec les animations désactivées. */
+.sup-maintenir.tenu .sup-jauge { transform: scaleX(1); transition: transform 3s linear !important; }
+.sup-texte { position: relative; }
+.sup-annuler:focus-visible, .sup-maintenir:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+.sup-toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 100000; padding: 10px 16px; border-radius: 10px; background: #14361f; color: #e3f7e8; border: 1px solid #5cb178; }

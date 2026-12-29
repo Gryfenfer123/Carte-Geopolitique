@@ -6,6 +6,7 @@ import "./favoris.css";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { TEINTE_PAR_TYPE, identifiant, retirer, vide, type Carte, type Lien, type Tableau } from "./tableauModel";
 import { creerStockage, type Etat } from "./tableauStore";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type PageFavorite = { ref: string; titre: string; type: string; contexte?: string; extrait?: string };
 
@@ -146,6 +147,7 @@ async function basculer(page: PageFavorite): Promise<void> {
   }
   const cartes = t.cartes.filter((c) => c.ref === page.ref);
   if (cartes.length) {
+    if (!(await confirmerSuppression({ titre: "Retirer cette page des favoris ?", details: "Sa carte et ses liaisons quittent votre tableau. La page reste sur le site.", retrait: true }))) return;
     const ids = new Set(cartes.map((c) => c.id));
     const liens = t.liens.filter((l) => ids.has(l.de) || ids.has(l.vers));
     retirer(t, ids);

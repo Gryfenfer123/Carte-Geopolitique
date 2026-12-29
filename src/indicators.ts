@@ -22,6 +22,7 @@ import * as d3 from "d3";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { rangementCouleurs } from "./couleursPerso";
 import { ecarts, fusion } from "./couleursPersoModel";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 type OwidCategory = { id: string; label: string; indicators: OwidIndicatorMeta[] };
@@ -305,9 +306,9 @@ export function initIndicatorsSystem(deps: {
     });
   }
 
-  $("appearance-reset").addEventListener("click", () => {
+  $("appearance-reset").addEventListener("click", async () => {
     // eslint-disable-next-line no-alert
-    if (!window.confirm("Abandonner vos couleurs et revenir à celles du site ?")) return;
+    if (!(await confirmerSuppression({ titre: "Abandonner vos couleurs ?", details: "Vos couleurs personnelles sont effacées et celles du site reviennent." }))) return;
     appearance = JSON.parse(JSON.stringify(siteAppearance));
     applyAppearance();
     renderAppearancePanel();

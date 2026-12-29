@@ -278,5 +278,11 @@
  "Marchés et institutions": "Рынки и учреждения",
  "Découpage administratif": "Административное деление",
  "Noms de quartiers (repères)": "Названия кварталов",
- "Monument, quartier, rue…": "Памятник, квартал, улица…"
+ "Monument, quartier, rue…": "Памятник, квартал, улица…",
+  "Maintenir pour supprimer": "Удерживайте, чтобы удалить",
+  "Maintenir pour retirer": "Удерживайте, чтобы убрать",
+  "Continuez… {} s": "Удерживайте… {} с",
+  "Cette suppression peut être définitive.": "Это удаление может быть окончательным.",
+  "Vérifiez avant de confirmer.": "Проверьте перед подтверждением.",
+  "Suppression effectuée": "Удалено"
 }

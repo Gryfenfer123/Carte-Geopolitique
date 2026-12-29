@@ -278,5 +278,11 @@
  "Marchés et institutions": "Markten en instellingen",
  "Découpage administratif": "Bestuurlijke indeling",
  "Noms de quartiers (repères)": "Wijknamen",
- "Monument, quartier, rue…": "Monument, wijk, straat…"
+ "Monument, quartier, rue…": "Monument, wijk, straat…",
+  "Maintenir pour supprimer": "Ingedrukt houden om te verwijderen",
+  "Maintenir pour retirer": "Ingedrukt houden om weg te halen",
+  "Continuez… {} s": "Blijf vasthouden… {} s",
+  "Cette suppression peut être définitive.": "Deze verwijdering kan definitief zijn.",
+  "Vérifiez avant de confirmer.": "Controleer voor u bevestigt.",
+  "Suppression effectuée": "Verwijderd"
 }

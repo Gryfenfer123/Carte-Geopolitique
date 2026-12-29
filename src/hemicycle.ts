@@ -14,6 +14,7 @@ import {
   type HemicycleParty,
   type ListeElus,
 } from "./hemicycleModele";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export * from "./hemicycleModele";
 
@@ -319,8 +320,9 @@ export function creerEditeurHemicycle(opts: {
         gauche.disabled = idx === 0;
         const droite = bouton("hp-move", "Déplacer vers la droite de l’hémicycle", "&#9654;", deplacer(1));
         droite.disabled = idx === parties.length - 1;
-        const retirer = bouton("hp-remove entry-del", "Retirer ce parti", opts.iconeRetirer, () => {
-          parties.splice(idx, 1);
+        const retirer = bouton("hp-remove entry-del", "Retirer ce parti", opts.iconeRetirer, async () => {
+          if ((p.name || p.seats) && !(await confirmerSuppression({ titre: "Retirer ce parti de l’hémicycle ?", details: p.name || "", retrait: true }))) return;
+          parties.splice(parties.indexOf(p), 1);
           dessinerLignes();
           rafraichir();
         });

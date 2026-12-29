@@ -15,6 +15,7 @@
 import { peutEditer } from "./design/access";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type PoiEntry = {
   id: string;
@@ -264,7 +265,7 @@ export function initPoiSystem(deps: {
   // (panneau #infra-panel) et renderFichePoiWidget (fiche pays).
   async function deletePoi(poi: PoiEntry): Promise<boolean> {
     if (!isAdmin()) return false;
-    if (!window.confirm("Supprimer ce point d'intérêt ?")) return false;
+    if (!(await confirmerSuppression({ titre: "Supprimer ce point d’intérêt ?", details: (poi as { name?: string }).name ?? "" }))) return false;
     const { error } = await supabase.from("map_features").delete().eq("id", poi.id);
     if (error) {
       console.error("Failed to delete POI:", error);

@@ -3,6 +3,7 @@ import "./images.css";
 import { creerFigure, lireFigure, poserLegende, type Infos } from "./figure";
 import { classeFigure, largeurBornee, positionDe, TAILLES, type Position } from "./regles";
 import { choisirImages, demanderInfos, envoyerFichiers, type Acces } from "./dialogue";
+import { confirmerSuppression } from "../confirmerSuppression";
 
 export type Options = Acces & {
   /** À appeler après chaque changement : historique (annuler) et enregistrement. */
@@ -185,7 +186,8 @@ export function initImagesTexte(form: HTMLElement, options: Options) {
     change();
   }
 
-  function supprimer(f: HTMLElement) {
+  async function supprimer(f: HTMLElement) {
+    if (!(await confirmerSuppression({ titre: "Supprimer cette image du texte ?", retrait: true }))) return;
     const g = galerieDe(f);
     f.remove();
     if (g) {

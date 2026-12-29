@@ -278,5 +278,11 @@
  "Marchés et institutions": "Markets and institutions",
  "Découpage administratif": "Administrative divisions",
  "Noms de quartiers (repères)": "Neighbourhood names",
- "Monument, quartier, rue…": "Monument, district, street…"
+ "Monument, quartier, rue…": "Monument, district, street…",
+  "Maintenir pour supprimer": "Press and hold to delete",
+  "Maintenir pour retirer": "Press and hold to remove",
+  "Continuez… {} s": "Keep holding… {} s",
+  "Cette suppression peut être définitive.": "This deletion may be permanent.",
+  "Vérifiez avant de confirmer.": "Check before confirming.",
+  "Suppression effectuée": "Deleted"
 }

@@ -278,5 +278,11 @@
  "Marchés et institutions": "Märkte und Institutionen",
  "Découpage administratif": "Verwaltungsgliederung",
  "Noms de quartiers (repères)": "Viertelnamen",
- "Monument, quartier, rue…": "Denkmal, Viertel, Straße…"
+ "Monument, quartier, rue…": "Denkmal, Viertel, Straße…",
+  "Maintenir pour supprimer": "Zum Löschen gedrückt halten",
+  "Maintenir pour retirer": "Zum Entfernen gedrückt halten",
+  "Continuez… {} s": "Weiter halten… {} s",
+  "Cette suppression peut être définitive.": "Diese Löschung kann endgültig sein.",
+  "Vérifiez avant de confirmer.": "Vor dem Bestätigen prüfen.",
+  "Suppression effectuée": "Gelöscht"
 }

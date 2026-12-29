@@ -43,6 +43,7 @@ import {
   type GroupStyleId,
 } from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
+import { confirmerSuppression } from "./confirmerSuppression";
 
 export type CountryLite = {
   isoA3: string;
@@ -505,7 +506,9 @@ export function initGroupsSystem(deps: {
         rm.className = "edit-control";
         rm.textContent = "×";
         rm.title = "Retirer du groupe";
-        rm.addEventListener("click", () => toggleMember(groupId, iso3, false));
+        rm.addEventListener("click", async () => {
+          await toggleMember(groupId, iso3, false);
+        });
         chip.appendChild(rm);
       }
       chips.appendChild(chip);
@@ -738,6 +741,7 @@ export function initGroupsSystem(deps: {
   }
 
   async function toggleMember(groupId: string, iso3: string, add: boolean) {
+    if (!add && !(await confirmerSuppression({ titre: "Retirer ce pays de « " + (groupDocs.get(groupId)?.name ?? "l’organisation") + " » ?", details: "Son statut de membre est effacé. Le pays et l’organisation restent.", retrait: true }))) return;
     const gr = groupDocs.get(groupId);
     if (!gr || !canModify(gr)) return;
     const st = newMemberStatus.get(groupId) || usedStatuses(gr.status)[0];
@@ -764,7 +768,7 @@ export function initGroupsSystem(deps: {
 
   async function deleteGroup(id: string) {
     // eslint-disable-next-line no-alert
-    if (!window.confirm("Supprimer ce groupe ?")) return;
+    if (!(await confirmerSuppression({ titre: "Supprimer l’organisation « " + (groupDocs.get(id)?.name ?? "") + " » ?", details: "La liste de ses pays membres est supprimée avec elle. Les pays eux-mêmes ne changent pas." }))) return;
     groupDocs.delete(id);
     visibleGroups.delete(id);
     if (expandedGroupId === id) expandedGroupId = null;
@@ -939,9 +943,9 @@ export function initGroupsSystem(deps: {
         rm.className = "edit-control";
         rm.textContent = "×";
         rm.title = "Retirer de ce groupe";
-        rm.addEventListener("click", (e) => {
+        rm.addEventListener("click", async (e) => {
           e.stopPropagation();
-          toggleMember(id, country.isoA3, false);
+          await toggleMember(id, country.isoA3, false);
           renderFicheGroupsWidget(container, country);
         });
         chip.appendChild(rm);
