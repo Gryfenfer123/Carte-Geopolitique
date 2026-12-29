@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { habillerCarte, type SourcesCarte } from "./carteFiche";
 import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
 import { presenterArticle, retirerArticle } from "./lectureArticle";
@@ -1151,6 +1152,14 @@ export function initFicheDossierSystem(deps: {
   // -------------------------------------------------------------------------
   // Rendu des entrées / sections
   // -------------------------------------------------------------------------
+  function sourcesCartes(): SourcesCarte {
+    return {
+      pays: deps.getAllCountries().map((c) => ({ slug: c.slug, label: frenchCountryName(c.name), iso2: c.iso2 })),
+      groupes: deps.getGroups?.() ?? [],
+      membres: getLinkIndexCache().members,
+      supabase,
+    };
+  }
   function buildEntryEl(entry: Entry): HTMLElement {
     const div = document.createElement("div");
     div.className = "dossier-entry " + entry.type;
@@ -1470,6 +1479,7 @@ export function initFicheDossierSystem(deps: {
     }
     const surLaCarte = boutonCarteConflit(entry.id);
     if (surLaCarte) div.appendChild(surLaCarte);
+    habillerCarte(div, entry, sourcesCartes()); // refonte graphique des cartes (src/carteFiche.ts) : n'enlève aucun bouton
     return div;
   }
 

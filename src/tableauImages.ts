@@ -88,27 +88,29 @@ export function poserVisuel(carte: HTMLElement, v: Visuel | null | undefined): v
   carte.querySelector(":scope > .tb-visuel")?.remove();
   carte.classList.remove("illustree");
   if (!v) return;
-  let contenu: HTMLElement | null;
-  if (v.genre === "drapeau") contenu = v.creer();
-  else {
-    const img = document.createElement("img");
-    img.alt = "";
-    img.draggable = false;
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer";
-    img.style.cssText = v.style;
+  const contenu = elementVisuel(v, () => {
     // Image injoignable : la carte reprend sa présentation sans image.
-    img.addEventListener("error", () => {
-      img.parentElement?.remove();
-      carte.classList.remove("illustree");
-    });
-    img.src = v.src;
-    contenu = img;
-  }
+    carte.querySelector(":scope > .tb-visuel")?.remove();
+    carte.classList.remove("illustree");
+  });
   if (!contenu) return;
   const cadre = document.createElement("span");
   cadre.className = "tb-visuel tb-visuel-" + v.genre;
   cadre.appendChild(contenu);
   carte.appendChild(cadre);
   carte.classList.add("illustree");
+}
+
+/** L'élément à afficher pour une image (drapeau vectoriel ou <img>) ; `surErreur` est appelé si l'image est injoignable. Partagé avec les cartes des dossiers. */
+export function elementVisuel(v: Visuel, surErreur: () => void): HTMLElement | null {
+  if (v.genre === "drapeau") return v.creer();
+  const img = document.createElement("img");
+  img.alt = "";
+  img.draggable = false;
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.style.cssText = v.style;
+  img.addEventListener("error", surErreur);
+  img.src = v.src;
+  return img;
 }

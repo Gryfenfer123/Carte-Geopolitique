@@ -10,6 +10,7 @@ import "./countryCard.css";
 import "./cardSections.css";
 import "./cardIndicators.css";
 import "./dossier.css";
+import "./carteFiche.css";
 import "./frise.css";
 import "./tree.css";
 import "./tree-creme.css";
