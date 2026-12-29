@@ -513,6 +513,9 @@ path.link-autre { stroke: var(--link-autre, #c9bfa9); }
 #gen-member-panel { z-index: 10700; }
 #gen-member-panel textarea { min-height: 70px; }
 #gen-m-relations { margin-top: 14px; border-top: 1px solid var(--surface-border); padding-top: 10px; }
+/* Petit espace au-dessus du bouton « Lier à un membre d'un autre arbre » (demande de Martin, 2026-12-29) :
+   il ne doit plus coller au dernier lien. Seul ce bloc est concerné. */
+#gen-m-relations + .dossier-form-actions { margin-top: 12px; }
 .gen-relation-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--surface-border);
