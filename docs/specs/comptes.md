@@ -32,6 +32,8 @@ Décidé avec Martin le 2026-12-28. Objectif : le site fonctionne **comme n'impo
 ## Pas dans cette version (à décider plus tard)
 Changement d'adresse mail ; suppression de son compte (RGPD : irréversible, à valider) ; connexion Google ; pages « Mentions légales / Confidentialité » (obligatoires dès qu'on collecte des mails) ; double authentification pour admins.
 
+**Présentation de « Mon compte »** (2026-12-29) : même cadre que « Paramètres » (classes `set-*`), rubriques Profil (dont accord aux textes, confirmation du mail, déconnexion), Contribution (lecteurs), Apparence, Mot de passe, Mes données. Rangement dans `src/comptes/compteRubriques.ts`.
+
 ## Droits RGPD dans « Mon compte » (acces_v5, 2026-12-28)
 - **Accord aux textes** : 2 cases à l'inscription (15 ans ; Conditions + Confidentialité) ; table `consentements` (version + date) ; un compte sans accord pour la version en vigueur voit un bloc « Conditions du site » dans « Mon compte ».
 - **Export** (`exporter_mes_donnees`) : un fichier JSON (profil, mail, accords, demandes, favoris, nombre de contenus par table).

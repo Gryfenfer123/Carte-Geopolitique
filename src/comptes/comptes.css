@@ -30,3 +30,25 @@
 .auth-form .cpt-case span { flex: 1; min-width: 0; }
 .cpt-sous { border-top: 1px solid rgba(128,128,128,.25); margin-top: 10px; padding-top: 8px; }
 .cpt-danger { background: #b3402f; color: #fff; }
+
+/* --- Fenêtre « Mon compte » : champs et boutons dans le langage de « Paramètres » --- */
+body #auth-panel.fenetre .auth-form label { font: 600 13px var(--font-ui); color: var(--d-ink); text-transform: none; letter-spacing: 0; gap: 6px; }
+body #auth-panel.fenetre .auth-form :is(input:not([type="checkbox"]), select, textarea) {
+  font: 400 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); padding: 9px 11px; }
+body #auth-panel.fenetre .auth-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
+body #auth-panel.fenetre .auth-submit { align-self: flex-start; font: 700 13px var(--font-ui); color: var(--d-paper); background: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); padding: 9px 18px; }
+body #auth-panel.fenetre .auth-submit.cpt-secondaire { color: var(--d-ink); background: transparent; }
+body #auth-panel.fenetre .auth-submit.cpt-danger { color: #fff; background: #b3402f; border-color: #b3402f; }
+body #auth-panel.fenetre .cpt-lien { color: var(--d-ink-2); }
+#auth-panel .cpt-identite { background: var(--d-paper-2); border-radius: var(--d-r-s); padding: 12px 14px; display: grid; gap: 4px; }
+#auth-panel .cpt-identite strong { font: 700 16px var(--font-ui); overflow-wrap: anywhere; }
+#auth-panel .cpt-identite .cpt-ligne { margin: 0; }
+#auth-panel .cpt-info { border-radius: var(--d-r-s); }
+#auth-panel .set-contenu .cpt-bloc { border-top: 1.5px dashed var(--d-line); margin-top: 8px; padding-top: 14px; }
+#auth-panel .set-contenu .cpt-bloc h4 { font: 700 16px/1.2 var(--font-display); margin-bottom: 8px; }
+#auth-panel .set-contenu .cpt-apparence { border: 0; margin: 0; padding: 0; }
+#auth-panel .cpt-apparence legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* le titre de la page le dit déjà */
+#auth-panel .set-contenu .lg-liens-compte { border-top: 1.5px dashed var(--d-line); margin-top: 18px; padding-top: 12px; }
+#auth-panel .set-contenu .set-help, #auth-panel .set-contenu .cpt-aide { margin: 0 0 12px; }
+#auth-panel .set-contenu .set-page > div:first-child > .cpt-bloc { border-top: 0; margin: 0 0 14px; padding-top: 0; }
+#auth-panel .set-contenu .set-section { padding-bottom: 14px; }

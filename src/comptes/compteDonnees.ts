@@ -52,11 +52,10 @@ export async function blocConsentement(supabase: SupabaseClient, zone: HTMLEleme
 }
 
 export function blocDonnees(supabase: SupabaseClient, email: string, apresSuppression: (texte: string) => void): HTMLElement {
-  const bloc = n("details", "cpt-bloc");
-  bloc.append(n("summary", undefined, "Mes données, retrait et suppression du compte"));
+  const bloc = n("div");
 
   // 1) export
-  const exp = n("div", "cpt-sous"); exp.append(n("h4", undefined, "Télécharger mes données"),
+  const exp = n("section", "set-section"); exp.append(n("h3", undefined, "Télécharger mes données"),
     n("p", "cpt-aide", "Un fichier JSON avec votre profil, vos accords, vos demandes et le nombre de contenus que vous avez ajoutés."));
   const be = bouton("Télécharger (JSON)", "auth-submit"); const ee = n("div", "auth-error"); ee.hidden = true;
   be.addEventListener("click", async () => {
@@ -70,7 +69,7 @@ export function blocDonnees(supabase: SupabaseClient, email: string, apresSuppre
   exp.append(be, ee);
 
   // 2) demande de retrait
-  const ret = n("div", "cpt-sous"); ret.append(n("h4", undefined, "Demander le retrait d'une contribution ou de mon nom"),
+  const ret = n("section", "set-section"); ret.append(n("h3", undefined, "Demander le retrait d'une contribution ou de mon nom"),
     n("p", "cpt-aide", "Le retrait est accordé pour un motif légitime (voir Conditions de contribution, § 6). Réponse sous un mois."));
   const fr = n("form", "auth-form");
   const sel = n("select"); for (const [v, t] of [["contribution", "Retirer une contribution"], ["nom", "Retirer mon nom d'une contribution"], ["autre", "Autre demande"]]) { const o = n("option", undefined, t); o.value = v; sel.append(o); }
@@ -97,7 +96,7 @@ export function blocDonnees(supabase: SupabaseClient, email: string, apresSuppre
   ret.append(fr, liste); void dessinerListe();
 
   // 3) suppression
-  const sup = n("div", "cpt-sous"); sup.append(n("h4", undefined, "Supprimer mon compte"),
+  const sup = n("section", "set-section"); sup.append(n("h3", undefined, "Supprimer mon compte"),
     n("p", "cpt-aide", "Votre adresse e-mail, votre nom, vos favoris et vos demandes sont effacés. Vos contributions restent sur le site, sans votre nom (« Ancien contributeur »). Action définitive."));
   const fs = n("form", "auth-form");
   const mdp = n("input"); mdp.type = "password"; mdp.autocomplete = "current-password"; mdp.required = true; mdp.placeholder = "Votre mot de passe";

@@ -6,6 +6,7 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2026-12-29** (demande de Martin) : « Mon compte » reprend l'habillage de « Paramètres » : sommaire latéral (Profil, Contribution pour les lecteurs, Apparence, Mot de passe, Mes données), bandeau déroulant horizontal sur petit écran. Présentation seule (`comptes/compteRubriques.ts`), fonctions de compte inchangées. Vérifié avec un compte simulé, pas avec un vrai compte.
 - 2026-12-29 — **Encadré « Carte Géopolitique » agrandi** (demande de Martin) : logo et titre plus grands, mention « Aperçu » retirée, recherche et boutons recentrés, menu descendu d'autant. Tailles réduites sur écrans étroits.
 - **2026-12-29** (demande de Martin) : mention « Dossier complet » retirée sous le titre des dossiers (élément `#dossier-subtitle` supprimé) ; bandeau ondulé remonté de 26 px pour ne pas passer sous les titres. Le bouton « Ouvrir le dossier complet » est conservé.
 

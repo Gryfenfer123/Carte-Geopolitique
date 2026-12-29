@@ -3,6 +3,7 @@
 // Voir docs/specs/comptes.md. La base reste la vraie barrière (acces_v3.sql) ; ce fichier ne fait que l'interface.
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { blocApparence } from "./apparence";
+import { cadreRubriques, section, type Rubrique } from "./compteRubriques";
 import { ROLE_LIBELLE, normaliserRole } from "../design/access";
 import { adresseRetourMail, avecDelai, erreurLienMail, interpreterInscription, messageAuthFrancais } from "../inscription";
 import { connexionServeur, oubliServeur } from "./serveur";
@@ -64,7 +65,7 @@ export function initComptes(o: Options) {
   let dernierEnvoiCode: number | null = null;
   let minuteur: number | undefined;
 
-  const montrer = (...noeuds: Node[]) => { window.clearInterval(minuteur); conteneur.replaceChildren(...noeuds); if (!conteneur.querySelector(".lg-liens")) conteneur.append(liensLegaux("lg-liens lg-liens-compte")); };
+  const montrer = (...noeuds: Node[]) => { window.clearInterval(minuteur); conteneur.replaceChildren(...noeuds); if (!conteneur.querySelector(".lg-liens")) conteneur.append(liensLegaux("lg-liens lg-liens-compte")); conteneur.parentElement?.classList.toggle("a-rubriques", !!conteneur.querySelector(".set-cadre")); };
   const message = () => { const m = messageSuivant; messageSuivant = null; return m ? boite(m.classe, m.texte) : null; };
   const erreur = () => { const e = el("div", "auth-error"); e.hidden = true; return e; };
   const dire = (e: HTMLElement, t: string) => { e.textContent = t; e.hidden = false; };
@@ -250,13 +251,13 @@ export function initComptes(o: Options) {
     const mail = session.user.email ?? "";
     const verifie = !!profil?.email_verified_at;
     const role = normaliserRole(profil?.role ?? "reader");
-    const noeuds: Node[] = [];
-    const titre = el("h3", undefined, profil?.username || mail || "Compte");
-    noeuds.push(titre);
-    const lig = el("p", "cpt-ligne"); lig.append("Rôle : "); lig.append(el("span", "role-tag", ROLE_LIBELLE[role])); noeuds.push(lig);
-    noeuds.push(el("p", "cpt-ligne", `Adresse : ${mail} — ${verifie ? "confirmée ✓" : "à confirmer"}`));
-    const m = message(); if (m) noeuds.push(m);
-    const zoneConsent = el("div"); noeuds.push(zoneConsent); void blocConsentement(supabase, zoneConsent, () => afficher());
+    const identite = el("div", "cpt-identite");
+    const lig = el("p", "cpt-ligne"); lig.append("Rôle : "); lig.append(el("span", "role-tag", ROLE_LIBELLE[role]));
+    identite.append(el("strong", undefined, profil?.username || mail || "Compte"), lig,
+      el("p", "cpt-ligne", `Adresse : ${mail} — ${verifie ? "confirmée ✓" : "à confirmer"}`));
+    const zoneConsent = el("div");
+    const profilNoeuds: Node[] = [zoneConsent, section("Profil", null, identite)];
+    const m = message();
 
     if (!verifie) {
       const bloc = el("div", "cpt-bloc");
@@ -291,32 +292,28 @@ export function initComptes(o: Options) {
         maj();
       });
       bloc.append(f, renvoi);
-      noeuds.push(bloc);
+      profilNoeuds.push(bloc);
       maj();
       minuteurApres(maj);
     }
 
+    const sortir = bouton("Se déconnecter", "auth-submit cpt-secondaire");
+    sortir.addEventListener("click", async () => { await supabase.auth.signOut(); });
+    profilNoeuds.push(section("Session", "Fermer la session sur cet appareil.", sortir));
+
+    const rubriques: Rubrique[] = [{ id: "profil", titre: "Profil", noeuds: profilNoeuds }];
     if (role === "reader") {
-      const bloc = el("div", "cpt-bloc");
-      bloc.append(el("h4", undefined, "Devenir contributeur"));
-      const zone = el("div"); bloc.append(zone);
-      noeuds.push(bloc);
+      const zone = el("div");
+      rubriques.push({ id: "contribution", titre: "Contribution", noeuds: [section("Devenir contributeur", "Un contributeur peut ajouter et compléter des contenus du site.", zone)] });
       void blocDemande(zone, verifie);
     }
-
-    noeuds.push(blocApparence());
-
-    const mdpBloc = el("details", "cpt-bloc");
-    mdpBloc.append(el("summary", undefined, "Changer mon mot de passe"),
-      formNouveauMdp(() => afficher(), "Changer le mot de passe"));
-    noeuds.push(mdpBloc);
-
-    noeuds.push(blocDonnees(supabase, mail, (t) => { messageSuivant = { classe: "is-ok", texte: t }; ecran = "connexion"; afficher(); }));
-
-    const sortir = bouton("Se déconnecter", "auth-submit");
-    sortir.addEventListener("click", async () => { await supabase.auth.signOut(); });
-    noeuds.push(sortir, liensLegaux("lg-liens lg-liens-compte"));
-    montrer(...noeuds);
+    rubriques.push(
+      { id: "apparence", titre: "Apparence", noeuds: [section("Apparence", null, blocApparence())] },
+      { id: "securite", titre: "Mot de passe", noeuds: [section("Changer mon mot de passe", `Au moins ${MDP_MIN} caractères.`, formNouveauMdp(() => afficher(), "Changer le mot de passe"))] },
+      { id: "donnees", titre: "Mes données", noeuds: [blocDonnees(supabase, mail, (t) => { messageSuivant = { classe: "is-ok", texte: t }; ecran = "connexion"; afficher(); })] },
+    );
+    montrer(cadreRubriques(rubriques, m ? [m] : [], [liensLegaux("lg-liens lg-liens-compte")]));
+    void blocConsentement(supabase, zoneConsent, () => afficher());
   }
   let majRenvoi: (() => void) | null = null;
   function minuteurApres(maj: () => void) { majRenvoi = maj; }
@@ -340,7 +337,7 @@ export function initComptes(o: Options) {
     if (!verifie) {
       // Bloc grisé + raison écrite clairement (demande de Martin) ; la base refuse aussi la demande sans mail confirmé.
       zone.classList.add("cpt-inactif");
-      zone.append(boite("is-attention", "Nécessite une adresse e-mail confirmée. Confirmez la vôtre avec le code reçu par mail (bloc ci-dessus)."));
+      zone.append(boite("is-attention", "Nécessite une adresse e-mail confirmée. Confirmez la vôtre avec le code reçu par mail (rubrique « Profil »)."));
     }
     formulaire(f, err, bt, async () => {
       const r = await supabase.rpc("demander_contributeur", { p_message: t.value });
