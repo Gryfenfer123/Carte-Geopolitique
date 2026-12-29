@@ -20,16 +20,26 @@ const AU_SURVOL: L.PathOptions = { weight: 2.2, fillOpacity: 0.25 };
 // Pas de fiche complète pour une subdivision (pour l'instant) : l'encadré est « sansFiche », rien n'est appelé ici.
 const SANS_FICHE: CarteFiches = { trouver: () => null, lister: () => [], voir: () => {}, contenu: async () => undefined };
 
-let montre: Montre | null = null;
+// Plusieurs pays à la fois (demande de Martin, 2026-12-29) : un découpage au plus par pays, indépendant des autres.
+const montres = new Map<string, Montre>(); // iso3 -> découpage affiché
 const abonnes = new Set<() => void>();
 let appliquer: () => void = () => {};
-export const subdivisionsMontrees = (): Montre | null => montre;
+export const subdivisionMontree = (iso3: string): Montre | undefined => montres.get(iso3);
 export const surChangementSubdivisions = (f: () => void): void => void abonnes.add(f);
-export function afficherSubdivisions(m: Montre | null): void {
-  if (m?.fichier === montre?.fichier) return;
-  montre = m;
+function changer(): void {
   for (const f of abonnes) f();
   appliquer();
+}
+/** Affiche (ou remplace, pour ce pays seulement) un découpage ; `null` masque celui de ce pays. */
+export function afficherSubdivisions(iso3: string, m: Montre | null): void {
+  if (m?.fichier === montres.get(iso3)?.fichier) return;
+  if (m) montres.set(iso3, m);
+  else montres.delete(iso3);
+  changer();
+}
+function toutMasquer(): void {
+  montres.clear();
+  changer();
 }
 
 const cache = new Map<string, Promise<Trait[]>>();
@@ -49,14 +59,15 @@ function charger(fichier: string): Promise<Trait[]> {
 export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
   map.createPane("subdivisions").style.zIndex = "415"; // au-dessus des pays (400), sous les outre-mers (420)
   const rendu = L.svg({ pane: "subdivisions", padding: 0.3 });
-  const calque = L.layerGroup();
+  const calques = new Map<string, { montre: Montre; calque: L.LayerGroup }>(); // ce qui est posé, par pays
+  // Vue à retrouver en masquant : seulement tant qu'un seul pays est affiché (à plusieurs, la carte ne saute pas).
   let vueAvant: { centre: L.LatLng; zoom: number } | null = null;
 
   // Cadre le pays si on le voit de trop loin, sans se laisser entraîner par ses territoires lointains.
-  function cadrer(couches: L.GeoJSON[]): void {
+  function cadrer(couches: L.GeoJSON[], iso3: string): void {
     const centres = couches.map((c) => c.getBounds().getCenter());
     const mediane = centres.map((c) => c.lng).sort((a, b) => a - b)[Math.floor(centres.length / 2)];
-    const proches = couches.filter((_c, i) => Math.abs(centres[i].lng - mediane) < 45 && centres[i].lat > -25 + (montre?.iso3 === "FRA" ? 60 : -65));
+    const proches = couches.filter((_c, i) => Math.abs(centres[i].lng - mediane) < 45 && centres[i].lat > -25 + (iso3 === "FRA" ? 60 : -65));
     const bornes = L.latLngBounds([]);
     for (const c of proches.length ? proches : couches) bornes.extend(c.getBounds());
     // La fiche du pays couvre la droite de l'écran : on cadre dans la place qui reste.
@@ -66,7 +77,7 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
     const taille = map.getSize();
     const visible = L.latLngBounds(map.containerPointToLatLng([0, taille.y]), map.containerPointToLatLng([taille.x - droite, 0]));
     if (map.getZoom() >= zoom - 1 && visible.contains(bornes)) return; // déjà bien cadré : on ne bouge pas
-    vueAvant = { centre: map.getCenter(), zoom: map.getZoom() };
+    if (montres.size === 1) vueAvant ??= { centre: map.getCenter(), zoom: map.getZoom() };
     map.fitBounds(bornes, { paddingTopLeft: [30, 30], paddingBottomRight: [droite + 30, 30] });
   }
 
@@ -74,25 +85,17 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
   const masquer = document.createElement("button");
   masquer.type = "button";
   masquer.className = "sub-masquer";
-  masquer.addEventListener("click", () => afficherSubdivisions(null));
+  masquer.addEventListener("click", toutMasquer);
   document.querySelector(".map-wrap")!.append(masquer);
   masquer.hidden = true;
 
-  appliquer = () => {
-    o.finSurvol();
-    masquer.hidden = !montre;
-    masquer.textContent = `Masquer les subdivisions · ${montre?.pays ?? ""} ×`;
-    calque.clearLayers();
-    if (!montre) {
-      calque.remove();
-      if (vueAvant) map.setView(vueAvant.centre, vueAvant.zoom);
-      vueAvant = null;
-      return;
-    }
-    const m = montre;
+  function poser(m: Montre): void {
+    const pose = { montre: m, calque: L.layerGroup() };
+    calques.set(m.iso3, pose);
+    const calque = pose.calque;
     charger(m.fichier)
       .then((traits) => {
-        if (montre !== m) return; // la demande a changé pendant le chargement
+        if (calques.get(m.iso3) !== pose) return; // la demande a changé pendant le chargement
         const couches = traits.map((t) => {
           const couche = L.geoJSON(t, { style: () => ({ ...AU_REPOS, renderer: rendu, pane: "subdivisions" }) });
           const p = t.properties;
@@ -122,8 +125,27 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
           return couche;
         });
         calque.addTo(map);
-        cadrer(couches);
+        cadrer(couches, m.iso3);
       })
       .catch((e) => console.error("Subdivisions : chargement impossible", e));
+  }
+
+  appliquer = () => {
+    o.finSurvol();
+    const noms = [...montres.values()].map((m) => m.pays);
+    masquer.hidden = !noms.length;
+    masquer.textContent = noms.length > 1 ? "Masquer les subdivisions affichées ×" : `Masquer les subdivisions · ${noms[0] ?? ""} ×`;
+    // On ne touche qu'aux pays dont l'affichage a changé : les autres restent en place, sans doublon.
+    for (const [iso3, pose] of calques) {
+      if (montres.get(iso3)?.fichier === pose.montre.fichier) continue;
+      pose.calque.remove();
+      calques.delete(iso3);
+    }
+    if (montres.size > 1) vueAvant = null;
+    for (const [iso3, m] of montres) if (!calques.has(iso3)) poser(m);
+    if (!montres.size) {
+      if (vueAvant) map.setView(vueAvant.centre, vueAvant.zoom);
+      vueAvant = null;
+    }
   };
 }

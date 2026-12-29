@@ -4,6 +4,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-29 — **Subdivisions de plusieurs pays à la fois** (demande de Martin) : un découpage par pays, gardé quand on change de fiche ; un seul bouton « Masquer » pour tout. Pour comparer les découpages.
 - 2026-12-29 — **Légende des ZEE abaissée** (demande de Martin) : un peu plus bas (moins sur les écrans moyens, à cause des crédits), passe derrière les panneaux latéraux et « Légende » ; sur téléphone elle est plus étroite pour laisser le menu et le zoom. Vérifié avec une légende reproduite en essai, pas avec la vraie ZEE.
 
 - 2026-12-29 — **Ressources naturelles** (demande de Martin ; fusionnée avec la refonte des zones naturelles, qui devient l'angle « Ressources » des enjeux naturels) : case « Ressources naturelles » dans la légende, encadré à droite avec les 17 ressources (symbole, case, « Tout afficher / Tout masquer », 2 cochées au départ), 17 pictogrammes maison, regroupement des sites au dézoom, aperçu au clic puis fiche (`src/ressources*.ts`, données `RESSOURCES.json`). **Seuls cobalt, graphite, lithium et manganèse ont des points** (USGS 2017, 449 sites) ; les 13 autres attendent une source (charbon/pétrole/gaz : fichiers Global Energy Monitor à télécharger par Martin, tâche `carte-ressources-01`). Non fait : fiches enrichies (entreprises, production, réserves), état d'exploitation, tactile non testé. Sources : `docs/sources/carte.md`.
