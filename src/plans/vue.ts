@@ -279,9 +279,13 @@ export function ouvrirPlan(ville: VillePlan): void {
       const liste = laVille ? niveaux(laVille, autres, repeches) : [];
       zoneDecoupage.replaceChildren();
       if (!liste.length) zoneDecoupage.append(h("small", "", "Découpage non disponible dans OpenStreetMap pour cette ville."));
-      const nouvelles = liste.map(entreeNiveau);
+      // Au-delà de 500 zones, le niveau serait affiché en partie seulement : on ne le propose pas.
+      const proposables = liste.filter((n) => n.zones.length <= 500);
+      const nouvelles = proposables.map(entreeNiveau);
+      if (proposables.length < liste.length) zoneDecoupage.append(h("small", "", "Les découpages les plus fins (plus de 500 zones) ne sont pas proposés."));
       entrees.push(...nouvelles);
-      if (nouvelles[0]) void activer(nouvelles[0], true);
+      const premiere = nouvelles[Math.max(0, proposables.findIndex((n) => n.zones.length >= 5))];
+      if (premiere) void activer(premiere, true);
     } catch (e) {
       console.error("Plan de ville : découpage", e);
       zoneDecoupage.replaceChildren(h("small", "", "Découpage non chargé. "), bouton("pv-btn", "Réessayer", () => void decoupage()));
@@ -293,7 +297,8 @@ export function ouvrirPlan(ville: VillePlan): void {
     const q = plat(champ.value.trim());
     resultats.replaceChildren();
     if (q.length < 2) return;
-    for (const l of [...connus.values()].filter((x) => plat(x.nom).includes(q)).slice(0, 12)) {
+    const rang = (nom: string) => (plat(nom) === q ? 0 : plat(nom).startsWith(q) ? 1 : 2);
+    for (const l of [...connus.values()].filter((x) => plat(x.nom).includes(q)).sort((a, b) => rang(a.nom) - rang(b.nom)).slice(0, 12)) {
       const li = h("li");
       li.append(bouton("", `${l.nom} · ${l.type}`, () => {
         resultats.replaceChildren();
