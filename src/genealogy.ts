@@ -53,7 +53,7 @@ import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
 
 // Aperçu de la fiche = même image, même cadrage que la carte (sinon décalage).
 const photoPreviewHtml = (url: string): string => photoImgHtml(url, escapeHtml);
-import { OPTIONS_ENVOI, prechargerPortraits } from "./imagesDossiers";
+import { allegerImage, OPTIONS_ENVOI, prechargerPortraits } from "./imagesDossiers";
 import { GEN_MAX_ZOOM, GEN_MIN_ZOOM, lodForScale } from "./genealogyLod";
 import "./genealogyLod.css";
 import { planBuses, type BusEdge } from "./genealogyBus";
@@ -2176,9 +2176,10 @@ export function initGenealogySystem(deps: {
 
   async function uploadMemberPhoto(file: File, memberId: string): Promise<string | null> {
     if (!currentOwner) return null;
+    const envoi = await allegerImage(file);
     const path =
-      "genealogy/" + currentOwner.type + "-" + currentOwner.id + "/" + memberId + "-" + Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
+      "genealogy/" + currentOwner.type + "-" + currentOwner.id + "/" + memberId + "-" + Date.now() + "-" + envoi.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, envoi, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;

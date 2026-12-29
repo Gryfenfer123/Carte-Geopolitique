@@ -51,6 +51,7 @@ import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
 import { buildMatcher } from "./autoLinkMatcher";
 import { openImageCropModal, readFileAsDataUrl } from "./imageCrop";
+import { lienSur } from "./liensSurs";
 import { allegerImage, appliquerBanniere, OPTIONS_ENVOI, prechargerImages } from "./imagesDossiers";
 import { comparerTitres } from "./triTitres";
 import { supprimerTheme, supprimerSousCategorie } from "./suppressionDossiers";
@@ -1352,7 +1353,7 @@ export function initFicheDossierSystem(deps: {
       if (ytId) {
         const a = document.createElement("a");
         a.className = "yt-card";
-        a.href = entry.link_url || "#";
+        a.href = lienSur(entry.link_url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         const thumb = document.createElement("div");
@@ -1379,7 +1380,7 @@ export function initFicheDossierSystem(deps: {
       } else {
         const a = document.createElement("a");
         a.className = "entry-title-row";
-        a.href = entry.link_url || "#";
+        a.href = lienSur(entry.link_url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.innerHTML =
@@ -3531,15 +3532,17 @@ export function initFicheDossierSystem(deps: {
   let pendingSectionImageId: string | null = null;
   async function uploadCategoryImage(categoryId: string, file: File): Promise<string | null> {
     if (!isAdmin()) return null;
+    const envoi = await allegerImage(file);
     const path =
-      "category-" + categoryId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
+      "category-" + categoryId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + envoi.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, envoi, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;
   }
   async function uploadSectionImage(sec: Section, file: File): Promise<string | null> {
     if (!isAdmin() || !currentOwner) return null;
+    const envoi = await allegerImage(file);
     const path =
       currentOwner.type +
       "-" +
@@ -3551,8 +3554,8 @@ export function initFicheDossierSystem(deps: {
       "-" +
       Math.random().toString(36).slice(2, 8) +
       "-" +
-      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await supabase.storage.from("dossier-photos").upload(path, file, OPTIONS_ENVOI);
+      envoi.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const { error } = await supabase.storage.from("dossier-photos").upload(path, envoi, OPTIONS_ENVOI);
     if (error) return null;
     const { data } = supabase.storage.from("dossier-photos").getPublicUrl(path);
     return data.publicUrl;

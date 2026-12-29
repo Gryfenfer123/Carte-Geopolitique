@@ -1,3 +1,4 @@
 # Journal du chantier `securite`
 
+- 2026-12-29 — Liens limités aux pages web, politique de sécurité du navigateur ajoutée à la construction, images de fiches allégées avant envoi. Prochaine étape : droits superflus en base (accord requis), mise à jour de Vite.
 - 2026-12-29 — securite_v1 : envoi de fichiers limité (5 Mo, images). Prochaine étape : liens et politique de sécurité du navigateur.
