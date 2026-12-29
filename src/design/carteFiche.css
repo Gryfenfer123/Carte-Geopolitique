@@ -103,3 +103,19 @@
 #dossier-view .dossier-entry.cf-ouverture :is(.frise-open-label, .gen-tree-open-label, .hemicycle-open-label) { text-align: left; }
 #dossier-view .dossier-entry.cf-ouverture .frise-open-sub { display: block; margin-top: 2px; text-align: left; }
 .carte-fiche .cf-texte .entry-type-badge { display: none; } /* le pictogramme de nature de l'en-tête suffit */
+
+/* ── Encadré d'ouverture d'une frise : titre et « Ouvrir la frise » centrés (demande de Martin, 2026-12-29) ──
+   Marges égales à gauche et à droite (la place de l'étoile « favori » est réservée des deux côtés), sinon le centre serait décalé. */
+#dossier-view .dossier-entry.cf-ouverture.frise { padding-left: 68px; padding-right: 68px; }
+#dossier-view .dossier-entry.cf-ouverture.frise :is(.frise-open-btn, .frise-open-btn:hover) { flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; }
+#dossier-view .dossier-entry.cf-ouverture.frise .frise-open-label { align-items: center; text-align: center; width: 100%; }
+#dossier-view .dossier-entry.cf-ouverture.frise .frise-open-icon { margin: 0 auto; } /* le pictogramme reste, centré au-dessus du titre */
+#dossier-view .dossier-entry.cf-ouverture.frise .frise-open-sub {
+  display: inline-block; align-self: center; margin-top: 8px; padding: 3px 14px; text-align: center;
+  font: 700 11.5px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--d-ink);
+  border-radius: var(--d-r-pill); box-shadow: inset 0 0 0 1.5px var(--d-line);
+}
+#dossier-view .dossier-entry.cf-ouverture.frise:hover .frise-open-sub { background: var(--d-ink); color: var(--d-paper); box-shadow: none; }
+@media (max-width: 520px) {
+  #dossier-view .dossier-entry.cf-ouverture.frise { padding-left: 56px; padding-right: 56px; }
+}
