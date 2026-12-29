@@ -2,6 +2,10 @@
 
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
+## 2026-12-29 — mention de provenance sur l'image PNG (conversation carte, demande de Martin)
+
+Le bouton « Image » ajoute « Source : Carte Géopolitique » dans une bande en bas à droite (`src/pngProvenance.ts`, appelé par `exportImage` dans `frise.ts`).
+
 ## Dernières nouvelles (la plus récente en haut)
 - 2026-12-29 — **Barre du haut des frises** : (1) bouton « Plein écran » retiré (`friseGabarit.ts`, `friseImmersive.ts`, `frise.ts`) ; les autres boutons et le zoom sont inchangés, le groupe se referme sans trou ; (2) bouton « Image » renommé « Exporter en PNG » (texte seul : l'export reste un PNG, même code) ; (3) zone du titre et des boutons plus aérée : marges 12/20 px (9/12 px sur mobile), espaces entre boutons et groupes un peu plus grands, titre long qui passe à la ligne au lieu de pousser les boutons (`friseLegendeBas.css`). **Vérifié** : `check:repo`, `build`. **Non vérifié** : rendu à l'écran (ordinateur et mobile), notamment avec un titre long.
 - 2026-12-29 — **Encadré d'ouverture d'une frise centré** : le titre, le bouton « Ouvrir la frise » (désormais une pastille, plus petite que le titre) et le pictogramme (au-dessus du titre) sont centrés ; marges égales de chaque côté (la place de l'étoile « favori » est réservée des deux côtés, sinon le centre était décalé de ~25 px). Mobile : marges de 56 px. Fichier `design/carteFiche.css`. **Vérifié** : `check:repo`, `build`. **Non vérifié** : rendu à l'écran, ordinateur et mobile.

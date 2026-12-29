@@ -79,6 +79,11 @@ visuel sans navigateur.
   avec sa date quand elle explique un choix. Pas de commentaires qui répètent le code.
 - Chemins de données : `import.meta.env.BASE_URL + "data/…"`, jamais `/data/…`.
 
+### Provenance des documents exportés
+- Tout **PDF** passe par `pdfImages.ts` / `pdfVectoriel.ts` (mention ajoutée d'office) ; tout **PNG** appelle
+  `ecrireMentionPng` (`src/pngProvenance.ts`). Texte unique « Source : <nom du site> », le nom venant de `siteConfig.ts`
+  (demande de Martin, 2026-12-29). PNG existants : carte (`mapScene.ts`) et frises (`frise.ts`).
+
 ### Habillage (design)
 - **Aucune couleur écrite en dur** dans un composant : utiliser les jetons de `src/design/tokens.css` (`--d-*`). Détail et exceptions : `docs/DESIGN.md`.
 - Une nouvelle feuille de style d'écran va dans `src/design/` et s'importe dans `src/design/index.ts` ; on ne grossit pas `style.css`.

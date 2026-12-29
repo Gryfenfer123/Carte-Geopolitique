@@ -3,6 +3,7 @@
 // loupes posés par-dessus et déplaçables. Sert à l'aperçu et au téléchargement : on voit ce qu'on obtient.
 // ---------------------------------------------------------------------------
 
+import { ecrireMentionPng, MENTION_PNG, tailleMentionPng } from "./pngProvenance";
 import * as d3 from "d3";
 import { flagSvgSpan, frenchCountryName } from "./countryNames";
 import { miller, paintLabels, paintLakes, type Atlas } from "./mapBackdrop";
@@ -312,7 +313,9 @@ export function createScene(data: Data) {
     ctx.textAlign = "right";
     ctx.textBaseline = "bottom";
     ctx.fillStyle = look.ink2;
-    ctx.fillText("Fond : Natural Earth · Projection de Miller", WIDTH - 16, HEIGHT - 10);
+    // Le crédit du fond laisse le coin à la mention du site (écrite par draw, par-dessus tout).
+    const corner = ctx.measureText(MENTION_PNG).width * (tailleMentionPng(WIDTH) / 24);
+    ctx.fillText("Fond : Natural Earth · Projection de Miller", WIDTH - 16 - corner - 40, HEIGHT - 10);
   }
 
   /** Compose l'image. `v` déplace et agrandit le seul fond pendant un recadrage (le net revient ensuite). */
@@ -327,6 +330,7 @@ export function createScene(data: Data) {
     const legend = boxes.get("legend");
     if (legend) drawLegend(ctx, blocks, legend, legendSize.u, look);
     drawTitle(ctx, title.text, title.sub, boxes.get("title")!, title.size, look);
+    ecrireMentionPng(ctx, { droite: WIDTH - 16, bas: HEIGHT - 10, taille: tailleMentionPng(WIDTH), couleur: look.ink2, halo: look.halo, police: FONT });
   }
 
   return {
