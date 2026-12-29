@@ -79,6 +79,7 @@ import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
 import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
+import { ANCRE } from "./portSymbole";
 
 // ---------------------------------------------------------------------------
 // App shell
@@ -1323,9 +1324,8 @@ function cableRenderSegments(c: CableEntry): { cable: CableEntry; points: [numbe
 }
 let cableRenderItems: { cable: CableEntry; points: [number, number][] }[] = [];
 
-// Rayon des ports proportionnel au trafic conteneurs (teu) — identique à
-// `portRadius` de l'artifact (d3.scaleSqrt, range [2, 5]).
-let portRadius = d3.scaleSqrt<number, number>().domain([0, 1]).range([2, 5]);
+// Taille de l'ancre proportionnelle au trafic conteneurs (teu) : d'environ 12 à 16 px de haut.
+let portEchelle = d3.scaleSqrt<number, number>().domain([0, 1]).range([0.72, 1]);
 // Épaisseur des fleuves selon leur rang (1 = fleuve majeur, 4 = affluent
 // secondaire) — identique à `riverWidth` de l'artifact.
 const riverWidth = d3.scaleLinear().domain([1, 4]).range([2.2, 0.9]).clamp(true);
@@ -1526,14 +1526,16 @@ function redrawInfraLayers() {
   // --- Ports -----------------------------------------------------------------
   if (calqueVisible(gPorts)) {
     gPorts
-      .selectAll<SVGCircleElement, PortEntry>("circle")
+      .selectAll<SVGPathElement, PortEntry>("path")
       .data(ports)
-      .join("circle")
+      .join("path")
       .attr("class", "port")
       .attr("data-slug", portSlug)
-      .attr("r", (d) => portRadius(d.teu))
-      .attr("cx", (d) => projectLonLat([d.lon, d.lat])[0])
-      .attr("cy", (d) => projectLonLat([d.lon, d.lat])[1])
+      .attr("d", ANCRE)
+      .attr("transform", (d) => {
+        const [x, y] = projectLonLat([d.lon, d.lat]);
+        return `translate(${x},${y}) scale(${portEchelle(d.teu)})`;
+      })
       .on("mousemove", (event, d) => showEntityTip(event, d.name))
       .on("mouseleave", hideEntityTip)
       .on("click", (event, d) => {
@@ -1653,10 +1655,10 @@ frontieresPretes.then(() => Promise.all([
       cities = citiesData;
       baseTypeFr = baseTypeFrData;
       cableRenderItems = cables.flatMap(cableRenderSegments);
-      portRadius = d3
+      portEchelle = d3
         .scaleSqrt<number, number>()
         .domain([0, d3.max(ports, (d) => d.teu) || 1])
-        .range([2, 5]);
+        .range([0.72, 1]);
 
       redrawInfraLayers();
     }

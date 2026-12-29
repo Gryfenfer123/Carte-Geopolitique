@@ -16,8 +16,8 @@
      l'ancien --disputed-line (#e8b34a) était quasi identique à --accent. */
   --disputed-line: #00e5ff;
   --disputed-fill: #c9bfa9;
-  --port: #ffd166;
-  --port-ring: #241c00;
+  --port: #1d6fd1; /* ancre des ports : bleu vif, cerné de blanc pour rester lisible sur la carte satellite */
+  --port-ring: #ffffff;
   --strait: #ff6b6b;
   --strait-ring: #3a0a0a;
   --pipeline-gas: #7ec8e3;

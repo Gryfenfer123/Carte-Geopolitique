@@ -263,8 +263,9 @@ path.special {
 .port {
   fill: var(--port);
   stroke: var(--port-ring);
-  stroke-width: 0.6px;
-  opacity: 0.85;
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  paint-order: stroke; /* le liseré blanc passe sous le bleu : l'ancre garde sa forme */
   cursor: pointer;
 }
 

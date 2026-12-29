@@ -1,4 +1,5 @@
 import { NOM_SITE } from "./siteConfig";
+import { ANCRE_LEGENDE } from "./portSymbole";
 // Structure HTML de la structure principale (texte fixe, sans logique) — affichée par src/main.ts.
 export const GABARIT_APPLICATION = `
   <header class="app-header">
@@ -25,7 +26,7 @@ export const GABARIT_APPLICATION = `
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-disputed"><span class="swatch disputed"></span>Statut contesté</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-cities"><span class="dot city"></span>Capitales</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-metropoles"><span class="dot metropole-dot"></span>Grandes métropoles</label>
-        <label class="chip chip-toggle"><input type="checkbox" id="toggle-ports"><span class="dot"></span>Grands ports (Top 40)</label>
+        <label class="chip chip-toggle"><input type="checkbox" id="toggle-ports">${ANCRE_LEGENDE}Grands ports (Top 40)</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-straits"><span class="diamond"></span>Détroits</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-pipelines"><span class="line-swatch"></span>Pipelines</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-bases"><span class="dot" style="background:var(--base-marker);border-color:var(--base-ring);"></span>Bases militaires étrangères</label>

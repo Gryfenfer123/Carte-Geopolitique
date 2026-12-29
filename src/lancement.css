@@ -4,7 +4,7 @@
 .lc-point { cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .lc-orbital { background: #4b57c8; color: #fff; }
 .lc-autre { background: #fff; color: #4b57c8; border-color: #4b57c8; }
-.lc-pastille { background: #4b57c8; border-color: #fff; }
+.chip .dot.lc-pastille { background: #4b57c8; border-color: #fff; }
 .lc-legende, .lc-bulle { background: var(--panel, #fff); color: var(--ink, #1d2430); border: 1px solid rgba(128, 128, 128, .35); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
 .lc-legende { padding: 8px 10px; width: 250px; max-width: calc(100vw - 24px); font-size: 13px; pointer-events: auto; }
 .lc-legende[hidden] { display: none; }
