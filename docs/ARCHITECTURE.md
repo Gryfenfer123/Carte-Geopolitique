@@ -77,7 +77,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `friseEvents.ts` / `friseMulti.ts` / `friseDateFields.ts` | Frises : accès à la base pour les événements et leurs placements (sans DOM) / dialogue « Frises de ce point » (placements multiples, remontée sur la frise parente, placer une fiche existante sur une frise) / bloc de saisie d'une date | 230 / 280 / 70 |
 | `friseAutoPlace.ts` | Frises : bloc « Date » du formulaire « + Texte » de `dossier.ts` et placement automatique du point sur la frise (branché par 4 petits crochets `onNewTextFormChange`, `checkNewFiche`, `afterFicheCreated`, `placeFicheOnFrise` dans `dossier.ts`/`main.ts` ; sans effet si le formulaire change) | 200 |
 | `friseReignModel.ts` / `friseReigns.ts` / `friseReignsUi.ts` (+ `.css`) | Frises : règnes (logique pure, accès base, ruban + dialogue) ; `fetchReignsOfMember` = point d'entrée pour les arbres | 120 |
-| `friseImmersive.ts` (+ `.css`) | Frises : mini-carte + plein écran (ne lit que le DOM) | 90 |
+| `friseImmersive.ts` (+ `.css`) | Frises : ancien module immersif, désormais vide (mini-carte et plein écran retirés) | 90 |
 | `friseAtlas.ts` (+ `.css`) | Frises : « Vue Atlas » (cartes sous une règle, sommaire latéral) ; DOM pur | 190 |
 | `friseTheme.css` | Frises : identité « planche d'atlas » (papier, encre, Garamond), variables locales à `#timeline-view` | — |
 | `friseDetail.ts`, `friseLayout.css` | Frises : extrait de texte du volet de détail ; mise en page de l'outil | 40 |

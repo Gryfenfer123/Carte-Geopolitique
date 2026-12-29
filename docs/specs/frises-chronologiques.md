@@ -147,7 +147,7 @@ des périodes ? (d) une régence (ex. Anne d'Autriche) compte-t-elle comme règn
 - **Volet de détail** à droite (point ou période), ‹ › = précédent / suivant par date ; extrait du texte de la fiche (`friseDetail.ts`, texte brut).
 - Clic période = zoom animé + volet ; double-clic = sous-frise. Molette = zoom (un rendu par image). Raccourcis : ← →, + −, 0, Échap.
 - Anti-encombrement : au-delà du nombre de niveaux qui tient dans l'écran, les points deviennent des pastilles.
-- Mini-carte en bas (toute la frise, zone visible, clic/glisser) ; plein écran navigateur.
+- Mini-carte en bas (toute la frise, zone visible, clic/glisser) . (Le bouton « Plein écran » a été retiré le 2026-12-29.)
 - Idées non faites : axe collé en haut pendant le défilement vertical, regroupement des points en grappes avec compteur, lignes (« couloirs ») par catégorie, diaporama.
 
 ## 13. Vue Atlas (2026-11-03, essai)

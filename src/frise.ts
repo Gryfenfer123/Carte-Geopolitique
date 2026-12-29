@@ -2605,7 +2605,6 @@ export function initTimelineSystem(deps: {
   const immersive = initFriseImmersive({
     main: $("timeline-main"),
     scroll: scrollEl,
-    fullscreenBtn: $("timeline-fullscreen"),
   });
   const reignsUi = initFriseReigns({
     supabase,

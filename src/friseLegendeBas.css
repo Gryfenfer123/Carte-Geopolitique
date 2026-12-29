@@ -55,3 +55,18 @@
 #timeline-view .tl-card-t {
   display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; hyphens: auto;
 }
+
+/* --- Partie haute (titre + boutons) un peu plus aérée, sans gagner en hauteur de façon excessive --- */
+#timeline-view #timeline-topbar { padding: 12px 20px; gap: 10px 18px; }
+#timeline-view #timeline-title { line-height: 1.2; padding: 2px 0; overflow-wrap: anywhere; white-space: normal; }
+#timeline-view #timeline-breadcrumb { row-gap: 4px; flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
+#timeline-view #timeline-toolbar { gap: 8px 10px; padding-top: 2px; }
+#timeline-view .tl-tgroup { gap: 6px; padding-left: 14px; margin-left: 6px; }
+#timeline-view .tl-tgroup:first-child { padding-left: 0; margin-left: 0; }
+#timeline-view #timeline-toolbar .btn-small { white-space: nowrap; }
+@media (max-width: 700px) {
+  #timeline-view #timeline-topbar { padding: 9px 12px; gap: 8px 12px; }
+  #timeline-view #timeline-toolbar { gap: 6px 8px; }
+  #timeline-view .tl-tgroup { gap: 5px; padding-left: 10px; margin-left: 4px; }
+  #timeline-view #timeline-title { font-size: 22px; }
+}
