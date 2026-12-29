@@ -1,6 +1,4 @@
 /* Onglet « Paramètres » — même langage que les autres panneaux (papier, bord pointillé, polices du thème). */
-#settings-panel { overflow-y: auto; z-index: 22; }
-#settings-panel.open { animation: d-rise 0.16s ease-out; }
 .set-section { padding: 14px 0 6px; border-top: 1.5px dashed var(--d-line); }
 .set-section:first-of-type { border-top: 0; padding-top: 4px; }
 .set-section h3 { font: 700 16px/1.2 var(--font-display); color: var(--d-ink); margin: 0 0 6px; }
@@ -28,5 +26,26 @@
 .set-yes { font-weight: 700; color: var(--d-ink); }
 .set-no { color: var(--d-ink-2); opacity: 0.6; }
 .set-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 400 12px/1.4 var(--font-ui); color: var(--d-ink-2); }
-/* Petits écrans : le menu occupe la colonne de gauche, le panneau se cale à sa droite */
-#appearance-section > summary { cursor: pointer; font: 700 16px/1.3 var(--font-display); color: var(--d-ink); padding: 4px 0; }
+#appearance-section > summary { cursor: default; list-style: none; pointer-events: none; font: 700 16px/1.3 var(--font-display); color: var(--d-ink); padding: 4px 0; }
+#appearance-section > summary::-webkit-details-marker { display: none; }
+
+/* --- Rubriques de la fenêtre des Paramètres (la fenêtre elle-même, son voile et sa fermeture : fenetres.ts / fenetres.css) --- */
+body #settings-panel.fenetre.open { display: flex; flex-direction: column; overflow: hidden; width: min(960px, calc(100vw - 32px)); padding-bottom: 0; }
+#settings-panel .set-cadre { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); border-top: 1.5px dashed var(--d-line); margin: 0 -28px; }
+.set-nav { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; border-right: 1.5px dashed var(--d-line); overflow-y: auto; }
+.set-onglet { text-align: left; border: 0; border-radius: var(--d-r-s); padding: 11px 14px; background: transparent; color: var(--d-ink); font: 600 14.5px/1.25 var(--font-ui); cursor: pointer; }
+.set-onglet[hidden] { display: none; }
+.set-onglet:hover { background: var(--d-paper-2); }
+.set-onglet.actif { background: var(--d-ink); color: var(--d-paper); }
+.set-onglet:focus-visible { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+.set-contenu { min-width: 0; overflow-y: auto; padding: 20px 28px 28px; }
+.set-page[hidden] { display: none; }
+#settings-panel .set-section h3 { font-size: 20px; }
+#settings-panel .set-help { font-size: 13.5px; max-width: 70ch; }
+@media (max-width: 640px) { body #settings-panel.fenetre.open { width: 100vw; } }
+@media (max-width: 720px) {
+  #settings-panel .set-cadre { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); margin: 0 -16px; }
+  .set-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1.5px dashed var(--d-line); padding: 10px 12px; }
+  .set-onglet { flex: none; white-space: nowrap; }
+  .set-contenu { padding: 16px 16px 24px; }
+}

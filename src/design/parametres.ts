@@ -31,23 +31,107 @@ function noeud<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, t
 const dateCourte = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "jamais";
 
+// Rubriques de la fenêtre : on ne propose que ce qui existe réellement. Les deux dernières sont réservées aux administrateurs.
+const RUBRIQUES: { id: string; titre: string; admin: boolean }[] = [
+  { id: "apparence", titre: "Apparence de la carte", admin: false },
+  { id: "langue", titre: "Langue", admin: false },
+  { id: "demandes", titre: "Demandes", admin: true },
+  { id: "comptes", titre: "Comptes et droits", admin: true },
+];
+let rubriqueActive = "apparence"; // gardée d'une ouverture à l'autre
+let estAdmin = false;
+
+const page = (id: string) => panneau?.querySelector<HTMLElement>(`#set-page-${id}`) ?? null;
+
+/** Affiche une rubrique, et elle seule ; une rubrique réservée aux administrateurs retombe sur la première. */
+function choisirRubrique(id: string): void {
+  if (!panneau) return;
+  const permise = (r: { id: string; admin: boolean }) => !r.admin || estAdmin;
+  if (!RUBRIQUES.some((r) => r.id === id && permise(r))) id = RUBRIQUES[0].id;
+  rubriqueActive = id;
+  for (const r of RUBRIQUES) {
+    const p = page(r.id);
+    if (p) p.hidden = r.id !== id;
+    const o = panneau.querySelector<HTMLElement>(`#set-onglet-${r.id}`);
+    if (o) {
+      o.hidden = !permise(r);
+      o.setAttribute("aria-selected", String(r.id === id));
+      o.tabIndex = r.id === id ? 0 : -1;
+      o.classList.toggle("actif", r.id === id);
+    }
+  }
+}
+
+function fermer(): void {
+  panneau?.classList.remove("open");
+}
+
 function creerPanneau(): HTMLElement {
+  // Fenêtre centrée au-dessus de la carte (et non plus panneau latéral). L'élément garde l'id et la classe `open` du panneau :
+  // le menu de gauche, « un seul panneau ouvert à la fois » et les autres fermetures automatiques continuent de fonctionner.
   const p = noeud("div", "panel side-panel");
   p.id = "settings-panel";
-  p.setAttribute("aria-label", "Paramètres");
-  const croix = noeud("button", "close-x", "×");
+  p.setAttribute("aria-labelledby", "set-titre"); // role=dialog, voile, Échap et clic à côté : fenetres.ts
+  const croix = noeud("button", "close-x");
   croix.type = "button";
-  croix.setAttribute("aria-label", "Fermer");
-  croix.addEventListener("click", () => p.classList.remove("open"));
-  p.append(croix, noeud("h2", undefined, "Paramètres"), rubriqueLangue());
+  croix.id = "set-fermer";
+  croix.title = "Fermer les paramètres";
+  croix.setAttribute("aria-label", "Fermer les paramètres");
+  croix.addEventListener("click", fermer);
+  const titre = noeud("h2", undefined, "Paramètres");
+  titre.id = "set-titre";
+
+  const nav = noeud("div", "set-nav");
+  nav.setAttribute("role", "tablist");
+  nav.setAttribute("aria-label", "Rubriques des paramètres");
+  const contenu = noeud("div", "set-contenu");
+  for (const r of RUBRIQUES) {
+    const o = noeud("button", "set-onglet", r.titre);
+    o.type = "button";
+    o.id = `set-onglet-${r.id}`;
+    o.setAttribute("role", "tab");
+    o.setAttribute("aria-controls", `set-page-${r.id}`);
+    o.addEventListener("click", () => choisirRubrique(r.id));
+    nav.appendChild(o);
+    const pg = noeud("section", "set-page");
+    pg.id = `set-page-${r.id}`;
+    pg.setAttribute("role", "tabpanel");
+    pg.setAttribute("aria-labelledby", o.id);
+    contenu.appendChild(pg);
+  }
+  nav.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const visibles = RUBRIQUES.filter((r) => !r.admin || estAdmin);
+    const i = visibles.findIndex((r) => r.id === rubriqueActive);
+    const sens = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+    const suivante = visibles[(i + sens + visibles.length) % visibles.length];
+    choisirRubrique(suivante.id);
+    document.getElementById(`set-onglet-${suivante.id}`)?.focus();
+    e.preventDefault();
+  });
+  const cadre = noeud("div", "set-cadre");
+  cadre.append(nav, contenu);
+  p.append(titre, croix, cadre);
+
+
+  contenu.querySelector("#set-page-langue")!.appendChild(rubriqueLangue());
   const couleurs = document.getElementById("appearance-section"); // créée par src/indicators.ts, réutilisée telle quelle
-  if (couleurs) { couleurs.hidden = false; p.appendChild(couleurs); }
-  p.appendChild(noeud("div", "set-body"));
+  if (couleurs) {
+    couleurs.hidden = false;
+    (couleurs as HTMLDetailsElement).open = true; // la rubrique a sa propre page : plus de bloc à déplier
+    contenu.querySelector("#set-page-apparence")!.appendChild(couleurs);
+  }
   document.body.appendChild(p); // au <body> comme la fiche pays : le menu de gauche (shell.ts) repère ainsi le panneau ouvert
+
   // Le contenu (liste des comptes) se recharge à chaque ouverture : jamais une liste périmée.
   new MutationObserver(() => {
-    if (p.classList.contains("open") && courant) void dessiner(courant.supabase, courant.moi);
+    const ouvert = p.classList.contains("open");
+    if (ouvert) {
+      choisirRubrique(rubriqueActive);
+      if (courant) void dessiner(courant.supabase, courant.moi);
+    }
   }).observe(p, { attributes: true, attributeFilter: ["class"] });
+  choisirRubrique(rubriqueActive);
   return p;
 }
 
@@ -63,6 +147,7 @@ function creerBouton(): HTMLElement | null {
   b.addEventListener("click", () => {
     document.getElementById("auth-panel")?.setAttribute("hidden", "");
     panneau?.classList.toggle("open");
+    if (panneau?.classList.contains("open")) document.getElementById("set-fermer")?.focus(); // le clavier reste dans la fenêtre
   });
   groupe.appendChild(b);
   return b;
@@ -76,16 +161,17 @@ function section(titre: string, aide?: string): HTMLElement {
 }
 
 async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Promise<void> {
-  const corps = panneau?.querySelector<HTMLElement>(".set-body");
-  if (!corps) return;
-  corps.replaceChildren(noeud("p", "set-help", "Chargement…"));
+  const pDemandes = page("demandes");
+  const pComptes = page("comptes");
+  if (!pDemandes || !pComptes) return;
+  pComptes.replaceChildren(noeud("p", "set-help", "Chargement…"));
 
   const [rep, journal] = await Promise.all([
     supabase.rpc("admin_list_users"),
     supabase.from("role_changes").select("user_id, old_role, new_role, changed_by, changed_at").order("changed_at", { ascending: false }).limit(15),
   ]);
   if (rep.error) {
-    corps.replaceChildren(noeud("p", "set-error", "Impossible de charger les comptes. Vérifie ta connexion, puis rouvre l'onglet."));
+    pComptes.replaceChildren(noeud("p", "set-error", "Impossible de charger les comptes. Vérifie ta connexion, puis rouvre l'onglet."));
     console.error("admin_list_users:", rep.error);
     return;
   }
@@ -198,7 +284,8 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
 
   const sDemandes = await sectionDemandes(supabase, nom, () => void dessiner(supabase, moi));
   const sRetraits = await sectionRetraits(supabase, () => void dessiner(supabase, moi));
-  corps.replaceChildren(sDemandes, sRetraits, sComptes, sMatrice, sJournal);
+  pDemandes.replaceChildren(sDemandes, sRetraits);
+  pComptes.replaceChildren(sComptes, sMatrice, sJournal);
 }
 
 const ROLE_LABEL = (r: Role) => ROLE_LIBELLE[r];
@@ -209,6 +296,11 @@ export function majParametres(supabase: SupabaseClient, profil: Profil): void {
   if (!panneau) initFenetres((panneau = creerPanneau()));
   if (!bouton || !bouton.isConnected) bouton = creerBouton();
   courant = admin ? { supabase, moi: profil! } : null;
-  if (!admin) panneau.querySelector(".set-body")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
-  else if (panneau.classList.contains("open")) void dessiner(supabase, profil!);
+  estAdmin = admin;
+  if (!admin) {
+    page("demandes")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
+    page("comptes")?.replaceChildren();
+  }
+  choisirRubrique(rubriqueActive);
+  if (admin && panneau.classList.contains("open")) void dessiner(supabase, profil!);
 }
