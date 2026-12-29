@@ -66,6 +66,15 @@
 }
 #dossier-view .dossier-entry.cf-ouverture :is(.gen-tree-open-label, .frise-open-label, .hemicycle-open-label) { font-size: 17px; line-height: 1.25; }
 
+/* Frise et arbre : l'étoile « favori » est dans l'encadré, à droite (demande de Martin, 2026-12-29). Avec les outils d'édition,
+   l'encadré garde une ligne en haut pour eux et l'étoile se place dessous, à hauteur du titre. */
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy) { padding: 18px 68px 18px 18px; min-height: 76px; }
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy) .fav-compact { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) { padding-top: 44px; }
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) .fav-compact { top: auto; bottom: 18px; transform: none; }
+#dossier-theme-view.reading-mode .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) { padding-top: 18px; }
+#dossier-view #dossier-theme-view.reading-mode .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) .fav-compact { top: 50%; bottom: auto; transform: translateY(-50%); }
+
 /* ── Bas de carte : étiquettes (3 au plus), sources sur une ligne ── */
 .carte-fiche .entry-tags { margin-top: 12px; gap: 5px; }
 .carte-fiche .entry-tag-chip { font: 500 11px/1.2 var(--font-ui); color: var(--d-ink-2); background: var(--d-paper-2); border: 0; border-radius: 999px; padding: 3px 9px; }
