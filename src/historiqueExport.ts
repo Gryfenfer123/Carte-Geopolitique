@@ -5,6 +5,7 @@ import { cleUnite, couleurEntite, ensembleDeLigne } from "./historiqueCouleurs";
 import { assurerTraces, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
 import { decoderTrace, groupeDeLigne, lignesALAnnee, nomAffiche, nomDeLigne } from "./historiqueModel";
 import { composerCarte, nomFichier, type Anneau, type TerritoireAExporter, type VueAExporter } from "./historiqueExportModel";
+import { exportPdfAutorise, REFUS_EXPORT_PDF } from "./droitExport";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -53,6 +54,7 @@ export async function exporterHistorique(vue: VueAExporter): Promise<void> {
   });
   const pdf = new PdfVectoriel([regular, bold]);
   composerCarte(pdf, vue, territoires, pays.features.flatMap((f) => polygones(f.geometry)), lacs.flatMap(polygones));
+  if (!exportPdfAutorise()) throw new Error(REFUS_EXPORT_PDF); // le mode ou le compte a pu changer pendant la préparation
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([pdf.sortie() as BlobPart], { type: "application/pdf" }));
   a.download = nomFichier(vue);

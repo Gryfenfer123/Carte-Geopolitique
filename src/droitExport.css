@@ -1,3 +1,4 @@
 /* Boutons d'export PDF : visibles seulement quand l'export est autorisé (src/droitExport.ts). */
 body:not(.export-pdf) #timeline-export-pdf,
+body:not(.export-pdf) #historical-export-pdf,
 body:not(.export-pdf) .tb-export-pdf { display: none !important; }

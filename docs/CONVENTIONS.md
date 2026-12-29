@@ -152,3 +152,6 @@ Un résumé de session n'est **pas** une documentation : ce qui doit survivre va
 - Désactiver un contrôle automatique (`check:repo`, typage strict, workflow) pour « faire passer »
   un changement : si un contrôle échoue, on corrige la cause.
 - Laisser des fichiers de travail ou des copies (`… (1)`, `… copie`, `.bak`) dans le dépôt.
+
+## Export PDF
+Tout export PDF vérifie `exportPdfAutorise()` (`src/droitExport.ts`) au clic **et** au téléchargement, et son bouton est ajouté à `src/droitExport.css` (réservé au mode édition, demande de Martin).

@@ -77,5 +77,5 @@ Vérifié : essai navigateur (ordinateur + mobile, Supabase simulé) : liens, fe
 
 ## 2026-12-29 — Export PDF réservé au mode édition
 - Demande de Martin : en mode lecture, aucun export PDF. Droit distinct `peutExporterPdf` (`src/design/access.ts`, modérateur et administrateur, les seuls à avoir le mode édition) + mode édition, vérifiés par `src/droitExport.ts`.
-- Exports concernés (les seuls PDF du site) : frises chronologiques et tableau « Favoris ». Arbres, hémicycles, carte historique et encyclopédie n'ont pas d'export PDF. **Tout nouvel export PDF doit passer par `exportPdfAutorise()`** et avoir son bouton masqué (`src/droitExport.css`).
+- Exports concernés (les seuls PDF du site) : frises chronologiques, carte historique (ajouté le même jour par une autre conversation) et tableau « Favoris ». Arbres, hémicycles et encyclopédie n'ont pas d'export PDF. **Tout nouvel export PDF doit passer par `exportPdfAutorise()`** et avoir son bouton masqué (`src/droitExport.css`).
 - Pas de contrôle serveur possible ni nécessaire : le PDF est fabriqué dans le navigateur à partir de ce qui est déjà affiché. Les exports d'images (PNG de la carte et des frises) ne sont pas concernés.
