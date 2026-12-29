@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation" | "merveille" | "ressource";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation" | "merveille" | "ressource" | "lancement";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -210,6 +210,18 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Présentation", ["presentation", "Présentation générale"], ["histoire", "Histoire"], ["caracteristiques", "Caractéristiques"]),
       s("Patrimoine", ["importance", "Importance culturelle et patrimoniale"], ["conservation", "État de conservation"], ["unesco", "Classement UNESCO"]),
       s("Ce qui reste discuté", ["incertitudes", "Incertitudes historiques et scientifiques"]),
+    ],
+  },
+  lancement: {
+    singulier: "Base de lancement spatial",
+    pluriel: "Bases de lancement spatial",
+    calque: "toggle-lancement",
+    couleur: "#4b57c8",
+    contenu: true,
+    sections: [
+      s("Identité", ["nom", "Nom officiel"], ["pays", "Pays"], ["localisation", "Localisation"], ["date", "Création ou mise en service"], ["organismes", "Organismes responsables"]),
+      s("Présentation", ["presentation", "Présentation générale"], ["histoire", "Histoire"], ["role", "Fonction et rôle"], ["lanceurs", "Principaux lanceurs et programmes"]),
+      s("Importance", ["importance_sci", "Scientifique"], ["importance_eco", "Économique"], ["importance_geo", "Géopolitique"]),
     ],
   },
   poi: {

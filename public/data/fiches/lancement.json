@@ -1,0 +1,1447 @@
+{
+ "kennedy": {
+  "sources": [
+   {
+    "titre": "NASA : Kennedy Space Center History",
+    "url": "https://www.nasa.gov/kennedy/kennedy-space-center-history/",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "NASA : histoire du Launch Operations Center",
+    "url": "https://www.nasa.gov/?p=86840",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "John F. Kennedy Space Center (NASA)",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "États-Unis",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Île Merritt, Floride",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Créé en 1962 (Launch Operations Center), renommé Kennedy Space Center fin 1963.",
+    "s": [
+     1
+    ]
+   },
+   "organismes": {
+    "texte": "NASA.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Principal port spatial de la NASA, à côté de la base de Cap Canaveral.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Il accompagne les grands programmes habités de la NASA, depuis Mercury jusqu'à Artemis.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Préparation et lancement des missions de la NASA, notamment depuis le complexe de lancement 39.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "lanceurs": {
+    "texte": "Programmes Mercury à Artemis.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "cap-canaveral": {
+  "sources": [
+   {
+    "titre": "US Space Force, base Patrick : histoire",
+    "url": "https://www.patrick.spaceforce.mil/history/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Cape Canaveral Space Force Station",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "États-Unis",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Cap Canaveral, Floride",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier lancement : la fusée Bumper 8, le 24 juillet 1950.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "United States Space Force (Space Launch Delta 45).",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Base de lancement militaire et civile de la côte est des États-Unis (« Eastern Range »).",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements spatiaux depuis la façade atlantique, sous la responsabilité de la Space Launch Delta 45.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Installation militaire : un des deux grands pôles de lancement des forces spatiales américaines.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "vandenberg": {
+  "sources": [
+   {
+    "titre": "US Space Force : fiche de la base de Vandenberg",
+    "url": "https://www.vandenberg.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/736798/vandenberg-space-force-base/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Vandenberg Space Force Base",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "États-Unis",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Côte de Californie",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier satellite placé en orbite polaire depuis la base : Discoverer 1, en 1959. Nom actuel depuis le 14 mai 2021.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "United States Space Force (Space Launch Delta 30).",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Base de lancement de la côte ouest des États-Unis.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements vers les orbites polaires.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "51 lancements en 2024.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Base militaire : accès des États-Unis aux orbites polaires, celles qui survolent toute la Terre.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "wallops": {
+  "sources": [
+   {
+    "titre": "NASA : About Wallops",
+    "url": "https://www.nasa.gov/wallops/about/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Wallops Flight Facility (NASA)",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "États-Unis",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Île Wallops, Virginie, côte atlantique",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier lancement le 27 juin 1945 (missile Tiamat).",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "NASA ; géré par le Kennedy Space Center depuis 2026.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Seul champ de tir et aéroport de recherche détenu et exploité par la NASA.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Fusées Scout (satellite Explorer 9) et Little Joe (vols d'essai du programme Mercury).",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Destination de lancement pour les lanceurs petits, moyens et intermédiaires.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Antares, entre autres.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "starbase": {
+  "sources": [
+   {
+    "titre": "FAA : projet SpaceX Starship Super Heavy à Boca Chica",
+    "url": "https://www.faa.gov/space/stakeholder_engagement/spacex_starship",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "SpaceX Starbase — site de Boca Chica",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "États-Unis",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Boca Chica, comté de Cameron, Texas",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "Exploitant privé : SpaceX. La FAA (aviation civile américaine) délivre les autorisations.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Site privé de lancement de la fusée Starship Super Heavy.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements et atterrissages de Starship ; SpaceX a demandé à en augmenter le nombre.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Starship et son premier étage Super Heavy.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "baikonour": {
+  "sources": [
+   {
+    "titre": "ESA : Baikonur Cosmodrome",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "Bibliothèque présidentielle de Russie : Baïkonour",
+    "url": "https://www.prlib.ru/en/node/619281",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "NTI : Baikonur Cosmodrome",
+    "url": "https://nti.org/?p=31776",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "RussianSpaceWeb : Baikonur",
+    "url": "https://www.russianspaceweb.com/baikonur.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Cosmodrome de Baïkonour",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Kazakhstan (loué par la Russie)",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Steppe du Kazakhstan, près de Tiouratam",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Construction lancée en 1955.",
+    "s": [
+     0,
+     3
+    ]
+   },
+   "organismes": {
+    "texte": "Territoire kazakh, loué par la Russie jusqu'en 2050.",
+    "s": [
+     1,
+     2
+    ]
+   },
+   "presentation": {
+    "texte": "Le cosmodrome historique de l'URSS puis de la Russie.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "C'est de là que sont partis Spoutnik 1, premier satellite artificiel, et Youri Gagarine, premier humain dans l'espace.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Vols habités russes et missions vers l'orbite géostationnaire, la Lune et les planètes.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Soyouz et Proton (Baïkonour est le seul site d'où Proton peut partir).",
+    "s": [
+     0,
+     3
+    ]
+   },
+   "importance_geo": {
+    "texte": "La Russie dépend d'un site situé hors de son territoire, d'où le bail avec le Kazakhstan.",
+    "s": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ "plessetsk": {
+  "sources": [
+   {
+    "titre": "RussianSpaceWeb : Plesetsk",
+    "url": "https://www.russianspaceweb.com/plesetsk.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Cosmodrome de Plessetsk",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Russie",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Région d'Arkhangelsk, à environ 800 km au nord de Moscou",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Base de missiles construite à partir de 1957 ; premier satellite lancé le 17 mars 1966 (Kosmos 112).",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Ancienne base de missiles devenue cosmodrome, dans le grand nord russe.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Choisie en 1957 pour les premiers missiles intercontinentaux R-7, qui visaient les États-Unis par l'Arctique ; son existence spatiale est restée longtemps secrète.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Vostok, Kosmos-3M, Tsiklon-3, Rockot.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Site d'origine militaire, sur le territoire russe.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "vostotchny": {
+  "sources": [
+   {
+    "titre": "RussianSpaceWeb : Vostochny",
+    "url": "https://www.russianspaceweb.com/vostochny.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Cosmodrome Vostotchny",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Russie",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Extrême-Orient russe (région de l'Amour)",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Décision en 2007 ; premier lancement orbital le 28 avril 2016.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "Roscosmos, agence spatiale russe.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Cosmodrome récent, d'environ 700 km², avec deux pas de tir.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Soyouz et Angara.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Construit pour remplacer Baïkonour, situé au Kazakhstan depuis la fin de l'URSS.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "jiuquan": {
+  "sources": [
+   {
+    "titre": "Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024",
+    "url": "https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "China Great Wall Industry Corporation : sites de lancement",
+    "url": "https://cgwic.com/Launchservice/LaunchSite.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Centre de lancement de satellites de Jiuquan",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Chine",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Nord-ouest de la Chine, désert de Gobi",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Fondé en 1958 ; premier satellite chinois lancé en 1970.",
+    "s": [
+     1
+    ]
+   },
+   "presentation": {
+    "texte": "Le plus ancien centre de lancement chinois, situé à l'intérieur des terres.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "lanceurs": {
+    "texte": "Fusées Longue Marche.",
+    "s": [
+     1
+    ]
+   }
+  }
+ },
+ "taiyuan": {
+  "sources": [
+   {
+    "titre": "Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024",
+    "url": "https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "China Great Wall Industry Corporation : sites de lancement",
+    "url": "https://cgwic.com/Launchservice/LaunchSite.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Centre de lancement de satellites de Taiyuan",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Chine",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Nord de la Chine, province du Shanxi",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Fondé en 1966, pleinement opérationnel en 1968.",
+    "s": [
+     1
+    ]
+   },
+   "presentation": {
+    "texte": "Un des trois sites de lancement chinois de l'intérieur.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Fusées Longue Marche.",
+    "s": [
+     1
+    ]
+   }
+  }
+ },
+ "xichang": {
+  "sources": [
+   {
+    "titre": "Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024",
+    "url": "https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "China Great Wall Industry Corporation : sites de lancement",
+    "url": "https://cgwic.com/Launchservice/LaunchSite.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Centre de lancement de satellites de Xichang",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Chine",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Sud-ouest de la Chine, province du Sichuan",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Établi en 1970 ; premier lancement le 8 avril 1984.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Site de l'intérieur, surtout chargé des satellites géostationnaires ; il gère aussi le site côtier de Wenchang.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "200e lancement en février 2024 ; sonde lunaire Chang'e 1 et premier satellite BeiDou.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Longue Marche 2C et 3B, entre autres.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Il a lancé des satellites BeiDou, le système chinois de navigation par satellite.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "wenchang": {
+  "sources": [
+   {
+    "titre": "Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024",
+    "url": "https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "China Great Wall Industry Corporation : sites de lancement",
+    "url": "https://cgwic.com/Launchservice/LaunchSite.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Site de lancement spatial de Wenchang",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Chine",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Côte de l'île de Hainan",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Approuvé en 2007 ; premier lancement de Longue Marche 7 le 25 juin 2016.",
+    "s": [
+     1
+    ]
+   },
+   "presentation": {
+    "texte": "Seul site côtier parmi les sites gouvernementaux chinois.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Premier vol de la nouvelle fusée lourde, première mission planétaire chinoise et construction de la station spatiale.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Lanceur lourd de nouvelle génération et Longue Marche 7.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "importance_sci": {
+    "texte": "Point de départ de l'exploration planétaire et de la station spatiale chinoises.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "kourou": {
+  "sources": [
+   {
+    "titre": "ESA : Europe's Spaceport in French Guiana",
+    "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Centre spatial guyanais — port spatial de l'Europe",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "France (Guyane)",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Kourou, Guyane, à environ 500 km au nord de l'équateur",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Kourou choisi en 1964 ; premier lancement (fusée Véronique) en 1968.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "Financé et exploité par l'ESA et le CNES ; l'ESA assure les deux tiers du budget annuel.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Base de lancement de 690 km² sur la façade atlantique, en Amérique du Sud.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Diamant en 1970, Ariane en 1979, Soyouz en 2011, Vega en 2012, Ariane 6 en 2024.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements vers le nord et vers l'est, dont l'orbite de transfert géostationnaire, sans survoler de zones habitées.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Ariane 6 et Vega-C.",
+    "s": [
+     0
+    ]
+   },
+   "importance_eco": {
+    "texte": "Plus de 40 entreprises européennes sur place ; clients du monde entier.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Garantit à l'Europe un accès autonome à l'espace.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "tanegashima": {
+  "sources": [
+   {
+    "titre": "JAXA : Tanegashima Space Center",
+    "url": "https://global.jaxa.jp/about/centers/tnsc/index.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Tanegashima Space Center (JAXA)",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Japon",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Sud de la préfecture de Kagoshima, île de Tanegashima",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "JAXA, agence spatiale japonaise.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Le plus grand site de lancement du Japon, d'environ 9,7 millions de m².",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancement des grands lanceurs japonais depuis le complexe de Yoshinobu.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "uchinoura": {
+  "sources": [
+   {
+    "titre": "JAXA : Uchinoura Space Center",
+    "url": "https://global.jaxa.jp/about/centers/usc/index.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Uchinoura Space Center (JAXA)",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Japon",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Préfecture de Kagoshima, sur une hauteur face au Pacifique",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Établi en 1962 (université de Tokyo).",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "JAXA.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Complexe de lancement d'environ 700 000 m².",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Premier satellite japonais, Ohsumi, en 1970 ; sonde Hayabusa en 2003.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Epsilon et fusées-sondes.",
+    "s": [
+     0
+    ]
+   },
+   "importance_sci": {
+    "texte": "Départ de missions scientifiques, dont Hayabusa vers un astéroïde.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "sriharikota": {
+  "sources": [
+   {
+    "titre": "ISRO : Launch Services",
+    "url": "https://www.isro.gov.in/launchservices.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "ISRO : Satish Dhawan Space Centre SHAR",
+    "url": "https://www.isro.gov.in/SDSC.html",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Satish Dhawan Space Centre SHAR",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Inde",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Île de Sriharikota, à 80 km de Chennai",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier lancement en 1971 (fusée-sonde RH-125) ; premier tir du premier pas de tir orbital en 1993.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "ISRO, agence spatiale indienne.",
+    "s": [
+     1
+    ]
+   },
+   "presentation": {
+    "texte": "Le port spatial de l'Inde, sur la côte est.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "role": {
+    "texte": "Fournit toute l'infrastructure de lancement du programme spatial indien ; deux pas de tir.",
+    "s": [
+     1
+    ]
+   },
+   "lanceurs": {
+    "texte": "PSLV, GSLV, LVM3 et SSLV.",
+    "s": [
+     0
+    ]
+   },
+   "importance_eco": {
+    "texte": "Lancements commerciaux : 319 satellites étrangers de 33 pays lancés par PSLV jusqu'en juin 2019.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "mahia": {
+  "sources": [
+   {
+    "titre": "Rocket Lab : Launch Complex 1 Complete",
+    "url": "https://rocketlabusa.com/rocket-lab-launch-complex-1-ready-for-launches",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Rocket Lab Launch Complex 1",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Nouvelle-Zélande",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Péninsule de Māhia",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Achevé en septembre 2016.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "Rocket Lab, entreprise privée.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Présenté par Rocket Lab comme le premier complexe de lancement orbital privé au monde.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements fréquents de petits satellites, avec un large choix d'orbites (de 39° à héliosynchrone).",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Electron.",
+    "s": [
+     0
+    ]
+   },
+   "importance_eco": {
+    "texte": "Site privé conçu pour des tirs très fréquents, avec peu de trafic aérien et maritime autour.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "naro": {
+  "sources": [
+   {
+    "titre": "Korea Times : chronologie jusqu'au 5e lancement de Nuri",
+    "url": "https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Naro Space Center",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Corée du Sud",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Comté de Goheung, côte sud",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Ouvert le 11 juin 2009 ; première mise en orbite réussie le 30 janvier 2013.",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "La fusée KSLV-1, développée avec la Russie, a connu deux échecs avant le succès de 2013.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "KSLV-1 (Naro) puis KSLV-2 (Nuri).",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "semnan": {
+  "sources": [
+   {
+    "titre": "INSS : An Iranian Satellite in Space (2009)",
+    "url": "https://www.inss.org.il/publication/an-iranian-satellite-in-space",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "NASASpaceflight : dix ans après le premier satellite iranien (2019)",
+    "url": "https://www.nasaspaceflight.com/2019/02/iran-advancing-rockets-ten-years-first-satellite-launch/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Centre spatial de Semnan — port spatial Imam Khomeini",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Iran",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Province de Semnan",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier satellite iranien, Omid, lancé le 2 février 2009.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "presentation": {
+    "texte": "Principal site des lancements spatiaux iraniens connus.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "lanceurs": {
+    "texte": "Safir et Simorgh.",
+    "s": [
+     1
+    ]
+   },
+   "importance_geo": {
+    "texte": "Avec Omid, l'Iran a montré qu'il pouvait mettre un satellite en orbite par ses propres moyens.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "sohae": {
+  "sources": [
+   {
+    "titre": "CSIS Beyond Parallel : travaux à Sohae",
+    "url": "https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Station de lancement de satellites de Sohae",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Corée du Nord",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Comté de Cholsan, province du Pyongan du Nord, côte ouest",
+    "s": [
+     0
+    ]
+   },
+   "histoire": {
+    "texte": "Le 21 novembre 2023, une fusée Chollima-1 y a placé en orbite le satellite de reconnaissance militaire Malligyong-1.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Lancements spatiaux et essais de moteurs ; des travaux d'extension ont été observés par satellite.",
+    "s": [
+     0
+    ]
+   },
+   "lanceurs": {
+    "texte": "Chollima-1.",
+    "s": [
+     0
+    ]
+   },
+   "importance_geo": {
+    "texte": "Les lancements spatiaux y utilisent des technologies proches de celles des missiles balistiques.",
+    "s": [
+     0
+    ]
+   }
+  }
+ },
+ "palmachim": {
+  "sources": [
+   {
+    "titre": "Times of Israel : images du premier lancement (1988)",
+    "url": "https://www.timesofisrael.com/30-years-later-israel-declassifies-footage-of-its-first-satellite-launch/",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "NASASpaceflight : lancement d'Ofek 13 (2023)",
+    "url": "https://www.nasaspaceflight.com/2023/03/ofek-13/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Base aérienne de Palmachim",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Israël",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Côte méditerranéenne, au sud de Tel-Aviv",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier satellite israélien, Ofek 1, lancé le 19 septembre 1988.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "histoire": {
+    "texte": "Avec ce lancement, Israël est devenu le huitième pays à mettre un satellite en orbite avec sa propre fusée.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "role": {
+    "texte": "Lancements vers l'ouest, au-dessus de la Méditerranée (orbite rétrograde).",
+    "s": [
+     1
+    ]
+   },
+   "lanceurs": {
+    "texte": "Shavit.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "importance_geo": {
+    "texte": "Sert aux satellites militaires de reconnaissance Ofek.",
+    "s": [
+     1
+    ]
+   }
+  }
+ },
+ "andoya": {
+  "sources": [
+   {
+    "titre": "Andøya Space : premier vol d'essai depuis Andøya Spaceport",
+    "url": "https://andoyaspace.no/news-articles/first-test-flight-from-andoya-spaceport-conducted/",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "ESA : Spectrum takes flight (2025)",
+    "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_takes_flight_and_clears_the_launch_pad",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "Andøya Space : présentation",
+    "url": "https://andoyaspace.no/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Andøya Spaceport",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Norvège",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Île d'Andøya, nord de la Norvège",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "Premier vol d'essai d'une fusée orbitale le 30 mars 2025.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "organismes": {
+    "texte": "Andøya Space.",
+    "s": [
+     0,
+     2
+    ]
+   },
+   "presentation": {
+    "texte": "Port spatial récent au nord de la Norvège, à côté d'un champ de tir actif depuis plus de 60 ans.",
+    "s": [
+     2
+    ]
+   },
+   "histoire": {
+    "texte": "La fusée allemande Spectrum (Isar Aerospace) a volé environ 30 secondes avant d'être interrompue et de tomber en mer.",
+    "s": [
+     0,
+     1
+    ]
+   },
+   "role": {
+    "texte": "Lancements vers les orbites polaires et héliosynchrones ; essais et recherche.",
+    "s": [
+     2
+    ]
+   },
+   "lanceurs": {
+    "texte": "Spectrum (Isar Aerospace).",
+    "s": [
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "esrange": {
+  "sources": [
+   {
+    "titre": "SSC : Esrange Space Center",
+    "url": "https://sscspace.com/esrange/",
+    "consulte": "2026-12-29"
+   }
+  ],
+  "champs": {
+   "nom": {
+    "texte": "Esrange Space Center",
+    "s": [
+     0
+    ]
+   },
+   "pays": {
+    "texte": "Suède",
+    "s": [
+     0
+    ]
+   },
+   "localisation": {
+    "texte": "Nord de la Suède, au-delà du cercle polaire",
+    "s": [
+     0
+    ]
+   },
+   "date": {
+    "texte": "En service depuis 1966 ; installation pour satellites inaugurée en 2023.",
+    "s": [
+     0
+    ]
+   },
+   "organismes": {
+    "texte": "Détenu et exploité par SSC Space.",
+    "s": [
+     0
+    ]
+   },
+   "presentation": {
+    "texte": "Centre spatial polyvalent : fusées-sondes, ballons, essais de moteurs et station au sol.",
+    "s": [
+     0
+    ]
+   },
+   "role": {
+    "texte": "Recherche en microgravité et sur l'atmosphère ; l'une des plus grandes stations civiles de réception de satellites.",
+    "s": [
+     0
+    ]
+   },
+   "importance_sci": {
+    "texte": "Utilisé depuis 60 ans par la communauté scientifique internationale.",
+    "s": [
+     0
+    ]
+   }
+  }
+ }
+}

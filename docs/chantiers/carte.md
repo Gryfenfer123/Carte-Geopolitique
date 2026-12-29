@@ -56,3 +56,6 @@
   Rempli à ce jour : 6 détroits et canaux (source EIA). Tout le reste est à documenter. Les « Repères de la carte » viennent des données déjà affichées et ne sont pas revérifiés.
   Limites connues : certains fleuves restent en plusieurs fiches (Firat / Al Furat / Euphrates, Rhine / Rhein…) ; les noms de fleuves ne sont pas traduits.
   Vérifié : `check:repo`, `build`, navigateur d'essai (détroit, fleuve, lac, port, base ; bouton Retour ; largeur téléphone). Non vérifié : site en ligne, fonds de carte réels, fiche d'un point d'intérêt (aucun dans l'essai).
+- 2026-12-29 — **Bases de lancement spatial** (demande de Martin). Case « Bases de lancement spatial » dans la légende ; 23 sites (21 centres orbitaux, 2 autres : Andøya, Esrange), fusée pleine ou évidée ; photo et nom au survol, aperçu au clic, fiche (même écran que les ports). Modules `src/lancement{Carte,Model,Photo}.ts`, `lancement.css` ; données `scripts/lancement/generer.py`.
+  Vérifié : `check:repo`, `build`, navigateur d'essai (23 points, survol, aperçu, fiche). Non vérifié : vraies photos et crédits (Wikimedia refusait les demandes depuis l'environnement de travail, essai fait avec une image factice), téléphone, site en ligne.
+  Prochaine étape : contrôler les photos sur le site ; compléter les rubriques vides.

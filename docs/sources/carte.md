@@ -210,3 +210,40 @@ Fichier `public/data/raw/RESSOURCES.json`, construit par `scripts/ressources/gen
 
 Règles appliquées : un site est rattaché à un minerai seulement si l'USGS le nomme ; les 78 entrées « Multiple » (minerais non précisés) sont ignorées ; aucune coordonnée modifiée ; l'état d'exploitation n'est pas donné par la source, il est écrit « non précisé ». Noms de pays traduits en français d'après `FR_NAMES.json` (libellés de l'USGS absents : traduction littérale, « Tibet » affiché « Tibet (Chine) »).
 **Pas encore de source (aucun point affiché)** : charbon, gaz, pétrole (piste : Global Energy Monitor, CC BY 4.0, téléchargement par formulaire, à fournir par Martin), uranium, bauxite, cuivre, or, fer, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt.
+
+## Bases de lancement spatial (2026-12-29)
+
+Fiches et carte générées par `scripts/lancement/generer.py`. Chaque rubrique d'une fiche renvoie au numéro de sa source. Toutes consultées le 2026-12-29 (pages lues directement ou par extraits de recherche).
+
+| Site | Sources | Fiabilité |
+|---|---|---|
+| Centre spatial Kennedy | [NASA : Kennedy Space Center History](https://www.nasa.gov/kennedy/kennedy-space-center-history/) ; [NASA : histoire du Launch Operations Center](https://www.nasa.gov/?p=86840) | 2 sources ou plus |
+| Cap Canaveral | [US Space Force, base Patrick : histoire](https://www.patrick.spaceforce.mil/history/) | une seule source |
+| Vandenberg | [US Space Force : fiche de la base de Vandenberg](https://www.vandenberg.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/736798/vandenberg-space-force-base/) | une seule source |
+| Wallops | [NASA : About Wallops](https://www.nasa.gov/wallops/about/) | une seule source |
+| Starbase (SpaceX) | [FAA : projet SpaceX Starship Super Heavy à Boca Chica](https://www.faa.gov/space/stakeholder_engagement/spacex_starship) | une seule source |
+| Baïkonour | [ESA : Baikonur Cosmodrome](https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome) ; [Bibliothèque présidentielle de Russie : Baïkonour](https://www.prlib.ru/en/node/619281) ; [NTI : Baikonur Cosmodrome](https://nti.org/?p=31776) ; [RussianSpaceWeb : Baikonur](https://www.russianspaceweb.com/baikonur.html) | 2 sources ou plus |
+| Plessetsk | [RussianSpaceWeb : Plesetsk](https://www.russianspaceweb.com/plesetsk.html) | une seule source |
+| Vostotchny | [RussianSpaceWeb : Vostochny](https://www.russianspaceweb.com/vostochny.html) | une seule source |
+| Jiuquan | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
+| Taiyuan | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
+| Xichang | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
+| Wenchang | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
+| Centre spatial guyanais (Kourou) | [ESA : Europe's Spaceport in French Guiana](https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport) | une seule source |
+| Tanegashima | [JAXA : Tanegashima Space Center](https://global.jaxa.jp/about/centers/tnsc/index.html) | une seule source |
+| Uchinoura | [JAXA : Uchinoura Space Center](https://global.jaxa.jp/about/centers/usc/index.html) | une seule source |
+| Satish Dhawan (Sriharikota) | [ISRO : Launch Services](https://www.isro.gov.in/launchservices.html) ; [ISRO : Satish Dhawan Space Centre SHAR](https://www.isro.gov.in/SDSC.html) | 2 sources ou plus |
+| Māhia (Rocket Lab) | [Rocket Lab : Launch Complex 1 Complete](https://rocketlabusa.com/rocket-lab-launch-complex-1-ready-for-launches) | une seule source |
+| Naro | [Korea Times : chronologie jusqu'au 5e lancement de Nuri](https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch) | une seule source |
+| Semnan (Imam Khomeini) | [INSS : An Iranian Satellite in Space (2009)](https://www.inss.org.il/publication/an-iranian-satellite-in-space) ; [NASASpaceflight : dix ans après le premier satellite iranien (2019)](https://www.nasaspaceflight.com/2019/02/iran-advancing-rockets-ten-years-first-satellite-launch/) | 2 sources ou plus |
+| Sohae | [CSIS Beyond Parallel : travaux à Sohae](https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/) | une seule source |
+| Palmachim | [Times of Israel : images du premier lancement (1988)](https://www.timesofisrael.com/30-years-later-israel-declassifies-footage-of-its-first-satellite-launch/) ; [NASASpaceflight : lancement d'Ofek 13 (2023)](https://www.nasaspaceflight.com/2023/03/ofek-13/) | 2 sources ou plus |
+| Andøya | [Andøya Space : premier vol d'essai depuis Andøya Spaceport](https://andoyaspace.no/news-articles/first-test-flight-from-andoya-spaceport-conducted/) ; [ESA : Spectrum takes flight (2025)](https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_takes_flight_and_clears_the_launch_pad) ; [Andøya Space : présentation](https://andoyaspace.no/) | 2 sources ou plus |
+| Esrange | [SSC : Esrange Space Center](https://sscspace.com/esrange/) | une seule source |
+
+| Donnée | Source | Lien | Licence |
+|---|---|---|---|
+| Position des points (indicative, un point par site) | Wikidata (P625), recoupé avec Launch Library 2 (pas de tir) ; Kennedy : Launch Library 2 ; Andøya : Launch Library 2 | https://www.wikidata.org/ · https://ll.thespacedevs.com/2.2.0/pad/ | CC0 ; API publique |
+| Photos (nom du fichier repris de Wikidata P18 ; auteur et licence lus sur Commons à l'affichage, sans quoi la photo n'apparaît pas) | Wikimedia Commons | https://commons.wikimedia.org/ | propre à chaque fichier |
+
+**Limites** : plusieurs sites ne reposent que sur une source ; Russie (Plessetsk, Vostotchny) et Iran s'appuient sur des sites spécialisés faute de page officielle accessible. Le contenu des photos n'a pas pu être contrôlé à l'œil (Wikimedia refusait les demandes depuis l'environnement de travail). Pas de photo : Kennedy, Taiyuan, Naro. Rubriques sans source laissées vides. Liste non exhaustive (ex. Alcântara, SaxaVord, Hokkaido, Kwajalein, Pacific Spaceport non inclus).
