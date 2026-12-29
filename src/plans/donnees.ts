@@ -83,6 +83,6 @@ export async function presenter(t: Tags): Promise<Presentation | null> {
   if (!a) return null;
   const r = await json(`https://${a.langue}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(a.titre.replace(/ /g, "_"))}`);
   if (!r.extract) return null;
-  const nom = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/.exec(r.originalimage?.source ?? "")?.[1];
+  const nom = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(r.originalimage?.source ?? "")?.[1];
   return { texte: r.extract, langue: a.langue, article: r.content_urls?.desktop?.page ?? "", photo: nom ? await photo(decodeURIComponent(nom)).catch(() => undefined) : undefined };
 }
