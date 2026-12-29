@@ -1479,8 +1479,7 @@ export function initFicheDossierSystem(deps: {
       });
       div.appendChild(srcWrap);
     }
-    const surLaCarte = boutonCarteConflit(entry.id);
-    if (surLaCarte) div.appendChild(surLaCarte);
+    // « Afficher sur la carte » d'une bataille : seulement dans la fiche complète (vue de lecture), plus sur l'encadré d'ouverture.
     habillerCarte(div, entry, sourcesCartes()); // refonte graphique des cartes (src/carteFiche.ts) : n'enlève aucun bouton
     return div;
   }
