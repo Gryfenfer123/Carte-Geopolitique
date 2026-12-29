@@ -305,3 +305,11 @@ Une ligne « Hymne national : titre dans la langue d'origine (traduction frança
 - Changements récents pris en compte : Nigeria (retour à « Nigeria, We Hail Thee », mai 2024), Niger (« L'Honneur de la Patrie », juin 2023). L'hymne de la Confédération des États du Sahel (« Sahel Benkan », 2025) est celui de l'AES, pas celui des trois pays.
 
 **À relire par Martin** (titre ou traduction moins certains, conforme au Factbook mais sans seconde source solide) : Émirats (« Ishy Bilady »), Arabie saoudite, Oman, Yémen, Maroc, Palestine (« Fidāʾī », absente du Factbook), Taïwan (le titre officiel est celui de l'hymne du Kuomintang), Kosovo (« Europe », sans paroles), Bosnie-Herzégovine (sans paroles officielles), Israël (hymne de fait avant 2004), Corée du Sud (« Aegukga », statut de fait). Les traductions françaises sont les miennes (littérales) ; les titres de langue d'origine sont donnés en alphabet latin usuel.
+
+## Accessibilité (2026-12-29)
+
+- G. M. Machado, M. M. Oliveira, L. A. F. Fernandes, « A Physiologically-based Model for Simulation of Color Vision
+  Deficiency », IEEE TVCG 15(6), 2009 — matrices de sévérité 1 publiées par les auteurs :
+  https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html (source primaire ; valeurs numériques
+  citées). La redistribution des écarts vers les canaux perçus est un choix de réglage du site, pas une donnée de la source.
+- Polices Inter, Roboto, Open Sans, Lato, Source Sans 3 : paquets Fontsource, licence SIL OFL 1.1 (https://fontsource.org).

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { defineConfig, type Plugin } from "vite";
+import { echelleTexte } from "./scripts/postcss-echelle-texte.ts";
 
 // Deuxième barrière contre le code injecté (chantier securite). Ajoutée à la construction seulement :
 // seuls les fichiers du site, et les petits scripts écrits dans index.html (par leur empreinte), s'exécutent.
@@ -43,6 +44,7 @@ function politiqueSecurite(): Plugin {
 export default defineConfig({
   base: "/Carte-Geopolitique/",
   plugins: [politiqueSecurite()],
+  css: { postcss: { plugins: [echelleTexte] } }, // taille du texte réglable (Paramètres → Accessibilité)
   // Bibliothèques dans un fichier à part : après une mise à jour du site, le
   // navigateur ne retélécharge que le code de l'atlas, pas les bibliothèques.
   build: {

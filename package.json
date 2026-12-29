@@ -49,6 +49,11 @@
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^6.0.0",
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/open-sans": "^6.0.1",
+    "@fontsource-variable/roboto": "^6.0.1",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
+    "@fontsource/lato": "^6.0.1",
     "@supabase/supabase-js": "^2.117.2",
     "d3": "^7.9.0",
     "html-to-image": "^1.11.13",

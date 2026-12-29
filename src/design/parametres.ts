@@ -10,6 +10,7 @@ import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdm
 import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
 import { rubriqueLangue } from "../langues/reglage";
+import { rubriqueAccessibilite } from "../preferences/rubrique";
 import "./parametres.css";
 import { initFenetres } from "./fenetres";
 
@@ -35,6 +36,7 @@ const dateCourte = (iso: string | null) =>
 const RUBRIQUES: { id: string; titre: string; admin: boolean }[] = [
   { id: "apparence", titre: "Apparence de la carte", admin: false },
   { id: "langue", titre: "Langue", admin: false },
+  { id: "accessibilite", titre: "Accessibilité", admin: false },
   { id: "demandes", titre: "Demandes", admin: true },
   { id: "comptes", titre: "Comptes et droits", admin: true },
 ];
@@ -115,6 +117,7 @@ function creerPanneau(): HTMLElement {
 
 
   contenu.querySelector("#set-page-langue")!.appendChild(rubriqueLangue());
+  contenu.querySelector("#set-page-accessibilite")!.appendChild(rubriqueAccessibilite());
   const couleurs = document.getElementById("appearance-section"); // créée par src/indicators.ts, réutilisée telle quelle
   if (couleurs) {
     couleurs.hidden = false;

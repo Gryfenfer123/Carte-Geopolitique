@@ -1,0 +1,32 @@
+/* Effets des préférences d'affichage (attributs posés sur <html> par appliquer.ts). */
+#pref-filtres { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Daltonisme : correction des couleurs à l'écran, et contour des pastilles de légende pour les distinguer. */
+:root[data-daltonisme="protan"], :root[data-daltonisme="deutan"], :root[data-daltonisme="tritan"] { filter: url(#pref-daltonisme); }
+:root:is([data-daltonisme="protan"], [data-daltonisme="deutan"], [data-daltonisme="tritan"]) dialog { filter: url(#pref-daltonisme); }
+:root[data-daltonisme="general"], :root[data-daltonisme="general"] dialog { filter: saturate(1.35) contrast(1.1); }
+:root:not([data-daltonisme="aucun"]) :is([class*="swatch"], [class*="legend-dot"], [class*="pastille"]) { outline: 1px solid var(--d-ink); outline-offset: 1px; }
+
+/* Animations désactivées : transitions et apparitions instantanées (le remplissage du bouton de suppression reste). */
+:root[data-animations="non"] *, :root[data-animations="non"] *::before, :root[data-animations="non"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+
+/* Contraste renforcé. */
+:root[data-contraste="fort"] { --d-ink: #05081a; --d-ink-2: #141c3d; --d-paper: #ffffff; --d-paper-2: #f2f2f2; --d-line: rgba(5, 8, 26, 0.75); --d-line-2: rgba(5, 8, 26, 0.5); }
+:root[data-theme="nuit"][data-contraste="fort"] { --d-ink: #ffffff; --d-ink-2: #f0f4ff; --d-paper: #07142b; --d-paper-2: #030a18; --d-line: rgba(255, 255, 255, 0.8); --d-line-2: rgba(255, 255, 255, 0.55); }
+:root[data-contraste="fort"] :is(button, input, select, textarea):not(.leaflet-control-zoom button) { border-color: var(--d-ink); }
+:root[data-contraste="fort"] :is([aria-selected="true"], [aria-pressed="true"], .actif, .active) { outline: 2px solid var(--d-ink); outline-offset: -2px; }
+:root[data-contraste="fort"] :focus-visible { outline: 3px solid #b35900 !important; outline-offset: 2px; }
+:root[data-theme="nuit"][data-contraste="fort"] :focus-visible { outline-color: #ffd34d !important; }
+:root[data-contraste="fort"] .leaflet-overlay-pane path.leaflet-interactive { stroke-opacity: 1; }
+
+/* Navigation au clavier : repère toujours visible. */
+:root[data-clavier="oui"] :focus-visible { outline: 3px solid #e0a100 !important; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.55) !important; }
+
+/* Rubrique « Accessibilité » des Paramètres. */
+.pref-champ { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.pref-champ select { max-width: 320px; padding: 8px; font: inherit; }
+.pref-ligne { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.pref-ligne input { width: 20px; height: 20px; }

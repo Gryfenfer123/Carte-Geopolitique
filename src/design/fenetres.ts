@@ -31,7 +31,7 @@ export function initFenetres(parametres: HTMLElement): void {
   voile.addEventListener("click", fermer);
   document.addEventListener("keydown", (e) => {
     // Un texte légal ou une confirmation ouverts par-dessus gardent la main.
-    const devant = document.querySelector(".lg-fond") || document.getElementById("custom-dialog-overlay")?.offsetParent;
+    const devant = document.querySelector(".lg-fond, dialog[open]") || document.getElementById("custom-dialog-overlay")?.offsetParent;
     if (e.key === "Escape" && !devant) fermer();
   }, true); // avant que le texte légal ne se ferme : sinon Échap fermerait les deux
 }

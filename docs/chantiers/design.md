@@ -108,3 +108,12 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
   inchangés. Non branché (affichage seulement) : calques, comparaison, encarts de l'éditeur de plan.
   Vérifié : `check:repo`, `build`, test navigateur (clic, relâchement, sortie, clavier, doigt, Échap) et suppression d'un thème
   avec base simulée. Non vérifié : chaque bouton un par un sur le site en ligne.
+- 2026-12-29 : **Paramètres → Accessibilité** (demande de Martin) : daltonisme (3 profils + général), taille du texte,
+  police (7), animations, contraste renforcé, navigation au clavier, réinitialisation. Module `src/preferences/` ;
+  enregistré dans les métadonnées du compte (sans compte : navigateur). Taille du texte : `scripts/postcss-echelle-texte.ts`
+  multiplie les tailles en px à la construction. 5 paquets de polices ajoutés (choix demandé), chargés seulement s'ils sont
+  choisis. Limites : pas de motifs ajoutés sur les aplats de carte ; les tracés de pays ne sont pas dans l'ordre Tab
+  (passer par la recherche) ; déplacements à la souris du tableau et de l'éditeur de plan non doublés au clavier partout ;
+  textes de la rubrique non traduits dans les autres langues.
+  Vérifié : `check:repo`, `build`, navigateur d'essai ordinateur et téléphone (visiteur) : réglages appliqués et conservés
+  après rechargement. Non vérifié : enregistrement sur un vrai compte, chaque écran avec « Grande », Safari/Firefox.
