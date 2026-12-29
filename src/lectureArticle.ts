@@ -168,7 +168,6 @@ export function presenterArticle(infos: InfosArticle) {
     infos.dossier,
     infos.chemin.join(" › "),
     minutesLecture(corps.textContent || "") + " min de lecture",
-    infos.modifieeLe && infos.modifieeLe !== infos.creeeLe ? "Modifiée le " + infos.modifieeLe : "",
   ].filter(Boolean);
   for (const m of morceaux) {
     const s = document.createElement("span");

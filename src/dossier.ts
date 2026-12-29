@@ -20,6 +20,7 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
 import { presenterArticle, retirerArticle } from "./lectureArticle";
 import { boutonCarteConflit } from "./conflits";
@@ -298,10 +299,9 @@ function dossierEntryDate(ts: string | null | undefined): string {
     return "";
   }
 }
-/** Mention du bas d'une fiche ; vide (donc masquée) si la date est inconnue. */
-function dateDeCreation(ts: string | null | undefined): string {
-  const date = dossierEntryDate(ts);
-  return date ? "Fiche créée le " + date : "";
+/** Mention du bas d'une fiche : « Fiche créée le … · Modifiée le … » (la 2e partie seulement si la fiche a vraiment été modifiée) ; vide si la date de création est inconnue. */
+function dateDeCreation(entry: { created_at: string | null; updated_at?: string | null }): string {
+  return mentionDates(entry.created_at, entry.updated_at, dossierEntryDate);
 }
 // Teintes de la direction artistique (src/design/tokens.css, jetons --d-cat-N) : elles suivent le thème Jour/Nuit.
 // Aplat (deux fois la même teinte) : le relief vient du motif de .dsc-banner-pattern, pas d'un dégradé.
@@ -2164,7 +2164,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-inner").classList.remove("dossier-inner-wide", "dossier-inner-text-editing");
     $("dossier-entry-read-view").style.display = "block";
     $("dossier-read-title").textContent = entry.title || entryPlainText(entry as DossierEntryLike).slice(0, 60) || "Sans titre";
-    $("dossier-read-meta").textContent = dateDeCreation(entry.created_at);
+    $("dossier-read-meta").textContent = dateDeCreation(entry);
     renderGenealogyLinkBanner($("dossier-read-genealogy-link-banner"), entry.title || null);
     $("dossier-read-body").innerHTML = autoLinkEntryBody(sanitizeDossierHTML(entry.body || ""));
     // Nombre de mots / temps de lecture retirés du bas de la vue de lecture
@@ -2229,7 +2229,7 @@ export function initFicheDossierSystem(deps: {
     poserFavori($("dossier-favori"), null); // une seule étoile à l'écran : celle de la fiche lue
     poserFavori($("dossier-read-favori"), pageEntree(entry));
     $("dossier-read-title").textContent = h.title || entry.title || "Hémicycle";
-    $("dossier-read-meta").textContent = dateDeCreation(entry.created_at);
+    $("dossier-read-meta").textContent = dateDeCreation(entry);
     $("dossier-read-genealogy-link-banner").style.display = "none";
     $("dossier-read-frise").style.display = "none";
     $("dossier-read-place-frise").style.display = "none";
