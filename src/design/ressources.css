@@ -1,0 +1,35 @@
+/* Couche « Ressources naturelles » : encadré de choix à droite, pictogrammes et pastilles de regroupement. */
+.res-marque { background: none; border: 0; cursor: pointer; }
+.res-marque svg { display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.res-groupe { background: none; border: 0; cursor: pointer; }
+.res-groupe span {
+  display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid #fff; color: #fff; font: 700 12px/1 var(--font-ui); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.res-marque:focus-visible, .res-groupe:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; border-radius: 4px; }
+.res-panneau {
+  position: absolute; z-index: 900; right: 16px; bottom: 76px; width: 268px; max-height: calc(100% - 180px); overflow-y: auto; padding: 12px 14px; box-sizing: border-box;
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-1); font: 13px/1.4 var(--font-ui);
+}
+.res-panneau[hidden] { display: none; }
+.res-panneau h3 { margin: 0 0 8px; font: 700 15px/1.2 var(--font-display); }
+.res-panneau h4 { margin: 12px 0 4px; font: 700 11px/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--d-ink-2); }
+.res-panneau ul { list-style: none; margin: 0; padding: 0; }
+.res-panneau label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.res-ico { display: inline-flex; flex: none; }
+.res-nom { flex: 1; }
+.res-nb { font-size: 11.5px; color: var(--d-ink-2); }
+.res-actions { display: flex; gap: 6px; }
+.res-actions button {
+  flex: 1; cursor: pointer; padding: 6px 8px; font: 600 12.5px/1.2 var(--font-ui); color: var(--d-ink);
+  background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s);
+}
+.res-actions button:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+.res-note { margin: 10px 0 0; font-size: 11.5px; color: var(--d-ink-2); }
+@media (max-width: 700px) {
+  .res-panneau { left: 12px; right: 12px; width: auto; max-height: 42%; }
+  body:has(#infra-panel.open) .res-panneau { display: none; }
+}
+.onu-legende:not([hidden]) ~ .res-panneau { right: 324px; }
+/* Quand l'aperçu d'un site est ouvert (en haut à droite), l'encadré de choix se réduit pour ne pas le recouvrir. */
+body:has(#infra-panel.open) .res-panneau { max-height: max(150px, calc(100% - 600px)); }

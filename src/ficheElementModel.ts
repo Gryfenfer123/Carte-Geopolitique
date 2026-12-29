@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation" | "merveille";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation" | "merveille" | "ressource";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -186,6 +186,17 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Mandat et objectifs", ["mandat", "Mandat"], ["objectifs", "Objectifs"]),
       s("Contexte historique et politique", ["contexte", "Contexte"]),
       s("Principales étapes", ["etapes", "Évolution"]),
+    ],
+  },
+  ressource: {
+    singulier: "Gisement ou zone de ressource naturelle",
+    pluriel: "Gisements et zones de ressources naturelles",
+    calque: "toggle-ressources",
+    couleur: "#8e5bd0",
+    sections: [
+      s("Identité", ["nom", "Nom du gisement ou de la zone"], ["ressource", "Ressource(s) concernée(s)"], ["pays", "Pays"], ["region", "Région"], ["localisation", "Localisation géographique"], ["type", "Type de gisement"]),
+      s("Exploitation", ["etat", "État d'exploitation"], ["exploitants", "Principales entreprises exploitantes"], ["donnees", "Production ou réserves (année et source)"]),
+      s("Importance", ["importance", "Importance économique et stratégique"]),
     ],
   },
   merveille: {

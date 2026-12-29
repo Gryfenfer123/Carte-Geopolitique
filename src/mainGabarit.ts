@@ -30,6 +30,7 @@ export const GABARIT_APPLICATION = `
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-pipelines"><span class="line-swatch"></span>Pipelines</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-bases"><span class="dot" style="background:var(--base-marker);border-color:var(--base-ring);"></span>Bases militaires étrangères</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-natural"><span class="dot" style="background:var(--natural-marker);border-color:var(--natural-ring);"></span>Zones naturelles</label>
+        <label class="chip chip-toggle"><input type="checkbox" id="toggle-ressources"><span class="dot" style="background:#8e5bd0;border-color:#fff;"></span>Ressources naturelles</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-cables"><span class="line-swatch" style="border-top-color:var(--cable-line);"></span>Câbles sous-marins</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-rivers-lakes"><span class="line-swatch" style="border-top-color:var(--river-line);"></span>Fleuves &amp; lacs</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-oceans"><span class="line-swatch" style="border-top-color:#6aa6d8;border-top-style:dotted;"></span>Océans</label>

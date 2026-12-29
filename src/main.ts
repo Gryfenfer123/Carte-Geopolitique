@@ -9,6 +9,7 @@ import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherUnescoCarte } from "./unescoCarte";
 import { brancherOnuCarte } from "./onuCarte";
+import { brancherRessourcesCarte } from "./ressourcesCarte";
 import { brancherMerveilles } from "./merveillesCarte";
 import { brancherFichesUnesco } from "./unescoFiches";
 import { creerPointPays } from "./unescoPays";
@@ -1702,6 +1703,7 @@ brancherFichesUnesco({
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
 brancherLegendeUnesco();
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
+brancherRessourcesCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
 brancherSubdivisions(map, { survol: showEntityTip, finSurvol: hideEntityTip, occupe: () => poiSystem.isPlacementActive() });
 brancherMerveilles(map, {
   volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),

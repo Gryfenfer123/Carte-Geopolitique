@@ -197,3 +197,16 @@ Les noms français et les types de statut (`noms.mjs`) sont les dénominations u
 
 Le classement de chaque limite (traité, justice, médiane, contestée…) est celui de Marine Regions, repris tel quel.
 **Non fait** : récit de chaque litige (nature, état actuel) au-delà des États concernés et des textes cités ; mer territoriale, plateau continental et haute mer non dessinés ; pas de fiche complète par zone.
+
+
+## Ressources naturelles (2026-12-29)
+
+Fichier `public/data/raw/RESSOURCES.json`, construit par `scripts/ressources/generer.py` (449 sites : cobalt 200, graphite 110, lithium 102, manganèse 37).
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Nom, coordonnées approximatives, pays, type de gisement | USGS, « Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals » (Labay et al., 2017), lu sur la copie ArcGIS du NETL | https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals (doi 10.5066/F7GH9GQR) | domaine public | service géologique national, référence faisant autorité (1 source suffit) ; état 2017 |
+| Contexte de la base | USGS, Professional Paper 1802 (Schulz et al., 2017) | https://doi.org/10.3133/pp1802 | domaine public | référence |
+
+Règles appliquées : un site est rattaché à un minerai seulement si l'USGS le nomme ; les 78 entrées « Multiple » (minerais non précisés) sont ignorées ; aucune coordonnée modifiée ; l'état d'exploitation n'est pas donné par la source, il est écrit « non précisé ». Noms de pays traduits en français d'après `FR_NAMES.json` (libellés de l'USGS absents : traduction littérale, « Tibet » affiché « Tibet (Chine) »).
+**Pas encore de source (aucun point affiché)** : charbon, gaz, pétrole (piste : Global Energy Monitor, CC BY 4.0, téléchargement par formulaire, à fournir par Martin), uranium, bauxite, cuivre, or, fer, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt.
