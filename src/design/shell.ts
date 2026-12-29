@@ -85,7 +85,7 @@ export function initShell(): void {
 
   // --- haut gauche : marque + recherche --------------------------------------------------------
   const haut = el("div", { id: "shell-top-left" });
-  const marque = el("div", { id: "shell-brand" }, `${MARQUE}<span class="brand-name">${NOM_SITE}</span><span class="brand-tag">Aperçu</span>`);
+  const marque = el("div", { id: "shell-brand" }, `${MARQUE}<span class="brand-name">${NOM_SITE}</span>`);
   haut.appendChild(marque);
   const recherche = document.getElementById("search");
   if (recherche) haut.appendChild(recherche);

@@ -17,20 +17,16 @@ header.app-header,
 /* ---------- Bandeaux flottants du haut ---------- */
 #shell-top-left {
   position: absolute; left: 16px; top: 16px; z-index: 24;
-  display: flex; align-items: flex-start; gap: 12px;
+  display: flex; align-items: center; gap: 12px;
 }
 #shell-brand {
-  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 9px;
+  display: flex; align-items: center; gap: 13px; height: 52px; padding: 0 22px 0 11px;
   background: var(--d-paper); border-radius: 3px;
   box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim);
   white-space: nowrap;
 }
-#shell-brand .brand-stamp { flex: none; filter: drop-shadow(1px 1.5px 1px rgba(var(--d-sh), 0.3)); }
-#shell-brand .brand-name { font: 700 19px/1 var(--font-display); color: var(--d-ink); letter-spacing: 0.005em; }
-#shell-brand .brand-tag {
-  font: 600 10.5px/1 var(--font-ui); color: var(--d-on-sel); background: var(--d-sel);
-  border-radius: var(--d-r-pill); padding: 3px 8px;
-}
+#shell-brand .brand-stamp { flex: none; width: 36px; height: 41px; filter: drop-shadow(1px 1.5px 1px rgba(var(--d-sh), 0.3)); }
+#shell-brand .brand-name { font: 700 26px/1 var(--font-display); color: var(--d-ink); letter-spacing: 0.005em; }
 
 #search {
   position: relative; left: auto; top: auto; width: 250px; height: 40px;
@@ -60,7 +56,7 @@ header.app-header,
 #search-results .search-sub { font: 500 11.5px var(--font-ui); color: var(--d-ink-2); margin-top: 2px; }
 
 #shell-top-right {
-  position: absolute; right: 16px; top: 16px; z-index: 24;
+  position: absolute; right: 16px; top: 22px; z-index: 24; /* centré sur l'encadré du titre */
   display: flex; align-items: center; gap: 10px;
 }
 #readonly-toggle-btn, #auth-trigger {
@@ -83,9 +79,9 @@ header.app-header,
 
 /* ---------- Menu de gauche ---------- */
 #rail {
-  position: absolute; left: 16px; top: 68px; z-index: 23; width: 92px;
+  position: absolute; left: 16px; top: 80px; z-index: 23; width: 92px;
   /* s'arrête au-dessus des boutons de zoom (bas gauche, ~114 px + marge) : plus de chevauchement */
-  max-height: calc(100% - 68px - 190px); overflow-y: auto; overflow-x: hidden;
+  max-height: calc(100% - 80px - 190px); overflow-y: auto; overflow-x: hidden;
   padding: 6px; display: flex; flex-direction: column; gap: 4px;
   background: var(--d-paper); border-radius: var(--d-r-m);
   box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim);
@@ -173,14 +169,20 @@ header.app-header,
 .auth-panel { top: 68px; right: 16px; }
 
 /* Petits écrans : le menu se range en haut, sous les bandeaux, et les panneaux prennent la largeur */
+@media (max-width: 1000px) {
+  #shell-brand { gap: 10px; padding-right: 16px; }
+  #shell-brand .brand-stamp { width: 32px; height: 37px; }
+  #shell-brand .brand-name { font-size: 21px; }
+}
 @media (max-width: 820px) {
-  #shell-brand .brand-tag { display: none; }
   #search { width: 190px; }
   #readonly-toggle-btn { padding: 0 12px; font-size: 12.5px; }
 }
 @media (max-width: 640px) {
   #shell-brand .brand-name { display: none; }
-  #shell-brand { padding: 0 9px; }
+  #shell-brand { height: 44px; padding: 0 8px; }
+  #shell-brand .brand-stamp { width: 30px; height: 34px; }
+  #shell-top-right { top: 18px; }
   #shell-top-left { gap: 8px; }
   #search { width: calc(100vw - 252px); min-width: 108px; }
   #search-input { padding-left: 36px; }
