@@ -132,7 +132,8 @@ export class PdfVectoriel {
     return lignes;
   }
 
-  texte(s: string, x: number, y: number, taille: number, teinte: string, gras: 0 | 1 = 0) {
+  /** `halo` : liseré de cette couleur autour des lettres (noms posés sur une carte). */
+  texte(s: string, x: number, y: number, taille: number, teinte: string, gras: 0 | 1 = 0, halo?: string) {
     let hex = "";
     for (const c of s) {
       const car = c === "\u202f" || c === "\u00a0" ? " " : c;
@@ -140,7 +141,19 @@ export class PdfVectoriel {
       this.utilises[gras].set(g, car.codePointAt(0)!);
       hex += g.toString(16).padStart(4, "0");
     }
-    this.ops.push(`BT /F${gras} ${n2(taille)} Tf ${couleur(teinte)} rg ${n2(x)} ${n2(this.h - y)} Td <${hex}> Tj ET`);
+    const ecrit = `${n2(x)} ${n2(this.h - y)} Td <${hex}> Tj ET`;
+    if (halo) this.ops.push(`q ${couleur(halo)} RG ${n2(taille * 0.28)} w 1 j BT /F${gras} ${n2(taille)} Tf 1 Tr ${ecrit} Q`);
+    this.ops.push(`BT /F${gras} ${n2(taille)} Tf ${couleur(teinte)} rg ${ecrit}`);
+  }
+
+  /** Forme fermée à plusieurs contours ; un contour à l'intérieur d'un autre fait un trou (règle pair-impair). */
+  forme(anneaux: [number, number][][], s: Style) {
+    const chemin = anneaux.map((a) => a.map(([x, y], i) => `${n2(x)} ${n2(this.h - y)} ${i ? "l" : "m"}`).join(" ") + " h").join(" ");
+    const o = ["q"];
+    if (s.fond) o.push(couleur(s.fond) + " rg");
+    if (s.trait) o.push(couleur(s.trait) + " RG", n2(s.epaisseur ?? 1) + " w", "1 J 1 j");
+    o.push(chemin, s.fond && s.trait ? "B*" : s.fond ? "f*" : "S", "Q");
+    this.ops.push(o.join(" "));
   }
 
   private peindre(chemin: string, s: Style) {

@@ -261,3 +261,9 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 ## 2026-12-29 — Merveilles du monde hors de la « Légende » (Martin)
 - La case est retirée. Les merveilles s'affichent par « Voir sur la carte » (dossier ou fiche) et se masquent depuis leur encadré sur la carte (« Fermer », « Tout masquer », cases par catégorie).
+
+## 2026-12-29 — Export PDF de la carte historique (Martin)
+- Bouton « Exporter en PDF » de la vue historique : la zone et l'année affichées, redessinées en traits et aplats (pas de capture d'écran). A4, paysage ou portrait selon la zone.
+- Les noms trop grands pour leur territoire sont remplacés par un numéro, listé sur une page « Petits territoires ».
+- Le relief ombré de l'écran (images Esri) est remplacé par des aplats : terres actuelles (Natural Earth) en gris clair, eau en bleu.
+- La comparaison de deux cartes n'est pas exportée.

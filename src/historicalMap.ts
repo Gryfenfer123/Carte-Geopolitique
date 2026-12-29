@@ -29,6 +29,7 @@
 import { ajouterFonds } from "./historiqueFonds";
 import { brancherComparaison, ouvrirComparaisonDifferee } from "./historiqueComparaisonLien";
 import { boutonFiche } from "./historiqueFicheLien";
+import { brancherExportHistorique } from "./historiqueExportLien";
 import type { Boite } from "./historiqueComparaisonModel";
 import { zoomPourBoite } from "./historiqueComparaisonModel";
 import type { ActionsFiche } from "./historiqueFiche";
@@ -430,6 +431,20 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   brancherComparaison(racine.querySelector<HTMLElement>(".historique-commandes .historique-groupe:last-child")!, () => {
     const b = carte?.getBounds();
     return { annee, bornes: b ? [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]] : null };
+  });
+
+  // Bouton « PDF » : la carte affichée (année, zone, sélection), sans rien changer à l'écran (historiqueExport.ts, chargé au premier clic).
+  brancherExportHistorique(racine.querySelector<HTMLElement>(".historique-commandes .historique-groupe:last-child")!, () => {
+    const b = carte?.getBounds();
+    if (!b) return null;
+    const i = parseInt($<HTMLSelectElement>("historical-region").value, 10);
+    const zone = L.latLngBounds(REGIONS[i].bornes);
+    return {
+      annee,
+      bornes: [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]],
+      zone: i > 0 && b.contains(zone.getCenter()) && b.getEast() - b.getWest() < (zone.getEast() - zone.getWest()) * 2 ? REGIONS[i].nom : null,
+      selection: groupeSelectionne,
+    };
   });
 
   // Point d'extension pour le lien date ↔ vue historique (demande de Martin du 2026-10-06 : cliquer
