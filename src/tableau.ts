@@ -84,8 +84,15 @@ export function initTableau(deps: DepsTableau) {
   const bPdf = bouton("Exporter en PDF", "Télécharger le tableau en PDF", () => void exporter());
   bPdf.innerHTML = '<span class="tb-long">Exporter en </span>PDF';
   bPdf.classList.add("tb-export-pdf");
-  outils.append(bAjouter, bEspace, bTexte, bAnnuler, bPdf, bVoir, bMoins, niveau, bPlus, fermer);
-  barre.append(titre, etat, outils);
+  const groupe = (...boutons: HTMLElement[]) => {
+    const g = el("div", "tb-groupe");
+    g.append(...boutons);
+    return g;
+  };
+  outils.append(groupe(bAjouter, bEspace, bTexte), groupe(bAnnuler, bPdf), groupe(bVoir, bMoins, niveau, bPlus), fermer);
+  const identite = el("div", "tb-identite");
+  identite.append(titre, etat);
+  barre.append(identite, outils);
 
   const surface = el("div", "tb-surface");
   surface.tabIndex = 0;

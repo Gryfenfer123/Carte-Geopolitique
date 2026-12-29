@@ -7,10 +7,20 @@
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 #favorites-panel.tableau.open { display: flex; }
-.tableau .tb-barre { display: flex; align-items: center; gap: 12px; padding: 12px 64px 12px 20px; border-bottom: 1px solid var(--d-line-2); flex-wrap: wrap; }
-.tableau .tb-titre { margin: 0; font: 700 20px/1.2 var(--font-display); }
-.tableau .tb-etat { font-size: 12px; color: var(--d-ink-2); flex: 1; min-width: 0; }
-.tableau .tb-outils { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+/* En-tête : bandeau teinté (bleu très pâle tiré de la couleur de sélection), filet et ombre légère vers le tableau.
+   Toutes les commandes font la même hauteur ; le titre et l'état d'enregistrement partagent la même ligne de base. */
+.tableau .tb-barre {
+  position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 16px 78px 16px 24px;
+  background: color-mix(in srgb, var(--d-sel) 30%, var(--d-paper)); border-bottom: 1px solid var(--d-line); box-shadow: 0 3px 10px rgba(var(--d-sh), 0.1);
+}
+.tableau .tb-identite { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-width: 0; margin-right: auto; }
+.tableau .tb-titre { margin: 0; font: 700 24px/38px var(--font-display); }
+.tableau .tb-etat { font-size: 13px; color: var(--d-ink-2); }
+.tableau .tb-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.tableau .tb-groupe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tableau .tb-barre .tb-btn { min-height: 38px; padding: 6px 14px; background: var(--d-paper); }
+.tableau .tb-barre .tb-btn:hover { background: var(--d-paper-2); }
+.tableau .tb-barre .tb-plein, .tableau .tb-barre .tb-plein:hover { background: var(--d-btn-bg); }
 .tableau .tb-btn {
   font: 600 13px var(--font-ui); color: var(--d-ink); background: transparent; border: 1px solid var(--d-line-2);
   border-radius: var(--d-r-pill); padding: 5px 12px; cursor: pointer; white-space: nowrap;
@@ -21,7 +31,7 @@
 .tableau .tb-plein:hover { background: var(--d-btn-bg); opacity: 0.9; }
 .tableau .tb-niveau { min-width: 62px; }
 .tableau .tb-danger { color: var(--d-danger); }
-.tableau .tb-btn.close-x { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 16px; width: 38px; height: 38px; padding: 0; }
+.tableau .tb-btn.close-x { position: absolute; top: 16px; right: 24px; width: 38px; height: 38px; padding: 0; }
 
 .tableau .tb-corps { position: relative; flex: 1; min-height: 0; display: flex; }
 .tableau .tb-surface {
@@ -155,9 +165,13 @@
 .tableau .tb-page.posee { opacity: 0.6; }
 
 @media (max-width: 720px) {
-  .tableau .tb-barre { gap: 8px; padding-left: 12px; }
-  .tableau .tb-etat { order: 3; flex-basis: 100%; }
-  .tableau .tb-titre { margin-right: auto; }
+  .tableau .tb-barre { gap: 12px; padding: 12px; }
+  .tableau .tb-identite { padding-right: 46px; gap: 0 10px; }
+  .tableau .tb-titre { font-size: 21px; }
+  .tableau .tb-etat { font-size: 12px; }
+  .tableau .tb-outils { gap: 8px 14px; }
+  .tableau .tb-barre .tb-btn { padding: 6px 11px; }
+  .tableau .tb-btn.close-x { top: 12px; right: 12px; }
   .tableau .tb-long { display: none; }
   .tableau .tb-inspecteur { max-height: 36%; overflow-y: auto; width: calc(100% - 16px); justify-content: flex-start; }
 }
