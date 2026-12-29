@@ -8,6 +8,7 @@ import {
   defaultHemicyclePartyRow,
   disposerSieges,
   elusDuGroupe,
+  lireMembres,
   pourcentage,
   separerPresidence,
   type HemicycleParty,
@@ -36,7 +37,7 @@ function chargerListe(cle: string): Promise<ListeElus | null> {
 export function buildHemicycleWidget(
   parties: HemicycleParty[],
   totalOverride: number | null | undefined,
-  infos: { president?: string; source?: string; elus?: string } = {}
+  infos: { president?: string; source?: string; elus?: string; dateRef?: string } = {}
 ): HTMLElement {
   const wrap = document.createElement("div");
   wrap.className = "hemicycle-widget";
@@ -140,13 +141,14 @@ export function buildHemicycleWidget(
 
   // Noms des élus : un par siège de leur groupe (le rang n'est pas la place
   // réelle dans la salle). Sans liste, la bulle n'indique que le parti.
-  let elus: string[][] = [];
+  // Les noms saisis à la main dans la fiche priment sur la liste officielle.
+  let elus: string[][] = groupes.map((g) => g.membres || []);
   const noteElus = document.createElement("div");
   noteElus.className = "hemicycle-source";
   if (infos.elus) {
     void chargerListe(infos.elus).then((l) => {
       if (!l) return;
-      elus = groupes.map((g) => (g.vacant ? [] : elusDuGroupe(l, g.name)));
+      elus = groupes.map((g) => g.membres || (g.vacant ? [] : elusDuGroupe(l, g.name)));
       if (!elus.some((e) => e.length)) return;
       const date = l.maj.split("-").reverse().join("/");
       noteElus.textContent = `Noms des élus : ${l.source}, au ${date}. Rangés par ordre alphabétique dans chaque groupe (ce n’est pas leur place dans la salle).`;
@@ -189,6 +191,12 @@ export function buildHemicycleWidget(
 
   // Présidence : au perchoir, sous l'hémicycle ; la source reste en pied de module.
   const { president, source } = separerPresidence(infos);
+  if (infos.dateRef) {
+    const date = document.createElement("div");
+    date.className = "hemicycle-date";
+    date.textContent = "Composition : " + infos.dateRef;
+    wrap.appendChild(date);
+  }
   wrap.appendChild(svgWrap);
   if (president) {
     const bloc = document.createElement("div");
@@ -222,8 +230,10 @@ export function creerEditeurHemicycle(opts: {
   president: HTMLInputElement;
   source: HTMLInputElement;
   iconeRetirer: string;
+  dateRef: HTMLInputElement;
 }) {
   let parties: HemicycleParty[] = [];
+  let avecNoms = false; // saisie des membres (organisations)
   const etat = document.createElement("div");
   etat.className = "hemicycle-etat";
   etat.setAttribute("aria-live", "polite");
@@ -247,7 +257,7 @@ export function creerEditeurHemicycle(opts: {
           ? `${somme} sièges répartis sur ${total} : ${total - somme} non attribué(s).`
           : `Les partis totalisent ${somme} sièges, plus que le total indiqué (${total}).`;
     if (total != null && total < somme) etat.classList.add("erreur");
-    const infos = { president: opts.president.value, source: opts.source.value };
+    const infos = { president: opts.president.value, source: opts.source.value, dateRef: opts.dateRef.value.trim() };
     opts.apercu.replaceChildren(buildHemicycleWidget(parties, total, infos));
   }
 
@@ -320,7 +330,20 @@ export function creerEditeurHemicycle(opts: {
           rafraichir();
         });
         row.append(gauche, droite, nom, couleur, nb, retirer);
-        return row;
+        if (!avecNoms) return row;
+        const membres = document.createElement("textarea");
+        membres.className = "hp-membres";
+        membres.rows = 1;
+        membres.placeholder = "Membres ou représentants (optionnel, un par ligne ou séparés par « ; »)";
+        membres.setAttribute("aria-label", "Membres ou représentants");
+        membres.value = (p.membres || []).join("; ");
+        membres.addEventListener("input", () => {
+          p.membres = lireMembres(membres.value);
+          rafraichir();
+        });
+        const bloc = document.createElement("div");
+        bloc.append(row, membres);
+        return bloc;
       })
     );
   }
@@ -329,14 +352,16 @@ export function creerEditeurHemicycle(opts: {
     parties.push(defaultHemicyclePartyRow(parties.length));
     dessinerLignes();
     rafraichir();
-    opts.lignes.querySelector<HTMLInputElement>(".hemicycle-party-row:last-child .hp-name")?.focus();
+    Array.from(opts.lignes.querySelectorAll<HTMLInputElement>(".hp-name")).pop()?.focus();
   }
 
   opts.boutonAjouter.addEventListener("click", ajouter);
-  for (const champ of [opts.total, opts.president, opts.source]) champ.addEventListener("input", rafraichir);
+  for (const champ of [opts.total, opts.president, opts.source, opts.dateRef]) champ.addEventListener("input", rafraichir);
 
   return {
-    ouvrir(data: { parties?: HemicycleParty[]; totalSeats?: number | null; president?: string; source?: string }) {
+    ouvrir(data: { parties?: HemicycleParty[]; totalSeats?: number | null; president?: string; source?: string; dateRef?: string }, organisation = false) {
+      avecNoms = organisation;
+      opts.dateRef.value = data.dateRef || "";
       const liste = data.parties || [];
       const total = data.totalSeats ?? null;
       const { president, source } = separerPresidence(data);
@@ -348,7 +373,7 @@ export function creerEditeurHemicycle(opts: {
       rafraichir();
     },
     // Renvoie la saisie prête à enregistrer, ou null en affichant ce qui manque.
-    valider(): { parties: HemicycleParty[]; totalSeats: number | null; president: string; source: string } | null {
+    valider(): { parties: HemicycleParty[]; totalSeats: number | null; president: string; source: string; dateRef?: string } | null {
       const totalSeats = totalSaisi();
       const res = controlerSaisie(parties, totalSeats);
       if (res.erreur) {
@@ -358,7 +383,7 @@ export function creerEditeurHemicycle(opts: {
         return null;
       }
       const president = opts.president.value.trim();
-      return { parties: res.parties, totalSeats, president, source: opts.source.value.trim() };
+      return { parties: res.parties, totalSeats, president, source: opts.source.value.trim(), dateRef: opts.dateRef.value.trim() || undefined };
     },
   };
 }

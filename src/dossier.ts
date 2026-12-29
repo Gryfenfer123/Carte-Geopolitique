@@ -32,6 +32,7 @@ import { boutonFavori, poserFavori, type PageFavorite } from "./favoris";
 import type { Dirigeant } from "./design/dirigeants";
 import { peutEditer } from "./design/access";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
+import { adapterFormulaireHemicycle } from "./hemicycleOrganisation";
 import { buildHemicycleWidget, creerEditeurHemicycle, type HemicycleData, type HemicycleParty } from "./hemicycle";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Session } from "@supabase/supabase-js";
@@ -1774,7 +1775,8 @@ export function initFicheDossierSystem(deps: {
   function updateHemicycleButtonVisibility() {
     const btn = $("dossier-add-hemicycle-btn") as HTMLButtonElement;
     const cat = activeCategory !== "__all__" ? categoryDocs.get(activeCategory) : null;
-    const allowed = !!cat && HEMICYCLE_ALLOWED_CATEGORY_NAMES.includes(cat.name);
+    // Les organisations ont leurs propres catégories : toutes l'acceptent.
+    const allowed = !!cat && (currentOwner?.type === "group" || HEMICYCLE_ALLOWED_CATEGORY_NAMES.includes(cat.name));
     btn.style.display = allowed ? "" : "none";
   }
   // Bannière "Voir dans l'arbre généalogique →" — demande de Martin,
@@ -3253,7 +3255,8 @@ export function initFicheDossierSystem(deps: {
     } else if (entry.type === "hemicycle") {
       const h = entry.hemicycle || { parties: [] };
       ($("dossier-hemicycle-title") as HTMLInputElement).value = h.title || entry.title || "";
-      editeurHemicycle.ouvrir(h);
+      adapterFormulaireHemicycle(currentOwner?.type === "group");
+      editeurHemicycle.ouvrir(h, currentOwner?.type === "group");
       populateSectionSelects();
       if (entry.category_id) ($("dossier-hemicycle-category") as HTMLSelectElement).value = entry.category_id;
       ($("dossier-hemicycle-section") as HTMLSelectElement).value = entry.section_id || "";
@@ -3379,12 +3382,14 @@ export function initFicheDossierSystem(deps: {
     apercu: $("dossier-hemicycle-preview"),
     president: $("dossier-hemicycle-president") as HTMLInputElement,
     source: $("dossier-hemicycle-source") as HTMLInputElement,
+    dateRef: $("dossier-hemicycle-date") as HTMLInputElement,
     iconeRetirer: TRASH_ICON_SVG,
   });
   $("dossier-add-hemicycle-btn").addEventListener("click", () => {
     closeDossierForms();
     ($("dossier-hemicycle-title") as HTMLInputElement).value = "";
-    editeurHemicycle.ouvrir({});
+    adapterFormulaireHemicycle(currentOwner?.type === "group");
+    editeurHemicycle.ouvrir({}, currentOwner?.type === "group");
     ($("dossier-hemicycle-category") as HTMLSelectElement).value = ($("dossier-entry-category") as HTMLSelectElement).value;
     populateSectionSelects();
     ($("dossier-hemicycle-section") as HTMLSelectElement).value = ($("dossier-entry-section") as HTMLSelectElement).value;
@@ -3395,10 +3400,10 @@ export function initFicheDossierSystem(deps: {
     const title = ($("dossier-hemicycle-title") as HTMLInputElement).value.trim();
     const saisie = editeurHemicycle.valider();
     if (!saisie) return;
-    const { parties, totalSeats, president, source } = saisie;
+    const { parties, totalSeats, president, source, dateRef } = saisie;
     const category = ($("dossier-hemicycle-category") as HTMLSelectElement).value || null;
     const sectionId = ($("dossier-hemicycle-section") as HTMLSelectElement).value || null;
-    const hemicycle: HemicycleData = { title, parties, totalSeats, president, source, elus: currentEntries.find((e) => e.id === editingEntryId)?.hemicycle?.elus };
+    const hemicycle: HemicycleData = { title, parties, totalSeats, president, source, dateRef, elus: currentEntries.find((e) => e.id === editingEntryId)?.hemicycle?.elus };
     if (editingEntryId) {
       await updateEntry(editingEntryId, { title, hemicycle, category_id: category, section_id: sectionId });
     } else {

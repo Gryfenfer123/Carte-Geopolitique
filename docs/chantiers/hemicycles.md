@@ -1,6 +1,8 @@
 # Chantier « hemicycles » (assemblées, sénats) — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-29 — **Hémicycles dans les dossiers d’organisations** (demande de Martin) : bouton « + Hémicycle » dans chaque catégorie, saisie par groupe ou délégation, membres et date de référence ; aucune migration (`owner_type = group` déjà permis). Vérifié : build, formulaire en navigateur isolé ; non vérifié : sur le site connecté.
+  Module : `src/hemicycleOrganisation.ts`. Aucune organisation remplie (non demandé).
 - 2026-12-29 — Date de création des fiches hémicycle remontée de 16 px (demande de Martin). Vérifié : mesure et capture en navigateur isolé ; non vérifié : site en ligne.
 - 2026-12-28 — **Noms des élus au survol** (demande de Martin : tous les pays qui ont des données, sinon rien) : listes officielles en fichiers `public/data/hemicycles/`, France, Canada, Allemagne, Royaume-Uni, États-Unis (2), Suède, Norvège, Pologne (Diète). Vérifié : build, noms reliés à chaque parti ; non vérifié : site en ligne.
   À refaire après le 3/01/2027 (nouveau Congrès américain). Ensuite : autres pays ; Italie en maintenance jusqu'au 25/01/2027.

@@ -1,12 +1,15 @@
 // Calculs de l'hémicycle (chantier « hemicycles ») : aucune dépendance, aucun DOM.
 
-export type HemicycleParty = { name: string; color: string; seats: number };
+// « membres » : noms saisis à la main (représentants d'un groupe ou d'une délégation).
+export type HemicycleParty = { name: string; color: string; seats: number; membres?: string[] };
 export type HemicycleData = {
   title?: string;
   parties: HemicycleParty[];
   totalSeats?: number | null;
   source?: string;
   president?: string;
+  // Date à laquelle la composition représentée est valable (texte libre).
+  dateRef?: string;
   // Clé d'une liste d'élus (public/data/hemicycles/<clé>.json).
   elus?: string;
 };
@@ -90,10 +93,14 @@ export function disposerSieges(n: number): { sieges: Siege[]; rayon: number } {
 
 export type Groupe = HemicycleParty & { vacant?: boolean };
 
+// Un nom par ligne ou séparés par « ; ».
+export const lireMembres = (texte: string) => texte.split(/[;\n]/).map((n) => n.trim()).filter(Boolean);
+const avecMembres = (p: HemicycleParty) => (p.membres?.length ? { membres: p.membres } : {});
+
 // Partis réellement dessinés + « Non attribué » si le total saisi les dépasse.
 export function composer(parties: HemicycleParty[], totalSaisi: number | null | undefined): { groupes: Groupe[]; total: number } {
   const groupes: Groupe[] = (parties || [])
-    .map((p) => ({ name: (p.name || "").trim() || "Sans nom", color: p.color || "#999999", seats: Math.max(0, p.seats || 0) }))
+    .map((p) => ({ name: (p.name || "").trim() || "Sans nom", color: p.color || "#999999", seats: Math.max(0, p.seats || 0), ...avecMembres(p) }))
     .filter((p) => p.seats > 0);
   const somme = groupes.reduce((a, p) => a + p.seats, 0);
   const total = totalSaisi && totalSaisi > somme ? totalSaisi : somme;
@@ -126,7 +133,7 @@ export function controlerSaisie(
   totalSaisi: number | null
 ): { erreur: string | null; parties: HemicycleParty[]; somme: number } {
   const remplies = parties
-    .map((p) => ({ name: (p.name || "").trim(), color: p.color || "#999999", seats: Math.max(0, p.seats || 0) }))
+    .map((p) => ({ name: (p.name || "").trim(), color: p.color || "#999999", seats: Math.max(0, p.seats || 0), ...avecMembres(p) }))
     .filter((p) => p.name || p.seats);
   const somme = remplies.reduce((a, p) => a + p.seats, 0);
   let erreur: string | null = null;
@@ -135,7 +142,10 @@ export function controlerSaisie(
   if (!remplies.length) erreur = "Ajoute au moins un parti avec son nombre de sièges.";
   else if (sansNom) erreur = `Un parti de ${sansNom.seats} siège(s) n'a pas de nom.`;
   else if (sansSiege) erreur = `« ${sansSiege.name} » n'a pas de nombre de sièges (complète-le ou retire la ligne).`;
-  else if (totalSaisi != null && totalSaisi < somme)
+  else if (remplies.some((p) => (p.membres?.length || 0) > p.seats)) {
+    const p = remplies.find((x) => (x.membres?.length || 0) > x.seats)!;
+    erreur = `« ${p.name} » compte plus de noms (${p.membres!.length}) que de sièges (${p.seats}).`;
+  } else if (totalSaisi != null && totalSaisi < somme)
     erreur = `Le total indiqué (${totalSaisi}) est plus petit que la somme des partis (${somme}).`;
   return { erreur, parties: remplies, somme };
 }
