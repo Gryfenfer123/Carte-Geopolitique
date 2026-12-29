@@ -53,6 +53,8 @@ import { initBoutonClassement } from "./boutonClassement";
 import { initBoutonOutreMer } from "./outreMerFiche";
 import { initBoutonSubdivisions } from "./subdivisionsFiche";
 import { brancherSubdivisions } from "./subdivisions";
+import { initBoutonZee } from "./zeeFiche";
+import { brancherZee } from "./zee";
 import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
@@ -665,11 +667,13 @@ void installerMenuIndicateurs({
 const boutonClassement = initBoutonClassement();
 const boutonOutreMer = initBoutonOutreMer();
 const boutonSubdivisions = initBoutonSubdivisions();
+const boutonZee = initBoutonZee();
 const devisesCarte = initDevisesCarte(supabase, () => showTransientBanner("La fenêtre des monnaies n'a pas pu être chargée."));
 ficheDeps.renderFicheIndicator = (container, country) => {
   boutonClassement.pays(country.isoA3);
   boutonOutreMer.pays(country.isoA3);
   boutonSubdivisions.pays(country.isoA3, frenchCountryName(country.name));
+  boutonZee.pays(country.isoA3, frenchCountryName(country.name));
   devisesCarte.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
@@ -1710,6 +1714,8 @@ brancherMerveilles(map, {
   },
   slug: slugify,
 });
+
+brancherZee(map, { survol: showEntityTip, finSurvol: hideEntityTip, occupe: () => poiSystem.isPlacementActive(), nomPays: (n) => frenchCountryName(n === "Republic of Mauritius" ? "Mauritius" : n) || n });
 brancherOutreMer(map, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,

@@ -187,3 +187,13 @@ Fichiers `public/data/raw/subdivisions/`, construits par `scripts/subdivisions/`
 
 **Laissé vide faute de source branchée** : population et superficie du Canada, Mexique, Russie, Inde, Chine, Japon, Australie, Royaume-Uni ; capitales non confirmées par les deux sources ; capitales des districts britanniques.
 Les noms français et les types de statut (`noms.mjs`) sont les dénominations usuelles ; à relire pays par pays si un doute apparaît.
+
+## Zones économiques exclusives (2026-12-29)
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Zones, limites, statut de chaque limite, textes de référence, superficies (`public/data/raw/zee/`, construit par `scripts/zee/construire.mjs` ; tracés simplifiés à 2,5 km) | Flanders Marine Institute, Marine Regions, couches `eez` et `eez_boundaries` (WFS), téléchargées le 2026-12-29 | https://www.marineregions.org/ | CC BY 4.0 | base de référence citée dans la recherche ; sans valeur juridique (avertissement de l'éditeur) |
+| Définition de la ZEE, distinction avec la mer territoriale | Convention des Nations unies sur le droit de la mer, articles 3, 55 à 57 | https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_f.pdf | — | traité |
+
+Le classement de chaque limite (traité, justice, médiane, contestée…) est celui de Marine Regions, repris tel quel.
+**Non fait** : récit de chaque litige (nature, état actuel) au-delà des États concernés et des textes cités ; mer territoriale, plateau continental et haute mer non dessinés ; pas de fiche complète par zone.

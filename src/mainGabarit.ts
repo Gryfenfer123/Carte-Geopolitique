@@ -111,7 +111,7 @@ export const GABARIT_APPLICATION = `
       </div>
     </div>
 
-    <div id="source">Esri World Imagery &middot; Natural Earth (fronti&egrave;res, capitales) &middot; Lloyd's List / World Shipping Council 2024 &middot; Subdivisions : Natural Earth, ONS (OGL v3), Eurostat, IBGE, US Census, INSEE, GeoNames (CC BY 4.0)</div>
+    <div id="source">Esri World Imagery &middot; Natural Earth (fronti&egrave;res, capitales) &middot; Lloyd's List / World Shipping Council 2024 &middot; Eurostat, ONS, IBGE, US Census, INSEE &middot; GeoNames (CC BY) &middot; Marine Regions (CC BY)</div>
 
     <div class="auth-panel" id="auth-panel" hidden>
       <button class="auth-close" id="auth-close" type="button" aria-label="Fermer">&times;</button>
