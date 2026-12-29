@@ -66,12 +66,10 @@
 }
 #dossier-view .dossier-entry.cf-ouverture :is(.gen-tree-open-label, .frise-open-label, .hemicycle-open-label) { font-size: 17px; line-height: 1.25; }
 
-/* Frise et arbre : l'étoile « favori » est dans l'encadré, à droite (demande de Martin, 2026-12-29). Avec les outils d'édition,
-   l'encadré garde une ligne en haut pour eux et l'étoile se place dessous, à hauteur du titre. */
-#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy) { padding: 18px 68px 18px 18px; min-height: 76px; }
-#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy) .fav-compact { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
-#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) { padding-top: 44px; }
-#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) .fav-compact { top: auto; bottom: 18px; transform: none; }
+/* Frise, arbre et hémicycle : l'étoile « favori » est dans l'encadré, à droite (demande de Martin, 2026-12-29). Rien ne change de
+   place entre lecture et édition. */
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy, .hemicycle) { padding: 18px 68px 18px 18px; min-height: 76px; }
+#dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy, .hemicycle) .fav-compact { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
 
 /* ── Bas de carte : étiquettes (3 au plus), sources sur une ligne ── */
 .carte-fiche .entry-tags { margin-top: 12px; gap: 5px; }
@@ -94,6 +92,13 @@
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):hover { background: var(--d-ink); color: var(--d-paper); }
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
 #dossier-view .carte-fiche .cf-outils svg { width: 15px; height: 15px; stroke-width: 1.6; }
+
+/* Frise, arbre, hémicycle : les outils forment un onglet à cheval sur le coin supérieur droit, hors du contenu. Ils ne
+   prennent aucune place : titre, pictogramme, étoile et bouton d'ouverture ne bougent pas en mode édition (Martin, 2026-12-29). */
+#dossier-view .dossier-entry.carte-fiche.cf-ouverture { overflow: visible; }
+#dossier-view .carte-fiche.cf-ouverture .cf-outils { top: -13px; right: 12px; background: var(--d-paper); }
+#dossier-view .carte-fiche.cf-ouverture .cf-outils .entry-del { margin-left: 5px; color: var(--d-danger); box-shadow: -4px 0 0 -3px var(--d-line-2); }
+#dossier-view .carte-fiche.cf-ouverture .cf-outils .entry-del:hover { background: var(--d-danger); color: var(--d-paper); }
 
 /* ── Grille : chaque carte garde sa hauteur utile (pas de grand vide sous un simple titre) ── */
 #dossier-view .dossier-unsectioned:has(.carte-fiche) { align-items: start; }
