@@ -28,7 +28,6 @@ export const GABARIT_DOSSIER = `
       <div id="dossier-inner">
         <button id="dossier-back" class="btn-small">&larr; Retour à la carte</button>
         <h1 id="dossier-title"><span id="dossier-title-flag" style="margin-right:8px;"></span><span id="dossier-title-text">Pays</span></h1>
-        <div id="dossier-subtitle" class="muted">Dossier complet</div>
         <div id="dossier-favori" class="fav-zone"></div>
 
         <div id="dossier-summary">

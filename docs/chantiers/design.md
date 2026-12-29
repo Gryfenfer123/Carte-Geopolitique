@@ -7,6 +7,8 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 ## Dernières nouvelles (la plus récente en haut)
 
 - 2026-12-29 — **Encadré « Carte Géopolitique » agrandi** (demande de Martin) : logo et titre plus grands, mention « Aperçu » retirée, recherche et boutons recentrés, menu descendu d'autant. Tailles réduites sur écrans étroits.
+- **2026-12-29** (demande de Martin) : mention « Dossier complet » retirée sous le titre des dossiers (élément `#dossier-subtitle` supprimé) ; bandeau ondulé remonté de 26 px pour ne pas passer sous les titres. Le bouton « Ouvrir le dossier complet » est conservé.
+
 - 2026-12-29 — **« Paramètres » et « Mon compte » en fenêtres** (demande de Martin) : même taille, même croix, clic à côté ou Échap pour fermer, plein écran au téléphone (`src/design/fenetres.ts`). Contenu inchangé.
 - **2026-12-29** (demande de Martin) : nouveaux pictogrammes des encadrés d'ouverture — frise (axe et repères), arbre généalogique (couple et enfants), hémicycle (sièges en demi-cercle) —, médaillons de 32 px aux teintes beurre / lilas / ciel. Module `src/pictosOuverture.ts` + `.css` (dessins maison, aucune source externe).
 - 2026-12-29 — Cadrage « Amérique du Nord » resserré sur les terres continentales (îles arctiques et Groenland ne fixent plus le cadre), demande de Martin.

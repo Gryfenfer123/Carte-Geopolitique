@@ -54,7 +54,6 @@
 #dossier-inner.dossier-inner-text-editing { max-width: min(1100px, 92vw); }
 #dossier-back { margin-bottom: 18px; }
 #dossier-title { font-family: var(--font-display); font-weight: 600; font-size: 30px; margin: 0 0 4px; color: var(--accent); }
-#dossier-subtitle { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 22px; color: var(--text-dim); }
 
 #dossier-summary-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin-bottom: 8px; }
 .dossier-summary-card, .dsc-new-card {

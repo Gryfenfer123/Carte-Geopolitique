@@ -3667,7 +3667,6 @@ export function initFicheDossierSystem(deps: {
     $("dossier-title-text").textContent = owner.label;
     activeSectionPath = [];
     majFavoriDossier();
-    $("dossier-subtitle").textContent = "Dossier complet";
     $("dossier-entries").innerHTML = '<p class="muted">Chargement…</p>';
     $("dossier-photo-status").textContent = "";
     closeDossierForms();

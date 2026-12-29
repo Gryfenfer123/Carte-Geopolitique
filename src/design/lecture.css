@@ -1,5 +1,5 @@
 /* Page de lecture d'une fiche texte (src/lectureArticle.ts) : une feuille, une colonne étroite, un sommaire. */
-#dossier-inner:has(> #dossier-entry-read-view[style*="block"]) > :is(#dossier-title, #dossier-subtitle, #dossier-favori) { display: none; }
+#dossier-inner:has(> #dossier-entry-read-view[style*="block"]) > :is(#dossier-title, #dossier-favori) { display: none; }
 
 #dossier-entry-read-view.est-article { max-width: 880px; margin: 0 auto; }
 #dossier-entry-read-view.est-article.avec-sommaire { max-width: 1160px; }
