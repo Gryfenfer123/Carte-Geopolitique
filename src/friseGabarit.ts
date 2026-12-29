@@ -5,7 +5,6 @@ export const GABARIT_FRISE = `
       <div id="timeline-topbar">
         <button id="timeline-back" class="btn-small">Retour au dossier</button>
         <nav id="timeline-breadcrumb" aria-label="Frises parentes"></nav>
-        <div id="timeline-legend"></div>
         <div id="timeline-search-wrap">
           <input id="timeline-search" type="search" placeholder="Chercher un point…" autocomplete="off" aria-label="Chercher un point">
           <div id="timeline-search-results"></div>
@@ -42,6 +41,7 @@ export const GABARIT_FRISE = `
         <aside id="tl-side" aria-label="Sommaire"></aside>
         <aside id="tl-point-card" aria-label="Détail" style="display:none;"></aside>
       </div>
+      <div id="timeline-legend" role="group" aria-label="Légende des catégories"></div>
       <div id="tl-hover-card" style="display:none;"></div>
     </div>
 

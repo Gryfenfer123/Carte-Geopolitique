@@ -7,4 +7,5 @@ import "./friseAtlas.css";
 import "./friseMulti.css";
 import "./friseReigns.css";
 import "./friseTheme.css";
+import "./friseLegendeBas.css";
 import "./historique.css";

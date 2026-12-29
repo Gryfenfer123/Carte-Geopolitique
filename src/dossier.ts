@@ -1456,7 +1456,8 @@ export function initFicheDossierSystem(deps: {
       });
       div.appendChild(tagsWrap);
     }
-    if (entry.sources && entry.sources.length) {
+    // Frise : les sources ne s'affichent plus sous la carte, elles sont dans la page Sources (demande de Martin, 2026-12-29).
+    if (entry.type !== "frise" && entry.sources && entry.sources.length) {
       const srcWrap = document.createElement("div");
       srcWrap.className = "entry-sources";
       const label = document.createElement("span");

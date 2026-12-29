@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------------------
 
 import "./friseAtlas.css";
+import { largeurCarte, nombreDeLignes } from "./friseTitres";
 
 export type AtlasItem = {
   id: string;
@@ -40,13 +41,14 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): 
 }
 
 /** Rangs d'affectation « premier rang libre » ; au-delà de maxLanes : -1 (simple pastille). */
-export function assignCardLanes(xs: number[], width: number, maxLanes: number, gap = 8): number[] {
+export function assignCardLanes(xs: number[], width: number | number[], maxLanes: number, gap = 8): number[] {
   const lastRight: number[] = [];
-  return xs.map((x) => {
+  return xs.map((x, idx) => {
+    const w = typeof width === "number" ? width : width[idx];
     let lane = 0;
     while (lane < lastRight.length && lastRight[lane] > x - gap) lane++;
     if (lane >= maxLanes) return -1;
-    lastRight[lane] = x + width;
+    lastRight[lane] = x + w;
     return lane;
   });
 }
@@ -91,6 +93,14 @@ function openClusterList(box: HTMLElement, badge: HTMLElement, items: AtlasItem[
   setTimeout(() => document.addEventListener("click", close), 0);
 }
 
+/** Mesure un texte en pixels (police des titres de cartes). */
+function mesureTexte(px: number): (t: string) => number {
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return (t) => t.length * px * 0.55;
+  ctx.font = `600 ${px}px Georgia, "Times New Roman", serif`;
+  return (t) => ctx.measureText(t).width;
+}
+
 export function buildAtlas(o: AtlasOptions): HTMLElement {
   const k = o.k;
   const root = el("div", "tl-atlas-body");
@@ -119,7 +129,13 @@ export function buildAtlas(o: AtlasOptions): HTMLElement {
 
   const anyPhoto = o.items.some((i) => i.photo);
   const cardW = Math.round(158 * k);
-  const cardH = Math.round((anyPhoto ? 112 : 54) * k);
+  // Largeur de chaque carte selon son titre (jamais coupé : au-delà du maximum, le titre passe à la ligne).
+  const mesure = mesureTexte(Math.max(9, 12 * k));
+  const maxW = Math.round(300 * k);
+  const texteDe = (i: AtlasItem) => i.title + (i.hasSub ? "  ›" : "");
+  const largeurs = new Map(o.items.map((i) => [i.id, largeurCarte(texteDe(i), mesure, Math.round(26 * k), cardW, maxW)]));
+  const lignesMax = Math.min(5, o.items.reduce((m, i) => Math.max(m, nombreDeLignes(texteDe(i), (largeurs.get(i.id) as number) - Math.round(26 * k), mesure)), 2));
+  const cardH = Math.round(((anyPhoto ? 112 : 54) + (lignesMax - 2) * 15) * k);
   const gap = Math.round(8 * k);
   const margin = Math.round(12 * k);
   const maxLanes = Math.max(1, Math.floor((sideH - margin + gap) / (cardH + gap)));
@@ -128,8 +144,8 @@ export function buildAtlas(o: AtlasOptions): HTMLElement {
   const sorted = [...o.items].sort((a, b) => a.x - b.x);
   const upItems = sorted.filter((_, i) => i % 2 === 1);
   const downItems = sorted.filter((_, i) => i % 2 === 0);
-  const laneUp = assignCardLanes(upItems.map((i) => i.x), cardW, maxLanes);
-  const laneDown = assignCardLanes(downItems.map((i) => i.x), cardW, maxLanes);
+  const laneUp = assignCardLanes(upItems.map((i) => i.x), upItems.map((i) => largeurs.get(i.id) as number), maxLanes);
+  const laneDown = assignCardLanes(downItems.map((i) => i.x), downItems.map((i) => largeurs.get(i.id) as number), maxLanes);
   const place: { it: AtlasItem; up: boolean; lane: number }[] = [
     ...upItems.map((it, i) => ({ it, up: true, lane: laneUp[i] })),
     ...downItems.map((it, i) => ({ it, up: false, lane: laneDown[i] })),
@@ -200,7 +216,7 @@ export function buildAtlas(o: AtlasOptions): HTMLElement {
       card.type = "button";
       card.style.left = it.x + "px";
       card.style.top = top + "px";
-      card.style.width = cardW + "px";
+      card.style.width = (largeurs.get(it.id) as number) + "px";
       card.style.height = cardH + "px";
       card.style.borderLeftColor = it.color;
       if (anyPhoto) {

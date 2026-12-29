@@ -49,7 +49,7 @@ export type StaticSearchEntry = {
 type GroupLite = { id: string; name: string; color: string; members: Set<string> };
 type LinkEntityKindLite = "country" | "group";
 
-const ENTRY_TYPE_LABEL_FR: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle" };
+const ENTRY_TYPE_LABEL_FR: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle", frise: "Frise chronologique" };
 
 // Texte affiché comme titre d'une entrée de dossier — porté à l'identique
 // de dossierEntryDisplayTitle() (~10186).
@@ -88,7 +88,7 @@ type DossierEntryRow = {
   id: string;
   owner_type: DossierOwnerKind;
   owner_id: string;
-  type: "text" | "photo" | "link" | "hemicycle";
+  type: "text" | "photo" | "link" | "hemicycle" | "frise";
   title: string | null;
   body_html: string | null;
   caption: string | null;
@@ -407,6 +407,27 @@ export function initSearchSystem(deps: {
     });
     return out;
   }
+  // Sources des frises chronologiques : la ligne « Sources » n'est plus affichée sous la frise (demande de Martin,
+  // 2026-12-29) ; elles sont regroupées ici avec les autres. Les frises ne sont pas dans l'index de recherche
+  // (type 'frise'), on les lit donc à part, uniquement pour cette page.
+  async function loadFriseSourceCitations(): Promise<SourceCitation[]> {
+    const res = await fetchAll<DossierEntryRow>((a, b) =>
+      supabase
+        .from("dossier_entries")
+        .select("id, owner_type, owner_id, type, title, body_html, caption, link_label, link_url, hemicycle_data, category_id, section_id, tags, favorite, status, sources")
+        .eq("type", "frise")
+        .order("id")
+        .range(a, b)
+    );
+    const out: SourceCitation[] = [];
+    (res.data || []).forEach((row) => {
+      (row.sources || []).forEach((source) => {
+        if (!source?.label) return;
+        out.push({ entry: dossierEntryRowToResult(row), source });
+      });
+    });
+    return out;
+  }
   function buildGroupEntries(): UnifiedSearchResult[] {
     return deps.getGroups().map((g) => ({
       kind: "group" as const,
@@ -611,7 +632,7 @@ export function initSearchSystem(deps: {
     const entriesList = document.getElementById("sources-entries-list")!;
     manualList.innerHTML = '<p class="muted">Chargement…</p>';
     entriesList.innerHTML = "";
-    await Promise.all([loadSiteSources(), ensureDossierIndexLoaded(true)]);
+    const [, , friseCitations] = await Promise.all([loadSiteSources(), ensureDossierIndexLoaded(true), loadFriseSourceCitations().catch(() => [] as SourceCitation[])]);
     manualList.innerHTML = "";
     siteSources.forEach((s) => {
       const row = document.createElement("div");
@@ -649,7 +670,7 @@ export function initSearchSystem(deps: {
     });
     if (!siteSources.length) manualList.innerHTML = '<p class="muted">Aucune source générale pour le moment.</p>';
 
-    const citations = buildSourceCitations();
+    const citations = [...buildSourceCitations(), ...friseCitations];
     citations.forEach(({ entry, source }) => {
       const row = document.createElement("div");
       row.className = "source-row-item";

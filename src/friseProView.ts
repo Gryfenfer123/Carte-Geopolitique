@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------------
 
 import "./friseProView.css";
+import { nombreDeLignes } from "./friseTitres";
 import { packLane, type PackItem } from "./friseProLayout";
 
 export type ProEvent = {
@@ -37,8 +38,6 @@ export function buildProLanes(a: ProArgs): ProLanes {
   const root = document.createElement("div");
   root.className = "tl-pro-lanes";
   const cards = new Map<string, HTMLElement>();
-  const cardH = a.rowPx - 12;
-
   const gutter = (lane: { name: string; color: string; count: number; hidden: boolean; key?: string }): HTMLElement => {
     const g = document.createElement("div");
     g.className = "tl-pro-gutter";
@@ -89,19 +88,23 @@ export function buildProLanes(a: ProArgs): ProLanes {
       continue;
     }
     const sized = lane.events.map((e) => {
-      const w = Math.min(Math.max(a.textWidth(e.title) + 30, 118), 252);
+      const w = Math.min(Math.max(a.textWidth(e.title) + 30, 118), 280);
       return { e, w, span: Math.max(w, e.x2 - e.x) };
     });
+    // Titre jamais coupé : si un titre long ne tient pas sur 2 lignes, les cartes de ce couloir sont un peu plus hautes.
+    const lignesMax = Math.min(5, sized.reduce((m, s) => Math.max(m, nombreDeLignes(s.e.title, s.w - 22, a.textWidth)), 2));
+    const rowPx = a.rowPx + (lignesMax - 2) * 17;
+    const cardH = rowPx - 12;
     const items: PackItem[] = sized.map((s) => ({ id: s.e.id, x: s.e.x, w: s.span, priority: s.e.priority }));
     const packed = packLane(items, a.cap);
     const rows = Math.max(1, packed.rows);
     const dotsH = packed.dots.length ? 24 : 0;
-    track.style.height = rows * a.rowPx + dotsH + 10 + "px";
+    track.style.height = rows * rowPx + dotsH + 10 + "px";
     const byId = new Map(sized.map((s) => [s.e.id, s]));
     for (const [id, r] of packed.row) {
       const s = byId.get(id)!;
       const e = s.e;
-      const top = 8 + r * a.rowPx;
+      const top = 8 + r * rowPx;
       if (e.x2 - e.x > 6) {
         const bar = document.createElement("span");
         bar.className = "tl-card-span";
@@ -142,7 +145,7 @@ export function buildProLanes(a: ProArgs): ProLanes {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "tl-dotchip";
-      dot.style.cssText = `left:${e.x - 6}px;top:${rows * a.rowPx + 14}px;background:${lane.color}`;
+      dot.style.cssText = `left:${e.x - 6}px;top:${rows * rowPx + 14}px;background:${lane.color}`;
       dot.title = e.dateText + " — " + e.title;
       dot.addEventListener("click", (ev) => {
         ev.stopPropagation();

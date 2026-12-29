@@ -34,6 +34,7 @@ import { blocVueHistorique } from "./pontHistoire";
 import { initFriseImmersive } from "./friseImmersive";
 import { initFriseMulti } from "./friseMulti";
 import { initFriseReigns } from "./friseReignsUi";
+import "./friseLegendeBas.css"; // légende en bas + titres jamais coupés
 import "./friseTheme.css"; // en dernier : redéfinit l'apparence des feuilles de style ci-dessus
 import { buildSubPreview, loadSubPreview } from "./friseSubPreview";
 import {

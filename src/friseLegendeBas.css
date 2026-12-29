@@ -1,0 +1,31 @@
+/* ===========================================================================
+   Frises : légende des catégories en BAS de l'écran + titres d'événements jamais coupés.
+   Chargée après les autres feuilles de frise (ses règles l'emportent).
+   =========================================================================== */
+
+/* --- Légende en bas : toujours visible, compacte, ne couvre rien (elle prend sa propre place sous la frise) --- */
+#timeline-view #timeline-legend {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  padding: 7px 14px; margin: 0; border: 0; border-top: 1px solid var(--surface-border);
+  background: var(--surface); max-height: 84px; overflow-y: auto; overscroll-behavior: contain;
+}
+#timeline-view #timeline-legend .tl-legend-chip { padding: 2px 9px; font-size: 12px; white-space: nowrap; gap: 5px; }
+#timeline-view #timeline-legend .tl-legend-dot { width: 9px; height: 9px; }
+
+/* Petits écrans : une seule rangée qui défile sur le côté (peu de hauteur prise à la chronologie) */
+@media (max-width: 700px) {
+  #timeline-view #timeline-legend {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: none; padding: 5px 10px; gap: 6px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  }
+  #timeline-view #timeline-legend .tl-legend-chip,
+  #timeline-view #timeline-legend .tl-legend-all { flex: 0 0 auto; }
+}
+
+/* --- Titres d'événements : retour à la ligne propre, jamais de coupure --- */
+#timeline-view .tl-acard-title {
+  display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; hyphens: auto; white-space: normal;
+}
+#timeline-view .tl-card-t {
+  display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; hyphens: auto;
+}
