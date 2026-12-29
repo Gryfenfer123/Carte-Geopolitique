@@ -1,6 +1,7 @@
 // Écran « fiche » d'un élément de la carte — même langage graphique que la fiche d'un État historique (classes .fe de
 // design/fiche-etat.css). Chargé à la demande (ficheElementLien.ts). Tout texte venant des données passe par textContent.
 
+import { drapeauxTerritoire } from "./drapeauxTerritoires";
 import { editeurFiche } from "./ficheEditionUi";
 import { chargerFiche, enregistrerFiche, retablirFiche } from "./ficheEditionStore";
 import { sectionsDepart } from "./ficheEditionModel";
@@ -160,6 +161,8 @@ class EcranElement {
     if (mon !== this.tour) return;
 
     const titre = el("h2", "fe-titre", element.nom);
+    const drapeaux = drapeauxTerritoire(ref.categorie, ref.slug);
+    if (drapeaux) titre.prepend(drapeaux);
     const identite = el("div", "fe-identite", el("p", "fe-surtitre", element.surtitre ?? info.singulier), titre);
     const actions = el("div", "fe-actions");
     if (element.lon !== null) {
@@ -280,12 +283,17 @@ class EcranElement {
     for (const v of tous) {
       if (v.slug === ref.slug) {
         const courant = el("li", "courant", el("span", "fe-membre-nom", v.nom));
+        const sien = drapeauxTerritoire(ref.categorie, v.slug);
+        if (sien) courant.firstElementChild!.prepend(sien);
         courant.setAttribute("aria-current", "true");
         liste.append(courant);
         continue;
       }
       const b = bouton("", "fe-membre", () => this.aller({ categorie: ref.categorie, slug: v.slug }));
-      b.append(el("span", "fe-membre-nom", v.nom));
+      const nom = el("span", "fe-membre-nom", v.nom);
+      const petit = drapeauxTerritoire(ref.categorie, v.slug);
+      if (petit) nom.prepend(petit);
+      b.append(nom);
       liste.append(el("li", null, b));
     }
     const pluriel = CATEGORIES[ref.categorie].pluriel;

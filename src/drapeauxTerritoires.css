@@ -1,0 +1,5 @@
+/* Drapeaux des territoires : hauteur liée à la taille du texte voisin, liseré pour les drapeaux blancs. */
+.dr-terr { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-right: 8px; vertical-align: -0.1em; }
+.dr-terr img { height: 0.9em; aspect-ratio: 4 / 3; border-radius: 2px; box-shadow: 0 0 0 1px rgba(20, 30, 50, 0.22); }
+/* Carte du tableau « Favoris » : le visuel remplace le drapeau de pays. */
+.tableau .tb-visuel-drapeau .dr-terr { margin: 0; justify-content: center; font-size: 32px; vertical-align: 0; }

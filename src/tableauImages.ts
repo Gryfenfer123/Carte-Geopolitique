@@ -5,6 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { flagSvgSpan, loadCountryNameData } from "./countryNames";
 import { parsePhotoFraming } from "./photoFraming";
+import { drapeauxTerritoire } from "./drapeauxTerritoires";
 
 export type Visuel =
   | { genre: "drapeau"; creer: () => HTMLElement | null }
@@ -37,7 +38,10 @@ export async function chargerVisuels(supabase: SupabaseClient, isoPays: (slug: s
     if (genre === "country") pays.push({ ref, slug: id });
     else if (genre === "group") groupes.push({ ref, id });
     else if (TABLES[genre]) (parTable.get(genre) ?? parTable.set(genre, []).get(genre)!).push({ ref, id });
-    else out.set(ref, null);
+    else if (genre === "element") {
+      const [categorie, slug] = id.split(":");
+      out.set(ref, drapeauxTerritoire(categorie, slug) ? { genre: "drapeau", creer: () => drapeauxTerritoire(categorie, slug) } : null);
+    } else out.set(ref, null);
   }
   const drapeaux = async () => {
     if (!pays.length) return;

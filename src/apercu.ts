@@ -3,6 +3,7 @@
 // L'encadré est l'ancien panneau #infra-panel, réduit à la hauteur de son contenu (design/apercu.css).
 import "./design/apercu.css";
 import { boutonFicheElement } from "./ficheElementLien";
+import { drapeauxTerritoire } from "./drapeauxTerritoires";
 import type { CarteFiches } from "./ficheElement";
 import type { Categorie } from "./ficheElementModel";
 import { enregistrerNote, noteCorrigee, preparerNotes } from "./notesCarte";
@@ -78,7 +79,10 @@ function noteDe(a: Apercu): string {
 }
 
 function dessiner(a: Apercu): void {
-  document.getElementById("infra-panel-title")!.textContent = a.nom;
+  const titre = document.getElementById("infra-panel-title")!;
+  titre.textContent = a.nom;
+  const drapeaux = drapeauxTerritoire(a.categorie, a.slug);
+  if (drapeaux) titre.prepend(drapeaux);
   const corps = document.getElementById("infra-panel-body")!;
   corps.classList.remove("empty");
   corps.replaceChildren(noeud("p", "ap-type", a.type));

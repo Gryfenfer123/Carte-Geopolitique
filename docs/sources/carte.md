@@ -264,3 +264,23 @@ Fiches et carte générées par `scripts/lancement/generer.py`. Chaque rubrique 
 | Danemark : 4 régions au 1er janvier 2027 | Loi danoise ; Region Hovedstaden | https://www.retsinformation.dk/eli/lta/2026/56/pdf · https://www.regionh.dk/english/politics/ | Officielle | Faisant autorité |
 
 Laissé vide faute de source branchée : population et superficie (sauf Danemark, et superficie en Nouvelle-Zélande), certains chefs-lieux.
+
+## Drapeaux des territoires ultramarins (2026-12-29)
+
+Images : paquet npm `flag-icons` 7.10.0, dossier `flags/4x3` (https://github.com/lipis/flag-icons), licence MIT copiée dans `public/drapeaux/territoires/LICENSE-flag-icons.txt` ; même collection que les drapeaux des pays du site. Exception à la règle « Wikimedia Commons » : ce n'est pas un fichier Commons.
+
+Règle : seulement un drapeau ou emblème propre au territoire. Sources de son existence et de son statut (consultées le 2026-12-29) :
+
+| Territoires (identifiant) | Source | Fiabilité |
+|---|---|---|
+| polynesie-francaise, nouvelle-caledonie (deux drapeaux à statut égal), les 14 territoires britanniques et dépendances hors Ascension et Tristan (Sainte-Hélène pour le groupe), porto-rico, guam, iles-vierges-americaines, samoa-americaines, mariannes-du-nord, aruba, curacao, sint-maarten, groenland, iles-feroe, iles-cook, niue, tokelau, ile-christmas (« territorial flag »), ile-norfolk | CIA, The World Factbook, rubrique « Flag », copie https://github.com/factbook/factbook.json (domaine public) | référence unique, copie secondaire d'une publication arrêtée |
+| ile-christmas, ile-norfolk (recoupement) | Department of the Prime Minister and Cabinet (Australie), https://www.pmc.gov.au/resources/australian-symbols-booklet/state-and-territory-symbols/symbols-other-territories-australia | autorité |
+| tokelau (recoupement) | Gouvernement de Tokelau, https://www.tokelau.org.nz/About+Us/Government/Tokelau+Flag+and+National+Symbol.html | autorité |
+| martinique (adopté le 2 février 2023 ; drapeau culturel) | Société française de vexillologie, https://drapeaux-sfv.org/drapeaux-de-france/collectivites-territoriales/departements-d-outre-mer/Departements-d-outre-mer | bonne, une source |
+| terres-australes-et-antarctiques-francaises (arrêté 2007-18 du 23 février 2007) | Flags of the World, https://crwflags.com/FOTW/Flags/tf.html | bonne, une source citant le journal officiel des TAAF |
+| sainte-helene-ascension-tristan : Ascension (2013), Tristan da Cunha (2002) | https://en.wikipedia.org/wiki/Flags_of_Saint_Helena,_Ascension_and_Tristan_da_Cunha et https://crwflags.com/FOTW/flags/sh-ac.html | moyenne (Wikipédia = piste) ; à recouper avec les sites des deux gouvernements |
+| acores (décret régional 4/79/A) | Journal officiel des Açores, https://jo.azores.gov.pt/api/public/ato/7bd389cc-f64f-450a-9987-bc0772d3e7b9/pdfOriginal | autorité |
+| madere (décret régional 30/78/M) | Diário da República, https://diariodarepublica.pt/dr/detalhe/decreto-regional/30-1978-329671 | autorité |
+| canaries | Gouvernement des Canaries, https://www3.gobiernodecanarias.org/noticias/identidad | autorité |
+
+Sans drapeau, volontairement : guadeloupe, guyane, la-reunion, mayotte, saint-pierre-et-miquelon, saint-barthelemy, saint-martin, wallis-et-futuna, clipperton (pas de drapeau local officiel établi) ; akrotiri, dhekelia, pays-bas-caribeens (les trois îles ont chacune le leur, absent de la collection), svalbard, jan-mayen, ile-bouvet, iles-cocos (drapeau local non adopté officiellement), iles-heard-et-macdonald.
