@@ -38,7 +38,7 @@ export function initBoutonOutreMer(): { pays: (isoA3: string) => void } {
     pays(isoA3) {
       etat = etatDuPays(isoA3);
       el.hidden = !etat;
-      const suivant = document.querySelector("#fiche-panel .bouton-classement:not(.bouton-om)");
+      const suivant = document.querySelector("#fiche-panel .bouton-classement:not(.bouton-om):not(.bouton-sub)");
       if (suivant && suivant.previousElementSibling !== el) suivant.before(el);
       else if (!suivant && !el.isConnected) document.querySelector('#fiche-panel [data-sec="liens"]')?.before(el);
       // L'affichage suit la fiche ouverte : même pays → inchangé ; autre pays → ses territoires (ou rien).

@@ -169,3 +169,21 @@ dans les territoires contestés.
 Sources : Assemblée générale de l'ONU, résolution 68/262 (https://docs.un.org/fr/A/RES/68/262) et
 résolution 80/223 (https://digitallibrary.un.org/record/4098518/files/A_RES_80_223-EN.pdf).
 
+
+## Subdivisions administratives (2026-12-29)
+
+Fichiers `public/data/raw/subdivisions/`, construits par `scripts/subdivisions/` (`telecharger.sh` puis `construire.mjs`).
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Tracés (21 pays hors Royaume-Uni) | Natural Earth 5.1.2, « admin 1 » 1:10m | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson | domaine public | jeu cartographique de référence ; statuts et noms corrigés dans `noms.mjs` |
+| Tracés, noms et types (Royaume-Uni) | Office for National Statistics, Counties and Unitary Authorities, décembre 2025 | https://geoportal.statistics.gov.uk/ | Open Government Licence v3 | référence officielle |
+| Population 2024 et superficie 2023 (pays européens) | Eurostat, `demo_r_pjanaggr3` et `reg_area3` ; contours NUTS 2024 (GISCO) pour le rapprochement | https://ec.europa.eu/eurostat/web/main/data/database | réutilisation autorisée avec mention | référence officielle |
+| Population 2025 (États-Unis) | US Census Bureau, NST-EST2025 | https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/ | domaine public | référence officielle |
+| Population 2022 et superficie (Brésil) | IBGE, recensement 2022, tableau 4714 | https://sidra.ibge.gov.br/tabela/4714 | réutilisation avec mention | référence officielle |
+| Chefs-lieux des départements | INSEE, Code officiel géographique 2025 ; noms par geo.api.gouv.fr | https://www.insee.fr/fr/information/8377162 | Licence Ouverte | référence officielle |
+| Autres capitales | gardées seulement quand Natural Earth « populated places » ET GeoNames (PPLA) désignent la même ville | https://download.geonames.org/export/dump/ | CC BY 4.0 (GeoNames) | 2 sources concordantes |
+| Crimée et Sébastopol retirées de la Russie | Assemblée générale de l'ONU, résolution 68/262 | https://docs.un.org/fr/A/RES/68/262 | — | référence |
+
+**Laissé vide faute de source branchée** : population et superficie du Canada, Mexique, Russie, Inde, Chine, Japon, Australie, Royaume-Uni ; capitales non confirmées par les deux sources ; capitales des districts britanniques.
+Les noms français et les types de statut (`noms.mjs`) sont les dénominations usuelles ; à relire pays par pays si un doute apparaît.

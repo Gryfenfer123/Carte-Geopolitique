@@ -50,6 +50,8 @@ import { initRetourLecture } from "./retourLecture";
 import type { Ouverture } from "./classement";
 import { initBoutonClassement } from "./boutonClassement";
 import { initBoutonOutreMer } from "./outreMerFiche";
+import { initBoutonSubdivisions } from "./subdivisionsFiche";
+import { brancherSubdivisions } from "./subdivisions";
 import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
@@ -661,10 +663,12 @@ void installerMenuIndicateurs({
 });
 const boutonClassement = initBoutonClassement();
 const boutonOutreMer = initBoutonOutreMer();
+const boutonSubdivisions = initBoutonSubdivisions();
 const devisesCarte = initDevisesCarte(supabase, () => showTransientBanner("La fenêtre des monnaies n'a pas pu être chargée."));
 ficheDeps.renderFicheIndicator = (container, country) => {
   boutonClassement.pays(country.isoA3);
   boutonOutreMer.pays(country.isoA3);
+  boutonSubdivisions.pays(country.isoA3, frenchCountryName(country.name));
   devisesCarte.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
@@ -824,7 +828,6 @@ function resetOverlay() {
   indicatorsRedraw?.();
   linksRedraw?.();
   poiRedraw?.();
-  redrawSubdivisions();
 }
 
 map.on("move", placerOverlay);
@@ -1107,13 +1110,7 @@ const gRiversHit = overlayG.append("g").attr("id", "rivers-hit-layer").style("di
 // Lacs : calque dédié, caché par défaut, activé via la même case à cocher
 // que les fleuves ("Fleuves & lacs" — fusion identique à l'artifact v66).
 const gLakes = overlayG.append("g").attr("id", "lakes-layer").style("display", "none");
-// Subdivisions administratives par pays (demande de Martin, 2026-10-16,
-// voir redrawSubdivisions() plus bas et src/links.ts/SUBDIVISION_AVAILABLE_TYPES)
-// — pas de chip de légende dédiée : purement piloté par le niveau de zoom
-// (SUBDIVISION_MIN_ZOOM) croisé avec la liste des pays activés dans leur
-// fiche, comme les capitales (CITY_LABEL_MIN_ZOOM) ci-dessous.
 habillerTimbre(document.getElementById("infra-panel")!); // même timbre que la fiche d'un pays
-const gSubdivisions = overlayG.append("g").attr("id", "subdivisions-layer").style("display", "none");
 // Noms des océans (option « Océans » de la légende, indépendante des autres calques) — voir oceansCarte.ts.
 const gOceans = overlayG.append("g").attr("id", "oceans-layer").style("display", "none").style("pointer-events", "none");
 // Liens entre pays/groupes (diplomatie/conflit/économie/culture/autre) —
@@ -1207,7 +1204,6 @@ linksSystem = initLinksSystem({
   showTip: (event, label) => showEntityTip(event, label),
   hideTip: () => hideEntityTip(),
   selectEntity: (kind, id) => selectLinkEntity(kind, id),
-  onSubdivisionSettingChanged: () => redrawSubdivisions(),
 });
 linksRedraw = linksSystem.redraw;
 
@@ -1338,54 +1334,6 @@ const baseSymbol = d3.symbol().type(d3.symbolStar).size(38);
 // distingue confortablement les villes individuellement, comme k≥2.4 dans
 // l'artifact — comme seuil équivalent le plus proche.
 const CITY_LABEL_MIN_ZOOM = 6;
-
-// Subdivisions administratives par pays (demande de Martin, 2026-10-16,
-// voir SUBDIVISION_AVAILABLE_TYPES dans src/links.ts et
-// supabase/schema_v26.sql). Seuil de zoom à partir duquel les limites
-// deviennent utiles (en-dessous, un pays entier occupe déjà peu de place à
-// l'écran, voir chaque subdivision ne ferait qu'ajouter du bruit) — même
-// logique que CITY_LABEL_MIN_ZOOM ci-dessus.
-const SUBDIVISION_MIN_ZOOM = 4;
-type SubdivisionFeature = GeoJSON.Feature<GeoJSON.Geometry, { name: string; type: string }>;
-const subdivisionDataCache = new Map<string, SubdivisionFeature[] | null>();
-async function loadSubdivisionFile(file: string): Promise<SubdivisionFeature[] | null> {
-  if (subdivisionDataCache.has(file)) return subdivisionDataCache.get(file)!;
-  try {
-    const res = await fetch(import.meta.env.BASE_URL + "data/raw/subdivisions/" + file);
-    if (!res.ok) throw new Error(String(res.status));
-    const fc = (await res.json()) as GeoJSON.FeatureCollection<GeoJSON.Geometry, { name: string; type: string }>;
-    subdivisionDataCache.set(file, fc.features);
-    return fc.features;
-  } catch (err) {
-    console.error("Échec de chargement des subdivisions " + file + " :", err);
-    subdivisionDataCache.set(file, null);
-    return null;
-  }
-}
-// Redessine le calque des subdivisions — appelé au zoom/déplacement
-// (même déclencheur que redrawInfraLayers, voir map.on("zoom viewreset
-// move", ...) plus bas) et après tout changement de réglage dans la fiche
-// pays (onSubdivisionSettingChanged, voir l'appel à initLinksSystem).
-async function redrawSubdivisions() {
-  if (!linksSystem) return;
-  const zoom = map.getZoom();
-  const enabled = linksSystem.listEnabledSubdivisionCountries();
-  if (zoom < SUBDIVISION_MIN_ZOOM || !enabled.length) {
-    gSubdivisions.style("display", "none");
-    return;
-  }
-  const lists = await Promise.all(enabled.map((e) => loadSubdivisionFile(e.file)));
-  const all = lists.flat().filter((f): f is SubdivisionFeature => !!f);
-  gSubdivisions.style("display", null);
-  gSubdivisions
-    .selectAll<SVGPathElement, SubdivisionFeature>("path.subdivision-boundary")
-    .data(all)
-    .join("path")
-    .attr("class", "subdivision-boundary")
-    .attr("d", (d) => geoPath(d as unknown as GeoJSON.GeoJSON) || "")
-    .on("mousemove", (event, d) => showEntityTip(event, d.properties.name))
-    .on("mouseleave", hideEntityTip);
-}
 
 const calqueVisible = (g: d3.Selection<SVGGElement, unknown, HTMLElement | null, unknown>) =>
   g.node()!.style.display !== "none";
@@ -1748,6 +1696,7 @@ brancherFichesUnesco({
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
 brancherLegendeUnesco();
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
+brancherSubdivisions(map, { survol: showEntityTip, finSurvol: hideEntityTip, occupe: () => poiSystem.isPlacementActive() });
 brancherOutreMer(map, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,

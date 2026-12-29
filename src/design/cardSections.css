@@ -88,7 +88,6 @@
 .card-sec .fiche-links-header { justify-content: flex-end; }
 .card-sec .fiche-links-header > span { display: none; }
 .card-sec .fiche-links-visibility { margin: 4px 0; font: 500 13px/1.35 var(--font-ui); color: var(--d-ink); }
-.card-sec .fiche-subdivisions-type { font: 500 12.5px var(--font-ui); background: var(--d-well); border: 1.5px solid var(--d-line); color: var(--d-ink); border-radius: var(--d-r-s); padding: 3px 7px; }
 /* Le curseur de période est celui du reste du site (shell.css) ; on lui laisse seulement la place de ses étiquettes d'années, qui dépassent de la piste. */
 .card-sec .fiche-timeline { margin: 12px 0 4px; }
 .card-sec .fiche-timeline .rs-track { margin: 24px 20px 8px; }

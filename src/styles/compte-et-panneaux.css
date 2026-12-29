@@ -349,17 +349,7 @@ path.special {
   cursor: pointer;
 }
 
-/* Subdivisions administratives (demande de Martin, 2026-10-16) — juste un
-   tracé de limite, pas de remplissage (ne doit pas masquer la couleur du
-   pays/les autres calques), discret mais net au zoom où il apparaît. */
-.subdivision-boundary {
-  fill: none;
-  stroke: var(--text-dim);
-  stroke-width: 0.6px;
-  stroke-dasharray: 2.5 1.5;
-  pointer-events: stroke;
-  cursor: default;
-}
+
 
 .city-dot {
   /* capitales : gros point rouge cerclé de blanc (demande de Martin, 2026-12-28) */

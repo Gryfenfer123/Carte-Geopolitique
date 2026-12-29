@@ -7,6 +7,6 @@
 // styles des liens (src/styles/fin.css, coque-et-controles.css), éléments #toggle-all-links et #timeline-bar
 // (src/mainGabarit.ts), recherche (src/search.ts), table `country_links`.
 // Pour le réafficher : passer la valeur à true.
-// NB : src/links.ts porte AUSSI les subdivisions administratives (États-Unis), qui restent visibles.
+// NB : les subdivisions administratives ont leur propre module (src/subdivisions.ts).
 // ---------------------------------------------------------------------------
 export const LIENS_ENTRE_PAYS_VISIBLES: boolean = false;
