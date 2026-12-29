@@ -42,4 +42,12 @@ assert.notDeepEqual(complementsDe("USA", "USA"), complementsDe("CHE", "CHE"));
 assert.ok(complementsDe("POL", "POL").includes("Sources"), "pays sans liste propre : liste générale");
 for (const iso of Object.keys(SUBDIVISIONS)) for (const n of SUBDIVISIONS[iso]) assert.ok(complementsDe(iso, n.fichier).length > 0);
 for (const c of ["Délimitation maritime", "Statut juridique", "Accords éventuels", "Contestations", "Sources"]) assert.ok(COMPLEMENTS_ZEE.includes(c), c);
+// Deux carrés voisins : une seule limite intérieure, le reste est le contour.
+{
+  const { separer } = await import(D + "subdivisionsModel.js");
+  const carre = (x) => ({ type: "Polygon", coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] });
+  const r = separer([carre(0), carre(1)]);
+  const segments = (l) => l.reduce((n, s) => n + s.length - 1, 0);
+  if (segments(r.internes) !== 1 || segments(r.externes) !== 6) throw new Error("separer : " + JSON.stringify(r));
+}
 console.log("affichageMultiple : OK");

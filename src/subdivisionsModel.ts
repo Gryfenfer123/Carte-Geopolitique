@@ -116,3 +116,35 @@ export function traits(zoom: number): { trait: number; lisere: number; opacite: 
   if (zoom < 9) return { trait: 1.5, lisere: 3.6, opacite: 1 };
   return { trait: 2, lisere: 4.4, opacite: 1 };
 }
+
+/**
+ * Sépare les tracés d'un découpage : une limite partagée par deux subdivisions est INTÉRIEURE (rendue une seule fois),
+ * une limite à un seul côté est le CONTOUR du pays (frontière ou côte). Lecture seule : les géométries ne changent pas.
+ */
+export function separer(geometries: { type: string; coordinates?: unknown }[]): { internes: [number, number][][]; externes: [number, number][][] } {
+  const anneaux: number[][][] = [];
+  for (const g of geometries) {
+    if (g.type === "Polygon") anneaux.push(...(g.coordinates as number[][][]));
+    if (g.type === "MultiPolygon") for (const p of g.coordinates as number[][][][]) anneaux.push(...p);
+  }
+  const cle = (a: number[], b: number[]) => {
+    const x = `${a[0]},${a[1]}`, y = `${b[0]},${b[1]}`;
+    return x < y ? `${x};${y}` : `${y};${x}`;
+  };
+  const compte = new Map<string, number>();
+  for (const r of anneaux) for (let i = 1; i < r.length; i++) compte.set(cle(r[i - 1], r[i]), (compte.get(cle(r[i - 1], r[i])) ?? 0) + 1);
+  const internes: [number, number][][] = [], externes: [number, number][][] = [];
+  const faits = new Set<string>();
+  for (const r of anneaux) {
+    let cible: [number, number][][] | null = null;
+    for (let i = 1; i < r.length; i++) {
+      const k = cle(r[i - 1], r[i]);
+      const liste = faits.has(k) ? null : (compte.get(k) ?? 0) > 1 ? internes : externes;
+      faits.add(k);
+      if (liste && liste === cible) liste[liste.length - 1].push([r[i][0], r[i][1]]);
+      else if (liste) liste.push([[r[i - 1][0], r[i - 1][1]], [r[i][0], r[i][1]]]);
+      cible = liste;
+    }
+  }
+  return { internes, externes };
+}

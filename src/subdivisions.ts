@@ -5,7 +5,7 @@ import L from "leaflet";
 import "./subdivisions.css";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { complementsDe, lignesDe, PRECISIONS, traits as epaisseurs, type Proprietes } from "./subdivisionsModel";
+import { complementsDe, lignesDe, PRECISIONS, separer, traits as epaisseurs, type Proprietes } from "./subdivisionsModel";
 
 type Trait = GeoJSON.Feature<GeoJSON.Geometry, Proprietes>;
 export type OptionsSubdivisions = {
@@ -15,14 +15,17 @@ export type OptionsSubdivisions = {
 };
 export type Montre = { iso3: string; fichier: string; pays: string };
 
-// Trait clair sur liseré sombre (demande de Martin, 2026-12-29) ; le remplissage jaune très léger est inchangé.
+// Limites intérieures : trait clair sur liseré sombre ; contour du pays : trait sombre, comme une frontière nationale
+// (demande de Martin, 2026-12-29). Le remplissage jaune très léger est inchangé.
 const COULEUR_TRAIT = "#fff8e1", COULEUR_LISERE = "#12172b";
 const auRepos = (z: number): L.PathOptions => {
   const e = epaisseurs(z);
-  return { color: COULEUR_TRAIT, weight: e.trait, opacity: e.opacite, fillColor: "#e9c46a", fillOpacity: 0.03 };
+  return { stroke: false, color: COULEUR_TRAIT, weight: e.trait, fillColor: "#e9c46a", fillOpacity: 0.03 };
 };
-const auSurvol = (z: number): L.PathOptions => ({ weight: epaisseurs(z).trait + 1.3, opacity: 1, fillOpacity: 0.25 });
-const lisere = (z: number): L.PathOptions => ({ color: COULEUR_LISERE, weight: epaisseurs(z).lisere, opacity: 0.6 * epaisseurs(z).opacite, fill: false });
+const auSurvol = (z: number): L.PathOptions => ({ stroke: true, weight: epaisseurs(z).trait + 1.3, opacity: 1, fillOpacity: 0.25 });
+const lisere = (z: number): L.PathOptions => ({ color: COULEUR_LISERE, weight: epaisseurs(z).lisere, opacity: 0.6 * epaisseurs(z).opacite });
+const interne = (z: number): L.PathOptions => ({ color: COULEUR_TRAIT, weight: epaisseurs(z).trait, opacity: epaisseurs(z).opacite });
+const contour = (z: number): L.PathOptions => ({ color: COULEUR_LISERE, weight: epaisseurs(z).trait + 0.4, opacity: 0.95 });
 // Pas de fiche complète pour une subdivision (pour l'instant) : l'encadré est « sansFiche », rien n'est appelé ici.
 const SANS_FICHE: CarteFiches = { trouver: () => null, lister: () => [], voir: () => {}, contenu: async () => undefined };
 
@@ -66,15 +69,21 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
   map.createPane("subdivisions").style.zIndex = "415"; // au-dessus des pays (400), sous les outre-mers (420)
   const rendu = L.svg({ pane: "subdivisions", padding: 0.3 });
   // Tous les liserés sous tous les traits, sinon celui d'une région assombrirait la limite de sa voisine.
-  map.createPane("subdivisions-lisere").style.zIndex = "414";
-  map.getPane("subdivisions-lisere")!.style.pointerEvents = "none";
-  const renduLisere = L.svg({ pane: "subdivisions-lisere", padding: 0.3 });
-  type Pose = { montre: Montre; calque: L.LayerGroup; couches: L.GeoJSON[]; liseres: L.GeoJSON[] };
+  // Volets sans clic : le liseré sous les surfaces, les traits au-dessus.
+  const volet = (nom: string, z: number) => {
+    const p = map.createPane(nom);
+    p.style.zIndex = String(z);
+    p.style.pointerEvents = "none";
+    return L.svg({ pane: nom, padding: 0.3 });
+  };
+  const renduLisere = volet("subdivisions-lisere", 414);
+  const renduTraits = volet("subdivisions-traits", 416);
+  type Pose = { montre: Montre; calque: L.LayerGroup; couches: L.GeoJSON[]; lignes: { trace: L.Polyline; style: (z: number) => L.PathOptions }[] };
   const calques = new Map<string, Pose>(); // ce qui est posé, par pays
   map.on("zoomend", () => {
     for (const pose of calques.values()) {
       for (const c of pose.couches) c.setStyle(auRepos(map.getZoom()));
-      for (const c of pose.liseres) c.setStyle(lisere(map.getZoom()));
+      for (const l of pose.lignes) l.trace.setStyle(l.style(map.getZoom()));
     }
   });
   // Vue à retrouver en masquant : seulement tant qu'un seul pays est affiché (à plusieurs, la carte ne saute pas).
@@ -107,7 +116,7 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
   masquer.hidden = true;
 
   function poser(m: Montre): void {
-    const pose: Pose = { montre: m, calque: L.layerGroup(), couches: [], liseres: [] };
+    const pose: Pose = { montre: m, calque: L.layerGroup(), couches: [], lignes: [] };
     calques.set(m.iso3, pose);
     const calque = pose.calque;
     charger(m.fichier)
@@ -139,13 +148,19 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
               edition: { categorie: "subdivision", cle: p.id, complements: complementsDe(m.iso3, m.fichier) },
             });
           });
-          const dessous = L.geoJSON(t, { interactive: false, style: () => ({ ...lisere(map.getZoom()), renderer: renduLisere, pane: "subdivisions-lisere" }) });
-          calque.addLayer(dessous);
-          pose.liseres.push(dessous);
           pose.couches.push(couche);
           calque.addLayer(couche);
           return couche;
         });
+        const { internes, externes } = separer(traits.map((t) => t.geometry as { type: string; coordinates?: unknown }));
+        const ligne = (l: [number, number][][], renderer: L.Renderer, pane: string, style: (z: number) => L.PathOptions) => {
+          const trace = L.polyline(l.map((s) => s.map(([lon, lat]) => L.latLng(lat, lon))), { ...style(map.getZoom()), renderer, pane, interactive: false });
+          calque.addLayer(trace);
+          pose.lignes.push({ trace, style });
+        };
+        ligne(internes, renduLisere, "subdivisions-lisere", lisere);
+        ligne(internes, renduTraits, "subdivisions-traits", interne);
+        ligne(externes, renduTraits, "subdivisions-traits", contour);
         calque.addTo(map);
         cadrer(couches, m.iso3);
       })

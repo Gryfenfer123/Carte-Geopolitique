@@ -69,5 +69,5 @@
   Vérifié : `typecheck`, `test:affichage-multiple` (libellés, tracés partagés, point de départ de l'édition, champs par type), navigateur d'essai (base simulée) : ZEE France puis Espagne ensemble (148 puis 177 tracés, pas de doublon), retrait d'un seul pays, bouton global ; subdivisions France+Espagne ensemble (version de `eec9059`) ; modifier/enregistrer/rouvrir/rétablir pour une ZEE et une subdivision ; visiteur et mode lecture : aucun bouton « Modifier » ; chevauchement légende/bouton corrigé. Non vérifié : écriture réelle dans la base en ligne avec un vrai compte (le navigateur d'essai simule `carte_fiches`), Nuit, téléphone, nombreux pays à la fois (lisibilité à grande échelle à juger par Martin), déploiement.
 
 ## 2026-12-29 (conversation « Global 4 ») — limites des subdivisions plus visibles
-Demande de Martin. Présentation seule (`src/subdivisions.ts`, `traits()` dans `subdivisionsModel.ts`) : trait clair sur liseré sombre
+Demande de Martin. Présentation seule (`src/subdivisions.ts`, `traits()` et `separer()` dans `subdivisionsModel.ts`) : limites intérieures en trait clair sur liseré sombre, contour du pays en sombre
 (volet séparé, sous tous les traits), épaisseur selon le zoom ; remplissage, données, tracés et clics inchangés.
