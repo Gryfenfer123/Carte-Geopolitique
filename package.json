@@ -33,7 +33,8 @@
     "test:infobulle": "tsc src/infobulleModel.ts --ignoreConfig --outDir node_modules/.cache/infobulle --module esnext --target es2020 --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/infobulle/package.json && node scripts/tests/infobulle.test.mjs",
     "test:unesco": "tsc src/unescoModel.ts --ignoreConfig --outDir node_modules/.cache/unesco --module esnext --target es2020 --lib es2020,dom --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/unesco/package.json && node scripts/tests/unesco.test.mjs",
     "test:frise-pdf": "tsc src/siteConfig.ts src/pdfProvenance.ts src/pdfVectoriel.ts src/friseExportModel.ts --ignoreConfig --outDir node_modules/.cache/frisepdf --module esnext --target es2022 --lib es2022,dom --moduleResolution bundler --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/frisepdf/package.json && sed -i 's#\"./pdfVectoriel\"#\"./pdfVectoriel.js\"#' node_modules/.cache/frisepdf/friseExportModel.js && node scripts/tests/friseExport.test.mjs",
-    "test:legal": "tsc src/legal/markdown.ts --ignoreConfig --outDir node_modules/.cache/legal --rootDir src --module esnext --target es2022 --moduleResolution bundler --strict && echo '{\"type\":\"module\"}' > node_modules/.cache/legal/package.json && node scripts/tests/legal.test.mjs"
+    "test:legal": "tsc src/legal/markdown.ts --ignoreConfig --outDir node_modules/.cache/legal --rootDir src --module esnext --target es2022 --moduleResolution bundler --strict && echo '{\"type\":\"module\"}' > node_modules/.cache/legal/package.json && node scripts/tests/legal.test.mjs",
+    "test:langues": "node scripts/test-langues.mjs"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

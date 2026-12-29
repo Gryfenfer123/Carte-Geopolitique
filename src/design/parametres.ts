@@ -9,6 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, verifierChangement, type Compte, type Role } from "./access";
 import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
+import { rubriqueLangue } from "../langues/reglage";
 import "./parametres.css";
 
 type Profil = { id: string; username: string | null; role: string } | null;
@@ -37,7 +38,7 @@ function creerPanneau(): HTMLElement {
   croix.type = "button";
   croix.setAttribute("aria-label", "Fermer");
   croix.addEventListener("click", () => p.classList.remove("open"));
-  p.append(croix, noeud("h2", undefined, "Paramètres"));
+  p.append(croix, noeud("h2", undefined, "Paramètres"), rubriqueLangue());
   const couleurs = document.getElementById("appearance-section"); // créée par src/indicators.ts, réutilisée telle quelle
   if (couleurs) { couleurs.hidden = false; p.appendChild(couleurs); }
   p.appendChild(noeud("div", "set-body"));

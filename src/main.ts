@@ -73,6 +73,7 @@ import { initTheme, initShell } from "./design";
 import { habillerTimbre } from "./design/timbreLateral";
 import { peutEditer } from "./design/access";
 import { majParametres } from "./design/parametres";
+import { initLangues } from "./langues/reglage";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
 import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
@@ -105,6 +106,7 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 // couvrir tout le viewport.
 app.innerHTML = GABARIT_APPLICATION;
 initShell(); // menu de gauche, recherche, légende… (src/design/shell.ts) — range les éléments ci-dessus sans changer leurs identifiants
+initLangues(supabase); // interface multilingue (docs/specs/langues.md)
 initNavHistory({ avertir: (m) => showTransientBanner(m) }); // bouton Retour du navigateur = ferme la couche du dessus (src/design/navHistory.ts)
 
 // #fiche-panel et les autres panneaux latéraux (.panel.side-panel) sont

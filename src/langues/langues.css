@@ -1,0 +1,25 @@
+/* Choix de la langue (Paramètres) et adaptation des écritures. */
+.set-langue .set-role { width: 100%; min-height: 40px; }
+/* Les polices du site n'ont ni l'arabe, ni le chinois, ni le cyrillique : polices de l'appareil. */
+:root:lang(ru) { --font-display: Georgia, "Times New Roman", serif; --font-ui: system-ui, "Segoe UI", Roboto, sans-serif; }
+:root:lang(ar) { --font-display: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", serif; --font-ui: "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif; }
+:root:lang(zh) { --font-display: "Noto Serif SC", "Songti SC", SimSun, serif; --font-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+/* Écriture de droite à gauche : la carte, les arbres et les frises gardent leur géométrie. */
+/* Les barres du haut et du bas gardent leur ordre (logo dans le coin), leur texte se lit de droite à gauche. */
+[dir="rtl"] #shell-top-left, [dir="rtl"] #shell-top-right, [dir="rtl"] .shell-dock, [dir="rtl"] #shell-dock { direction: ltr; }
+[dir="rtl"] .leaflet-container, [dir="rtl"] #genealogy-canvas-wrap, [dir="rtl"] #timeline-stage { direction: ltr; }
+[dir="rtl"] .leaflet-popup-content, [dir="rtl"] .leaflet-tooltip, [dir="rtl"] #tl-point-card, [dir="rtl"] #tl-hover-card { direction: rtl; }
+/* Les libellés longs passent à la ligne au lieu de déborder. */
+:root:not(:lang(fr)) #rail .rail-item .rail-label { white-space: normal; hyphens: auto; overflow-wrap: anywhere; line-height: 1.1; max-width: 100%; }
+@media (max-width: 640px) { :root:not(:lang(fr)) #rail .rail-item .rail-label { font-size: 9.5px; } }
+/* Titres écrits par la feuille de style. */
+:root:lang(en) #legend::before { content: "Map layers"; }
+:root:lang(es) #legend::before { content: "Capas del mapa"; }
+:root:lang(it) #legend::before { content: "Livelli della mappa"; }
+:root:lang(pt) #legend::before { content: "Camadas do mapa"; }
+:root:lang(de) #legend::before { content: "Kartenebenen"; }
+:root:lang(nl) #legend::before { content: "Kaartlagen"; }
+:root:lang(ar) #legend::before { content: "طبقات الخريطة"; }
+:root:lang(zh) #legend::before { content: "地图图层"; }
+:root:lang(ru) #legend::before { content: "Слои карты"; }
+:root:not(:lang(fr)) .ci-tab-nom { white-space: normal; hyphens: auto; line-height: 1.15; }
