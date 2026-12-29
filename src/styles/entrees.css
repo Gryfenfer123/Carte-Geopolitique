@@ -64,20 +64,6 @@
   box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
   border-color: var(--accent);
 }
-.frise-open-icon {
-  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
-  background: var(--accent);
-  display: inline-block; position: relative;
-}
-.frise-open-icon::before {
-  content: ""; position: absolute; left: 7px; right: 7px; top: 15px; height: 2px;
-  background: var(--surface);
-}
-.frise-open-icon::after {
-  content: ""; position: absolute; left: 9px; top: 9px; width: 5px; height: 5px;
-  border-radius: 50%; background: var(--surface);
-  box-shadow: 9px 4px 0 var(--surface), 9px -4px 0 var(--surface);
-}
 .frise-open-label {
   font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text);
   letter-spacing: 0.2px;

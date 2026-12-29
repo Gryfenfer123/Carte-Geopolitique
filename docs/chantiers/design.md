@@ -5,6 +5,8 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+
+- **2026-12-29** (demande de Martin) : nouveaux pictogrammes des encadrés d'ouverture — frise (axe et repères), arbre généalogique (couple et enfants), hémicycle (sièges en demi-cercle) —, médaillons de 32 px aux teintes beurre / lilas / ciel. Module `src/pictosOuverture.ts` + `.css` (dessins maison, aucune source externe).
 - 2026-12-29 — Cadrage « Amérique du Nord » resserré sur les terres continentales (îles arctiques et Groenland ne fixent plus le cadre), demande de Martin.
 - 2026-12-28 — **Menu « Continents » : cadrage au plus près** (demande de Martin) : continent entier, centré dans la place réellement libre (menus et panneau ouvert déduits), zoom fractionnaire pour ces vues, Antarctique posé au-dessus des boutons. Modules `continentsCarte.ts`, `continentsModel.ts`.
   Prochaine étape : revue de Martin sur son écran.

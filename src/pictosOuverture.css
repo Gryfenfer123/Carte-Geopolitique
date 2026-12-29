@@ -1,0 +1,11 @@
+/* Médaillons des encadrés d'ouverture : même taille pour les trois, fond pastel propre à chaque catégorie
+   (les couleurs des bordures des encadrés), trait à l'encre. Lisible en thème clair comme en thème sombre. */
+#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--d-ink);
+  background: color-mix(in srgb, var(--picto-teinte) 55%, var(--d-paper));
+}
+#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) svg { width: 22px; height: 22px; }
+#dossier-view .frise-open-icon { --picto-teinte: var(--d-butter); }
+#dossier-view .gen-tree-open-icon { --picto-teinte: var(--d-lilac); }
+#dossier-view .hemicycle-open-icon { --picto-teinte: var(--d-sky); }

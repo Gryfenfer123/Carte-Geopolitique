@@ -20,6 +20,8 @@
 // plus : le schéma dossier_entries.type ne les prévoit pas.
 // ---------------------------------------------------------------------------
 
+import { ARBRE_PICTO, FRISE_PICTO, HEMICYCLE_PICTO } from "./pictosOuverture";
+import "./pictosOuverture.css";
 import { decorerMerveilles } from "./merveillesDossier";
 import { habillerCarte, type SourcesCarte } from "./carteFiche";
 import { mentionDates } from "./datesFiche";
@@ -354,10 +356,7 @@ export const DOC_ICON_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M8.3 12h7.4M8.3 15.3h7.4M8.3 8.7h3.2"/></svg>';
 export const LINK_ICON_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.2 14.2 10"/><path d="M11.3 7 13 5.3a3 3 0 0 1 4.2 0l1.5 1.5a3 3 0 0 1 0 4.2L17 12.7"/><path d="M12.7 17 11 18.7a3 3 0 0 1-4.2 0L5.3 17.2a3 3 0 0 1 0-4.2L7 11.3"/></svg>';
-export const TREE_ICON_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.1"/><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="18.4" r="2.1"/><path d="M12 7.3v3.4M12 10.7 5.6 16.3M12 10.7l6.4 5.6"/></svg>';
-export const HEMICYCLE_ICON_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 17.5a7.8 7.8 0 0 1 15.6 0"/><circle cx="7.4" cy="13.9" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12.1" r="1.3" fill="currentColor" stroke="none"/><circle cx="16.6" cy="13.9" r="1.3" fill="currentColor" stroke="none"/></svg>';
+// Les pictogrammes frise / arbre / hémicycle sont dans pictosOuverture.ts.
 
 // Cadrage à la souris/au doigt d'une bannière de catégorie ou de section qui
 // a une image (schema_v10.sql) — demande de Martin, 2026-10-02 : "pouvoir la
@@ -1402,7 +1401,7 @@ export function initFicheDossierSystem(deps: {
       btn.className = "hemicycle-open-btn";
       btn.innerHTML =
         '<span class="hemicycle-open-icon" aria-hidden="true">' +
-        HEMICYCLE_ICON_SVG +
+        HEMICYCLE_PICTO +
         '</span><span class="hemicycle-open-label">' +
         "Hémicycle" +
         ((h.title || entry.title)
@@ -1426,7 +1425,7 @@ export function initFicheDossierSystem(deps: {
       btn.className = "gen-tree-open-btn";
       btn.innerHTML =
         '<span class="gen-tree-open-icon" aria-hidden="true">' +
-        TREE_ICON_SVG +
+        ARBRE_PICTO +
         '</span><span class="gen-tree-open-label">' +
         "Généalogie" +
         (entry.title ? ' <span class="gen-tree-open-dash">&mdash;</span> ' + escapeHtml(entry.title) : "") +
@@ -1439,7 +1438,7 @@ export function initFicheDossierSystem(deps: {
       const btn = document.createElement("div");
       btn.className = "frise-open-btn";
       btn.innerHTML =
-        '<span class="frise-open-icon" aria-hidden="true"></span><span class="frise-open-label">' +
+        '<span class="frise-open-icon" aria-hidden="true">' + FRISE_PICTO + '</span><span class="frise-open-label">' +
         escapeHtml(entry.title || "Frise chronologique") +
         '<span class="frise-open-sub">Ouvrir la frise</span></span>';
       div.appendChild(btn);
