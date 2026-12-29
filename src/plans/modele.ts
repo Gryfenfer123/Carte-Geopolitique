@@ -133,6 +133,43 @@ export function dedans([lat, lon]: Point, contours: Point[][]): boolean {
   return in_;
 }
 
+/** Part (0 à 1) d'un territoire située dans la ville, mesurée sur une grille de points intérieurs. */
+export function partDedans(zone: Point[][], ville: Point[][]): number {
+  const tous = zone.flat();
+  if (!tous.length) return 0;
+  const lats = tous.map((p) => p[0]), lons = tous.map((p) => p[1]);
+  const [s, n, o, e] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  let total = 0, communs = 0;
+  for (let i = 0; i < 15; i++)
+    for (let j = 0; j < 15; j++) {
+      const p: Point = [s + ((n - s) * (i + 0.5)) / 15, o + ((e - o) * (j + 0.5)) / 15];
+      if (!dedans(p, zone)) continue;
+      total++;
+      if (dedans(p, ville)) communs++;
+    }
+  return total ? communs / total : 0;
+}
+
+/** Limites dont le centre du cadre tombe hors de la ville tout en restant près d'elle : formes irrégulières à vérifier. */
+export function douteux(ville: Brut, autres: Brut[]): number[] {
+  const contours = anneaux(ville.members ?? []);
+  const tous = contours.flat();
+  if (!tous.length) return [];
+  const lats = tous.map((p) => p[0]), lons = tous.map((p) => p[1]);
+  const [s, n, o, e] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  const propre = Number(ville.tags?.admin_level ?? 0);
+  return autres
+    .filter((r) => r.id !== ville.id && Number(r.tags?.admin_level) > propre && r.center && r.center.lat >= s && r.center.lat <= n && r.center.lon >= o && r.center.lon <= e && !dedans([r.center.lat, r.center.lon], contours))
+    .slice(0, 60)
+    .map((r) => r.id);
+}
+
+// Mot présent dans les noms eux-mêmes (« Paris 12e Arrondissement », « Quartier Bel-Air »).
+const DANS_LES_NOMS: [RegExp, string][] = [
+  [/arrondissement/i, "Arrondissements"], [/^quartier |quarter$/i, "Quartiers"], [/borough/i, "Arrondissements (boroughs)"],
+  [/district/i, "Districts"], [/\bward\b/i, "Circonscriptions (wards)"], [/^municipio /i, "Municipi"],
+];
+
 export type Niveau = { niveau: number; libelle: string; zones: { id: number; nom: string; tags: Tags }[] };
 
 const DECOUPAGES: Record<string, string> = {
@@ -142,13 +179,13 @@ const DECOUPAGES: Record<string, string> = {
 };
 
 /** Niveaux de découpage situés dans la ville. Le libellé vient des données (border_type, designation) ; sinon « niveau N ». */
-export function niveaux(ville: Brut, autres: Brut[]): Niveau[] {
+export function niveaux(ville: Brut, autres: Brut[], repeches: Set<number> = new Set()): Niveau[] {
   const contours = anneaux(ville.members ?? []);
   const propre = Number(ville.tags?.admin_level ?? 0);
   const par = new Map<number, Niveau["zones"]>();
   for (const r of autres) {
     const n = Number(r.tags?.admin_level);
-    if (r.id === ville.id || !(n > propre) || !r.center || !dedans([r.center.lat, r.center.lon], contours)) continue;
+    if (r.id === ville.id || !(n > propre) || !r.center || !(repeches.has(r.id) || dedans([r.center.lat, r.center.lon], contours))) continue;
     const zones = par.get(n) ?? [];
     zones.push({ id: r.id, nom: nomDe(r.tags!), tags: r.tags! });
     par.set(n, zones);
@@ -160,6 +197,7 @@ export function niveaux(ville: Brut, autres: Brut[]): Niveau[] {
       if (DECOUPAGES[t]) compte.set(DECOUPAGES[t], (compte.get(DECOUPAGES[t]) ?? 0) + 1);
     }
     const [majoritaire, fois] = [...compte.entries()].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
-    return { niveau, libelle: fois > zones.length / 2 ? majoritaire : `Découpage de niveau ${niveau}`, zones: zones.sort((a, b) => a.nom.localeCompare(b.nom, "fr", { numeric: true })) };
+    const parNom = DANS_LES_NOMS.find(([motif]) => zones.filter((z) => motif.test(z.nom)).length > zones.length / 2)?.[1];
+    return { niveau, libelle: fois > zones.length / 2 ? majoritaire : (parNom ?? `Découpage de niveau ${niveau}`), zones: zones.sort((a, b) => a.nom.localeCompare(b.nom, "fr", { numeric: true })) };
   });
 }

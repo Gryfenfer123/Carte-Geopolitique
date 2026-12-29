@@ -4,7 +4,7 @@ import L from "leaflet";
 import "./plans.css";
 import type { VillePlan } from "./villes";
 import {
-  CATEGORIES_PLAN, anneaux, cadre, lire, niveaux, requeteDecoupage, requeteLimites, requeteQuartiers, requetes,
+  CATEGORIES_PLAN, anneaux, cadre, douteux, lire, niveaux, partDedans, requeteDecoupage, requeteLimites, requeteQuartiers, requetes,
   type CategorieId, type Element as Lieu, type Niveau, type Tags,
 } from "./modele";
 import { ServiceOccupe, chercherAdresse, overpass, presenter } from "./donnees";
@@ -258,7 +258,15 @@ export function ouvrirPlan(ville: VillePlan): void {
       const bruts = await overpass(requeteDecoupage(ville.wikidata));
       if (!ouverte) return;
       const laVille = bruts.find((r) => r.members);
-      const liste = laVille ? niveaux(laVille, bruts.filter((r) => r.center)) : [];
+      const autres = bruts.filter((r) => r.center);
+      const aVerifier = laVille ? douteux(laVille, autres) : [];
+      const repeches = new Set<number>();
+      if (laVille && aVerifier.length) {
+        const contours = anneaux(laVille.members ?? []);
+        for (const r of await overpass(requeteLimites(aVerifier))) if (partDedans(anneaux(r.members ?? []), contours) > 0.7) repeches.add(r.id);
+        if (!ouverte) return;
+      }
+      const liste = laVille ? niveaux(laVille, autres, repeches) : [];
       zoneDecoupage.replaceChildren();
       if (!liste.length) zoneDecoupage.append(h("small", "", "Découpage non disponible dans OpenStreetMap pour cette ville."));
       const nouvelles = liste.map(entreeNiveau);
