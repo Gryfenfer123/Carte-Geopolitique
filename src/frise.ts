@@ -1434,6 +1434,12 @@ export function initTimelineSystem(deps: {
       return;
     }
     box.style.display = "";
+    const titre = document.createElement("span");
+    titre.className = "tl-legend-title";
+    titre.textContent = "Légende";
+    box.appendChild(titre);
+    const nbParCat = new Map<string, number>();
+    for (const p of points) nbParCat.set(p.categoryId ?? NO_CATEGORY, (nbParCat.get(p.categoryId ?? NO_CATEGORY) ?? 0) + 1);
     [...present.entries()]
       .sort((a, b) => a[1].pos - b[1].pos)
       .forEach(([key, info]) => {
@@ -1444,7 +1450,14 @@ export function initTimelineSystem(deps: {
         const dot = document.createElement("span");
         dot.className = "tl-legend-dot";
         dot.style.background = info.color;
-        chip.append(dot, document.createTextNode(info.name));
+        const nom = document.createElement("span");
+        nom.className = "tl-legend-name";
+        nom.textContent = info.name;
+        const nb = document.createElement("span");
+        nb.className = "tl-legend-n";
+        nb.textContent = String(nbParCat.get(key) ?? 0);
+        chip.style.setProperty("--cat", info.color);
+        chip.append(dot, nom, nb);
         chip.addEventListener("click", () => {
           if (hiddenCats.has(key)) hiddenCats.delete(key);
           else hiddenCats.add(key);

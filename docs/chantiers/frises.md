@@ -3,6 +3,7 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-29 — **Légende des frises plus soignée** : bandeau de papier avec le titre « Légende », puis une pastille par catégorie (rond coloré avec halo, liseré de la couleur à gauche, nombre d'événements de la catégorie), espacement net entre les pastilles, une ou plusieurs lignes selon la largeur (hauteur limitée, rangée défilante sur petit écran). Couleurs et filtrage par clic inchangés ; catégorie masquée = rond vide + nom barré. Fichiers : `frise.ts` (`renderLegend`), `friseLegendeBas.css`. **Vérifié** : `check:repo`, `build`. **Non vérifié** : le rendu à l'écran.
 - 2026-12-29 — **Panneau latéral d’un événement** : un petit espace sépare « Favori » et « Ouvrir la fiche » (ils se touchaient quand l’événement n’a pas de texte). Vérifié sur une maquette du panneau (ordinateur et mobile) : 14 px d’écart ; non vérifié sur une vraie frise.
 
 - 2026-12-29 — **Affichage des frises (trois demandes de Martin, aucune donnée touchée)** :
