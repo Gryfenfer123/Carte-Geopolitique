@@ -12,6 +12,7 @@
 //   haut droite      = mode lecture et compte ;
 //   dossier d'un pays = frises et arbres vivent là, rangés dans leurs catégories (pas de doublon dans le menu).
 
+import { NOM_SITE } from "../siteConfig";
 import { toggleTheme, currentTheme, onThemeChange } from "./theme";
 
 const SVG = (inner: string, size = 22) =>
@@ -84,7 +85,7 @@ export function initShell(): void {
 
   // --- haut gauche : marque + recherche --------------------------------------------------------
   const haut = el("div", { id: "shell-top-left" });
-  const marque = el("div", { id: "shell-brand" }, `${MARQUE}<span class="brand-name">Carte Géopolitique</span><span class="brand-tag">Aperçu</span>`);
+  const marque = el("div", { id: "shell-brand" }, `${MARQUE}<span class="brand-name">${NOM_SITE}</span><span class="brand-tag">Aperçu</span>`);
   haut.appendChild(marque);
   const recherche = document.getElementById("search");
   if (recherche) haut.appendChild(recherche);

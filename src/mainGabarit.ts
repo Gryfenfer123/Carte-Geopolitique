@@ -1,8 +1,9 @@
+import { NOM_SITE } from "./siteConfig";
 // Structure HTML de la structure principale (texte fixe, sans logique) — affichée par src/main.ts.
 export const GABARIT_APPLICATION = `
   <header class="app-header">
     <div class="brand">
-      <span class="mark">Carte Géopolitique</span>
+      <span class="mark">${NOM_SITE}</span>
       <span class="sub">Relations internationales &middot; territoires &middot; tuiles satellite/plan</span>
     </div>
     <div class="header-right">

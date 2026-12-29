@@ -4,6 +4,7 @@
 
 import { domToCanvas } from "modern-screenshot";
 import { ecrirePdf, type PagePdf } from "./pdfImages";
+import { analyserCouleur, BANDE_MENTION_PT, couleurMention } from "./pdfProvenance";
 import { englober, paginer, type Boite, type PageExport } from "./tableauPagination";
 import type { Tableau } from "./tableauModel";
 
@@ -182,8 +183,10 @@ export async function fabriquer(src: SourceExport, plan: Plan, plusieurs: boolea
     ctx.scale(echelle, echelle);
     ctx.translate(-cadre.x, -cadre.y);
     dessiner(ctx, plan, vues, () => true);
-    const k = Math.min(PT, PDF_MAX / Math.max(cadre.w, cadre.h));
-    return ecrirePdf([{ largeur: cadre.w * k, hauteur: cadre.h * k, jpeg: await jpeg(c), pxLargeur: c.width, pxHauteur: c.height }]);
+    const k = Math.min(PT, (PDF_MAX - BANDE_MENTION_PT) / Math.max(cadre.w, cadre.h));
+    // Bande basse sous le tableau : la mention de provenance n'est jamais posée sur le contenu.
+    const bande = { hauteur: BANDE_MENTION_PT, fond: analyserCouleur(src.fond) ?? ([1, 1, 1] as [number, number, number]) };
+    return ecrirePdf([{ largeur: cadre.w * k, hauteur: cadre.h * k, jpeg: await jpeg(c), pxLargeur: c.width, pxHauteur: c.height, bande }], { couleur: couleurMention(src.encre, src.fond) });
   }
 
   const f = feuille(plan.paysage), zone = utile(plan.paysage);
@@ -241,7 +244,7 @@ export async function fabriquer(src: SourceExport, plan: Plan, plusieurs: boolea
       dessiner(ctx, plan, vues, (e) => e.genre === "espace" || v.ids.has(e.id) || dedans(e));
     });
   }
-  return ecrirePdf(pages);
+  return ecrirePdf(pages, { couleur: couleurMention(src.encre, src.fond) });
 }
 
 function telecharger(octets: Uint8Array): void {
