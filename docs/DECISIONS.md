@@ -258,3 +258,6 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-29 — Export PDF des frises (demande de Martin)
 - Bouton « Exporter en PDF » : une grande page, ou des pages A4 paysage. Le PDF est redessiné à partir des données de la frise affichée (traits et vrai texte, pas de capture d'écran). La frise et sa mise en page enregistrée ne sont pas touchées. Les catégories masquées à l'écran ne sont pas exportées ; une sous-frise s'exporte depuis son propre écran.
 - Police du site incorporée (Bricolage Grotesque, `public/fonts/`), aucune dépendance ajoutée. Modules `friseExport*.ts` et `pdfVectoriel.ts`, test `npm run test:frise-pdf`.
+
+## 2026-12-29 — Merveilles du monde hors de la « Légende » (Martin)
+- La case est retirée. Les merveilles s'affichent par « Voir sur la carte » (dossier ou fiche) et se masquent depuis leur encadré sur la carte (« Fermer », « Tout masquer », cases par catégorie).

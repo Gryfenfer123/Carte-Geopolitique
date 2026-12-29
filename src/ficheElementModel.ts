@@ -202,7 +202,7 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
   merveille: {
     singulier: "Merveille du monde",
     pluriel: "Merveilles du monde",
-    calque: "toggle-merveilles",
+    calque: null, // pas de case dans la légende : le dossier « Merveilles du monde » commande l'affichage
     couleur: "#e8b21e",
     contenu: true,
     sections: [

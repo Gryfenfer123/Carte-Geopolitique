@@ -35,7 +35,6 @@ export const GABARIT_APPLICATION = `
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-rivers-lakes"><span class="line-swatch" style="border-top-color:var(--river-line);"></span>Fleuves &amp; lacs</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-oceans"><span class="line-swatch" style="border-top-color:#6aa6d8;border-top-style:dotted;"></span>Océans</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-lancement"><span class="dot lc-pastille"></span>Bases de lancement spatial</label>
-        <label class="chip chip-toggle"><input type="checkbox" id="toggle-merveilles"><span class="dot" style="background:#e8b21e;border-color:#fff;"></span>Merveilles du monde</label>
         <label class="chip chip-toggle"><input type="checkbox" id="toggle-pois" checked><span class="dot" style="background:var(--accent);border-color:var(--accent);"></span>Points d'intérêt</label>
         <label class="chip chip-toggle" id="toggle-all-links-row"><input type="checkbox" id="toggle-all-links"><span class="line-swatch accent"></span>Tous les liens (frise chronologique)</label>
         <button type="button" id="legend-collapse-btn" title="Réduire la légende" aria-label="Réduire la légende">&minus;</button>

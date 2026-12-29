@@ -1,5 +1,5 @@
-// État du calque « Merveilles du monde » : affiché ou non, et quelles catégories sont cochées. Partagé entre la case de la
-// « Légende », l'encadré sur la carte, les fiches et l'encyclopédie.
+// État du calque « Merveilles du monde » : affiché ou non, et quelles catégories sont cochées. Partagé entre le dossier « Merveilles du monde » (bouton « Voir sur la carte »),
+// l'encadré sur la carte, les fiches et l'encyclopédie.
 import { CATEGORIES_MERVEILLES } from "./merveillesModel";
 import type { CatMerveille } from "./merveillesModel";
 

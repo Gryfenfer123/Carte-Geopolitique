@@ -200,11 +200,7 @@ export function brancherMerveilles(map: L.Map, o: OptionsMerveilles): void {
     legende.append(actions);
   }
 
-  const caseLegende = document.getElementById("toggle-merveilles") as HTMLInputElement;
-  caseLegende.addEventListener("change", () => changerMerveilles({ affiche: caseLegende.checked, cats: toutesLesCategories() }));
-
   surChangementMerveilles((e) => {
-    caseLegende.checked = e.affiche;
     dessiner();
     dessinerLegende();
     if (e.affiche && !merveilles.length) {
