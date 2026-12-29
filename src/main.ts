@@ -302,15 +302,16 @@ function applyReadOnlyState() {
     // disparaître (un bouton qui disparaît brutalement surprend davantage
     // qu'un bouton clairement inactif).
     readonlyBtn.disabled = true;
-    readonlyBtn.textContent = "Mode lecture";
+    readonlyBtn.textContent = "Mode édition"; // le site est en lecture : le bouton indique le mode vers lequel on pourrait basculer
     readonlyBtn.title = "Lecture seule — tu n'as pas les droits d'édition.";
     readonlyBtn.classList.remove("active");
   } else {
     readonlyBtn.disabled = false;
-    readonlyBtn.textContent = active ? "Quitter le mode lecture" : "Mode lecture";
+    // Le bouton annonce le mode vers lequel il fait basculer (et non « quitter » le mode actuel).
+    readonlyBtn.textContent = active ? "Mode édition" : "Mode lecture";
     readonlyBtn.title = active
-      ? "Revenir au mode édition"
-      : "Revenir en lecture seule";
+      ? "Passer en mode édition"
+      : "Passer en mode lecture";
     readonlyBtn.classList.toggle("active", active);
   }
   readonlyChangeListeners.forEach((fn) => fn());

@@ -178,7 +178,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Ajouts d'analyse, calculés sur les chiffres déjà présents : rang mondial (1 = valeur la plus haute, pas « le meilleur ») et mention quand les années comparées diffèrent.
 
 ## 2026-12-27 — Carte ouverte en mode lecture
-- **Demande de Martin** : consultation agréable, pas de manipulation accidentelle. Même pour un administrateur, la carte s'ouvre en lecture ; l'édition s'active avec « Quitter le mode lecture » et n'est pas mémorisée d'une visite à l'autre.
+- **Demande de Martin** : consultation agréable, pas de manipulation accidentelle. Même pour un administrateur, la carte s'ouvre en lecture ; l'édition s'active avec le bouton « Mode édition » (libellé mis à jour le 2026-12-29 : le bouton indique toujours le mode vers lequel il bascule) et n'est pas mémorisée d'une visite à l'autre.
 - Les couleurs de la carte sont un réglage d'affichage : elles restent enregistrées en mode lecture.
 
 

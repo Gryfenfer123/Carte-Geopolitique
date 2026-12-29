@@ -9,7 +9,7 @@ export const GABARIT_APPLICATION = `
     <div class="header-right">
       <span class="badge">Preview</span>
       <div id="readonly-toggle">
-        <button id="readonly-toggle-btn" title="Mode lecture" aria-label="Basculer le mode lecture">Mode lecture</button>
+        <button id="readonly-toggle-btn" title="Passer en mode lecture" aria-label="Basculer entre le mode lecture et le mode édition">Mode lecture</button>
       </div>
       <button id="favorites-toggle-btn" class="btn-small" title="Favoris" aria-label="Voir mes favoris">&#9733; Favoris</button>
       <button id="auth-trigger" class="auth-trigger" type="button">Se connecter</button>
