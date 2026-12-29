@@ -161,7 +161,7 @@ export function ouvrirPlan(ville: VillePlan): void {
       } catch (err) {
         e.charge = null;
         e.compte.textContent = "";
-        if (ouverte) echec(err, () => void activer(e, e.case.checked));
+        if (ouverte) echec(err, () => void chargerCochees());
       }
     })());
   }
@@ -181,9 +181,19 @@ export function ouvrirPlan(ville: VillePlan): void {
     return e;
   }
 
+  /** Charge l'une après l'autre les cases cochées ; s'arrête au premier refus pour ne pas insister auprès du service. */
+  async function chargerCochees(): Promise<void> {
+    for (const e of entrees) {
+      if (!ouverte) return;
+      if (!e.case.checked) continue;
+      await activer(e, true);
+      if (!e.charge) return;
+    }
+  }
+
   const toutes = h("div", "pv-tout");
   toutes.append(
-    bouton("pv-btn", "Tout afficher", () => void (async () => { for (const e of entrees) { if (!ouverte) return; await activer(e, true); } })()),
+    bouton("pv-btn", "Tout afficher", () => { entrees.forEach((e) => (e.case.checked = true)); void chargerCochees(); }),
     bouton("pv-btn", "Tout masquer", () => entrees.forEach((e) => void activer(e, false))),
   );
   legende.append(toutes);

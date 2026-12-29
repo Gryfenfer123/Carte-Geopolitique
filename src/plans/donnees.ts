@@ -18,6 +18,7 @@ async function demander(requete: string): Promise<Brut[]> {
   const c = await cache();
   const garde = await c?.match(cle);
   if (garde && Date.now() - Number(garde.headers.get("x-date")) < DUREE) return ((await garde.json()) as { elements: Brut[] }).elements;
+  await new Promise((ok) => setTimeout(ok, 1500)); // laisser souffler le service entre deux demandes
   const r = await fetch(OVERPASS, { method: "POST", body: new URLSearchParams({ data: requete }) });
   if (r.status === 429 || r.status === 504) throw new ServiceOccupe();
   if (!r.ok) throw new Error("HTTP " + r.status);
