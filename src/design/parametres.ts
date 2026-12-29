@@ -1,4 +1,4 @@
-// Onglet « Paramètres » : « Apparence de la carte » pour tout le monde ; comptes et rôles, tableau « qui peut quoi »
+// Fenêtre « Paramètres » : « Apparence de la carte » pour tout le monde ; comptes et rôles, tableau « qui peut quoi »
 // et journal des changements de rôle pour les seuls administrateurs.
 //
 // POURQUOI un module à part : main.ts, dossier.ts et style.css ne doivent pas grossir (CONVENTIONS). main.ts n'appelle ici
@@ -11,6 +11,7 @@ import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
 import { rubriqueLangue } from "../langues/reglage";
 import "./parametres.css";
+import { initFenetres } from "./fenetres";
 
 type Profil = { id: string; username: string | null; role: string } | null;
 
@@ -205,7 +206,7 @@ const ROLE_LABEL = (r: Role) => ROLE_LIBELLE[r];
 /** À appeler quand le compte change (connexion, déconnexion). Les rubriques d'administration suivent le rôle. */
 export function majParametres(supabase: SupabaseClient, profil: Profil): void {
   const admin = !!profil && peutAdministrer(profil.role);
-  if (!panneau) panneau = creerPanneau();
+  if (!panneau) initFenetres((panneau = creerPanneau()));
   if (!bouton || !bouton.isConnected) bouton = creerBouton();
   courant = admin ? { supabase, moi: profil! } : null;
   if (!admin) panneau.querySelector(".set-body")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion

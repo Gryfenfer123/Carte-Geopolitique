@@ -1,0 +1,25 @@
+/* « Paramètres » et « Mon compte » : une même fenêtre centrée sur un fond voilé (demande de Martin, 2026-12-29).
+   Au-dessus des écrans plein écran (10500), sous les messages de confirmation (20100). */
+.fen-voile { position: fixed; inset: 0; z-index: 10790; background: rgba(var(--d-sh), 0.55); }
+.fen-voile[hidden] { display: none; }
+body #settings-panel.fenetre, body #auth-panel.fenetre {
+  position: fixed; inset: 0; margin: auto; z-index: 10800; box-sizing: border-box;
+  width: min(680px, calc(100vw - 32px)); height: min(760px, calc(100vh - 48px)); height: min(760px, calc(100dvh - 48px));
+  max-width: none; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding: 22px 28px 28px;
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m);
+  box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); backdrop-filter: none;
+}
+body #auth-panel.fenetre[hidden], body #settings-panel.fenetre:not(.open) { display: none; }
+.fenetre > h2, .fenetre .fen-titre { font: 700 22px/1.2 var(--font-display); color: var(--d-ink); margin: 0 0 14px; padding-right: 40px; }
+body .fenetre > .close-x, body .fenetre > .auth-close {
+  position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none;
+  display: flex; align-items: center; justify-content: center; font-size: 0; color: var(--d-ink); cursor: pointer;
+}
+body .fenetre > .close-x:hover, body .fenetre > .auth-close:hover { background: var(--d-paper-2); }
+/* Les formulaires ne s'étirent pas sur toute la largeur. */
+.fenetre .auth-form { max-width: 460px; }
+/* Les textes légaux, ouverts depuis le compte, passent devant la fenêtre. */
+body .lg-fond { z-index: 11000; }
+@media (max-width: 640px) {
+  body #settings-panel.fenetre, body #auth-panel.fenetre { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; padding: 18px 16px 24px; }
+}

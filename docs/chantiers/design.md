@@ -6,6 +6,7 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-29 — **« Paramètres » et « Mon compte » en fenêtres** (demande de Martin) : même taille, même croix, clic à côté ou Échap pour fermer, plein écran au téléphone (`src/design/fenetres.ts`). Contenu inchangé.
 - **2026-12-29** (demande de Martin) : nouveaux pictogrammes des encadrés d'ouverture — frise (axe et repères), arbre généalogique (couple et enfants), hémicycle (sièges en demi-cercle) —, médaillons de 32 px aux teintes beurre / lilas / ciel. Module `src/pictosOuverture.ts` + `.css` (dessins maison, aucune source externe).
 - 2026-12-29 — Cadrage « Amérique du Nord » resserré sur les terres continentales (îles arctiques et Groenland ne fixent plus le cadre), demande de Martin.
 - 2026-12-28 — **Menu « Continents » : cadrage au plus près** (demande de Martin) : continent entier, centré dans la place réellement libre (menus et panneau ouvert déduits), zoom fractionnaire pour ces vues, Antarctique posé au-dessus des boutons. Modules `continentsCarte.ts`, `continentsModel.ts`.
