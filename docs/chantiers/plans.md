@@ -10,3 +10,4 @@
   reprise quand le service est saturé, niveaux de plus de 500 zones masqués, ordre des résultats de recherche.
 - Les 18 autres villes n'ont pas été essayées une par une. À Tokyo, la limite lue est celle de la préfecture entière (62 communes,
   dont les 23 arrondissements spéciaux), et les niveaux n'ont pas de nom dans les données lues.
+- Photos : corrigées (elles ne s'affichaient pas) ; vérifié en ligne sur le Panthéon (photo, auteur, licence).
