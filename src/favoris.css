@@ -25,3 +25,12 @@
 
 /* La fenêtre de connexion doit passer devant le tableau et les fiches en plein écran. */
 body .auth-panel { position: fixed; z-index: 10800; }
+
+/* L'étoile devient jaune tant qu'on désigne un bouton « Favoris » (demande de Martin, 2026-12-29). Simple effet visuel :
+   rien n'est ajouté, et dès qu'on s'en va l'étoile reprend l'aspect de son vrai état (vide ou pleine).
+   Couvre toutes les étoiles de page (.fav-btn, un seul composant) et le bouton « Favoris » du menu. */
+@media (hover: hover) {
+  .fav-btn:hover svg, #favorites-toggle-btn:hover svg { fill: #f5bd1f; stroke: #c78f00; }
+}
+/* Au clavier, et au doigt (sans survol) : jaune le temps de la désignation ou de l'appui. */
+.fav-btn:is(:focus-visible, :active, .appui) svg, #favorites-toggle-btn:is(:focus-visible, :active, .appui) svg { fill: #f5bd1f; stroke: #c78f00; }

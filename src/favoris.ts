@@ -56,6 +56,7 @@ async function charger(): Promise<boolean> {
 }
 
 export function initFavoris(client: SupabaseClient, ouvrirConnexion: () => void): void {
+  eclairerAuDoigt();
   supabase = client;
   connexion = ouvrirConnexion;
   stockage = creerStockage(
@@ -179,6 +180,27 @@ function peindre(b: HTMLButtonElement): void {
   b.title = texte;
   const libelle = b.querySelector("span");
   if (libelle) libelle.textContent = actif ? "En favori" : "Favori";
+}
+
+/** Au doigt il n'y a pas de survol : l'étoile jaunit pendant l'appui, et un court instant après pour qu'on la voie.
+ *  Simple effet visuel (classe `appui`, style dans favoris.css). Couvre aussi le bouton « Favoris » du menu. */
+function eclairerAuDoigt(): void {
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      const b = e.pointerType === "mouse" ? null : (e.target as Element).closest?.(".fav-btn, #favorites-toggle-btn");
+      if (!b) return;
+      b.classList.add("appui");
+      const fin = () => {
+        removeEventListener("pointerup", fin, true);
+        removeEventListener("pointercancel", fin, true);
+        setTimeout(() => b.classList.remove("appui"), 350);
+      };
+      addEventListener("pointerup", fin, true);
+      addEventListener("pointercancel", fin, true);
+    },
+    true,
+  );
 }
 
 /** Le bouton à poser sur une page. `compact` : étoile seule (cartes d'un dossier). */
