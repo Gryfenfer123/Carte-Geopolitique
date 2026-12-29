@@ -1265,7 +1265,10 @@ export function initFicheDossierSystem(deps: {
       }
     }
     div.appendChild(boutonFavori(pageEntree(entry), true));
-    if (entry.history && entry.history.length) {
+    // Pas de bouton « Historique » sur la carte d'ouverture d'un arbre
+    // généalogique (demande de Martin, 2026-12-29 : l'encadré était trop
+    // encombré). L'historique reste disponible sur les autres fiches.
+    if (entry.type !== "genealogy" && entry.history && entry.history.length) {
       const hist = document.createElement("button");
       hist.type = "button";
       hist.className = "entry-history";
