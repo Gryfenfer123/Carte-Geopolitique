@@ -31,3 +31,6 @@ export function nomZone(z: Zone, traduire: (nomAnglais: string) => string): stri
   if (z.type === "commune") return TYPES.commune;
   return "ZEE" + lieu;
 }
+
+/** Intitulés proposés (vides) quand on modifie l'encadré d'une ZEE : à remplir, jamais préremplis. */
+export const COMPLEMENTS_ZEE = ["Délimitation maritime", "Statut juridique", "Accords éventuels", "Contestations", "Sources"];

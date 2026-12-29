@@ -5,7 +5,7 @@ import L from "leaflet";
 import "./subdivisions.css";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { lignesDe, PRECISIONS, type Proprietes } from "./subdivisionsModel";
+import { complementsDe, lignesDe, PRECISIONS, type Proprietes } from "./subdivisionsModel";
 
 type Trait = GeoJSON.Feature<GeoJSON.Geometry, Proprietes>;
 export type OptionsSubdivisions = {
@@ -119,6 +119,7 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
               lignes: [...lignesDe(p, m.pays), ...(PRECISIONS[m.iso3] ? [["À savoir", PRECISIONS[m.iso3]] as [string, string]] : [])],
               sansFiche: true,
               carte: SANS_FICHE,
+              edition: { categorie: "subdivision", cle: p.id, complements: complementsDe(m.iso3, m.fichier) },
             });
           });
           calque.addLayer(couche);

@@ -1,0 +1,7 @@
+/* Modification d'un encadré d'aperçu (src/apercuEdition.ts) : l'éditeur des fiches, resserré pour la largeur de l'encadré. */
+#infra-panel .fe-ed-ligne { grid-template-columns: 1fr; }
+#infra-panel .fe-ed-rubrique { padding: 12px; }
+#infra-panel .fe-ed-titre { font-size: 16px; }
+#infra-panel .ap-rubrique { margin: 14px 0 4px; font: 700 14px/1.25 var(--font-display); color: var(--d-ink); }
+#infra-panel .ap-modifier { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 6px 12px; }
+#infra-panel .ap-modifier-texte { font: 600 13px var(--font-ui); }

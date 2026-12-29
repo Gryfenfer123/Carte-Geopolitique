@@ -19,6 +19,7 @@ import "./comparaison.css";
 import "./comparateur.css";
 import "./fiche-etat.css";
 import "./fiche-edition.css";
+import "./apercuEdition.css";
 import "./unesco.css";
 import "./timbre.css";
 import "./fiche-drapeau.css";

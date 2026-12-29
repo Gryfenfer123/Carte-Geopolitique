@@ -60,3 +60,32 @@ export function lignesDe(p: Proprietes, pays: string): [string, string][] {
   if (p.superficie) l.push(["Superficie", `${nombre(p.superficie)} km²`]);
   return l;
 }
+
+/**
+ * Intitulés proposés (vides, à remplir) quand on modifie l'encadré d'une subdivision : ils dépendent du pays et du type de
+ * découpage (une région française, un État américain et un canton suisse n'ont pas les mêmes rubriques). Aucune valeur n'est préremplie.
+ */
+const SOURCES = "Sources";
+const COMPLEMENTS: Record<string, string[]> = {
+  "FRA-regions": ["Préfecture de région", "Président du conseil régional", "Départements", "Création de la région", SOURCES],
+  "FRA-departements": ["Préfecture", "Président du conseil départemental", "Région", "Numéro du département", SOURCES],
+  USA: ["Gouverneur", "Admission dans l'Union", "Surnom officiel", SOURCES],
+  CHE: ["Chef-lieu", "Langues officielles", "Entrée dans la Confédération", "Exécutif cantonal", SOURCES],
+  CAN: ["Chef du gouvernement", "Entrée dans la Confédération", "Langues officielles", SOURCES],
+  DEU: ["Chef du gouvernement", "Statut (Land ou ville-État)", SOURCES],
+  AUT: ["Chef du gouvernement", SOURCES],
+  ESP: ["Président de la communauté", "Statut d'autonomie", "Langues co-officielles", SOURCES],
+  ITA: ["Président de la région", "Statut (ordinaire ou spécial)", SOURCES],
+  IND: ["Chef du gouvernement", "Création", "Langues officielles", SOURCES],
+  RUS: ["Chef de l'exécutif", "Type de sujet fédéral", SOURCES],
+  CHN: ["Chef du gouvernement", "Type (province, région autonome, municipalité)", SOURCES],
+  JPN: ["Gouverneur", "Région", SOURCES],
+  BRA: ["Gouverneur", "Région", SOURCES],
+  MEX: ["Gouverneur", "Entrée dans la fédération", SOURCES],
+  AUS: ["Chef du gouvernement", "Fédération", SOURCES],
+};
+const COMPLEMENTS_GENERIQUES = ["Chef-lieu ou capitale", "Dirigeant ou exécutif", "Création et histoire", "Statut particulier", SOURCES];
+
+export function complementsDe(iso3: string, fichier: string): string[] {
+  return COMPLEMENTS[fichier] ?? COMPLEMENTS[iso3] ?? COMPLEMENTS_GENERIQUES;
+}

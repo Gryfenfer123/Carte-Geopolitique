@@ -6,6 +6,7 @@ import { boutonFicheElement } from "./ficheElementLien";
 import type { CarteFiches } from "./ficheElement";
 import type { Categorie } from "./ficheElementModel";
 import { enregistrerNote, noteCorrigee, preparerNotes } from "./notesCarte";
+import { afficherVersion, chargerVersion, editerEncadre, versionConnue, type EditionEncadre } from "./apercuEdition";
 
 export type Apercu = {
   categorie: Categorie;
@@ -24,6 +25,8 @@ export type Apercu = {
   /** Pour les points d'intérêt, dont la note vit dans leur propre table. */
   enregistrer?: (texte: string) => Promise<void>;
   supprimer?: () => Promise<boolean>;
+  /** Encadré modifiable (zones économiques exclusives, subdivisions) : bouton « Modifier », version enregistrée (apercuEdition.ts). */
+  edition?: EditionEncadre;
 };
 
 let preparer: () => void = () => {};
@@ -54,6 +57,12 @@ export function montrerApercu(a: Apercu): void {
   preparer();
   panneau().classList.add("open");
   dessiner(a);
+  if (a.edition && versionConnue(a.edition) === undefined) {
+    // La version modifiée (si elle existe) remplace l'encadré d'origine dès qu'elle est lue.
+    void chargerVersion(a.edition).then((v) => {
+      if (mon === tour && v) dessiner(a);
+    });
+  }
   if (!a.enregistrer) {
     void preparerNotes().then(() => {
       // Ne redessine que si une correction existe et que rien d'autre n'a été demandé entre-temps.
@@ -73,7 +82,9 @@ function dessiner(a: Apercu): void {
   corps.replaceChildren(noeud("p", "ap-type", a.type));
   if (a.image) corps.append(a.image);
 
-  if (a.lignes?.length) {
+  const modifiee = a.edition ? versionConnue(a.edition) : null;
+  if (modifiee) corps.append(afficherVersion(modifiee));
+  else if (a.lignes?.length) {
     const dl = noeud("dl", "ap-lignes");
     for (const [libelle, valeur] of a.lignes) dl.append(noeud("dt", "", libelle), noeud("dd", "", valeur));
     corps.append(dl);
@@ -89,6 +100,15 @@ function dessiner(a: Apercu): void {
     }
     corps.append(ul);
   }
+  if (a.edition) {
+    const modifier = bouton("ap-modifier edit-control", "", () => editerLignes(a));
+    modifier.innerHTML = CRAYON + '<span class="ap-modifier-texte">Modifier</span>';
+    modifier.title = "Modifier cet encadré";
+    modifier.setAttribute("aria-label", "Modifier cet encadré");
+    const barre = noeud("div", "ap-actions");
+    barre.append(modifier);
+    corps.append(barre);
+  }
   if (a.sansFiche) return;
   const note = noteDe(a);
   if (note) corps.append(noeud("p", "ap-note", note));
@@ -100,6 +120,12 @@ function dessiner(a: Apercu): void {
   const actions = noeud("div", "ap-actions");
   actions.append(boutonFicheElement(a.categorie, a.slug, a.carte), modifier);
   corps.append(actions);
+}
+
+/** Modification d'un encadré de ZEE ou de subdivision : l'éditeur commun des fiches, dans l'encadré. */
+function editerLignes(a: Apercu): void {
+  const corps = document.getElementById("infra-panel-body")!;
+  corps.replaceChildren(noeud("p", "ap-type", a.type), editerEncadre(a.edition!, a.lignes ?? [], () => dessiner(a)));
 }
 
 function editer(a: Apercu): void {

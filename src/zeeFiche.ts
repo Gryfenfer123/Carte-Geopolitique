@@ -1,5 +1,5 @@
 // Bouton « Afficher les zones économiques exclusives » de la fiche pays ; absent si l'État n'en a pas dans les données.
-import { afficherZee, etatsAvecZee, surChangementZee, zeeMontree } from "./zee";
+import { afficherZee, etatsAvecZee, masquerZee, surChangementZee, zeeMontree } from "./zee";
 
 const ICONE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
 
@@ -15,14 +15,14 @@ export function initBoutonZee(): { pays: (isoA3: string, nom: string) => void } 
   let courant: { iso3: string; pays: string } | null = null;
 
   const maj = () => {
-    const actif = !!courant && zeeMontree()?.iso3 === courant.iso3;
+    const actif = !!courant && zeeMontree(courant.iso3); // ne concerne que le pays de cette fiche
     el.querySelector(".bc-titre")!.textContent = actif ? "Masquer les zones économiques exclusives" : "Afficher les zones économiques exclusives";
     el.querySelector(".bc-fleche")!.textContent = actif ? "×" : "→";
     el.setAttribute("aria-pressed", String(actif));
     el.classList.toggle("on", actif);
   };
   el.addEventListener("click", () => {
-    if (courant) afficherZee(zeeMontree()?.iso3 === courant.iso3 ? null : courant);
+    if (courant) zeeMontree(courant.iso3) ? masquerZee(courant.iso3) : afficherZee(courant);
   });
   surChangementZee(maj);
 
@@ -31,7 +31,7 @@ export function initBoutonZee(): { pays: (isoA3: string, nom: string) => void } 
     pays(isoA3, nom) {
       courant = { iso3: isoA3, pays: nom };
       el.hidden = true;
-      if (zeeMontree() && zeeMontree()!.iso3 !== isoA3) afficherZee(null);
+      // Les ZEE déjà affichées (d'autres pays) restent à l'écran : ouvrir une fiche n'en retire aucune.
       const repere =
         document.querySelector("#fiche-panel .bouton-classement:not(.bouton-sub):not(.bouton-om):not(.bouton-zee)") ??
         document.querySelector('#fiche-panel [data-sec="liens"]');
