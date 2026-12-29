@@ -48,7 +48,7 @@
 
 /* Fil d'Ariane et retour */
 #dossier-theme-view { padding-top: 4px; }
-#dossier-summary-back, #dossier-reading-toggle {
+#dossier-summary-back {
   border: 0; border-radius: var(--d-r-pill); padding: 8px 15px; background: var(--d-paper); color: var(--d-ink);
   box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim);
 }

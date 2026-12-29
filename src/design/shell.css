@@ -194,3 +194,7 @@ header.app-header,
   /* Les panneaux et la carte du pays passent par-dessus le menu et prennent toute la largeur */
   .panel.side-panel, #sources-panel, .auth-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
 }
+
+/* Un dossier ouvert couvre tout l'écran : le bouton « Mode lecture / Mode édition » (seul interrupteur du site) et le compte
+   passent au-dessus pour rester utilisables sans quitter le dossier. Les écrans plus hauts (frise, arbre) restent au-dessus. */
+body:has(#dossier-view.open) #shell-top-right { z-index: 10001; }

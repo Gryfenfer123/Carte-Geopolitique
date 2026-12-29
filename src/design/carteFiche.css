@@ -72,8 +72,6 @@
 #dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy) .fav-compact { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
 #dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) { padding-top: 44px; }
 #dossier-view .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) .fav-compact { top: auto; bottom: 18px; transform: none; }
-#dossier-theme-view.reading-mode .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) { padding-top: 18px; }
-#dossier-view #dossier-theme-view.reading-mode .dossier-entry.cf-ouverture:is(.frise, .genealogy):has(.cf-outils) .fav-compact { top: 50%; bottom: auto; transform: translateY(-50%); }
 
 /* ── Bas de carte : étiquettes (3 au plus), sources sur une ligne ── */
 .carte-fiche .entry-tags { margin-top: 12px; gap: 5px; }
@@ -96,7 +94,6 @@
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):hover { background: var(--d-ink); color: var(--d-paper); }
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
 #dossier-view .carte-fiche .cf-outils svg { width: 15px; height: 15px; stroke-width: 1.6; }
-#dossier-theme-view.reading-mode .carte-fiche .cf-outils { display: none; }
 
 /* ── Grille : chaque carte garde sa hauteur utile (pas de grand vide sous un simple titre) ── */
 #dossier-view .dossier-unsectioned:has(.carte-fiche) { align-items: start; }

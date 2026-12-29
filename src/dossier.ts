@@ -86,7 +86,7 @@ export type CountryRef = {
 // ainsi avoir plusieurs arbres indépendants (un par dynastie/section). Le
 // genealogy_members.owner_id correspondant est alors l'id de l'entrée.
 /** Endroit de lecture d'un dossier, retenu avant de suivre un lien interne (voir retourLecture.ts). */
-export type ReprisePage = { owner: DossierOwnerRef; mode: "sommaire" | "categorie" | "lecture"; categorie: string; chemin: string[]; entree: string | null; defilement: number; modeLecture: boolean; ficheSlug: string | null };
+export type ReprisePage = { owner: DossierOwnerRef; mode: "sommaire" | "categorie" | "lecture"; categorie: string; chemin: string[]; entree: string | null; defilement: number; ficheSlug: string | null };
 export type DossierOwnerKind = "country" | "group" | "encyclopedie" | "port" | "strait" | "pipeline" | "base" | "cable" | "entry";
 // Dossiers de groupes : depuis le 2026-11-02 (demande de Martin) ils ont leurs
 // propres grandes catégories (espace 'group', voir supabase/groupes/groupes_v1.sql),
@@ -1105,7 +1105,6 @@ export function initFicheDossierSystem(deps: {
       chemin: activeSectionPath.slice(),
       entree,
       defilement: $("dossier-view").scrollTop,
-      modeLecture: $("dossier-theme-view").classList.contains("reading-mode"),
       ficheSlug: $("fiche-panel").classList.contains("open") ? (currentFicheCountry?.slug ?? null) : null, // fiche du pays ouverte sous le dossier
     };
     const titre = entree ? $("dossier-read-title").textContent || "" : $("dossier-theme-heading").textContent || "";
@@ -1121,7 +1120,6 @@ export function initFicheDossierSystem(deps: {
     if (page.mode !== "sommaire") {
       showThemeView(page.categorie);
       if (page.chemin.length) openSectionPath(page.chemin);
-      if (page.modeLecture) $("dossier-theme-view").classList.add("reading-mode");
     }
     if (page.entree) {
       const e = currentEntries.find((x) => x.id === page.entree);
@@ -1320,8 +1318,7 @@ export function initFicheDossierSystem(deps: {
       // "ne pas mettre le début des textes et juste le titre pour les
       // textes... aucun aperçu de texte") — seul le titre reste visible
       // tant que l'entrée n'est pas ouverte ; #entry-body (le contenu
-      // complet) n'est de toute façon affiché qu'en mode lecture
-      // (#dossier-theme-view.reading-mode), ce n'est pas un aperçu.
+      // complet) n'est affiché que dans la vue de lecture d'une fiche, ce n'est pas un aperçu.
       const body = document.createElement("div");
       body.className = "entry-body";
       body.innerHTML = autoLinkEntryBody(sanitizeDossierHTML(entry.body || ""));
@@ -3461,12 +3458,6 @@ export function initFicheDossierSystem(deps: {
     if (id) deps.onOpenFriseEntry?.({ id, title });
   });
 
-  $("dossier-reading-toggle").addEventListener("click", () => {
-    const view = $("dossier-theme-view");
-    const active = view.classList.toggle("reading-mode");
-    ($("dossier-reading-toggle") as HTMLButtonElement).textContent = active ? "Quitter le mode lecture" : "Mode lecture";
-  });
-
   // -------------------------------------------------------------------------
   // Ajout / remplacement de photo (Supabase Storage)
   // -------------------------------------------------------------------------
@@ -3674,8 +3665,6 @@ export function initFicheDossierSystem(deps: {
     $("dossier-photo-status").textContent = "";
     closeDossierForms();
     closeEntryReadView();
-    $("dossier-theme-view").classList.remove("reading-mode");
-    ($("dossier-reading-toggle") as HTMLButtonElement).textContent = "Mode lecture";
     $("dossier-view").classList.add("open");
     deps.onOwnerOpened?.(owner.type, owner.id);
     // Rafraîchit l'index de liens (pays/groupes/sous-catégories/fiches/

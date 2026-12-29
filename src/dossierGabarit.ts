@@ -37,7 +37,6 @@ export const GABARIT_DOSSIER = `
 
         <div id="dossier-theme-view" style="display:none;">
           <button id="dossier-summary-back" class="btn-small">&larr; Sommaire</button>
-          <button id="dossier-reading-toggle" class="btn-small" style="float:right;">Mode lecture</button>
           <h2 id="dossier-theme-heading"></h2>
           <button type="button" id="dossier-genealogy-link-banner" class="genealogy-link-banner" style="display:none;"></button>
 
