@@ -71,8 +71,8 @@ function entryDisplayTitle(entry: {
 // les colonnes brutes renvoyées par Supabase.
 function rowPlainText(row: DossierEntryRow): string {
   if (row.type === "text") {
-    const tmp = document.createElement("div");
-    tmp.innerHTML = row.body_html || "";
+    // Document inerte : rien n'est chargé ni exécuté ; les blocs d'images restent séparés des mots voisins.
+    const tmp = new DOMParser().parseFromString((row.body_html || "").replace(/<\/(p|li|figure|span|td|h2|h3)>/g, "$& "), "text/html").body;
     return (tmp.textContent || "").replace(/\s+/g, " ").trim();
   }
   if (row.type === "link") return [row.link_label, row.link_url].filter(Boolean).join(" ");

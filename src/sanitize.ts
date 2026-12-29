@@ -7,6 +7,8 @@
 // sauvegarde qu'à l'affichage.
 // ---------------------------------------------------------------------------
 
+import { CLASSE_FIGURE, CLASSE_LEGENDE, sourceAutorisee, styleFigure } from "./imagesTexte/regles";
+
 export const DOSSIER_HTML_ALLOWED_TAGS: Record<string, string[]> = {
   P: ["style"], BR: [], STRONG: [], B: [], EM: [], I: [], U: [],
   // Barré : les navigateurs produisent selon les cas <strike> (execCommand
@@ -22,6 +24,9 @@ export const DOSSIER_HTML_ALLOWED_TAGS: Record<string, string[]> = {
   TH: ["colspan", "rowspan"], TD: ["colspan", "rowspan"],
   // SPAN : seul vecteur de couleur / surlignage / taille de police.
   SPAN: ["style", "class"],
+  // Images dans les textes (2026-12-29, demande de Martin) : règles dans imagesTexte/regles.ts.
+  FIGURE: ["class", "style"], FIGCAPTION: [], DIV: ["class"],
+  IMG: ["src", "alt", "width", "height", "loading", "decoding"],
   // Liens internes (data-entity-kind/id, data-link-target) et adresses web (href en
   // http/https seulement, 2026-12-28, demande de Martin). Jamais d'attributs on* ;
   // tout est validé par sanitizeDossierHTML() / sanitizeAttrValue().
@@ -91,13 +96,22 @@ function sanitizeDossierStyleValue(raw: string | null): string {
   return out.join(";");
 }
 
+const STOCKAGE = String((import.meta as { env?: Record<string, string> }).env?.VITE_SUPABASE_URL ?? "");
+
 const DOSSIER_CLASS_RULES: Record<string, RegExp> = {
-  SPAN: /^rt-fs-(sm|md|lg|xl)$/,
+  SPAN: new RegExp("^rt-fs-(sm|md|lg|xl)$|" + CLASSE_LEGENDE.source),
+  FIGURE: CLASSE_FIGURE,
+  DIV: /^img-galerie$/,
   UL: /^rt-checklist$/,
   LI: /^rt-check$/,
 };
 
 function sanitizeAttrValue(tag: string, name: string, value: string): string | null {
+  if (name === "style" && tag === "FIGURE") return styleFigure(value);
+  if (name === "src") return sourceAutorisee(value, STOCKAGE) ? value : null;
+  if (name === "width" || name === "height") return /^\d{1,5}$/.test(value) ? value : null;
+  if (name === "loading") return value === "lazy" ? value : null;
+  if (name === "decoding") return value === "async" ? value : null;
   if (name === "style") return sanitizeDossierStyleValue(value);
   if (name === "class") {
     const rule = DOSSIER_CLASS_RULES[tag];
@@ -155,6 +169,21 @@ export function sanitizeDossierHTML(html: string | null | undefined): string {
     });
   })(tmp);
 
+  // Images : seulement dans une figure du site ; le reste (img isolée, figure ou bloc vide) est retiré.
+  tmp.querySelectorAll("img").forEach((img) => {
+    if (!img.getAttribute("src") || !img.closest("figure.img-bloc")) img.remove();
+  });
+  tmp.querySelectorAll("figure").forEach((f) => {
+    if (!f.querySelector("img")) f.remove();
+  });
+  Array.from(tmp.querySelectorAll("div,figcaption"))
+    .reverse()
+    .forEach((e) => {
+      if (e.tagName === "DIV" && e.classList.contains("img-galerie")) {
+        if (!e.querySelector("figure")) e.remove();
+      } else if (e.tagName === "DIV" || !e.closest("figure.img-bloc")) e.replaceWith(...Array.from(e.childNodes));
+    });
+
   // Second passage, ciblé sur <a> uniquement : ne garder les liens internes
   // que si kind+id sont TOUS LES DEUX présents et que le kind est reconnu.
   Array.from(tmp.querySelectorAll("a")).forEach((a) => {
@@ -184,12 +213,11 @@ export function sanitizeDossierHTML(html: string | null | undefined): string {
 // Conversion HTML riche -> texte brut : ajoute des retours à la ligne entre
 // blocs et une puce devant chaque élément de liste, pour rester lisible.
 export function htmlToPlainText(html: string | null | undefined): string {
-  const tmp = document.createElement("div");
-  tmp.innerHTML = sanitizeDossierHTML(html || "");
+  const tmp = new DOMParser().parseFromString(sanitizeDossierHTML(html || ""), "text/html").body;
   tmp.querySelectorAll("li").forEach((li) => {
     li.textContent = "• " + li.textContent;
   });
-  tmp.querySelectorAll("p,div,h2,h3,li,tr,blockquote").forEach((el) => {
+  tmp.querySelectorAll("p,div,h2,h3,li,tr,blockquote,figure,figcaption span").forEach((el) => {
     el.insertAdjacentText("afterend", "\n");
   });
   return (tmp.textContent || "").replace(/\n{3,}/g, "\n\n").trim();

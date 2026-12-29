@@ -1,0 +1,69 @@
+/* Images dans les textes : même rendu dans l'écran de rédaction et en lecture. */
+.img-bloc { box-sizing: border-box; margin: 1.8em auto; max-width: 100%; min-width: 0; padding: 0; display: flow-root; text-align: left; }
+.img-bloc.img-gauche { margin-left: 0; }
+.img-bloc.img-droite { margin-right: 0; }
+.img-bloc.img-flot-gauche { float: left; clear: left; margin: 0.35em 1.7em 1.1em 0; }
+.img-bloc.img-flot-droite { float: right; clear: right; margin: 0.35em 0 1.1em 1.7em; }
+.img-bloc img { display: block; width: 100%; height: auto; border-radius: 3px; background: rgba(127, 127, 127, 0.12); box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.22); }
+.img-bloc figcaption { margin-top: 0.65em; font: 400 0.8rem/1.5 var(--font-ui); font-style: normal; opacity: 0.82; }
+.img-bloc figcaption span { display: block; }
+.img-bloc .img-titre { font: 700 0.98rem/1.35 var(--font-display); opacity: 1; margin-bottom: 1px; }
+.img-bloc .img-credit { font-size: 0.72rem; opacity: 0.75; margin-top: 2px; overflow-wrap: anywhere; }
+.img-galerie { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 14px; margin: 1.8em 0; align-items: start; }
+.img-galerie .img-bloc { margin: 0; width: auto; }
+.img-galerie .img-bloc img { aspect-ratio: 4 / 3; object-fit: cover; }
+#dossier-text-body h2, #dossier-text-body h3, #dossier-text-body table,
+#dossier-read-body h2, #dossier-read-body h3, #dossier-read-body h4, #dossier-read-body .article-tableau { clear: both; }
+#dossier-read-body, .entry-body { display: flow-root; }
+#dossier-read-body .img-bloc img { cursor: zoom-in; }
+
+/* ---------- Rédaction ---------- */
+.ed-feuille { position: relative; }
+#dossier-text-body .img-bloc { cursor: pointer; user-select: none; }
+#dossier-text-body [data-choisie] img { outline: 3px solid var(--d-sky); outline-offset: 2px; }
+.img-poignee { position: absolute; z-index: 5; width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 3px solid #fff; background: var(--d-sky); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); cursor: nwse-resize; touch-action: none; }
+.img-poignee.a-gauche { cursor: nesw-resize; }
+.img-poignee[hidden], .img-panneau[hidden] { display: none; }
+.img-panneau { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line-2); }
+.img-groupe { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); }
+#dossier-text-form .img-groupe button { appearance: none; border: 0; background: transparent; box-shadow: none; color: var(--d-ink); font: 500 12.5px var(--font-ui); padding: 6px 9px; border-radius: var(--d-r-s); cursor: pointer; }
+#dossier-text-form .img-groupe button:hover { background: var(--d-paper-2); }
+#dossier-text-form .img-groupe button[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); }
+#dossier-text-form .img-groupe button.img-danger { color: var(--d-danger); }
+.img-groupe input[type="range"] { width: 110px; margin: 0 6px; }
+
+/* ---------- Fenêtres ---------- */
+.imgd-fond { position: fixed; inset: 0; z-index: 20400; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 14, 30, 0.6); }
+.imgd-boite { display: flex; flex-direction: column; width: min(720px, 100%); max-height: 92vh; overflow: hidden; background: var(--d-paper); color: var(--d-ink); border: 1px solid var(--d-line-2); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); font-family: var(--font-ui); }
+.imgd-tete { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 6px; }
+.imgd-tete h3 { margin: 0; font: 700 20px var(--font-display); color: var(--d-ink); }
+.imgd-x { appearance: none; border: 0; background: none; color: var(--d-ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.imgd-onglets { display: flex; gap: 4px; padding: 0 18px; border-bottom: 1px solid var(--d-line-2); }
+.imgd-onglet { appearance: none; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--d-ink-2); font: 600 13px var(--font-ui); padding: 9px 10px; cursor: pointer; }
+.imgd-onglet[aria-selected="true"] { color: var(--d-ink); border-bottom-color: var(--d-sky); }
+.imgd-corps { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; overflow-y: auto; min-height: 0; }
+.imgd-depot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 16px; border: 2px dashed var(--d-line); border-radius: var(--d-r-m); text-align: center; font-weight: 600; cursor: pointer; }
+.imgd-depot small { font-weight: 400; color: var(--d-ink-2); }
+.imgd-depot input { max-width: 100%; }
+.imgd-message { margin: 0; font-size: 13px; color: var(--d-ink-2); }
+.imgd-message:empty { display: none; }
+.imgd-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.imgd-filtres input { flex: 1; min-width: 160px; }
+.imgd-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.imgd-vignette { appearance: none; display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 2px solid transparent; border-radius: var(--d-r-m); background: var(--d-paper-2); color: var(--d-ink); cursor: pointer; min-width: 0; }
+.imgd-vignette[aria-pressed="true"] { border-color: var(--d-sky); }
+.imgd-vignette img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.imgd-vignette span { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.imgd-champ { display: flex; flex-direction: column; gap: 4px; font: 600 12px var(--font-ui); color: var(--d-ink-2); }
+.imgd-apercu { align-self: center; max-width: 100%; max-height: 180px; object-fit: contain; }
+.imgd-actions { display: flex; justify-content: flex-end; gap: 8px; position: sticky; bottom: -18px; padding: 8px 0; background: var(--d-paper); }
+
+@media (max-width: 700px) {
+  /* Sur téléphone, une image prend toute la largeur : le texte passe dessous. */
+  .img-bloc, .img-bloc.img-flot-gauche, .img-bloc.img-flot-droite { float: none; width: 100% !important; margin: 1.4em 0; }
+  .img-galerie { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px 8px; }
+  .img-galerie .img-bloc { width: auto !important; margin: 0; }
+  .img-poignee { display: none; }
+  .img-panneau { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  .img-groupe { flex: none; flex-wrap: nowrap; }
+}

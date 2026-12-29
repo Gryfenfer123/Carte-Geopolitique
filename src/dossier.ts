@@ -39,6 +39,9 @@ import {
 } from "./sanitize";
 import { initEditeurTexte, insererBloc, insererLienWeb, sortirDesParagraphes } from "./editeur/editeur";
 import { nettoyerCollage } from "./editeur/collage";
+import { initImagesTexte } from "./imagesTexte/editeur";
+import { brancherAgrandissement, rendreAgrandissables } from "./imagesTexte/figure";
+import { chercherImages } from "./imagesTexte/bibliotheque";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLinkTargetForName, autoLinkHtml, isLinkIndexLoaded, isLinkIndexFresh, type LinkTarget } from "./linkIndex";
 import { buildMatcher } from "./autoLinkMatcher";
@@ -2181,6 +2184,7 @@ export function initFicheDossierSystem(deps: {
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
     $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && isAdmin() ? "" : "none";
     presenterArticle(infosArticle(entry));
+    rendreAgrandissables($("dossier-read-body"));
   }
   function infosArticle(entry: Entry) {
     const chemin: string[] = [];
@@ -2376,6 +2380,7 @@ export function initFicheDossierSystem(deps: {
     resetLightboxZoom();
     box.classList.add("open");
   }
+  brancherAgrandissement($("dossier-read-body"), (src, legende) => openLightbox({ photo_url: src, caption: legende } as Entry));
   $("dossier-lightbox-close").addEventListener("click", () => $("dossier-lightbox").classList.remove("open"));
   $("dossier-lightbox").addEventListener("click", (e) => {
     if ((e.target as HTMLElement).id === "dossier-lightbox") $("dossier-lightbox").classList.remove("open");
@@ -2589,6 +2594,16 @@ export function initFicheDossierSystem(deps: {
   const editor = $("dossier-text-body");
   const editeurUi = initEditeurTexte($("dossier-text-form"));
   const toolbar = $("dossier-rt-toolbar");
+  const imagesTexte = initImagesTexte($("dossier-text-form"), {
+    envoyer: uploadPhoto,
+    chercher: (fond, q) => chercherImages(supabase, fond, q, import.meta.env.VITE_SUPABASE_URL as string),
+    modifie: () => {
+      rtPushHistory();
+      updateWordCountLive();
+      scheduleTextAutosave();
+    },
+    prevenir: customAlert,
+  });
   function focusEditor() {
     editor.focus();
   }
@@ -2908,6 +2923,8 @@ export function initFicheDossierSystem(deps: {
       await addTableCol();
     } else if (btn.dataset.action === "inline-code") {
       wrapSelectionTag("code");
+    } else if (btn.dataset.action === "image") {
+      imagesTexte.inserer();
     } else if (btn.dataset.action === "hr") {
       document.execCommand("insertHorizontalRule");
     } else if (btn.dataset.action === "checklist") {
@@ -3272,7 +3289,7 @@ export function initFicheDossierSystem(deps: {
       .map((s) => ({ label: s.label.trim(), url: (s.url || "").trim() }));
     const tags = editingTagsDraft.slice();
     const status: "draft" | "published" = ($("dossier-text-draft") as HTMLInputElement).checked ? "draft" : "published";
-    const hasStructuralContent = /<(table|hr|ul class="rt-checklist"|ol|pre)/i.test(body);
+    const hasStructuralContent = /<(table|hr|ul class="rt-checklist"|ol|pre|figure)/i.test(body);
     if (!bodyText && !hasStructuralContent) return true;
     if (editingEntryId) {
       editeurUi.etat("envoi");

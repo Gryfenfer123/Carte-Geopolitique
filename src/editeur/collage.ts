@@ -35,8 +35,8 @@ export function nettoyerCollage(html: string): string {
   });
   // L'habillage d'origine disparaît (les classes du site sont gardées).
   doc.body.querySelectorAll("*").forEach((e) => {
-    e.removeAttribute("style");
-    if (!/^rt-/.test(e.getAttribute("class") ?? "")) e.removeAttribute("class");
+    if (e.tagName !== "FIGURE") e.removeAttribute("style");
+    if (!/^(rt|img)-/.test(e.getAttribute("class") ?? "")) e.removeAttribute("class");
   });
   // Du plus profond au moins profond : titres ramenés aux niveaux du site, <div> sans bloc → paragraphe.
   Array.from(doc.body.querySelectorAll("*"))

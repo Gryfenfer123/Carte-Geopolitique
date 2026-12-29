@@ -20,7 +20,7 @@ export type InfosArticle = {
   modifieeLe: string;
 };
 
-const BLOCS = "p,h2,h3,ul,ol,table,blockquote,pre,hr";
+const BLOCS = "p,h2,h3,ul,ol,table,blockquote,pre,hr,figure,.img-galerie";
 const vide = (e: Element) => !(e.textContent || "").trim() && !e.querySelector("img,hr,table,input");
 
 /** Sort les paragraphes emballés dans des balises de mise en forme (restes de l'éditeur). */
