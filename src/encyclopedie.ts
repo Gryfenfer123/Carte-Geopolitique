@@ -42,7 +42,8 @@ export async function ensureEncyclopedieSeed(supabase: SupabaseClient, getSessio
     const { data: existingCats } = await supabase.from("dossier_categories").select("id, name").eq("space", "encyclopedie");
     const categoryIdByName = new Map<string, string>();
     (existingCats || []).forEach((c) => categoryIdByName.set(c.name, c.id));
-    const missing = encCats.filter((c) => !categoryIdByName.has(c.name));
+    // Seulement sur une base neuve : un thème supprimé ne doit jamais réapparaître.
+    const missing = categoryIdByName.size ? [] : encCats;
     if (missing.length) {
       const { data: inserted } = await supabase
         .from("dossier_categories")

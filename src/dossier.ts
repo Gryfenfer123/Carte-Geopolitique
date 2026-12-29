@@ -52,6 +52,8 @@ import { ensureLinkIndexLoaded, getLinkIndexCache, buildLinkIndexEntries, findLi
 import { buildMatcher } from "./autoLinkMatcher";
 import { openImageCropModal, readFileAsDataUrl } from "./imageCrop";
 import { allegerImage, appliquerBanniere, OPTIONS_ENVOI, prechargerImages } from "./imagesDossiers";
+import { comparerTitres } from "./triTitres";
+import { supprimerTheme, supprimerSousCategorie } from "./suppressionDossiers";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -215,7 +217,6 @@ const DEFAULT_ENCYCLOPEDIA_CATEGORIES: { name: string }[] = [
   { name: "Économie" },
   { name: "Philosophie" },
   { name: "Sciences" },
-  { name: "Histoire des idées" },
   { name: "Relations internationales" },
 ];
 
@@ -633,7 +634,14 @@ export function initFicheDossierSystem(deps: {
       if (retry.data) retry.data.forEach((row) => categoryDocs.set(row.id as string, rowToCategory(row)));
     }
   }
+  // Encyclopédie : thèmes et dossiers par ordre alphabétique, recalculé à chaque affichage (demande de Martin).
+  function ordreSections(a: Section, b: Section): number {
+    return currentOwner?.type === "encyclopedie" ? comparerTitres(a.name, b.name) : a.position - b.position;
+  }
   function orderedCategories(): [string, Category][] {
+    if (currentCategorySpace === "encyclopedie") {
+      return Array.from(categoryDocs.entries()).sort((a, b) => comparerTitres(a[1].name, b[1].name));
+    }
     const builtin = Array.from(categoryDocs.entries())
       .filter(([, c]) => c.builtin)
       .sort((a, b) => {
@@ -683,20 +691,17 @@ export function initFicheDossierSystem(deps: {
   }
   async function deleteCategory(id: string) {
     const cat = categoryDocs.get(id);
-    if (!cat || cat.builtin || !isAdmin()) return;
-    if (
-      !(await customConfirm(
-        "Supprimer la catégorie « " + cat.name + " » ? Les entrées qu'elle contient resteront dans le dossier, mais sans catégorie."
-      ))
-    )
-      return;
+    // Les thèmes d'origine restent protégés hors de l'encyclopédie (ils sont partagés par tous les pays / organisations).
+    if (!cat || (cat.builtin && currentCategorySpace !== "encyclopedie") || !isAdmin()) return;
+    const autres = orderedCategories().filter(([autre]) => autre !== id).map(([autre, c]) => ({ id: autre, name: c.name }));
+    const res = await supprimerTheme(supabase, { id, name: cat.name }, autres);
+    if (!res) return;
     categoryDocs.delete(id);
-    if (activeCategory === id) activeCategory = "__all__";
-    try {
-      await supabase.from("dossier_categories").delete().eq("id", id);
-    } catch {
-      /* ignore */
+    if (res.vers) {
+      currentSections.forEach((s) => { if (s.category_id === id) s.category_id = res.vers!; });
+      currentEntries.forEach((e) => { if (e.category_id === id) e.category_id = res.vers; });
     }
+    if (activeCategory === id) activeCategory = "__all__";
   }
 
   // -------------------------------------------------------------------------
@@ -777,20 +782,16 @@ export function initFicheDossierSystem(deps: {
     if (!sec || !canModify(sec)) return;
     if (
       !(await customConfirm(
-        "Supprimer la sous-section « " + sec.name + " » ? Ses entrées resteront dans le dossier, simplement sans sous-section."
+        "Supprimer la sous-section « " + sec.name + " » ? Ses entrées et ses sous-sections ne sont pas effacées : elles remontent d'un niveau."
       ))
     )
       return;
+    if (!(await supprimerSousCategorie(supabase, id))) return;
+    const parent = sec.parent_section_id || null;
     currentSections = currentSections.filter((s) => s.id !== id);
-    currentEntries.forEach((e) => {
-      if (e.section_id === id) e.section_id = null;
-    });
+    currentSections.forEach((s) => { if (s.parent_section_id === id) s.parent_section_id = parent; });
+    currentEntries.forEach((e) => { if (e.section_id === id) e.section_id = parent; });
     renderDossierEntries();
-    try {
-      await supabase.from("dossier_sections").delete().eq("id", id);
-    } catch {
-      /* ignore */
-    }
   }
   // Chemin complet (racine → feuille, bornes incluses) d'une section donnée,
   // en remontant parent_section_id — sert à ouvrir directement la bonne
@@ -1620,7 +1621,7 @@ export function initFicheDossierSystem(deps: {
     // "supprimer le nombre d'entrées... juste titre/image, centrer le
     // titre") — `count` reste calculé (sert à ajouter/retirer la classe
     // "empty" plus haut) mais ne s'affiche plus nulle part sur la carte.
-    if (canModify(sec)) {
+    if (canModify(sec) && currentOwner?.type !== "encyclopedie") {
       const moveWrap = document.createElement("div");
       moveWrap.className = "dsc-move-actions edit-control";
       const mkMoveBtn = (label: string, title: string, dir: 1 | -1) => {
@@ -1695,7 +1696,7 @@ export function initFicheDossierSystem(deps: {
         container.innerHTML = '<p class="muted">Sous-catégorie introuvable.</p>';
         return;
       }
-      const children = allSecsInCat.filter((s) => (s.parent_section_id || null) === deepestId).sort((a, b) => a.position - b.position);
+      const children = allSecsInCat.filter((s) => (s.parent_section_id || null) === deepestId).sort(ordreSections);
       const directEntries = deepestId
         ? filtered.filter((e) => e.section_id === deepestId)
         : filtered.filter((e) => !e.section_id || !allSecsInCat.some((s) => s.id === e.section_id));
@@ -1942,7 +1943,7 @@ export function initFicheDossierSystem(deps: {
         catActions.appendChild(recropBtn);
       }
     }
-    if (!cat.builtin && isAdmin()) {
+    if ((!cat.builtin || currentCategorySpace === "encyclopedie") && isAdmin()) {
       const menuBtn = document.createElement("button");
       menuBtn.type = "button";
       menuBtn.className = "dsc-menu-btn";
@@ -1953,7 +1954,7 @@ export function initFicheDossierSystem(deps: {
         await renameCategory(id);
         renderDossierSummary();
       });
-      catActions.appendChild(menuBtn);
+      if (!cat.builtin) catActions.appendChild(menuBtn);
       const delBtn = document.createElement("button");
       delBtn.type = "button";
       delBtn.className = "dsc-del-btn";
@@ -2458,7 +2459,7 @@ export function initFicheDossierSystem(deps: {
       const walk = (parentId: string | null, depth: number) => {
         secs
           .filter((s) => (s.parent_section_id || null) === parentId)
-          .sort((a, b) => a.position - b.position)
+          .sort(ordreSections)
           .forEach((s) => {
             ordered.push({ sec: s, depth });
             walk(s.id, depth + 1);
