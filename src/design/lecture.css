@@ -25,12 +25,6 @@
   font: 700 clamp(29px, 4.6vw, 46px)/1.12 var(--font-display); color: var(--d-ink); max-width: 20em;
 }
 .est-article #dossier-read-title::after { content: ""; display: block; width: 56px; height: 4px; margin: 22px auto 0; background: var(--d-sky); border-radius: 2px; }
-.article-infos { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; font: 500 13px/1.5 var(--font-ui); color: var(--d-ink-2); }
-.est-article #dossier-read-card > .article-infos { font-size: 13px; }
-.article-infos span + span::before { content: "·"; margin: 0 9px; }
-.article-etiquettes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin-top: 10px; padding: 0; }
-.est-article #dossier-read-card > .article-etiquettes { font: 500 12px var(--font-ui); }
-.article-etiquettes li { padding: 2px 10px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-pill); color: var(--d-ink-2); }
 
 /* Le texte */
 #dossier-entry-read-view.est-article #dossier-read-body {

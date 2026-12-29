@@ -250,3 +250,6 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 ## 2026-12-29 — Cadrage de l'Amérique du Nord (Martin)
 - Le cadre suit les terres continentales : les îles arctiques et le Groenland ne le fixent plus (ils restent sur la carte, partiellement visibles en haut).
+
+## 2026-12-29 — Plus de ligne d'informations sous le titre des fiches (Martin)
+- Titre, petite barre bleue, puis le texte. Dossier, sous-catégorie, temps de lecture, date de modification et étiquettes ne sont plus affichés là (les données restent). Annule la décision du même jour sur le retour du temps de lecture.

@@ -6,19 +6,9 @@ import {
   commenceParRomain,
   couleurNeutre,
   estTitreManuel,
-  minutesLecture,
   niveauTitreManuel,
 } from "./lectureArticleModel";
 import "./design/lecture.css";
-
-export type InfosArticle = {
-  dossier: string;
-  /** Catégorie puis sous-catégories, de la plus large à la plus précise. */
-  chemin: string[];
-  etiquettes: string[];
-  creeeLe: string;
-  modifieeLe: string;
-};
 
 const BLOCS = "p,h2,h3,ul,ol,table,blockquote,pre,hr,figure,.img-galerie";
 const vide = (e: Element) => !(e.textContent || "").trim() && !e.querySelector("img,hr,table,input");
@@ -145,11 +135,11 @@ export function retirerArticle() {
   arreterSuivi = null;
   const vue = document.getElementById("dossier-entry-read-view");
   vue?.classList.remove("est-article", "avec-sommaire");
-  vue?.querySelectorAll(".article-infos,.article-etiquettes,.article-sommaire").forEach((e) => e.remove());
+  vue?.querySelectorAll(".article-sommaire").forEach((e) => e.remove());
 }
 
 /** `corps` contient déjà le texte nettoyé de la fiche : on le met en page. */
-export function presenterArticle(infos: InfosArticle) {
+export function presenterArticle() {
   retirerArticle();
   const vue = document.getElementById("dossier-entry-read-view")!;
   const carte = document.getElementById("dossier-read-card")!;
@@ -161,30 +151,6 @@ export function presenterArticle(infos: InfosArticle) {
   nettoyerStyles(corps);
   promouvoirTitres(corps);
   habillerTableaux(corps);
-
-  const ligne = document.createElement("div");
-  ligne.className = "article-infos";
-  const morceaux = [
-    infos.dossier,
-    infos.chemin.join(" › "),
-    minutesLecture(corps.textContent || "") + " min de lecture",
-  ].filter(Boolean);
-  for (const m of morceaux) {
-    const s = document.createElement("span");
-    s.textContent = m;
-    ligne.appendChild(s);
-  }
-  corps.before(ligne);
-  if (infos.etiquettes.length) {
-    const tags = document.createElement("ul");
-    tags.className = "article-etiquettes";
-    for (const e of infos.etiquettes) {
-      const li = document.createElement("li");
-      li.textContent = e;
-      tags.appendChild(li);
-    }
-    ligne.after(tags);
-  }
 
   const titres = Array.from(corps.querySelectorAll<HTMLElement>("h2,h3,h4")).filter((h) => !h.closest("table"));
   if (titres.length >= SOMMAIRE_MIN) {

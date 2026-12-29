@@ -38,11 +38,6 @@ export function couleurNeutre(css: string): boolean {
   return Math.max(...v) - Math.min(...v) < 45;
 }
 
-/** Minutes de lecture (≈ 220 mots par minute en français), au moins 1. */
-export function minutesLecture(texte: string): number {
-  const mots = texte.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(mots / 220));
-}
 
 /** Un sommaire n'est utile qu'à partir de trois titres. */
 export const SOMMAIRE_MIN = 3;
