@@ -3,6 +3,7 @@
 import { PdfVectoriel, lirePolice, type ImagePdf, type Police } from "./pdfVectoriel";
 import { composerFrise, type FriseAExporter, type ModeExport } from "./friseExportModel";
 import "./friseExport.css";
+import { exportPdfAutorise, REFUS_EXPORT_PDF } from "./droitExport";
 
 export type DonneesExport = Omit<FriseAExporter, "evenements"> & {
   evenements: (Omit<FriseAExporter["evenements"][number], "image"> & { photo: string | null })[];
@@ -69,6 +70,7 @@ export async function genererPdf(d: DonneesExport, mode: ModeExport): Promise<{ 
 }
 
 function telecharger(octets: Uint8Array, titre: string) {
+  if (!exportPdfAutorise()) throw new Error(REFUS_EXPORT_PDF); // le mode ou le compte a pu changer fenêtre ouverte
   const nom = titre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "frise";
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([octets as BlobPart], { type: "application/pdf" }));

@@ -36,6 +36,11 @@ const auMoins = (r: unknown, min: Role): boolean => RANG[normaliserRole(r)] >= R
 export const peutAjouter = (r: unknown): boolean => auMoins(r, "contributor");
 /** Peut modifier et supprimer le contenu (modérateur et plus) — c'est ce qui affiche les boutons d'édition. */
 export const peutEditer = (r: unknown): boolean => auMoins(r, "moderator");
+/**
+ * Peut exporter en PDF. Droit DISTINCT de la modification, même s'il vise aujourd'hui les mêmes rôles (ceux qui ont le
+ * mode édition) : consulter n'autorise pas à exporter. Pour l'ouvrir ou le restreindre, changer uniquement cette ligne.
+ */
+export const peutExporterPdf = (r: unknown): boolean => auMoins(r, "moderator");
 /** Peut gérer les comptes, les rôles et les réglages du site. */
 export const peutAdministrer = (r: unknown): boolean => auMoins(r, "admin");
 
@@ -44,6 +49,7 @@ export const MATRICE: { action: string; min: Role }[] = [
   { action: "Consulter la carte, les dossiers, les arbres et les frises", min: "reader" },
   { action: "Ajouter du contenu et téléverser des photos", min: "contributor" },
   { action: "Modifier et supprimer le contenu", min: "moderator" },
+  { action: "Exporter en PDF (en mode édition)", min: "moderator" },
   { action: "Changer les réglages du site (couleurs de la carte…)", min: "admin" },
   { action: "Gérer les comptes et les rôles", min: "admin" },
 ];

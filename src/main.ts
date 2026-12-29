@@ -72,6 +72,8 @@ import { brancherPont } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
 import { habillerTimbre } from "./design/timbreLateral";
 import { peutEditer } from "./design/access";
+import { actualiserDroitExport } from "./droitExport";
+import "./droitExport.css";
 import { majParametres } from "./design/parametres";
 import { initLangues } from "./langues/reglage";
 import { createSelectionLayer, hoverStroke } from "./design/mapHighlight";
@@ -319,6 +321,7 @@ function applyReadOnlyState() {
       : "Passer en mode lecture";
     readonlyBtn.classList.toggle("active", active);
   }
+  actualiserDroitExport(() => currentProfile?.role); // boutons « Exporter en PDF »
   readonlyChangeListeners.forEach((fn) => fn());
 }
 readonlyBtn.addEventListener("click", () => {

@@ -7,6 +7,7 @@ import { ecrirePdf, type PagePdf } from "./pdfImages";
 import { analyserCouleur, BANDE_MENTION_PT, couleurMention } from "./pdfProvenance";
 import { englober, paginer, type Boite, type PageExport } from "./tableauPagination";
 import type { Tableau } from "./tableauModel";
+import { exportPdfAutorise, REFUS_EXPORT_PDF } from "./droitExport";
 
 type Element = Boite & { dom: HTMLElement; genre: "espace" | "derriere" | "carte" | "devant" };
 type Trait = { forme: Path2D; fond: string; trait: string; epaisseur: number; tirets: number[] };
@@ -248,6 +249,7 @@ export async function fabriquer(src: SourceExport, plan: Plan, plusieurs: boolea
 }
 
 function telecharger(octets: Uint8Array): void {
+  if (!exportPdfAutorise()) throw new Error(REFUS_EXPORT_PDF); // le mode ou le compte a pu changer fenêtre ouverte
   const url = URL.createObjectURL(new Blob([octets as BlobPart], { type: "application/pdf" }));
   const a = document.createElement("a");
   a.href = url;

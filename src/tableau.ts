@@ -13,6 +13,7 @@ import { favoris } from "./favoris";
 import type { Etat } from "./tableauStore";
 import { COULEURS, barreTexte, palette, commencerSaisie, contenuSaisi, corpsDe, creerZone, majZone } from "./tableauTexte";
 import { poserVisuel, type Visuel } from "./tableauImages";
+import { exportPdfAutorise } from "./droitExport";
 
 export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; surLaCarte?: boolean; ouvrir: () => unknown };
 /** `horsCatalogue` : pages qui ne sont pas dans la recherche (fiches de la carte, États, événements). */
@@ -82,6 +83,7 @@ export function initTableau(deps: DepsTableau) {
   const fermer = bouton("", "Fermer les favoris", () => fermerTableau(), "tb-btn close-x");
   const bPdf = bouton("Exporter en PDF", "Télécharger le tableau en PDF", () => void exporter());
   bPdf.innerHTML = '<span class="tb-long">Exporter en </span>PDF';
+  bPdf.classList.add("tb-export-pdf");
   outils.append(bAjouter, bEspace, bTexte, bAnnuler, bPdf, bVoir, bMoins, niveau, bPlus, fermer);
   barre.append(titre, etat, outils);
 
@@ -480,6 +482,7 @@ export function initTableau(deps: DepsTableau) {
 
   // --- export PDF -----------------------------------------------------------------
   async function exporter() {
+    if (!exportPdfAutorise()) return;
     quitterSaisie();
     if (!pret || !elements().length) return;
     selection.clear(); // le PDF montre le tableau, pas la sélection en cours

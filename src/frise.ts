@@ -24,6 +24,7 @@
 import { ecrireMentionPng, hauteurBandePng, tailleMentionPng } from "./pngProvenance";
 import { boutonFavori } from "./favoris";
 import { peutEditer } from "./design/access";
+import { exportPdfAutorise, REFUS_EXPORT_PDF } from "./droitExport";
 import { GABARIT_FRISE } from "./friseGabarit";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import { customConfirm } from "./dossier";
@@ -2455,6 +2456,7 @@ export function initTimelineSystem(deps: {
   // Export PDF (src/friseExport*.ts) : on transmet exactement ce que la frise affiche, lu sur la même
   // bande et la même règle que l'écran, à l'échelle « taille réelle » (indépendante du zoom en cours).
   async function exportPdf() {
+    if (!exportPdfAutorise()) return deps.showBanner?.(REFUS_EXPORT_PDF);
     const eff = effectivePeriods();
     if (!frise || !eff.length) return deps.showBanner?.("Rien à exporter : la frise n'a pas de période.");
     const { ouvrirExportPdf } = await import("./friseExport");

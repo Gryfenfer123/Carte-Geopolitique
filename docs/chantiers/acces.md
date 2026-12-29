@@ -74,3 +74,8 @@ Fait : `acces_v5` exécutée (essai annulé 15/15). Site : `src/legal/` (lecteur
 Textes : cofondateurs Martin Duchez et Mathis Savarieau ; **interdiction d'entraîner des IA de tiers** (§ 4) ; **§ 10 protection de l'ensemble des données du site** (extraction massive, IA, revente) ; mentions légales : paragraphe de propriété intellectuelle.
 Vérifié : essai navigateur (ordinateur + mobile, Supabase simulé) : liens, fenêtre, Échap, adresse partagée, refus sans cases, consentement envoyé, export, demande de retrait, suppression refusée sans « SUPPRIMER » puis acceptée. **Non vérifié** : suppression réelle d'un vrai compte sur le site en ligne ; relecture juridique ; blancs restants (e-mail de contact, date, adresse Supabase, fournisseur de mails, directeur de la publication à confirmer).
 À faire plus tard : CAPTCHA (après nom de domaine), suppression automatique des comptes inactifs 3 ans, brancher `proposed_by` (modération `acces_v1`) — déjà couvert par la suppression.
+
+## 2026-12-29 — Export PDF réservé au mode édition
+- Demande de Martin : en mode lecture, aucun export PDF. Droit distinct `peutExporterPdf` (`src/design/access.ts`, modérateur et administrateur, les seuls à avoir le mode édition) + mode édition, vérifiés par `src/droitExport.ts`.
+- Exports concernés (les seuls PDF du site) : frises chronologiques et tableau « Favoris ». Arbres, hémicycles, carte historique et encyclopédie n'ont pas d'export PDF. **Tout nouvel export PDF doit passer par `exportPdfAutorise()`** et avoir son bouton masqué (`src/droitExport.css`).
+- Pas de contrôle serveur possible ni nécessaire : le PDF est fabriqué dans le navigateur à partir de ce qui est déjà affiché. Les exports d'images (PNG de la carte et des frises) ne sont pas concernés.
