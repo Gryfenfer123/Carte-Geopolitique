@@ -38,6 +38,7 @@ import type { Categorie } from "./ficheElementModel";
 import { initPoiSystem } from "./poi";
 import { creerOceans } from "./oceansCarte";
 import { initContinents } from "./continentsCarte";
+import { initProtectionTexte } from "./protectionTexte";
 import { initZoneIles } from "./zoneIles";
 import { initFavoris } from "./favoris";
 import { cacherEpingle, epinglerSurAppui, remplirSurvol, type DonneeSurvol } from "./survolIndicateur";
@@ -320,6 +321,7 @@ applyReadOnlyState();
 // Map init
 // ---------------------------------------------------------------------------
 
+initProtectionTexte(); // copie des textes découragée en mode lecture
 installTileSeamFix(); // joints entre tuiles (voir tileSeamFix.ts) — doit précéder la création des couches
 const map = L.map("map", {
   center: [20, 10],

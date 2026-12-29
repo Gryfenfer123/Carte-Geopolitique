@@ -1,0 +1,6 @@
+/* Mode lecture : le texte ne se sélectionne pas (protectionTexte.ts). Les zones de saisie restent libres. */
+body.read-only-mode { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.read-only-mode :is(input, textarea, select, [contenteditable="true"], [contenteditable="true"] *) {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+body.read-only-mode a[href] { -webkit-touch-callout: default; }
