@@ -1,6 +1,9 @@
 // Petit écrivain de PDF « vectoriel » : traits, aplats, images JPEG et vrai texte dans une police TrueType
 // incorporée (accents compris, texte sélectionnable et net à tous les zooms). Sans dépendance, sans DOM.
+// Comme l'écrivain commun (pdfImages.ts), il ajoute sur chaque page la mention de provenance (pdfProvenance.ts).
 // Repère : origine en HAUT à gauche, unités en points (1/72 pouce).
+
+import { commandesMention, couleurMention, MENTION_PAR_DEFAUT } from "./pdfProvenance.js";
 
 export type Police = {
   octets: Uint8Array;
@@ -192,6 +195,8 @@ export class PdfVectoriel {
     const reserver = () => objets.push({ corps: "" });
     const ajouter = (corps: string, flux?: Uint8Array) => objets.push({ corps, flux });
     const catalogue = reserver(), arbre = reserver();
+    const helvetica = ajouter("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    const mention = { ...MENTION_PAR_DEFAUT, couleur: couleurMention("#1b2346", "#fffaf1") };
     const flux = (dico: string, o: Uint8Array) => ajouter(`<< ${dico} /Length ${o.length} >>`, o);
 
     const polices = this.polices.map((p, i) => {
@@ -214,9 +219,9 @@ export class PdfVectoriel {
       return ajouter(`<< /Type /Font /Subtype /Type0 /BaseFont /${nom} /Encoding /Identity-H /DescendantFonts [${cid} 0 R] /ToUnicode ${uni} 0 R >>`);
     });
     const images = this.images.map((im) => flux(`/Type /XObject /Subtype /Image /Width ${im.largeur} /Height ${im.hauteur} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`, im.jpeg));
-    const ressources = `<< /Font << /F0 ${polices[0]} 0 R /F1 ${polices[1]} 0 R >> /XObject << ${images.map((n, i) => `/I${i} ${n} 0 R`).join(" ")} >> >>`;
+    const ressources = `<< /Font << /F0 ${polices[0]} 0 R /F1 ${polices[1]} 0 R /FMention ${helvetica} 0 R >> /XObject << ${images.map((n, i) => `/I${i} ${n} 0 R`).join(" ")} >> >>`;
     const pages = this.pages.map((pg) => {
-      const contenu = flux("", enc.encode(pg.ops.join("\n")));
+      const contenu = flux("", enc.encode([...pg.ops, commandesMention({ largeur: pg.l }, mention)].join("\n")));
       return ajouter(`<< /Type /Page /Parent ${arbre} 0 R /MediaBox [0 0 ${n2(pg.l)} ${n2(pg.h)}] /Resources ${ressources} /Contents ${contenu} 0 R >>`);
     });
     objets[catalogue - 1].corps = `<< /Type /Catalog /Pages ${arbre} 0 R >>`;

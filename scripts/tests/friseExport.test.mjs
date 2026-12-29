@@ -35,6 +35,7 @@ for (const [n, largeur] of [[0, 900], [3, 900], [120, 9000], [60, 500]]) {
     assert.equal(d.nombreDePages, mode === "une" ? 1 : tranches.length);
     const texte = Buffer.from(d.sortie()).toString("latin1");
     assert.ok(texte.startsWith("%PDF-1.5") && texte.trimEnd().endsWith("%%EOF"));
+    assert.equal((texte.match(/\/FMention 7 Tf/g) ?? []).length, d.nombreDePages, "mention de source sur chaque page");
   }
 }
 console.log("export PDF des frises : OK");

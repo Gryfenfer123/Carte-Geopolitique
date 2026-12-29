@@ -27,7 +27,7 @@ type Carte = { e: Ev; x: number; y: number; h: number; lignes: string[]; dessus:
 
 const ENCRE = "#1b2346", DOUX = "#5a607a", PAPIER = "#fffaf1", TRAIT = "#d9cfba", DEFAUT = "#a8d3f5";
 const A4 = { l: 842, h: 595 };
-const BORD = 30, PIED = 26;
+const BORD = 30, PIED = 40; // le bas de page garde une ligne pour la mention « Source : … »
 const CARTE = 134, ECART = 8, MARGE_C = 7;
 const BANDE = 46, REGLE = 24, BARRE = 7;
 const PX = 0.55; // 1 pixel de la frise = 0,55 point : resserré pour remplir les pages
@@ -345,7 +345,7 @@ export function composerFrise(pdf: PdfVectoriel, f: FriseAExporter, mode: ModeEx
     const libre = A4.h - PIED - y - pose.haut - hautAvantCartes(pdf, f, t.u0, t.u1, t.k, A4.l) - pose.bas;
     tranche(pdf, f, t, y + Math.max(0, libre / 2), A4.l);
     // Pied : où l'on est dans la frise, et le passage d'une page à l'autre.
-    const bas = A4.h - 14;
+    const bas = A4.h - 28;
     const g = i ? `< suite de la page ${i}` : "Début de la frise";
     const d = i < total - 1 ? `suite page ${i + 2} >` : "Fin de la frise";
     pdf.texte(g, BORD, bas, 8.5, DOUX);
