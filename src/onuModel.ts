@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // Opérations de maintien de la paix de l'ONU : données, statut et placement des casques. Aucune dépendance au DOM.
 
 export type Operation = {
@@ -32,6 +33,8 @@ export const sigle = (op: Operation): string => (op.kf && op.kf !== op.k ? `${op
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 export function dateTexte(d: string): string {
   const [a, m, j] = d.split("-");
+  const choisie = j ? globalThis.atlasFormats?.date(Number(a), Number(m), Number(j)) : null;
+  if (choisie) return choisie;
   return `${j ? (j === "01" ? "1er " : Number(j) + " ") : ""}${MOIS[Number(m) - 1]} ${a}`;
 }
 export function statutTexte(op: Operation, jour: string): string {

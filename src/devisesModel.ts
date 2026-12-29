@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // Taux de change — calculs purs (ni page ni base). Test : npm run test:devises.
 // Stockage : « combien d'unités de la devise vaut 1 dollar US », par année, clé du jour « MMJJ ».
 // Convention affichée partout : 1 unité de la PREMIÈRE monnaie vaut X unités de la SECONDE (A → B).
@@ -66,12 +67,14 @@ export function lireMontant(texte: string): number | null {
 
 /** Un taux garde 5 chiffres utiles, qu'il vaille 0,0000004 ou 2 000 000. */
 export function formatTaux(v: number): string {
-  return new Intl.NumberFormat("fr-FR", v >= 1000 ? { maximumFractionDigits: 1 } : { maximumSignificantDigits: 5 }).format(v);
+  const o: Intl.NumberFormatOptions = v >= 1000 ? { maximumFractionDigits: 1 } : { maximumSignificantDigits: 5 };
+  return globalThis.atlasFormats?.nombre(v, o) ?? new Intl.NumberFormat("fr-FR", o).format(v);
 }
 
 /** Montant converti : 2 décimales en général, davantage pour les très petites sommes. */
 export function formatMontant(v: number): string {
-  return new Intl.NumberFormat("fr-FR", v !== 0 && v < 1 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 2 }).format(v);
+  const o: Intl.NumberFormatOptions = v !== 0 && v < 1 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 2 };
+  return globalThis.atlasFormats?.nombre(v, o) ?? new Intl.NumberFormat("fr-FR", o).format(v);
 }
 
 /** Échelle logarithmique quand la monnaie a été multipliée par plus de 20 sur la période (courbe illisible sinon). */

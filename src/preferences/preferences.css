@@ -30,3 +30,4 @@
 .pref-champ select { max-width: 320px; padding: 8px; font: inherit; }
 .pref-ligne { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .pref-ligne input { width: 20px; height: 20px; }
+.pref-champ input:not([type="checkbox"]) { max-width: 320px; padding: 8px; font: inherit; }

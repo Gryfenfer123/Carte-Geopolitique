@@ -41,7 +41,10 @@ export function creerCroisement(deps: {
 
   const tous = () => cats.flatMap((c) => c.indicators);
   const fiche = (id: string) => tous().find((i) => i.id === id)!;
-  const valeur = (ind: OwidIndicator, v: number) => `${formatOwidNumber(v, ind.decimals)} ${ind.unit}`;
+  const valeur = (ind: OwidIndicator, v: number) => {
+    const n = formatOwidNumber(v, globalThis.atlasFormats?.decimales(ind.unit, ind.decimals) ?? ind.decimals);
+    return globalThis.atlasFormats?.avecUnite(n, ind.unit) ?? `${n} ${ind.unit}`;
+  };
 
   function remplirAjout() {
     ajout.replaceChildren(new Option(choisis.size < MAX_COURBES ? "+ Ajouter un indicateur…" : `${MAX_COURBES} courbes au plus : retirez-en une`, ""));

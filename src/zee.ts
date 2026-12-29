@@ -7,6 +7,11 @@ import type { CarteFiches } from "./ficheElement";
 import { libelleMasquage, Proprietaires } from "./affichageMultipleModel";
 import { COMPLEMENTS_ZEE, nomZone, STATUTS, TYPES, type Limite, type Zone } from "./zeeModel";
 
+const surfaceAffichee = (km2: number): string => {
+  const s = globalThis.atlasFormats?.surface(km2) ?? { valeur: km2, unite: "km²" };
+  return `${globalThis.atlasFormats?.nombre(s.valeur) ?? s.valeur.toLocaleString("fr-FR")} ${s.unite}`;
+};
+
 type Trait = GeoJSON.Feature<GeoJSON.Geometry, Zone | Limite>;
 export type OptionsZee = { survol: (event: MouseEvent, nom: string) => void; finSurvol: () => void; occupe: () => boolean; nomPays: (nomAnglais: string) => string };
 export type MontreZee = { iso3: string; pays: string };
@@ -101,7 +106,7 @@ export function brancherZee(map: L.Map, o: OptionsZee): void {
 
   function ouvrir(z: Zone, m: MontreZee, limites: Limite[]): void {
     const lignes: [string, string][] = [[z.etats.length > 1 ? "États concernés" : "État", z.etats.map(o.nomPays).join(", ")]];
-    if (z.surface) lignes.push(["Superficie", `${Math.round(z.surface).toLocaleString("fr-FR")} km²`]);
+    if (z.surface) lignes.push(["Superficie", surfaceAffichee(Math.round(z.surface))]);
     const statuts = [...new Set(limites.map((l) => STATUTS[l.statut].libelle))];
     if (statuts.length) lignes.push([`Limites de la ZEE (${m.pays})`, statuts.join(" · ")]);
     const documents = [...new Set(limites.filter((l) => l.document && l.statut !== "200").map((l) => (l.date ? `${l.document} (${l.date.slice(0, 4)})` : l.document!)))];

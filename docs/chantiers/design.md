@@ -117,3 +117,11 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
   textes de la rubrique non traduits dans les autres langues.
   Vérifié : `check:repo`, `build`, navigateur d'essai ordinateur et téléphone (visiteur) : réglages appliqués et conservés
   après rechargement. Non vérifié : enregistrement sur un vrai compte, chaque écran avec « Grande », Safari/Firefox.
+- 2026-12-29 : **Paramètres → Langue et région : formats régionaux** (demande de Martin) : date, nombres, position du symbole
+  et décimales des montants, fuseau (automatique ou liste, heure d'été gérée), km/mi, km²/mi², réinitialisation. Présentation
+  seulement (`preferences/formats.ts`, accès `globalThis.atlasFormats` pour les modules de logique). 1 mile = 1,609344 km.
+  Limites : les textes rédigés des fiches ne sont pas convertis ; aucune distance calculée n'est affichée aujourd'hui (réglage
+  enregistré, sans effet visible) ; densités « hab./km² » et axes de graphiques inchangés ; un écran déjà ouvert prend le
+  nouveau format à sa réouverture.
+  Vérifié : `check:repo`, `build`, tous les `test:*`, navigateur d'essai (réglages, fuseau Tokyo, réinitialisation).
+  Non vérifié : chaque écran avec un format non standard, vrai compte.

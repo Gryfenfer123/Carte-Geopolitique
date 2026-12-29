@@ -13,7 +13,7 @@ export async function sectionRetraits(supabase: SupabaseClient, recharger: () =>
   const ul = n("ul", "set-users");
   for (const d of liste) {
     const li = n("li", "set-user"); const id = n("div", "set-user-id");
-    id.append(n("strong", undefined, `${d.objet} — ${d.reference}`), n("span", undefined, `${new Date(d.created_at).toLocaleDateString("fr-FR")} — « ${d.motif} »`));
+    id.append(n("strong", undefined, `${d.objet} — ${d.reference}`), n("span", undefined, `${globalThis.atlasFormats?.instant(new Date(d.created_at)) ?? new Date(d.created_at).toLocaleDateString("fr-FR")} — « ${d.motif} »`));
     const msg = n("p", "set-user-msg"); const rep = n("input"); rep.type = "text"; rep.placeholder = "Réponse au demandeur"; rep.maxLength = 500;
     const oui = n("button", "set-btn", "Accepter"); const non = n("button", "set-btn set-btn-quiet", "Refuser"); oui.type = non.type = "button";
     const traiter = async (a: boolean) => {

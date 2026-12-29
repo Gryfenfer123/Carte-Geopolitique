@@ -94,14 +94,11 @@ function countryIso3(props: { name?: string; iso_a3?: string; ISO_A3?: unknown }
 // un pourcentage ou un ratio par habitant n'atteint jamais ce seuil et n'est
 // donc jamais raccourci.
 export function formatOwidNumber(v: number, decimals: number): string {
+  const ecrire = (x: number, o: Intl.NumberFormatOptions) => globalThis.atlasFormats?.nombre(x, o) ?? x.toLocaleString("fr-FR", o);
   const abs = Math.abs(v);
-  if (abs >= 1e9) {
-    return (v / 1e9).toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " Md";
-  }
-  if (abs >= 1e6) {
-    return (v / 1e6).toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " M";
-  }
-  return v.toLocaleString("fr-FR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  if (abs >= 1e9) return ecrire(v / 1e9, { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " Md";
+  if (abs >= 1e6) return ecrire(v / 1e6, { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " M";
+  return ecrire(v, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
 function deriveGradientFromBaseColor(hexColor: string, steps = 7): string[] {
@@ -575,7 +572,7 @@ export function initIndicatorsSystem(deps: {
     return {
       libelle: meta.label,
       // Au survol : le nombre entier, sans arrondi en millions ou milliards (demande de Martin : « valeur exacte »).
-      valeur: !e || e.v === null ? null : meta.unit === "oui/non" ? formatCountryIndicatorValue(e.v, 0, meta.unit) : e.v.toLocaleString("fr-FR", { maximumFractionDigits: meta.decimals }),
+      valeur: !e || e.v === null ? null : meta.unit === "oui/non" ? formatCountryIndicatorValue(e.v, 0, meta.unit) : (globalThis.atlasFormats?.nombre(e.v, { maximumFractionDigits: globalThis.atlasFormats.decimales(meta.unit, meta.decimals) }) ?? e.v.toLocaleString("fr-FR", { maximumFractionDigits: meta.decimals })),
       unite: meta.unit === "oui/non" ? "" : meta.unit,
       annee: e ? e.y : null,
     };

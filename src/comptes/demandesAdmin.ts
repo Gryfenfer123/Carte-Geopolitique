@@ -24,7 +24,7 @@ export async function sectionDemandes(supabase: SupabaseClient, nomDe: (id: stri
   for (const d of liste) {
     const li = n("li", "set-user");
     const id = n("div", "set-user-id");
-    id.append(n("strong", undefined, nomDe(d.user_id)), n("span", undefined, `${new Date(d.created_at).toLocaleDateString("fr-FR")}${d.message ? ` — « ${d.message} »` : ""}`));
+    id.append(n("strong", undefined, nomDe(d.user_id)), n("span", undefined, `${globalThis.atlasFormats?.instant(new Date(d.created_at)) ?? new Date(d.created_at).toLocaleDateString("fr-FR")}${d.message ? ` — « ${d.message} »` : ""}`));
     const msg = n("p", "set-user-msg");
     const motif = n("input"); motif.type = "text"; motif.placeholder = "Motif du refus (facultatif)"; motif.maxLength = 200;
     const actions = n("div", "set-user-actions");

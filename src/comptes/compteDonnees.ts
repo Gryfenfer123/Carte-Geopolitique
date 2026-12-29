@@ -84,7 +84,7 @@ export function blocDonnees(supabase: SupabaseClient, email: string, apresSuppre
     liste.replaceChildren();
     for (const d of (data ?? []) as { objet: string; reference: string; statut: string; reponse: string | null; created_at: string }[]) {
       const st = d.statut === "en_attente" ? "en attente" : d.statut === "acceptee" ? "acceptée" : "refusée";
-      liste.append(info("", `${new Date(d.created_at).toLocaleDateString("fr-FR")} — ${d.reference} : ${st}${d.reponse ? ` (${d.reponse})` : ""}`));
+      liste.append(info("", `${globalThis.atlasFormats?.instant(new Date(d.created_at)) ?? new Date(d.created_at).toLocaleDateString("fr-FR")} — ${d.reference} : ${st}${d.reponse ? ` (${d.reponse})` : ""}`));
     }
   };
   fr.addEventListener("submit", async (e) => {

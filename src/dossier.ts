@@ -305,7 +305,7 @@ function escapeHtml(str: string): string {
 function dossierEntryDate(ts: string | null | undefined): string {
   if (!ts) return "";
   try {
-    return new Date(ts).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" });
+    return globalThis.atlasFormats?.instant(new Date(ts)) ?? new Date(ts).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" });
   } catch {
     return "";
   }

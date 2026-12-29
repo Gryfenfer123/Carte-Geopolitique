@@ -10,6 +10,7 @@ import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdm
 import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
 import { rubriqueLangue } from "../langues/reglage";
+import { rubriqueRegion } from "../preferences/region";
 import { rubriqueAccessibilite } from "../preferences/rubrique";
 import "./parametres.css";
 import { initFenetres } from "./fenetres";
@@ -30,12 +31,12 @@ function noeud<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, t
 }
 
 const dateCourte = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "jamais";
+  iso ? (globalThis.atlasFormats?.instant(new Date(iso), { day: "numeric", month: "short", year: "numeric" }) ?? new Date(iso).toLocaleDateString("fr-FR")) : "jamais";
 
 // Rubriques de la fenêtre : on ne propose que ce qui existe réellement. Les deux dernières sont réservées aux administrateurs.
 const RUBRIQUES: { id: string; titre: string; admin: boolean }[] = [
   { id: "apparence", titre: "Apparence de la carte", admin: false },
-  { id: "langue", titre: "Langue", admin: false },
+  { id: "langue", titre: "Langue et région", admin: false },
   { id: "accessibilite", titre: "Accessibilité", admin: false },
   { id: "demandes", titre: "Demandes", admin: true },
   { id: "comptes", titre: "Comptes et droits", admin: true },
@@ -117,6 +118,7 @@ function creerPanneau(): HTMLElement {
 
 
   contenu.querySelector("#set-page-langue")!.appendChild(rubriqueLangue());
+  contenu.querySelector("#set-page-langue")!.appendChild(rubriqueRegion());
   contenu.querySelector("#set-page-accessibilite")!.appendChild(rubriqueAccessibilite());
   const couleurs = document.getElementById("appearance-section"); // créée par src/indicators.ts, réutilisée telle quelle
   if (couleurs) {

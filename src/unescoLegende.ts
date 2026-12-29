@@ -17,7 +17,7 @@ function ligne(couleur: string, texte: string, nombre?: number): HTMLElement {
   const puce = noeud("span", "ul-puce");
   puce.style.background = couleur;
   l.append(puce, noeud("span", "ul-texte", texte));
-  if (nombre !== undefined) l.append(noeud("span", "ul-nb", nombre.toLocaleString("fr-FR")));
+  if (nombre !== undefined) l.append(noeud("span", "ul-nb", (globalThis.atlasFormats?.nombre(nombre) ?? nombre.toLocaleString("fr-FR"))));
   return l;
 }
 

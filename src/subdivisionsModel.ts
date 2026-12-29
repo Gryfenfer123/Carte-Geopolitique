@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // Quels pays ont un découpage affichable, et comment le nommer. Sans DOM.
 export type Niveau = { fichier: string; quoi: string };
 
@@ -65,14 +66,18 @@ export type Proprietes = {
   superficie?: number;
 };
 
-const nombre = (n: number) => n.toLocaleString("fr-FR");
+const nombre = (n: number) => globalThis.atlasFormats?.nombre(n) ?? n.toLocaleString("fr-FR");
+const surface = (km2: number) => {
+  const s = globalThis.atlasFormats?.surface(km2) ?? { valeur: km2, unite: "km²" };
+  return `${nombre(s.valeur)} ${s.unite}`;
+};
 
 export function lignesDe(p: Proprietes, pays: string): [string, string][] {
   const l: [string, string][] = [["Pays", pays]];
   if (p.local && p.local !== p.nom) l.push(["Nom d'origine", p.local]);
   if (p.capitale) l.push(["Capitale", p.capitale]);
   if (p.population) l.push(["Population", `${nombre(p.population)} habitants${p.anneePop ? ` (${p.anneePop})` : ""}`]);
-  if (p.superficie) l.push(["Superficie", `${nombre(p.superficie)} km²`]);
+  if (p.superficie) l.push(["Superficie", surface(p.superficie)]);
   return l;
 }
 

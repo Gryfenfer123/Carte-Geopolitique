@@ -55,7 +55,7 @@ function bouton(texte: string, classe: string, surClic: () => void): HTMLButtonE
 }
 function dateLisible(iso: string): string {
   const d = new Date(iso + "T12:00:00");
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  return Number.isNaN(d.getTime()) ? iso : (globalThis.atlasFormats?.instant(d) ?? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
 }
 
 class EcranElement {

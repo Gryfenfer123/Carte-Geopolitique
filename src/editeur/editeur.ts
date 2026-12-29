@@ -1,6 +1,9 @@
 // Confort de l'écran de rédaction des dossiers : menus de la barre d'outils, outils actifs mis en évidence,
 // titre qui s'agrandit, indication d'enregistrement. L'enregistrement lui-même reste dans dossier.ts.
 import "./editeur.css";
+import { preferences } from "../preferences/stockage";
+
+const heureFuseau = () => (preferences().fuseau === "auto" ? undefined : preferences().fuseau);
 
 export type EtatEnregistrement = "envoi" | "enregistre" | "echec";
 
@@ -91,7 +94,7 @@ export function initEditeurTexte(form: HTMLElement) {
     etat(e: EtatEnregistrement) {
       if (e === "envoi") dire("Enregistrement…");
       else if (e === "echec") dire("Non enregistré : vérifiez la connexion", true);
-      else dire("Enregistré à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }));
+      else dire("Enregistré à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: heureFuseau() }));
     },
   };
 }

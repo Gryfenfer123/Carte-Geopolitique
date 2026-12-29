@@ -284,5 +284,7 @@
   "Continuez… {} s": "استمر في الضغط… {} ث",
   "Cette suppression peut être définitive.": "قد يكون هذا الحذف نهائيًا.",
   "Vérifiez avant de confirmer.": "تحقّق قبل التأكيد.",
-  "Suppression effectuée": "تم الحذف"
+  "Suppression effectuée": "تم الحذف",
+  "Langue et région": "اللغة والمنطقة",
+  "Accessibilité": "إمكانية الوصول"
 }

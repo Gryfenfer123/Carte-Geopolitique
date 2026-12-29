@@ -3,6 +3,9 @@ export const DALTONISMES = ["aucun", "protan", "deutan", "tritan", "general"] as
 export const TAILLES = ["petite", "normale", "grande"] as const;
 export const POLICES = ["site", "inter", "arial", "roboto", "open-sans", "lato", "source-sans"] as const;
 
+export const FORMATS_DATE = ["site", "jma", "mja", "amj"] as const;
+export const FORMATS_NOMBRE = ["fr", "en", "point"] as const;
+
 export type Preferences = {
   daltonisme: (typeof DALTONISMES)[number];
   taille: (typeof TAILLES)[number];
@@ -11,9 +14,29 @@ export type Preferences = {
   animations: boolean | null;
   clavier: boolean;
   contraste: boolean;
+  date: (typeof FORMATS_DATE)[number];
+  nombre: (typeof FORMATS_NOMBRE)[number];
+  symbole: "apres" | "avant";
+  decimales: "auto" | "0" | "2";
+  /** « auto » ou un nom de fuseau (« Europe/Paris ») : l'heure d'été suit toute seule. */
+  fuseau: string;
+  distance: "km" | "mi";
+  surface: "km2" | "mi2";
 };
 
-export const DEFAUTS: Preferences = { daltonisme: "aucun", taille: "normale", police: "site", animations: null, clavier: false, contraste: false };
+export const DEFAUTS_ACCESSIBILITE = { daltonisme: "aucun", taille: "normale", police: "site", animations: null, clavier: false, contraste: false } as const;
+export const DEFAUTS_REGION = { date: "site", nombre: "fr", symbole: "apres", decimales: "auto", fuseau: "auto", distance: "km", surface: "km2" } as const;
+export const DEFAUTS: Preferences = { ...DEFAUTS_ACCESSIBILITE, ...DEFAUTS_REGION };
+
+function fuseauConnu(v: unknown): string {
+  if (typeof v !== "string" || v === "auto") return "auto";
+  try {
+    new Intl.DateTimeFormat("fr-FR", { timeZone: v });
+    return v;
+  } catch {
+    return "auto";
+  }
+}
 
 export const ECHELLES: Record<Preferences["taille"], number> = { petite: 0.9, normale: 1, grande: 1.15 };
 
@@ -28,6 +51,13 @@ export function lirePreferences(brut: unknown): Preferences {
     animations: typeof o.animations === "boolean" ? o.animations : null,
     clavier: o.clavier === true,
     contraste: o.contraste === true,
+    date: parmi(FORMATS_DATE, o.date, "site"),
+    nombre: parmi(FORMATS_NOMBRE, o.nombre, "fr"),
+    symbole: o.symbole === "avant" ? "avant" : "apres",
+    decimales: parmi(["auto", "0", "2"] as const, o.decimales, "auto"),
+    fuseau: fuseauConnu(o.fuseau),
+    distance: o.distance === "mi" ? "mi" : "km",
+    surface: o.surface === "mi2" ? "mi2" : "km2",
   };
 }
 

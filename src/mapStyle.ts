@@ -42,7 +42,8 @@ export function valueText(ind: Indicator, iso: string): string {
   const e = ind.entries.get(iso);
   if (!e) return "Pas de donnée";
   if (ind.unit === "oui/non") return e.v ? "Membre" : "Non membre";
-  return formatOwidNumber(e.v, ind.decimals) + " " + shortUnit(ind.unit);
+  const n = formatOwidNumber(e.v, globalThis.atlasFormats?.decimales(ind.unit, ind.decimals) ?? ind.decimals);
+  return globalThis.atlasFormats?.avecUnite(n, shortUnit(ind.unit)) ?? n + " " + shortUnit(ind.unit);
 }
 
 export const isSymbolMap = (ind: Indicator) => TOTALS.has(ind.id);

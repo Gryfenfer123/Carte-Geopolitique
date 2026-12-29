@@ -313,3 +313,5 @@ Une ligne « Hymne national : titre dans la langue d'origine (traduction frança
   https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html (source primaire ; valeurs numériques
   citées). La redistribution des écarts vers les canaux perçus est un choix de réglage du site, pas une donnée de la source.
 - Polices Inter, Roboto, Open Sans, Lato, Source Sans 3 : paquets Fontsource, licence SIL OFL 1.1 (https://fontsource.org).
+- Mile international = 1,609344 km exactement (définition : accord international de 1959 sur le yard, 1 yd = 0,9144 m ;
+  NIST, https://www.nist.gov/pml/special-publication-811, annexe B). Utilisé pour km²→mi².

@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // ---------------------------------------------------------------------------
 // Frises chronologiques — logique pure (dates, périodes, bornes partagées,
 // trous de transition, largeurs). Aucune dépendance au DOM ni à Supabase :
@@ -106,7 +107,7 @@ export function currentYear(): number {
 export function formatFriseDate(d: FriseDate): string {
   const y = d.year < 0 ? `${-d.year} av. J.-C.` : String(d.year);
   let s: string;
-  if (d.month && d.day) s = `${d.day} ${MONTHS_SHORT[d.month - 1]} ${y}`;
+  if (d.month && d.day) s = globalThis.atlasFormats?.date(d.year, d.month, d.day) ?? `${d.day} ${MONTHS_SHORT[d.month - 1]} ${y}`;
   else if (d.month) s = `${MONTHS_SHORT[d.month - 1]} ${y}`;
   else s = y;
   return d.circa ? `vers ${s}` : s;

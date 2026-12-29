@@ -2,6 +2,7 @@
 import L from "leaflet";
 import { ECHELLES, matriceCorrection, type Preferences } from "./modele";
 import { activerClavier } from "./clavier";
+import { creerFormats } from "./formats";
 import "./preferences.css";
 
 const POLICES: Record<Preferences["police"], { famille: string; charger?: () => Promise<unknown> }> = {
@@ -62,6 +63,7 @@ function filtreCouleurs(type: Preferences["daltonisme"]): void {
 
 export function appliquerPreferences(p: Preferences): void {
   const racine = document.documentElement;
+  globalThis.atlasFormats = creerFormats(p);
   freinerDeplacements();
   sansAnimation = !animationsActives(p);
   filtreCouleurs(p.daltonisme);

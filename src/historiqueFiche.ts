@@ -131,7 +131,7 @@ const nombreFr = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/
 
 function dateLisible(iso: string): string {
   const d = new Date(iso + "T12:00:00");
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  return Number.isNaN(d.getTime()) ? iso : (globalThis.atlasFormats?.instant(d) ?? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
 }
 
 /** « ≈ 629 000 km² » : le signe « ≈ » rappelle que la valeur est arrondie (3 chiffres) et vient de contours simplifiés. */

@@ -1,5 +1,5 @@
 // Contenu de la rubrique « Accessibilité » des Paramètres. Chaque changement s'applique et s'enregistre tout de suite.
-import { DEFAUTS, DALTONISMES, POLICES, TAILLES, type Preferences } from "./modele";
+import { DEFAUTS_ACCESSIBILITE, DALTONISMES, POLICES, TAILLES, type Preferences } from "./modele";
 import { changerPreferences, suivrePreferences } from "./stockage";
 import { animationsActives } from "./appliquer";
 
@@ -53,7 +53,7 @@ export function rubriqueAccessibilite(): HTMLElement {
   etat.setAttribute("role", "status");
   const reset = el("button", "btn-small", "Réinitialiser l’accessibilité");
   reset.type = "button";
-  reset.addEventListener("click", () => changerPreferences(DEFAUTS));
+  reset.addEventListener("click", () => changerPreferences(DEFAUTS_ACCESSIBILITE));
   bloc.append(reset, etat);
   suivrePreferences((p, erreur) => {
     majs.forEach((f) => f(p));

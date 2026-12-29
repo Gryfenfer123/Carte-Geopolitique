@@ -1,3 +1,4 @@
+/// <reference path="../preferences/global.d.ts" />
 // Dirigeants d'un pays — logique pure (aucun accès au DOM ni à la base), donc testable.
 //
 // POURQUOI : la photo et la date de prise de poste viennent de la base (colonnes de `country_leaders`, remplies par
@@ -28,6 +29,8 @@ export function enPosteDepuis(date: string | null | undefined, precision: number
   const jour = Number(m[3]);
   if (mois < 1 || mois > 12 || jour < 1 || jour > 31) return null;
   if (precision === 9) return `En poste depuis ${an}`;
+  const choisie = precision === 11 ? globalThis.atlasFormats?.date(an, mois, jour) : null;
+  if (choisie) return `En poste depuis le ${choisie}`;
   if (precision === 10) return `En poste depuis ${MOIS[mois - 1]} ${an}`;
   if (precision === 11 || precision == null) return `En poste depuis le ${jour === 1 ? "1er" : jour} ${MOIS[mois - 1]} ${an}`;
   return null;

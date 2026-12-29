@@ -74,6 +74,6 @@ export function lignesDeTexte(d: DescriptionLigne): string[] {
   if (d.nomSource !== d.nom) res.push(`Nom d'origine (source, anglais) : ${d.nomSource}${d.traductionProposee ? " — traduction française proposée, à confirmer" : ""}`);
   res.push(`Existe sur la carte : ${formatExistence(d.existenceDebut, d.existenceFin)}`);
   res.push(`Ce contour (cette forme) vaut pour : ${formatPeriode(d.contourDebut, d.contourFin)}`);
-  res.push(`Superficie d'après le tracé : environ ${d.aire.toLocaleString("fr-FR")} km²`);
+  res.push(`Superficie d'après le tracé : environ ${globalThis.atlasFormats?.nombre(globalThis.atlasFormats.surface(d.aire).valeur) ?? d.aire.toLocaleString("fr-FR")} ${globalThis.atlasFormats?.surface(d.aire).unite ?? "km²"}`);
   return res;
 }

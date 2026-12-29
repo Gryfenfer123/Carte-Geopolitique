@@ -38,7 +38,7 @@ async function contenuBien(slug: string): Promise<ContenuFiche | undefined> {
   ajoute("categorie", NOM_CAT[f.cat]);
   ajoute("criteres", f.crit ? f.crit + (f.crit_incomplet ? " — liste possiblement incomplète : le jeu de données ouvert de l'UNESCO n'indique pas le critère (vi) et la déclaration de valeur universelle exceptionnelle de ce bien n'y figure pas." : "") : null);
   ajoute("composition", f.nc > 1 ? `Bien en série : ${f.nc} composantes${bien.k.length < f.nc ? " (positions de certaines composantes non fournies par l'UNESCO)" : ""}.` : bien.k.length ? "Un seul site." : null);
-  ajoute("superficie", f.ha ? `${f.ha.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} hectares (zone inscrite)` : null);
+  ajoute("superficie", f.ha ? `${globalThis.atlasFormats?.nombre(f.ha, { maximumFractionDigits: 1 }) ?? f.ha.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} hectares (zone inscrite)` : null);
   ajoute("presentation", f.presentation);
   const o = f.ouv;
   ajoute("synthese", o?.synthese ?? o?.texte);

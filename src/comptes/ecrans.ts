@@ -323,7 +323,7 @@ export function initComptes(o: Options) {
     const d = data?.[0] as { statut: string; message: string | null; created_at: string; motif: string | null } | undefined;
     if (!zone.isConnected) return;
     if (d?.statut === "en_attente") {
-      zone.append(boite("is-attention", `Votre demande du ${new Date(d.created_at).toLocaleDateString("fr-FR")} est en attente de réponse d'un administrateur.`));
+      zone.append(boite("is-attention", `Votre demande du ${globalThis.atlasFormats?.instant(new Date(d.created_at)) ?? new Date(d.created_at).toLocaleDateString("fr-FR")} est en attente de réponse d'un administrateur.`));
       return;
     }
     if (d?.statut === "refusee") zone.append(boite("", `Votre dernière demande a été refusée${d.motif ? ` : ${d.motif}` : "."} Vous pouvez en faire une nouvelle.`));

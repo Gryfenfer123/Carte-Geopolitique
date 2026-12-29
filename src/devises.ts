@@ -9,6 +9,7 @@ type Etat = { derniere_reussite: string | null; derniere_tentative: string | nul
 
 const JOUR = 86_400_000;
 const dateFr = (jour: string) =>
+  globalThis.atlasFormats?.date(Number(jour.slice(0, 4)), Number(jour.slice(5, 7)), Number(jour.slice(8, 10))) ??
   new Date(jour + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ");
 const nomsFr = new Intl.DisplayNames(["fr"], { type: "currency" });
 
@@ -137,7 +138,7 @@ export function initDevises(supabase: SupabaseClient) {
     const elVar = q<HTMLElement>(".dv-variation");
     elVar.textContent = "";
     if (v !== null) {
-      const pct = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(Math.abs(v) * 100);
+      const pct = (globalThis.atlasFormats?.nombre(Math.abs(v) * 100, { maximumFractionDigits: 1 }) ?? new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(Math.abs(v) * 100));
       const long = M.PERIODES.find((p) => p.id === periode)!.long;
       // Au-delà de +900 %, « multiplié par » se lit mieux qu'un pourcentage à cinq chiffres.
       const ecart = v > 9 ? `valeur multipliée par ${M.formatMontant(Math.round(v + 1))}` : `${v > 0 ? "+" : "−"}${pct} %`;
@@ -176,7 +177,7 @@ export function initDevises(supabase: SupabaseClient) {
       el.textContent = "Aucune actualisation réussie n'est enregistrée.";
       return;
     }
-    const quand = t.toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+    const quand = globalThis.atlasFormats?.instant(t, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) ?? t.toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
     const retard = Date.now() - t.getTime() > 1.5 * JOUR;
     el.textContent = `Dernière actualisation automatique : ${quand}.${retard ? " La mise à jour a du retard : les dernières valeurs valides restent affichées." : ""}`;
     el.classList.toggle("dv-retard", retard);

@@ -97,9 +97,15 @@ export function postmarkSvg(o: { haut: string; bas: string; centre: string; tail
   );
 }
 
-const nf1 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
-const nf2 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
-const nf0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const nf1 = {
+  format: (v: number) => globalThis.atlasFormats?.nombre(v, { maximumFractionDigits: 1 }) ?? new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v),
+};
+const nf2 = {
+  format: (v: number) => globalThis.atlasFormats?.nombre(v, { maximumFractionDigits: 2 }) ?? new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(v),
+};
+const nf0 = {
+  format: (v: number) => globalThis.atlasFormats?.nombre(v, { maximumFractionDigits: 0 }) ?? new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(v),
+};
 
 /** 66 548 532 → « 66,5 M » ; 1 428 000 000 → « 1,43 Md » ; 54 305 → « 54 305 ». */
 export function formaterPopulation(n: number): string {

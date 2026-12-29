@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // ---------------------------------------------------------------------------
 // Fiche d'un État historique — logique pure (sans DOM). Tout vient des données déjà sur le site (Cliopatria, noms français,
 // couleurs par lignée) : aucune valeur n'est inventée ni estimée. L'écran est dans historiqueFiche.ts.
@@ -294,7 +295,9 @@ export function arrondirAire(km2: number): number {
 
 /** « 629 000 km² » (espaces fines insécables entre les milliers). */
 export function formaterAire(km2: number): string {
-  return `${String(arrondirAire(km2)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f")}\u00a0km²`;
+  const s = globalThis.atlasFormats?.surface(km2) ?? { valeur: km2, unite: "km²" };
+  const v = arrondirAire(s.valeur);
+  return `${globalThis.atlasFormats?.nombre(v) ?? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f")}\u00a0${s.unite}`;
 }
 
 /** Échelle verticale du graphique des superficies : de 0 à `haut` (au moins `max`), graduations rondes (1, 2 ou 5 × 10^n), au plus 5 graduations. */

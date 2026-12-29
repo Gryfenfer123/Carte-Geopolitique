@@ -1,3 +1,4 @@
+/// <reference path="./preferences/global.d.ts" />
 // Métropoles : quelles villes montrer selon le zoom (sans écran). Données : public/data/raw/VILLES.json (ONU, WUP 2025).
 
 /** [nom, iso3, lon, lat, population 2025 en milliers, population 2000 (0 = absente), capitale, rang mondial, rang national] */
@@ -43,6 +44,6 @@ export function villeDeLaCapitale(c: { n: string; lon: number; lat: number }, vi
 }
 
 export function population(milliers: number): string {
-  if (milliers >= 1000) return (milliers / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + (milliers >= 2000 ? " millions" : " million");
-  return (milliers * 1000).toLocaleString("fr-FR") + " habitants";
+  if (milliers >= 1000) return (globalThis.atlasFormats?.nombre(milliers / 1000, { maximumFractionDigits: 1 }) ?? (milliers / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })) + (milliers >= 2000 ? " millions" : " million");
+  return (globalThis.atlasFormats?.nombre(milliers * 1000) ?? (milliers * 1000).toLocaleString("fr-FR")) + " habitants";
 }

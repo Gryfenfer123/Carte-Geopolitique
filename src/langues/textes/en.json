@@ -284,5 +284,7 @@
   "Continuez… {} s": "Keep holding… {} s",
   "Cette suppression peut être définitive.": "This deletion may be permanent.",
   "Vérifiez avant de confirmer.": "Check before confirming.",
-  "Suppression effectuée": "Deleted"
+  "Suppression effectuée": "Deleted",
+  "Langue et région": "Language and region",
+  "Accessibilité": "Accessibility"
 }
