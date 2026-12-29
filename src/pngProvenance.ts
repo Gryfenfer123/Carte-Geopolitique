@@ -1,5 +1,5 @@
 // Mention de provenance des images PNG : « Source : <nom du site> », en bas à droite.
-// Même texte et même couleur que pour les PDF (pdfProvenance.ts) ; le nom vient de siteConfig.ts.
+// Même texte que pour les PDF (pdfProvenance.ts) ; le nom vient de siteConfig.ts.
 // TOUT export PNG du site doit passer par ici (voir docs/CONVENTIONS.md).
 
 import { MENTION_PDF } from "./pdfProvenance.js";

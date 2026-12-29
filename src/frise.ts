@@ -21,7 +21,6 @@
 // l'appli, voir dossier.ts::isAdmin et schema_v13/v28).
 // ---------------------------------------------------------------------------
 
-import { couleurMention } from "./pdfProvenance";
 import { ecrireMentionPng, hauteurBandePng, tailleMentionPng } from "./pngProvenance";
 import { boutonFavori } from "./favoris";
 import { peutEditer } from "./design/access";
@@ -2429,8 +2428,7 @@ export function initTimelineSystem(deps: {
         ctx.fillText(c.name, lx + 18 * S, 123 * S);
         lx += 18 * S + ctx.measureText(c.name).width + 28 * S;
       }
-      const teinte = couleurMention(fg, bg).map((v) => Math.round(v * 255));
-      ecrireMentionPng(ctx, { droite: canvas.width - 30 * S, bas: canvas.height - taille * 0.6, taille, couleur: "rgb(" + teinte.join(",") + ")" });
+      ecrireMentionPng(ctx, { droite: canvas.width - 30 * S, bas: canvas.height - taille * 0.6, taille, couleur: fg }); // encre du site : bleu marine (clair la nuit)
       const blob: Blob | null = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("toBlob a renvoyé null");
       const name = (frise.title || "frise").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
