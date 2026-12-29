@@ -408,6 +408,11 @@
     "titre": "RussianSpaceWeb : Plesetsk",
     "url": "https://www.russianspaceweb.com/plesetsk.html",
     "consulte": "2026-12-29"
+   },
+   {
+    "titre": "ESA : Plessezk, le cosmodrome russe du cercle polaire",
+    "url": "https://www.esa.int/Space_in_Member_States/Germany/Plessezk_Russlands_Kosmodrom_am_Polarkreis",
+    "consulte": "2026-12-29"
    }
   ],
   "champs": {
@@ -432,7 +437,8 @@
    "date": {
     "texte": "Base de missiles construite à partir de 1957 ; premier satellite lancé le 17 mars 1966 (Kosmos 112).",
     "s": [
-     0
+     0,
+     1
     ]
    },
    "presentation": {
@@ -467,6 +473,11 @@
     "titre": "RussianSpaceWeb : Vostochny",
     "url": "https://www.russianspaceweb.com/vostochny.html",
     "consulte": "2026-12-29"
+   },
+   {
+    "titre": "The Moscow Times : premier lancement depuis Vostotchny (2016)",
+    "url": "https://www.themoscowtimes.com/2016/04/28/russia-launches-rocket-from-new-cosmodrome-at-second-attempt-a52723",
+    "consulte": "2026-12-29"
    }
   ],
   "champs": {
@@ -491,7 +502,8 @@
    "date": {
     "texte": "Décision en 2007 ; premier lancement orbital le 28 avril 2016.",
     "s": [
-     0
+     0,
+     1
     ]
    },
    "organismes": {
@@ -515,7 +527,8 @@
    "importance_geo": {
     "texte": "Construit pour remplacer Baïkonour, situé au Kazakhstan depuis la fin de l'URSS.",
     "s": [
-     0
+     0,
+     1
     ]
    }
   }
@@ -1085,6 +1098,16 @@
     "titre": "Korea Times : chronologie jusqu'au 5e lancement de Nuri",
     "url": "https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch",
     "consulte": "2026-12-29"
+   },
+   {
+    "titre": "JAXA : entretien sur le programme spatial coréen (2012)",
+    "url": "https://global.jaxa.jp/article/interview/2012/vol70/index_e.html",
+    "consulte": "2026-12-29"
+   },
+   {
+    "titre": "Space.com : lancement de la fusée Naro (2013)",
+    "url": "https://www.space.com/19332-south-korea-kslv-naro-rocket-photos.html",
+    "consulte": "2026-12-29"
    }
   ],
   "champs": {
@@ -1109,7 +1132,9 @@
    "date": {
     "texte": "Ouvert le 11 juin 2009 ; première mise en orbite réussie le 30 janvier 2013.",
     "s": [
-     0
+     0,
+     1,
+     2
     ]
    },
    "histoire": {
@@ -1192,6 +1217,11 @@
     "titre": "CSIS Beyond Parallel : travaux à Sohae",
     "url": "https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/",
     "consulte": "2026-12-29"
+   },
+   {
+    "titre": "38 North (Stimson Center) : premier satellite de reconnaissance nord-coréen (2023)",
+    "url": "https://www.38north.org/2023/11/modest-beginnings-north-korea-launches-its-first-reconnaissance-satellite/",
+    "consulte": "2026-12-29"
    }
   ],
   "champs": {
@@ -1216,7 +1246,8 @@
    "histoire": {
     "texte": "Le 21 novembre 2023, une fusée Chollima-1 y a placé en orbite le satellite de reconnaissance militaire Malligyong-1.",
     "s": [
-     0
+     0,
+     1
     ]
    },
    "role": {

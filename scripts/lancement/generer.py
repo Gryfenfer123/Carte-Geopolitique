@@ -86,8 +86,8 @@ base("baikonour", "Baïkonour", "Cosmodrome de Baïkonour", "orbital", ["KAZ", "
 
 base("plessetsk", "Plessetsk", "Cosmodrome de Plessetsk", "orbital", ["RUS"], "Russie", "Région d'Arkhangelsk, à environ 800 km au nord de Moscou", [40.517, 62.917],
  "En activité", "Armée russe", {"f": "Plesetsk Cosmodrome 2015.jpg"},
- [S("RussianSpaceWeb : Plesetsk", "https://www.russianspaceweb.com/plesetsk.html")],
- date=("Base de missiles construite à partir de 1957 ; premier satellite lancé le 17 mars 1966 (Kosmos 112).", [0]),
+ [S("RussianSpaceWeb : Plesetsk", "https://www.russianspaceweb.com/plesetsk.html"), S("ESA : Plessezk, le cosmodrome russe du cercle polaire", "https://www.esa.int/Space_in_Member_States/Germany/Plessezk_Russlands_Kosmodrom_am_Polarkreis")],
+ date=("Base de missiles construite à partir de 1957 ; premier satellite lancé le 17 mars 1966 (Kosmos 112).", [0, 1]),
  presentation=("Ancienne base de missiles devenue cosmodrome, dans le grand nord russe.", [0]),
  histoire=("Choisie en 1957 pour les premiers missiles intercontinentaux R-7, qui visaient les États-Unis par l'Arctique ; son existence spatiale est restée longtemps secrète.", [0]),
  lanceurs=("Vostok, Kosmos-3M, Tsiklon-3, Rockot.", [0]),
@@ -95,12 +95,12 @@ base("plessetsk", "Plessetsk", "Cosmodrome de Plessetsk", "orbital", ["RUS"], "R
 
 base("vostotchny", "Vostotchny", "Cosmodrome Vostotchny", "orbital", ["RUS"], "Russie", "Extrême-Orient russe (région de l'Amour)", [128.335, 51.885],
  "En activité", "Roscosmos", {"f": "Стартовый комплекс космодрома Восточный перед первым пуском.jpg"},
- [S("RussianSpaceWeb : Vostochny", "https://www.russianspaceweb.com/vostochny.html")],
- date=("Décision en 2007 ; premier lancement orbital le 28 avril 2016.", [0]),
+ [S("RussianSpaceWeb : Vostochny", "https://www.russianspaceweb.com/vostochny.html"), S("The Moscow Times : premier lancement depuis Vostotchny (2016)", "https://www.themoscowtimes.com/2016/04/28/russia-launches-rocket-from-new-cosmodrome-at-second-attempt-a52723")],
+ date=("Décision en 2007 ; premier lancement orbital le 28 avril 2016.", [0, 1]),
  organismes=("Roscosmos, agence spatiale russe.", [0]),
  presentation=("Cosmodrome récent, d'environ 700 km², avec deux pas de tir.", [0]),
  lanceurs=("Soyouz et Angara.", [0]),
- importance_geo=("Construit pour remplacer Baïkonour, situé au Kazakhstan depuis la fin de l'URSS.", [0]))
+ importance_geo=("Construit pour remplacer Baïkonour, situé au Kazakhstan depuis la fin de l'URSS.", [0, 1]))
 
 # ---------------------------------------------------------------- Chine
 CG = S("China Great Wall Industry Corporation : sites de lancement", "https://cgwic.com/Launchservice/LaunchSite.html")
@@ -179,8 +179,8 @@ base("mahia", "Māhia (Rocket Lab)", "Rocket Lab Launch Complex 1", "orbital", [
  importance_eco=("Site privé conçu pour des tirs très fréquents, avec peu de trafic aérien et maritime autour.", [0]))
 base("naro", "Naro", "Naro Space Center", "orbital", ["KOR"], "Corée du Sud", "Comté de Goheung, côte sud", [127.535, 34.432],
  "En activité", "Corée du Sud (KARI)", None,
- [S("Korea Times : chronologie jusqu'au 5e lancement de Nuri", "https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch")],
- date=("Ouvert le 11 juin 2009 ; première mise en orbite réussie le 30 janvier 2013.", [0]),
+ [S("Korea Times : chronologie jusqu'au 5e lancement de Nuri", "https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch"), S("JAXA : entretien sur le programme spatial coréen (2012)", "https://global.jaxa.jp/article/interview/2012/vol70/index_e.html"), S("Space.com : lancement de la fusée Naro (2013)", "https://www.space.com/19332-south-korea-kslv-naro-rocket-photos.html")],
+ date=("Ouvert le 11 juin 2009 ; première mise en orbite réussie le 30 janvier 2013.", [0, 1, 2]),
  histoire=("La fusée KSLV-1, développée avec la Russie, a connu deux échecs avant le succès de 2013.", [0]),
  lanceurs=("KSLV-1 (Naro) puis KSLV-2 (Nuri).", [0]))
 base("semnan", "Semnan (Imam Khomeini)", "Centre spatial de Semnan — port spatial Imam Khomeini", "orbital", ["IRN"], "Iran", "Province de Semnan", [53.921, 35.235],
@@ -192,8 +192,8 @@ base("semnan", "Semnan (Imam Khomeini)", "Centre spatial de Semnan — port spat
  importance_geo=("Avec Omid, l'Iran a montré qu'il pouvait mettre un satellite en orbite par ses propres moyens.", [0]))
 base("sohae", "Sohae", "Station de lancement de satellites de Sohae", "orbital", ["PRK"], "Corée du Nord", "Comté de Cholsan, province du Pyongan du Nord, côte ouest", [124.705, 39.66],
  "En activité", "Corée du Nord", {"f": "North Korean Unha-3 rocket at launch pad.jpg"},
- [S("CSIS Beyond Parallel : travaux à Sohae", "https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/")],
- histoire=("Le 21 novembre 2023, une fusée Chollima-1 y a placé en orbite le satellite de reconnaissance militaire Malligyong-1.", [0]),
+ [S("CSIS Beyond Parallel : travaux à Sohae", "https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/"), S("38 North (Stimson Center) : premier satellite de reconnaissance nord-coréen (2023)", "https://www.38north.org/2023/11/modest-beginnings-north-korea-launches-its-first-reconnaissance-satellite/")],
+ histoire=("Le 21 novembre 2023, une fusée Chollima-1 y a placé en orbite le satellite de reconnaissance militaire Malligyong-1.", [0, 1]),
  role=("Lancements spatiaux et essais de moteurs ; des travaux d'extension ont été observés par satellite.", [0]),
  lanceurs=("Chollima-1.", [0]),
  importance_geo=("Les lancements spatiaux y utilisent des technologies proches de celles des missiles balistiques.", [0]))
