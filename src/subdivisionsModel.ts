@@ -25,6 +25,17 @@ export const SUBDIVISIONS: Record<string, Niveau[]> = {
   CHN: un("CHN", "les provinces"),
   JPN: un("JPN", "les préfectures"),
   AUS: un("AUS", "les États et territoires"),
+  ARG: un("ARG", "les provinces"),
+  IRL: un("IRL", "les comtés et villes-comtés"),
+  SAU: un("SAU", "les régions"),
+  KOR: un("KOR", "les provinces et villes spéciales"),
+  IDN: un("IDN", "les provinces"),
+  // Au 1er janvier 2027, la loi fusionne les régions de la Capitale et de Sjælland : le bon découpage est choisi à la date du jour.
+  DNK: un(Date.now() >= Date.parse("2027-01-01T00:00:00+01:00") ? "DNK-2027" : "DNK", "les régions"),
+  NZL: [
+    { fichier: "NZL-regions", quoi: "les régions" },
+    { fichier: "NZL-territoires", quoi: "les autorités territoriales" },
+  ],
   FRA: [
     { fichier: "FRA-regions", quoi: "les régions" },
     { fichier: "FRA-departements", quoi: "les départements" },
@@ -36,6 +47,10 @@ export const PRECISIONS: Record<string, string> = {
   RUS: "Découpage reconnu internationalement : la Crimée, Sébastopol et les régions ukrainiennes annexées par la Russie n'y figurent pas.",
   CHN: "Taïwan n'est pas représentée dans ce découpage.",
   FRA: "Les collectivités d'outre-mer à statut particulier se trouvent dans « territoires d'outre-mer ».",
+  ARG: "Les Malouines, que l'Argentine rattache à la Terre de Feu et que le Royaume-Uni administre, ne sont pas représentées ici.",
+  DNK: Date.now() >= Date.parse("2027-01-01T00:00:00+01:00") ? "Depuis le 1er janvier 2027 : quatre régions. Le Groenland et les îles Féroé n'en font pas partie." : "Au 1er janvier 2027, les régions de la Capitale et de Sjælland fusionnent (quatre régions). Le Groenland et les îles Féroé n'en font pas partie.",
+  IRL: "L'Irlande du Nord fait partie du Royaume-Uni.",
+  NZL: "Les îles Chatham ont leur propre conseil et ne font partie d'aucune région.",
   NLD: "Les trois communes à statut particulier des Caraïbes ne sont pas des provinces.",
 };
 

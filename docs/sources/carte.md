@@ -247,3 +247,20 @@ Fiches et carte générées par `scripts/lancement/generer.py`. Chaque rubrique 
 | Photos (nom du fichier repris de Wikidata P18 ; auteur et licence lus sur Commons à l'affichage, sans quoi la photo n'apparaît pas) | Wikimedia Commons | https://commons.wikimedia.org/ | propre à chaque fichier |
 
 **Limites** : plusieurs sites ne reposent que sur une source ; Russie (Plessetsk, Vostotchny) et Iran s'appuient en partie sur des sites spécialisés ou la presse faute de page officielle accessible. Le contenu des photos n'a pas pu être contrôlé à l'œil (Wikimedia refusait les demandes depuis l'environnement de travail). Pas de photo : Kennedy, Taiyuan, Naro. Rubriques sans source laissées vides. Liste non exhaustive (ex. Alcântara, SaxaVord, Hokkaido, Kwajalein, Pacific Spaceport non inclus).
+
+## Subdivisions de sept pays de plus (2026-12-29)
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Argentine (24), Arabie saoudite (13) : contours, noms, chefs-lieux | Natural Earth 5.1.2 (admin 1 + lieux peuplés) et GeoNames, comme les 22 premiers pays | https://www.naturalearthdata.com | Domaine public / CC BY 4.0 | Bonne ; noms français rédigés pour l'atlas |
+| Corée du Sud : contours et noms coréens des 16 entités (version du 2026-10-01) | vuski/admdongkor, d'après les limites de Statistics Korea (SGIS) | https://github.com/vuski/admdongkor | CC BY 4.0 (amont : KOGL type 1) | Bonne (dérivé de données officielles) |
+| Corée : fusion Gwangju + Jeolla du Sud au 1er juillet 2026 | Seoul Economic Daily ; Gwangju News | https://en.sedaily.com/politics/2026/07/01/ · https://gwangjunewsgic.com | Presse | 2 sources concordantes + la géodonnée |
+| Indonésie : contours des 522 kabupaten et villes | OCHA COD-AB (données BPS) | https://data.humdata.org/dataset/cod-ab-idn | CC BY-IGO | Bonne |
+| Indonésie : composition des 4 provinces créées en 2022 | Lois 14, 16 et 29 de 2022 (base JDIH de la BPK) ; Detik pour le détail de la loi 15 | https://peraturan.bpk.go.id/Details/217796/uu-no-14-tahun-2022 · https://peraturan.bpk.go.id/Details/217799/uu-no-16-tahun-2022 · https://peraturan.bpk.go.id/Details/232726/uu-no-29-tahun-2022 · https://news.detik.com/berita/d-6205617/ | Textes officiels / presse | Faisant autorité (Papouasie centrale : presse citant la loi) |
+| Irlande : contours et noms anglais et irlandais des 31 collectivités (2026) | Tailte Éireann, National Statutory Boundaries | https://www.arcgis.com/sharing/rest/content/items/74b839e09e1c48f2b2fe4efccb52a73d | CC BY 4.0, © Tailte Éireann | Officielle. Coquille « Árannraid Árann » corrigée d'après https://www.gov.ie/ga/comhairle-chontae-thiobraid-%C3%A1rann/ |
+| Nouvelle-Zélande : 16 régions (2025), 67 autorités territoriales (2026), superficies | Stats NZ, couches géographiques | https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services | CC BY 4.0, © Stats NZ | Officielle |
+| Nouvelle-Zélande : 5 autorités unitaires, cas des Chatham | Local Government Commission | https://www.lgc.govt.nz/about-us/about-local-government-in-new-zealand/ | Site officiel | Faisant autorité (une autre page du même site compte les Chatham comme 6e ; on suit celle qui explique la différence) |
+| Danemark : contours, population 2024, superficie | Eurostat / GISCO NUTS 2024, niveau 2 | https://ec.europa.eu/eurostat/web/gisco | © EuroGeographics, réutilisation avec mention | Officielle |
+| Danemark : 4 régions au 1er janvier 2027 | Loi danoise ; Region Hovedstaden | https://www.retsinformation.dk/eli/lta/2026/56/pdf · https://www.regionh.dk/english/politics/ | Officielle | Faisant autorité |
+
+Laissé vide faute de source branchée : population et superficie (sauf Danemark, et superficie en Nouvelle-Zélande), certains chefs-lieux.

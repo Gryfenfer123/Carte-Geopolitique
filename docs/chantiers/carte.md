@@ -4,6 +4,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-29 — **Subdivisions de 7 pays de plus** (Argentine, Nouvelle-Zélande à 2 niveaux, Irlande, Arabie saoudite, Corée du Sud à 16 depuis juillet, Indonésie à 38, Danemark) : même système. Le Danemark passe seul à 4 régions au 1er janvier 2027.
 - 2026-12-29 — **« Source : Carte Géopolitique » sur les PNG** (demande de Martin) : en bas à droite de l'image de carte (le crédit du fond est décalé à gauche) et des frises (bande ajoutée en bas, rien n'est recouvert). Module `src/pngProvenance.ts`, même texte que les PDF. Aucun export PNG n'existe pour les arbres ni les hémicycles.
 
 - 2026-12-29 — **Subdivisions de plusieurs pays à la fois** (demande de Martin) : un découpage par pays, gardé quand on change de fiche ; un seul bouton « Masquer » pour tout. Pour comparer les découpages.

@@ -1,10 +1,11 @@
 // Construit public/data/raw/subdivisions/<fichier>.json à partir des données officielles ou libres
-// (voir telecharger.sh et docs/sources/carte.md). Usage : node construire.mjs <dossier des sources>.
+// (voir telecharger.sh et docs/sources/carte.md). Usage : node construire.mjs <dossier des sources> [fichiers à refaire…].
 // Règle du projet : ce qui n'est pas sourcé n'est pas écrit (capitale, population, superficie restent vides).
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { NOMS, RUSSIE, CHINE, INDE_UT } from "./noms.mjs";
+import { nouveauxPays } from "./nouveaux.mjs";
 
 const src = path.resolve(process.argv[2] ?? ".");
 const sortie = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../public/data/raw/subdivisions");
@@ -183,16 +184,21 @@ const PAYS = {
   }),
 };
 
-// Nombre d'unités attendu : le script s'arrête si le découpage obtenu ne correspond pas.
-const ATTENDU = { CAN: 13, USA: 51, MEX: 32, BRA: 27, ESP: 19, ITA: 20, PRT: 20, CHE: 26, DEU: 16, BEL: 11, NLD: 12, GBR: 218, AUT: 9, POL: 16, GRC: 14, TUR: 81, RUS: 83, IND: 36, CHN: 33, JPN: 47, AUS: 8, "FRA-regions": 18, "FRA-departements": 101 };
+Object.assign(PAYS, nouveauxPays({ json, u, de, fondre, capitale, popE, aireE, nuts }));
 
+// Nombre d'unités attendu : le script s'arrête si le découpage obtenu ne correspond pas.
+const ATTENDU = { CAN: 13, USA: 51, MEX: 32, BRA: 27, ESP: 19, ITA: 20, PRT: 20, CHE: 26, DEU: 16, BEL: 11, NLD: 12, GBR: 218, AUT: 9, POL: 16, GRC: 14, TUR: 81, RUS: 83, IND: 36, CHN: 33, JPN: 47, AUS: 8, "FRA-regions": 18, "FRA-departements": 101,
+  ARG: 24, SAU: 13, KOR: 16, IDN: 38, IRL: 31, "NZL-regions": 16, "NZL-territoires": 67, DNK: 5, "DNK-2027": 4 };
+
+const seuls = process.argv.slice(3);
 for (const [nom, faire] of Object.entries(PAYS)) {
+  if (seuls.length && !seuls.includes(nom)) continue;
   const features = faire();
   if (features.length !== ATTENDU[nom]) throw new Error(`${nom} : ${features.length} unités au lieu de ${ATTENDU[nom]}`);
   const tmp = path.join(src, "tmp_pays.geojson");
   writeFileSync(tmp, JSON.stringify({ type: "FeatureCollection", features }));
   const out = path.join(sortie, nom + ".json");
-  const tol = ["CAN", "RUS"].includes(nom) ? "3500" : ["USA", "BRA", "CHN", "AUS", "IND", "MEX"].includes(nom) ? "2000" : "600";
+  const tol = ["CAN", "RUS"].includes(nom) ? "3500" : ["USA", "BRA", "CHN", "AUS", "IND", "MEX", "ARG", "IDN", "SAU"].includes(nom) ? "2000" : "600";
   // gj2008 : sens des anneaux attendu par d3 ; les petites îles sont conservées (keep-shapes).
   mapshaper([tmp, "-simplify", "interval=" + tol, "keep-shapes", "-o", "gj2008", "precision=0.001", out]);
   const n = (k) => features.filter((f) => f.properties[k]).length;
