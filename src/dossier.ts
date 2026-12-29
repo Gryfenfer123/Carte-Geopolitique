@@ -1458,29 +1458,8 @@ export function initFicheDossierSystem(deps: {
       });
       div.appendChild(tagsWrap);
     }
-    // Frise : les sources ne s'affichent plus sous la carte, elles sont dans la page Sources (demande de Martin, 2026-12-29).
-    if (entry.type !== "frise" && entry.sources && entry.sources.length) {
-      const srcWrap = document.createElement("div");
-      srcWrap.className = "entry-sources";
-      const label = document.createElement("span");
-      label.className = "entry-sources-label";
-      label.textContent = "Sources : ";
-      srcWrap.appendChild(label);
-      entry.sources.forEach((s, i) => {
-        if (i > 0) srcWrap.appendChild(document.createTextNode(" · "));
-        if (s.url) {
-          const a = document.createElement("a");
-          a.href = s.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = s.label || s.url;
-          srcWrap.appendChild(a);
-        } else {
-          srcWrap.appendChild(document.createTextNode(s.label || ""));
-        }
-      });
-      div.appendChild(srcWrap);
-    }
+    // Les sources d'une entrée ne s'affichent plus ici : elles sont toutes dans la page « Sources » (src/search.ts), demande de Martin, 2026-12-29.
+    // Elles restent enregistrées (colonne sources) et modifiables dans l'éditeur.
     // « Afficher sur la carte » d'une bataille : seulement dans la fiche complète (vue de lecture), plus sur l'encadré d'ouverture.
     habillerCarte(div, entry, sourcesCartes()); // refonte graphique des cartes (src/carteFiche.ts) : n'enlève aucun bouton
     return div;

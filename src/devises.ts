@@ -44,7 +44,7 @@ export function initDevises(supabase: SupabaseClient) {
           <p class="dv-applique"></p>
         </section>
         <p class="dv-maj"></p>
-        <p class="dv-source">Source : taux publiés par des banques centrales et organismes officiels, réunis par <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> (moyenne quotidienne). Ce sont des taux de référence : une banque ou un bureau de change applique un taux un peu différent, et dans les pays qui contrôlent leur monnaie, le taux pratiqué dans la rue peut être très éloigné.</p>
+        <p class="dv-source">Ce sont des taux de référence : une banque ou un bureau de change applique un taux un peu différent, et dans les pays qui contrôlent leur monnaie, le taux pratiqué dans la rue peut être très éloigné.</p>
       </div>
     </div>
   </div>`;

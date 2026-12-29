@@ -21,6 +21,7 @@
 // visible ; voir PORT_STATUS.md).
 // ---------------------------------------------------------------------------
 
+import { SOURCES_INTEGREES } from "./sourcesIntegrees";
 import { LIENS_ENTRE_PAYS_VISIBLES } from "./fonctionsMasquees";
 import { peutEditer } from "./design/access";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -395,7 +396,7 @@ export function initSearchSystem(deps: {
   // dossier.ts), tous dossiers confondus. Une entrée avec plusieurs sources
   // donne plusieurs lignes (une par source), chacune cliquable vers
   // l'entrée qui la cite.
-  type SourceCitation = { entry: UnifiedSearchResult & { kind: "dossier-entry" }; source: SourceRefLite };
+  type SourceCitation = { entry: UnifiedSearchResult & { kind: "dossier-entry" }; source: SourceRefLite; contexte?: string };
   function buildSourceCitations(): SourceCitation[] {
     if (!dossierIndexCache) return [];
     const out: SourceCitation[] = [];
@@ -404,6 +405,9 @@ export function initSearchSystem(deps: {
         if (!source?.label) return;
         out.push({ entry: dossierEntryRowToResult(row), source });
       });
+      // Hémicycle : sa source (texte libre) n'est plus écrite sous le dessin, elle est regroupée ici.
+      const srcHemi = row.type === "hemicycle" ? (row.hemicycle_data?.source || "").trim() : "";
+      if (srcHemi) out.push({ entry: dossierEntryRowToResult(row), source: { label: srcHemi, url: "" } });
     });
     return out;
   }
@@ -426,6 +430,29 @@ export function initSearchSystem(deps: {
         out.push({ entry: dossierEntryRowToResult(row), source });
       });
     });
+    // Règnes d'une frise : leurs sources ne sont plus listées sur la carte du règne (demande de Martin, 2026-12-29), on les regroupe ici.
+    try {
+      const frises = new Map((res.data || []).map((r) => [r.id, r]));
+      const { data: regnes } = await supabase.from("timeline_reigns").select("frise_entry_id, member_id, sources");
+      const lignes = (regnes || []) as { frise_entry_id: string; member_id: string; sources: unknown }[];
+      const ids = [...new Set(lignes.map((r) => r.member_id))];
+      const noms = new Map<string, string>();
+      for (let i = 0; i < ids.length; i += 200) {
+        const { data: ms } = await supabase.from("genealogy_members").select("id, name").in("id", ids.slice(i, i + 200));
+        ((ms || []) as { id: string; name: string }[]).forEach((m) => noms.set(m.id, m.name));
+      }
+      lignes.forEach((r) => {
+        const frise = frises.get(r.frise_entry_id);
+        if (!frise || !Array.isArray(r.sources)) return;
+        (r.sources as { label?: unknown; url?: unknown }[]).forEach((src) => {
+          const label = typeof src?.label === "string" ? src.label.trim() : "";
+          if (!label) return;
+          out.push({ entry: dossierEntryRowToResult(frise), source: { label, url: typeof src.url === "string" ? src.url.trim() : "" }, contexte: "Règne de " + (noms.get(r.member_id) || "?") });
+        });
+      });
+    } catch {
+      /* table des règnes absente : rien de plus à regrouper */
+    }
     return out;
   }
   function buildGroupEntries(): UnifiedSearchResult[] {
@@ -627,6 +654,54 @@ export function initSearchSystem(deps: {
     await supabase.from("site_sources").delete().eq("id", id);
   }
 
+  // Sources des indicateurs (Banque mondiale, ONU…) : plus affichées dans les classements, croisements et comparateurs,
+  // elles sont regroupées ici (demande de Martin, 2026-12-29). Même fichier que celui qui alimente les indicateurs.
+  type IndicSource = { source: string; url: string; controle: string; labels: string[] };
+  async function renderIndicatorSources() {
+    const box = document.getElementById("sources-indicators-list");
+    if (!box) return;
+    let groupes: IndicSource[] = [];
+    try {
+      const cats = (await (await fetch(import.meta.env.BASE_URL + "data/raw/OWID_CATEGORIES.json")).json()) as {
+        indicators: { label: string; source: string; url: string; controle: string }[];
+      }[];
+      const parCle = new Map<string, IndicSource>();
+      cats.forEach((c) =>
+        c.indicators.forEach((i) => {
+          const cle = i.source + "|" + i.url;
+          const g = parCle.get(cle) || { source: i.source, url: i.url, controle: i.controle, labels: [] };
+          g.labels.push(i.label);
+          parCle.set(cle, g);
+        })
+      );
+      groupes = [...parCle.values()];
+    } catch {
+      box.innerHTML = '<p class="muted">Sources des indicateurs indisponibles pour le moment.</p>';
+      return;
+    }
+    box.replaceChildren();
+    groupes.forEach((g) => {
+      const row = document.createElement("div");
+      row.className = "source-row-item";
+      const left = document.createElement("span");
+      if (/^https?:\/\//.test(g.url)) {
+        const a = document.createElement("a");
+        a.href = g.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = g.source;
+        left.appendChild(a);
+      } else left.textContent = g.source;
+      const sub = document.createElement("span");
+      sub.className = "source-row-sub";
+      sub.textContent = g.labels.join(" · ") + (g.controle ? " (" + g.controle + ")" : "");
+      left.appendChild(sub);
+      row.appendChild(left);
+      box.appendChild(row);
+    });
+    if (!groupes.length) box.innerHTML = '<p class="muted">Aucune source d\'indicateur.</p>';
+  }
+
   async function renderSourcesPanel() {
     const manualList = document.getElementById("sources-manual-list")!;
     const entriesList = document.getElementById("sources-entries-list")!;
@@ -671,7 +746,7 @@ export function initSearchSystem(deps: {
     if (!siteSources.length) manualList.innerHTML = '<p class="muted">Aucune source générale pour le moment.</p>';
 
     const citations = [...buildSourceCitations(), ...friseCitations];
-    citations.forEach(({ entry, source }) => {
+    citations.forEach(({ entry, source, contexte }) => {
       const row = document.createElement("div");
       row.className = "source-row-item";
       const btn = document.createElement("button");
@@ -681,7 +756,7 @@ export function initSearchSystem(deps: {
       a.textContent = source.label;
       const sub = document.createElement("span");
       sub.className = "source-row-sub";
-      sub.textContent = "Cité dans « " + entry.label + " » · " + entry.ownerLabel;
+      sub.textContent = "Cité dans « " + entry.label + " » · " + (contexte ? contexte + " · " : "") + entry.ownerLabel;
       btn.appendChild(a);
       btn.appendChild(sub);
       btn.addEventListener("click", () => {
@@ -701,6 +776,28 @@ export function initSearchSystem(deps: {
       entriesList.appendChild(row);
     });
     if (!citations.length) entriesList.innerHTML = '<p class="muted">Aucune source citée dans les dossiers pour le moment.</p>';
+
+    void renderIndicatorSources();
+    const integrees = document.getElementById("sources-integrees-list");
+    if (integrees) {
+      integrees.replaceChildren();
+      SOURCES_INTEGREES.forEach((si) => {
+        const row = document.createElement("div");
+        row.className = "source-row-item";
+        const left = document.createElement("span");
+        const a = document.createElement("a");
+        a.href = si.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = si.titre;
+        const sub = document.createElement("span");
+        sub.className = "source-row-sub";
+        sub.textContent = si.usage;
+        left.append(a, sub);
+        row.appendChild(left);
+        integrees.appendChild(row);
+      });
+    }
 
     const addWrap = document.getElementById("sources-manual-add") as HTMLElement;
     addWrap.style.display = isAdmin() ? "flex" : "none";

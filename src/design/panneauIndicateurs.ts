@@ -88,9 +88,8 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
       const b = el("button", "pi-row");
       b.type = "button";
       b.dataset.ind = ind.id;
-      b.title = `Source : ${ind.source} (${ind.controle}).`;
       const nom = el("span", "pi-nom", ind.label);
-      const sous = el("span", "pi-sous", ind.unit === "oui/non" ? `Oui / non · ${ind.source}` : `${ind.unit} · ${ind.source}`);
+      const sous = el("span", "pi-sous", ind.unit === "oui/non" ? "Oui / non" : ind.unit);
       b.append(nom, sous, el("span", "pi-coche", "✓"));
       b.addEventListener("click", () => api.selectIndicator(cat.id, api.getSelected().ind === ind.id ? null : ind.id));
       lignes.appendChild(b);

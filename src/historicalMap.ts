@@ -110,7 +110,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       <div id="historical-map-container">
         <div id="historical-info" hidden></div>
       </div>
-      <p id="historical-slider-hint" class="muted">Données : <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> v0.2.1 — Seshat Global History Databank (Bennett et al., <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Scientific Data, 2025</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; contours simplifiés pour le web et calés sur le trait de côte actuel et les grands lacs (<a href="https://www.soest.hawaii.edu/pwessel/gshhg/" target="_blank" rel="noopener">GSHHG</a> 2.3.7, LGPL v3) ; couleurs : un même État et ses successeurs reconnus par les manuels partagent une teinte (regroupement de couleurs par convention, voir docs/sources/historique_familles.md) ; dates de naissance et de fin d'États ajustées d'après Wikidata et Wikipédia lorsqu'elles sont connues. Noms français : <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0) et traductions de l'équipe. Les frontières, noms et dates du passé sont débattus par les historiens : ces cartes montrent une version possible.</p>
+      <p id="historical-slider-hint" class="muted">Les frontières, noms et dates du passé sont débattus par les historiens : ces cartes montrent une version possible.</p>
     </div>
   `;
   // Le bouton existe déjà (créé au démarrage par main.ts) : on ne le recrée pas.

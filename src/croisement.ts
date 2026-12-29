@@ -109,13 +109,7 @@ export function creerCroisement(deps: {
       : commune
         ? ""
         : "Unités différentes : chaque courbe a sa propre échelle (en bas = son plus bas, en haut = son plus haut). Comparez les mouvements ; les vraies valeurs s'affichent au survol.";
-    inds.forEach((ind, i) => {
-      const a = el("a", "", ind.source);
-      a.href = ind.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      source.append(i ? " · " : "Sources : ", `${ind.label} : `, a);
-    });
+    // Les sources des indicateurs ne s'affichent plus ici : elles sont dans la page « Sources » (demande de Martin, 2026-12-29).
     if (annees.length < 2) return;
 
     // Le dessin prend la largeur réelle de l'écran : texte lisible sur téléphone, pas géant sur ordinateur.

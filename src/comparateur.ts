@@ -181,7 +181,6 @@ export function initCompareSystem(deps: {
     if (anneesDifferentes(lignes.map((l) => l.year))) pied.appendChild(el("span", "cmpt-alerte", "Années différentes"));
     const lien = el("button", "cmpt-lien", ouiNon ? "Voir la liste →" : "Voir l'évolution →");
     lien.type = "button";
-    lien.title = "Source : " + ref.source;
     lien.addEventListener("click", () =>
       document.dispatchEvent(
         new CustomEvent("classement:ouvrir", { detail: { indicateur: ref.id, pays: pays.map((p) => p.c.isoA3), places: pays.map((p) => p.place) } })

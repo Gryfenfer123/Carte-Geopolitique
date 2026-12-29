@@ -106,7 +106,7 @@ function apercuSite(s: Site): void {
     nom: s.n,
     type: surtitre(s),
     lignes,
-    note: "Source : USGS, état 2017. L'état d'exploitation n'est pas précisé.",
+    note: "L'état d'exploitation n'est pas précisé.",
     carte: carteRessources,
   });
 }
@@ -195,7 +195,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     }
     const note = document.createElement("p");
     note.className = "res-note";
-    note.textContent = "Sources : USGS (état 2017) pour cobalt, graphite, lithium et manganèse. « Bientôt » : source en cours de recherche, aucun point n'est inventé.";
+    note.textContent = "« Bientôt » : source en cours de recherche, aucun point n'est inventé.";
     panneau.append(note);
   }
 

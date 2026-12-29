@@ -101,7 +101,7 @@ export function ouvrirPlan(ville: VillePlan): void {
       void ficheBien(unesco).then((f) => {
         const texte = f?.presentation || f?.ouv?.synthese;
         if (!texte) return aucune();
-        attente.textContent = "Source : UNESCO (CC BY-SA 4.0)";
+        attente.textContent = "";
         corpsFiche.prepend(h("p", "", texte.length > 600 ? texte.slice(0, 600).replace(/\s+\S*$/, "") + "…" : texte));
       }, aucune);
       return;

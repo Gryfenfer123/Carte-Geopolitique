@@ -189,8 +189,8 @@ export function buildHemicycleWidget(
     mettreEnAvant(null);
   });
 
-  // Présidence : au perchoir, sous l'hémicycle ; la source reste en pied de module.
-  const { president, source } = separerPresidence(infos);
+  // Présidence : au perchoir, sous l'hémicycle   (la source, elle, est dans la page « Sources »).
+  const { president } = separerPresidence(infos);
   if (infos.dateRef) {
     const date = document.createElement("div");
     date.className = "hemicycle-date";
@@ -212,12 +212,7 @@ export function buildHemicycleWidget(
   }
   wrap.appendChild(legend);
   if (infos.elus) wrap.appendChild(noteElus);
-  if (source) {
-    const pied = document.createElement("div");
-    pied.className = "hemicycle-source";
-    pied.textContent = "Source : " + source;
-    wrap.appendChild(pied);
-  }
+  // La source de l'hémicycle n'est plus affichée sous le dessin : elle est dans la page « Sources » (demande de Martin, 2026-12-29).
   return wrap;
 }
 

@@ -275,7 +275,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
         const max = Math.max(...annees);
         chiffres.innerHTML =
           cases.join("") +
-          `<div class="card-postmark" title="Source : Banque mondiale">${postmarkSvg({ haut: "BANQUE MONDIALE", bas: min === max ? String(max) : `${min}-${max}`, centre: "BM", taille: 70 })}</div>`;
+          `<div class="card-postmark">${postmarkSvg({ haut: "BANQUE MONDIALE", bas: min === max ? String(max) : `${min}-${max}`, centre: "BM", taille: 70 })}</div>`;
         chiffres.hidden = false;
       });
     },

@@ -72,22 +72,8 @@ export function initFriseReigns(deps: FriseReignsDeps) {
     card.appendChild(
       el("div", verified ? "tl-reign-ok" : "tl-reign-todo", verified ? "Vérifié (sources recoupées)" : "À vérifier : il faut 2 sources dont une universitaire")
     );
-    const ul = el("ul", "tl-reign-sources");
-    for (const s of r.sources) {
-      const li = el("li");
-      if (/^https?:\/\//i.test(s.url)) {
-        const a = el("a", "", s.label);
-        a.href = s.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        li.appendChild(a);
-      } else {
-        li.textContent = s.label;
-      }
-      if (s.academic) li.appendChild(el("span", "tl-multi-tag", " · universitaire"));
-      ul.appendChild(li);
-    }
-    card.appendChild(ul);
+    // Les sources du règne ne sont plus listées sur la carte : elles sont dans la page « Sources » (demande de Martin, 2026-12-29).
+    // Elles restent saisies et modifiables dans le formulaire du règne.
     const actions = el("div", "tl-card-actions");
     const tree = el("button", "btn-small", "Ouvrir l'arbre");
     tree.type = "button";

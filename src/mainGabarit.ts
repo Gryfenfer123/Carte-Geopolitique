@@ -99,6 +99,10 @@ export const GABARIT_APPLICATION = `
       </div>
       <div class="field-label" style="margin-top:14px;">Sources citées dans les dossiers</div>
       <div id="sources-entries-list"></div>
+      <div class="field-label" style="margin-top:14px;">Sources des indicateurs</div>
+      <div id="sources-indicators-list"></div>
+      <div class="field-label" style="margin-top:14px;">Autres sources du site</div>
+      <div id="sources-integrees-list"></div>
     </div>
 
     <!-- Résumé minimal pour les entités d'infrastructure cliquées (ports,

@@ -120,6 +120,13 @@ Tout est dans `docs/BASE_DE_DONNEES.md` ; l'essentiel :
   `docs/sources/<chantier>.md` (voir `docs/sources/README.md`), dans le même commit que le travail.
   Rien n'est pris s'il n'est pas sourcé. Ces fichiers serviront à écrire le grand document de sources.
 
+- **Les sources ne s'affichent que dans la page « Sources » (Martin, 2026-12-29).** Jamais de ligne « Source : … », de liste de références,
+  de lien de provenance ni de note de bas de page dans une fiche, une carte d'aperçu, une frise, un hémicycle, un panneau ou un texte.
+  Les sources restent **enregistrées** (colonne `sources`, `hemicycle_data.source`, règnes, etc.) et **modifiables en mode édition** ;
+  elles sont lues par `src/search.ts` (`renderSourcesPanel`). Source « dans le code » (jeu de données, API) : l'ajouter à
+  `src/sourcesIntegrees.ts`. Source d'un indicateur : dans `OWID_CATEGORIES.json` (reprise automatiquement). Exceptions voulues :
+  la section « Sources » des fiches d'éléments (`ficheElement.ts`, renvois [1] liés aux données), les crédits d'images (licences),
+  la mention « Source : Carte Géopolitique » des PDF, les légendes des cartes exportées en image.
 - **Barème de preuve (Martin, 2026-11-02)** : faits non contestés uniquement, hiérarchie des sources (précisée par Martin le 2026-12-26) : 1 source de référence qui fait autorité suffit (l'organisation pour sa propre composition, Banque mondiale/ONU/FMI pour leurs chiffres, traité ou loi) ; sinon ≥ 3 sources fiables et indépendantes, sans blocage si la donnée n'en a que 2 solides (noté). Types valables (universitaire, officielle, institutionnelle ou presse sérieuse recoupée : le type n'importe pas, la fiabilité oui ; précisé par Martin le 2026-12-26),
   Wikipédia/Wikidata = pistes seulement, désaccord entre spécialistes = convention enseignée retenue (et notée), ou, si énorme désaccord sans convention, rien d'écrit + question à Martin ; jamais d'approximation.
   Détail dans `docs/sources/README.md`. Il s'applique aussi à ce qui existe déjà : voir `docs/audits/VERIF_FRANCE.md`.

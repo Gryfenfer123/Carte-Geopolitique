@@ -595,8 +595,7 @@ class EcranFiche {
       for (const x of famille.exclus) liste.append(el("li", null, el("strong", null, `${d.nomsFr?.fr[x.nom] ?? x.nom} : `), x.raison));
       section.append(el("details", "fe-details", el("summary", null, `États écartés de cette lignée (${famille.exclus.length})`), liste));
     }
-    if (famille) section.append(this.blocSources(famille.sources, libelle));
-    else section.append(el("p", "fe-note", "Les sources de cette lignée n'ont pas pu être chargées (connexion réseau ?). Elles sont aussi dans le dépôt du site (docs/sources/historique_familles.md)."));
+    // Les sources de la lignée sont regroupées dans la section « Sources » en bas de la fiche (demande de Martin, 2026-12-29).
     return section;
   }
 
@@ -652,7 +651,12 @@ class EcranFiche {
   // ---------- références ----------
 
   private references(etat: EtatFiche): HTMLElement {
-    const section = el("section", "fe-section", el("h3", null, "Références et données"));
+    const section = el("section", "fe-section", el("h3", null, "Sources"));
+    if (etat.lignee) {
+      const famille = this.sources?.familles[etat.lignee.cle];
+      if (famille) section.append(this.blocSources(famille.sources, etat.lignee.libelle));
+      else section.append(el("p", "fe-note", "Les sources de cette lignée n'ont pas pu être chargées (connexion réseau ?). Elles sont aussi dans le dépôt du site (docs/sources/historique_familles.md)."));
+    }
     if (etat.wikipedia || etat.wikidata) {
       const liste = el("ul", "fe-liste-simple");
       if (etat.wikipedia) liste.append(el("li", null, lien("Wikipédia (en anglais)", etat.wikipedia)));

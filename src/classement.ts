@@ -168,11 +168,8 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }, place?: Ch
       dessinerEvolution(graphe, courbes.map((c) => ({ ...c, points: c.points.filter((p) => p[0] >= depuis) })), format(ind));
     }
     source.replaceChildren();
-    const lien = el("a", "", ind.source);
-    lien.href = ind.url;
-    lien.target = "_blank";
-    lien.rel = "noopener";
-    source.append("Source : ", lien, ` (${ind.controle}). ${ouiNon ? "Liste à jour : pas d'évolution à tracer." : "Une année sans chiffre, ou contredite par une autre source, reste vide."}`);
+    // La source n'est plus affichée ici : elle est dans la page « Sources » (demande de Martin, 2026-12-29).
+    source.append(`${ouiNon ? "Liste à jour : pas d'évolution à tracer." : "Une année sans chiffre, ou contredite par une autre source, reste vide."}`);
   }
 
   function montrer(indicateurs: boolean, iso?: string, indicateur: string | null = courant) {

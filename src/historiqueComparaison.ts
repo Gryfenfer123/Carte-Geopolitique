@@ -159,7 +159,7 @@ class EcranComparaison {
         <button type="button" id="comparaison-close" class="close-x" aria-label="Fermer la comparaison"></button>
       </header>
       <div class="cmp-cotes">${htmlCote("a")}${htmlCote("b")}</div>
-      <p class="cmp-source muted">Données : <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> v0.2.1 — Seshat Global History Databank (Bennett et al., <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Scientific Data, 2025</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; contours simplifiés et calés sur la côte actuelle ; couleurs regroupées par convention (voir la carte historique). Les frontières et les dates du passé sont débattues : ces cartes montrent une version possible.</p>`;
+      <p class="cmp-source muted">Les frontières et les dates du passé sont débattues : ces cartes montrent une version possible.</p>`;
     document.body.append(this.racine);
     this.racine.querySelector("#comparaison-close")!.addEventListener("click", () => this.fermer());
     document.addEventListener("keydown", (e) => {

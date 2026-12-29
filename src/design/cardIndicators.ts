@@ -59,11 +59,8 @@ export function creerChoixDesChiffres(api: IndicateursApi) {
       const an = el("span", "ci-annee");
       an.textContent = String(e.y);
       sous.appendChild(an);
-      const src = el("span", "ci-source");
-      src.textContent = ind.source + ((e.n ?? 1) > 1 ? ` · ${e.n} sources concordantes` : "");
-      sous.appendChild(src);
+      // La source de l'indicateur n'est plus écrite ici : elle est dans la page « Sources » (demande de Martin, 2026-12-29).
       b.appendChild(sous);
-      b.title = `Source : ${ind.source} (${ind.controle}).`;
 
       if (!booleen) {
         let tri = triees.get(ind.id);
