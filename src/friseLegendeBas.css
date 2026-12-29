@@ -56,17 +56,31 @@
   display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; hyphens: auto;
 }
 
-/* --- Partie haute (titre + boutons) un peu plus aérée, sans gagner en hauteur de façon excessive --- */
-#timeline-view #timeline-topbar { padding: 12px 20px; gap: 10px 18px; }
+/* --- En-tête des frises (titre + boutons) : plus aéré, séparations nettes, hauteur raisonnable --- */
+#timeline-view #timeline-topbar { padding: 14px 24px 12px; gap: 12px 20px; align-items: center; }
 #timeline-view #timeline-title { line-height: 1.2; padding: 2px 0; overflow-wrap: anywhere; white-space: normal; }
-#timeline-view #timeline-breadcrumb { row-gap: 4px; flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
-#timeline-view #timeline-toolbar { gap: 8px 10px; padding-top: 2px; }
-#timeline-view .tl-tgroup { gap: 6px; padding-left: 14px; margin-left: 6px; }
+#timeline-view #timeline-breadcrumb { row-gap: 4px; flex: 0 1 auto; min-width: 0; flex-wrap: wrap; align-items: center; }
+/* Ligne des boutons : séparée du titre par un filet fin, avec de l'air au-dessus */
+#timeline-view #timeline-toolbar {
+  gap: 8px 12px; margin-top: 2px; padding-top: 12px; align-items: center;
+  border-top: 1px solid var(--d-line, var(--surface-border));
+}
+#timeline-view .tl-tgroup { gap: 6px; padding-left: 16px; margin-left: 8px; align-items: center; }
 #timeline-view .tl-tgroup:first-child { padding-left: 0; margin-left: 0; }
-#timeline-view #timeline-toolbar .btn-small { white-space: nowrap; }
+#timeline-view #timeline-toolbar .btn-small { white-space: nowrap; min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+/* Séparation nette entre l'en-tête et la frise : un peu d'air sous la barre, avant la strate colorée */
+#timeline-view #timeline-chrome { padding-bottom: 4px; margin-bottom: 10px; }
+#timeline-view #timeline-subbar { padding-top: 4px; }
+
+/* Tablette */
+@media (max-width: 1024px) {
+  #timeline-view #timeline-topbar { padding: 12px 18px 10px; gap: 10px 16px; }
+}
+/* Mobile : plus serré, les boutons passent à la ligne proprement */
 @media (max-width: 700px) {
-  #timeline-view #timeline-topbar { padding: 9px 12px; gap: 8px 12px; }
-  #timeline-view #timeline-toolbar { gap: 6px 8px; }
-  #timeline-view .tl-tgroup { gap: 5px; padding-left: 10px; margin-left: 4px; }
+  #timeline-view #timeline-topbar { padding: 10px 12px 8px; gap: 8px 12px; }
   #timeline-view #timeline-title { font-size: 22px; }
+  #timeline-view #timeline-toolbar { gap: 6px 8px; padding-top: 9px; }
+  #timeline-view .tl-tgroup { gap: 5px; padding-left: 10px; margin-left: 4px; }
+  #timeline-view #timeline-chrome { margin-bottom: 6px; }
 }
