@@ -65,7 +65,7 @@ def merveille(k, cle, cat, nom, lieu, pays, iso, ll, etat, sources, champs, unes
                   "photo": {"f": fichier, "a": auteur, "l": licence, "illustration": illus}})
 
 # ---------------------------------------------------------------- Antiquité
-merveille("gizeh", "pyramide-de-kheops", "antique", "Grande pyramide de Gizeh (Khéops)", "Plateau de Gizeh, rive ouest du Nil", "Égypte", ["EGY"], [31.1342, 29.9792], "Conservée", [NG, src("Simple Wikipedia : New7Wonders of the World (statut honorifique de Gizeh)", "https://simple.wikipedia.org/wiki/New7Wonders_of_the_World")], {
+merveille("gizeh", "pyramide-de-kheops", "antique", "Grande pyramide de Gizeh (Khéops)", "Plateau de Gizeh, rive ouest du Nil", "Égypte", ["EGY"], [31.1342, 29.9792], "Conservée", [NG, src("Daily News Egypt : New Seven Wonders announced (statut honorifique de Gizeh)", "https://www.dailynewsegypt.com/?p=113453")], {
  "date": ("Vers 2560 av. J.-C. (chantier d'environ vingt ans).", [0]),
  "presentation": ("Tombeau du pharaon Khéops, c'est la plus ancienne des sept merveilles et la seule encore debout.", [0]),
  "caracteristiques": ("Environ 2,3 millions de blocs de pierre ; environ 147 m à l'origine, 138 m aujourd'hui ; côtés d'environ 230 m.", [0]),

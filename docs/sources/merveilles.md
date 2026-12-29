@@ -15,7 +15,7 @@ Source de référence = organisation elle-même (UNESCO, New7Wonders) ou encyclo
 
 - New7Wonders : les sept merveilles de la nature (premier décompte, 11 novembre 2011) — <https://about.new7wonders.com/2011/11/11/the-new7wonders-of-nature-are/> — fiabilité : référence
 - National Geographic Education : Seven Wonders of the Ancient World — <https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/> — fiabilité : bonne
-- Simple Wikipedia : New7Wonders of the World (statut honorifique de Gizeh) — <https://simple.wikipedia.org/wiki/New7Wonders_of_the_World> — fiabilité : piste, point honorifique uniquement
+- Daily News Egypt : New Seven Wonders announced (statut honorifique de Gizeh) — <https://www.dailynewsegypt.com/?p=113453> — fiabilité : bonne
 - Swissinfo : les 21 candidats aux sept nouvelles merveilles — <https://swissinfo.ch/eng/culture/search-narrows-for-seven-new-world-wonders/4935534> — fiabilité : bonne
 - UNESCO, Centre du patrimoine mondial : Aires protégées de la Région Florale du Cap — <https://whc.unesco.org/fr/list/1007/> — fiabilité : référence
 - UNESCO, Centre du patrimoine mondial : Éphèse — <https://whc.unesco.org/fr/list/1018/> — fiabilité : référence
