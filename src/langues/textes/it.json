@@ -263,5 +263,20 @@
  "Commerce": "Commercio",
  "{} indicateurs": "{} indicatori",
  "habitants · {}": "abitanti · {}",
- "enfants / femme · {}": "figli / donna · {}"
+ "enfants / femme · {}": "figli / donna · {}",
+ "Ouvrir le plan de la ville": "Apri la pianta della città",
+ "← Retour à la carte": "← Torna alla mappa",
+ "Vue générale": "Vista generale",
+ "Tout afficher": "Mostra tutto",
+ "Tout masquer": "Nascondi tutto",
+ "Monuments et patrimoine": "Monumenti e patrimonio",
+ "Musées, culture et sport": "Musei, cultura e sport",
+ "Places et rues célèbres": "Piazze e vie famose",
+ "Parcs et jardins": "Parchi e giardini",
+ "Fleuves, canaux et relief": "Fiumi, canali e rilievo",
+ "Transports et ponts": "Trasporti e ponti",
+ "Marchés et institutions": "Mercati e istituzioni",
+ "Découpage administratif": "Suddivisione amministrativa",
+ "Noms de quartiers (repères)": "Nomi dei quartieri",
+ "Monument, quartier, rue…": "Monumento, quartiere, via…"
 }

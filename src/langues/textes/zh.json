@@ -263,5 +263,20 @@
  "Commerce": "贸易",
  "{} indicateurs": "{}项指标",
  "habitants · {}": "人 · {}",
- "enfants / femme · {}": "子女数 / 妇女 · {}"
+ "enfants / femme · {}": "子女数 / 妇女 · {}",
+ "Ouvrir le plan de la ville": "打开城市地图",
+ "← Retour à la carte": "← 返回地图",
+ "Vue générale": "总览",
+ "Tout afficher": "全部显示",
+ "Tout masquer": "全部隐藏",
+ "Monuments et patrimoine": "古迹与遗产",
+ "Musées, culture et sport": "博物馆、文化与体育",
+ "Places et rues célèbres": "著名广场与街道",
+ "Parcs et jardins": "公园与花园",
+ "Fleuves, canaux et relief": "河流、运河与地形",
+ "Transports et ponts": "交通与桥梁",
+ "Marchés et institutions": "市场与机构",
+ "Découpage administratif": "行政区划",
+ "Noms de quartiers (repères)": "街区名称",
+ "Monument, quartier, rue…": "古迹、街区、街道…"
 }

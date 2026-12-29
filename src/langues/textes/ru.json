@@ -263,5 +263,20 @@
  "Commerce": "Торговля",
  "{} indicateurs": "Показателей: {}",
  "habitants · {}": "жителей · {}",
- "enfants / femme · {}": "детей на женщину · {}"
+ "enfants / femme · {}": "детей на женщину · {}",
+ "Ouvrir le plan de la ville": "Открыть план города",
+ "← Retour à la carte": "← Назад к карте",
+ "Vue générale": "Общий вид",
+ "Tout afficher": "Показать всё",
+ "Tout masquer": "Скрыть всё",
+ "Monuments et patrimoine": "Памятники и наследие",
+ "Musées, culture et sport": "Музеи, культура и спорт",
+ "Places et rues célèbres": "Знаменитые площади и улицы",
+ "Parcs et jardins": "Парки и сады",
+ "Fleuves, canaux et relief": "Реки, каналы и рельеф",
+ "Transports et ponts": "Транспорт и мосты",
+ "Marchés et institutions": "Рынки и учреждения",
+ "Découpage administratif": "Административное деление",
+ "Noms de quartiers (repères)": "Названия кварталов",
+ "Monument, quartier, rue…": "Памятник, квартал, улица…"
 }

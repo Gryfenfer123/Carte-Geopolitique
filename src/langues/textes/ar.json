@@ -263,5 +263,20 @@
  "Commerce": "التجارة",
  "{} indicateurs": "{} مؤشرًا",
  "habitants · {}": "نسمة · {}",
- "enfants / femme · {}": "طفل / امرأة · {}"
+ "enfants / femme · {}": "طفل / امرأة · {}",
+ "Ouvrir le plan de la ville": "فتح خريطة المدينة",
+ "← Retour à la carte": "العودة إلى الخريطة →",
+ "Vue générale": "نظرة عامة",
+ "Tout afficher": "إظهار الكل",
+ "Tout masquer": "إخفاء الكل",
+ "Monuments et patrimoine": "المعالم والتراث",
+ "Musées, culture et sport": "المتاحف والثقافة والرياضة",
+ "Places et rues célèbres": "الساحات والشوارع الشهيرة",
+ "Parcs et jardins": "الحدائق والمنتزهات",
+ "Fleuves, canaux et relief": "الأنهار والقنوات والتضاريس",
+ "Transports et ponts": "النقل والجسور",
+ "Marchés et institutions": "الأسواق والمؤسسات",
+ "Découpage administratif": "التقسيم الإداري",
+ "Noms de quartiers (repères)": "أسماء الأحياء",
+ "Monument, quartier, rue…": "معلم، حي، شارع…"
 }

@@ -263,5 +263,20 @@
  "Commerce": "Trade",
  "{} indicateurs": "{} indicators",
  "habitants · {}": "inhabitants · {}",
- "enfants / femme · {}": "children / woman · {}"
+ "enfants / femme · {}": "children / woman · {}",
+ "Ouvrir le plan de la ville": "Open the city map",
+ "← Retour à la carte": "← Back to the map",
+ "Vue générale": "Overview",
+ "Tout afficher": "Show all",
+ "Tout masquer": "Hide all",
+ "Monuments et patrimoine": "Monuments and heritage",
+ "Musées, culture et sport": "Museums, culture and sport",
+ "Places et rues célèbres": "Famous squares and streets",
+ "Parcs et jardins": "Parks and gardens",
+ "Fleuves, canaux et relief": "Rivers, canals and terrain",
+ "Transports et ponts": "Transport and bridges",
+ "Marchés et institutions": "Markets and institutions",
+ "Découpage administratif": "Administrative divisions",
+ "Noms de quartiers (repères)": "Neighbourhood names",
+ "Monument, quartier, rue…": "Monument, district, street…"
 }

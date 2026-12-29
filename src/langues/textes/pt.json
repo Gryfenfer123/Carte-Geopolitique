@@ -263,5 +263,20 @@
  "Commerce": "Comércio",
  "{} indicateurs": "{} indicadores",
  "habitants · {}": "habitantes · {}",
- "enfants / femme · {}": "filhos / mulher · {}"
+ "enfants / femme · {}": "filhos / mulher · {}",
+ "Ouvrir le plan de la ville": "Abrir o mapa da cidade",
+ "← Retour à la carte": "← Voltar ao mapa",
+ "Vue générale": "Vista geral",
+ "Tout afficher": "Mostrar tudo",
+ "Tout masquer": "Ocultar tudo",
+ "Monuments et patrimoine": "Monumentos e património",
+ "Musées, culture et sport": "Museus, cultura e desporto",
+ "Places et rues célèbres": "Praças e ruas famosas",
+ "Parcs et jardins": "Parques e jardins",
+ "Fleuves, canaux et relief": "Rios, canais e relevo",
+ "Transports et ponts": "Transportes e pontes",
+ "Marchés et institutions": "Mercados e instituições",
+ "Découpage administratif": "Divisão administrativa",
+ "Noms de quartiers (repères)": "Nomes dos bairros",
+ "Monument, quartier, rue…": "Monumento, bairro, rua…"
 }

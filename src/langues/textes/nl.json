@@ -263,5 +263,20 @@
  "Commerce": "Handel",
  "{} indicateurs": "{} indicatoren",
  "habitants · {}": "inwoners · {}",
- "enfants / femme · {}": "kinderen / vrouw · {}"
+ "enfants / femme · {}": "kinderen / vrouw · {}",
+ "Ouvrir le plan de la ville": "Stadsplattegrond openen",
+ "← Retour à la carte": "← Terug naar de kaart",
+ "Vue générale": "Overzicht",
+ "Tout afficher": "Alles tonen",
+ "Tout masquer": "Alles verbergen",
+ "Monuments et patrimoine": "Monumenten en erfgoed",
+ "Musées, culture et sport": "Musea, cultuur en sport",
+ "Places et rues célèbres": "Beroemde pleinen en straten",
+ "Parcs et jardins": "Parken en tuinen",
+ "Fleuves, canaux et relief": "Rivieren, kanalen en reliëf",
+ "Transports et ponts": "Vervoer en bruggen",
+ "Marchés et institutions": "Markten en instellingen",
+ "Découpage administratif": "Bestuurlijke indeling",
+ "Noms de quartiers (repères)": "Wijknamen",
+ "Monument, quartier, rue…": "Monument, wijk, straat…"
 }

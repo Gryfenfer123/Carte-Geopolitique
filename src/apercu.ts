@@ -21,6 +21,8 @@ export type Apercu = {
   /** Pas de bouton « Ouvrir la fiche » ni de note modifiable (l'encadré ne représente pas un élément unique). */
   sansFiche?: boolean;
   note?: string | null;
+  /** Bouton supplémentaire propre à l'élément (plan d'une ville). */
+  action?: { libelle: string; faire: () => void };
   carte: CarteFiches;
   /** Pour les points d'intérêt, dont la note vit dans leur propre table. */
   enregistrer?: (texte: string) => Promise<void>;
@@ -119,6 +121,7 @@ function dessiner(a: Apercu): void {
   modifier.setAttribute("aria-label", "Modifier la note");
   const actions = noeud("div", "ap-actions");
   actions.append(boutonFicheElement(a.categorie, a.slug, a.carte), modifier);
+  if (a.action) actions.prepend(bouton("btn-primary", a.action.libelle, a.action.faire));
   corps.append(actions);
 }
 

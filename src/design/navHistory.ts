@@ -48,6 +48,7 @@ function lireCouchesOuvertes(): Cle[] {
   if (ouvert("fiche-etat-view")) res.push("fiche-etat"); // fiche d'un État historique (par-dessus la carte historique et la comparaison)
   if (ouvert("fiche-element-view")) res.push("fiche-element"); // fiche d'un élément de la carte (port, détroit…)
   if (ouvert("devises-view")) res.push("devises"); // comparaison de monnaies, par-dessus la carte du pays
+  if (ouvert("plan-ville")) res.push("plan"); // plan détaillé d'une ville, par-dessus la carte
   return res;
 }
 
@@ -68,6 +69,8 @@ function fermer(cle: Cle): void {
     else cliquer("dossier-back");
   } else if (cle === "arbre") {
     cliquer("genealogy-back");
+  } else if (cle === "plan") {
+    cliquer("plan-retour");
   } else if (cle === "frise") {
     cliquer("timeline-back");
   } else if (cle === "historique") {

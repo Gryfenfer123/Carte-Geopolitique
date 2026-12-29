@@ -263,5 +263,20 @@
  "Commerce": "Handel",
  "{} indicateurs": "{} Indikatoren",
  "habitants · {}": "Einwohner · {}",
- "enfants / femme · {}": "Kinder / Frau · {}"
+ "enfants / femme · {}": "Kinder / Frau · {}",
+ "Ouvrir le plan de la ville": "Stadtplan öffnen",
+ "← Retour à la carte": "← Zurück zur Karte",
+ "Vue générale": "Übersicht",
+ "Tout afficher": "Alle anzeigen",
+ "Tout masquer": "Alle ausblenden",
+ "Monuments et patrimoine": "Denkmäler und Kulturerbe",
+ "Musées, culture et sport": "Museen, Kultur und Sport",
+ "Places et rues célèbres": "Berühmte Plätze und Straßen",
+ "Parcs et jardins": "Parks und Gärten",
+ "Fleuves, canaux et relief": "Flüsse, Kanäle und Gelände",
+ "Transports et ponts": "Verkehr und Brücken",
+ "Marchés et institutions": "Märkte und Institutionen",
+ "Découpage administratif": "Verwaltungsgliederung",
+ "Noms de quartiers (repères)": "Viertelnamen",
+ "Monument, quartier, rue…": "Denkmal, Viertel, Straße…"
 }

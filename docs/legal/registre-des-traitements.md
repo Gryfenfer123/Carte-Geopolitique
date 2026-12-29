@@ -20,3 +20,7 @@ Points ouverts : durée de vie des codes (réglage Supabase), politique d'inacti
 ## Ajout 2026-12-28
 - **Consentements** (`consentements`) : compte, version des textes acceptée, date. Base : intérêt légitime (preuve de l'acceptation). Durée : celle du compte.
 - **Demandes de retrait** (`demandes_retrait`) : objet, référence, motif, décision. Conservées après suppression du compte **sans lien avec la personne** (preuve du traitement de la demande).
+
+## Ajout 2026-12-29 — plans de villes
+
+À l'ouverture d'un plan, le navigateur du visiteur contacte OpenStreetMap (tuiles, Nominatim : texte cherché), overpass-api.de, Wikidata, Wikipédia et Wikimedia Commons. Données transmises : adresse IP, zone ou lieu consulté. Aucune donnée de compte ; rien n'est enregistré par le site (cache local du navigateur seulement, 30 jours).

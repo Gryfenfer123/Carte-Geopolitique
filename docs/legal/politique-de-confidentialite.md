@@ -30,7 +30,7 @@ Le site n'utilise **que des éléments strictement nécessaires** au service dem
 | **GitHub (Pages)** | Hébergement des pages du site ; voit l'adresse IP des visiteurs | États-Unis / Pays-Bas ; clauses contractuelles types et Data Privacy Framework |
 | **[À COMPLÉTER : fournisseur d'envoi de mails, ex. Resend]** *(à venir)* | Envoyer le code de confirmation et le lien de mot de passe | [À COMPLÉTER] |
 | **[Cloudflare Turnstile]** *(à venir)* | Vérifier qu'un humain s'inscrit | [À COMPLÉTER] |
-Pour afficher le site, **votre navigateur contacte aussi directement** : **Esri / ArcGIS** (fonds de carte), **Wikimedia Commons** (images et drapeaux) et **YouTube** (miniatures, seulement sur une fiche qui contient une vidéo). Ces services voient votre adresse IP, comme tout site que l'on visite. Aucune donnée de compte ne leur est transmise.
+Pour afficher le site, **votre navigateur contacte aussi directement** : **Esri / ArcGIS** (fonds de carte), **Wikimedia Commons** (images et drapeaux) **YouTube** (miniatures, seulement sur une fiche qui contient une vidéo) et, **seulement quand vous ouvrez le plan d'une ville**, **OpenStreetMap** (fond du plan et recherche d'adresse : ce que vous tapez lui est envoyé), **Overpass** (lieux de la ville), **Wikidata et Wikipédia** (présentation d'un lieu). Ces services voient votre adresse IP, comme tout site que l'on visite. Aucune donnée de compte ne leur est transmise.
 Aucune de vos données n'est vendue ou cédée à d'autres fins. Elles ne sont accessibles qu'aux administrateurs, dans la limite de leur mission.
 
 ## 5. Vos droits

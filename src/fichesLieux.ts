@@ -8,6 +8,7 @@ import type { Categorie, ContenuCategorie, ContenuFiche, ElementCarte } from "./
 import { lireVille, population, slugVille, villeDeLaCapitale } from "./villesModel";
 import type { LigneVille, Ville } from "./villesModel";
 import { nomTerritoire, territoires } from "./territoires";
+import { planPour } from "./plans/villes";
 
 export type Capitale = { n: string; lon: number; lat: number; note?: string };
 export type OptionsLieux = {
@@ -134,7 +135,9 @@ export function apercuLieu(categorie: CategorieLieu, slug: string): void {
         ajoute("Pays", champs?.pays?.texte);
         ajoute("Zone urbaine (ONU)", champs?.urbaine?.texte.split(" (")[0]);
       }
-      montrerApercu({ categorie, slug, nom: element.nom, type: CATEGORIES[categorie].singulier, lignes, note: element.note, carte: carteLieux });
+      const plan = (categorie === "capitale" || categorie === "metropole") && element.lon !== null && element.lat !== null ? planPour(element.nom, element.lon, element.lat) : null;
+      const action = plan ? { libelle: "Ouvrir le plan de la ville", faire: () => void import("./plans/vue").then((m) => m.ouvrirPlan(plan)).catch((e) => console.error("Plan non chargé :", e)) } : undefined;
+      montrerApercu({ categorie, slug, nom: element.nom, type: CATEGORIES[categorie].singulier, lignes, note: element.note, action, carte: carteLieux });
     })
     .catch((e) => console.error("Aperçu : chargement impossible", e));
 
