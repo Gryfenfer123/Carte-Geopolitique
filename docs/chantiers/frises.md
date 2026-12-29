@@ -3,6 +3,8 @@
 Spécification de référence : [`../specs/frises-chronologiques.md`](../specs/frises-chronologiques.md).
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-29 — **Panneau latéral d’un événement** : un petit espace sépare « Favori » et « Ouvrir la fiche » (ils se touchaient quand l’événement n’a pas de texte). Vérifié sur une maquette du panneau (ordinateur et mobile) : 14 px d’écart ; non vérifié sur une vraie frise.
+
 - 2026-12-27 — **Angleterre, affinage 2 (`frises_v27.sql`)** : 6 sous-sous-frises (frises de règne placées dans la période du règne) : Édouard IV (premier règne, réadoption de Henri VI, second règne), Henri VIII (débuts, rupture avec Rome, fin de règne), Charles Ier (avant la guerre, première guerre civile, le roi prisonnier, seconde guerre civile), George III (guerres de la Révolution, guerres napoléoniennes, après Waterloo), George V (avant-guerre, conscription-Somme-fin de la guerre, après-guerre) et Édouard VIII et George VI (avant la guerre, Seconde Guerre mondiale, après-guerre). 22 nouveaux événements sourcés (Trafalgar, Waterloo, Edgehill, Naseby, Somme, armistice 1918, Bataille d'Angleterre, D-Day, VE Day…) et 10 événements déjà existants replacés. L'Angleterre compte maintenant 19 frises (1 principale, 12 niveau 1, 6 niveau 2).
   **Points à reprendre avec Martin** :
   1. Les découpages de Henri VIII (1529, 1540), de George V (1916, 1919) et de George VI (1939, 1945 pour la guerre) sont **proposés par moi** à partir de dates repères sourcées ; je n'ai pas de manuel qui impose ces coupures. À valider ou remplacer. Charles Ier (1642, 1646, 1648) et George III (1793, 1803, 1815) suivent des dates données par les sources.

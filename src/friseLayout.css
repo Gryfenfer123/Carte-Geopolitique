@@ -24,6 +24,8 @@ body:not(.tl-can-edit) .tl-tgroup-edit { display: none; }
 .tl-panel-body .tl-card-img { max-height: 220px; width: 100%; object-fit: cover; margin: 0 0 12px; }
 .tl-panel-text { line-height: 1.6; margin: 0 0 16px; color: var(--text); }
 .tl-panel-text:empty { display: none; }
+/* « Favori » et « Ouvrir la fiche » ne se touchent plus quand le point n’ pas de texte (demande de Martin, 2026-12-29). */
+.tl-panel-body > .fav-btn { margin-bottom: 14px; }
 .tl-point.selected { box-shadow: 0 0 0 3px var(--accent); z-index: 6; }
 
 /* Dates de début / fin d'une période : suivent la largeur de la case, jamais coupées ; la date de fin se masque si la case est étroite. */
