@@ -201,86 +201,21 @@ Le classement de chaque limite (traité, justice, médiane, contestée…) est c
 
 ## Ressources naturelles (2026-12-29)
 
-Fichier `public/data/raw/RESSOURCES.json`, construit par `scripts/ressources/generer.py` (449 sites : cobalt 200, graphite 110, lithium 102, manganèse 37).
+Fichiers `public/data/raw/ressources/<ressource>.json` + `index.json`, construits par `scripts/ressources/generer.py` (les fichiers GEM ont été téléchargés par Martin sur le site de Global Energy Monitor puis déposés dans la conversation ; le script les lit via `GEM_CHARBON`, `GEM_FER`, `GEM_GOGET`). Total : charbon 4 977, pétrole 5 726, gaz 5 626 (les champs « pétrole et gaz » comptent dans les deux), fer 945, cobalt 200, graphite 110, lithium 102, manganèse 37.
 
 | Donnée | Source | Lien | Licence | Fiabilité |
 |---|---|---|---|---|
-| Nom, coordonnées approximatives, pays, type de gisement | USGS, « Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals » (Labay et al., 2017), lu sur la copie ArcGIS du NETL | https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals (doi 10.5066/F7GH9GQR) | domaine public | service géologique national, référence faisant autorité (1 source suffit) ; état 2017 |
-| Contexte de la base | USGS, Professional Paper 1802 (Schulz et al., 2017) | https://doi.org/10.3133/pp1802 | domaine public | référence |
+| Cobalt, graphite, lithium, manganèse : nom, coordonnées approximatives, pays, type | USGS, « Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals » (Labay et al., 2017), copie ArcGIS du NETL | https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals (doi 10.5066/F7GH9GQR) ; rapport associé https://doi.org/10.3133/pp1802 | domaine public | service géologique national, référence (1 source suffit) ; état 2017 |
+| Charbon : mines non fermées (nom, coordonnées, statut, propriétaire, production, capacité, réserves, type) | Global Energy Monitor, Global Coal Mine Tracker, August 2026 release (feuille « Non-closed mines ») | https://globalenergymonitor.org/projects/global-coal-mine-tracker/ | CC BY 4.0 (écrit dans la feuille README du fichier) ; citation : « Global Energy Monitor, Global Coal Mine Tracker, August 2026 release » | base spécialisée de référence (ONG), 1 source ; chiffres non revérifiés |
+| Fer : mines | Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release (feuille « Main Data ») | https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker | CC BY 4.0 (feuille « About ») ; citation : « Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release » | idem |
+| Pétrole et gaz : champs | Global Energy Monitor, Global Oil and Gas Extraction Tracker, March 2026 release (feuilles « Field-level main / reserves / production data ») | https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/ | CC BY 4.0 (feuille « About ») ; citation : « Global Oil and Gas Extraction Tracker, Global Energy Monitor, March 2026 Release » | idem |
 
-Règles appliquées : un site est rattaché à un minerai seulement si l'USGS le nomme ; les 78 entrées « Multiple » (minerais non précisés) sont ignorées ; aucune coordonnée modifiée ; l'état d'exploitation n'est pas donné par la source, il est écrit « non précisé ». Noms de pays traduits en français d'après `FR_NAMES.json` (libellés de l'USGS absents : traduction littérale, « Tibet » affiché « Tibet (Chine) »).
-**Pas encore de source (aucun point affiché)** : charbon, gaz, pétrole (piste : Global Energy Monitor, CC BY 4.0, téléchargement par formulaire, à fournir par Martin), uranium, bauxite, cuivre, or, fer, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt.
+Règles appliquées :
+- Un minerai USGS n'est rattaché à un site que si l'USGS le nomme ; les 78 entrées « Multiple » sont ignorées.
+- GEM : on affiche les sites en activité, à l'arrêt (« mothballed ») et en projet/développement (le statut est écrit sur chaque fiche, symbole pâle si pas en activité). Pétrole/gaz : aussi « découvert ». Exclus : fermés, abandonnés, annulés, suspendus (« shelved »), statut vide ou inconnu, sites sans coordonnées (513 champs pétro-gaziers).
+- Charbon/fer : une ligne par identifiant (si une mine a une ligne « en activité » et une ligne « en projet » d'extension, on garde la plus avancée : 115 doublons écartés).
+- **Erreurs de coordonnées repérées dans les fichiers GEM, exclues sans correction (à signaler à GEM)** : mines de charbon M6787 (Eight-Kay Deep, États-Unis, longitude +81,8°), M7235 (Hurricane Creek Mine #2, États-Unis, longitude +83,8°), M0056 (Jellinbah, Australie, latitude +22,3°) ; champ L100001082439 (Bone Spring West, Nouveau-Mexique, longitude −10,7°). Les 10 autres points signalés par le contrôle automatique sont des sites réels de l'Extrême-Orient russe (Tchoukotka, Kamtchatka, Sakhaline).
+- Noms de pays en français d'après `FR_NAMES.json` (libellés absents : traduction littérale ; « Tibet » affiché « Tibet (Chine) » ; « Palestine » gardé tel que le libellé de la source).
+- Les chiffres (production, capacité, réserves) sont repris tels quels avec leur année ; unités converties en français sans calcul (aucun calcul de notre part).
 
-## Bases de lancement spatial (2026-12-29)
-
-Fiches et carte générées par `scripts/lancement/generer.py`. Chaque rubrique d'une fiche renvoie au numéro de sa source. Toutes consultées le 2026-12-29 (pages lues directement ou par extraits de recherche).
-
-| Site | Sources | Fiabilité |
-|---|---|---|
-| Centre spatial Kennedy | [NASA : Kennedy Space Center History](https://www.nasa.gov/kennedy/kennedy-space-center-history/) ; [NASA : histoire du Launch Operations Center](https://www.nasa.gov/?p=86840) | 2 sources ou plus |
-| Cap Canaveral | [US Space Force, base Patrick : histoire](https://www.patrick.spaceforce.mil/history/) | une seule source |
-| Vandenberg | [US Space Force : fiche de la base de Vandenberg](https://www.vandenberg.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/736798/vandenberg-space-force-base/) | une seule source |
-| Wallops | [NASA : About Wallops](https://www.nasa.gov/wallops/about/) | une seule source |
-| Starbase (SpaceX) | [FAA : projet SpaceX Starship Super Heavy à Boca Chica](https://www.faa.gov/space/stakeholder_engagement/spacex_starship) | une seule source |
-| Baïkonour | [ESA : Baikonur Cosmodrome](https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome) ; [Bibliothèque présidentielle de Russie : Baïkonour](https://www.prlib.ru/en/node/619281) ; [NTI : Baikonur Cosmodrome](https://nti.org/?p=31776) ; [RussianSpaceWeb : Baikonur](https://www.russianspaceweb.com/baikonur.html) | 2 sources ou plus |
-| Plessetsk | [RussianSpaceWeb : Plesetsk](https://www.russianspaceweb.com/plesetsk.html) ; [ESA : Plessezk, le cosmodrome russe du cercle polaire](https://www.esa.int/Space_in_Member_States/Germany/Plessezk_Russlands_Kosmodrom_am_Polarkreis) | 2 sources ou plus |
-| Vostotchny | [RussianSpaceWeb : Vostochny](https://www.russianspaceweb.com/vostochny.html) ; [The Moscow Times : premier lancement depuis Vostotchny (2016)](https://www.themoscowtimes.com/2016/04/28/russia-launches-rocket-from-new-cosmodrome-at-second-attempt-a52723) | 2 sources ou plus |
-| Jiuquan | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
-| Taiyuan | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
-| Xichang | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
-| Wenchang | [Gouvernement chinois (Xinhua) : 200e lancement de Xichang, 2024](https://english.www.gov.cn/news/202402/04/content_WS65bf341bc6d0868f4e8e3c71.html) ; [China Great Wall Industry Corporation : sites de lancement](https://cgwic.com/Launchservice/LaunchSite.html) | 2 sources ou plus |
-| Centre spatial guyanais (Kourou) | [ESA : Europe's Spaceport in French Guiana](https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport) | une seule source |
-| Tanegashima | [JAXA : Tanegashima Space Center](https://global.jaxa.jp/about/centers/tnsc/index.html) | une seule source |
-| Uchinoura | [JAXA : Uchinoura Space Center](https://global.jaxa.jp/about/centers/usc/index.html) | une seule source |
-| Satish Dhawan (Sriharikota) | [ISRO : Launch Services](https://www.isro.gov.in/launchservices.html) ; [ISRO : Satish Dhawan Space Centre SHAR](https://www.isro.gov.in/SDSC.html) | 2 sources ou plus |
-| Māhia (Rocket Lab) | [Rocket Lab : Launch Complex 1 Complete](https://rocketlabusa.com/rocket-lab-launch-complex-1-ready-for-launches) | une seule source |
-| Naro | [Korea Times : chronologie jusqu'au 5e lancement de Nuri](https://www.koreatimes.co.kr/business/tech-science/20261007/chronology-of-major-events-leading-to-s-koreas-5th-nuri-space-rocket-launch) ; [JAXA : entretien sur le programme spatial coréen (2012)](https://global.jaxa.jp/article/interview/2012/vol70/index_e.html) ; [Space.com : lancement de la fusée Naro (2013)](https://www.space.com/19332-south-korea-kslv-naro-rocket-photos.html) | 2 sources ou plus |
-| Semnan (Imam Khomeini) | [INSS : An Iranian Satellite in Space (2009)](https://www.inss.org.il/publication/an-iranian-satellite-in-space) ; [NASASpaceflight : dix ans après le premier satellite iranien (2019)](https://www.nasaspaceflight.com/2019/02/iran-advancing-rockets-ten-years-first-satellite-launch/) | 2 sources ou plus |
-| Sohae | [CSIS Beyond Parallel : travaux à Sohae](https://beyondparallel.csis.org/vertical-engine-test-and-ongoing-construction-at-the-sohae-satellite-launching-station/) ; [38 North (Stimson Center) : premier satellite de reconnaissance nord-coréen (2023)](https://www.38north.org/2023/11/modest-beginnings-north-korea-launches-its-first-reconnaissance-satellite/) | 2 sources ou plus |
-| Palmachim | [Times of Israel : images du premier lancement (1988)](https://www.timesofisrael.com/30-years-later-israel-declassifies-footage-of-its-first-satellite-launch/) ; [NASASpaceflight : lancement d'Ofek 13 (2023)](https://www.nasaspaceflight.com/2023/03/ofek-13/) | 2 sources ou plus |
-| Andøya | [Andøya Space : premier vol d'essai depuis Andøya Spaceport](https://andoyaspace.no/news-articles/first-test-flight-from-andoya-spaceport-conducted/) ; [ESA : Spectrum takes flight (2025)](https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_takes_flight_and_clears_the_launch_pad) ; [Andøya Space : présentation](https://andoyaspace.no/) | 2 sources ou plus |
-| Esrange | [SSC : Esrange Space Center](https://sscspace.com/esrange/) | une seule source |
-
-| Donnée | Source | Lien | Licence |
-|---|---|---|---|
-| Position des points (indicative, un point par site) | Wikidata (P625), recoupé avec Launch Library 2 (pas de tir) ; Kennedy : Launch Library 2 ; Andøya : Launch Library 2 | https://www.wikidata.org/ · https://ll.thespacedevs.com/2.2.0/pad/ | CC0 ; API publique |
-| Photos (nom du fichier repris de Wikidata P18 ; auteur et licence lus sur Commons à l'affichage, sans quoi la photo n'apparaît pas) | Wikimedia Commons | https://commons.wikimedia.org/ | propre à chaque fichier |
-
-**Limites** : plusieurs sites ne reposent que sur une source ; Russie (Plessetsk, Vostotchny) et Iran s'appuient en partie sur des sites spécialisés ou la presse faute de page officielle accessible. Le contenu des photos n'a pas pu être contrôlé à l'œil (Wikimedia refusait les demandes depuis l'environnement de travail). Pas de photo : Kennedy, Taiyuan, Naro. Rubriques sans source laissées vides. Liste non exhaustive (ex. Alcântara, SaxaVord, Hokkaido, Kwajalein, Pacific Spaceport non inclus).
-
-## Subdivisions de sept pays de plus (2026-12-29)
-
-| Donnée | Source | Lien | Licence | Fiabilité |
-|---|---|---|---|---|
-| Argentine (24), Arabie saoudite (13) : contours, noms, chefs-lieux | Natural Earth 5.1.2 (admin 1 + lieux peuplés) et GeoNames, comme les 22 premiers pays | https://www.naturalearthdata.com | Domaine public / CC BY 4.0 | Bonne ; noms français rédigés pour l'atlas |
-| Corée du Sud : contours et noms coréens des 16 entités (version du 2026-10-01) | vuski/admdongkor, d'après les limites de Statistics Korea (SGIS) | https://github.com/vuski/admdongkor | CC BY 4.0 (amont : KOGL type 1) | Bonne (dérivé de données officielles) |
-| Corée : fusion Gwangju + Jeolla du Sud au 1er juillet 2026 | Seoul Economic Daily ; Gwangju News | https://en.sedaily.com/politics/2026/07/01/ · https://gwangjunewsgic.com | Presse | 2 sources concordantes + la géodonnée |
-| Indonésie : contours des 522 kabupaten et villes | OCHA COD-AB (données BPS) | https://data.humdata.org/dataset/cod-ab-idn | CC BY-IGO | Bonne |
-| Indonésie : composition des 4 provinces créées en 2022 | Lois 14, 16 et 29 de 2022 (base JDIH de la BPK) ; Detik pour le détail de la loi 15 | https://peraturan.bpk.go.id/Details/217796/uu-no-14-tahun-2022 · https://peraturan.bpk.go.id/Details/217799/uu-no-16-tahun-2022 · https://peraturan.bpk.go.id/Details/232726/uu-no-29-tahun-2022 · https://news.detik.com/berita/d-6205617/ | Textes officiels / presse | Faisant autorité (Papouasie centrale : presse citant la loi) |
-| Irlande : contours et noms anglais et irlandais des 31 collectivités (2026) | Tailte Éireann, National Statutory Boundaries | https://www.arcgis.com/sharing/rest/content/items/74b839e09e1c48f2b2fe4efccb52a73d | CC BY 4.0, © Tailte Éireann | Officielle. Coquille « Árannraid Árann » corrigée d'après https://www.gov.ie/ga/comhairle-chontae-thiobraid-%C3%A1rann/ |
-| Nouvelle-Zélande : 16 régions (2025), 67 autorités territoriales (2026), superficies | Stats NZ, couches géographiques | https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services | CC BY 4.0, © Stats NZ | Officielle |
-| Nouvelle-Zélande : 5 autorités unitaires, cas des Chatham | Local Government Commission | https://www.lgc.govt.nz/about-us/about-local-government-in-new-zealand/ | Site officiel | Faisant autorité (une autre page du même site compte les Chatham comme 6e ; on suit celle qui explique la différence) |
-| Danemark : contours, population 2024, superficie | Eurostat / GISCO NUTS 2024, niveau 2 | https://ec.europa.eu/eurostat/web/gisco | © EuroGeographics, réutilisation avec mention | Officielle |
-| Danemark : 4 régions au 1er janvier 2027 | Loi danoise ; Region Hovedstaden | https://www.retsinformation.dk/eli/lta/2026/56/pdf · https://www.regionh.dk/english/politics/ | Officielle | Faisant autorité |
-
-Laissé vide faute de source branchée : population et superficie (sauf Danemark, et superficie en Nouvelle-Zélande), certains chefs-lieux.
-
-## Drapeaux des territoires ultramarins (2026-12-29)
-
-Images : paquet npm `flag-icons` 7.10.0, dossier `flags/4x3` (https://github.com/lipis/flag-icons), licence MIT copiée dans `public/drapeaux/territoires/LICENSE-flag-icons.txt` ; même collection que les drapeaux des pays du site. Exception à la règle « Wikimedia Commons » : ce n'est pas un fichier Commons.
-
-Règle : seulement un drapeau ou emblème propre au territoire. Sources de son existence et de son statut (consultées le 2026-12-29) :
-
-| Territoires (identifiant) | Source | Fiabilité |
-|---|---|---|
-| polynesie-francaise, nouvelle-caledonie (deux drapeaux à statut égal), les 14 territoires britanniques et dépendances hors Ascension et Tristan (Sainte-Hélène pour le groupe), porto-rico, guam, iles-vierges-americaines, samoa-americaines, mariannes-du-nord, aruba, curacao, sint-maarten, groenland, iles-feroe, iles-cook, niue, tokelau, ile-christmas (« territorial flag »), ile-norfolk | CIA, The World Factbook, rubrique « Flag », copie https://github.com/factbook/factbook.json (domaine public) | référence unique, copie secondaire d'une publication arrêtée |
-| ile-christmas, ile-norfolk (recoupement) | Department of the Prime Minister and Cabinet (Australie), https://www.pmc.gov.au/resources/australian-symbols-booklet/state-and-territory-symbols/symbols-other-territories-australia | autorité |
-| tokelau (recoupement) | Gouvernement de Tokelau, https://www.tokelau.org.nz/About+Us/Government/Tokelau+Flag+and+National+Symbol.html | autorité |
-| martinique (adopté le 2 février 2023 ; drapeau culturel) | Société française de vexillologie, https://drapeaux-sfv.org/drapeaux-de-france/collectivites-territoriales/departements-d-outre-mer/Departements-d-outre-mer | bonne, une source |
-| terres-australes-et-antarctiques-francaises (arrêté 2007-18 du 23 février 2007) | Flags of the World, https://crwflags.com/FOTW/Flags/tf.html | bonne, une source citant le journal officiel des TAAF |
-| sainte-helene-ascension-tristan : Ascension (2013), Tristan da Cunha (2002) | https://en.wikipedia.org/wiki/Flags_of_Saint_Helena,_Ascension_and_Tristan_da_Cunha et https://crwflags.com/FOTW/flags/sh-ac.html | moyenne (Wikipédia = piste) ; à recouper avec les sites des deux gouvernements |
-| acores (décret régional 4/79/A) | Journal officiel des Açores, https://jo.azores.gov.pt/api/public/ato/7bd389cc-f64f-450a-9987-bc0772d3e7b9/pdfOriginal | autorité |
-| madere (décret régional 30/78/M) | Diário da República, https://diariodarepublica.pt/dr/detalhe/decreto-regional/30-1978-329671 | autorité |
-| canaries | Gouvernement des Canaries, https://www3.gobiernodecanarias.org/noticias/identidad | autorité |
-
-Sans drapeau, volontairement : guadeloupe, guyane, la-reunion, mayotte, saint-pierre-et-miquelon, saint-barthelemy, saint-martin, wallis-et-futuna, clipperton (pas de drapeau local officiel établi) ; akrotiri, dhekelia, pays-bas-caribeens (les trois îles ont chacune le leur, absent de la collection), svalbard, jan-mayen, ile-bouvet, iles-cocos (drapeau local non adopté officiellement), iles-heard-et-macdonald.
+**Pas encore de source (aucun point affiché)** : uranium, bauxite, cuivre, or, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.

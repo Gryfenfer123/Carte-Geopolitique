@@ -17,24 +17,41 @@ export type OptionsRessources = {
 };
 
 const CONSULTE = "2026-12-29";
-const SOURCES_USGS = [
+const SOURCES = [
   { titre: "USGS, Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals (Labay et al., 2017, domaine public) : nom, coordonnées approximatives, pays, type de gisement", url: "https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals", consulte: CONSULTE },
   { titre: "USGS, Professional Paper 1802 : Critical mineral resources of the United States (rapport qui accompagne la base)", url: "https://doi.org/10.3133/pp1802", consulte: CONSULTE },
+  { titre: "Global Energy Monitor, Global Coal Mine Tracker, August 2026 release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-coal-mine-tracker/", consulte: CONSULTE },
+  { titre: "Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker", consulte: CONSULTE },
+  { titre: "Global Energy Monitor, Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/", consulte: CONSULTE },
 ];
+const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4] };
+const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
 
-let sites: Site[] = [];
-let chargement: Promise<Site[]> | null = null;
-function charger(): Promise<Site[]> {
-  chargement ??= fetch(import.meta.env.BASE_URL + "data/raw/RESSOURCES.json").then(async (r) => {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return (sites = (await r.json()) as Site[]);
-  });
-  chargement.catch(() => (chargement = null));
-  return chargement;
+const sites = new Map<RessourceId, Site[]>();
+const enCours = new Map<RessourceId, Promise<Site[]>>();
+let compte: Record<string, number> = {};
+const base = (): string => import.meta.env.BASE_URL + "data/raw/ressources/";
+function charger(id: RessourceId): Promise<Site[]> {
+  const deja = sites.get(id);
+  if (deja) return Promise.resolve(deja);
+  let p = enCours.get(id);
+  if (!p) {
+    p = fetch(base() + id + ".json").then(async (r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const l = (await r.json()) as Site[];
+      sites.set(id, l);
+      return l;
+    });
+    p.catch(() => enCours.delete(id));
+    enCours.set(id, p);
+  }
+  return p;
 }
+const tousLesSites = (): Site[] => [...sites.values()].flat();
+const idDepuisCle = (k: string): RessourceId => k.slice(0, k.indexOf("-")) as RessourceId;
 
 let options: OptionsRessources | null = null;
-const surtitre = (s: Site): string => `${nomRessource(s.r)} · gisement, mine ou district`;
+const surtitre = (s: Site): string => `${nomRessource(s.r)} · ${s.type.split(",")[0] || "gisement, mine ou district"}`;
 const coords = (s: Site): string => `${Math.abs(s.ll[0]).toFixed(2)}° ${s.ll[0] >= 0 ? "N" : "S"}, ${Math.abs(s.ll[1]).toFixed(2)}° ${s.ll[1] >= 0 ? "E" : "O"}`;
 const autres = (s: Site): string => s.autres.map(nomRessource).join(", ");
 
@@ -56,22 +73,32 @@ function contenu(s: Site): ContenuFiche {
   ajoute("ressource", [nomRessource(s.r), ...s.autres.map(nomRessource)].join(", "));
   ajoute("pays", s.pays);
   ajoute("region", s.reg);
-  ajoute("localisation", `${coords(s)} (position approximative donnée par l'USGS)`);
-  ajoute("type", s.type ? `${s.type} (intitulé de l'USGS, en anglais)` : "");
-  ajoute("etat", "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017) sans indiquer s'ils sont en activité.");
-  return { avertissement: "Données de l'USGS arrêtées en 2017 : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée.", sources: SOURCES_USGS, champs };
+  const usgs = s.src === "usgs2017";
+  ajoute("localisation", `${coords(s)} (position ${usgs ? "approximative donnée par l'USGS" : s.prec ?? "non précisée"})`);
+  ajoute("type", s.type ? (usgs ? `${s.type} (intitulé de l'USGS, en anglais)` : s.type) : "");
+  ajoute("etat", s.st ?? "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017) sans indiquer s'ils sont en activité.");
+  ajoute("exploitants", s.ex ?? "");
+  ajoute("donnees", (s.don ?? []).join(" ; "));
+  const refs = SOURCES_PAR_BASE[s.src] ?? [];
+  for (const c of Object.values(champs)) c.s = refs;
+  return {
+    avertissement: usgs
+      ? "Données de l'USGS arrêtées en 2017 : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée."
+      : "Données de Global Energy Monitor (licence CC BY 4.0). Les chiffres de production et de réserves sont ceux de la source, avec leur année quand elle la donne ; ils ne sont pas vérifiés par nos soins.",
+    sources: refs.map((i) => SOURCES[i]!),
+    champs,
+  };
 }
 
 export const carteRessources: CarteFiches = {
   trouver: (_c, slug) => {
-    const s = sites.find((x) => x.k === slug);
+    const s = sites.get(idDepuisCle(slug))?.find((x) => x.k === slug);
     return s ? element(s) : null;
   },
   lister: () => [],
   voir: (e) => {
     const box = document.getElementById("toggle-ressources") as HTMLInputElement | null;
-    const s = sites.find((x) => x.k === e.slug);
-    if (s) afficherRessource(s.r);
+    afficherRessource(idDepuisCle(e.slug));
     if (box && !box.checked) {
       box.checked = true;
       box.dispatchEvent(new Event("change"));
@@ -79,8 +106,7 @@ export const carteRessources: CarteFiches = {
     options!.volVers([e.lon ?? 0, e.lat ?? 0], 8);
   },
   contenu: async (_c, slug) => {
-    await charger();
-    const s = sites.find((x) => x.k === slug);
+    const s = (await charger(idDepuisCle(slug))).find((x) => x.k === slug);
     return s ? contenu(s) : undefined;
   },
 };
@@ -91,22 +117,25 @@ let actualiserPanneau: () => void = () => {};
 function afficherRessource(id: RessourceId): void {
   choisies.add(id);
   actualiserPanneau();
-  redessiner();
+  void charger(id).then(() => redessiner());
 }
 
 function apercuSite(s: Site): void {
   const lignes: [string, string][] = [["Ressource", nomRessource(s.r)], ["Pays", s.pays || "non précisé"]];
   if (s.reg) lignes.push(["Région", s.reg]);
+  if (s.st) lignes.push(["État", s.st]);
+  if (s.ex) lignes.push(["Exploitant", s.ex.length > 90 ? s.ex.slice(0, 88) + "…" : s.ex]);
+  if (s.don?.[0]) lignes.push(["Donnée", s.don[0]]);
   if (s.autres.length) lignes.push(["Aussi", autres(s)]);
   if (s.type) lignes.push(["Type de gisement", s.type]);
-  lignes.push(["Position", coords(s) + " (approximative)"]);
+  lignes.push(["Position", `${coords(s)} (${s.prec ?? "approximative"})`]);
   montrerApercu({
     categorie: "ressource",
     slug: s.k,
     nom: s.n,
     type: surtitre(s),
     lignes,
-    note: "L'état d'exploitation n'est pas précisé.",
+    note: `Source : ${ORIGINE[s.src] ?? s.src}.${s.st ? "" : " L'état d'exploitation n'est pas précisé."}`,
     carte: carteRessources,
   });
 }
@@ -136,14 +165,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
   panneau.setAttribute("aria-label", "Choix des ressources naturelles");
   hote.append(panneau);
 
-  const nombres = (): Map<RessourceId, number> => {
-    const m = new Map<RessourceId, number>();
-    for (const s of sites) m.set(s.r, (m.get(s.r) ?? 0) + 1);
-    return m;
-  };
-
   function dessinerPanneau(): void {
-    const n = nombres();
     panneau.replaceChildren();
     const h = document.createElement("h3");
     h.textContent = "Ressources naturelles";
@@ -157,7 +179,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         if (tout) RESSOURCES.forEach((r) => choisies.add(r.id));
         else choisies.clear();
         dessinerPanneau();
-        dessiner();
+        chargerChoisies();
       });
       actions.append(b);
     }
@@ -175,7 +197,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         cb.addEventListener("change", () => {
           if (cb.checked) choisies.add(r.id);
           else choisies.delete(r.id);
-          dessiner();
+          chargerChoisies();
         });
         const ico = document.createElement("span");
         ico.className = "res-ico";
@@ -185,8 +207,8 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         nom.textContent = r.nom;
         const nb = document.createElement("span");
         nb.className = "res-nb";
-        const c = n.get(r.id);
-        nb.textContent = sites.length ? (c ? String(c) : "bientôt") : "";
+        const c = compte[r.id];
+        nb.textContent = Object.keys(compte).length ? (c ? String(c) : "bientôt") : "";
         lab.append(cb, ico, nom, nb);
         li.append(lab);
         ul.append(li);
@@ -201,9 +223,10 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
 
   function dessiner(): void {
     calque.clearLayers();
-    if (!caseLegende.checked || !sites.length) return;
+    if (!caseLegende.checked) return;
     const zoom = map.getZoom();
-    const visibles = sites.filter((s) => choisies.has(s.r));
+    const zone = map.getBounds().pad(0.3);
+    const visibles = tousLesSites().filter((s) => choisies.has(s.r) && zone.contains(s.ll));
     const pts = visibles.map((s) => {
       const p = map.project(s.ll, zoom);
       return { x: p.x, y: p.y, v: s };
@@ -212,7 +235,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       const centre = map.unproject([g.x, g.y], zoom);
       if (g.membres.length === 1) {
         const s = g.membres[0]!;
-        const icone = L.divIcon({ className: "res-marque", html: svgRessource(s.r, 22), iconSize: [22, 22] });
+        const icone = L.divIcon({ html: svgRessource(s.r, 22), iconSize: [22, 22], className: s.act === false ? "res-marque res-inactif" : "res-marque" });
         const mk = L.marker(centre, { icon: icone, pane: "ressources" });
         const texte = `${s.n} — ${nomRessource(s.r)} (${s.pays})`;
         mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
@@ -247,6 +270,12 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       }
     }
   }
+  function chargerChoisies(): void {
+    dessiner();
+    for (const id of choisies) {
+      if (!sites.has(id)) void charger(id).then(() => (dessinerPanneau(), dessiner())).catch((err) => console.error("Ressource non chargée :", id, err));
+    }
+  }
   redessiner = dessiner;
   actualiserPanneau = dessinerPanneau;
 
@@ -257,12 +286,13 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       return;
     }
     dessinerPanneau();
-    if (sites.length) dessiner();
-    else {
-      charger()
-        .then(() => (dessinerPanneau(), dessiner()))
-        .catch((err) => console.error("Ressources naturelles non chargées :", err));
+    if (!Object.keys(compte).length) {
+      fetch(base() + "index.json")
+        .then((r) => r.json())
+        .then((c: Record<string, number>) => ((compte = c), dessinerPanneau()))
+        .catch((err) => console.error("Index des ressources non chargé :", err));
     }
+    chargerChoisies();
   });
-  map.on("zoomend", dessiner);
+  map.on("zoomend moveend", dessiner);
 }

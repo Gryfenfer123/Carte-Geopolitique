@@ -49,6 +49,13 @@ export type Site = {
   type: string;
   autres: string[];
   src: string;
+  /** État d'exploitation en français, tel que donné par la source ; `act` = vrai seulement si « en activité ». */
+  st?: string;
+  act?: boolean;
+  ex?: string;
+  don?: string[];
+  prec?: string;
+  wiki?: string;
 };
 
 export type Groupe<T> = { x: number; y: number; membres: T[] };

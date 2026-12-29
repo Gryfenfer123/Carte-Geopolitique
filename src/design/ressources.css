@@ -33,3 +33,4 @@
 .onu-legende:not([hidden]) ~ .res-panneau { right: 324px; }
 /* Quand l'aperçu d'un site est ouvert (en haut à droite), l'encadré de choix se réduit pour ne pas le recouvrir. */
 body:has(#infra-panel.open) .res-panneau { max-height: max(150px, calc(100% - 600px)); }
+.res-marque.res-inactif svg { opacity: .5; }
