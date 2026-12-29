@@ -17,6 +17,8 @@ export type CarteFiches = {
   voir: (element: ElementCarte) => void;
   /** Contenu fourni par la carte elle-même (métropoles, capitales, territoires) au lieu d'un fichier par catégorie. */
   contenu?: (categorie: Categorie, slug: string) => Promise<ContenuFiche | undefined>;
+  /** Blocs propres à une catégorie : en tête de fiche (photo) et après les sources (liens). */
+  complement?: (element: ElementCarte) => { avant?: Node; apres?: Node } | null;
 };
 
 type Ref = { categorie: Categorie; slug: string };
@@ -201,6 +203,8 @@ class EcranElement {
     }
     if (persoEchec) corps.append(el("p", "fe-ecarte", "La version modifiée de cette fiche n'a pas pu être chargée (connexion réseau ?)."));
     if (echec) corps.append(el("p", "fe-ecarte", "Le contenu sourcé n'a pas pu être chargé (connexion réseau ?)."));
+    const plus = carte.complement?.(element);
+    if (plus?.avant) corps.append(plus.avant);
     if (contenu?.avertissement) corps.append(el("p", "fe-ecarte", contenu.avertissement));
     if (perso) {
       for (const sec of perso) corps.append(this.sectionModifiee(sec));
@@ -213,6 +217,7 @@ class EcranElement {
       for (const section of info.sections) corps.append(this.section(section, contenu));
     }
     if (contenu) corps.append(this.sources(contenu));
+    if (plus?.apres) corps.append(plus.apres);
     if (carte.lister(ref.categorie).length > 1) corps.append(this.voisins(ref, carte));
     this.corps.replaceChildren(bandeau, corps);
     this.racine.scrollTop = 0;

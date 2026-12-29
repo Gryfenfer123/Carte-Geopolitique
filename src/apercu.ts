@@ -13,6 +13,8 @@ export type Apercu = {
   nom: string;
   type: string;
   lignes?: [string, string][];
+  /** Photo en tête de l'encadré (merveilles du monde). */
+  image?: HTMLElement;
   /** Liste d'éléments cliquables (clic sur la bulle d'un pays du patrimoine immatériel) ; chaque entrée ouvre son propre aperçu. */
   liste?: { libelle: string; sous?: string; ouvrir: () => void }[];
   /** Pas de bouton « Ouvrir la fiche » ni de note modifiable (l'encadré ne représente pas un élément unique). */
@@ -69,6 +71,7 @@ function dessiner(a: Apercu): void {
   const corps = document.getElementById("infra-panel-body")!;
   corps.classList.remove("empty");
   corps.replaceChildren(noeud("p", "ap-type", a.type));
+  if (a.image) corps.append(a.image);
 
   if (a.lignes?.length) {
     const dl = noeud("dl", "ap-lignes");

@@ -2,7 +2,7 @@
 // Ce fichier : la STRUCTURE des fiches, sans écran. Quels champs pour quelle catégorie, et la forme du contenu sourcé
 // (public/data/fiches/<categorie>.json). Règle : un champ sans contenu sourcé n'est jamais deviné, il est annoncé « pas encore documenté ».
 
-export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation";
+export type Categorie = "port" | "detroit" | "pipeline" | "base" | "zone" | "cable" | "fleuve" | "lac" | "poi" | "metropole" | "capitale" | "territoire" | "antarctique" | "outremer" | "patrimoine" | "immateriel" | "operation" | "merveille";
 
 export type Champ = [cle: string, libelle: string];
 export type Section = { titre: string; champs: Champ[] };
@@ -186,6 +186,19 @@ export const CATEGORIES: Record<Categorie, InfoCategorie> = {
       s("Mandat et objectifs", ["mandat", "Mandat"], ["objectifs", "Objectifs"]),
       s("Contexte historique et politique", ["contexte", "Contexte"]),
       s("Principales étapes", ["etapes", "Évolution"]),
+    ],
+  },
+  merveille: {
+    singulier: "Merveille du monde",
+    pluriel: "Merveilles du monde",
+    calque: "toggle-merveilles",
+    couleur: "#e8b21e",
+    contenu: true,
+    sections: [
+      s("Identité", ["nom", "Nom"], ["localisation", "Localisation"], ["pays", "Pays"], ["categorie", "Catégorie"], ["date", "Construction ou formation"]),
+      s("Présentation", ["presentation", "Présentation générale"], ["histoire", "Histoire"], ["caracteristiques", "Caractéristiques"]),
+      s("Patrimoine", ["importance", "Importance culturelle et patrimoniale"], ["conservation", "État de conservation"], ["unesco", "Classement UNESCO"]),
+      s("Ce qui reste discuté", ["incertitudes", "Incertitudes historiques et scientifiques"]),
     ],
   },
   poi: {

@@ -9,6 +9,7 @@ import { brancherConflits, conflitAffiche } from "./conflits";
 import { brancherVilles } from "./villes";
 import { brancherUnescoCarte } from "./unescoCarte";
 import { brancherOnuCarte } from "./onuCarte";
+import { brancherMerveilles } from "./merveillesCarte";
 import { brancherFichesUnesco } from "./unescoFiches";
 import { creerPointPays } from "./unescoPays";
 import { brancherLegendeUnesco } from "./unescoLegende";
@@ -1697,6 +1698,18 @@ brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, poin
 brancherLegendeUnesco();
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
 brancherSubdivisions(map, { survol: showEntityTip, finSurvol: hideEntityTip, occupe: () => poiSystem.isPlacementActive() });
+brancherMerveilles(map, {
+  volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom),
+  nomPays: (iso3) => {
+    const c = getAllCountryRefs().find((x) => x.isoA3 === iso3);
+    return c ? frenchCountryName(c.name) : null;
+  },
+  ouvrirPays: (iso3) => {
+    const f = isoA3ToFeature.get(iso3);
+    if (f) void showCountry(f.properties as unknown as CountryProps);
+  },
+  slug: slugify,
+});
 brancherOutreMer(map, {
   survol: showEntityTip,
   finSurvol: hideEntityTip,
