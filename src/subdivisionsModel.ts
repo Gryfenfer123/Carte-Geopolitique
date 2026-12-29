@@ -104,3 +104,15 @@ const COMPLEMENTS_GENERIQUES = ["Chef-lieu ou capitale", "Dirigeant ou exécutif
 export function complementsDe(iso3: string, fichier: string): string[] {
   return COMPLEMENTS[fichier] ?? COMPLEMENTS[iso3] ?? COMPLEMENTS_GENERIQUES;
 }
+
+/**
+ * Épaisseurs des limites selon le zoom : un trait clair posé sur un liseré sombre, pour rester lisible sur l'image satellite
+ * (forêts, mers, déserts) sans se confondre avec les frontières nationales, sombres et fines. De loin, on affine pour ne pas
+ * noyer les petits découpages.
+ */
+export function traits(zoom: number): { trait: number; lisere: number; opacite: number } {
+  if (zoom < 4) return { trait: 0.7, lisere: 1.9, opacite: 0.8 };
+  if (zoom < 6) return { trait: 1.1, lisere: 2.8, opacite: 0.95 };
+  if (zoom < 9) return { trait: 1.5, lisere: 3.6, opacite: 1 };
+  return { trait: 2, lisere: 4.4, opacite: 1 };
+}
