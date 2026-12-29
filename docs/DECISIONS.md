@@ -254,3 +254,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-29 — Plus de ligne d'informations sous le titre des fiches (Martin)
 - Titre, petite barre bleue, puis le texte. Dossier, sous-catégorie, temps de lecture, date de modification et étiquettes ne sont plus affichés là (les données restent). Annule la décision du même jour sur le retour du temps de lecture.
 | 2026-12-29 | Merveilles du monde : naturelles = référentiel **New7Wonders of Nature** ; Gizeh comptée une fois (antique) ; 13 « autres finalistes » du vote de 2007 à part | Demande de Martin (listes reconnues, rien d'arbitraire) | `scripts/merveilles/`, `docs/sources/merveilles.md` |
+
+## 2026-12-29 — Export PDF des frises (demande de Martin)
+- Bouton « Exporter en PDF » : une grande page, ou des pages A4 paysage. Le PDF est redessiné à partir des données de la frise affichée (traits et vrai texte, pas de capture d'écran). La frise et sa mise en page enregistrée ne sont pas touchées. Les catégories masquées à l'écran ne sont pas exportées ; une sous-frise s'exporte depuis son propre écran.
+- Police du site incorporée (Bricolage Grotesque, `public/fonts/`), aucune dépendance ajoutée. Modules `friseExport*.ts` et `pdfVectoriel.ts`, test `npm run test:frise-pdf`.

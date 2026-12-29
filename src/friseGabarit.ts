@@ -18,6 +18,7 @@ export const GABARIT_FRISE = `
           <div class="tl-tgroup" role="group" aria-label="Affichage">
             <button id="timeline-fullscreen" class="btn-small" title="Plein &eacute;cran du navigateur">Plein &eacute;cran</button>
             <button id="timeline-export-img" class="btn-small" title="T&eacute;l&eacute;charger toute la frise en image">Image</button>
+            <button id="timeline-export-pdf" class="btn-small" title="T&eacute;l&eacute;charger la frise en PDF">Exporter en PDF</button>
           </div>
           <div class="tl-tgroup tl-tgroup-edit edit-control" role="group" aria-label="&Eacute;dition">
             <span class="tl-tgroup-label">&Eacute;dition</span>

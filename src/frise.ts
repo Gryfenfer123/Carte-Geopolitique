@@ -2436,6 +2436,47 @@ export function initTimelineSystem(deps: {
   }
   $("timeline-export-img").addEventListener("click", () => void exportImage());
 
+  // Export PDF (src/friseExport*.ts) : on transmet exactement ce que la frise affiche, lu sur la même
+  // bande et la même règle que l'écran, à l'échelle « taille réelle » (indépendante du zoom en cours).
+  async function exportPdf() {
+    const eff = effectivePeriods();
+    if (!frise || !eff.length) return deps.showBanner?.("Rien à exporter : la frise n'a pas de période.");
+    const { ouvrirExportPdf } = await import("./friseExport");
+    const { segments } = layoutPeriods(eff);
+    const savedZoom = zoom;
+    zoom = 1;
+    const widths = adaptiveWidths(segments, Math.max(900, segments.length * 180));
+    zoom = savedZoom;
+    const total = widths.reduce((s, w) => s + w, 0);
+    let x0 = 0;
+    const periodes = Array.from(buildBand(segments, widths, false).children).map((cell, i) => {
+      const texte = (c: string) => cell.querySelector(c)?.textContent ?? "";
+      const debut = texte(".tl-date-start"), fin = texte(".tl-date-end");
+      const couleur = (cell as HTMLElement).style.getPropertyValue("--tl-color");
+      const p = { nom: texte(".tl-cell-name"), dates: fin ? debut + " → " + fin : debut, x0, x1: x0 + widths[i], couleur, transition: segments[i].kind === "gap" };
+      x0 = p.x1;
+      return p;
+    });
+    const graduations = Array.from(buildRuler(segments, widths).children).map((t) => ({ x: parseFloat((t as HTMLElement).style.left), texte: t.textContent ?? "" }));
+    const categories = new Map<string, { nom: string; couleur: string }>();
+    const evenements = [];
+    for (const p of points) {
+      const key = p.categoryId ?? NO_CATEGORY;
+      const x = xForDecimal(dateToDecimal(p.date), segments, widths);
+      if (hiddenCats.has(key) || x === null) continue;
+      categories.set(key, { nom: categoryName(p.categoryId), couleur: p.color });
+      const x2 = p.end ? (xForDecimal(dateToDecimal(p.end), segments, widths) ?? x) : x;
+      evenements.push({ x, x2: Math.max(x, x2), titre: p.title, date: dateRangeText(p), couleur: p.color, sousFrise: !!p.subFriseId, photo: p.fiches.find((f) => f.photo)?.photo ?? null });
+    }
+    const sousTitre = context ? context.periodName + (context.from ? " · " + context.from + " → " + context.to : "") : "";
+    const chemin = ancestors.map((a) => a.title).join(" › ");
+    ouvrirExportPdf(
+      { titre: frise.title || "Frise chronologique", sousTitre: [chemin, sousTitre].filter(Boolean).join("  |  "), largeur: total, periodes, graduations, evenements, categories: [...categories.values()] },
+      points.some((p) => hiddenCats.has(p.categoryId ?? NO_CATEGORY)),
+    );
+  }
+  $("timeline-export-pdf").addEventListener("click", () => void exportPdf());
+
   // --- Événements de l'interface ------------------------------------------------------------
   $("timeline-back").addEventListener("click", closeView);
   $("timeline-prev").addEventListener("click", () => {
