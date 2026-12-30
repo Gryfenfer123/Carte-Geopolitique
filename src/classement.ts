@@ -52,7 +52,10 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }, place?: Ch
   const vues = el("div", "clt-vues");
   const [vuePays, vueInd] = ["Classement des pays", "Croiser des indicateurs"].map((t) => vues.appendChild(el("button", "clt-bouton", t)));
   vuePays.type = vueInd.type = "button";
-  tete.append(el("h2", "", "Classement et évolution"), vues, choix, region, periode, sens, fermer);
+  // Les commandes restent groupées à droite du titre, à la même hauteur.
+  const actions = el("div", "clt-actions");
+  actions.append(vues, choix, region, periode, sens, fermer);
+  tete.append(el("h2", "", "Classement et évolution"), actions);
 
   const corps = el("div", "clt-corps");
   const gauche = el("div", "clt-liste");

@@ -4,9 +4,7 @@ import { surAnnees, type Points } from "./classementModel";
 
 export type Serie = { nom: string; teinte: number; points: Points };
 
-const L = 640;
-const H = 300;
-const M = { haut: 12, droite: 14, bas: 28, gauche: 66 };
+const M = { haut: 12, droite: 22, bas: 28, gauche: 66 };
 
 export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v: number) => string): void {
   hote.replaceChildren();
@@ -18,6 +16,9 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     hote.appendChild(p);
     return;
   }
+  // Dessin à la largeur réelle : le texte des axes garde la même taille partout.
+  const L = Math.max(300, (hote.clientWidth || 664) - 24);
+  const H = Math.round(Math.max(240, Math.min(380, L * 0.48)));
   const tout = valeurs.flat().filter((v): v is number => v !== null);
   let [bas, haut] = d3.extent(tout) as [number, number];
   if (bas === haut) [bas, haut] = [bas - 1, haut + 1];
@@ -33,7 +34,7 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     svg.append("text").attr("class", "clt-axe").attr("x", M.gauche - 8).attr("y", y(t) + 4).attr("text-anchor", "end").text(format(t));
   }
   // Sur une longue période, on n'écrit qu'une année sur 5 ou 10.
-  const pas = annees.length <= 12 ? 1 : annees.length <= 30 ? 5 : 10;
+  const pas = annees.length <= (L < 500 ? 6 : 12) ? 1 : annees.length <= 30 ? 5 : L < 500 ? 20 : 10;
   for (const a of annees.filter((n) => n % pas === 0)) {
     svg.append("text").attr("class", "clt-axe").attr("x", x(a)).attr("y", H - 8).attr("text-anchor", "middle").text(a);
   }
@@ -92,6 +93,9 @@ export function dessinerEvolution(hote: HTMLElement, series: Serie[], format: (v
     tr.insertCell().textContent = String(a);
     valeurs.forEach((v) => (tr.insertCell().textContent = v[j] === null ? "—" : format(v[j] as number)));
   });
-  detail.appendChild(table);
+  const defile = document.createElement("div");
+  defile.className = "clt-defile";
+  defile.appendChild(table);
+  detail.appendChild(defile);
   hote.appendChild(detail);
 }

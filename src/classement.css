@@ -5,16 +5,23 @@
   background: var(--d-paper); color: var(--d-ink); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); font-family: var(--font-ui);
 }
 #classement[hidden], #classement [hidden] { display: none; }
-.clt-vues { display: flex; gap: 4px; }
-#classement .clt-vues [aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
-#classement h2 { font-family: var(--font-display); font-size: 22px; margin: 0 auto 0 0; }
+.clt-vues { display: flex; gap: 2px; padding: 3px; background: var(--d-well); border: 1px solid var(--d-line-2); border-radius: var(--d-r-pill); }
+#classement h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
+.clt-actions { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+#classement .clt-actions :is(select, .clt-bouton) { height: 40px; border-radius: var(--d-r-pill); padding: 0 12px; font-weight: 600; }
+#classement .clt-vues .clt-bouton { height: 32px; border: 0; background: transparent; }
+#classement .clt-vues .clt-bouton[aria-pressed="false"]:hover { background: var(--d-hover); }
+#classement .clt-fermer { background: transparent; }
+.clt-fermer::before { content: "✕"; margin-right: 8px; font-size: 11px; }
+#classement .clt-vues [aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); box-shadow: var(--d-elev-1, 0 1px 3px rgba(0,0,0,.18)); }
 #classement h3 { font-size: 15px; margin: 0 0 8px; }
 #classement select, #classement input, #classement .clt-bouton, #classement .clt-pays {
   font: 13px var(--font-ui); color: var(--d-ink); background: var(--d-well); border: 1px solid var(--d-line); border-radius: var(--d-r-m); padding: 7px 10px;
 }
 #classement button { cursor: pointer; }
-.clt-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--d-line-2); }
-.clt-choix { max-width: 340px; }
+.clt-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--d-line-2); }
+.clt-choix { max-width: 250px; min-width: 0; }
+.clt-region { max-width: 190px; min-width: 0; }
 .clt-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 2fr) 3fr; }
 .clt-liste { display: flex; flex-direction: column; min-height: 0; padding: 12px 14px; border-right: 1px solid var(--d-line-2); }
 .clt-compte, .clt-source, .clt-vide { font-size: 12px; color: var(--d-ink-2); margin: 8px 0; }
@@ -30,6 +37,7 @@
 .clt-nom svg { width: 18px; height: 13px; }
 .clt-val { text-align: right; font-variant-numeric: tabular-nums; }
 .clt-detail { overflow-y: auto; padding: 14px 18px; }
+.clt-puces:not(:empty) + div .clt-graphe { padding: 10px 12px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); }
 .clt-puces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .clt-t0 { --clt-teinte: var(--clt-0); }
 .clt-t1 { --clt-teinte: var(--clt-1); }
@@ -39,21 +47,42 @@
 .clt-graphe { position: relative; }
 .clt-graphe svg { display: block; width: 100%; height: auto; }
 .clt-grille { stroke: var(--d-line-2); }
-.clt-repere { stroke: var(--d-line); }
-.clt-axe { fill: var(--d-ink-2); font-size: 13px; }
+.clt-repere { stroke: var(--d-ink-2); stroke-dasharray: 3 3; }
+.clt-axe { fill: var(--d-ink-2); font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .clt-courbe { fill: none; stroke: var(--clt-teinte); stroke-width: 3; stroke-linejoin: round; }
 .clt-point { fill: var(--clt-teinte); stroke: var(--d-paper); stroke-width: 2; }
 .clt-bulle {
-  position: absolute; top: 8px; margin-left: 10px; pointer-events: none; white-space: nowrap; font-size: 12px; padding: 8px 10px;
+  position: absolute; top: 8px; margin-left: 12px; pointer-events: none; white-space: nowrap; font-size: 12.5px; line-height: 1.7; padding: 10px 14px; z-index: 2;
   background: var(--d-paper); border: 1px solid var(--d-line); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2);
 }
-.clt-bulle.a-gauche { transform: translateX(-100%); margin-left: -10px; }
-.clt-tableau summary { cursor: pointer; font-size: 12px; color: var(--d-ink-2); margin-top: 12px; }
-.clt-annees { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; font-variant-numeric: tabular-nums; }
-.clt-annees th, .clt-annees td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--d-line-2); }
-.clt-annees th:first-child, .clt-annees td:first-child { text-align: left; }
+.clt-bulle.a-gauche { transform: translateX(-100%); margin-left: -12px; }
+.clt-bulle > strong { display: block; font: 700 15px var(--font-display); border-bottom: 1px solid var(--d-line-2); margin-bottom: 4px; }
+/* « Chiffres année par année » : un encadré dépliable, puis un tableau qui défile sous ses titres. */
+.clt-tableau { margin-top: 14px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); background: var(--d-paper); interpolate-size: allow-keywords; }
+.clt-tableau summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 13px 16px; font-size: 14px; font-weight: 700; border-radius: var(--d-r-m); }
+.clt-tableau summary::-webkit-details-marker { display: none; }
+.clt-tableau summary:hover { background: var(--d-hover); }
+.clt-tableau summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border: solid var(--d-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.clt-tableau[open] summary::after { transform: rotate(225deg); }
+.clt-tableau::details-content { height: 0; overflow: clip; transition: height .25s ease, content-visibility .25s allow-discrete; }
+.clt-tableau[open]::details-content { height: auto; }
+.clt-defile { max-height: min(360px, 50vh); overflow: auto; border-top: 1px solid var(--d-line-2); }
+.clt-annees { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.clt-annees th, .clt-annees td { text-align: right; padding: 7px 16px; border-bottom: 1px solid var(--d-line-2); }
+.clt-annees th { position: sticky; top: 0; background: var(--d-paper-2); vertical-align: bottom; font-size: 12.5px; }
+.clt-annees th:first-child, .clt-annees td:first-child { text-align: left; font-weight: 600; }
+.clt-annees tr:nth-child(odd) td { background: color-mix(in srgb, var(--d-paper-2) 45%, transparent); }
+.clt-graphe { animation: clt-apparait .3s ease; }
+@keyframes clt-apparait { from { opacity: 0; } }
 @media (max-width: 760px) {
   #classement { inset: 0; border-radius: 0; }
+  .clt-tete { padding: 12px 14px; }
+  #classement h2 { font-size: 21px; }
+  .clt-actions { justify-content: flex-start; gap: 8px; }
+  .clt-vues { width: 100%; }
+  #classement .clt-vues .clt-bouton { flex: 1; padding: 0 6px; font-size: 12px; line-height: 1.2; }
+  #classement .clt-actions select { max-width: 100%; min-width: 0; }
+  #classement .clt-choix { width: 100%; }
   .clt-corps { display: block; overflow-y: auto; }
   .clt-liste { border-right: 0; max-height: 55vh; }
   .clt-detail { overflow: visible; }
