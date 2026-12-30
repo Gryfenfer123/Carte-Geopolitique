@@ -26,9 +26,9 @@ import { decorerMerveilles } from "./merveillesDossier";
 import { decorerChimie } from "./chimieDossier";
 import { decorerAstronomie } from "./astronomieDossier";
 import { decorerActualites } from "./actualitesDossier";
-import { decorerGeo } from "./geoDossier";
+import { decorerGeoPays } from "./geoPays";
+import { themeRetire } from "./geoPaysModel";
 import { decorerBiologie } from "./biologie/biologieDossier";
-import { decorerGeoNature } from "./geoNature";
 import { habillerCarte, type SourcesCarte } from "./carteFiche";
 import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
@@ -631,7 +631,7 @@ export function initFicheDossierSystem(deps: {
       .eq("space", space);
     categoryDocs.clear();
     if (!error && data) {
-      data.forEach((row) => categoryDocs.set(row.id as string, rowToCategory(row)));
+      data.filter((row) => !themeRetire(row.id as string)).forEach((row) => categoryDocs.set(row.id as string, rowToCategory(row)));
     }
     if (categoryDocs.size === 0) {
       await ensureDefaultCategories(space);
@@ -639,7 +639,7 @@ export function initFicheDossierSystem(deps: {
         .from("dossier_categories")
         .select("id, name, builtin, created_by, image_url, image_position, date_label")
         .eq("space", space);
-      if (retry.data) retry.data.forEach((row) => categoryDocs.set(row.id as string, rowToCategory(row)));
+      if (retry.data) retry.data.filter((row) => !themeRetire(row.id as string)).forEach((row) => categoryDocs.set(row.id as string, rowToCategory(row)));
     }
   }
   // Encyclopédie : thèmes et dossiers par ordre alphabétique, recalculé à chaque affichage (demande de Martin).
@@ -1811,8 +1811,7 @@ export function initFicheDossierSystem(deps: {
     decorerMerveilles(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Arts
     decorerBiologie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
     decorerChimie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Chimie
-    decorerGeo(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // Encyclopédie › Géographie
-    decorerGeoNature(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // fleuves, lacs, ressources
+    decorerGeoPays(currentOwner, categoryDocs.get(activeCategory)?.name, deepestSectionName); // Pays › Géographie : éléments de la carte
     decorerAstronomie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
     decorerActualites(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Relations internationales
     // Barre "+ Sous-catégorie" : masquée seulement tout en haut ("Toutes les

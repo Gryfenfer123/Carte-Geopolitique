@@ -1,0 +1,13 @@
+/* Dossier d'un pays › Géographie : mêmes cartes que les autres dossiers ; seuls les titres et les grilles sont propres. */
+#dossier-view:has(#geo-pays) #dossier-entries > p.muted { display: none; }
+.gn-corps { display: flex; flex-direction: column; gap: 14px; align-items: stretch; margin-bottom: 14px; }
+.gn-bouton { align-self: flex-start; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--d-line-2); background: var(--d-paper); color: var(--d-ink); font: 600 13px var(--font-ui); cursor: pointer; }
+.gn-resultats { display: flex; flex-direction: column; gap: 10px; }
+.gn-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+#dossier-view .gn-fiche { position: relative; cursor: pointer; margin: 0; }
+#dossier-view .gn-fiche .gn-titre { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+#dossier-view .gn-fiche .gn-titre::after { content: ""; position: absolute; inset: 0; }
+.geo-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.geo-titre { flex: 1; min-width: 0; margin: 0; font: 700 18px/1.2 var(--font-display); }
+.geo-entete .btn-primary { margin: 0; width: auto; }
+#infra-panel.panel.side-panel.devant-dossier { position: fixed; top: 76px; right: 16px; bottom: auto; max-height: calc(100vh - 92px); overflow: auto; z-index: 10001; }

@@ -1,12 +1,5 @@
-// Encyclopédie › Géographie › Géographie territoriale : classement des éléments DÉJÀ présents sur la carte. Sans DOM.
+// Découpages administratifs affichés sur la carte, avec le terme employé par chaque pays. Sans DOM.
 import { SUBDIVISIONS } from "./subdivisionsModel.ts";
-
-/** Identifiants fixes des trois dossiers (supabase/dossiers/dossiers_v3.sql). */
-export const RUBRIQUES_GEO: Record<string, "subdivisions" | "outremer" | "metropoles"> = {
-  "67656f00-0000-4000-8000-000000000001": "subdivisions",
-  "67656f00-0000-4000-8000-000000000002": "outremer",
-  "67656f00-0000-4000-8000-000000000003": "metropoles",
-};
 
 // Terme administratif du pays, par fichier de découpage. Les statuts particuliers restent écrits sur chaque carte.
 const TYPE: Record<string, string> = {
@@ -25,14 +18,3 @@ export function decoupages(): Decoupage[] {
 }
 
 export const parNom = <T>(liste: T[], nom: (x: T) => string): T[] => [...liste].sort((a, b) => nom(a).localeCompare(nom(b), "fr"));
-
-export function grouper<T>(liste: T[], cle: (x: T) => string): [string, T[]][] {
-  const m = new Map<string, T[]>();
-  for (const x of liste) {
-    const k = cle(x);
-    const g = m.get(k);
-    if (g) g.push(x);
-    else m.set(k, [x]);
-  }
-  return parNom([...m], ([k]) => k);
-}

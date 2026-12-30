@@ -32,3 +32,6 @@ Choix de Martin (codes AA2 et HH4). Dessins faits pour le site (formes simples),
 |---|---|---|---|---|
 | Arbre : cases reliées | Game Icons, « family-tree » | https://game-icons.net/ | CC BY 3.0 (idée reprise, dessin refait et simplifié) | bibliothèque d'icônes reconnue |
 | Hémicycle : palais à colonnes | Material Design Icons, « bank » | https://pictogrammers.com/library/mdi/icon/bank/ | Apache 2.0 (dessin refait) | bibliothèque d'icônes reconnue |
+
+## 2026-12-30 — Géographie dans les dossiers des pays
+Aucune donnée nouvelle : les éléments affichés sont ceux de la carte, avec les sources déjà notées (ci-dessus et dans les fichiers de la carte). Seule correspondance ajoutée : les anciens noms « Swaziland » et « Macedonia » de la liste des pays sont rapprochés d'« Eswatini » et « Macédoine du Nord » (noms officiels, ONU, https://www.un.org/fr/about-us/member-states).
