@@ -1,4 +1,4 @@
-/* Actualités : rubrique de la fiche pays et liste du dossier. */
+/* Actualités : rubrique de la fiche pays et liste du dossier du pays. */
 .actu-liste { list-style: none; margin: 0; padding: 0; }
 .actu-ligne { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--d-line, rgba(127, 127, 127, 0.3)); }
 .actu-ligne:last-child { border-bottom: 0; }
@@ -10,8 +10,8 @@
 #actu-hote [hidden] { display: none; }
 .actu-formulaire { display: grid; gap: 10px; padding: 18px; border: 1.5px solid var(--d-line, rgba(127, 127, 127, 0.3)); border-radius: var(--d-r-l); }
 .actu-champ { display: grid; gap: 4px; font-size: 13px; }
-.actu-champ input, .actu-filtre { box-sizing: border-box; width: 100%; font: inherit; padding: 8px 10px; }
-.actu-filtre { max-width: 320px; }
+.actu-champ input { box-sizing: border-box; width: 100%; font: inherit; padding: 8px 10px; }
+#dossier-view:has(#actu-hote .actu-ligne) #dossier-entries > p.muted { display: none; }
 .actu-pastilles, .actu-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actu-pastille { cursor: pointer; font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--d-line, rgba(127, 127, 127, 0.3)); border-radius: 999px; background: none; color: inherit; }
 .actu-message { margin: 0; font-size: 13px; font-weight: 600; }

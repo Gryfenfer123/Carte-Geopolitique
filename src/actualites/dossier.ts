@@ -1,4 +1,4 @@
-// Encyclopédie › Relations internationales › Actualités : coller le lien d'un article ou d'un post, choisir les pays.
+// Dossier d'un pays › Actualité : coller le lien d'un article ou d'un post, choisir les pays.
 import "./actualites.css";
 import { confirmerSuppression } from "../confirmerSuppression";
 import { frenchCountryName } from "../countryNames";
@@ -26,10 +26,10 @@ function bouton(texte: string, classe: string, agir: () => void): HTMLButtonElem
   return b;
 }
 
-export async function monterActualites(hote: HTMLElement, liste: { isoA3: string; name: string }[]): Promise<void> {
+export async function monterActualites(hote: HTMLElement, liste: { isoA3: string; name: string }[], paysDuDossier: string): Promise<void> {
   const pays: Pays[] = liste.map((c) => ({ iso: c.isoA3, nom: frenchCountryName(c.name) })).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   const nomDe = (iso: string) => pays.find((p) => p.iso === iso)?.nom ?? iso;
-  const [lues, editable] = await Promise.all([lire(), peutModifier().catch(() => false)]);
+  const [lues, editable] = await Promise.all([lire(paysDuDossier), peutModifier().catch(() => false)]);
   if (!lues) {
     hote.replaceChildren(el("p", "actu-vide", "Les actualités n'ont pas pu être chargées. Vérifiez la connexion."));
     return;
@@ -38,7 +38,7 @@ export async function monterActualites(hote: HTMLElement, liste: { isoA3: string
 
   // --- Formulaire (mode édition seulement) ---------------------------------
   let enCours: string | undefined; // actualité en cours de modification
-  let choisis: string[] = [];
+  let choisis: string[] = [paysDuDossier]; // le pays du dossier, déjà choisi (on peut en ajouter d'autres)
   const adresse = saisie("url", "https://…");
   const titre = saisie("text");
   const media = saisie("text", "RFI, France 24, Demos…");
@@ -90,7 +90,7 @@ export async function monterActualites(hote: HTMLElement, liste: { isoA3: string
   const vider = () => {
     formulaire.reset();
     enCours = undefined;
-    choisis = [];
+    choisis = [paysDuDossier];
     mediaPropose = "";
     envoyer.textContent = "Ajouter";
     annuler.hidden = true;
@@ -115,15 +115,13 @@ export async function monterActualites(hote: HTMLElement, liste: { isoA3: string
     void enregistrer(s, enCours).then(async (echec) => {
       envoyer.disabled = false;
       if (echec) return void (message.textContent = echec);
-      actus = (await lire()) ?? actus;
+      actus = (await lire(paysDuDossier)) ?? actus;
       vider();
       dessiner();
     });
   });
 
   // --- Liste ----------------------------------------------------------------
-  const filtre = el("select", "actu-filtre");
-  filtre.setAttribute("aria-label", "Filtrer par pays");
   const ul = el("ul", "actu-liste");
   const vide = el("p", "actu-vide", "Aucun lien pour le moment.");
 
@@ -146,14 +144,8 @@ export async function monterActualites(hote: HTMLElement, liste: { isoA3: string
   };
 
   function dessiner(): void {
-    const presents = [...new Set(actus.flatMap((a) => a.pays))].sort((a, b) => nomDe(a).localeCompare(nomDe(b), "fr"));
-    const garde = presents.includes(filtre.value) ? filtre.value : "";
-    filtre.replaceChildren(new Option("Tous les pays", ""), ...presents.map((iso) => new Option(nomDe(iso), iso)));
-    filtre.value = garde;
-    filtre.hidden = presents.length < 2;
-    const vues = garde ? actus.filter((a) => a.pays.includes(garde)) : actus;
     ul.replaceChildren(
-      ...vues.map((a) => {
+      ...actus.map((a) => {
         const li = ligne(a);
         li.append(el("span", "actu-meta actu-pays", a.pays.map(nomDe).join(", ")));
         if (editable) {
@@ -164,9 +156,9 @@ export async function monterActualites(hote: HTMLElement, liste: { isoA3: string
         return li;
       }),
     );
-    vide.hidden = vues.length > 0;
+    vide.hidden = actus.length > 0;
   }
-  filtre.addEventListener("change", dessiner);
-  hote.replaceChildren(...(editable ? [formulaire] : []), filtre, vide, ul);
+  hote.replaceChildren(...(editable ? [formulaire] : []), vide, ul);
+  dessinerPastilles();
   dessiner();
 }

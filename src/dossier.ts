@@ -25,7 +25,7 @@ import "./pictosOuverture.css";
 import { decorerMerveilles } from "./merveillesDossier";
 import { decorerChimie } from "./chimieDossier";
 import { decorerAstronomie } from "./astronomieDossier";
-import { decorerActualites } from "./actualitesDossier";
+import { decorerActualites, RUBRIQUE_ACTUALITES } from "./actualitesDossier";
 import { decorerGeoPays } from "./geoPays";
 import { themeRetire } from "./geoPaysModel";
 import { decorerBiologie } from "./biologie/biologieDossier";
@@ -722,7 +722,7 @@ export function initFicheDossierSystem(deps: {
       .eq("owner_type", ownerType)
       .eq("owner_id", ownerId)
       .order("position", { ascending: true });
-    currentSections = (data || []).map((row) => ({
+    currentSections = (data || []).filter((row) => row.id !== RUBRIQUE_ACTUALITES).map((row) => ({
       id: row.id,
       category_id: row.category_id,
       parent_section_id: row.parent_section_id,
@@ -1813,7 +1813,7 @@ export function initFicheDossierSystem(deps: {
     decorerChimie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Chimie
     decorerGeoPays(currentOwner, categoryDocs.get(activeCategory)?.name, deepestSectionName); // Pays › Géographie : éléments de la carte
     decorerAstronomie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
-    decorerActualites(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Relations internationales
+    decorerActualites(currentOwner, categoryDocs.get(activeCategory)?.name, deepestSectionName); // Pays › Actualité
     // Barre "+ Sous-catégorie" : masquée seulement tout en haut ("Toutes les
     // entrées") — demande de Martin, 2026-10-03 : "je dois pouvoir rajouter
     // des sous-sous-sous catégorie", donc plus de plafond de profondeur
