@@ -125,7 +125,7 @@ export function creerCarteFiches(o: OptionsCarte): CarteFiches {
       if (!segments.length) return null;
       const long = segments.reduce((a, b) => (b.points.length > a.points.length ? b : a));
       const noms = [...new Set(segments.map((r) => r.name))].join(" · ");
-      return element(cleFleuve(segments[0].name), milieu(long.points), 5, [["Noms d’origine dans les données", noms]]);
+      return element(cleFleuve(segments[0].name), milieu(long.points), Math.max(5, (long as { z?: number }).z ?? 5), [["Noms d’origine dans les données", noms]]);
     }
     const p = d.pois.find((x) => x.id === slug);
     return p ? element(p.name, [p.lon, p.lat], 7, pays([p.lon, p.lat]), p.note) : null;

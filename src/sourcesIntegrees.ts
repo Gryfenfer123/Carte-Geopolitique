@@ -5,6 +5,8 @@
 export type SourceIntegree = { titre: string; url: string; usage: string };
 
 export const SOURCES_INTEGREES: SourceIntegree[] = [
+  { titre: "Natural Earth 5.1.2, rivières et axes de lacs 1:10m, dont le complément Europe (domaine public)", url: "https://www.naturalearthdata.com/downloads/10m-physical-vectors/", usage: "Carte : cours d'eau d'Europe" },
+  { titre: "OpenStreetMap, © les contributeurs (licence ODbL), lu le 2026-12-30", url: "https://www.openstreetmap.org/copyright", usage: "Carte : Orne, Oise, Isère, Sambre, Havel, Mersey, Tyne, Clyde, Liffey, Tagliamento, Vardar" },
   { titre: "USGS, Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals (Labay et al., 2017, domaine public)", url: "https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals", usage: "Ressources naturelles : cobalt, graphite, lithium, manganèse (état 2017)" },
   { titre: "USGS, Professional Paper 1802 : Critical mineral resources of the United States", url: "https://doi.org/10.3133/pp1802", usage: "Ressources naturelles (rapport qui accompagne la base)" },
   { titre: "Frankfurter (taux de banques centrales et d'organismes officiels, moyenne quotidienne)", url: "https://frankfurter.dev/", usage: "Convertisseur de monnaies" },

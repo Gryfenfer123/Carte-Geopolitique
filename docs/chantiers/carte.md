@@ -72,3 +72,11 @@
 ## 2026-12-29 (conversation « Global 4 ») — limites des subdivisions plus visibles
 Demande de Martin. Présentation seule (`src/subdivisions.ts`, `traits()` et `separer()` dans `subdivisionsModel.ts`) : limites intérieures en trait clair sur liseré sombre, contour du pays en sombre
 (volet séparé, sous tous les traits), épaisseur selon le zoom ; remplissage, données, tracés et clics inchangés.
+
+## 2026-12-30 (conversation « Global 4 ») — cours d'eau d'Europe
+Demande de Martin. Nouveau fichier `FLEUVES_EUROPE.json` (script `scripts/fleuves/construire.py`), ajouté aux tracés d'origine sans les modifier
+(un tronçon déjà dessiné n'est pas repris). Module `src/fleuvesEurope.ts` : chaque cours d'eau a un zoom d'apparition (4 à 7).
+Même style, survol, clic et fiche que les fleuves existants. Liens et sources : `docs/sources/carte.md`, page « Sources ».
+Limites : liste non exhaustive (ce que Natural Earth contient, plus 11 cours d'eau d'OpenStreetMap) ; certains cours d'eau en plusieurs
+morceaux ou sous deux orthographes ; la confluence affluent/fleuve n'est pas décrite dans les fiches.
+Vérifié : `check:repo`, `build`, navigateur d'essai (affichage aux zooms successifs, France). Non vérifié : site en ligne, téléphone, chaque tracé un par un.

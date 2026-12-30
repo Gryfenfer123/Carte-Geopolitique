@@ -83,6 +83,7 @@ import { creerChoixDesChiffres } from "./design/cardIndicators";
 import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
 import { ANCRE } from "./portSymbole";
+import { chargerFleuvesEurope, fleuvesVisibles, type Fleuve } from "./fleuvesEurope";
 
 // ---------------------------------------------------------------------------
 // App shell
@@ -957,7 +958,7 @@ type StraitEntry = LonLat & { name: string; note: string };
 type PipelineEntry = { name: string; kind: "gaz" | "petrole"; note: string; points: [number, number][] };
 type BaseEntry = LonLat & { name: string; power: string; type: string; note: string };
 type CableEntry = { name: string; owner: string; note: string; points: [number, number][] | [number, number][][] };
-type RiverEntry = { name: string; scalerank: number; points: [number, number][] };
+type RiverEntry = Fleuve;
 type LakeEntry = { name: string; type: string; coordinates: unknown };
 type CityEntry = LonLat & { n: string; note?: string };
 // Zones naturelles — public/data/raw/NATURAL_FEATURES.json, généré par
@@ -1429,7 +1430,7 @@ function redrawInfraLayers() {
   if (calqueVisible(gRivers)) {
     gRivers
       .selectAll<SVGPathElement, RiverEntry>("path")
-      .data(rivers)
+      .data(fleuvesVisibles(rivers, map.getZoom()))
       .join("path")
       .attr("class", "river")
       .style("stroke-width", (d) => riverWidth(d.scalerank) + "px")
@@ -1437,7 +1438,7 @@ function redrawInfraLayers() {
 
     gRiversHit
       .selectAll<SVGPathElement, RiverEntry>("path")
-      .data(rivers)
+      .data(fleuvesVisibles(rivers, map.getZoom()))
       .join("path")
       .attr("class", "river-hit")
       .attr("data-slug", riverSlug)
@@ -1621,7 +1622,10 @@ frontieresPretes.then(() => Promise.all([
   fetch(import.meta.env.BASE_URL + "data/raw/MILITARY_BASES.json").then((r) => r.json()) as Promise<BaseEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/NATURAL_FEATURES.json").then((r) => r.json()) as Promise<NaturalFeatureEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/SUBMARINE_CABLES.json").then((r) => r.json()) as Promise<CableEntry[]>,
-  fetch(import.meta.env.BASE_URL + "data/raw/RIVERS.json").then((r) => r.json()) as Promise<RiverEntry[]>,
+  Promise.all([
+    fetch(import.meta.env.BASE_URL + "data/raw/RIVERS.json").then((r) => r.json()) as Promise<RiverEntry[]>,
+    chargerFleuvesEurope(),
+  ]).then((l) => l.flat()),
   fetch(import.meta.env.BASE_URL + "data/raw/LAKES.json").then((r) => r.json()) as Promise<LakeEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/CITIES.json").then((r) => r.json()) as Promise<CityEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/BASE_TYPE_FR.json").then((r) => r.json()) as Promise<Record<string, string>>,
