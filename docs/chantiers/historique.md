@@ -333,3 +333,6 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - Résultat : 312 → 447 États. Répartition des périodes : 269 drapeaux datés, ~300 images non datées (drapeau associé, blason, bannière, sceau, emblème).
 - Vérifié : tests historique (dont drapeaux), check:repo, build ; légendes de chaque nature contrôlées dans le navigateur ; fiches réelles avec image (Ilkhanat, Khanat kazakh, République helvétique, Empire espagnol). Non vérifié : aucune fiche réelle « blason » ouverte dans le navigateur ; justesse historique de chaque image associée (concordance de deux sources, pas relecture historique) ; ~1 400 États restent sans image (empires/dynasties dont ni Wikidata ni Wikipédia ne donnent d'emblème).
 - Pas encore fait : liste manuelle sourcée pour les grandes puissances.
+
+## 2026-12-30 — Décisions de Martin en attente : réglées (tâche n° 19, traitée depuis le chantier design)
+- Serbie à part ; Afrique de l'Ouest à part ; pas de nouveaux liens personnes / arbres ; bloc « Références et données » gardé. Détail dans `docs/DECISIONS.md`. Aucun changement de code : plus rien n'est en attente de Martin sur ce chantier.

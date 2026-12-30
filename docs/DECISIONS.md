@@ -269,3 +269,10 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - La comparaison de deux cartes n'est pas exportée.
 
 - **Emblèmes à la place du drapeau (2026-12-30, demande de Martin)** : hiérarchie drapeau > bannière > étendard > blason > emblème/sceau ; image retenue seulement si Wikidata ET l'infobox Wikipédia donnent le même fichier ; la nature exacte est affichée ; jamais « en vigueur » pour une image non datée.
+
+## 2026-12-30 — Carte historique : quatre décisions de Martin (tâche n° 19)
+- **Serbie** : laissée à part, hors de la famille de couleurs Yougoslavie (aucune source lue ne la rattache).
+- **Afrique de l'Ouest (Ghana, Mali, Songhaï)** : laissés à part, chacun garde sa couleur (aucune convention de filiation trouvée).
+- **Liens avec le reste de l'atlas** : rien de plus pour l'instant ; les liens frises ↔ carte historique (2026-12-27) restent, pas de liens personnes / arbres.
+- **Bloc « Références et données »** (Wikipédia, Wikidata, « pistes de lecture, non contrôlées ») : gardé.
+- Aucun code modifié : ces choix confirment l'état actuel.
