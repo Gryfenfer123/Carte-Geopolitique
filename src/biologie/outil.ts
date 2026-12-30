@@ -1,0 +1,152 @@
+// Outil « Le cycle de l'eau » : schéma plein écran, fiches au centre (une seule à la fois), modifiables par les modérateurs.
+// Textes d'origine : public/data/biologie/cycle-eau.json (sources dans le même fichier). Versions modifiées : table carte_fiches.
+import "./biologie.css";
+import { chargerFiche, enregistrerFiche, retablirFiche } from "../ficheEditionStore";
+import { editeurFiche } from "../ficheEditionUi";
+import type { SectionEd } from "../ficheEditionModel";
+import { confirmerSuppression } from "../confirmerSuppression";
+import { SCENE_EAU } from "./scene";
+
+export type Contenu = { sources: { titre: string; url: string }[]; fiches: Record<string, { titre: string; sections: SectionEd[] }> };
+const CATEGORIE = "biologie-eau";
+
+function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
+  const e = document.createElement(balise);
+  e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+function bouton(texte: string, classe: string, clic: () => void): HTMLButtonElement {
+  const b = el("button", classe, texte);
+  b.type = "button";
+  b.addEventListener("click", clic);
+  return b;
+}
+
+export async function ouvrirCycleEau(): Promise<void> {
+  if (document.getElementById("bio-outil")) return;
+  const reponse = await fetch(import.meta.env.BASE_URL + "data/biologie/cycle-eau.json");
+  if (!reponse.ok) throw new Error("Contenu du cycle de l'eau introuvable.");
+  const contenu = (await reponse.json()) as Contenu;
+
+  const retour = document.activeElement as HTMLElement | null;
+  const outil = el("div", "bio-outil");
+  outil.id = "bio-outil";
+  outil.setAttribute("role", "dialog");
+  outil.setAttribute("aria-label", "Le cycle de l'eau");
+
+  const voile = el("div", "bio-voile");
+  voile.hidden = true;
+  let tour = 0;
+  let nonEnregistre = false;
+  let origine: HTMLElement | null = null;
+
+  const peutQuitter = async (): Promise<boolean> =>
+    !nonEnregistre || (await confirmerSuppression({ titre: "Abandonner vos modifications ?", details: "Le texte saisi n'est pas enregistré." }));
+
+  const fermerFiche = async (): Promise<boolean> => {
+    if (!(await peutQuitter())) return false;
+    nonEnregistre = false;
+    tour++;
+    voile.hidden = true;
+    voile.replaceChildren();
+    origine?.focus({ preventScroll: true });
+    return true;
+  };
+
+  const montrer = async (cle: string, edition = false): Promise<void> => {
+    const base = contenu.fiches[cle];
+    if (!base) return;
+    const mon = ++tour;
+    nonEnregistre = false;
+    const fenetre = el("div", "bio-fenetre");
+    const tete = el("div", "bio-tete");
+    tete.append(el("h2", "bio-titre", base.titre), bouton("Fermer", "btn-small bio-fermer", () => void fermerFiche()));
+    const corps = el("div", "bio-corps", "Chargement…");
+    fenetre.append(tete, corps);
+    voile.replaceChildren(fenetre);
+    voile.hidden = false;
+
+    let perso: SectionEd[] | null = null;
+    let echec = false;
+    try {
+      perso = await chargerFiche(CATEGORIE, cle);
+    } catch {
+      echec = true;
+    }
+    if (mon !== tour) return;
+    corps.replaceChildren();
+
+    if (edition && !echec) {
+      corps.append(
+        editeurFiche({
+          sections: perso ?? base.sections,
+          modifiee: !!perso,
+          surChangement: (v) => (nonEnregistre = v),
+          enregistrer: async (s) => void (await enregistrerFiche(CATEGORIE, cle, s), await montrer(cle)),
+          retablir: async () => void (await retablirFiche(CATEGORIE, cle), await montrer(cle)),
+          annuler: () => void montrer(cle),
+        }),
+      );
+    } else {
+      if (echec) corps.append(el("p", "bio-alerte", "La version modifiée n'a pas pu être chargée (connexion ?). Texte d'origine affiché."));
+      for (const s of perso ?? base.sections) {
+        const bloc = el("section", "bio-rubrique");
+        bloc.append(el("h3", "", s.titre));
+        for (const lg of s.lignes) bloc.append(el("h4", "", lg.l), el("p", "", lg.t));
+        corps.append(bloc);
+      }
+      if (!echec) corps.append(bouton("Modifier", "btn-small edit-control", () => void montrer(cle, true)));
+    }
+    (tete.lastElementChild as HTMLElement).focus({ preventScroll: true });
+  };
+
+  const barre = el("div", "bio-barre");
+  const scene = el("div", "bio-scene");
+  scene.innerHTML = SCENE_EAU; // dessin constant du code, jamais une saisie
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pause = bouton("", "btn-small", () => basculer(!outil.classList.contains("bio-pause")));
+  const basculer = (arret: boolean): void => {
+    outil.classList.toggle("bio-pause", arret);
+    pause.textContent = arret ? "Relancer les animations" : "Mettre en pause";
+  };
+  basculer(reduit);
+  const quitter = async (): Promise<void> => {
+    if (!(await fermerFiche())) return;
+    document.removeEventListener("keydown", clavier);
+    outil.remove();
+    retour?.focus({ preventScroll: true });
+  };
+  barre.append(
+    bouton("← Biologie", "btn-small", () => void quitter()),
+    el("h1", "bio-nom", "Le cycle de l'eau"),
+    pause,
+    bouton("L'essentiel sur l'eau", "btn-primary", () => void montrer("reperes")),
+  );
+  const aide = el("p", "bio-aide", "Cliquez sur un élément du schéma ou sur un nom ci-dessous.");
+  const liste = el("div", "bio-liste");
+  for (const [cle, f] of Object.entries(contenu.fiches)) if (cle !== "reperes") liste.append(bouton(f.titre, "btn-small", () => void montrer(cle)));
+
+  const activer = (cible: EventTarget | null): boolean => {
+    const zone = (cible as Element | null)?.closest<SVGElement>("[data-fiche]");
+    if (!zone) return false;
+    origine = zone as unknown as HTMLElement;
+    void montrer(zone.dataset.fiche!);
+    return true;
+  };
+  scene.addEventListener("click", (e) => void activer(e.target));
+  scene.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && activer(e.target)) e.preventDefault();
+  });
+  voile.addEventListener("click", (e) => {
+    if (e.target === voile) void fermerFiche();
+  });
+  function clavier(e: KeyboardEvent): void {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    void (voile.hidden ? quitter() : fermerFiche());
+  }
+  document.addEventListener("keydown", clavier);
+
+  outil.append(barre, scene, aide, liste, voile);
+  document.body.append(outil);
+}

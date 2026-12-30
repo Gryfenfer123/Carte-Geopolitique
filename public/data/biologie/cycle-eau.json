@@ -1,0 +1,1035 @@
+{
+ "sources": [
+  {
+   "titre": "USGS, Glossary of Water Cycle Terms",
+   "url": "https://www.usgs.gov/glossary/glossary-water-cycle-terms"
+  },
+  {
+   "titre": "USGS Water Science School, Evaporation and the Water Cycle",
+   "url": "https://usgs.gov/special-topics/water-science-school/science/evaporation-and-water-cycle"
+  },
+  {
+   "titre": "USGS Water Science School, Evapotranspiration and the Water Cycle",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/evapotranspiration-and-water-cycle"
+  },
+  {
+   "titre": "USGS Water Science School, Surface Runoff and the Water Cycle",
+   "url": "https://www.usgs.gov/water-science-school/science/surface-runoff-and-water-cycle"
+  },
+  {
+   "titre": "USGS, The Water Cycle (General Information Product 235)",
+   "url": "https://pubs.usgs.gov/gip/235/gip235.pdf"
+  },
+  {
+   "titre": "USGS, How Much Water is There on Earth? (estimation de Shiklomanov, 1993)",
+   "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+  },
+  {
+   "titre": "NOAA, The water cycle (ressource pédagogique)",
+   "url": "https://noaa.gov/node/11414"
+  },
+  {
+   "titre": "NOAA NESDIS / NASA Space Place, What Is Precipitation? (2025)",
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-precipitation"
+  },
+  {
+   "titre": "NOAA NSSL, Severe Weather 101 : Winter Weather",
+   "url": "https://nssl.noaa.gov/education/svrwx101/winter/types"
+  },
+  {
+   "titre": "University of California, Berkeley, Understanding Global Change : The water cycle",
+   "url": "https://ugc.berkeley.edu/background-content/water-cycle/"
+  },
+  {
+   "titre": "GIEC, AR6 groupe I, chapitre 8 : Water Cycle Changes (2021)",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/"
+  },
+  {
+   "titre": "GIEC, AR6 groupe I, FAQ du chapitre 8 (2021)",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_08.pdf"
+  },
+  {
+   "titre": "OMS / UNICEF, Programme commun de suivi, rapport 2000-2024 (2025)",
+   "url": "https://data.unicef.org/resources/jmp-report-2025/"
+  }
+ ],
+ "fiches": {
+  "evaporation": {
+   "titre": "Évaporation",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Passage de l'eau liquide à l'état de gaz (la vapeur d'eau).",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'énergie du Soleil chauffe la surface : des molécules d'eau s'échappent dans l'air, sans que l'eau ait besoin de bouillir. Cela se produit sur les océans, les mers, les lacs, les rivières et les sols.",
+       "s": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De l'eau liquide et un apport de chaleur.",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La température, le vent, l'humidité de l'air et la surface d'eau exposée.",
+       "s": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle transfère l'eau de la surface vers l'atmosphère. Sans les retours (pluies, rivières, eaux souterraines), elle viderait presque les océans.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La surface des océans ; une flaque qui sèche après la pluie.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "transpiration": {
+   "titre": "Transpiration des plantes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Rejet de vapeur d'eau par les feuilles des plantes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les racines puisent l'eau du sol, l'eau monte dans la plante puis s'évapore par les feuilles.",
+       "s": [
+        4,
+        2
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De l'eau disponible dans le sol et des plantes vivantes.",
+       "s": [
+        2,
+        4
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La température, l'humidité, le vent, le type de plante et l'eau présente dans le sol.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle fournit environ 10 % de la vapeur d'eau de l'atmosphère (ordre de grandeur, USGS).",
+       "s": [
+        4
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une forêt, un champ cultivé en été.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "evapotranspiration": {
+   "titre": "Évapotranspiration",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Somme de l'évaporation et de la transpiration : toute l'eau qui passe en vapeur vers l'atmosphère.",
+       "s": [
+        0,
+        2
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'eau s'évapore du sol et des plans d'eau pendant que les plantes transpirent ; les deux flux sont comptés ensemble.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De l'eau en surface, dans le sol ou dans les plantes, et de l'énergie.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La météo (température, vent, humidité), la végétation et l'humidité du sol.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "C'est le principal échange entre les sols, la végétation et l'atmosphère.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Un champ irrigué perd de l'eau à la fois par son sol et par ses plantes.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condensation": {
+   "titre": "Condensation",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Passage de la vapeur d'eau à l'eau liquide.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'air humide se refroidit ; une fois saturé, la vapeur forme de minuscules gouttelettes sur des particules en suspension (ou des cristaux de glace quand il fait très froid) : ce sont les nuages.",
+       "s": [
+        1,
+        7
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De l'air saturé qui se refroidit, et des particules sur lesquelles les gouttes se forment.",
+       "s": [
+        1,
+        7
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La température, la quantité de vapeur et la présence de particules dans l'air.",
+       "s": [
+        1,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle transforme la vapeur invisible en nuages, d'où tombent les précipitations.",
+       "s": [
+        7
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Les nuages, le brouillard, les gouttes sur un verre très froid.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "precipitations": {
+   "titre": "Précipitations",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Eau qui tombe des nuages vers la surface, liquide ou solide.",
+       "s": [
+        7
+       ]
+      },
+      {
+       "l": "Formation",
+       "t": "Les gouttelettes ou cristaux des nuages grossissent jusqu'à tomber. La température dans le nuage et entre le nuage et le sol décide de ce qui arrive en bas.",
+       "s": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Les différentes formes",
+     "lignes": [
+      {
+       "l": "Pluie",
+       "t": "Gouttes d'eau liquide ; elle peut avoir commencé en cristaux de glace qui ont fondu.",
+       "s": [
+        7
+       ]
+      },
+      {
+       "l": "Neige",
+       "t": "Cristaux de glace réunis en flocons ; elle reste neige quand il fait 0 °C ou moins du nuage au sol.",
+       "s": [
+        8
+       ]
+      },
+      {
+       "l": "Grêle",
+       "t": "Billes de glace des nuages d'orage : les courants ascendants renvoient les gouttes vers le froid, où elles gèlent et grossissent.",
+       "s": [
+        7
+       ]
+      },
+      {
+       "l": "Pluie verglaçante",
+       "t": "La neige fond dans une couche d'air doux, puis la pluie traverse une mince couche glaciale près du sol et gèle au contact.",
+       "s": [
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elles ramènent l'eau de l'atmosphère vers les océans et les continents.",
+       "s": [
+        4,
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ruissellement": {
+   "titre": "Ruissellement",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Eau de pluie ou de fonte qui s'écoule à la surface du sol.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Quand le sol est saturé ou imperméable, l'eau descend la pente vers les rivières, les lacs et les océans, sous l'effet de la gravité.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "Une arrivée d'eau plus rapide que ce que le sol peut absorber, et une pente.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "L'intensité et la durée des pluies, la pente, le type de sol, la végétation et l'urbanisation (routes et toits imperméables).",
+       "s": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Il alimente les cours d'eau et ramène l'eau vers la mer.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une rue inondée pendant un orage.",
+       "s": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "infiltration": {
+   "titre": "Infiltration",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Entrée de l'eau dans le sol depuis la surface.",
+       "s": [
+        6,
+        4
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'eau pénètre dans les pores et les fissures du sol. À la différence du ruissellement, elle passe sous la surface au lieu de couler dessus.",
+       "s": [
+        4,
+        3
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "Un sol capable d'absorber, non saturé.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La nature du sol, la végétation, l'occupation des sols et la pente.",
+       "s": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle remplit l'humidité du sol, utilisée par les plantes, et prépare la recharge des nappes.",
+       "s": [
+        0,
+        6
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La pluie absorbée par un sol forestier.",
+       "s": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "percolation": {
+   "titre": "Percolation et recharge des nappes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Descente de l'eau au-delà du sol, en profondeur, jusqu'aux nappes souterraines.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'eau infiltrée continue de descendre dans les couches géologiques ; l'ajout d'eau à un aquifère (une couche de roche qui contient de l'eau) s'appelle la recharge.",
+       "s": [
+        4,
+        0
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De l'eau infiltrée et des terrains qui la laissent passer.",
+       "s": [
+        4,
+        6
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La nature des terrains et la quantité d'eau infiltrée.",
+       "s": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle reconstitue les réserves souterraines.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La recharge d'une nappe après un hiver pluvieux.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "souterraine": {
+   "titre": "Circulation souterraine et sources",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Écoulement de l'eau dans les aquifères, sous la surface.",
+       "s": [
+        0,
+        4
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'eau souterraine se déplace puis peut revenir en surface dans les rivières, dans l'océan ou par des sources.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "Un aquifère et une différence de niveau qui met l'eau en mouvement.",
+       "s": [
+        0,
+        4
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "La nature des roches et le relief.",
+       "s": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle soutient les rivières et les lacs entre deux pluies.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une source au pied d'une colline.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sublimation": {
+   "titre": "Sublimation",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Passage direct de la neige ou de la glace à la vapeur d'eau, sans fondre.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Sous l'effet de l'énergie reçue, la glace passe directement à l'état de gaz.",
+       "s": [
+        0,
+        6
+       ]
+      },
+      {
+       "l": "Conditions nécessaires",
+       "t": "De la neige ou de la glace et un apport d'énergie.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Facteurs d'influence",
+       "t": "Le rayonnement solaire, le vent et la sécheresse de l'air.",
+       "s": [
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle renvoie de l'eau vers l'atmosphère dans les régions froides et en montagne.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Un manteau neigeux de montagne qui diminue sans fondre.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "depot": {
+   "titre": "Dépôt (condensation solide)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Passage direct de la vapeur d'eau à la glace, sans passer par l'état liquide : c'est l'inverse de la sublimation.",
+       "s": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Dans le cycle",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Il fait revenir de la vapeur sous forme de glace dans les milieux froids.",
+       "s": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ocean": {
+   "titre": "Océans et mers",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 1 338 000 000 km³, soit à peu près 96,5 % de toute l'eau de la Terre (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De l'ordre de 3 000 ans.",
+       "s": [
+        9
+       ]
+      },
+      {
+       "l": "Rôle",
+       "t": "Principal réservoir et principale source de l'évaporation.",
+       "s": [
+        1,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "glaciers": {
+   "titre": "Glaciers et calottes polaires",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 24 064 000 km³ avec les neiges permanentes, soit près de 69 % de l'eau douce (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De 20 à 100 ans pour les glaciers de vallée, de 10 000 à 200 000 ans pour les calottes.",
+       "s": [
+        9
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "La neige tassée devient de la glace qui s'écoule lentement vers l'aval.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lac": {
+   "titre": "Lacs",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Eau accumulée dans un creux du paysage ; certains lacs sont salés.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De 50 à 100 ans pour les lacs d'eau douce (ordre de grandeur).",
+       "s": [
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "riviere": {
+   "titre": "Rivières",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 2 120 km³ à un instant donné : une part infime de l'eau, mais la principale eau douce de surface utilisée (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De 2 à 6 mois.",
+       "s": [
+        9
+       ]
+      },
+      {
+       "l": "Rôle",
+       "t": "Elles transportent l'eau des continents vers les lacs et les océans.",
+       "s": [
+        0,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "nappe": {
+   "titre": "Nappes souterraines",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 23 400 000 km³, dont 10 530 000 km³ d'eau douce, soit environ 30 % de l'eau douce (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De 100 à 200 ans près de la surface, de 3 000 à 10 000 ans en profondeur.",
+       "s": [
+        9
+       ]
+      },
+      {
+       "l": "Importance",
+       "t": "Elles font vivre rivières et lacs et fournissent de l'eau là où la surface en manque.",
+       "s": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atmosphere": {
+   "titre": "Atmosphère",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 12 900 km³, surtout sous forme de vapeur (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "Environ 9 à 10 jours.",
+       "s": [
+        1,
+        9
+       ]
+      },
+      {
+       "l": "Rôle",
+       "t": "Elle transporte l'eau d'une région à l'autre.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sol": {
+   "titre": "Sols",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Humidité du sol",
+       "t": "Eau contenue dans le sol ; elle varie avec les pluies, la température et le type de sol.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De 1 à 2 mois.",
+       "s": [
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "biosphere": {
+   "titre": "Êtres vivants (biosphère)",
+   "sections": [
+    {
+     "titre": "Réservoir",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Eau contenue dans les plantes, les animaux et les autres êtres vivants.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Temps de séjour",
+       "t": "De quelques heures à quelques jours.",
+       "s": [
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "reperes": {
+   "titre": "L'essentiel sur l'eau",
+   "sections": [
+    {
+     "titre": "Répartition de l'eau",
+     "lignes": [
+      {
+       "l": "Sur Terre",
+       "t": "Environ 96,5 % de l'eau est dans les océans (estimation de 1993).",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Eau salée et eau douce",
+       "t": "Plus de 96 % de l'eau est salée ; l'eau douce ne représente qu'environ 2,5 %.",
+       "s": [
+        5,
+        6
+       ]
+      },
+      {
+       "l": "Où est l'eau douce",
+       "t": "Plus de 68 % dans les glaces et les glaciers, environ 30 % sous terre ; lacs et rivières n'en sont qu'une très petite part (estimation de 1993).",
+       "s": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Les moteurs",
+     "lignes": [
+      {
+       "l": "Le Soleil",
+       "t": "Il fournit l'énergie de l'évaporation.",
+       "s": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "La gravité",
+       "t": "Elle fait tomber les précipitations et couler l'eau vers le bas.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Saisons et climat",
+       "t": "La température, le vent et la saison modifient évaporation, transpiration et ruissellement.",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Les océans",
+       "t": "Grande réserve qui alimente l'atmosphère en vapeur.",
+       "s": [
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Changement climatique",
+     "lignes": [
+      {
+       "l": "Plus de vapeur",
+       "t": "L'air peut contenir environ 7 % de vapeur d'eau en plus par degré de réchauffement près de la surface.",
+       "s": [
+        10
+       ]
+      },
+      {
+       "l": "Précipitations moyennes",
+       "t": "À l'échelle du globe, elles augmentent très probablement de 2 à 3 % par degré.",
+       "s": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Ressources et activités humaines",
+     "lignes": [
+      {
+       "l": "Nappes",
+       "t": "Elles sont essentielles pour l'eau potable et l'irrigation.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Eau potable",
+       "t": "En 2024, 2,1 milliards de personnes n'avaient pas d'eau potable gérée en toute sécurité.",
+       "s": [
+        12
+       ]
+      },
+      {
+       "l": "Perturbations",
+       "t": "Barrages, détournements, drainage, pompages, villes imperméables et changements d'usage des sols modifient le cycle.",
+       "s": [
+        0,
+        3,
+        11
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
