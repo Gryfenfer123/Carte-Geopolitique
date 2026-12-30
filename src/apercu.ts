@@ -108,8 +108,10 @@ function dessiner(a: Apercu): void {
     corps.append(ul);
   }
   if (a.edition) {
-    const modifier = bouton("ap-modifier edit-control", "", () => editerLignes(a));
-    modifier.innerHTML = CRAYON;
+    // ZEE : le même bouton rectangulaire « Modifier » que les autres fiches (demande de Martin, 2026-12-30).
+    const zee = a.edition.categorie === "zee";
+    const modifier = bouton(zee ? "btn-small edit-control" : "ap-modifier edit-control", zee ? "Modifier" : "", () => editerLignes(a));
+    if (!zee) modifier.innerHTML = CRAYON;
     modifier.title = "Modifier cet encadré";
     modifier.setAttribute("aria-label", "Modifier cet encadré");
     const barre = noeud("div", "ap-actions");
