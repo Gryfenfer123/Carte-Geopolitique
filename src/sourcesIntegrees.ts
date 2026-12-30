@@ -15,4 +15,5 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "Cliopatria v0.2.1, Seshat Global History Databank (Bennett et al., Scientific Data, 2025), licence CC BY 4.0", url: "https://github.com/Seshat-Global-History-Databank/cliopatria", usage: "Carte historique : contours, noms et dates des États (article : https://doi.org/10.1038/s41597-025-04516-9). Couleurs regroupées par convention (docs/sources/historique_familles.md)" },
   { titre: "GSHHG 2.3.7 (LGPL v3)", url: "https://www.soest.hawaii.edu/pwessel/gshhg/", usage: "Carte historique : calage des contours sur le trait de côte et les grands lacs" },
   { titre: "Wikidata (CC0) et Wikipédia", url: "https://www.wikidata.org", usage: "Carte historique : noms français, dates de naissance et de fin d'États lorsqu'elles sont connues (pistes de lecture, jamais preuve)" },
+  { titre: "GOV.UK, « UK bank holidays » et « Designated days for flying the Union Flag » (Open Government Licence v3.0)", url: "https://www.gov.uk/bank-holidays", usage: "Royaume-Uni : dates et statut férié des fêtes des quatre nations" },
 ];

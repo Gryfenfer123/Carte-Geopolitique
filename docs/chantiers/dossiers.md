@@ -17,3 +17,7 @@
 - 2026-12-29 — **Encyclopédie : thèmes** (demande de Martin). « Histoire des idées » (vide) supprimé, y compris des fichiers de départ. Thèmes, dossiers et sous-catégories de l'encyclopédie classés par ordre alphabétique français, à chaque affichage (`src/triTitres.ts`) ; flèches Monter/Descendre retirées là où le tri est automatique. Bouton de suppression sur tous les thèmes de l'encyclopédie ; un thème non vide exige un thème d'accueil (`src/suppressionDossiers.ts`, `supabase/dossiers/dossiers_v2.sql`, exécutée).
   **Défaut corrigé** : les clés étrangères sont en cascade, donc supprimer un thème ou une sous-catégorie effaçait leurs fiches alors que le message disait le contraire. Les deux passent désormais par des fonctions qui déplacent d'abord le contenu.
   Vérifié : fonctions essayées en base (essai annulé), `check:repo`, `build`, navigateur d'essai avec données simulées. Non vérifié : vrai compte sur le site en ligne.
+
+## 2026-12-30 (conversation « Global 4 ») — Royaume-Uni : fête nationale
+Demande de Martin : la « / » de la fiche du Royaume-Uni ouvre au survol (ou au toucher) les quatre fêtes des nations, avec photo, date et statut
+(`src/design/fetesRoyaumeUni.ts`, même fenêtre que les dirigeants). Le texte enregistré n'est pas modifié ; les autres pays ne changent pas.

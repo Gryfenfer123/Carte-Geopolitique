@@ -16,6 +16,7 @@ import { owidData } from "./owid";
 import { formatOwidNumber } from "../indicators";
 import { rendreRepliable } from "./repliRubrique";
 import { continentInfo, postmarkSvg, silhouetteSvg } from "./stamp";
+import { habillerFeteRoyaumeUni } from "./fetesRoyaumeUni";
 
 type Feature = GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>;
 
@@ -139,6 +140,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   const peutModifier = () => !document.body.classList.contains("read-only-mode") && !infos.readOnly;
   let edition = false;
   let faits: Fait[] = [];
+  let isoCourant = "";
 
   function ligneFait(f: Fait): HTMLElement {
     const r = el("div", "card-fact");
@@ -152,6 +154,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
     }
     const v = el("span", "card-fact-valeur");
     v.textContent = f.valeur;
+    if (f.genre === "fete" && isoCourant === "GBR") habillerFeteRoyaumeUni(v, f.valeur);
     txt.appendChild(v);
     r.append(ico, txt);
     return r;
@@ -239,6 +242,7 @@ export function initCountryCard(deps: CountryCardDeps): CountryCard | null {
   return {
     show({ isoA3, continent }) {
       const ma = ++seq;
+      isoCourant = isoA3;
       const info = continentInfo(continent);
       sousTitre.textContent = info.fr;
       panel.dataset.teinte = info.teinte;

@@ -11,3 +11,16 @@ Aucune donnée nouvelle : les vignettes lisent les fichiers déjà utilisés par
 
 ## Ressources naturelles : pays
 - Champ « pays » déjà présent et sourcé dans les données de la carte (voir `docs/sources/` du chantier ressources) ; aucune donnée ajoutée.
+
+## Royaume-Uni : fêtes des quatre nations (fenêtre de la « / », `src/design/fetesRoyaumeUni.ts`, 2026-12-30)
+Texte et dates fournis par Martin, contrôlés :
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Férié : Saint Patrick (Irlande du Nord) et Saint André (Écosse) ; Saint David et Saint Georges absents des listes | GOV.UK, « UK bank holidays » (listes 2027) | https://www.gov.uk/bank-holidays | OGL v3.0 | officielle, fait autorité |
+| Saint patron de chaque nation et date de sa fête | Sky HISTORY ; GOV.UK, jours de pavoisement (dates par nation) | https://www.history.co.uk/articles/who-are-the-4-patron-saints-of-great-britain-and-ireland — https://www.gov.uk/guidance/designated-days-for-union-flag-flying | consultation ; OGL | presse spécialisée et officielle, concordantes |
+| Photo Saint David : Eirian Evans | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Dragon_and_daffodils_for_St_David%27s_Day_-_geograph.org.uk_-_7695609.jpg | CC BY-SA 2.0 | titre et image contrôlés |
+| Photo Saint Patrick : Ardfern | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:St_Patricks_Day_Parade,_Downpatrick,_March_2010_(05).JPG | CC BY-SA 3.0 | idem |
+| Photo Saint Georges : © Clicksmith Shutter | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:St_George%27s_day_celebrations_2010_Ashton_Tameside_England.jpg | CC BY 2.0 | idem |
+| Photo Saint André : Tom Parnell | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Saltire_(6061823247).jpg | CC BY-SA 2.0 | idem |
+
