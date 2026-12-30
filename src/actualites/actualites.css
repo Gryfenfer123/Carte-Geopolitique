@@ -1,0 +1,19 @@
+/* Actualités : rubrique de la fiche pays et liste du dossier. */
+.actu-liste { list-style: none; margin: 0; padding: 0; }
+.actu-ligne { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--d-line, rgba(127, 127, 127, 0.3)); }
+.actu-ligne:last-child { border-bottom: 0; }
+.actu-titre { color: inherit; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.actu-meta { font-size: 12.5px; opacity: 0.75; }
+.actu-suite summary { cursor: pointer; padding: 6px 0; font-size: 13px; }
+.actu-sec[hidden] { display: none; }
+#actu-hote { display: grid; gap: 14px; margin: 0 0 18px; }
+#actu-hote [hidden] { display: none; }
+.actu-formulaire { display: grid; gap: 10px; padding: 18px; border: 1.5px solid var(--d-line, rgba(127, 127, 127, 0.3)); border-radius: var(--d-r-l); }
+.actu-champ { display: grid; gap: 4px; font-size: 13px; }
+.actu-champ input, .actu-filtre { box-sizing: border-box; width: 100%; font: inherit; padding: 8px 10px; }
+.actu-filtre { max-width: 320px; }
+.actu-pastilles, .actu-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actu-pastille { cursor: pointer; font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--d-line, rgba(127, 127, 127, 0.3)); border-radius: 999px; background: none; color: inherit; }
+.actu-message { margin: 0; font-size: 13px; font-weight: 600; }
+.actu-message:empty { display: none; }
+.actu-vide { margin: 0; opacity: 0.75; }

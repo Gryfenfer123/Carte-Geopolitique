@@ -32,6 +32,7 @@ pas dessus, **chaque conversation a UN chantier** et ne touche qu'à ce qui lui 
 | `securite` | Protection du site (envoi de fichiers, liens, politique de sécurité du navigateur) | `liensSurs.ts`, `sauvegarde/`, `scripts/securite/` | `supabase/securite/securite_vN.sql` (**securite_v4**) | [`chantiers/securite.md`](chantiers/securite.md) |
 | `biologie` | Encyclopédie › Sciences › Biologie : cycle de l'eau, cycle du carbone, plaques tectoniques | `biologie/`, données `public/data/biologie/` | `supabase/biologie/biologie_vN.sql` (**biologie_v1**) | [`chantiers/biologie.md`](chantiers/biologie.md) |
 | `astronomie` | Encyclopédie › Sciences › Astronomie : système solaire interactif et ses fiches | `astro/`, `astronomieDossier.ts`, `scripts/astronomie/` ; données `public/data/astronomie/` | `supabase/astronomie/astronomie_vN.sql` (**astronomie_v1**) | [`chantiers/astronomie.md`](chantiers/astronomie.md) |
+| `actualites` | Liens d'articles et de posts rattachés à des pays : Encyclopédie › Relations internationales › Actualités, et fiche pays | `actualites/`, `actualitesDossier.ts` | `supabase/actualites/actualites_vN.sql` (**actualites_v1**) | [`chantiers/actualites.md`](chantiers/actualites.md) |
 
 Fichiers **partagés** (tout le monde peut avoir à y brancher une ligne, jamais plus) : `main.ts`,
 `style.css`, `supabase.ts`, `index.html`. Pour une nouvelle fonctionnalité : un **nouveau fichier**

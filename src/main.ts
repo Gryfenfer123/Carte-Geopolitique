@@ -57,6 +57,8 @@ import { initBoutonOutreMer } from "./outreMerFiche";
 import { initBoutonSubdivisions } from "./subdivisionsFiche";
 import { brancherSubdivisions } from "./subdivisions";
 import { initBoutonZee } from "./zeeFiche";
+import { initActualitesFiche } from "./actualites/fiche";
+import { fournirPays } from "./actualitesDossier";
 import { brancherZee } from "./zee";
 import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
@@ -685,6 +687,8 @@ const boutonClassement = initBoutonClassement();
 const boutonOutreMer = initBoutonOutreMer();
 const boutonSubdivisions = initBoutonSubdivisions();
 const boutonZee = initBoutonZee();
+const actualitesFiche = initActualitesFiche();
+fournirPays(getAllCountryRefs);
 const devisesCarte = initDevisesCarte(supabase, () => showTransientBanner("La fenêtre des monnaies n'a pas pu être chargée."));
 ficheDeps.renderFicheIndicator = (container, country) => {
   boutonClassement.pays(country.isoA3);
@@ -692,6 +696,7 @@ ficheDeps.renderFicheIndicator = (container, country) => {
   boutonSubdivisions.pays(country.isoA3, frenchCountryName(country.name));
   boutonZee.pays(country.isoA3, frenchCountryName(country.name));
   devisesCarte.pays(country.isoA3);
+  actualitesFiche.pays(country.isoA3);
   flux.paysOuvert(country.isoA3);
   void choixDesChiffres.render(container, country);
 };

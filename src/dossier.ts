@@ -25,6 +25,7 @@ import "./pictosOuverture.css";
 import { decorerMerveilles } from "./merveillesDossier";
 import { decorerChimie } from "./chimieDossier";
 import { decorerAstronomie } from "./astronomieDossier";
+import { decorerActualites } from "./actualitesDossier";
 import { decorerGeo } from "./geoDossier";
 import { decorerBiologie } from "./biologie/biologieDossier";
 import { decorerGeoNature } from "./geoNature";
@@ -1813,6 +1814,7 @@ export function initFicheDossierSystem(deps: {
     decorerGeo(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // Encyclopédie › Géographie
     decorerGeoNature(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // fleuves, lacs, ressources
     decorerAstronomie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
+    decorerActualites(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Relations internationales
     // Barre "+ Sous-catégorie" : masquée seulement tout en haut ("Toutes les
     // entrées") — demande de Martin, 2026-10-03 : "je dois pouvoir rajouter
     // des sous-sous-sous catégorie", donc plus de plafond de profondeur

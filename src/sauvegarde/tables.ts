@@ -1,6 +1,6 @@
 // Tables copiées par la sauvegarde. Une nouvelle table doit être ajoutée ici (scripts/securite/test-sauvegarde.mjs le vérifie).
 export const TABLES = [
-  "app_settings", "astro_fiches", "carte_fiches", "carte_notes", "consentements", "contributions", "countries", "country_leaders", "country_links",
+  "actualites", "app_settings", "astro_fiches", "carte_fiches", "carte_notes", "consentements", "contributions", "countries", "country_leaders", "country_links",
   "demandes_contributeur", "demandes_retrait", "devises", "devises_etat", "dossier_categories", "dossier_entries", "dossier_sections",
   "favorite_boards", "fiches_elements", "genealogy_foreign_states", "genealogy_legend_items", "genealogy_member_statuses",
   "genealogy_members", "genealogy_relations", "group_categories", "group_members", "groups", "historical_territory_links",
