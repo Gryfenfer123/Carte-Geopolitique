@@ -48,7 +48,8 @@ import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { boundsOf, initialView, topRowCenterX } from "./genealogyView";
 import { branchColor, computeBranches, computeGenerationRows } from "./genealogyBranches";
-import { computeFamilyLayout, FAMILY_DEFAULTS, impliedCouples } from "./genealogyFamily";
+import { FAMILY_DEFAULTS, impliedCouples } from "./genealogyFamily";
+import { computeLayeredLayout } from "./genealogyLayered";
 import { parsePhotoFraming, photoImgHtml } from "./photoFraming";
 
 // Aperçu de la fiche = même image, même cadrage que la carte (sinon décalage).
@@ -732,8 +733,9 @@ export function initGenealogySystem(deps: {
     const known = allKnownMembers();
     const nodes = Array.from(known.values()).map((m) => ({ id: m.id, birth: m.birth_year, death: m.death_year, name: m.name, female: guessFemale(m.name, m.title) }));
     const rels = relations.filter((r) => known.has(r.member_a_id) && known.has(r.member_b_id)).map((r) => ({ a: r.member_a_id, b: r.member_b_id, type: r.relation_type }));
-    // Disposition « arbre de famille » (genealogyFamily.ts) : couples côte à côte, enfants dessous, une rangée par génération.
-    const pos = computeFamilyLayout(
+    // Disposition « arbre de famille par rangées » (genealogyLayered.ts) : couples côte à côte, enfants dessous,
+    // une rangée par génération, familles liées voisines.
+    const pos = computeLayeredLayout(
       nodes.map((n) => ({ id: n.id, birth: n.birth, name: n.name, female: n.female })),
       rels.map((r) => ({ a: r.a, b: r.b, type: r.type })),
       { ...FAMILY_DEFAULTS, cardW: CARD_W, cardH: CARD_H, rowGap: GENERATION_GAP }
