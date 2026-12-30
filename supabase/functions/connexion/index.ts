@@ -31,6 +31,15 @@ async function emailDe(identifiant: string): Promise<string | null> {
   return error || !data ? null : String(data);
 }
 
+// Limite les essais répétés (securite_v3). Si le compteur est en panne, on laisse passer : ne pas enfermer dehors.
+async function permise(req: Request, action: string, identifiant: string): Promise<boolean> {
+  const service = createClient(URL_BASE, SERVICE, { auth: { persistSession: false } });
+  const origine = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
+  const { data, error } = await service.rpc("tentative_permise", { p_action: action, p_identifiant: identifiant, p_origine: origine });
+  if (error) console.error("tentative_permise:", error.message);
+  return error ? true : data !== false;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
   if (req.method !== "POST") return rep(req, 405, { erreur: "methode" });
@@ -39,6 +48,9 @@ Deno.serve(async (req) => {
   const identifiant = String(b.identifiant ?? "").trim();
   if (!identifiant || identifiant.length > 254) return rep(req, 400, { erreur: "requete" });
   const anon = createClient(URL_BASE, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
+  if ((b.action === "connexion" || b.action === "oubli") && !(await permise(req, b.action, identifiant))) {
+    return rep(req, 429, { erreur: "trop_de_tentatives" });
+  }
 
   if (b.action === "connexion") {
     const mdp = String(b.motDePasse ?? "");
