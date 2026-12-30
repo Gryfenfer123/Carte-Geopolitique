@@ -6,6 +6,7 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2026-12-30** (demande de Martin) : la silhouette de la fiche du Danemark montrait le Groenland (plus grand morceau du tracé). Cadre propre au Danemark dans `design/stamp.ts` (Jutland, îles, Bornholm). Aucune donnée ni frontière modifiée ; comparaison avant/après : seul le Danemark change sur 200 dessins.
 - **2026-12-29** (demande de Martin) : encadrés frise / arbre / hémicycle, les boutons modifier, supprimer (et historique) forment un onglet à cheval sur le coin supérieur droit et ne prennent plus de place ; titre et étoile identiques avec ou sans eux. Vérifié ordinateur et 390 px avec données simulées, pas sur un vrai compte.
 - **2026-12-29** (demande de Martin) : « Mon compte » reprend l'habillage de « Paramètres » : sommaire latéral (Profil, Contribution pour les lecteurs, Apparence, Mot de passe, Mes données), bandeau déroulant horizontal sur petit écran. Présentation seule (`comptes/compteRubriques.ts`), fonctions de compte inchangées. Vérifié avec un compte simulé, pas avec un vrai compte.
 - 2026-12-29 — **Encadré « Carte Géopolitique » agrandi** (demande de Martin) : logo et titre plus grands, mention « Aperçu » retirée, recherche et boutons recentrés, menu descendu d'autant. Tailles réduites sur écrans étroits.

@@ -11,6 +11,12 @@ type Feature = GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>;
 const DEG = 180 / Math.PI;
 
 /**
+ * Pays dont le plus grand morceau n'est pas le cœur du pays : cadre [ouest, sud, est, nord] à dessiner.
+ * Danemark : le Danemark européen (Jutland, îles, Bornholm) et non le Groenland. Ne change que le dessin.
+ */
+const CADRES: Record<string, [number, number, number, number]> = { DNK: [7, 54, 16, 58.5] };
+
+/**
  * Territoire « principal » d'un pays : le plus grand polygone + les îles proches
  * (≤ 14° du centre du grand polygone, hors zones polaires). La France garde donc la métropole et la Corse,
  * pas la Guyane ni la Réunion : une silhouette lisible, pas un confetti mondial.
@@ -29,6 +35,15 @@ export function territoirePrincipal(f: Feature): GeoJSON.MultiPolygon | null {
       iMax = i;
     }
   });
+  const cadre = CADRES[String(f.properties?.iso_a3)];
+  if (cadre) {
+    const [o, s, e, n] = cadre;
+    const dedans = polys.filter((p) => {
+      const [lon, lat] = geoCentroid(poly(p));
+      return lon >= o && lon <= e && lat >= s && lat <= n;
+    });
+    if (dedans.length) return { type: "MultiPolygon", coordinates: dedans };
+  }
   const c0 = geoCentroid(poly(polys[iMax]));
   const gardes = polys.filter((p, i) => {
     if (i === iMax) return true;
