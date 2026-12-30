@@ -229,7 +229,7 @@ for x in suspects:
 
 racine = pathlib.Path(__file__).resolve().parents[2] / "public/data/raw/ressources"
 racine.mkdir(exist_ok=True)
-index = {}
+index = json.load(open(racine / "index.json", encoding="utf-8")) if (racine / "index.json").exists() else {}  # garde or, argent… (usgs_monde.py)
 for rid in sorted({e["r"] for e in out}):
     l = sorted((e for e in out if e["r"] == rid), key=lambda e: (e["pays"], e["n"]))
     assert len({e["k"] for e in l}) == len(l)

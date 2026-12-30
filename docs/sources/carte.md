@@ -221,7 +221,14 @@ Règles appliquées :
 - Noms de pays en français d'après `FR_NAMES.json` (libellés absents : traduction littérale ; « Tibet » affiché « Tibet (Chine) » ; « Palestine » gardé tel que le libellé de la source).
 - Les chiffres (production, capacité, réserves) sont repris tels quels avec leur année ; unités converties en français sans calcul (aucun calcul de notre part).
 
-**Pas encore de source (aucun point affiché)** : uranium, bauxite, cuivre, or, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.
+**Pas encore de source (aucun point affiché)** : uranium (la base USGS 2005 ne le nomme que sur 45 gisements, surtout en sous-produit : insuffisant ; piste AIEA UDEPO / Livre rouge OCDE-AEN), bauxite. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.
+
+### Or, argent, cuivre, zinc, nickel, chrome, diamant (2026-12-30)
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Nom, position, pays, type de gisement | USGS, « Major mineral deposits of the world » (Schulz et Briskey, Open-File Report 2005-1294), copie ArcGIS publique de l'élément `c5c5624f3e124bd89fd512517b32b24e` (3 161 gisements) | https://www.arcgis.com/home/item.html?id=c5c5624f3e124bd89fd512517b32b24e ; page d'origine https://mrdata.usgs.gov/major-deposits/ | « Unlimited use » (champ licence de l'élément), domaine public USGS | service géologique national, référence (1 source suffit) ; état 2005 ; position à un ou quelques km (dit par l'USGS) |
+
+Règles : un gisement n'est rattaché à un métal que si le champ `Commodity_name_corrected` le nomme (« Gold, silver » compte pour l'or et l'argent). Exclus : « Gemstones (diamond) » (3 gisements, libellé non standard), sites dont le pays porte un « ? » dans la source (Slovakia?). Aucune donnée de production ou de réserves (la base n'en a pas) ; aucun statut. Pays traduits d'après `FR_NAMES.json` ; libellés de la source corrigés seulement pour l'orthographe (« Luxenbourg », « Surinam », « CÃ´te DÂ’Ivoire »), « Korean Peninsula » gardé (« Péninsule coréenne », la source ne distingue pas les deux Corées). Total : or 659, argent 369, cuivre 661, zinc 260, nickel 102, chrome 108, diamant 55. Script : `scripts/ressources/usgs_monde.py`.
 
 ### Pictogrammes des ressources (2026-12-30)
 - 4 pictogrammes **choisis par Martin** dans des jeux libres (récupérés via api.iconify.design) :

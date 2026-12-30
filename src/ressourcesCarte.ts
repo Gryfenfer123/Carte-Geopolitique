@@ -23,9 +23,10 @@ const SOURCES = [
   { titre: "Global Energy Monitor, Global Coal Mine Tracker, August 2026 release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-coal-mine-tracker/", consulte: CONSULTE },
   { titre: "Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker", consulte: CONSULTE },
   { titre: "Global Energy Monitor, Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/", consulte: CONSULTE },
+  { titre: "USGS, Major mineral deposits of the world (Schulz et Briskey, Open-File Report 2005-1294, domaine public) : nom, position à quelques km près, pays, type de gisement", url: "https://www.arcgis.com/home/item.html?id=c5c5624f3e124bd89fd512517b32b24e", consulte: CONSULTE },
 ];
-const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4] };
-const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
+const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4], usgs2005: [5] };
+const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", usgs2005: "USGS, état 2005", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
 
 const sites = new Map<RessourceId, Site[]>();
 const enCours = new Map<RessourceId, Promise<Site[]>>();
@@ -72,17 +73,17 @@ function contenu(s: Site): ContenuFiche {
   ajoute("ressource", [nomRessource(s.r), ...s.autres.map(nomRessource)].join(", "));
   ajoute("pays", s.pays);
   ajoute("region", s.reg);
-  const usgs = s.src === "usgs2017";
+  const usgs = s.src.startsWith("usgs");
   ajoute("localisation", `${coords(s)} (position ${usgs ? "approximative donnée par l'USGS" : s.prec ?? "non précisée"})`);
-  ajoute("type", s.type ? (usgs ? `${s.type} (intitulé de l'USGS, en anglais)` : s.type) : "");
-  ajoute("etat", s.st ?? "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017) sans indiquer s'ils sont en activité.");
+  ajoute("type", s.type ? (s.src === "usgs2017" ? `${s.type} (intitulé de l'USGS, en anglais)` : s.type) : "");
+  ajoute("etat", s.st ?? "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017 ou 2005 selon la base) sans indiquer s'ils sont en activité.");
   ajoute("exploitants", s.ex ?? "");
   ajoute("donnees", (s.don ?? []).join(" ; "));
   const refs = SOURCES_PAR_BASE[s.src] ?? [];
   for (const c of Object.values(champs)) c.s = refs;
   return {
     avertissement: usgs
-      ? "Données de l'USGS arrêtées en 2017 : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée."
+      ? "Données de l'USGS (2017 ou 2005 selon la base) : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée."
       : "Données de Global Energy Monitor (licence CC BY 4.0). Les chiffres de production et de réserves sont ceux de la source, avec leur année quand elle la donne ; ils ne sont pas vérifiés par nos soins.",
     sources: refs.map((i) => SOURCES[i]!),
     champs,
@@ -217,7 +218,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; USGS (2005, gros gisements) pour or, argent, cuivre, zinc, nickel, chrome et diamant. Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
     panneau.append(note);
   }
 
