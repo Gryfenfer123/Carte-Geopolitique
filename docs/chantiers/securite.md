@@ -1,5 +1,6 @@
 # Journal du chantier `securite`
 
+- 2026-12-30 — Vite mis à jour en 8.4.6. Prochaine étape : sauvegardes et essai de restauration.
 - 2026-12-30 — securite_v2 : droits inutilisés retirés en base. Les tables créées ensuite reçoivent encore les droits par défaut : à refaire ou à régler. Prochaine étape : mise à jour de Vite, sauvegardes.
 - 2026-12-29 — Liens limités aux pages web, politique de sécurité du navigateur ajoutée à la construction, images de fiches allégées avant envoi. Prochaine étape : droits superflus en base (accord requis), mise à jour de Vite.
 - 2026-12-29 — securite_v1 : envoi de fichiers limité (5 Mo, images). Prochaine étape : liens et politique de sécurité du navigateur.
