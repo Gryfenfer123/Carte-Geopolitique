@@ -338,3 +338,4 @@ RLS**. Règles :
 - `supabase/securite/securite_v1.sql` (2026-12-29) : dossier de stockage `dossier-photos` limité à 5 Mo et aux images jpeg/png/webp/gif/avif ; aucun fichier existant modifié.
 - `supabase/securite/securite_v2.sql` (2026-12-30) : droits inutilisés retirés (écriture anonyme, vidage de table, appel direct de trois fonctions internes) ; lecture publique inchangée.
 - `supabase/securite/securite_v3.sql` (2026-12-30) : compteur des essais de connexion (empreintes, effacées après une heure), utilisé par la fonction serveur `connexion`.
+- `supabase/securite/securite_v4.sql` (2026-12-30) : limite par compte visé ramenée à 20 essais par quart d’heure.
