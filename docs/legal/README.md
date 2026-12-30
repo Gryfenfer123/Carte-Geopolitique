@@ -6,7 +6,7 @@
 ## Les 4 documents (et à quoi ils servent)
 | Fichier | Obligatoire ? | Pour qui / pourquoi |
 |---|---|---|
-| `mentions-legales.md` | **Oui** (loi LCEN 2004, art. 6-III ; son absence est un délit) | Dire **qui édite** le site et **qui l'héberge**. |
+| `mentions-legales.md` | **Oui** (loi LCEN 2004, art. 1-1 ; son absence est un délit) | Dire **qui édite** le site et **qui l'héberge**. |
 | `politique-de-confidentialite.md` | **Oui** (RGPD art. 13-14) | Dire **quelles données** on garde, **pourquoi**, **combien de temps**, et **comment s'en servir de ses droits**. |
 | `conditions-de-contribution.md` | Non obligatoire mais **indispensable** pour ton projet | Le « contrat » entre le site et celui qui contribue : licence, retrait, suppression de compte. |
 | `registre-des-traitements.md` | Recommandé (RGPD art. 30) — **interne, non publié** | Ton carnet de bord RGPD : en cas de contrôle CNIL, c'est la première chose demandée. |
@@ -51,3 +51,6 @@ Mais **la loi et les contrats de vos fournisseurs imposent des travaux le jour o
 
 ## État au 2026-12-28 (soir)
 Les trois textes sont **affichés dans le site** (fenêtre, bandeau « version provisoire »). Restent à remplir : e-mail de contact, date de mise en ligne, adresse de Supabase, fournisseur d'envoi de mails, CAPTCHA, et **confirmer le directeur de la publication** (Martin Duchez par défaut). Quand tout est rempli, le bandeau disparaît tout seul. Changer `VERSION_CONDITIONS` (`src/legal/version.ts`) si les Conditions changent beaucoup : chaque compte devra les accepter de nouveau.
+
+## État au 2026-12-30
+Fourni par Martin : cofondateurs Martin Duchez et Mathis Savarieau ; site d'abord gratuit et sans publicité ; l'e-mail de contact viendra. Hébergeurs complétés. Restent : e-mail de contact, date de mise en ligne, directeur de la publication à confirmer, téléphone de Supabase (aucun numéro public trouvé), fournisseur d'e-mails et CAPTCHA.

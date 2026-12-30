@@ -3,7 +3,7 @@
 *Version du [À COMPLÉTER : date de mise en ligne] — brouillon.*
 
 ## Éditeur du site
-**Carte Géopolitique** (atlas interactif des relations internationales) est édité, **à ce jour à titre non professionnel** (aucune activité commerciale), par ses deux cofondateurs :
+**Carte Géopolitique** (atlas interactif des relations internationales) est édité, **à ce jour à titre non professionnel** (site gratuit et sans publicité, aucune activité commerciale), par ses deux cofondateurs :
 - Martin Duchez
 - Mathis Savarieau
 
@@ -13,9 +13,8 @@
 *Si le site devient payant ou accueille de la publicité, ou si une structure (association ou société) reprend l'édition, cette page sera mise à jour avec l'identité complète de l'éditeur (dénomination, siège, immatriculation) et les contributeurs seront informés (voir les Conditions de contribution).*
 
 ## Hébergement
-- **Site (pages et code) :** GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (entité européenne : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas).
-- **Base de données et comptes :** Supabase — Supabase, Inc. [À COMPLÉTER : adresse exacte à copier depuis supabase.com/privacy]. Les données sont hébergées dans la région **Paris (France, UE)**.
-- [À COMPLÉTER : téléphone des hébergeurs si exigé — non requis pour un éditeur non professionnel qui a transmis son identité à l'hébergeur].
+- **Site (pages et code) :** GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1 415 735 4488 (entité européenne : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas).
+- **Base de données et comptes :** Supabase — Supabase Pte. Ltd., 65 Chulia Street, #38-02/03 OCBC Centre, Singapour 049513, contact : privacy@supabase.com. Les données sont hébergées dans la région **Paris (France, UE)**.
 
 ## Contenus et propriété intellectuelle
 - La **structure du site, le code et la charte graphique** appartiennent à leurs auteurs.

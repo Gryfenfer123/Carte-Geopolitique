@@ -1,5 +1,6 @@
 # Journal du chantier `securite`
 
+- 2026-12-30 — Mentions légales : hébergeurs complétés, gratuit et sans publicité. Prochaine étape : e-mail de contact et directeur de la publication (Martin).
 - 2026-12-30 — securite_v4 : limite par compte resserrée ; blocage vérifié en ligne sur un compte inexistant. Vraie connexion non essayée.
 - 2026-12-30 — securite_v3 : essais de connexion limités ; la fonction serveur `connexion` (chantier acces) reçoit un appel au compteur. Prochaine étape : textes légaux (informations de Martin).
 - 2026-12-30 — Restauration essayée dans une base vierge : 35 728 lignes identiques. Le plan de la base est une photo du jour. Prochaine étape : le mettre à jour automatiquement (accord requis), nom de domaine.
