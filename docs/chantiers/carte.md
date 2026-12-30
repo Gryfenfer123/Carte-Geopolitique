@@ -98,3 +98,5 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (soir) — Ressources v4 : symboles simplifiés (disque de couleur + Fe/Cu/Au/Ag… ; pictogrammes seulement pour énergies, uranium, diamant), zones plus larges en vue monde, sites isolés masqués avant zoom 4, panneau remonté pour ne plus passer sous les crédits de la carte.
 
 - 2026-12-30 (nuit) — Ressources v5 : pictogrammes redessinés à la main (lingots, barres, roches, cristaux, gemme, flamme, baril, trèfle), contour sombre + halo blanc ; plus de game-icons.net.
+
+- 2026-12-30 (nuit, 2) — Ressources v5.1 : baril de pétrole (fût métallique à nervures et goutte) ; bauxite = roche rouge-brun à billes (pisolithes), couleur corrigée (la bauxite n'est pas bleue).
