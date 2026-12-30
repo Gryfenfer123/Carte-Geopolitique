@@ -22,5 +22,5 @@ Texte et dates fournis par Martin, contrôlés :
 | Photo Saint David : Eirian Evans | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Dragon_and_daffodils_for_St_David%27s_Day_-_geograph.org.uk_-_7695609.jpg | CC BY-SA 2.0 | titre et image contrôlés |
 | Photo Saint Patrick : Ardfern | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:St_Patricks_Day_Parade,_Downpatrick,_March_2010_(05).JPG | CC BY-SA 3.0 | idem |
 | Photo Saint Georges : © Clicksmith Shutter | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:St_George%27s_day_celebrations_2010_Ashton_Tameside_England.jpg | CC BY 2.0 | idem |
-| Photo Saint André : Tom Parnell | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Saltire_(6061823247).jpg | CC BY-SA 2.0 | idem |
+| Photo Saint André : flickrtickr2009 | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Scottish_Flag.jpg | CC BY 2.0 | idem |
 

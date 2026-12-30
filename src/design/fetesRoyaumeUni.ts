@@ -12,7 +12,7 @@ const FETES = [
   { nom: "Saint George's Day", date: "23 avril", nation: "Angleterre", texte: "Célèbre saint Georges, saint patron de l'Angleterre.", ferie: false,
     photo: "St George's day celebrations 2010 Ashton Tameside England.jpg", credit: "© Clicksmith Shutter, CC BY 2.0", alt: "Célébration de la Saint Georges avec des drapeaux anglais" },
   { nom: "Saint Andrew's Day", date: "30 novembre", nation: "Écosse", texte: "Célèbre saint André, saint patron de l'Écosse.", ferie: true,
-    photo: "Saltire (6061823247).jpg", credit: "Tom Parnell, CC BY-SA 2.0", alt: "Drapeau écossais à la croix de Saint André" },
+    photo: "Scottish Flag.jpg", credit: "flickrtickr2009, CC BY 2.0", alt: "Drapeau écossais à la croix de Saint André" },
 ];
 
 let fenetre: HTMLElement | null = null;
