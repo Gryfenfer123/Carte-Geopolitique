@@ -100,3 +100,5 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (nuit) — Ressources v5 : pictogrammes redessinés à la main (lingots, barres, roches, cristaux, gemme, flamme, baril, trèfle), contour sombre + halo blanc ; plus de game-icons.net.
 
 - 2026-12-30 (nuit, 2) — Ressources v5.1 : baril de pétrole (fût métallique à nervures et goutte) ; bauxite = roche rouge-brun à billes (pisolithes), couleur corrigée (la bauxite n'est pas bleue).
+
+- 2026-12-30 (nuit, 3) — Ressources v6 : gaz, pétrole, uranium et diamant remplacés par des pictogrammes libres choisis par Martin (MDI, OpenMoji, Fluent Emoji Flat) ; les 13 autres restent dessinés pour le projet.

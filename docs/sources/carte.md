@@ -224,7 +224,13 @@ Règles appliquées :
 **Pas encore de source (aucun point affiché)** : uranium, bauxite, cuivre, or, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.
 
 ### Pictogrammes des ressources (2026-12-30)
-- Version finale (v5) : pictogrammes **dessinés pour le projet** (formes géométriques simples dans `src/ressourcesIcones.ts`), aucune source externe, aucune licence à créditer. Les essais précédents (game-icons.net CC BY 3.0 ; disques + symboles chimiques) ont été abandonnés à la demande de Martin.
+- 4 pictogrammes **choisis par Martin** dans des jeux libres (récupérés via api.iconify.design) :
+  - Gaz naturel : « natural-gas » des **Pictogrammes MDI** (Pictogrammers), licence **Apache 2.0**.
+  - Pétrole : « oil-drum » d'**OpenMoji** (openmoji.org), licence **CC BY-SA 4.0** — mention des auteurs obligatoire ; si l'image est modifiée, elle reste sous la même licence.
+  - Uranium : « radioactive » de **Fluent Emoji Flat** (Microsoft), licence **MIT**.
+  - Diamant : « gem-stone » de **Fluent Emoji Flat** (Microsoft), licence **MIT**.
+- Les 13 autres (charbon, or, argent, cuivre, fer, bauxite, manganèse, chrome, cobalt, nickel, lithium, graphite, zinc) : **dessinés pour le projet** dans `src/ressourcesIcones.ts` ; pas de licence externe.
+- Essais écartés : game-icons.net (CC BY 3.0), disques à symboles chimiques. Planches de candidats libres consultées le 2026-12-30 (Noto, Fluent, Twemoji, OpenMoji, Streamline, withicons, uix, energy-icons, MDI…).
 
 ### Zones de regroupement (2026-12-30)
 - Les zones sont un **regroupement calculé** des sites proches (cases de 3° en vue monde, 1° en vue régionale ; zone coupée si plus large que 30° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5 ; les sites isolés (hors zone) n'apparaissent qu'à partir du zoom 4.
