@@ -237,7 +237,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v194** (`supabase/arbres/arbres_v194.sql`).  (v190 à v193 livrées et exécutées.)
+Prochaine migration : **arbres_v197** (`supabase/arbres/arbres_v197.sql`).  (v190 à v196 livrées et exécutées.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays
@@ -305,3 +305,4 @@ Sima Zhou → Sima Jin → Yuan de Jin non confirmée ; fautes de saisie de la b
 - 2026-12-26 — Aperçu de la fiche aligné sur la carte : même cadrage (`#cadre=…`) et même format (300×160). Avant, l'aperçu ignorait le cadrage et montrait le centre de l'image, la carte le haut (visage coupé). Reste à améliorer : le cadrage automatique des portraits « presque carrés » coupe parfois le haut du visage (détection de visage non faite).
 
 - **2026-12-30** (conversation « Global 5 », demande n° 5 de Martin) : arbres_v195 exécutée — naissance de Victoire de Saxe-Cobourg (1786), mère de Liutgarde (Édith), année de Sabah II laissée vide.
+- **2026-12-30** — arbres_v196 (demande n° 6, « reprendre la mise en page en profondeur ») : nouvelle disposition par rangées (module `src/genealogyLayered.ts`, sans DOM ; le bouton « Organiser par dates » l'utilise aussi). Chaque couple forme un bloc, la génération = chemin le plus long, ordre des blocs par moyennes des voisins (14 passes) puis abscisses par régression isotone. Mesures sur 169 arbres (ancienne → nouvelle) : écart horizontal moyen parent-enfant 640 → 371 px, maximal 46 420 → 5 927 px ; lignes de conjoints passant sur une carte 68 → 0 ; arbre le plus large 50 250 → 15 240 px ; chevauchements 0. Limite connue : certains longs liens traversent une carte (le dessin les contourne). Positions membres (4831) et étrangers (1885) réécrites, exécutée en 7 morceaux, contrôle md5 des positions OK. Sauvegardes `arbres_v196_sauvegarde_pos` (4835 lignes) et `arbres_v196_sauvegarde_foreign` (1884). Outils : `scripts/arbres/mise-en-page-tests/`. Prochaine migration : arbres_v197.
