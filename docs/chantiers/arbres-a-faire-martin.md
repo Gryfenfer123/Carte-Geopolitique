@@ -7,9 +7,9 @@ Mis à jour le 2026-10-24. Cocher au fur et à mesure.
 - [ ] « Richard Plantagenêt » `d36cc690` (arbre York) : mort 1411 → 1460.
 - [ ] Supprimer l'arbre vide en double « Palatinat-Deux-Ponts (Suède) » `a19ba0b6`.
 - [ ] Lien erroné de la v61 `wi.john1_zw` → `wi.mag_cath` (Jean Ier de Deux-Ponts / Madeleine-Catherine) : à supprimer (accord de Martin demandé).
-- [ ] Victoire de Saxe-Cobourg : naissance 1768 ou 1786 ?
+- [x] Victoire de Saxe-Cobourg : 1786 (corrigé le 2026-12-30).
 - [ ] Entrées parasites : « tesq », « On est en direct ? », « Geoffroy Stammegna », doublon Nassau `8e0f6e5d`, doublon Luxembourg `cbce1152`, « MAISON DE HABSBOURG » `49c99143`, « Charles 1er de Habsbourg » `2b832845`.
-- [ ] Relire : Algirdas / Švitrigaila (écart de 74 ans), filiation d'Isabelle de Huntingdon, Liutgarde (Adelheid ou Edith), Sima Zhou → Sima Jin → Yuan de Jin.
+- [ ] Relire : Algirdas / Švitrigaila (écart de 74 ans), filiation d'Isabelle de Huntingdon, Liutgarde (corrigé le 2026-12-30), Sima Zhou → Sima Jin → Yuan de Jin.
 - [ ] Revoir les personnes signalées « Maison X : sans arbre » (≈ 400, voir `flags` du registre).
 
 ## Dans l'application

@@ -87,3 +87,10 @@ Dates saisies de mémoire, sans page consultée ; en cours de reprise, une ligne
 | Migration | Arbres | État |
 |---|---|---|
 | v39-v96 | Arbres antérieurs (autres sessions) | à auditer plus tard |
+
+## Demande n° 5 (2026-12-30, arbres_v195) — vérification avant correction
+| Fait | Sources consultées le 2026-12-30 | Fiabilité |
+|---|---|---|
+| Victoire de Saxe-Cobourg née le 17 août 1786 | Royal Collection Trust, https://www.rct.uk/collection/402489 ; Carl-Maria-von-Weber-Gesamtausgabe, https://weber-gesamtausgabe.de/en/A000997.html ; Encyclopedia.com, https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/victoria-coburg-1786-1861 (consultation seule) | institution et édition savante |
+| Liutgarde, fille d'Otton Ier et d'Édith (premier mariage) | Deutsche Biographie / NDB (G. Althoff, 1999), https://www.deutsche-biographie.de/118590758.html ; Encyclopedia.com, https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/liutgard-saxony-d-953 (consultation seule) | référence savante |
+| Sabah II : naissance vers 1784 incompatible avec Jaber Ier (né 1775) | https://en.wikipedia.org/wiki/Sabah_II_Al-Sabah (seule piste ; d'autres pages donnent « vers 1810 ») | insuffisant : année laissée vide |
