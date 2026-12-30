@@ -336,3 +336,4 @@ RLS**. Règles :
 - `supabase/favoris/favoris_v2.sql` (2026-12-28, **exécutée par Claude**, contrôlée avec deux comptes dans un essai annulé) : sur `favorite_boards`, un compte connecté n’a plus que lire, créer, modifier (sa ligne) ; suppression et vidage retirés.
 - `supabase/merveilles/merveilles_v1.sql` (2026-12-29, **exécutée par Claude**, ajout seul, contrôlée) : 5 rubriques « Merveilles du monde » dans la catégorie « Arts » de l'encyclopédie (identifiants fixes utilisés par `merveillesDossier.ts`).
 - `supabase/securite/securite_v1.sql` (2026-12-29) : dossier de stockage `dossier-photos` limité à 5 Mo et aux images jpeg/png/webp/gif/avif ; aucun fichier existant modifié.
+- `supabase/securite/securite_v2.sql` (2026-12-30) : droits inutilisés retirés (écriture anonyme, vidage de table, appel direct de trois fonctions internes) ; lecture publique inchangée.
