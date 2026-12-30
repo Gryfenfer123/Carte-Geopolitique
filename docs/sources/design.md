@@ -319,3 +319,13 @@ Une ligne « Hymne national : titre dans la langue d'origine (traduction frança
   (secours d'Arial) et Gelasio (secours de Georgia). Paquets `@fontsource-variable/*` et `@fontsource/arimo` 6.0.x,
   licence SIL OFL 1.1 (champ « license » des paquets, registre npm). https://fontsource.org — fiabilité élevée.
   Arial et Georgia : polices de l'appareil, non copiées dans le site.
+
+## Crédits obligatoires en bas de carte (2026-12-30)
+
+| Règle | Source | Lien |
+|---|---|---|
+| « Powered by Esri » + noms des fournisseurs visibles sur la carte | Esri, documentation d'attribution | https://developers.arcgis.com/documentation/esri-and-data-attribution/interactive-maps/ |
+| Fournisseurs actuels de World Imagery (Esri, Vantor, Earthstar Geographics, GIS User Community) | Fiche ArcGIS de la couche | https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9 |
+| OpenStreetMap crédité tant que ses données sont affichées | OSMF Attribution Guidelines | https://osmfoundation.org/wiki/Licence/Attribution_Guidelines |
+| « © EuroGeographics » avec les limites administratives GISCO | Eurostat / GISCO | https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units |
+| Rang des ports (page « Sources ») | World Shipping Council, Top 50 | https://www.worldshipping.org/top-50-container-ports |

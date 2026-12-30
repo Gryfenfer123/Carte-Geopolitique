@@ -78,7 +78,7 @@ export function ouvrirPageLegale(id: PageLegale) {
   x.focus();
 }
 
-/** Pose les trois liens dans un conteneur (pied de page, panneau de compte). */
+/** Pose les trois liens dans un conteneur (panneau de compte). */
 export function liensLegaux(classe = "lg-liens"): HTMLElement {
   const d = document.createElement("div"); d.className = classe;
   (Object.keys(PAGES) as PageLegale[]).forEach((k, i) => {
@@ -91,9 +91,8 @@ export function liensLegaux(classe = "lg-liens"): HTMLElement {
   return d;
 }
 
-/** À appeler une fois au démarrage : petite ligne de liens en bas de la carte, Échap pour fermer, adresse partageable (#legal-…). */
-export function initPagesLegales(parent: HTMLElement | null) {
-  (parent ?? document.body).append(liensLegaux("lg-liens lg-pied"));
+/** À appeler une fois au démarrage : Échap pour fermer, adresse partageable (#legal-…). Les liens sous la carte sont dans attributionCarte.ts. */
+export function initPagesLegales() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ouverte) fermerPageLegale(); });
   const depuisAdresse = () => { const id = HASH[location.hash]; if (id) ouvrirPageLegale(id); };
   window.addEventListener("hashchange", depuisAdresse);

@@ -3,6 +3,7 @@
 // (construites par scripts/subdivisions/, sources dans docs/sources/carte.md). Affichage propre à chaque visiteur.
 import L from "leaflet";
 import "./subdivisions.css";
+import { CREDIT_EUROGEOGRAPHICS } from "./attributionCarte";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
 import { complementsDe, lignesDe, PRECISIONS, separer, traits as epaisseurs, type Proprietes } from "./subdivisionsModel";
@@ -138,7 +139,7 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
   masquer.hidden = true;
 
   function poser(m: Montre): void {
-    const pose: Pose = { montre: m, calque: L.layerGroup(), couches: [], lignes: [] };
+    const pose: Pose = { montre: m, calque: L.layerGroup([], m.fichier.startsWith("DNK") ? { attribution: CREDIT_EUROGEOGRAPHICS } : {}), couches: [], lignes: [] };
     calques.set(m.iso3, pose);
     const calque = pose.calque;
     charger(m.fichier)

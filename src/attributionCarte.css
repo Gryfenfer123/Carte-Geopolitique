@@ -1,0 +1,7 @@
+/* Sur écran étroit la ligne de crédits tient sur deux lignes : les boutons du bas passent au-dessus. */
+@media (max-width: 700px) {
+  #stage .leaflet-control-attribution { line-height: 1.35; text-align: right; }
+  #stage #shell-dock { bottom: 38px; }
+  #stage #controls { bottom: 90px; }
+  #stage #rail { bottom: 212px; }
+}

@@ -86,6 +86,7 @@ import { initNavHistory } from "./design/navHistory";
 import { ANCRE } from "./portSymbole";
 import { suivreTailleSymboles } from "./tailleSymboles";
 import { echelleSymboles } from "./tailleSymbolesModel";
+import { attributionMinimale, CREDIT_IMAGERIE, CREDIT_OSM } from "./attributionCarte";
 import { chargerFleuvesEurope, fleuvesVisibles, type Fleuve } from "./fleuvesEurope";
 
 // ---------------------------------------------------------------------------
@@ -98,7 +99,7 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 // Coquille HTML — reconstruite pour reprendre, ID pour ID et classe pour
 // classe, la structure de l'artifact source (Project Hailperry :
 // #stage/header/#bottom-panel+#legend/#controls/#search/
-// rangée d'icônes bas-droite/#tooltip/#source/#link-banner). Les panneaux
+// rangée d'icônes bas-droite/#tooltip/#link-banner). Les panneaux
 // latéraux complexes (#fiche-panel, #groups-panel, #indicators-panel,
 // #appearance-panel, #chronologie-panel, #notions-panel, #link-editor,
 // #dossier-view, #custom-dialog-overlay...) ne sont PAS ici : ils sont
@@ -200,7 +201,7 @@ const authPanelBody = document.getElementById("auth-panel-body")! as HTMLDivElem
 const authClose = document.getElementById("auth-close")! as HTMLButtonElement;
 
 // Écrans de compte (connexion, inscription, mot de passe oublié, mon compte) : voir src/comptes/ecrans.ts
-initPagesLegales(document.getElementById("source")?.parentElement ?? null);
+initPagesLegales();
 const comptes = initComptes({
   supabase,
   conteneur: authPanelBody,
@@ -401,12 +402,13 @@ const satelliteLayer = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {
     attribution:
-      '&copy; <a href="https://www.esri.com">Esri</a> — Esri, Maxar, Earthstar Geographics, GIS User Community',
+      CREDIT_IMAGERIE,
     maxZoom: 19,
     crossOrigin: "anonymous",
   }
 );
 satelliteLayer.addTo(map);
+attributionMinimale(map);
 
 // --- Boutons de zoom (#controls) --------------------------------------------
 document.getElementById("zoom-in")!.addEventListener("click", () => map.zoomIn());
@@ -1820,6 +1822,8 @@ document.getElementById("toggle-rivers-lakes")!.addEventListener("change", (e) =
   setLayerVisible(gRivers, show);
   setLayerVisible(gRiversHit, show);
   setLayerVisible(gLakes, show);
+  // Quelques fleuves viennent d'OpenStreetMap : crédit obligatoire tant qu'ils sont affichés.
+  map.attributionControl[show ? "addAttribution" : "removeAttribution"](CREDIT_OSM);
   redrawInfraLayers();
 });
 

@@ -19,6 +19,7 @@ import { choisirEtiquettes, largeurEstimeeNom } from "./historiqueComparaisonMod
 import type { Boite } from "./historiqueComparaisonModel";
 import { decrireLigne, titreSurvol } from "./historiqueInfos";
 import type { DescriptionLigne } from "./historiqueInfos";
+import { attributionMinimale } from "./attributionCarte";
 
 const STYLE_NORMAL = { weight: 1, fillOpacity: 0.55, opacity: 0.9 };
 const STYLE_SURVOL = { weight: 2.2, fillOpacity: 0.78, opacity: 1 };
@@ -94,6 +95,7 @@ export function creerVue(conteneur: HTMLElement, options: OptionsVue): VueHistor
     maxBoundsViscosity: 0.8,
   });
   ajouterFonds(carte);
+  attributionMinimale(carte);
   const couchePolygones = L.featureGroup().addTo(carte);
   const coucheEtiquettes = L.layerGroup().addTo(carte);
   carte.fitBounds(options.bornes, { animate: false, padding: [16, 16] });

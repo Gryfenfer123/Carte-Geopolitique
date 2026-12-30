@@ -3,7 +3,7 @@
    bascule de fond de carte, rangée d'icônes bas-droite, infobulle, puces de
    légende) — reconstruite ID pour ID / classe pour classe sur celle de
    l'artifact source (Project Hailperry, #stage/header/#bottom-panel/
-   #controls/#search/#tooltip/#source/#scale-hint/.chip),
+   #controls/#search/#tooltip/#scale-hint/.chip),
    remplaçant l'ancienne coquille ad-hoc (.map-legend/.legend-chip/
    .entity-tooltip/aside.side-panel...) de ce portage. Toutes les positions
    `absolute` ci-dessous sont relatives à .map-wrap (voir plus haut) : dans
@@ -210,20 +210,6 @@
 }
 .historical-tooltip::before { display: none; }
 
-#source {
-  /* BUG (2026-10-03, re-signalé par Martin : "les menus chevauchent le
-     texte de la carte... World image...") : ce bloc partageait la MÊME
-     ligne (bottom:56px) que la rangée d'icônes bas-droite ci-dessous —
-     pointer-events:none évitait de bloquer les clics, mais visuellement
-     le texte d'attribution (jusqu'à 260px de large) passait bel et bien
-     SOUS les boutons ronds de cette rangée, les coupant en plein milieu
-     de mots par endroits. Remonté sur sa propre ligne, au-dessus de la
-     rangée d'icônes (qui culmine à bottom:56+34=90px), avec une marge de
-     respiration. */
-  position: absolute; right: 16px; bottom: 96px;
-  font-size: 11px; color: var(--text-dim); text-align: right; max-width: 260px; z-index: 14;
-  pointer-events: none;
-}
 
 /* --- Rangée d'icônes bas-droite (groupes/indicateurs/apparence/poi/
    export/comparateur/recherche-dossiers/notions/export-tout), empilée

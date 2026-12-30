@@ -9,5 +9,5 @@ export function ajouterFonds(carte: L.Map): void {
   L.tileLayer(
     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
     { maxZoom: 9, maxNativeZoom: 9,
-      attribution: '&copy; <a href="https://www.esri.com">Esri</a> — Shaded Relief (Esri, USGS, NOAA)' }).addTo(carte);
+      attribution: 'Relief : <a href="https://www.esri.com">Esri</a>, USGS, NOAA' }).addTo(carte);
 }

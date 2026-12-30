@@ -120,7 +120,6 @@ export const GABARIT_APPLICATION = `
       </div>
     </div>
 
-    <div id="source">Esri World Imagery &middot; Natural Earth (fronti&egrave;res, capitales, fleuves) &middot; &copy; OpenStreetMap (quelques fleuves, ODbL) &middot; Lloyd's List / World Shipping Council 2024 &middot; Eurostat (&copy; EuroGeographics), ONS, IBGE, US Census, INSEE, Stats NZ (CC BY), Tailte &Eacute;ireann (CC BY), OCHA/BPS (CC BY-IGO), Statistics Korea / admdongkor (CC BY) &middot; GeoNames (CC BY) &middot; Marine Regions (CC BY)</div>
 
     <div class="auth-panel" id="auth-panel" hidden>
       <button class="auth-close" id="auth-close" type="button" aria-label="Fermer">&times;</button>

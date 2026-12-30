@@ -52,6 +52,7 @@ import {
   nomDeLigne,
 } from "./historiqueModel";
 import type { HistoriqueIndex, Ligne, NomsFr, TraceDecodee } from "./historiqueModel";
+import { attributionMinimale } from "./attributionCarte";
 
 const REGIONS: { nom: string; bornes: L.LatLngBoundsLiteral }[] = [
   { nom: "Monde", bornes: [[-58, -170], [78, 180]] },
@@ -160,6 +161,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     });
     // Fonds de carte : voir historiqueFonds.ts (sans frontières ni noms de pays modernes ; relief sombre par défaut).
     ajouterFonds(carte);
+    attributionMinimale(carte);
     couchePolygones = L.featureGroup().addTo(carte);
     coucheEtiquettes = L.layerGroup().addTo(carte);
     carte.fitBounds(REGIONS[0].bornes);

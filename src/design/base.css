@@ -183,12 +183,6 @@ input[type="range"] { accent-color: var(--d-ink); }
 .leaflet-popup-content-wrapper { background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); }
 .leaflet-popup-tip { background: var(--d-paper); border: 0; }
 .country-popup .name { font-family: var(--font-display); color: var(--d-ink); }
-#source {
-  /* Juste au-dessus de l'attribution Leaflet : l'ancienne rangée d'icônes en bas à droite n'existe plus (menu de gauche) */
-  right: 16px; bottom: 28px; max-width: min(420px, calc(100vw - 32px));
-  background: var(--map-glass); color: var(--map-glass-ink); border-radius: var(--d-r-s);
-  padding: 3px 9px; font-size: 10.5px; line-height: 1.4;
-}
 .tile-fallback-note { background: var(--d-paper); color: var(--d-ink); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); }
 
 /* ---------- Fenêtres de dialogue ---------- */

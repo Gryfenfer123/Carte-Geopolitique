@@ -68,6 +68,7 @@ export function ouvrirPlan(ville: VillePlan): void {
 
   const carte = L.map(fond, { zoomControl: false, preferCanvas: true, zoomSnap: 0.5 });
   L.control.zoom({ position: "bottomright" }).addTo(carte);
+  carte.attributionControl.setPrefix(false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>' }).addTo(carte);
   const vueGenerale = () => carte.fitBounds([[boite[0], boite[1]], [boite[2], boite[3]]]);
   vueGenerale();
