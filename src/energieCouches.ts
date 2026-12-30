@@ -4,13 +4,13 @@
 import L from "leaflet";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { CHOIX_NIVEAU, COUCHES_ENERGIE, FAMILLES_ENERGIE, capaciteTexte, epaisseurNiveau, niveauPipeline, niveauSite, nomPipeline, rayonNiveau, styleStatut } from "./energieModel";
-import type { ChoixNiveau, CoucheEnergie, CoucheEnergieId, Pipeline, SiteEnergie } from "./energieModel";
+import { ANNEES_PASSAGES, CHOIX_NIVEAU, COUCHES_ENERGIE, FAMILLES_ENERGIE, capaciteTexte, epaisseurNiveau, niveauPipeline, niveauSite, nomAnnee, nomPipeline, rayonNiveau, rayonPassage, styleStatut } from "./energieModel";
+import type { ChoixNiveau, CoucheEnergie, CoucheEnergieId, Passage, Pipeline, SiteEnergie } from "./energieModel";
 
 export type OptionsEnergie = { survol: (event: MouseEvent, texte: string) => void; finSurvol: () => void; carte: CarteFiches };
 
 const choisies = new Set<CoucheEnergieId>();
-const donnees = new Map<CoucheEnergieId, (Pipeline | SiteEnergie)[]>();
+const donnees = new Map<CoucheEnergieId, (Pipeline | SiteEnergie | Passage)[]>();
 const groupes = new Map<CoucheEnergieId, L.LayerGroup>();
 let actif = true;
 let niveau: ChoixNiveau = "principaux";
@@ -50,6 +50,21 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): {
     });
   }
 
+  function apercuPassage(p: Passage): void {
+    const lignes: [string, string][] = ANNEES_PASSAGES.map((a) => [`Pétrole ${nomAnnee(a)}`, `${p.petrole[a]} millions de barils par jour`]);
+    if (p.gnl) for (const a of ["2023", "2024", "1H25"]) lignes.push([`GNL ${nomAnnee(a)}`, `${p.gnl[a]} milliards de pieds cubes par jour`]);
+    montrerApercu({
+      categorie: "ressource",
+      slug: "passage-" + p.n,
+      nom: p.n,
+      type: "Passage maritime stratégique",
+      lignes,
+      sansFiche: true,
+      note: "Source : EIA (agence américaine de l'énergie), « World Oil Transit Chokepoints », mise à jour du 3 mars 2026, d'après le suivi des pétroliers Vortexa. Pétrole brut, condensats et produits pétroliers. Panama : année budgétaire (octobre–septembre) ; Danois : sans le canal de Kiel.",
+      carte: o.carte,
+    });
+  }
+
   function apercuSite(c: CoucheEnergie, s: SiteEnergie): void {
     const lignes: [string, string][] = [["Statut", s.st], ["Pays", s.pays || "non précisé"]];
     if (s.cap != null) lignes.push(["Capacité", `${s.cap.toLocaleString("fr-FR")} ${s.capu}`]);
@@ -69,9 +84,24 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): {
     });
   }
 
-  function dessiner(c: CoucheEnergie, l: (Pipeline | SiteEnergie)[]): L.LayerGroup {
+  function dessiner(c: CoucheEnergie, l: (Pipeline | SiteEnergie | Passage)[]): L.LayerGroup {
     const g = L.layerGroup();
     const m = max();
+    if (c.id === "passages") {
+      for (const p of l as Passage[]) {
+        const v = p.petrole["2024"];
+        const cm = L.circleMarker(p.ll, { renderer: rendu, radius: rayonPassage(v), color: c.couleur, weight: 2, fillColor: c.couleur, fillOpacity: 0.3 });
+        const texte = `${p.n} : ${v} millions de barils par jour (2024)`;
+        cm.on("mouseover", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
+        cm.on("mouseout", () => o.finSurvol());
+        cm.on("click", (e) => {
+          L.DomEvent.stopPropagation(e);
+          apercuPassage(p);
+        });
+        g.addLayer(cm);
+      }
+      return g;
+    }
     if (!c.points) {
       for (const p of l as Pipeline[]) {
         const nv = niveauPipeline(p);
@@ -123,7 +153,7 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): {
         try {
           let l = donnees.get(c.id);
           if (!l) {
-            l = (await (await fetch(import.meta.env.BASE_URL + "data/raw/energie/" + c.fichier)).json()) as (Pipeline | SiteEnergie)[];
+            l = (await (await fetch(import.meta.env.BASE_URL + "data/raw/energie/" + c.fichier)).json()) as (Pipeline | SiteEnergie | Passage)[];
             donnees.set(c.id, l);
             compte[c.id] = l.length;
           }

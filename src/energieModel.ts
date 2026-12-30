@@ -1,7 +1,7 @@
 // Couches « énergie » de la carte (demande de Martin, 2026-12-30) : logique pure, sans DOM.
 // Première couche : tracés réels des gazoducs et oléoducs (GEM, CC BY 4.0), scripts/energie/pipelines.py.
 
-export type CoucheEnergieId = "pipelines-gaz" | "pipelines-petrole" | "gnl" | "nucleaire" | "centrales-charbon" | "centrales-gaz" | "acieries" | "terminaux-charbon";
+export type CoucheEnergieId = "pipelines-gaz" | "pipelines-petrole" | "gnl" | "nucleaire" | "centrales-charbon" | "centrales-gaz" | "acieries" | "terminaux-charbon" | "passages";
 
 export type Pipeline = {
   k: string;
@@ -31,6 +31,7 @@ export type SiteEnergie = { k: string; n: string; ll: [number, number]; pays: st
 export const COUCHES_ENERGIE: CoucheEnergie[] = [
   { id: "pipelines-gaz", nom: "Gazoducs", fichier: "pipelines-gaz.json", couleur: "#2f86e8", note: "tracés réels, GEM", famille: "Transporter" },
   { id: "pipelines-petrole", nom: "Oléoducs et NGL", fichier: "pipelines-petrole.json", couleur: "#6b4423", note: "pétrole et liquides de gaz, GEM", famille: "Transporter" },
+  { id: "passages", nom: "Passages maritimes (volumes)", fichier: "passages-maritimes.json", couleur: "#0b5fa5", note: "EIA, 2024", famille: "Transporter" },
   { id: "gnl", nom: "Terminaux GNL", fichier: "gnl.json", couleur: "#13a8b8", note: "GEM", famille: "Transporter", points: { type: "Terminal de gaz naturel liquéfié", seuils: [10, 3] } },
   { id: "terminaux-charbon", nom: "Terminaux charbon", fichier: "terminaux-charbon.json", couleur: "#444b57", note: "GEM, 2024", famille: "Transporter", points: { type: "Terminal charbonnier", seuils: [30, 10] } },
   { id: "nucleaire", nom: "Centrales nucléaires", fichier: "nucleaire.json", couleur: "#d4a017", note: "GEM", famille: "Transformer et consommer", points: { type: "Centrale nucléaire", seuils: [2000, 800] } },
@@ -87,3 +88,10 @@ export function niveauSite(s: SiteEnergie, seuils: [number, number]): NiveauPipe
   return c >= seuils[0] ? 1 : c >= seuils[1] ? 2 : 3;
 }
 export const rayonNiveau = (n: NiveauPipeline): number => (n === 1 ? 8 : n === 2 ? 6 : 4);
+
+/** Passage maritime stratégique avec les volumes de pétrole (millions de barils par jour) et de GNL (milliards de pieds cubes par jour) : source EIA. */
+export type Passage = { n: string; ll: [number, number]; petrole: Record<string, number>; gnl: Record<string, number> | null };
+export const ANNEES_PASSAGES = ["2020", "2021", "2022", "2023", "2024", "1H25"];
+export const nomAnnee = (a: string): string => (a === "1H25" ? "1er semestre 2025" : a);
+/** Rayon du disque : surface proportionnelle au volume (24 Mb/j ≈ 30 px). */
+export const rayonPassage = (mbj: number): number => Math.max(7, 30 * Math.sqrt(mbj / 24));
