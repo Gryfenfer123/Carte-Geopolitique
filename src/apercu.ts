@@ -110,7 +110,7 @@ function dessiner(a: Apercu): void {
   if (a.edition) {
     // ZEE : le même bouton rectangulaire « Modifier » que les autres fiches (demande de Martin, 2026-12-30).
     const zee = a.edition.categorie === "zee";
-    const modifier = bouton(zee ? "btn-small edit-control" : "ap-modifier edit-control", zee ? "Modifier" : "", () => editerLignes(a));
+    const modifier = bouton(zee ? "btn-small edit-control ap-modifier-zee" : "ap-modifier edit-control", zee ? "Modifier" : "", () => editerLignes(a));
     if (!zee) modifier.innerHTML = CRAYON;
     modifier.title = "Modifier cet encadré";
     modifier.setAttribute("aria-label", "Modifier cet encadré");

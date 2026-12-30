@@ -7,3 +7,6 @@
 /* Enregistrer et Annuler : même hauteur, même ligne ; « Revenir à l'original » en dessous. */
 #infra-panel .fe-ed-actions > button { flex: 1 1 0; min-width: 0; height: 38px; margin: 0; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; }
 #infra-panel .fe-ed-actions > .fe-ed-reset { flex-basis: 100%; }
+
+/* « Modifier » d'une ZEE : la taille des autres boutons « Modifier », pas celle de « Enregistrer / Annuler » (actionsEdition.css). */
+#infra-panel .ap-actions > .btn-small.ap-modifier-zee { flex: none; min-height: 0; padding: 7px 11px; font: 600 12.5px/1 var(--font-ui); }
