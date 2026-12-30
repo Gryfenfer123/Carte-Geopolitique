@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "تحقّق قبل التأكيد.",
   "Suppression effectuée": "تم الحذف",
   "Langue et région": "اللغة والمنطقة",
-  "Accessibilité": "إمكانية الوصول"
+  "Accessibilité": "إمكانية الوصول",
+ "Rechercher une source par mots-clés…": "ابحث عن مصدر بالكلمات المفتاحية…",
+ "Effacer la recherche": "مسح البحث",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "لا يوجد مصدر يطابق بحثك. جرّب كلمات مفتاحية أخرى.",
+ "1 résultat": "نتيجة واحدة",
+ "{} résultats": "عدد النتائج: {}",
+ "Source générale": "مصدر عام",
+ "Citée dans un dossier": "مذكور في ملف",
+ "Autre source du site": "مصدر آخر في الموقع"
 }

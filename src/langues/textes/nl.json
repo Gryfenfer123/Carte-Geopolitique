@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "Controleer voor u bevestigt.",
   "Suppression effectuée": "Verwijderd",
   "Langue et région": "Taal en regio",
-  "Accessibilité": "Toegankelijkheid"
+  "Accessibilité": "Toegankelijkheid",
+ "Rechercher une source par mots-clés…": "Zoek een bron op trefwoorden…",
+ "Effacer la recherche": "Zoekopdracht wissen",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "Geen enkele bron komt overeen met uw zoekopdracht. Probeer andere trefwoorden.",
+ "1 résultat": "1 resultaat",
+ "{} résultats": "{} resultaten",
+ "Source générale": "Algemene bron",
+ "Citée dans un dossier": "Geciteerd in een dossier",
+ "Autre source du site": "Andere bron van de site"
 }

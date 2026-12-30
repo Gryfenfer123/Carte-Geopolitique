@@ -125,3 +125,11 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
   nouveau format à sa réouverture.
   Vérifié : `check:repo`, `build`, tous les `test:*`, navigateur d'essai (réglages, fuseau Tokyo, réinitialisation).
   Non vérifié : chaque écran avec un format non standard, vrai compte.
+
+## 2026-12-30 — Recherche par mots-clés dans l'onglet « Sources » (Global 5)
+- `src/rechercheSourcesModel.ts` (classement, sans DOM) et `src/rechercheSources.ts` (barre, résultats, surlignage).
+- Ne cherche que dans les références du volet Sources, sans base ni index supplémentaire. Aucune référence modifiée.
+- Champs cherchés : titre, fiche citante et son pays/organisation, mots-clés de la fiche, usage (autres sources), adresse du lien.
+  Les références n'ont pas de champs « auteur », « date » ou « type » : on n'en invente pas.
+- Équivalences courtes (ONU/Nations unies, OTAN/NATO, etc.) : liste `EQUIVALENTS`.
+- Essai : `npm run test:recherche-sources` ; essai à l'écran (ordinateur et 360 px).

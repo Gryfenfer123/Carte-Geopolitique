@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "Check before confirming.",
   "Suppression effectuée": "Deleted",
   "Langue et région": "Language and region",
-  "Accessibilité": "Accessibility"
+  "Accessibilité": "Accessibility",
+ "Rechercher une source par mots-clés…": "Search a source by keywords…",
+ "Effacer la recherche": "Clear search",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "No source matches your search. Try other keywords.",
+ "1 résultat": "1 result",
+ "{} résultats": "{} results",
+ "Source générale": "General source",
+ "Citée dans un dossier": "Cited in a file",
+ "Autre source du site": "Other site source"
 }

@@ -31,6 +31,7 @@ import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
 import { tamponMemoire } from "./memoireDonnees";
 import { confirmerSuppression } from "./confirmerSuppression";
+import { installerRechercheSources } from "./rechercheSources";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -397,14 +398,14 @@ export function initSearchSystem(deps: {
   // dossier.ts), tous dossiers confondus. Une entrée avec plusieurs sources
   // donne plusieurs lignes (une par source), chacune cliquable vers
   // l'entrée qui la cite.
-  type SourceCitation = { entry: UnifiedSearchResult & { kind: "dossier-entry" }; source: SourceRefLite; contexte?: string };
+  type SourceCitation = { entry: UnifiedSearchResult & { kind: "dossier-entry" }; source: SourceRefLite; contexte?: string; mots?: string };
   function buildSourceCitations(): SourceCitation[] {
     if (!dossierIndexCache) return [];
     const out: SourceCitation[] = [];
     dossierIndexCache.entries.forEach((row) => {
       (row.sources || []).forEach((source) => {
         if (!source?.label) return;
-        out.push({ entry: dossierEntryRowToResult(row), source });
+        out.push({ entry: dossierEntryRowToResult(row), source, mots: (row.tags || []).join(" ") });
       });
       // Hémicycle : sa source (texte libre) n'est plus écrite sous le dessin, elle est regroupée ici.
       const srcHemi = row.type === "hemicycle" ? (row.hemicycle_data?.source || "").trim() : "";
@@ -704,6 +705,7 @@ export function initSearchSystem(deps: {
   }
 
   async function renderSourcesPanel() {
+    installerRechercheSources();
     const manualList = document.getElementById("sources-manual-list")!;
     const entriesList = document.getElementById("sources-entries-list")!;
     manualList.innerHTML = '<p class="muted">Chargement…</p>';
@@ -748,12 +750,13 @@ export function initSearchSystem(deps: {
     if (!siteSources.length) manualList.innerHTML = '<p class="muted">Aucune source générale pour le moment.</p>';
 
     const citations = [...buildSourceCitations(), ...friseCitations];
-    citations.forEach(({ entry, source, contexte }) => {
+    citations.forEach(({ entry, source, contexte, mots }) => {
       const row = document.createElement("div");
       row.className = "source-row-item";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "source-row-entry-btn";
+      if (mots) row.dataset.mots = mots; // mots-clés de la fiche citante, pour la recherche du volet
       const a = document.createElement("span");
       a.textContent = source.label;
       const sub = document.createElement("span");

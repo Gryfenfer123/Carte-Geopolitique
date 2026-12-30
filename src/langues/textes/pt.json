@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "Verifique antes de confirmar.",
   "Suppression effectuée": "Eliminado",
   "Langue et région": "Idioma e região",
-  "Accessibilité": "Acessibilidade"
+  "Accessibilité": "Acessibilidade",
+ "Rechercher une source par mots-clés…": "Pesquisar uma fonte por palavras-chave…",
+ "Effacer la recherche": "Limpar a pesquisa",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "Nenhuma fonte corresponde à sua pesquisa. Experimente outras palavras-chave.",
+ "1 résultat": "1 resultado",
+ "{} résultats": "{} resultados",
+ "Source générale": "Fonte geral",
+ "Citée dans un dossier": "Citada num dossiê",
+ "Autre source du site": "Outra fonte do site"
 }

@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "Vor dem Bestätigen prüfen.",
   "Suppression effectuée": "Gelöscht",
   "Langue et région": "Sprache und Region",
-  "Accessibilité": "Barrierefreiheit"
+  "Accessibilité": "Barrierefreiheit",
+ "Rechercher une source par mots-clés…": "Quelle nach Stichwörtern suchen…",
+ "Effacer la recherche": "Suche löschen",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "Keine Quelle entspricht Ihrer Suche. Versuchen Sie andere Stichwörter.",
+ "1 résultat": "1 Ergebnis",
+ "{} résultats": "{} Ergebnisse",
+ "Source générale": "Allgemeine Quelle",
+ "Citée dans un dossier": "In einem Dossier zitiert",
+ "Autre source du site": "Weitere Quelle der Website"
 }

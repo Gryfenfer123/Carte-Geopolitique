@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "确认前请核对。",
   "Suppression effectuée": "已删除",
   "Langue et région": "语言和地区",
-  "Accessibilité": "无障碍"
+  "Accessibilité": "无障碍",
+ "Rechercher une source par mots-clés…": "按关键词搜索来源…",
+ "Effacer la recherche": "清除搜索",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "没有符合搜索条件的来源。请尝试其他关键词。",
+ "1 résultat": "1 条结果",
+ "{} résultats": "{} 条结果",
+ "Source générale": "一般来源",
+ "Citée dans un dossier": "档案中引用",
+ "Autre source du site": "网站其他来源"
 }

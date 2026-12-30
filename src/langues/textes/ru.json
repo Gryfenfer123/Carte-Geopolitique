@@ -286,5 +286,13 @@
   "Vérifiez avant de confirmer.": "Проверьте перед подтверждением.",
   "Suppression effectuée": "Удалено",
   "Langue et région": "Язык и регион",
-  "Accessibilité": "Специальные возможности"
+  "Accessibilité": "Специальные возможности",
+ "Rechercher une source par mots-clés…": "Поиск источника по ключевым словам…",
+ "Effacer la recherche": "Очистить поиск",
+ "Aucune source ne correspond à votre recherche. Essayez avec d’autres mots-clés.": "Ни один источник не соответствует запросу. Попробуйте другие ключевые слова.",
+ "1 résultat": "1 результат",
+ "{} résultats": "Результатов: {}",
+ "Source générale": "Общий источник",
+ "Citée dans un dossier": "Цитируется в досье",
+ "Autre source du site": "Другой источник сайта"
 }
