@@ -80,3 +80,11 @@ Même style, survol, clic et fiche que les fleuves existants. Liens et sources :
 Limites : liste non exhaustive (ce que Natural Earth contient, plus 11 cours d'eau d'OpenStreetMap) ; certains cours d'eau en plusieurs
 morceaux ou sous deux orthographes ; la confluence affluent/fleuve n'est pas décrite dans les fiches.
 Vérifié : `check:repo`, `build`, navigateur d'essai (affichage aux zooms successifs, France). Non vérifié : site en ligne, téléphone, chaque tracé un par un.
+
+## 2026-12-30 (conversation « Global 4 ») — liens automatiques : noms propres seulement
+Demande de Martin. Les liens sont calculés à l'affichage (jamais enregistrés) : la règle vaut donc pour les anciens textes comme pour les nouveaux,
+et les liens posés à la main ne sont pas touchés. `src/nomPropre.ts` décide à partir du titre de la fiche (mot du dictionnaire, lieu connu, titre de
+chapitre « Économie de… ») et de l'écriture dans la phrase ; pays et personnes des arbres sont toujours des noms. Dictionnaire :
+`MOTS_COMMUNS_FR.txt` (environ 170 Ko transférés, chargé avec l'index des liens). Corrigé au passage : les noms commençant par une lettre accentuée
+(« États-Unis ») n'étaient jamais liés. Limites : une expression nommée écrite tout en minuscules et absente de la petite liste (`NOMMES`) n'est pas liée ;
+un titre fait d'un seul mot courant (« Islam ») ne l'est jamais. Vérifié : `npm run test:liens`, `build`. Non vérifié : sur les vrais textes du site.

@@ -32,6 +32,8 @@
 import { fetchAll } from "./fetchAll";
 import { tamponMemoire } from "./memoireDonnees";
 import { findMatches, type Matcher } from "./autoLinkMatcher";
+import { occurrenceValide, regleDeLien, type RegleLien, type Vocabulaire } from "./nomPropre";
+import { chargerVocabulaire, vocabulaireCharge } from "./nomPropreDonnees";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DossierOwnerKind } from "./dossier";
 
@@ -42,7 +44,7 @@ export type LinkTarget =
   | { kind: "entry"; ownerType: DossierOwnerKind; ownerId: string; categoryId: string | null; entryId: string }
   | { kind: "genealogy-member"; ownerType: string; ownerId: string; memberId: string };
 
-export type LinkIndexEntry = { label: string; target: LinkTarget };
+export type LinkIndexEntry = { label: string; target: LinkTarget; regle?: RegleLien };
 
 type SectionRow = { id: string; owner_type: DossierOwnerKind; owner_id: string; category_id: string | null; title: string };
 type TextEntryRow = { id: string; owner_type: DossierOwnerKind; owner_id: string; category_id: string | null; title: string | null };
@@ -63,7 +65,10 @@ export function isLinkIndexFresh(): boolean {
 }
 
 export async function ensureLinkIndexLoaded(supabase: SupabaseClient, force = false): Promise<RawCache> {
-  if (cache && !force) return cache;
+  if (cache && !force) {
+    await chargerVocabulaire();
+    return cache;
+  }
   if (loading) return loading;
   const tampon = tamponMemoire(TABLES_INDEX);
   loading = (async () => {
@@ -72,6 +77,7 @@ export async function ensureLinkIndexLoaded(supabase: SupabaseClient, force = fa
       fetchAll<TextEntryRow>((a, b) => supabase.from("dossier_entries").select("id, owner_type, owner_id, category_id, title").eq("type", "text").order("id").range(a, b)),
       fetchAll<MemberRow>((a, b) => supabase.from("genealogy_members").select("id, owner_type, owner_id, name").order("id").range(a, b)),
     ]);
+    await chargerVocabulaire();
     // Lecture échouée : on garde l'ancienne liste plutôt qu'une liste tronquée.
     if (cache && (secRes.error || entRes.error || memRes.error)) return cache;
     const next: RawCache = { sections: secRes.data, entries: entRes.data, members: memRes.data };
@@ -123,7 +129,17 @@ export function buildLinkIndexEntries(opts: {
   getLinkIndexCache().members.forEach((m) => {
     if (m.name) out.push({ label: m.name, target: { kind: "genealogy-member", ownerType: m.owner_type, ownerId: m.owner_id, memberId: m.id } });
   });
-  return out;
+  return seulementNomsPropres(out, vocabulaireCharge());
+}
+
+// Pays et personnes sont des noms par nature ; les autres titres passent le filtre de nomPropre.ts.
+// Sans dictionnaire (lecture échouée), on ne lie que les pays et les personnes plutôt que des mots courants.
+function seulementNomsPropres(liste: LinkIndexEntry[], v: Vocabulaire | null): LinkIndexEntry[] {
+  return liste.flatMap((e) => {
+    if (e.target.kind === "country" || e.target.kind === "genealogy-member") return [{ ...e, regle: "capitale" as const }];
+    const regle = v ? regleDeLien(e.label.trim(), v) : null;
+    return regle ? [{ ...e, regle }] : [];
+  });
 }
 
 // Rattachement bidirectionnel par nom exact (insensible à la casse) — voir
@@ -158,6 +174,7 @@ export function autoLinkHtml(html: string, matcher: Matcher<LinkIndexEntry>): st
   template.innerHTML = html;
   const frag = template.content;
   const alreadyLinked = new Set<string>();
+  let dejaLu = ""; // texte qui précède, pour savoir si un mot ouvre une phrase
   (function walk(node: Node) {
     Array.from(node.childNodes).forEach((child) => {
       if (child.nodeType === Node.ELEMENT_NODE) {
@@ -167,7 +184,11 @@ export function autoLinkHtml(html: string, matcher: Matcher<LinkIndexEntry>): st
       }
       if (child.nodeType !== Node.TEXT_NODE) return;
       const text = child.textContent || "";
-      const matches = findMatches(matcher, text);
+      const precedent = dejaLu;
+      dejaLu = (dejaLu + text).slice(-200);
+      const matches = findMatches(matcher, text).filter((m) =>
+        occurrenceValide(m.item.regle ?? "libre", text.slice(m.index, m.index + m.length), precedent + text.slice(0, m.index)),
+      );
       if (!matches.length) return;
       const out = document.createDocumentFragment();
       let last = 0;

@@ -38,7 +38,8 @@
     "test:frise-pdf": "tsc src/siteConfig.ts src/pdfProvenance.ts src/pdfVectoriel.ts src/friseExportModel.ts --ignoreConfig --outDir node_modules/.cache/frisepdf --module esnext --target es2022 --lib es2022,dom --moduleResolution bundler --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/frisepdf/package.json && sed -i 's#\"./pdfVectoriel\"#\"./pdfVectoriel.js\"#' node_modules/.cache/frisepdf/friseExportModel.js && node scripts/tests/friseExport.test.mjs",
     "test:legal": "tsc src/legal/markdown.ts --ignoreConfig --outDir node_modules/.cache/legal --rootDir src --module esnext --target es2022 --moduleResolution bundler --strict && echo '{\"type\":\"module\"}' > node_modules/.cache/legal/package.json && node scripts/tests/legal.test.mjs",
     "test:langues": "node scripts/test-langues.mjs",
-    "test:plans": "node --experimental-strip-types scripts/test-plans.mjs"
+    "test:plans": "node --experimental-strip-types scripts/test-plans.mjs",
+    "test:liens": "node --experimental-strip-types scripts/test-liens.ts"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

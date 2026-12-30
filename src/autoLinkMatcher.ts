@@ -6,7 +6,7 @@
 export type Matcher<T> = { byFirst: Map<string, { key: string; item: T }[]> };
 export type Match<T> = { index: number; length: number; item: T };
 
-const WORD = /[A-Za-z0-9_]/; // même définition que \b en JavaScript sans le drapeau « u »
+const WORD = /[\p{L}\p{N}_]/u; // lettres accentuées comprises, sinon « Écosse » ou « États-Unis » ne sont jamais trouvés
 const isWord = (c: string | undefined) => c !== undefined && WORD.test(c);
 const isBoundary = (s: string, i: number) => isWord(s[i - 1]) !== isWord(s[i]);
 // Minuscule caractère par caractère, pour garder les mêmes positions que le texte d'origine.
