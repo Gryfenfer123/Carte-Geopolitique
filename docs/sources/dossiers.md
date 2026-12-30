@@ -24,3 +24,11 @@ Texte et dates fournis par Martin, contrôlés :
 | Photo Saint Georges : © Clicksmith Shutter | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:St_George%27s_day_celebrations_2010_Ashton_Tameside_England.jpg | CC BY 2.0 | idem |
 | Photo Saint André : flickrtickr2009 | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Scottish_Flag.jpg | CC BY 2.0 | idem |
 
+
+## Pastilles d'ouverture « arbre » et « hémicycle » (`src/pictosOuverture.ts`, 2026-12-30)
+Choix de Martin (codes AA2 et HH4). Dessins faits pour le site (formes simples), aucun fichier repris.
+
+| Élément | Inspiration | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Arbre : cases reliées | Game Icons, « family-tree » | https://game-icons.net/ | CC BY 3.0 (idée reprise, dessin refait et simplifié) | bibliothèque d'icônes reconnue |
+| Hémicycle : palais à colonnes | Material Design Icons, « bank » | https://pictogrammers.com/library/mdi/icon/bank/ | Apache 2.0 (dessin refait) | bibliothèque d'icônes reconnue |

@@ -1,6 +1,7 @@
 # Chantier « dossiers » — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-30 (Global 4) — Encadrés d'ouverture des arbres et des hémicycles : nouvelles pastilles « timbre rond » choisies par Martin (`pictosOuverture.ts`/`.css`). La frise garde son dessin en attendant son choix.
 - 2026-12-30 — **Encyclopédie › Géographie : fleuves, lacs et ressources par pays** (demande de Martin) : « Géographie physique › Hydrologie › Fleuves et lacs » et « Géographie environnementale › Ressources naturelles » (`geoNature*.ts`, `dossiers_v4.sql` exécutée). Les vignettes ouvrent les fiches de la carte, rien n'est copié. Pays des fleuves calculés par `scripts/hydro/pays.mjs` (à relancer si les tracés changent). La carte n'a ni Léman, ni lac de Constance, ni Balaton.
 - 2026-12-30 (Global 5) — **Encyclopédie › Géographie › Géographie territoriale** : trois dossiers (subdivisions par terme administratif puis pays ; outre-mer par État ; métropoles par pays, une capitale n'apparaît qu'une fois). `geoDossier.ts` + `geoDossierModel.ts` ; rubriques en base : `supabase/dossiers/dossiers_v3.sql` (exécutée). Les vignettes sont calculées depuis les fichiers de la carte : rien n'est copié. Les subdivisions n'ont pas de fiche complète : la vignette ouvre la même petite fenêtre. Territoires contestés non classés (autre catégorie).
   Petites fiches : bouton « Modifier » rond (subdivisions et ZEE), « Chef-lieu » pour les départements, Enregistrer/Annuler alignés.
