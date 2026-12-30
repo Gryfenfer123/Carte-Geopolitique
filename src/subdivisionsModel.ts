@@ -31,6 +31,13 @@ export const SUBDIVISIONS: Record<string, Niveau[]> = {
   SAU: un("SAU", "les régions"),
   KOR: un("KOR", "les provinces et villes spéciales"),
   IDN: un("IDN", "les provinces"),
+  ZAF: un("ZAF", "les provinces"),
+  NGA: un("NGA", "les États et le territoire fédéral"),
+  EGY: un("EGY", "les gouvernorats"),
+  MAR: un("MAR", "les régions"),
+  CZE: un("CZE", "les régions"),
+  IRN: un("IRN", "les provinces"),
+  DZA: un("DZA", "les wilayas"),
   // Au 1er janvier 2027, la loi fusionne les régions de la Capitale et de Sjælland : le bon découpage est choisi à la date du jour.
   DNK: un(Date.now() >= Date.parse("2027-01-01T00:00:00+01:00") ? "DNK-2027" : "DNK", "les régions"),
   NZL: [
@@ -53,7 +60,13 @@ export const PRECISIONS: Record<string, string> = {
   IRL: "L'Irlande du Nord fait partie du Royaume-Uni.",
   NZL: "Les îles Chatham ont leur propre conseil et ne font partie d'aucune région.",
   NLD: "Les trois communes à statut particulier des Caraïbes ne sont pas des provinces.",
+  MAR: "Les régions de Laâyoune-Sakia El Hamra et de Dakhla-Oued Ed-Dahab sont administrées par le Maroc mais couvrent en grande partie le Sahara occidental, dont le statut n'est pas réglé (territoire non autonome selon l'ONU). Leur tracé est celui de l'administration marocaine et ne vaut pas reconnaissance.",
+  DZA: "Depuis la loi du 4 avril 2026, l'Algérie compte 69 wilayas. Pendant la période de transition, les wilayas d'origine continuent d'exercer leurs compétences dans les nouvelles.",
+  NGA: "Le territoire de la capitale fédérale (Abuja) n'est pas un État : il dépend directement de l'État fédéral.",
 };
+
+/** Découpages dont le centre administratif s'appelle « chef-lieu » plutôt que « capitale ». */
+export const CHEF_LIEU = new Set(["FRA-departements", "DZA", "MAR"]);
 
 export type Proprietes = {
   id: string;
@@ -75,7 +88,7 @@ const surface = (km2: number) => {
 export function lignesDe(p: Proprietes, pays: string, fichier = ""): [string, string][] {
   const l: [string, string][] = [["Pays", pays]];
   if (p.local && p.local !== p.nom) l.push(["Nom d'origine", p.local]);
-  if (p.capitale) l.push([fichier === "FRA-departements" ? "Chef-lieu" : "Capitale", p.capitale]);
+  if (p.capitale) l.push([CHEF_LIEU.has(fichier) ? "Chef-lieu" : "Capitale", p.capitale]);
   if (p.population) l.push(["Population", `${nombre(p.population)} habitants${p.anneePop ? ` (${p.anneePop})` : ""}`]);
   if (p.superficie) l.push(["Superficie", surface(p.superficie)]);
   return l;

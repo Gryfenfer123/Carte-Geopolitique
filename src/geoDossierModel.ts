@@ -9,6 +9,7 @@ const TYPE: Record<string, string> = {
   "FRA-departements": "Départements", CHE: "Cantons", DEU: "Länder", AUT: "Länder", JPN: "Préfectures", POL: "Voïvodies",
   ESP: "Communautés autonomes", PRT: "Districts", GBR: "Comtés et districts", IRL: "Comtés", GRC: "Périphéries", RUS: "Sujets fédéraux",
   "NZL-territoires": "Autorités territoriales",
+  ZAF: "Provinces", IRN: "Provinces", NGA: "États et territoire fédéral", EGY: "Gouvernorats", MAR: "Régions", CZE: "Régions", DZA: "Wilayas",
 };
 
 export type Decoupage = { type: string; iso3: string; fichier: string };

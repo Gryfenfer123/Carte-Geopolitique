@@ -7,6 +7,12 @@ const d = decoupages();
 assert.equal(d.length, Object.values(SUBDIVISIONS).flat().length, "tous les découpages de la carte sont classés");
 assert.ok(d.every((x) => x.type !== "Autres subdivisions"), "chaque découpage a son terme propre");
 assert.deepEqual(d.filter((x) => x.iso3 === "FRA").map((x) => x.type).sort(), ["Départements", "Régions"]);
+// Sept pays ajoutés le 2026-12-30 : chacun a son terme administratif propre (pas de regroupement générique).
+const termes = Object.fromEntries(d.map((x) => [x.iso3, x.type]));
+assert.deepEqual(
+  ["ZAF", "NGA", "EGY", "MAR", "CZE", "IRN", "DZA"].map((c) => termes[c]),
+  ["Provinces", "États et territoire fédéral", "Gouvernorats", "Régions", "Régions", "Provinces", "Wilayas"],
+);
 assert.deepEqual(blocsDe("Géographie", "Hydrologie"), ["hydro"]);
 assert.deepEqual(blocsDe("Géographie", "Gestion des ressources"), ["ressources"]);
 assert.deepEqual(blocsDe("Économie", "Hydrologie"), [], "rien hors du thème Géographie");

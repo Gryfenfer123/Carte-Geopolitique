@@ -276,3 +276,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Liens avec le reste de l'atlas** : rien de plus pour l'instant ; les liens frises ↔ carte historique (2026-12-27) restent, pas de liens personnes / arbres.
 - **Bloc « Références et données »** (Wikipédia, Wikidata, « pistes de lecture, non contrôlées ») : gardé.
 - Aucun code modifié : ces choix confirment l'état actuel.
+
+## 2026-12-30 — Subdivisions de sept pays de plus (Martin)
+- **Algérie : 69 wilayas** (droit en vigueur depuis la loi n° 26-06 du 4 avril 2026), et non les 58 écrites dans la demande. Réponse de Martin à la question posée.
+- **Maroc** : les 12 régions sont dessinées, y compris Laâyoune-Sakia El Hamra et Dakhla-Oued Ed-Dahab, qui recouvrent le Sahara occidental ; leur statut le dit et l'encadré précise que le tracé ne vaut pas reconnaissance. Différent du traitement de la Crimée (retirée de la Russie) ; **à confirmer par Martin**.
+- Pas de fiche complète pour une subdivision : l'encadré est la fiche (décision antérieure, reprise telle quelle).

@@ -191,6 +191,25 @@ Fichiers `public/data/raw/subdivisions/`, construits par `scripts/subdivisions/`
 **Laissé vide faute de source branchée** : population et superficie du Canada, Mexique, Russie, Inde, Chine, Japon, Australie, Royaume-Uni ; capitales non confirmées par les deux sources ; capitales des districts britanniques.
 Les noms français et les types de statut (`noms.mjs`) sont les dénominations usuelles ; à relire pays par pays si un doute apparaît.
 
+## Subdivisions : Afrique du Sud, Nigeria, Égypte, Maroc, Tchéquie, Iran, Algérie (2026-12-30)
+
+Fichiers `public/data/raw/subdivisions/{ZAF,NGA,EGY,MAR,CZE,IRN,DZA}.json`, construits par `scripts/subdivisions/sept-pays.mjs` (appelé par `construire.mjs`) ; téléchargement : `telecharger.sh` (Natural Earth) et `telecharger-sept-pays.sh` (Maroc, Algérie).
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Tracés Afrique du Sud (9 provinces), Nigeria (36 États + territoire de la capitale fédérale), Égypte (27 gouvernorats, Louxor inclus), Tchéquie (14 régions, Prague incluse), Iran (31 provinces, Alborz incluse) | Natural Earth 5.1.2, « admin 1 » 1:10m | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson | domaine public | jeu cartographique de référence, déjà utilisé pour les autres pays ; les comptes ont été contrôlés un à un (9, 37, 27, 14, 31) ; échelle 1:10 000 000, donc limites généralisées |
+| Tracés du Maroc (12 régions) | geoBoundaries gbOpen, MAR ADM1, d'après OpenStreetMap (Wambacher), millésime 2017 | https://www.geoboundaries.org/api/current/gbOpen/MAR/ADM1/ | ODbL 1.0 | 12 régions comptées ; le découpage de 2015 n'a pas changé depuis ; base collaborative, pas un jeu officiel |
+| Tracés de l'Algérie (69 wilayas) | OpenStreetMap, relations de chaque wilaya (liste dans `sept-pays.mjs`), lues via Nominatim le 2026-12-30 | https://www.openstreetmap.org/copyright | ODbL 1.0 | base collaborative, pas un jeu officiel : aucun jeu de données officiel algérien du découpage de 2026 n'a été trouvé. Contrôles faits : 69 unités, aucun trou, aucun chevauchement (une fois retirées de 5 « wilayas mères » les wilayas nouvelles qu'OpenStreetMap n'en avait pas encore détachées), aire totale égale à celle de Natural Earth à 0,1 % près |
+| Les 11 nouvelles wilayas (numéros 59 à 69, noms, chefs-lieux = ville du même nom) ; passage à 69 wilayas | Journal officiel de la République algérienne n° 40 (2026) ; loi n° 26-06 du 4 avril 2026 (JO n° 25) ; textes lus à travers la presse algérienne (Algérie-Éco, Algérie360, TSA, Radio Algérie), le Journal officiel lui-même n'ayant pas été consulté | https://algerie-eco.com/?p=275096 ; https://www.algerie360.com/nouveau-decoupage-administratif-voici-ce-qui-change-avec-le-passage-a-69-wilayas/ ; https://news.radioalgerie.dz/fr/node/81255 | — | 4 sources concordantes sur la liste et le nombre ; texte officiel non lu directement |
+| Chefs-lieux des 58 premières wilayas | usage constant : le chef-lieu porte le nom de la wilaya (loi n° 84-09 modifiée) ; même règle fixée par le JO n° 40 pour les 11 nouvelles | voir ci-dessus | — | à recouper avec un texte pour les wilayas de 2019 (Béni Abbès, In Salah…) si un doute apparaît |
+| Capitales des provinces sud-africaines, États nigérians, gouvernorats égyptiens, régions tchèques, provinces iraniennes, chefs-lieux des régions marocaines | noms usuels non contestés (voir `sept-pays.mjs`) ; Maroc : décret n° 2-15-40 du 20 février 2015 | — | — | non contestées, mais **non recoupées par une source écrite** : le rapprochement automatique avec Natural Earth + GeoNames n'est pas concluant (noms écrits dans des langues différentes, p. ex. « Alger » et « Algiers »), il n'a signalé aucun désaccord. À relire |
+| Sahara occidental : statut | ONU, liste des territoires non autonomes ; MINURSO (mandat arrêté le 1er novembre 2026) | https://www.un.org/dppa/decolonization/en/nsgt | — | référence |
+
+**Choix de traitement du Sahara occidental (Maroc)** : les deux régions du sud (Laâyoune-Sakia El Hamra, Dakhla-Oued Ed-Dahab) sont dessinées avec le tracé de l'administration marocaine, qui recouvre le Sahara occidental, mais leur statut dit en toutes lettres que le territoire n'est pas réglé, et l'encadré ajoute que le tracé ne vaut pas reconnaissance. Ce n'est pas la règle appliquée à la Crimée (retirée de la Russie) : la demande de Martin demandait explicitement les 12 régions. À confirmer par Martin.
+
+**Laissé vide faute de source branchée** : population et superficie des 7 pays (aucune source officielle retenue pour l'instant ; modifiables dans l'encadré). Noms français et noms d'origine écrits à la main dans `sept-pays.mjs`.
+Aucune subdivision de ces pays n'a de fiche complète : comme pour les autres pays, c'est l'encadré (le même depuis la carte et depuis le dossier du pays) qui en tient lieu.
+
 ## Zones économiques exclusives (2026-12-29)
 
 | Donnée | Source | Lien | Licence | Fiabilité |

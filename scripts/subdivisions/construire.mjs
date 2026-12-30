@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { NOMS, RUSSIE, CHINE, INDE_UT } from "./noms.mjs";
 import { nouveauxPays } from "./nouveaux.mjs";
+import { septPays } from "./sept-pays.mjs";
 
 const src = path.resolve(process.argv[2] ?? ".");
 const sortie = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../public/data/raw/subdivisions");
@@ -185,10 +186,21 @@ const PAYS = {
 };
 
 Object.assign(PAYS, nouveauxPays({ json, u, de, fondre, capitale, popE, aireE, nuts }));
+// Retire d'une wilaya « mère » le territoire de la wilaya nouvelle qui en est tirée (voir sept-pays.mjs).
+function soustraire(mere, enfant) {
+  const a = path.join(src, "tmp_mere.geojson"), b = path.join(src, "tmp_enfant.geojson"), out = path.join(src, "tmp_reste.geojson");
+  const f = (g) => JSON.stringify({ type: "FeatureCollection", features: [{ type: "Feature", properties: { k: 1 }, geometry: g }] });
+  writeFileSync(a, f(mere));
+  writeFileSync(b, f(enfant));
+  mapshaper([a, "-erase", b, "-o", out]);
+  return json("tmp_reste.geojson").features[0].geometry;
+}
+Object.assign(PAYS, septPays({ json, de, soustraire }));
 
 // Nombre d'unités attendu : le script s'arrête si le découpage obtenu ne correspond pas.
 const ATTENDU = { CAN: 13, USA: 51, MEX: 32, BRA: 27, ESP: 19, ITA: 20, PRT: 20, CHE: 26, DEU: 16, BEL: 11, NLD: 12, GBR: 218, AUT: 9, POL: 16, GRC: 14, TUR: 81, RUS: 83, IND: 36, CHN: 33, JPN: 47, AUS: 8, "FRA-regions": 18, "FRA-departements": 101,
-  ARG: 24, SAU: 13, KOR: 16, IDN: 38, IRL: 31, "NZL-regions": 16, "NZL-territoires": 67, DNK: 5, "DNK-2027": 4 };
+  ARG: 24, SAU: 13, KOR: 16, IDN: 38, IRL: 31, "NZL-regions": 16, "NZL-territoires": 67, DNK: 5, "DNK-2027": 4,
+  ZAF: 9, NGA: 37, EGY: 27, MAR: 12, CZE: 14, IRN: 31, DZA: 69 };
 
 const seuls = process.argv.slice(3);
 for (const [nom, faire] of Object.entries(PAYS)) {
@@ -198,7 +210,7 @@ for (const [nom, faire] of Object.entries(PAYS)) {
   const tmp = path.join(src, "tmp_pays.geojson");
   writeFileSync(tmp, JSON.stringify({ type: "FeatureCollection", features }));
   const out = path.join(sortie, nom + ".json");
-  const tol = ["CAN", "RUS"].includes(nom) ? "3500" : ["USA", "BRA", "CHN", "AUS", "IND", "MEX", "ARG", "IDN", "SAU"].includes(nom) ? "2000" : "600";
+  const tol = ["CAN", "RUS"].includes(nom) ? "3500" : ["USA", "BRA", "CHN", "AUS", "IND", "MEX", "ARG", "IDN", "SAU"].includes(nom) ? "2000" : ["DZA", "IRN", "EGY", "NGA", "ZAF"].includes(nom) ? "1000" : "600";
   // gj2008 : sens des anneaux attendu par d3 ; les petites îles sont conservées (keep-shapes).
   mapshaper([tmp, "-simplify", "interval=" + tol, "keep-shapes", "-o", "gj2008", "precision=0.001", out]);
   const n = (k) => features.filter((f) => f.properties[k]).length;

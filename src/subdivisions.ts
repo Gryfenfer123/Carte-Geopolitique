@@ -6,7 +6,7 @@ import "./subdivisions.css";
 import { CREDIT_EUROGEOGRAPHICS } from "./attributionCarte";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { complementsDe, lignesDe, PRECISIONS, separer, traits as epaisseurs, type Proprietes } from "./subdivisionsModel";
+import { CHEF_LIEU, complementsDe, lignesDe, PRECISIONS, separer, traits as epaisseurs, type Proprietes } from "./subdivisionsModel";
 
 type Trait = GeoJSON.Feature<GeoJSON.Geometry, Proprietes>;
 export type OptionsSubdivisions = {
@@ -61,7 +61,7 @@ export function ouvrirEncadreSubdivision(iso3: string, fichier: string, pays: st
       categorie: "subdivision",
       cle: p.id,
       complements: complementsDe(iso3, fichier),
-      renommer: fichier === "FRA-departements" ? { Capitale: "Chef-lieu" } : undefined,
+      renommer: CHEF_LIEU.has(fichier) ? { Capitale: "Chef-lieu" } : undefined,
     },
   });
 }

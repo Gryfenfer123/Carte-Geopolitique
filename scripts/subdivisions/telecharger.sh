@@ -26,3 +26,4 @@ arc nzr.json "$NZ/Regional_Council_2025/FeatureServer/0" "*"
 arc nzt.json "$NZ/Territorial_Authority_2026/FeatureServer/0" "*"
 # Irlande : un polygone par île, donc plusieurs pages de 2000.
 for i in 0 1 2 3 4; do arc irl_$i.json https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/National_Statutory_Boundaries_-_Local_Authorities__Ungeneralised_-_2026/FeatureServer/3 ENG_NAME_VALUE,GLE_NAME_VALUE $((i*2000)); done
+# Sept pays du 2026-12-30 (Maroc, Algérie ; les autres viennent de Natural Earth) : lancer aussi telecharger-sept-pays.sh dans le même dossier.
