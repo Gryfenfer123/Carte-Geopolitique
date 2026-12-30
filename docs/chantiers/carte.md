@@ -106,3 +106,5 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (nuit, 4) — Ressources v7 : or, argent, cuivre, fer = lingots Streamline (CC BY 4.0) recolorés, choisis par Martin ; couleurs de référence USGS notées dans docs/sources/carte.md.
 
 - 2026-12-30 (nuit, 5) — Ressources v8 : zones colorées retirées (demande de Martin) ; regroupements = pictogramme + petit nombre (plus de gros rond), par ressource. Reste : 6 pictogrammes à choisir (cobalt, chrome, nickel, lithium, zinc, graphite), sources à trouver pour 8 ressources.
+
+- 2026-12-30 (nuit, 6) — Ressources v9 : cobalt, chrome, nickel, zinc, lithium, graphite en roche Noto (Apache 2.0) recolorée, dans un même style ; à valider par Martin.
