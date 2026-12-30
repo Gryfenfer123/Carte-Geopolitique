@@ -1,1834 +1,3995 @@
 [
  {
-  "qid": "Q1008",
-  "article": "Ivory Coast",
-  "fichier": "Flag_of_Côte_d'Ivoire.svg",
+  "qid": "Q844750",
+  "article": "Zapotec civilization",
+  "fichier": "Bandera_zapoteca.png",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:flag"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q1009",
-  "article": "Cameroon",
-  "fichier": "Flag_of_Cameroon.svg",
+  "qid": "Q829356",
+  "article": "Makuria",
+  "fichier": "The_flag_of_the_'Kingdom_of_Dongola'_(Makuria)_in_the_\"Book_of_all_kingdoms\"_(C._1350).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q1014",
-  "article": "Liberia",
-  "fichier": "Flag_of_Liberia.svg",
+  "qid": "Q449639",
+  "article": "Alodia",
+  "fichier": "Possible_Flag_of_the_Kingdom_of_Alodia_(c._1350).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q1016",
-  "article": "Libya",
-  "fichier": "Flag_of_Libya.svg",
+  "qid": "Q201705",
+  "article": "Khmer Empire",
+  "fichier": "Flag_of_Cambodia_(pre-1863).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q1019",
-  "article": "Madagascar",
-  "fichier": "Flag_of_Madagascar.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1027",
-  "article": "Mauritius",
-  "fichier": "Flag_of_Mauritius.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1028",
-  "article": "Morocco",
-  "fichier": "Flag_of_Morocco.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1029847",
-  "article": "Natalia Republic",
-  "fichier": "Flag_of_Natalia_Republic.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1032",
-  "article": "Niger",
-  "fichier": "Flag_of_Niger.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1033",
-  "article": "Nigeria",
-  "fichier": "Flag_of_Nigeria.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1034173",
-  "article": "Tây Sơn dynasty",
-  "fichier": "Triều_đường_chi_ấn.svg",
+  "qid": "Q139377",
+  "article": "Kingdom of Aksum",
+  "fichier": "KingEndybisEthiopia227-235CE.jpg",
   "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q1041",
-  "article": "Senegal",
-  "fichier": "Flag_of_Senegal.svg",
+  "qid": "Q1514510",
+  "article": "County of Urgell",
+  "fichier": "Flag_of_the_County_of_Urgell.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q1042069",
-  "article": "Imams of Yemen",
-  "fichier": "Coat_of_arms_of_the_kingdom_of_Yemen_(1956-1962).svg",
+  "qid": "Q1139762",
+  "article": "Kanem-Bornu Empire",
+  "fichier": "Kanem_flag_from_dulcerta_1339-pt.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q174306",
+  "article": "Republic of Genoa",
+  "fichier": "Flag_of_Genoa.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q940785",
+  "article": "Sabaeans",
+  "fichier": "Sabaen_kingdom’s_coat_of_arms_(cropped).jpg",
   "nature": "blason",
-  "champ_wikipedia": "coat_of_arms",
-  "propriete_wikidata": "P94"
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q1044",
-  "article": "Sierra Leone",
-  "fichier": "Flag_of_Sierra_Leone.svg",
+  "qid": "Q1317579",
+  "article": "Kedah Sultanate",
+  "fichier": "Flag_of_Kedah.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag2"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q1045",
-  "article": "Somalia",
-  "fichier": "Flag_of_Somalia.svg",
+  "qid": "Q28370",
+  "article": "Goguryeo",
+  "fichier": "Military_Flag_of_Goguryeo.svg_(Tonggu_No._12).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q1050",
-  "article": "Eswatini",
-  "fichier": "Flag_of_Eswatini.svg",
+  "qid": "Q39",
+  "article": "Switzerland",
+  "fichier": "Flag_of_Switzerland_(Pantone).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q1050326",
-  "article": "Hamengkubuwono",
-  "fichier": "Yogyakarta_Sultanate_Hamengkubhuwono_X_Emblem.svg",
-  "nature": "emblème",
-  "champ_wikipedia": "coat_of_arms",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1059707",
-  "article": "Lan Na",
-  "fichier": "Seal_of_Lanna_Kingdom.png",
-  "nature": "sceau",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1061057",
-  "article": "Aceh Sultanate",
-  "fichier": "Flag_of_Aceh_Sultanate.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1065299",
-  "article": "Principality of Salerno",
-  "fichier": "Principatus_Salerni_coat_of_arms.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1071439",
-  "article": "Merina Kingdom",
-  "fichier": "Coat_of_arms_of_the_Merina_Kingdom.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q10957559",
-  "article": "Moldavia",
-  "fichier": "Flag_of_Moldavia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1115291",
-  "article": "Thonburi Kingdom",
-  "fichier": "Flag_of_Thailand_(Ayutthaya_period).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q114",
-  "article": "Kenya",
-  "fichier": "Flag_of_Kenya.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1141215",
-  "article": "Granadine Confederation",
-  "fichier": "Flag_of_New_Granada.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1148042",
-  "article": "Qutb Shahi dynasty",
-  "fichier": "Qutbshahi_Flag.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1154406",
-  "article": "Ashikaga shogunate",
-  "fichier": "Ashikaga_mon.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1155700",
-  "article": "Rattanakosin Kingdom (1782–1932)",
-  "fichier": "Flag_of_Thailand.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1240096",
-  "article": "Hyderabad State",
-  "fichier": "Asafia_flag_of_Hyderabad_State.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1246",
-  "article": "Kosovo",
-  "fichier": "Flag_of_Kosovo.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1311990",
-  "article": "Grand Principality of Serbia",
-  "fichier": "Seal_of_Stefan_Nemanja.svg",
-  "nature": "sceau",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q131964",
-  "article": "Austrian Empire",
-  "fichier": "Flag_of_the_Habsburg_Monarchy.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1334322",
-  "article": "County of Toulouse",
-  "fichier": "Banner_of_Occitania.svg",
-  "nature": "bannière",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q13474305",
-  "article": "Francoist Spain",
-  "fichier": "Flag_of_Spain_(1945–1977).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q13695",
-  "article": "Tenochtitlan",
-  "fichier": "Tenochtitlan_Glyph_ZP.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1381504",
-  "article": "Provisional Priamurye Government",
-  "fichier": "Flag_of_Russia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q139319",
-  "article": "Russian Republic",
-  "fichier": "Flag_of_Russia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1407718",
-  "article": "Confederate Ireland",
-  "fichier": "Green_harp_flag_of_Ireland.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1431527",
-  "article": "County of Boulogne",
-  "fichier": "Blason_comté_fr_Boulogne.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q146862",
-  "article": "Emirate of Nejd",
-  "fichier": "Flag_of_the_First_and_Second_Saudi_State_(1744-1891).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q146871",
-  "article": "Emirate of Diriyah",
-  "fichier": "Flag_of_the_First_and_Second_Saudi_State_(1744-1891).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q146885",
-  "article": "Second Syrian Republic",
-  "fichier": "Flag_of_Syria_(1930–1958,_1961–1963).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1475713",
-  "article": "Funj Sultanate",
-  "fichier": "Royal_Funj_\"wasm\"_(branding_mark).png",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q148499",
-  "article": "Margraviate of Brandenburg",
-  "fichier": "Arms_of_Brandenburg.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q148540",
-  "article": "Republic of Florence",
-  "fichier": "Stemma_di_Firenze_dal_1251.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q151999",
-  "article": "Dauphiné",
-  "fichier": "Banner_of_the_Dauphine_of_France.svg",
-  "nature": "bannière",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q152115",
-  "article": "Duchy of Warsaw",
-  "fichier": "Grand_Coat_of_Arms_of_Duchy_of_Warsaw.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1529261",
-  "article": "Ottoman Tripolitania",
-  "fichier": "Maritime_flag_of_Regency_of_Tripoli_(18th_century).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q153015",
-  "article": "Kingdom of Saxony",
-  "fichier": "Flagge_Königreich_Sachsen.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1541642",
-  "article": "County of Besalú",
-  "fichier": "County_of_Besalú_flag_reconstruction.png",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1541699",
-  "article": "County of Empúries",
-  "fichier": "Escut_del_comtat_d'Empúries.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1541779",
-  "article": "County of Osona",
-  "fichier": "Armes_del_comte_d'Osona.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q154816",
-  "article": "Kingdom of the Iberians",
-  "fichier": "Kartli_-_drosha_jvari.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q156418",
-  "article": "Hawaiian Kingdom",
-  "fichier": "Royal_Coat_of_Arms_of_Hawaii.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1572529",
-  "article": "Hanthawaddy Kingdom",
-  "fichier": "Golden_Hintar_flag_of_Burma.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q158151",
-  "article": "Saxe-Altenburg",
-  "fichier": "Coat_of_Arms_of_the_Duchy_of_Saxe-Altenburg.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q162192",
-  "article": "Riograndense Republic",
-  "fichier": "Flag_of_Piratini_Republic.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1658411",
-  "article": "Raj of Sarawak",
-  "fichier": "Flag_of_Sarawak_(1870–1946,_1963–1973).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q167360",
-  "article": "Portugal",
-  "fichier": "Flag_of_Portugal_(official).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q170072",
-  "article": "Dutch Republic",
-  "fichier": "Statenvlag.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q170770",
-  "article": "Principality of Moscow",
-  "fichier": "Seal_of_Ivan_3_(reverse).svg",
-  "nature": "sceau",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q172579",
-  "article": "Kingdom of Italy",
-  "fichier": "Flag_of_Italy_(1861–1946).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q173065",
-  "article": "Kingdom of Naples",
-  "fichier": "Bandera_de_Nápoles_-_Trastámara.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q175276",
-  "article": "Kingdom of León",
-  "fichier": "Coat_of_Arms_of_León_(1390-15th_Century).svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q175881",
-  "article": "Roman Republic (1798-1799)",
-  "fichier": "Emblem_of_the_Revolutionary_Roman_Republic.svg",
-  "nature": "emblème",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q1761381",
-  "article": "Judicate of Logudoro",
-  "fichier": "Torre_Merlata_del_Giudicato_di_Torres.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q17765809",
-  "article": "Third Hellenic Republic",
-  "fichier": "Flag_of_Greece.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q178038",
-  "article": "Second Spanish Republic",
-  "fichier": "Flag_of_Spain_(1931–1939).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1794352",
-  "article": "Electorate of Trier",
-  "fichier": "Red_St_George's_Cross.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q179876",
-  "article": "Kingdom of England",
-  "fichier": "Flag_of_England.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q180393",
-  "article": "Kingdom of the Two Sicilies",
-  "fichier": "Flag_of_the_Kingdom_of_the_Two_Sicilies_(1816)_(Sodacan_style).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q1852345",
-  "article": "Trucial States",
-  "fichier": "Emblem_of_the_Trucial_States.svg",
-  "nature": "emblème",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q185682",
-  "article": "French Indochina",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q185944",
-  "article": "Kelantan",
-  "fichier": "Flag_of_Kelantan.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q186320",
-  "article": "Grand Duchy of Baden",
-  "fichier": "Coat_of_Arms_of_the_Grand_Duchy_of_Baden_1877-1918.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q188161",
-  "article": "Dutch East Indies",
-  "fichier": "Flag_of_the_Netherlands.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q188553",
-  "article": "Batavian Republic",
-  "fichier": "Bataafse_Republiek_nationale_vlag.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q188586",
-  "article": "Kingdom of Sicily",
-  "fichier": "Bandiera_del_Regno_di_Sicilia_4.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q19083",
-  "article": "Kingdom of Iberia",
-  "fichier": "Kartli_-_drosha_jvari.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q191",
-  "article": "Estonia",
-  "fichier": "Flag_of_Estonia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q199389",
-  "article": "Principality of Iberia",
-  "fichier": "Kartli_-_drosha_jvari.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q20",
-  "article": "Norway",
-  "fichier": "Flag_of_Norway.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q200229",
-  "article": "House of Savoy",
-  "fichier": "Lesser_coat_of_arms_of_the_Kingdom_of_Italy_(1890)_(2).svg",
-  "nature": "blason",
-  "champ_wikipedia": "coat_of_arms",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q200262",
-  "article": "Kingdom of Navarre",
-  "fichier": "Bandera_de_Reino_de_Navarra.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2006756",
-  "article": "First Empire of Haiti",
-  "fichier": "Coat_of_arms_of_the_First_Empire_of_Haiti.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q200686",
-  "article": "French Fifth Republic",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q200797",
-  "article": "Polotsk",
-  "fichier": "Flag_of_the_city_of_Polotsk_Belarus.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q204920",
-  "article": "Crown of Aragon",
-  "fichier": "Royal_Banner_of_Aragón.svg",
-  "nature": "bannière",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q205662",
-  "article": "Tokugawa shogunate",
-  "fichier": "Tokugawa_family_crest.svg",
-  "nature": "emblème",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q2077648",
-  "article": "Sultanate of Cirebon",
-  "fichier": "COLLECTIE_TROPENMUSEUM_Katoenen_banier_met_Arabische_kalligrafie_TMnr_5663-1.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q211",
-  "article": "Latvia",
-  "fichier": "Flag_of_Latvia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q213",
-  "article": "Czech Republic",
-  "fichier": "Flag_of_the_Czech_Republic.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q213353",
-  "article": "Cisalpine Republic",
-  "fichier": "Flag_of_the_Repubblica_Cisalpina.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q213467",
-  "article": "Perlis",
-  "fichier": "Flag_of_Perlis.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q213510",
-  "article": "Belgian Congo",
-  "fichier": "Flag_of_the_Congo_Free_State.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q216173",
-  "article": "Free City of Danzig",
-  "fichier": "Flag_of_the_Free_City_of_Danzig.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2162698",
-  "article": "Duchy of Bohemia",
-  "fichier": "Přemyslovci_erb.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q2172530",
-  "article": "Electorate of Württemberg",
-  "fichier": "Coat_of_arms_of_the_Electorate_of_Württemberg.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q218272",
-  "article": "French Algeria",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q221",
-  "article": "North Macedonia",
-  "fichier": "Flag_of_North_Macedonia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q223",
-  "article": "Greenland",
-  "fichier": "Flag_of_Greenland.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q223793",
-  "article": "Kingdom of Etruria",
-  "fichier": "Great_Royal_Coat_of_Arms_of_Etruria.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q224",
-  "article": "Croatia",
-  "fichier": "Flag_of_Croatia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q228",
-  "article": "Andorra",
-  "fichier": "Flag_of_Andorra.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2295939",
-  "article": "Duchy of Gascony",
-  "fichier": "Gascogne_drapeau.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q232806",
-  "article": "County of Edessa",
-  "fichier": "Banner_of_the_County_of_Edessa.png",
-  "nature": "bannière",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q235",
-  "article": "Monaco",
-  "fichier": "Flag_of_Monaco.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q235030",
-  "article": "Principality of Antioch",
-  "fichier": "Banner_of_the_Principality_of_Antioch.png",
-  "nature": "bannière",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q238",
-  "article": "San Marino",
-  "fichier": "Flag_of_San_Marino.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q238445",
-  "article": "Emirate of Granada",
-  "fichier": "Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg",
-  "nature": "étendard",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q241",
-  "article": "Cuba",
-  "fichier": "Flag_of_Cuba.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q244",
-  "article": "Barbados",
-  "fichier": "Flag_of_Barbados.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q252",
-  "article": "Indonesia",
-  "fichier": "Flag_of_Indonesia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2594661",
-  "article": "Kingdom of Gwent",
-  "fichier": "Coat_of_arms_of_Gwent.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q2608489",
-  "article": "Aztec Empire",
-  "fichier": "Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q262",
-  "article": "Algeria",
-  "fichier": "Flag_of_Algeria.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2625228",
-  "article": "Federal League (1815-1820)",
-  "fichier": "Flag_of_Artigas.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q267816",
-  "article": "Duchy of Benevento",
-  "fichier": "Lombard_Calvary_cross_potent_(transparent).png",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q2723760",
-  "article": "Judicate of Gallura",
-  "fichier": "Gallo_del_Giudicato_di_Gallura.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q27306",
-  "article": "Kingdom of Prussia",
-  "fichier": "Flag_of_the_Kingdom_of_Prussia_(1803-1892).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q28233",
-  "article": "Korean Empire",
-  "fichier": "Flag_of_Korea_(1899).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q285658",
-  "article": "First Mexican Empire",
-  "fichier": "Bandera_del_Primer_Imperio_Mexicano.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2907860",
-  "article": "Principality of Mingrelia",
-  "fichier": "Flag_of_the_Principality_of_Mingrelia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q298",
-  "article": "Chile",
-  "fichier": "Flag_of_Chile.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q2980623",
-  "article": "Kingdom of Bosnia",
-  "fichier": "Coat_of_arms_of_Kingdom_of_Bosnia.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q303421",
-  "article": "Kingdom of Galicia",
-  "fichier": "Coat_of_Arms_of_Galicia_(Spain),_16th_Century.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q3037",
-  "article": "Kathmandu",
-  "fichier": "Flag_of_Kathmandu,_Nepal.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q3045696",
-  "article": "Regency of Algiers",
-  "fichier": "Flag_of_Regency_of_Algiers.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q31",
-  "article": "Belgium",
-  "fichier": "Great_coat_of_arms_of_Belgium.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q31113",
-  "article": "Kuomintang",
-  "fichier": "Naval_Jack_of_the_Republic_of_China.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q31747",
-  "article": "Irish Free State",
-  "fichier": "Flag_of_Ireland.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q326029",
-  "article": "Duchy of Brunswick",
-  "fichier": "Flagge_Herzogtum_Braunschweig.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q3277580",
-  "article": "Carnatic Sultanate",
-  "fichier": "Flag_of_Nawab.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q33",
-  "article": "Finland",
-  "fichier": "Flag_of_Finland.svg",
+  "qid": "Q816814",
+  "article": "Kingdom of Gwynedd",
+  "fichier": "Flag_of_Gwynedd.png",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q33946",
-  "article": "Czechoslovakia",
-  "fichier": "Flag_of_the_Czech_Republic.svg",
+  "qid": "Q208404",
+  "article": "Kingdom of Armenia (antiquity)",
+  "fichier": "File:Coin_of_Tigranes_II_the_Great,_Antioch_mint.jpg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
  },
  {
   "qid": "Q34",
   "article": "Sweden",
   "fichier": "Flag_of_Sweden.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q3446232",
-  "article": "Tanjungpura Kingdom",
-  "fichier": "Flag_of_Sultanate_of_Matan.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q3462133",
-  "article": "Saxe-Coburg and Gotha",
-  "fichier": "Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q37",
-  "article": "Lithuania",
-  "fichier": "Flag_of_Lithuania.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q371334",
-  "article": "Second Mexican Empire",
-  "fichier": "Flag_of_the_Second_Mexican_Empire.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q371402",
-  "article": "Communist Party of Cuba",
-  "fichier": "Flag_of_the_Communist_Party_of_Cuba.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q377350",
-  "article": "Iberian Union",
-  "fichier": "Estandarte_real_de_Felipe_II.png",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q3780",
-  "article": "Freetown",
-  "fichier": "Flag_of_Freetown,_Sierra_Leone.png",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q382593",
-  "article": "New Netherland",
-  "fichier": "New_Netherlands_Seal_Vector.svg",
-  "nature": "sceau",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q399",
-  "article": "Armenia",
-  "fichier": "Flag_of_Armenia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q40",
-  "article": "Austria",
-  "fichier": "Flag_of_Austria.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q408",
-  "article": "Australia",
-  "fichier": "Flag_of_Australia_(converted).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q41304",
-  "article": "Weimar Republic",
-  "fichier": "Wappen_Deutsches_Reich_(Weimarer_Republik).svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q419",
-  "article": "Peru",
-  "fichier": "Flag_of_Peru.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q42585",
-  "article": "Kingdom of Bohemia",
-  "fichier": "Flag_of_Bohemia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q43",
-  "article": "Turkey",
-  "fichier": "Flag_of_Turkey.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q467627",
-  "article": "Durrani Empire",
-  "fichier": "Flag_of_Herat_until_1842.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q4712",
-  "article": "Duchy of Burgundy",
-  "fichier": "Ancient_Flag_of_Burgundy.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q501303",
-  "article": "Free City of Cracow",
-  "fichier": "Flag_of_Kraków(2-3).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q5062192",
-  "article": "Centralist Republic of Mexico",
-  "fichier": "Bandera_de_la_República_Central_Mexicana.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q5311389",
-  "article": "Duchy of Thuringia",
-  "fichier": "Grunwald_Brunszwik.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q5362837",
-  "article": "Emirate of Jabal Shammar",
-  "fichier": "Flag_of_the_Emirate_of_Ha'il.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q542165",
-  "article": "Despotate of Dobruja",
-  "fichier": "Flag_of_Vicina.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q547629",
-  "article": "Principality of Lichtenberg",
-  "fichier": "Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q55",
-  "article": "Netherlands",
-  "fichier": "Flag_of_the_Netherlands.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q550374",
-  "article": "South African Republic",
-  "fichier": "Flag_of_Transvaal.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q5582862",
-  "article": "Cusco",
-  "fichier": "Flag_of_Cusco_(2021).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q561204",
-  "article": "Duchy of Jawor",
-  "fichier": "POL_księstwo_jaworskie_COA.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q568638",
-  "article": "Duchy of Silesia",
-  "fichier": "Henryk_I_Probus_herb.png",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q570740",
-  "article": "Duchy of Legnica",
-  "fichier": "POL_księstwo_legnickie_COA.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q58296",
-  "article": "French First Republic",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q58326",
-  "article": "French Second Republic",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q58389",
-  "article": "House of Bourbon",
-  "fichier": "Grand_Royal_Coat_of_Arms_of_France.svg",
-  "nature": "blason",
-  "champ_wikipedia": "coat_of_arms",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q62651",
-  "article": "Denmark-Norway",
-  "fichier": "Flag_of_Denmark.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q627449",
-  "article": "Hotak dynasty",
-  "fichier": "Black_flag.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q639100",
-  "article": "Principality of Reuss-Gera",
-  "fichier": "Flagge_Fürstentum_Reuß_jüngere_Linie.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q642314",
-  "article": "County of Burgundy",
-  "fichier": "Coat_of_arms_palatine_counts_of_Burgundy.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q655621",
-  "article": "Principality of Transylvania (1570-1711)",
-  "fichier": "Arms_of_Transylvania_in_Cod._icon._391.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q657",
-  "article": "Chad",
-  "fichier": "Flag_of_Chad.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q659312",
-  "article": "Ligurian Republic",
-  "fichier": "Flag_of_Genoa.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q664",
-  "article": "New Zealand",
-  "fichier": "Flag_of_New_Zealand.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q668",
-  "article": "India",
-  "fichier": "Flag_of_India.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q684501",
-  "article": "Duchy of Głogów",
-  "fichier": "Arms_of_the_duchy_of_Glogow.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q68518",
-  "article": "Iroquois",
-  "fichier": "Flag_of_the_Iroquois_Confederacy.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q691",
-  "article": "Papua New Guinea",
-  "fichier": "Flag_of_Papua_New_Guinea.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q698089",
-  "article": "Grand Duchy of Würzburg",
-  "fichier": "Flag_of_the_Grandduchy_of_Wurzburg.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q69829",
-  "article": "French Fourth Republic",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q701969",
-  "article": "Principality of Regensburg",
-  "fichier": "Wappen_Regensburg.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q70802",
-  "article": "French Third Republic",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q708821",
-  "article": "House of Schwarzburg",
-  "fichier": "Schwarzburg-Wappen.png",
-  "nature": "blason",
-  "champ_wikipedia": "coat_of_arms",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q71084",
-  "article": "First French Empire",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q71092",
-  "article": "Second French Empire",
-  "fichier": "Flag_of_France.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q71234",
-  "article": "Corsican Republic",
-  "fichier": "Flag_of_Corsica.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q71747",
-  "article": "Duchy of Brittany",
-  "fichier": "Drapeau_de_la_province_de_Bretagne_(1532).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q7245120",
-  "article": "Principality of Upper Hungary",
-  "fichier": "Thokoly_imre_zaszlaja.jpg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q736839",
-  "article": "Kamakura shogunate",
-  "fichier": "Sasa_Rindo.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q739",
-  "article": "Colombia",
-  "fichier": "Flag_of_Colombia.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q754",
-  "article": "Trinidad and Tobago",
-  "fichier": "Flag_of_Trinidad_and_Tobago.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q756617",
-  "article": "Danish Realm",
-  "fichier": "Flag_of_Denmark.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q766",
-  "article": "Jamaica",
-  "fichier": "Flag_of_Jamaica.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q77",
-  "article": "Uruguay",
-  "fichier": "Flag_of_Uruguay.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q770833",
-  "article": "Danish Gold Coast",
-  "fichier": "Flag_of_Denmark.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q774",
-  "article": "Guatemala",
-  "fichier": "Flag_of_Guatemala.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q786",
-  "article": "Dominican Republic",
-  "fichier": "Flag_of_the_Dominican_Republic.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q801",
-  "article": "Israel",
-  "fichier": "Flag_of_Israel.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q804",
-  "article": "Panama",
-  "fichier": "Flag_of_Panama.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q810",
-  "article": "Jordan",
-  "fichier": "Flag_of_Jordan.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q815731",
-  "article": "Principality of Bulgaria",
-  "fichier": "Flag_of_Bulgaria.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q824489",
-  "article": "Estado Novo (Portugal)",
-  "fichier": "Flag_of_Portugal_(official).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q826021",
-  "article": "Kenmu Restoration",
-  "fichier": "Imperial_Seal_of_Japan.svg",
-  "nature": "sceau",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q832554",
-  "article": "Argentine Confederation",
-  "fichier": "Flag_of_Argentina_(1840).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q836",
-  "article": "Myanmar",
-  "fichier": "Flag_of_Myanmar.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q836676",
-  "article": "Kingdom of Majorca",
-  "fichier": "Bandera_del_Reino_de_Mallorca.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q837",
-  "article": "Nepal",
-  "fichier": "Flag_of_Nepal.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q842",
-  "article": "Oman",
-  "fichier": "Flag_of_Oman.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q842091",
-  "article": "Duchy of Normandy",
-  "fichier": "Blason_Duché_de_Normandie.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
- },
- {
-  "qid": "Q843",
-  "article": "Pakistan",
-  "fichier": "Flag_of_Pakistan.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q846",
-  "article": "Qatar",
-  "fichier": "Flag_of_Qatar.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q854",
-  "article": "Sri Lanka",
-  "fichier": "Flag_of_Sri_Lanka.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q8680",
-  "article": "British Empire",
-  "fichier": "Flag_of_the_United_Kingdom_(3-5).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag2",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q869",
-  "article": "Thailand",
-  "fichier": "Flag_of_Thailand.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
- },
- {
-  "qid": "Q874954",
-  "article": "Principality of Theodoro",
-  "fichier": "Coat_of_arms_of_Gothia.svg",
-  "nature": "blason",
-  "champ_wikipedia": "image_coat",
-  "propriete_wikidata": "P94"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q200464",
+  "article": "Portuguese Empire",
+  "fichier": "Flag_of_Portugal_(1707-1816).svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q179876",
+  "article": "Kingdom of England",
+  "fichier": "Flag_of_England.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q19083",
+  "article": "Kingdom of Iberia",
+  "fichier": "Kartli_-_drosha_jvari.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q154667",
+  "article": "Kingdom of Georgia",
+  "fichier": "Flag_of_Kingdom_of_Georgia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "recoupée"
  },
  {
   "qid": "Q887803",
   "article": "Bruneian Sultanate (1368-1888)",
   "fichier": "Old_Flag_of_Brunei.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q902",
-  "article": "Bangladesh",
-  "fichier": "Flag_of_Bangladesh.svg",
+  "qid": "Q3037",
+  "article": "Kathmandu",
+  "fichier": "Flag_of_Kathmandu,_Nepal.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1241847",
+  "article": "Judicate of Arborea",
+  "fichier": "Flag_of_the_Giudicato_of_Arborea.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q466803",
+  "article": "Pallava dynasty",
+  "fichier": "Simha_flag_of_Pallava_Kingdom.png",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q769782",
+  "article": "Kingdom of Powys",
+  "fichier": "Flag_of_Powys.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q71747",
+  "article": "Duchy of Brittany",
+  "fichier": "Drapeau_de_la_province_de_Bretagne_(1532).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q202266",
+  "article": "Norway",
+  "fichier": "Flag_of_Norway.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1122980",
+  "article": "Comtat Venaissin",
+  "fichier": "Flag_of_Comtat_Venaissin.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q47261",
+  "article": "Duchy of Bavaria",
+  "fichier": "Rautenflagge_(24_Rauten).svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q13131807",
+  "article": "Kingdom of Morgannwg",
+  "fichier": "Glamorgan_Flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2429397",
+  "article": "Ancient Carthage",
+  "fichier": "Tanit_Symbol.svg",
+  "nature": "emblème",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2594661",
+  "article": "Kingdom of Gwent",
+  "fichier": "Flag_of_Monmouthshire.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q10957559",
+  "article": "Moldavia",
+  "fichier": "Flag_of_Moldavia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1986139",
+  "article": "Parthian Empire",
+  "fichier": "File:Flag_of_Parthian_Empire.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q3271735",
+  "article": "Kingdom of Arles",
+  "fichier": "Armes_du_Royaume_d'Arles.svg",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q8680",
+  "article": "British Empire",
+  "fichier": "Flag_of_the_United_Kingdom_(3-5).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q756617",
+  "article": "Danish Realm",
+  "fichier": "Flag_of_Denmark.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q208169",
+  "article": "Republic of Ragusa",
+  "fichier": "St._Blaise_-_National_Flag_of_the_Ragusan_Republic.png",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q188836",
+  "article": "Xiongnu",
+  "fichier": "Flag_of_the_Great_Hunnic_Empire.png",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q62651",
+  "article": "Denmark-Norway",
+  "fichier": "Flag_of_Denmark.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q6806806",
+  "article": "Chola Empire",
+  "fichier": "Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_(AV)._Chola,_conqueror_of_the_Gangas_in_Tamil,_seated_tiger_with_two_fish.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q19336869",
+  "article": "County of Blois",
+  "fichier": "Blason_Blois_ancien.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1061057",
+  "article": "Aceh Sultanate",
+  "fichier": "Flag_of_Aceh_Sultanate.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1541699",
+  "article": "County of Empúries",
+  "fichier": "Bandera_del_Comtat_d'Empúries.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q841364",
+  "article": "Ayutthaya Kingdom",
+  "fichier": "Flag_of_Thailand_(Ayutthaya_period).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q422065",
+  "article": "Sultanate of Sulu",
+  "fichier": "Late_19th_Century_Flag_of_Sulu.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q157070",
+  "article": "County of Flanders",
+  "fichier": "Generieke_vlag_van_Vlaanderen.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
   "qid": "Q917",
   "article": "Bhutan",
   "fichier": "Flag_of_Bhutan.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q918153",
-  "article": "British Ceylon",
-  "fichier": "Flag_of_Ceylon_(1875–1948).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "qid": "Q1761381",
+  "article": "Judicate of Logudoro",
+  "fichier": "Torre_Merlata_del_Giudicato_di_Torres.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
  },
  {
-  "qid": "Q924",
-  "article": "Tanzania",
-  "fichier": "Flag_of_Tanzania.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "qid": "Q83958",
+  "article": "Macedonia (ancient kingdom)",
+  "fichier": "Vergina_Sun_WIPO.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q927154",
-  "article": "Tsardom of Vidin",
-  "fichier": "Flag_of_Bulgaria_(14th_century).svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "qid": "Q151536",
+  "article": "Novgorod Republic",
+  "fichier": "Nowogród.svg",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q929",
-  "article": "Central African Republic",
-  "fichier": "Flag_of_the_Central_African_Republic.svg",
-  "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "qid": "Q1433867",
+  "article": "Kazakh Khanate",
+  "fichier": "Tamga_of_the_Töre_dynasty.png",
+  "nature": "emblème",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q954",
-  "article": "Zimbabwe",
-  "fichier": "Flag_of_Zimbabwe.svg",
+  "qid": "Q184536",
+  "article": "Mali Empire",
+  "fichier": "Flag_of_the_Mali_Empire.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
  },
  {
-  "qid": "Q956357",
-  "article": "Kingdom of Hejaz",
-  "fichier": "Flag_of_Hejaz_(1917).svg",
+  "qid": "Q83546",
+  "article": "Vladimir-Suzdal",
+  "fichier": "Seal_of_Alexander_Nevsky_1236_Avers.svg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q28208",
+  "article": "Goryeo",
+  "fichier": "Royal_flag_of_Goryeo_(Bong-gi).svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q7703611",
+  "article": "Duchy of Aquitaine",
+  "fichier": "Flag_of_Aquitaine.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q491106",
+  "article": "Khanate of Khiva",
+  "fichier": "Flag_of_the_Khanate_of_Khiva.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q3503555",
+  "article": "Palembang Sultanate",
+  "fichier": "Old_Flag_of_Sultanate_of_Palembang.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q235",
+  "article": "Monaco",
+  "fichier": "Flag_of_Monaco.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q204920",
+  "article": "Crown of Aragon",
+  "fichier": "Sinyal_d'Aragón.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2039087",
+  "article": "Chandelas of Jejakabhukti",
+  "fichier": "Chandelas_of_Jejakabhukti._Sallakshana_Varman._Circa_1120-1135_CE.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2649311",
+  "article": "Sultan of Perak",
+  "fichier": "Royal_Standard_of_the_Sultan_of_Perak.svg",
+  "nature": "étendard",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2723760",
+  "article": "Judicate of Gallura",
+  "fichier": "Gallura-Bandiera.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q62389",
+  "article": "Icelandic Commonwealth",
+  "fichier": "COA_is_Gissur_Þorvaldsson.svg",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q160440",
+  "article": "Crimean Khanate",
+  "fichier": "Flag_of_the_Crimean_Khanate_(15th_century).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q79965",
+  "article": "Golden Horde",
+  "fichier": "Golden_Horde_flag_1339.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1760473",
+  "article": "Principality of Abkhazia",
+  "fichier": "Flag_of_Abkhazia_(c._1770-1864).svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1660566",
+  "article": "Sultanate of Banjar",
+  "fichier": "Banjar_Sultanate_Flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q68518",
+  "article": "Iroquois",
+  "fichier": "Flag_of_the_Iroquois_Confederacy.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:flag",
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q33296",
+  "article": "Mughal Empire",
+  "fichier": "Alam_of_the_Mughal_Empire.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2195101",
+  "article": "Principality of Guria",
+  "fichier": "Banner_of_Guria.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q42585",
+  "article": "Kingdom of Bohemia",
+  "fichier": "Flag_of_Bohemia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q156199",
+  "article": "Electorate of Saxony",
+  "fichier": "Flag_of_Electoral_Saxony.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2297073",
+  "article": "Judicate of Cagliari",
+  "fichier": "Coat_of_arms_of_Judicate_of_Cagliari.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q577867",
+  "article": "Kingdom of Poland",
+  "fichier": "Kingdom_of_Poland-flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1481436",
+  "article": "County of Foix",
+  "fichier": "Flag_of_the_County_of_Foix.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1059707",
+  "article": "Lan Na",
+  "fichier": "Lanna-khammeuang.png",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q148499",
+  "article": "Margraviate of Brandenburg",
+  "fichier": "Pabellon_de_Brandeburgo_(c._1684).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1475713",
+  "article": "Funj Sultanate",
+  "fichier": "Royal_Funj_\"wasm\"_(branding_mark).png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q267816",
+  "article": "Duchy of Benevento",
+  "fichier": "Lombard_Calvary_cross_potent_(transparent).png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q107299",
+  "article": "Northumbria",
+  "fichier": "Flag_of_Northumbria.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2281221",
+  "article": "Principality of Orange",
+  "fichier": "Blason_Raymond_IV_des_Baux.svg",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1028",
+  "article": "Morocco",
+  "fichier": "Flag_of_Morocco.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5324",
+  "article": "Gurjara-Pratihara dynasty",
+  "fichier": "Pratihara_bhoja.JPG",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q18211496",
+  "article": "Chaulukya dynasty",
+  "fichier": "Chaulukya-Paramara_coin_circa_AD_950-1050.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q12536",
+  "article": "Abbasid Caliphate",
+  "fichier": "Black_flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q126936",
+  "article": "Visigothic Kingdom",
+  "fichier": "Leovigild_CNG_97-722237_(obverse).jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1483495",
+  "article": "Principality of Smolensk",
+  "fichier": "Coat_of_Arms_of_Smolensk_(1430s).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q631210",
+  "article": "Nogai Horde",
+  "fichier": "Nogai_flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q213638",
+  "article": "Kingdom of Cyprus",
+  "fichier": "File:Stemma_reale_di_Giano_di_Cipro.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q250515",
+  "article": "Eastern Ganga dynasty",
+  "fichier": "Eastern_Ganga_fanam_Chodaganga.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q28456",
+  "article": "Silla",
+  "fichier": "Military_Banner_of_Silla.svg",
+  "nature": "bannière",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q9683",
+  "article": "Tang dynasty",
+  "fichier": "Tang.png",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2320005",
+  "article": "Ptolemaic Kingdom",
+  "fichier": "File:Ptolemaic_eagle.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1794352",
+  "article": "Electorate of Trier",
+  "fichier": "Red_St_George's_Cross.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q200262",
+  "article": "Kingdom of Navarre",
+  "fichier": "Bandera_de_Reino_de_Navarra.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q239502",
+  "article": "Kingdom of Galicia-Volhynia",
+  "fichier": "Alex_K_Halych-Volhynia-flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q734867",
+  "article": "Banten Sultanate",
+  "fichier": "Flag_of_the_Sultanate_of_Banten.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q13522657",
+  "article": "Roussillon",
+  "fichier": "Flag_of_Roussillon.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1232887",
+  "article": "County of Savoy",
+  "fichier": "Königsbanner_14Jh.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q676745",
+  "article": "County of Armagnac",
+  "fichier": "Blason_comte_fr_Armagnac.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:blason",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q282428",
+  "article": "Mamluk Sultanate",
+  "fichier": "Mameluke_Flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q9903",
+  "article": "Ming dynasty",
+  "fichier": "Seal_of_Ming_dynasty.svg",
+  "nature": "sceau",
+  "sources": [
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1474791",
+  "article": "Sultanate of Darfur",
+  "fichier": "Flag_of_Darfur_Liberation_Front.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q205662",
+  "article": "Tokugawa shogunate",
+  "fichier": "Mitsubaaoi.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q577668",
+  "article": "Khanate of Bukhara",
+  "fichier": "Flag_of_the_Emirate_of_Bukhara.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2817348",
+  "article": "Bima Sultanate",
+  "fichier": "Panggusu_Lima_Kesultanan_Bimaa.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q160307",
+  "article": "Fatimid Caliphate",
+  "fichier": "Green_and_white_flag.png",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q58389",
+  "article": "House of Bourbon",
+  "fichier": "Grand_Royal_Coat_of_Arms_of_France.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1572529",
+  "article": "Hanthawaddy Kingdom",
+  "fichier": "Golden_Hintar_flag_of_Burma.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q178913",
+  "article": "Empire of Trebizond",
+  "fichier": "Banner_of_the_Empire_of_Trebizond.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q6737189",
+  "article": "Maitraka dynasty",
+  "fichier": "Valabhi_(Saurashtra)_drachms._Late_5th-8th_century_Capped_head_right_in_Ksatrapa_style_Trident;_Brahmi_legend_around.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q65968",
+  "article": "House of Habsburg",
+  "fichier": "File:Arms_of_Counts_of_Habsbourg.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q238445",
+  "article": "Emirate of Granada",
+  "fichier": "Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg",
+  "nature": "étendard",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q15487",
+  "article": "Berga",
+  "fichier": "Berga_Spain.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q170770",
+  "article": "Principality of Moscow",
+  "fichier": "Seal_of_Ivan_3_(reverse).svg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1152",
+  "article": "Auvergne",
+  "fichier": "Flag_of_Auvergne.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q837",
+  "article": "Nepal",
+  "fichier": "Flag_of_Nepal.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "fr.wikipedia:image_drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1334322",
+  "article": "County of Toulouse",
+  "fichier": "Banner_of_Occitania.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q155019",
+  "article": "Duchy of Lorraine",
+  "fichier": "Lorraine.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q179293",
+  "article": "Kingdom of Castile",
+  "fichier": "Royal_Banner_of_the_Kingdom_of_Castile.svg",
+  "nature": "bannière",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q211661",
+  "article": "Jämtland",
+  "fichier": "Jämtland_landskapsvapen_-_Riksarkivet_Sverige.png",
+  "nature": "blason",
+  "sources": [
+   "fr.wikipedia:blason"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q12544",
+  "article": "Byzantine Empire",
+  "fichier": "Byzantine_imperial_flag,_14th_century.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q23148",
+  "article": "Cornwall",
+  "fichier": "Flag_of_Cornwall.svg",
+  "nature": "drapeau",
+  "sources": [
+   "fr.wikipedia:drapeau",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q705904",
+  "article": "Seleucid dynasty",
+  "fichier": "201209071746a_Berlin_Pergamonmuseum,_Tetradrachme_Seleukos'_I,_Silber,_Pergamon,_281-280_v.u.Z.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1154406",
+  "article": "Ashikaga shogunate",
+  "fichier": "Ashikaga_mon.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1065299",
+  "article": "Principality of Salerno",
+  "fichier": "Principatus_Salerni_coat_of_arms.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q188586",
+  "article": "Kingdom of Sicily",
+  "fichier": "Bandiera_del_Regno_di_Sicilia_4.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q546266",
+  "article": "County of Champagne",
+  "fichier": "Blason_région_fr_Champagne-Ardenne.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q168352",
+  "article": "House of Ascania",
+  "fichier": "Arms_of_the_house_of_Ascania_(ancient).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q49326",
+  "article": "Majapahit",
+  "fichier": "Naval_flag_of_Majapahit_Kingdom.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2132267",
+  "article": "Rasulid dynasty",
+  "fichier": "Flag_of_the_Rasulid_Dynasty.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q172107",
+  "article": "Polish-Lithuanian Commonwealth",
+  "fichier": "Chorągiew_królewska_króla_Zygmunta_III_Wazy.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q20",
+  "article": "Norway",
+  "fichier": "Flag_of_Norway.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3446232",
+  "article": "Tanjungpura Kingdom",
+  "fichier": "Flag_of_Sultanate_of_Matan.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q170072",
+  "article": "Dutch Republic",
+  "fichier": "Statenvlag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3109927",
+  "article": "Sultanate of Sambas",
+  "fichier": "Royal_Malay_Banner_(Yellow).svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q173065",
+  "article": "Kingdom of Naples",
+  "fichier": "Bandera_de_Nápoles_-_Trastámara.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q175276",
+  "article": "Kingdom of León",
+  "fichier": "Royal_Banner_of_León.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q842",
+  "article": "Oman",
+  "fichier": "Flag_of_Oman.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q298",
+  "article": "Chile",
+  "fichier": "Flag_of_Chile.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q228",
+  "article": "Andorra",
+  "fichier": "Flag_of_Andorra.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q223",
+  "article": "Greenland",
+  "fichier": "Flag_of_Greenland.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q55",
+  "article": "Netherlands",
+  "fichier": "Flag_of_the_Netherlands.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2361927",
+  "article": "Duchy of Masovia",
+  "fichier": "Chorągiew_księcia_mazowieckiego_Siemowita.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q419",
+  "article": "Peru",
+  "fichier": "Flag_of_Peru.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q77",
+  "article": "Uruguay",
+  "fichier": "Flag_of_Uruguay.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q939200",
+  "article": "Capetian House of Anjou",
+  "fichier": "Arms_of_Jean_dAnjou.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q55502",
+  "article": "Kingdom of Jerusalem",
+  "fichier": "Arms_of_the_Kingdom_of_Jerusalem.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2077648",
+  "article": "Sultanate of Cirebon",
+  "fichier": "COLLECTIE_TROPENMUSEUM_Katoenen_banier_met_Arabische_kalligrafie_TMnr_5663-1.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q770833",
+  "article": "Danish Gold Coast",
+  "fichier": "Flag_of_Denmark.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q31",
+  "article": "Belgium",
+  "fichier": "Great_coat_of_arms_of_Belgium.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q154816",
+  "article": "Kingdom of the Iberians",
+  "fichier": "Kartli_-_drosha_jvari.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q774",
+  "article": "Guatemala",
+  "fichier": "Flag_of_Guatemala.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1709007",
+  "article": "Portuguese Ceylon",
+  "fichier": "Flag_Portugal_(1640).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q382593",
+  "article": "New Netherland",
+  "fichier": "New_Netherlands_Seal_Vector.svg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q646374",
+  "article": "French India",
+  "fichier": "Flag_of_France_(1794–1815).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q5769444",
+  "article": "Sultan of Terengganu",
+  "fichier": "Bendera_Tubuh_Sultan_Terengganu.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1014",
+  "article": "Liberia",
+  "fichier": "Flag_of_Liberia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q858841",
+  "article": "Kingdom of Croatia (925–1102)",
+  "fichier": "Crown_of_Zvonimir_(Croatia).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q235030",
+  "article": "Principality of Antioch",
+  "fichier": "Banner_of_the_Principality_of_Antioch.png",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1148042",
+  "article": "Qutb Shahi dynasty",
+  "fichier": "Qutbshahi_Flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q786",
+  "article": "Dominican Republic",
+  "fichier": "Flag_of_the_Dominican_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5261548",
+  "article": "Rassid dynasty",
+  "fichier": "Coat_of_arms_of_the_kingdom_of_Yemen_(1956-1962).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q400998",
+  "article": "Ahmadnagar Sultanate",
+  "fichier": "Flag_of_the_Ahmadnagar_Sultanate.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q842091",
+  "article": "Duchy of Normandy",
+  "fichier": "Flag_of_Normandie.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q739",
+  "article": "Colombia",
+  "fichier": "Flag_of_Colombia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q200229",
+  "article": "House of Savoy",
+  "fichier": "Lesser_coat_of_arms_of_the_Kingdom_of_Italy_(1890)_(2).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q122293",
+  "article": "House of Luxembourg",
+  "fichier": "COA_Luxembourg_with_crest.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q332005",
+  "article": "Principality of Achaea",
+  "fichier": "Coat_of_arms_of_the_Principality_of_Achaea.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1155700",
+  "article": "Rattanakosin Kingdom (1782–1932)",
+  "fichier": "Flag_of_Thailand.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5311389",
+  "article": "Duchy of Thuringia",
+  "fichier": "Grunwald_Brunszwik.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q736839",
+  "article": "Kamakura shogunate",
+  "fichier": "Sasa_Rindo.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q568638",
+  "article": "Duchy of Silesia",
+  "fichier": "Banner_of_the_Duchy_of_Silesia.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q188161",
+  "article": "Dutch East Indies",
+  "fichier": "Flag_of_the_Netherlands.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5582862",
+  "article": "Cusco",
+  "fichier": "Flag_of_Cusco_(2021).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q185944",
+  "article": "Kelantan",
+  "fichier": "Flag_of_Kelantan.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q874954",
+  "article": "Principality of Theodoro",
+  "fichier": "Coat_of_arms_of_Gothia.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q836",
+  "article": "Myanmar",
+  "fichier": "Flag_of_Myanmar.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q27306",
+  "article": "Kingdom of Prussia",
+  "fichier": "Flag_of_the_Kingdom_of_Prussia_(1803-1892).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3045696",
+  "article": "Regency of Algiers",
+  "fichier": "Flag_of_Regency_of_Algiers.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q846",
+  "article": "Qatar",
+  "fichier": "Flag_of_Qatar.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q200686",
+  "article": "French Fifth Republic",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2295939",
+  "article": "Duchy of Gascony",
+  "fichier": "Gascogne_drapeau.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2261321",
+  "article": "Ramadanid Emirate",
+  "fichier": "Yuregir.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q70802",
+  "article": "French Third Republic",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q717112",
+  "article": "Aydinids",
+  "fichier": "Flag_of_the_Beylik_of_Aydin.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1716871",
+  "article": "House of Valois-Anjou",
+  "fichier": "Arms_of_Hercule_dAnjou.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q655621",
+  "article": "Principality of Transylvania (1570-1711)",
+  "fichier": "Transylvanian_flag,_1601.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q241",
+  "article": "Cuba",
+  "fichier": "Flag_of_Cuba.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q408",
+  "article": "Australia",
+  "fichier": "Flag_of_Australia_(converted).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q804",
+  "article": "Panama",
+  "fichier": "Flag_of_Panama.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q194355",
+  "article": "Jagiellonian dynasty",
+  "fichier": "Jagajła,_Bojča.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q870517",
+  "article": "Odrysian kingdom",
+  "fichier": "Labrys-symbol-transparent.svg",
+  "nature": "emblème",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1406298",
+  "article": "Serbian Empire",
+  "fichier": "Flag_of_the_Serbian_Empire,_reconstruction.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2919545",
+  "article": "Principality of Svaneti",
+  "fichier": "Coat_of_arms_of_Svaneti.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q4712",
+  "article": "Duchy of Burgundy",
+  "fichier": "Ancient_Flag_of_Burgundy.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2006756",
+  "article": "First Empire of Haiti",
+  "fichier": "Flag_of_Haiti_1964_(civil).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1541779",
+  "article": "County of Osona",
+  "fichier": "Armes_del_comte_d'Osona.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1158126",
+  "article": "House of Khalifa",
+  "fichier": "File:Coat_of_Arms_of_The_Kingdom_of_Bahrain.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q33",
+  "article": "Finland",
+  "fichier": "Flag_of_Finland.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2162698",
+  "article": "Duchy of Bohemia",
+  "fichier": "Přemyslovci_erb.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2980623",
+  "article": "Kingdom of Bosnia",
+  "fichier": "Military_banner_of_the_Kingdom_of_Bosnia_01.png",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1071439",
+  "article": "Merina Kingdom",
+  "fichier": "Merina_Kingdom_flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q13695",
+  "article": "Tenochtitlan",
+  "fichier": "Tenochtitlan_Glyph_ZP.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q200797",
+  "article": "Polotsk",
+  "fichier": "Flag_of_the_city_of_Polotsk_Belarus.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q762943",
+  "article": "County of Holland",
+  "fichier": "Wapen_graafschap_Holland.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q156418",
+  "article": "Hawaiian Kingdom",
+  "fichier": "Flag_of_Hawaii.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q146862",
+  "article": "Emirate of Nejd",
+  "fichier": "Flag_of_the_First_and_Second_Saudi_State_(1744-1891).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q43",
+  "article": "Turkey",
+  "fichier": "Flag_of_Turkey.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q17765809",
+  "article": "Third Hellenic Republic",
+  "fichier": "Flag_of_Greece.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q555994",
+  "article": "Aq Qoyunlu",
+  "fichier": "راية_اوزون_حسن.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q195972",
+  "article": "Kingdom of Kartli",
+  "fichier": "Coat_of_arms_of_Kartli_Georgia.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q832554",
+  "article": "Argentine Confederation",
+  "fichier": "Flag_of_Argentina_(1840).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q185682",
+  "article": "French Indochina",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q334714",
+  "article": "Duchy of Athens",
+  "fichier": "Arms_of_the_House_of_de_la_Roche.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q6500483",
+  "article": "Nguyen dynasty",
+  "fichier": "Long_tinh_flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q869",
+  "article": "Thailand",
+  "fichier": "Flag_of_Thailand.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q151999",
+  "article": "Dauphiné",
+  "fichier": "Banner_of_the_Dauphine_of_France.svg",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2608489",
+  "article": "Aztec Empire",
+  "fichier": "Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3277580",
+  "article": "Carnatic Sultanate",
+  "fichier": "Flag_of_Nawab.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1050326",
+  "article": "Hamengkubuwono",
+  "fichier": "Yogyakarta_Sultanate_Hamengkubhuwono_X_Emblem.svg",
+  "nature": "emblème",
+  "sources": [
+   "en.wikipedia:coat_of_arms",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q746558",
+  "article": "Emirate of Bukhara",
+  "fichier": "Flag_of_Emirate_of_Bukhara-Buxoro_Amirligi_Bayrog'i.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q252",
+  "article": "Indonesia",
+  "fichier": "Flag_of_Indonesia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q467627",
+  "article": "Durrani Empire",
+  "fichier": "Flag_of_Herat_until_1842.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q691",
+  "article": "Papua New Guinea",
+  "fichier": "Flag_of_Papua_New_Guinea.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1541642",
+  "article": "County of Besalú",
+  "fichier": "County_of_Besalú_flag_reconstruction.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q843",
+  "article": "Pakistan",
+  "fichier": "Flag_of_Pakistan.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q668",
+  "article": "India",
+  "fichier": "Flag_of_India.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q664",
+  "article": "New Zealand",
+  "fichier": "Flag_of_New_Zealand.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q810",
+  "article": "Jordan",
+  "fichier": "Flag_of_Jordan.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q801",
+  "article": "Israel",
+  "fichier": "Flag_of_Israel.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q423",
+  "article": "North Korea",
+  "fichier": "Flag_of_North_Korea.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q854",
+  "article": "Sri Lanka",
+  "fichier": "Flag_of_Sri_Lanka.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1240096",
+  "article": "Hyderabad State",
+  "fichier": "Asafia_flag_of_Hyderabad_State.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1311990",
+  "article": "Grand Principality of Serbia",
+  "fichier": "Seal_of_Stefan_Nemanja.svg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q146871",
+  "article": "Emirate of Diriyah",
+  "fichier": "Flag_of_the_First_and_Second_Saudi_State_(1744-1891).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1050",
+  "article": "Eswatini",
+  "fichier": "Flag_of_Eswatini.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1852345",
+  "article": "Trucial States",
+  "fichier": "Flag_of_the_Trucial_States.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1029847",
+  "article": "Natalia Republic",
+  "fichier": "Flag_of_Natalia_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1529261",
+  "article": "Ottoman Tripolitania",
+  "fichier": "Maritime_flag_of_Regency_of_Tripoli_(18th_century).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q213510",
+  "article": "Belgian Congo",
+  "fichier": "Flag_of_the_Congo_Free_State.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q213467",
+  "article": "Perlis",
+  "fichier": "Flag_of_Perlis.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q583038",
+  "article": "Ostrogothic Kingdom",
+  "fichier": "Teodorico_re_dei_Goti_(493-526)_white.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1431527",
+  "article": "County of Boulogne",
+  "fichier": "Blason_comté_fr_Boulogne.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q815731",
+  "article": "Principality of Bulgaria",
+  "fichier": "Flag_of_Bulgaria.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q836676",
+  "article": "Kingdom of Majorca",
+  "fichier": "Bandera_del_Reino_de_Mallorca.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q639100",
+  "article": "Principality of Reuss-Gera",
+  "fichier": "Flagge_Fürstentum_Reuß_jüngere_Linie.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1009",
+  "article": "Cameroon",
+  "fichier": "Flag_of_Cameroon.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
   "qid": "Q962",
   "article": "Benin",
   "fichier": "Flag_of_Benin.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q929",
+  "article": "Central African Republic",
+  "fichier": "Flag_of_the_Central_African_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
   "qid": "Q965",
   "article": "Burkina Faso",
   "fichier": "Flag_of_Burkina_Faso.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1045",
+  "article": "Somalia",
+  "fichier": "Flag_of_Somalia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1019",
+  "article": "Madagascar",
+  "fichier": "Flag_of_Madagascar.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q657",
+  "article": "Chad",
+  "fichier": "Flag_of_Chad.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1008",
+  "article": "Ivory Coast",
+  "fichier": "Flag_of_Côte_d'Ivoire.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1041",
+  "article": "Senegal",
+  "fichier": "Flag_of_Senegal.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1032",
+  "article": "Niger",
+  "fichier": "Flag_of_Niger.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q945",
+  "article": "Togo",
+  "fichier": "Flag_of_Togo.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q684501",
+  "article": "Duchy of Głogów",
+  "fichier": "Arms_of_the_duchy_of_Glogow.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5362837",
+  "article": "Emirate of Jabal Shammar",
+  "fichier": "Flag_of_the_Emirate_of_Ha'il.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q924",
+  "article": "Tanzania",
+  "fichier": "Flag_of_Tanzania.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1033",
+  "article": "Nigeria",
+  "fichier": "Flag_of_Nigeria.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1044",
+  "article": "Sierra Leone",
+  "fichier": "Flag_of_Sierra_Leone.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q538677",
+  "article": "Angevin Empire",
+  "fichier": "Royal_Arms_of_England_(1198-1340).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q131964",
+  "article": "Austrian Empire",
+  "fichier": "Flag_of_the_Habsburg_Monarchy.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q20135",
+  "article": "Grand Duchy of Hesse",
+  "fichier": "Flagge_Großherzogtum_Hessen_ohne_Wappen.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q262",
+  "article": "Algeria",
+  "fichier": "Flag_of_Algeria.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q766",
+  "article": "Jamaica",
+  "fichier": "Flag_of_Jamaica.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  },
  {
   "qid": "Q967",
   "article": "Burundi",
   "fichier": "Flag_of_Burundi.svg",
   "nature": "drapeau",
-  "champ_wikipedia": "image_flag",
-  "propriete_wikidata": "P41"
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q754",
+  "article": "Trinidad and Tobago",
+  "fichier": "Flag_of_Trinidad_and_Tobago.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q697084",
+  "article": "Duchy of Oldenburg",
+  "fichier": "Flag_of_Oldenburg_(Scandinavian_Cross).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q114",
+  "article": "Kenya",
+  "fichier": "Flag_of_Kenya.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q186320",
+  "article": "Grand Duchy of Baden",
+  "fichier": "Flagge_Großherzogtum_Baden_(1891-1918).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q377350",
+  "article": "Iberian Union",
+  "fichier": "Estandarte_real_de_Felipe_II.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q199389",
+  "article": "Principality of Iberia",
+  "fichier": "Kartli_-_drosha_jvari.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1042069",
+  "article": "Imams of Yemen",
+  "fichier": "Coat_of_arms_of_the_kingdom_of_Yemen_(1956-1962).svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q153015",
+  "article": "Kingdom of Saxony",
+  "fichier": "Flagge_Königreich_Sachsen.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q244",
+  "article": "Barbados",
+  "fichier": "Flag_of_Barbados.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q326029",
+  "article": "Duchy of Brunswick",
+  "fichier": "Flagge_Herzogtum_Braunschweig.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1027",
+  "article": "Mauritius",
+  "fichier": "Flag_of_Mauritius.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1658411",
+  "article": "Raj of Sarawak",
+  "fichier": "Flag_of_Sarawak_(1870–1946,_1963–1973).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q191",
+  "article": "Estonia",
+  "fichier": "Flag_of_Estonia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q211",
+  "article": "Latvia",
+  "fichier": "Flag_of_Latvia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q902",
+  "article": "Bangladesh",
+  "fichier": "Flag_of_Bangladesh.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q232806",
+  "article": "County of Edessa",
+  "fichier": "Banner_of_the_County_of_Edessa.png",
+  "nature": "bannière",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q642314",
+  "article": "County of Burgundy",
+  "fichier": "Flag_of_Franche-Comté.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q912382",
+  "article": "Danish India",
+  "fichier": "Naval_Ensign_of_Denmark.svg",
+  "nature": "étendard",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q28513",
+  "article": "Austria-Hungary",
+  "fichier": "Austro-hungarian_coat_of_arms_1914.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q708821",
+  "article": "House of Schwarzburg",
+  "fichier": "Schwarzburg-Wappen.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1967380",
+  "article": "Principality of Beloozero",
+  "fichier": "Coat_of_arms_of_the_Bieloziersk_Principality.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q824489",
+  "article": "Estado Novo (Portugal)",
+  "fichier": "Flag_of_Portugal_(official).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1990528",
+  "article": "Alid dynasties of northern Iran",
+  "fichier": "White_flag.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q3708255",
+  "article": "Seljuk dynasty",
+  "fichier": "Ince_minare_sculpture_1.jpg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q927154",
+  "article": "Tsardom of Vidin",
+  "fichier": "Flag_of_Bulgaria_(14th_century).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q180393",
+  "article": "Kingdom of the Two Sicilies",
+  "fichier": "Flag_of_the_Kingdom_of_the_Two_Sicilies_(1816)_(Sodacan_style).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q954",
+  "article": "Zimbabwe",
+  "fichier": "Flag_of_Zimbabwe.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q625380",
+  "article": "Eastern Hungarian Kingdom",
+  "fichier": "File:Flag_of_John_I_of_Hungary.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q33946",
+  "article": "Czechoslovakia",
+  "fichier": "Flag_of_the_Czech_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q561204",
+  "article": "Duchy of Jawor",
+  "fichier": "POL_księstwo_jaworskie_COA.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q550374",
+  "article": "South African Republic",
+  "fichier": "Flag_of_Transvaal.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q303421",
+  "article": "Kingdom of Galicia",
+  "fichier": "Bandeira_Histórica_Galega_do_Escudo_de_Armas_do_Reino_da_Galiza.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2578028",
+  "article": "Misl",
+  "fichier": "Incomplete_seal_of_the_Sikh_Khalsa,_from_a_stamp_impression_left_on_a_hukamnama_regarding_reconstruction_efforts_of_the_Harmandir_Sahib,_dated_to_12_April_1759.jpg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q13474305",
+  "article": "Francoist Spain",
+  "fichier": "Flag_of_Spain_(1945–1977).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q570740",
+  "article": "Duchy of Legnica",
+  "fichier": "POL_księstwo_legnickie_COA.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q399",
+  "article": "Armenia",
+  "fichier": "Flag_of_Armenia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q37",
+  "article": "Lithuania",
+  "fichier": "Flag_of_Lithuania.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q224",
+  "article": "Croatia",
+  "fichier": "Flag_of_Croatia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q221",
+  "article": "North Macedonia",
+  "fichier": "Flag_of_North_Macedonia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q213",
+  "article": "Czech Republic",
+  "fichier": "Flag_of_the_Czech_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q542165",
+  "article": "Despotate of Dobruja",
+  "fichier": "Flag_of_Vicina.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q501303",
+  "article": "Free City of Cracow",
+  "fichier": "Flag_of_Kraków(2-3).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2088141",
+  "article": "Caucasian Imamate",
+  "fichier": "Caucasian_Imamate.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q2670751",
+  "article": "Margraviate of Moravia",
+  "fichier": "Historická_moravská_vlajka.jpg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q627449",
+  "article": "Hotak dynasty",
+  "fichier": "Black_flag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1034173",
+  "article": "Tây Sơn dynasty",
+  "fichier": "Triều_đường_chi_ấn.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q69829",
+  "article": "French Fourth Republic",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1246",
+  "article": "Kosovo",
+  "fichier": "Flag_of_Kosovo.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q216173",
+  "article": "Free City of Danzig",
+  "fichier": "Flag_of_the_Free_City_of_Danzig.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q325461",
+  "article": "Kingdom of Thessalonica",
+  "fichier": "Kingdom_of_Thessalonica_arms.png",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q40",
+  "article": "Austria",
+  "fichier": "Flag_of_Austria.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q918153",
+  "article": "British Ceylon",
+  "fichier": "Flag_of_Ceylon_(1875–1948).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q71092",
+  "article": "Second French Empire",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q218272",
+  "article": "French Algeria",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q862404",
+  "article": "Sultanate of Hobyo",
+  "fichier": "Majeerteen_sultanate_flag.jpg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q188553",
+  "article": "Batavian Republic",
+  "fichier": "Bataafse_Republiek_nationale_vlag.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q167360",
+  "article": "Portugal",
+  "fichier": "Flag_of_Portugal_(official).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1115291",
+  "article": "Thonburi Kingdom",
+  "fichier": "Flag_of_Thailand_(Ayutthaya_period).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q41304",
+  "article": "Weimar Republic",
+  "fichier": "Flag_of_Germany_(3-2_aspect_ratio).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q31747",
+  "article": "Irish Free State",
+  "fichier": "Flag_of_Ireland.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q71234",
+  "article": "Corsican Republic",
+  "fichier": "Flag_of_Corsica.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q5062192",
+  "article": "Centralist Republic of Mexico",
+  "fichier": "Bandera_de_la_República_Central_Mexicana.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q28233",
+  "article": "Korean Empire",
+  "fichier": "Flag_of_Korea_(1899).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q31113",
+  "article": "Kuomintang",
+  "fichier": "Naval_Jack_of_the_Republic_of_China.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q130875",
+  "article": "Hohenstaufen",
+  "fichier": "Or_three_leopards_sable.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q547629",
+  "article": "Principality of Lichtenberg",
+  "fichier": "Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q146885",
+  "article": "Second Syrian Republic",
+  "fichier": "Flag_of_Syria_(1930–1958,_1961–1963).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1407718",
+  "article": "Confederate Ireland",
+  "fichier": "Green_harp_flag_of_Ireland.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q701969",
+  "article": "Principality of Regensburg",
+  "fichier": "Flag_of_the_Principality_of_Regensburg.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1016",
+  "article": "Libya",
+  "fichier": "Flag_of_Libya.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q71084",
+  "article": "First French Empire",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q956357",
+  "article": "Kingdom of Hejaz",
+  "fichier": "Flag_of_Hejaz_(1917).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q155594",
+  "article": "House of Oldenburg",
+  "fichier": "Arms_of_the_County_of_Oldenburg.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:coat_of_arms"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q3780",
+  "article": "Freetown",
+  "fichier": "Flag_of_Freetown,_Sierra_Leone.png",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q698089",
+  "article": "Grand Duchy of Würzburg",
+  "fichier": "Flag_of_the_Grandduchy_of_Wurzburg.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q162192",
+  "article": "Riograndense Republic",
+  "fichier": "Flag_of_Piratini_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q178038",
+  "article": "Second Spanish Republic",
+  "fichier": "Flag_of_Spain_(1931–1939).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q600093",
+  "article": "Habsburg Spain",
+  "fichier": "Flag_of_Cross_of_Burgundy.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q152115",
+  "article": "Duchy of Warsaw",
+  "fichier": "2_Pulk_Piechoty_Ksiestwa_Warszawskiego_sztandar.jpg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q1165546",
+  "article": "Mosquito Coast",
+  "fichier": "Flag_of_Great_Britain_(1707-1800).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q33788",
+  "article": "New Caledonia",
+  "fichier": "Flag_of_New_Caledonia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q746443",
+  "article": "Golden Ambrosian Republic",
+  "fichier": "Flag_of_the_Golden_Ambrosian_Republic.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q659312",
+  "article": "Ligurian Republic",
+  "fichier": "Flag_of_Genoa.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q223793",
+  "article": "Kingdom of Etruria",
+  "fichier": "Great_Royal_Coat_of_Arms_of_Etruria.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2625228",
+  "article": "Federal League (1815-1820)",
+  "fichier": "Flag_of_Artigas.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1141215",
+  "article": "Granadine Confederation",
+  "fichier": "Flag_of_New_Granada.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3462133",
+  "article": "Saxe-Coburg and Gotha",
+  "fichier": "Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag2",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q58326",
+  "article": "French Second Republic",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1057542",
+  "article": "Republic of Hawaii",
+  "fichier": "Flag_of_Hawaii_(1896).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q826021",
+  "article": "Kenmu Restoration",
+  "fichier": "Imperial_Seal_of_Japan.svg",
+  "nature": "sceau",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q7245120",
+  "article": "Principality of Upper Hungary",
+  "fichier": "Thokoly_imre_zaszlaja.jpg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q58296",
+  "article": "French First Republic",
+  "fichier": "Flag_of_France.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q213353",
+  "article": "Cisalpine Republic",
+  "fichier": "Flag_of_the_Repubblica_Cisalpina.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q238",
+  "article": "San Marino",
+  "fichier": "Flag_of_San_Marino.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2172530",
+  "article": "Electorate of Württemberg",
+  "fichier": "Coat_of_arms_of_the_Electorate_of_Württemberg.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_coat",
+   "wikidata:P94"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q371334",
+  "article": "Second Mexican Empire",
+  "fichier": "Flag_of_the_Second_Mexican_Empire.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q139319",
+  "article": "Russian Republic",
+  "fichier": "Flag_of_Russia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q1381504",
+  "article": "Provisional Priamurye Government",
+  "fichier": "Flag_of_Russia.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q2014442",
+  "article": "Republic of the Rio Grande",
+  "fichier": "Flag_of_the_Republic_of_the_Rio_Grande_(historical).svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q371402",
+  "article": "Communist Party of Cuba",
+  "fichier": "Flag_of_the_Communist_Party_of_Cuba.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
+ },
+ {
+  "qid": "Q3769",
+  "article": "French Guiana",
+  "fichier": "Coat_of_arms_of_French_Guiana,_according_to_the_original_displayed_at_the_Museum_Franconie,_at_Cayenne.svg",
+  "nature": "blason",
+  "sources": [
+   "en.wikipedia:image_seal"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q175881",
+  "article": "Roman Republic (1798-1799)",
+  "fichier": "Flag_of_the_Repubblica_Romana_1798.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag"
+  ],
+  "confiance": "source unique"
+ },
+ {
+  "qid": "Q285658",
+  "article": "First Mexican Empire",
+  "fichier": "Bandera_del_Primer_Imperio_Mexicano.svg",
+  "nature": "drapeau",
+  "sources": [
+   "en.wikipedia:image_flag",
+   "wikidata:P41"
+  ],
+  "confiance": "recoupée"
  }
 ]

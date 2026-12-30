@@ -42,7 +42,7 @@ def main():
     for q, liste in sorted(dr["parQid"].items(), key=lambda kv: sorted(noms[kv[0]])[0].lower()):
         for l in sorted(liste):
             fin = "…" if l[1] is None else l[1]
-            nature = {"associe": "drapeau associé (non daté)", "banniere": "bannière (non datée)", "etendard": "étendard (non daté)", "blason": "blason (non daté)", "embleme": "emblème (non daté)", "sceau": "sceau (non daté)"}.get(l[6] if len(l) > 6 else "", "drapeau daté")
+            nature = {"associe": "drapeau associé (non daté)", "banniere": "bannière (non datée)", "etendard": "étendard (non daté)", "blason": "blason (non daté)", "embleme": "emblème (non daté)", "sceau": "sceau (non daté)"}.get(l[6] if len(l) > 6 else "", "drapeau daté") + (" — source unique (infobox Wikipédia)" if len(l) > 7 and l[7] == "unique" else "")
             L.append(f"| {cel(' / '.join(sorted(noms[q])))} | {q} | {l[0]}–{fin} | {nature} | [{cel(l[5])}]({l[4]}) | {cel(l[3])} |")
     L.append("")
     L.append(f"## Énoncés écartés : {len(ec)}\n")

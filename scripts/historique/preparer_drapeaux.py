@@ -25,6 +25,7 @@ DOSSIER_IMG = os.path.join(DONNEES, "drapeaux")
 UA = "CarteGeopolitique/1.0 (etudiant)"
 LICENCES_OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[- ]by(-sa)?\b|cc[- ]zero)", re.I)
 TAILLE_SVG_MAX = 60_000
+LICENCE_COMMONS = "libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier)"
 
 
 def svg_valide(data):
@@ -118,7 +119,7 @@ def commons(fichiers):
     import hashlib
     infos = json.load(open(CACHE_COMMONS, encoding="utf8")) if os.path.exists(CACHE_COMMONS) else {}
     for n, t in enumerate(sorted(fichiers)):
-        if t in infos:
+        if t in infos or "--licences-en-cache" in sys.argv:  # --licences-en-cache : aucune nouvelle demande à Commons
             continue
         nom = t.replace(" ", "_")
         h = hashlib.md5(nom.encode("utf8")).hexdigest()
@@ -145,7 +146,8 @@ def commons(fichiers):
             print(f"  Commons refuse (limite de débit), nouvel essai dans {min(20 * (essai + 1), 150)} s…", flush=True)
             time.sleep(min(20 * (essai + 1), 150))
         if texte is None:
-            raise RuntimeError("Commons ne répond pas : relancer plus tard (les fichiers déjà traités sont gardés)")
+            print("  Commons ne répond pas pour", t, ": ce fichier sera repris au prochain lancement (ceux déjà traités sont gardés)", flush=True)
+            continue
         if re.match(r"\s*#REDIRECT", texte, re.I):
             infos[t] = None
             continue
@@ -294,6 +296,7 @@ def main():
     # la nature exacte est écrite à l'écran à la place de « drapeau ». Images non vectorielles admises, chargées depuis Commons.
     codes = {"drapeau": "associe", "bannière": "banniere", "étendard": "etendard", "blason": "blason", "emblème": "embleme", "sceau": "sceau"}
     natures_emb = {}
+    fichiers_wd = set()  # fichiers cités par Wikidata : Wikidata n'accepte que des fichiers de Wikimedia Commons, qui n'héberge que des contenus libres
     chemin_emb = os.path.join(ICI, "emblemes_candidats.json")
     if os.path.exists(chemin_emb):
         for c_ in json.load(open(chemin_emb, encoding="utf8")):
@@ -304,15 +307,21 @@ def main():
             if not (e_ <= 1900 or e_ - d_ <= 60):
                 continue
             retenus[q_].append((d_, None if e_ >= 2024 else e_, f_))
-            natures_emb[q_] = (f_, codes[c_["nature"]])
+            natures_emb[q_] = (f_, codes[c_["nature"]], c_.get("confiance") == "source unique")
+            if any(x.startswith("wikidata:") for x in c_.get("sources", [])):
+                fichiers_wd.add(f_)
     fichiers = sorted({f for v in retenus.values() for (_, _, f) in v})
     infos = commons(fichiers)
     os.makedirs(DOSSIER_IMG, exist_ok=True)
     table = {}
     for f in fichiers:
         i = infos.get(f)
+        if not i and f in fichiers_wd:
+            # Licence pas encore lue fichier par fichier (Commons limite le débit), mais le fichier est cité par Wikidata, donc hébergé sur Commons (contenus libres uniquement)
+            table[f] = {"image": "", "licence": LICENCE_COMMONS, "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(f.replace(" ", "_"))}
+            continue
         if not i:
-            table[f] = {"ecart": "fichier introuvable sur Commons"}
+            table[f] = {"ecart": "fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"}
             continue
         if not LICENCES_OK.search(i["licence"]) or i["restrictions"].strip():
             table[f] = {"ecart": f"licence non retenue : « {i['licence']} » {i['restrictions']}".strip()}
@@ -361,10 +370,12 @@ def main():
                 lignes[-1].append("associe")
             elif q in natures_emb and natures_emb[q][0] == f:
                 lignes[-1].append(natures_emb[q][1])
+                if natures_emb[q][2]:
+                    lignes[-1].append("unique")  # une seule source (l'infobox d'un article Wikipédia) : dit à l'écran
         if lignes:
             par_qid[q] = lignes
     sortie = {"version": "1", "construit_le": datetime.date.today().isoformat(), "regle": "Wikidata (P41 daté) et nom du fichier Commons concordants ; voir scripts/historique/preparer_drapeaux.py",
-              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier", "(optionnel) nature de l'image non datée : associe (drapeau associé), banniere, etendard, blason, embleme ou sceau"], "parQid": par_qid}
+              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier", "(optionnel) nature de l'image non datée : associe (drapeau associé), banniere, etendard, blason, embleme ou sceau ; puis 'unique' = source unique (infobox Wikipédia seule)"], "parQid": par_qid}
     json.dump(sortie, open(os.path.join(DONNEES, "drapeaux.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     json.dump(sorted(ecartes), open(os.path.join(ICI, "drapeaux_ecartes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     # nettoyage : images qui ne servent plus

@@ -7,7 +7,7 @@
 // ---------------------------------------------------------------------------
 
 /** [début, fin (null = jusqu'à la fin de l'État), fichier image, licence, page Commons, titre du fichier] */
-export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string, nature?: NatureEmbleme];
+export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string, nature?: NatureEmbleme, confiance?: "unique"];
 /** Nature de l'image quand elle n'est pas un drapeau daté : « associe » = drapeau associé à l'État ; sinon la nature exacte de l'emblème. */
 export type NatureEmbleme = "associe" | "banniere" | "etendard" | "blason" | "embleme" | "sceau";
 /** Mots affichés : nom (« Blason »), et article + nom (« le blason »). */
