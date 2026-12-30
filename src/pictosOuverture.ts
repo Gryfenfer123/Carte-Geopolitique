@@ -1,16 +1,5 @@
-// Petits pictogrammes des encadrés qui ouvrent une frise, un arbre généalogique ou un hémicycle.
-// La frise garde son dessin au trait (grille 24 × 24) en attendant le choix de Martin ; tailles et couleurs : pictosOuverture.css.
-const picto = (d: string) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const point = (cx: number, cy: number, r: number) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>`;
-
-/** Frise : un axe fléché et trois repères datés, au-dessus et en dessous. */
-export const FRISE_PICTO = picto(
-  '<path d="M2.5 12h18.5M18.5 9.5 21 12l-2.5 2.5"/><path d="M6 12V7M11 12v5M16 12V8.5"/>' +
-    point(6, 5.8, 2) + point(11, 18.2, 2) + point(16, 7.3, 2)
-);
-
-// Arbre et hémicycle : pastilles « timbre rond » choisies par Martin (codes AA2 et HH4, 2026-12-30).
+// Petits pictogrammes des encadrés qui ouvrent une frise, un arbre généalogique ou un hémicycle : pastilles « timbre rond »
+// choisies par Martin (codes FF4, AA2 et HH4, 2026-12-30). Tailles : pictosOuverture.css.
 const ENCRE = "#1b2447"; // fixe : la pastille garde son fond pastel en thème sombre aussi
 const f = (n: number) => Math.round(n * 100) / 100;
 
@@ -45,4 +34,13 @@ export const HEMICYCLE_PICTO = pastille(
   '<path d="M12 1L21.5 6v2h-19V6Z"/>' +
     [6, 12, 18].map((x) => bloc(x - 1.3, 9, 2.6, 7, 0.1)).join("") +
     bloc(3, 17, 18, 2.2, 0.2) + bloc(1, 20.2, 22, 2.6, 0.2)
+);
+
+/** Frise : un axe et quatre repères, tour à tour au-dessus et en dessous. */
+export const FRISE_PICTO = pastille(
+  "#b9d3a0",
+  `<g fill="none" stroke="${ENCRE}"><path d="M0 12h24" stroke-width="1.6" stroke-linecap="round"/>` +
+    '<path d="M3 12V8.2M9 12v3.8M15 12V8.2M21 12v3.8" stroke-width="1.4"/>' +
+    [[3, 6], [9, 18], [15, 6], [21, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" stroke-width="1.5"/>`).join("") +
+    "</g>"
 );

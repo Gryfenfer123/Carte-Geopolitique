@@ -1,12 +1,7 @@
-/* Médaillons des encadrés d'ouverture (frise : médaillon rond ; arbre et hémicycle : voir plus bas)
-   (les couleurs des bordures des encadrés), trait à l'encre. Lisible en thème clair comme en thème sombre. */
+/* Pictogrammes des encadrés d'ouverture (frise, arbre, hémicycle) : la pastille timbre est entièrement dans le dessin,
+   sans rond derrière. Ses couleurs sont fixes : lisible en thème clair comme en thème sombre. */
 #dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) {
-  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center; color: var(--d-ink);
-  background: color-mix(in srgb, var(--picto-teinte) 55%, var(--d-paper));
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center;
 }
-#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) svg { width: 22px; height: 22px; }
-#dossier-view .frise-open-icon { --picto-teinte: var(--d-butter); }
-/* Arbre et hémicycle : la pastille timbre est entièrement dans le dessin (pas de rond derrière). */
-#dossier-view :is(.gen-tree-open-icon, .hemicycle-open-icon) { width: 46px; height: 46px; border-radius: 0; background: transparent; }
-#dossier-view :is(.gen-tree-open-icon, .hemicycle-open-icon) svg { width: 46px; height: 46px; filter: drop-shadow(0 1px 1.5px rgba(24, 32, 66, 0.35)); }
+#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) svg { width: 46px; height: 46px; filter: drop-shadow(0 1px 1.5px rgba(24, 32, 66, 0.35)); }
