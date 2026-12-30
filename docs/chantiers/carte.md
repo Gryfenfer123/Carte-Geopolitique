@@ -116,3 +116,4 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 Demande de Martin : le bouton était ovale (style du petit bouton rond « crayon » élargi). Il utilise maintenant `btn-small`, comme le
 « Modifier » des autres fiches (`src/apercu.ts`, ZEE seulement ; l'encadré des subdivisions n'est pas changé). Comportement et droits inchangés.
 - (jour) Énergie : gazoducs et oléoducs réels (GEM) dans le panneau « Ressources et énergie », famille « Transporter » ; anciens 24 tracés retirés de la carte. Suite : terminaux GNL, centrales, aciéries.
+- (jour) Énergie : trois niveaux de détail pour gazoducs et oléoducs (grandes routes par défaut / + importants / tous), trait plus épais pour les grandes routes ; règles dans energieModel.ts.

@@ -3,7 +3,8 @@
 import L from "leaflet";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { COUCHES_ENERGIE, FAMILLE_TRANSPORT, capaciteTexte, nomPipeline, styleStatut } from "./energieModel";
+import { CHOIX_NIVEAU, COUCHES_ENERGIE, FAMILLE_TRANSPORT, capaciteTexte, epaisseurNiveau, niveauPipeline, nomPipeline, styleStatut } from "./energieModel";
+import type { ChoixNiveau } from "./energieModel";
 import type { CoucheEnergie, CoucheEnergieId, Pipeline } from "./energieModel";
 
 export type OptionsEnergie = { survol: (event: MouseEvent, texte: string) => void; finSurvol: () => void; carte: CarteFiches };
@@ -12,6 +13,7 @@ const choisies = new Set<CoucheEnergieId>();
 const donnees = new Map<CoucheEnergieId, Pipeline[]>();
 const groupes = new Map<CoucheEnergieId, L.LayerGroup>();
 let actif = true;
+let niveau: ChoixNiveau = "principaux";
 const compte: Partial<Record<CoucheEnergieId, number>> = {};
 
 export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau: (panneau: HTMLElement, redessiner: () => void) => void; toutMasquer: () => void; toutAfficher: () => void; montrer: (visible: boolean) => void } {
@@ -20,7 +22,7 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
   const rendu = L.canvas({ pane: "energie", tolerance: 6 });
 
   function apercu(p: Pipeline): void {
-    const lignes: [string, string][] = [["Statut", p.st], ["Pays", p.pays.join(", ") || "non précisé"]];
+    const lignes: [string, string][] = [["Importance", ["", "grande route", "important", "local"][niveauPipeline(p)]], ["Statut", p.st], ["Pays", p.pays.join(", ") || "non précisé"]];
     if (p.de || p.vers) lignes.push(["Trajet", `${p.de || "?"} → ${p.vers || "?"}`]);
     if (p.km != null) lignes.push(["Longueur", `${p.km.toLocaleString("fr-FR")} km`]);
     const cap = capaciteTexte(p);
@@ -43,8 +45,11 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
 
   function dessiner(c: CoucheEnergie, l: Pipeline[]): L.LayerGroup {
     const g = L.layerGroup();
+    const max = CHOIX_NIVEAU.find((x) => x.id === niveau)!.max;
     for (const p of l) {
-      const st = styleStatut(p.st);
+      const nv = niveauPipeline(p);
+      if (nv > max) continue;
+      const st = { ...styleStatut(p.st), weight: epaisseurNiveau(nv) };
       const couleur = p.fuel === "ngl" ? "#b07a3b" : c.couleur;
       const ligne = L.polyline(p.l.map((x) => x.map(([lon, lat]) => [lat, lon] as L.LatLngTuple)), { renderer: rendu, color: couleur, weight: st.weight, opacity: st.opacity, dashArray: st.dashArray, lineCap: "round" });
       ligne.on("mouseover", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, `${nomPipeline(p)} · ${p.st}`));
@@ -84,6 +89,14 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
       }
     }
     redessiner();
+  }
+
+  /** Change le niveau de détail : redessine les couches déjà affichées. */
+  function changerNiveau(n: ChoixNiveau, redessiner: () => void): void {
+    niveau = n;
+    for (const g of groupes.values()) g.remove();
+    groupes.clear();
+    void appliquer(redessiner);
   }
 
   return {
@@ -127,7 +140,18 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
         li.append(lab);
         ul.append(li);
       }
-      panneau.append(t, ul);
+      const choix = document.createElement("div");
+      choix.className = "res-niveaux";
+      for (const c of CHOIX_NIVEAU) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = c.nom;
+        b.className = c.id === niveau ? "res-niveau actif" : "res-niveau";
+        b.title = "Gazoducs et oléoducs affichés : " + c.nom.toLowerCase();
+        b.addEventListener("click", () => changerNiveau(c.id, redessiner));
+        choix.append(b);
+      }
+      panneau.append(t, choix, ul);
     },
   };
 }

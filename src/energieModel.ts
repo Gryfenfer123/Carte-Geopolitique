@@ -46,3 +46,25 @@ export function capaciteTexte(p: Pipeline): string | null {
   if (p.cap == null) return null;
   return p.fuel === "gaz" ? `${p.cap} milliards de m³ par an` : `${Math.round(p.cap).toLocaleString("fr-FR")} barils équivalent pétrole par jour`;
 }
+
+/** Importance d'un ouvrage : 1 = grande route (traverse des frontières, ou très long, ou très gros débit), 2 = important, 3 = local. */
+export type NiveauPipeline = 1 | 2 | 3;
+export function niveauPipeline(p: Pipeline): NiveauPipeline {
+  const km = p.km ?? 0;
+  const gros = p.cap != null && (p.fuel === "gaz" ? p.cap >= 20 : p.cap >= 200000);
+  const moyen = p.cap != null && (p.fuel === "gaz" ? p.cap >= 8 : p.cap >= 80000);
+  const international = new Set(p.pays).size > 1;
+  if (km >= 1000 || gros || (international && km >= 150)) return 1;
+  if (km >= 300 || moyen || international) return 2;
+  return 3;
+}
+
+export type ChoixNiveau = "principaux" | "importants" | "tous";
+export const CHOIX_NIVEAU: { id: ChoixNiveau; nom: string; max: NiveauPipeline }[] = [
+  { id: "principaux", nom: "Grandes routes", max: 1 },
+  { id: "importants", nom: "+ importants", max: 2 },
+  { id: "tous", nom: "Tous", max: 3 },
+];
+
+/** Épaisseur du trait selon l'importance : les grandes routes ressortent. */
+export const epaisseurNiveau = (n: NiveauPipeline): number => (n === 1 ? 3 : n === 2 ? 2 : 1.2);

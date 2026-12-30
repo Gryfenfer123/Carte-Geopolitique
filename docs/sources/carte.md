@@ -265,3 +265,5 @@ Règles : les identifiants des deux bases USGS **ne correspondent pas** (le MYB 
 - Traitement (`scripts/energie/pipelines.py`) : statuts gardés = en service, en construction, projet, à l'arrêt, sous cocon ; annulés, suspendus, retirés et éléments sans tracé écartés ; tronçons voisins rassemblés par ouvrage ; tracé allégé (précision ~1 km, Douglas-Peucker) et arrondi à 3 décimales. **Données modifiées par nous** : le crédit le dit. Rien n'est ajouté ni corrigé à la main.
 - Résultat : `public/data/raw/energie/pipelines-gaz.json` (3 479 ouvrages) et `pipelines-petrole.json` (1 416).
 - Les 24 anciens tracés dessinés à la main sont retirés de la carte (décision de Martin, 2026-12-30). Le fichier `PIPELINES.json` reste dans le dépôt (non supprimé : des notes ou favoris peuvent s'y rattacher).
+
+Niveaux d'importance des gazoducs/oléoducs (règle de présentation, pas une donnée) : grande route = longueur ≥ 1 000 km, ou capacité ≥ 20 milliards de m³/an (gaz) / ≥ 200 000 barils/jour (pétrole), ou international ≥ 150 km ; important = ≥ 300 km, ou capacité ≥ 8 Gm³/an / 80 000 b/j, ou international ; le reste = local. Seuils choisis par nous, modifiables.
