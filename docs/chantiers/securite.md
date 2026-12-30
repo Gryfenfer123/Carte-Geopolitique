@@ -1,5 +1,6 @@
 # Journal du chantier `securite`
 
+- 2026-12-30 — Restauration essayée dans une base vierge : 35 728 lignes identiques. Le plan de la base est une photo du jour. Prochaine étape : le mettre à jour automatiquement (accord requis), nom de domaine.
 - 2026-12-30 — Copie automatique hebdomadaire active (dépôt privé), premier passage réussi. Prochaine étape : essai de restauration.
 - 2026-12-30 — Sauvegarde : bouton dans Paramètres (administrateur) et programme de copie pour un dépôt privé. Prochaine étape : activer la copie automatique, essai de restauration.
 - 2026-12-30 — Vite mis à jour en 8.4.6. Prochaine étape : sauvegardes et essai de restauration.

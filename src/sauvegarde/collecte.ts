@@ -15,16 +15,19 @@ export async function collecter(client: SupabaseClient, suivre: (message: string
     suivre(`Lecture des données : ${table}…`);
     const lignes: unknown[] = [];
     let erreur = "";
+    let absente = false;
     for (;;) {
       const { data, error } = await client.from(table).select("*").order("ctid").range(lignes.length, lignes.length + PAGE - 1);
       if (error) {
         // Une table pas encore créée (migration non exécutée) n'est pas un problème.
-        if (error.code !== "PGRST205" && error.code !== "42P01") erreur = error.message;
+        absente = error.code === "PGRST205" || error.code === "42P01";
+        if (!absente) erreur = error.message;
         break;
       }
       lignes.push(...data);
       if (data.length < PAGE) break;
     }
+    if (absente) continue;
     if (erreur) bilan.problemes.push(`table ${table} : ${erreur}`);
     else {
       const json = JSON.stringify(lignes);
