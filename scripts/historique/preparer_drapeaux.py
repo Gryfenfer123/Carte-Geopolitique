@@ -289,6 +289,22 @@ def main():
             associes[q_] = (d_, None if e_ >= 2024 else e_, f_)
     for q_, t_ in associes.items():
         retenus[q_].append(t_)
+    # Palier « emblème » (preparer_emblemes.py) : États encore sans image, dont Wikidata ET l'infobox Wikipédia donnent le même fichier
+    # (drapeau, bannière, étendard, blason, emblème, sceau, par ordre de préférence). Mêmes garde-fous de dates que le palier « associé » ;
+    # la nature exacte est écrite à l'écran à la place de « drapeau ». Images non vectorielles admises, chargées depuis Commons.
+    codes = {"drapeau": "associe", "bannière": "banniere", "étendard": "etendard", "blason": "blason", "emblème": "embleme", "sceau": "sceau"}
+    natures_emb = {}
+    chemin_emb = os.path.join(ICI, "emblemes_candidats.json")
+    if os.path.exists(chemin_emb):
+        for c_ in json.load(open(chemin_emb, encoding="utf8")):
+            q_, f_ = c_["qid"], c_["fichier"]
+            if q_ in retenus or q_ not in existence:
+                continue
+            d_, e_ = existence[q_]
+            if not (e_ <= 1900 or e_ - d_ <= 60):
+                continue
+            retenus[q_].append((d_, None if e_ >= 2024 else e_, f_))
+            natures_emb[q_] = (f_, codes[c_["nature"]])
     fichiers = sorted({f for v in retenus.values() for (_, _, f) in v})
     infos = commons(fichiers)
     os.makedirs(DOSSIER_IMG, exist_ok=True)
@@ -303,10 +319,13 @@ def main():
             continue
         if i["mime"].startswith("text"):
             i["mime"] = "image/svg+xml" if f.lower().endswith(".svg") else "image/autre"  # ancienne mesure refusée : la taille est vérifiée au téléchargement
-        if i["mime"] != "image/svg+xml":
-            table[f] = {"ecart": f"image non vectorielle ({i['mime']})"}
-            continue
         page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(i["titre_commons"].replace(" ", "_"))
+        if i["mime"] != "image/svg+xml":
+            if any(f == v[0] for v in natures_emb.values()):  # emblème en PNG/JPEG : pas de copie locale, le navigateur le charge depuis Commons
+                table[f] = {"image": "", "licence": i["licence"], "page": page}
+            else:
+                table[f] = {"ecart": f"image non vectorielle ({i['mime']})"}
+            continue
         url = i["url"].split("?")[0]
         ext = ".svg"
         local = nom_local(f, ext)
@@ -340,10 +359,12 @@ def main():
             lignes.append([a, b, t["image"], t["licence"], t["page"], re.sub(r"\.[a-z]+$", "", f).replace("_", " ")])
             if q in associes and associes[q][2] == f:
                 lignes[-1].append("associe")
+            elif q in natures_emb and natures_emb[q][0] == f:
+                lignes[-1].append(natures_emb[q][1])
         if lignes:
             par_qid[q] = lignes
     sortie = {"version": "1", "construit_le": datetime.date.today().isoformat(), "regle": "Wikidata (P41 daté) et nom du fichier Commons concordants ; voir scripts/historique/preparer_drapeaux.py",
-              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier", "(optionnel) 'associe' = drapeau associé à l'État, non daté"], "parQid": par_qid}
+              "champs": ["debut", "fin (null = jusqu'à la fin de l'État)", "fichier (vide = image chargée depuis Commons par le navigateur)", "licence", "page Commons", "titre du fichier", "(optionnel) nature de l'image non datée : associe (drapeau associé), banniere, etendard, blason, embleme ou sceau"], "parQid": par_qid}
     json.dump(sortie, open(os.path.join(DONNEES, "drapeaux.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     json.dump(sorted(ecartes), open(os.path.join(ICI, "drapeaux_ecartes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     # nettoyage : images qui ne servent plus

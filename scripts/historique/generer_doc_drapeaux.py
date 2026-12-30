@@ -34,15 +34,16 @@ def main():
          "Wikimedia Commons (noms, licences et images des fichiers), consulté lors de la construction — https://commons.wikimedia.org . "
          "Fiabilité : tertiaire / à recouper (communautaire).\n",
          "Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (réponse Wikidata), `commons_drapeaux_brut.json` (réponse Commons), "
-         "`drapeaux_ecartes.json` (énoncés écartés et raison).\n"]
+         "`drapeaux_ecartes.json` (énoncés écartés et raison). **Emblèmes** (bannière, étendard, blason, emblème, sceau) : un fichier n'est retenu que si Wikidata (P41, P94, P158) ET l'encadré (infobox) de l'article Wikipédia de l'État donnent le même fichier ; données brutes `wikidata_emblemes_brut.json`, `wikipedia_infobox_brut.json` ; résultat `emblemes_candidats.json`.\n"]
     n = sum(len(v) for v in dr["parQid"].values())
     L.append(f"## Drapeaux retenus : {n} périodes pour {len(dr['parQid'])} États\n")
-    L.append("| État (nom Cliopatria) | Identifiant Wikidata | Période | Fichier Commons | Licence |")
-    L.append("|---|---|---|---|---|")
+    L.append("| État (nom Cliopatria) | Identifiant Wikidata | Période | Nature | Fichier Commons | Licence |")
+    L.append("|---|---|---|---|---|---|")
     for q, liste in sorted(dr["parQid"].items(), key=lambda kv: sorted(noms[kv[0]])[0].lower()):
         for l in sorted(liste):
             fin = "…" if l[1] is None else l[1]
-            L.append(f"| {cel(' / '.join(sorted(noms[q])))} | {q} | {l[0]}–{fin} | [{cel(l[5])}]({l[4]}) | {cel(l[3])} |")
+            nature = {"associe": "drapeau associé (non daté)", "banniere": "bannière (non datée)", "etendard": "étendard (non daté)", "blason": "blason (non daté)", "embleme": "emblème (non daté)", "sceau": "sceau (non daté)"}.get(l[6] if len(l) > 6 else "", "drapeau daté")
+            L.append(f"| {cel(' / '.join(sorted(noms[q])))} | {q} | {l[0]}–{fin} | {nature} | [{cel(l[5])}]({l[4]}) | {cel(l[3])} |")
     L.append("")
     L.append(f"## Énoncés écartés : {len(ec)}\n")
     raisons = collections.Counter(re.sub(r"\(.*", "", r[3]).strip() for r in ec)

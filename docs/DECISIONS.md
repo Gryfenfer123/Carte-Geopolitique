@@ -267,3 +267,5 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Les noms trop grands pour leur territoire sont remplacés par un numéro, listé sur une page « Petits territoires ».
 - Le relief ombré de l'écran (images Esri) est remplacé par des aplats : terres actuelles (Natural Earth) en gris clair, eau en bleu.
 - La comparaison de deux cartes n'est pas exportée.
+
+- **Emblèmes à la place du drapeau (2026-12-30, demande de Martin)** : hiérarchie drapeau > bannière > étendard > blason > emblème/sceau ; image retenue seulement si Wikidata ET l'infobox Wikipédia donnent le même fichier ; la nature exacte est affichée ; jamais « en vigueur » pour une image non datée.

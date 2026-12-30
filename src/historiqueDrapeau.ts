@@ -3,7 +3,7 @@
 // Le choix du drapeau (logique pure) est dans historiqueDrapeauModel.ts ; les données, dans drapeaux.json.
 // ---------------------------------------------------------------------------
 
-import { drapeauPourAnnee } from "./historiqueDrapeauModel";
+import { NATURES, drapeauPourAnnee } from "./historiqueDrapeauModel";
 import type { Drapeaux } from "./historiqueDrapeauModel";
 import { formatAnnee, formatPeriode } from "./historiqueModel";
 
@@ -39,16 +39,23 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
     return bloc;
   }
   const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
-  const associe = p[6] === "associe";
+  const associe = p[6] !== undefined; // image non datée : drapeau associé, ou autre emblème (blason, bannière…)
+  const nat = NATURES[p[6] ?? "drapeau"];
+  const nomNature = nat.nom;
   const legende = el(
     "figcaption",
     "fe-drapeau-legende",
     associe ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)" : `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`,
+    !associe
+      ? `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `
+      : p[6] === "associe"
+        ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté) · "
+        : `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`} à cet État (représentait l'État, non daté ; pas un drapeau au sens moderne) · `,
   );
   const img = el("img", "fe-drapeau-img");
   // Image copiée sur le site, sinon chargée par le navigateur depuis Wikimedia Commons (miniature de la page du fichier)
   img.src = p[2] ? BASE + "drapeaux/" + p[2] : p[4].replace("/wiki/File:", "/wiki/Special:FilePath/") + "?width=320";
-  img.alt = `Drapeau de ${nomEtat} (${periode})`;
+  img.alt = `${nomNature[0].toUpperCase()}${nomNature.slice(1)} de ${nomEtat} (${periode})`;
   img.loading = "lazy";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
@@ -57,6 +64,8 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
     legende.textContent = `${associe ? "Drapeau associé" : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
+    legende.textContent = `${associe ? `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`}` : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
+    legende.append(lien);
   });
   bloc.append(img, legende);
   return bloc;
