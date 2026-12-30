@@ -109,3 +109,4 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 
 - 2026-12-30 (nuit, 6) — Ressources v9 : cobalt, chrome, nickel, zinc, lithium, graphite en roche Noto (Apache 2.0) recolorée, dans un même style ; à valider par Martin.
 - 2026-12-30 (nuit, 7) Ressources : or, argent, cuivre, zinc, nickel, chrome, bauxite sur la carte avec l'ICMM Global Mining Dataset v2 (novembre 2026, CC BY 4.0) ; la version USGS 2005, jugée trop ancienne par Martin, est retirée. Uranium et diamant restent « bientôt ». Script `icmm.py`.
+- 2026-12-30 (nuit, 8) Ressources : diamant (37 mines) et uranium (21 mines) ajoutés en couverture PARTIELLE assumée (liste USGS 2024 + positions USGS/ICMM rapprochées par le nom) ; manques (Kazakhstan, Russie…) écrits dans les sources et dans le panneau. Script `usgs_diamant_uranium.py`.

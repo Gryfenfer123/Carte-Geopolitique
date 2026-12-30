@@ -24,9 +24,11 @@ const SOURCES = [
   { titre: "Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker", consulte: CONSULTE },
   { titre: "Global Energy Monitor, Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0)", url: "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/", consulte: CONSULTE },
   { titre: "ICMM, Global Mining Dataset, Version 2 (novembre 2026, CC BY 4.0) : mines de grande taille ; données filtrées et traduites par nos soins", url: "https://www.icmm.com/en-gb/research/data/2025/global-mining-dataset", consulte: CONSULTE },
+  { titre: "USGS, 2024 Minerals Yearbook, volume III, Area Reports — International : tableau des installations minières (CC0) : liste des mines, exploitant, statut 2024, capacité (sans coordonnées)", url: "https://doi.org/10.5066/P1KEQASH", consulte: CONSULTE },
+  { titre: "USGS, Compilation of Geospatial Data (GIS) for the Mineral Industries … of Africa (2021), of the People's Republic of China (2023), of Select Countries in Southwest Asia (2022) (CC0) : positions des mines, rapprochées par le nom", url: "https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf", consulte: CONSULTE },
 ];
-const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4], icmm2026: [5] };
-const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", icmm2026: "ICMM, novembre 2026", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
+const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4], icmm2026: [5], usgs2024: [6, 7], "usgs2024-icmm": [6, 5] };
+const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", icmm2026: "ICMM, novembre 2026", usgs2024: "USGS, liste 2024 + positions USGS", "usgs2024-icmm": "USGS, liste 2024 + positions ICMM", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
 
 const sites = new Map<RessourceId, Site[]>();
 const enCours = new Map<RessourceId, Promise<Site[]>>();
@@ -84,7 +86,9 @@ function contenu(s: Site): ContenuFiche {
   return {
     avertissement: usgs
       ? "Données de l'USGS arrêtées en 2017 : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée."
-      : s.src === "icmm2026"
+      : s.src.startsWith("usgs2024")
+        ? "Liste, statut et exploitant : USGS (Minerals Yearbook 2024). Position : base de positions de l'USGS ou ICMM (selon la mention « Source »), rapprochée par le nom de la mine ; approximative (« exacte » seulement si l'USGS l'indique). Couverture partielle : seules les mines nommées dont la position est sourcée sont affichées (pas les sites artisanaux ni génériques)."
+        : s.src === "icmm2026"
         ? "Données de l'ICMM, version 2 de novembre 2026 (licence CC BY 4.0), filtrées et traduites par nos soins : mines de grande taille, sites de confiance « très faible » écartés. L'exploitation artisanale ou à petite échelle est largement absente. Aucune donnée de production ou de réserves."
         : "Données de Global Energy Monitor (licence CC BY 4.0). Les chiffres de production et de réserves sont ceux de la source, avec leur année quand elle la donne ; ils ne sont pas vérifiés par nos soins.",
     sources: refs.map((i) => SOURCES[i]!),
@@ -220,7 +224,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite. Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite ; USGS (2024) pour diamant et uranium, en couverture PARTIELLE (mines nommées dont la position est sourcée : Afrique, Chine, Iran, Canada, Australie, Brésil ; Russie et Kazakhstan, par exemple, manquent faute de coordonnées sourcées). Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
     panneau.append(note);
   }
 
