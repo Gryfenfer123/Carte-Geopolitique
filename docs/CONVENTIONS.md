@@ -166,6 +166,6 @@ Tout export PDF vérifie `exportPdfAutorise()` (`src/droitExport.ts`) au clic **
 ## Suppressions
 
 Toute suppression ou retrait déclenché par l'utilisateur passe par `confirmerSuppression()` (`src/confirmerSuppression.ts` :
-fenêtre + bouton à maintenir 3 s), **jamais** par `window.confirm` / `customConfirm` ni directement au clic (demande de Martin,
+fenêtre + bouton à maintenir 3 s ; 1,5 s pour retirer un favori), **jamais** par `window.confirm` / `customConfirm` ni directement au clic (demande de Martin,
 2026-12-29). La fonction ne supprime rien : elle répond oui/non ; droits et logique restent chez l'appelant.
 Ne sont pas concernés : les retraits d'affichage (calques, comparaison, surlignage) et le nettoyage interne après un échec.

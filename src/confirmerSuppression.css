@@ -12,7 +12,7 @@
 .sup-maintenir:disabled { opacity: 0.45; cursor: not-allowed; }
 .sup-jauge { position: absolute; inset: 0; background: #6e0f0a; transform: scaleX(0); transform-origin: left; }
 /* Le remplissage est un retour indispensable : il reste animé même avec les animations désactivées. */
-.sup-maintenir.tenu .sup-jauge { transform: scaleX(1); transition: transform 3s linear !important; }
+.sup-maintenir.tenu .sup-jauge { transform: scaleX(1); transition: transform var(--sup-duree, 3s) linear !important; }
 .sup-texte { position: relative; }
 .sup-annuler:focus-visible, .sup-maintenir:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
 .sup-toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 100000; padding: 10px 16px; border-radius: 10px; background: #14361f; color: #e3f7e8; border: 1px solid #5cb178; }

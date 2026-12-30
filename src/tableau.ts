@@ -14,7 +14,7 @@ import type { Etat } from "./tableauStore";
 import { COULEURS, barreTexte, palette, commencerSaisie, contenuSaisi, corpsDe, creerZone, majZone } from "./tableauTexte";
 import { poserVisuel, type Visuel } from "./tableauImages";
 import { exportPdfAutorise } from "./droitExport";
-import { confirmerSuppression } from "./confirmerSuppression";
+import { confirmerSuppression, DUREE_MAINTIEN_FAVORI } from "./confirmerSuppression";
 
 export type Page = { ref: string; titre: string; type: string; contexte: string; extrait: string; surLaCarte?: boolean; ouvrir: () => unknown };
 /** `horsCatalogue` : pages qui ne sont pas dans la recherche (fiches de la carte, États, événements). */
@@ -401,7 +401,7 @@ export function initTableau(deps: DepsTableau) {
   async function retirerSelection() {
     if (!selection.size) return;
     const n = selection.size;
-    if (!(await confirmerSuppression({ titre: n === 1 ? "Retirer cet élément du tableau ?" : "Retirer " + n + " éléments du tableau ?", details: "Cartes, zones de texte, groupes et liaisons choisis quittent le tableau. Les pages restent sur le site.", retrait: true }))) return;
+    if (!(await confirmerSuppression({ titre: n === 1 ? "Retirer cet élément du tableau ?" : "Retirer " + n + " éléments du tableau ?", details: "Cartes, zones de texte, groupes et liaisons choisis quittent le tableau. Les pages restent sur le site.", retrait: true, duree: t.cartes.some((c) => selection.has(c.id)) ? DUREE_MAINTIEN_FAVORI : undefined }))) return;
     quitterSaisie();
     memoriser();
     retirer(t, selection);
