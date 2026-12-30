@@ -6,9 +6,9 @@ import "./design/ressources.css";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
 import type { ContenuFiche, ElementCarte } from "./ficheElementModel";
-import { COULEUR_RESSOURCE, svgRessource } from "./ressourcesIcones";
-import { GROUPES, PAR_DEFAUT, RESSOURCES, ZONES_FINES, ZONES_GROSSES, ZOOM_ISOLES, ZOOM_GROSSES_ZONES, ZOOM_MAX_ZONES, ZOOM_SANS_REGROUPEMENT, construireZones, decrireZone, nomRessource, regrouper } from "./ressourcesModel";
-import type { RessourceId, Site, Zone } from "./ressourcesModel";
+import { svgRessource } from "./ressourcesIcones";
+import { GROUPES, PAR_DEFAUT, RESSOURCES, ZOOM_SANS_REGROUPEMENT, nomRessource, regrouper } from "./ressourcesModel";
+import type { RessourceId, Site } from "./ressourcesModel";
 
 export type OptionsRessources = {
   survol: (event: MouseEvent, texte: string) => void;
@@ -46,13 +46,6 @@ function charger(id: RessourceId): Promise<Site[]> {
     enCours.set(id, p);
   }
   return p;
-}
-const zonesCache = new Map<string, { zones: Zone[]; isoles: Site[] }>();
-const zonesDe = (id: RessourceId, grosses: boolean): { zones: Zone[]; isoles: Site[] } => {
-  const cle = id + (grosses ? ":g" : ":f");
-  let z = zonesCache.get(cle);
-  if (!z) zonesCache.set(cle, (z = construireZones(sites.get(id) ?? [], grosses ? ZONES_GROSSES : ZONES_FINES)));
-  return z;
 };
 const idDepuisCle = (k: string): RessourceId => k.slice(0, k.indexOf("-")) as RessourceId;
 
@@ -162,7 +155,6 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
   options = o;
   const pane = map.createPane("ressources");
   pane.style.zIndex = "630";
-  map.createPane("ressourcesZones").style.zIndex = "615";
   const calque = L.layerGroup().addTo(map);
   const caseLegende = document.getElementById("toggle-ressources") as HTMLInputElement;
 
@@ -225,7 +217,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Zone colorée = regroupement calculé automatiquement quand il y a beaucoup de sites (pas un bassin officiel) : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; les autres dessinés pour ce projet.";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; les autres dessinés pour ce projet.";
     panneau.append(note);
   }
 
@@ -234,79 +226,52 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     if (!caseLegende.checked) return;
     const zoom = map.getZoom();
     const zone = map.getBounds().pad(0.3);
-    const enZones = zoom <= ZOOM_MAX_ZONES;
-    let candidats: Site[] = [];
+    // Regroupement fait ressource par ressource : un regroupement porte toujours le pictogramme d'une seule ressource.
     for (const [id, l] of sites) {
       if (!choisies.has(id)) continue;
-      if (!enZones) {
-        candidats = candidats.concat(l);
-        continue;
-      }
-      const { zones, isoles } = zonesDe(id, zoom < ZOOM_GROSSES_ZONES);
-      // Vue d'ensemble : seules les zones sont montrées (les sites isolés apparaissent en zoomant) pour que la carte reste lisible.
-      if (zoom >= ZOOM_ISOLES) candidats = candidats.concat(isoles);
-      for (const z of zones) {
-        const [s0, w0, n0, e0] = z.cadre;
-        if (!zone.intersects(L.latLngBounds([s0, w0], [n0, e0]))) continue;
-        const poly = L.polygon(z.contour, { pane: "ressourcesZones", color: "#ffffff", weight: 1.5, opacity: 0.85, dashArray: "5 4", fillColor: COULEUR_RESSOURCE[id], fillOpacity: 0.38, interactive: false });
-        calque.addLayer(poly);
-        const texte = `Zone : ${decrireZone(z, nomRessource(id))} (regroupement calculé, pas un bassin officiel)`;
-        const badge = L.marker(z.centre, {
-          pane: "ressources",
-          icon: L.divIcon({ className: "res-zone", html: `<span class="res-zone-ico">${svgRessource(id, 28)}</span><span class="res-zone-n">${z.membres.length}</span>`, iconSize: [44, 30], iconAnchor: [22, 15] }),
+      const pts = l
+        .filter((s) => zone.contains(s.ll))
+        .map((s) => {
+          const p = map.project(s.ll, zoom);
+          return { x: p.x, y: p.y, v: s };
         });
-        badge.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
-        badge.on("mouseout", o.finSurvol);
-        badge.on("click", (e) => {
-          L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
-          o.finSurvol();
-          map.fitBounds(L.latLngBounds([s0, w0], [n0, e0]), { maxZoom: 7, padding: [40, 40] });
-        });
-        calque.addLayer(badge);
-        badge.getElement()?.setAttribute("aria-label", texte);
-      }
-    }
-    const visibles = candidats.filter((s) => zone.contains(s.ll));
-    const pts = visibles.map((s) => {
-      const p = map.project(s.ll, zoom);
-      return { x: p.x, y: p.y, v: s };
-    });
-    for (const g of regrouper(pts, zoom >= ZOOM_SANS_REGROUPEMENT ? 20 : 46)) {
-      const centre = map.unproject([g.x, g.y], zoom);
-      if (g.membres.length === 1) {
-        const s = g.membres[0]!;
-        const icone = L.divIcon({ html: svgRessource(s.r, 24), iconSize: [24, 24], className: s.act === false ? "res-marque res-inactif" : "res-marque" });
-        const mk = L.marker(centre, { icon: icone, pane: "ressources" });
-        const texte = `${s.n} — ${nomRessource(s.r)} (${s.pays})`;
-        mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
-        mk.on("mouseout", o.finSurvol);
-        mk.on("click", (e) => {
-          L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
-          o.finSurvol();
-          apercuSite(s);
-        });
-        calque.addLayer(mk);
-        mk.getElement()?.setAttribute("aria-label", texte);
-      } else {
-        const ids = [...new Set(g.membres.map((s) => s.r))];
-        const fond = ids.length === 1 ? COULEUR_RESSOURCE[ids[0]!] : "#4a4a55";
-        const icone = L.divIcon({
-          className: "res-groupe",
-          html: `<span style="background:${fond}">${g.membres.length}</span>`,
-          iconSize: [30, 30],
-        });
-        const mk = L.marker(centre, { icon: icone, pane: "ressources" });
-        const texte = `${g.membres.length} sites : ${ids.map(nomRessource).join(", ")}`;
-        mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
-        mk.on("mouseout", o.finSurvol);
-        mk.on("click", (e) => {
-          L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
-          o.finSurvol();
-          if (zoom < ZOOM_SANS_REGROUPEMENT) o.volVers([centre.lng, centre.lat], Math.min(zoom + 2, ZOOM_SANS_REGROUPEMENT));
-          else apercuGroupe(g.membres);
-        });
-        calque.addLayer(mk);
-        mk.getElement()?.setAttribute("aria-label", texte);
+      for (const g of regrouper(pts, zoom >= ZOOM_SANS_REGROUPEMENT ? 20 : zoom >= 4 ? 46 : 66)) {
+        const centre = map.unproject([g.x, g.y], zoom);
+        if (g.membres.length === 1) {
+          const s = g.membres[0]!;
+          const icone = L.divIcon({ html: svgRessource(s.r, 24), iconSize: [24, 24], className: s.act === false ? "res-marque res-inactif" : "res-marque" });
+          const mk = L.marker(centre, { icon: icone, pane: "ressources" });
+          const texte = `${s.n} — ${nomRessource(s.r)} (${s.pays})`;
+          mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
+          mk.on("mouseout", o.finSurvol);
+          mk.on("click", (e) => {
+            L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
+            o.finSurvol();
+            apercuSite(s);
+          });
+          calque.addLayer(mk);
+          mk.getElement()?.setAttribute("aria-label", texte);
+        } else {
+          // Regroupement : le pictogramme de la ressource + un petit nombre, comme un site isolé.
+          const icone = L.divIcon({
+            className: "res-groupe",
+            html: `<span class="res-groupe-corps"><span class="res-groupe-ico">${svgRessource(id, 26)}</span><span class="res-groupe-n">${g.membres.length}</span></span>`,
+            iconSize: [46, 30],
+            iconAnchor: [14, 15],
+          });
+          const mk = L.marker(centre, { icon: icone, pane: "ressources" });
+          const texte = `${g.membres.length} sites de ${nomRessource(id).toLowerCase()} dans cette zone : clique pour zoomer`;
+          mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
+          mk.on("mouseout", o.finSurvol);
+          mk.on("click", (e) => {
+            L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
+            o.finSurvol();
+            if (zoom < ZOOM_SANS_REGROUPEMENT) o.volVers([centre.lng, centre.lat], Math.min(zoom + 2, ZOOM_SANS_REGROUPEMENT));
+            else apercuGroupe(g.membres);
+          });
+          calque.addLayer(mk);
+          mk.getElement()?.setAttribute("aria-label", texte);
+        }
       }
     }
   }

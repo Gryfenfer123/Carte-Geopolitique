@@ -104,3 +104,5 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (nuit, 3) — Ressources v6 : gaz, pétrole, uranium et diamant remplacés par des pictogrammes libres choisis par Martin (MDI, OpenMoji, Fluent Emoji Flat) ; les 13 autres restent dessinés pour le projet.
 
 - 2026-12-30 (nuit, 4) — Ressources v7 : or, argent, cuivre, fer = lingots Streamline (CC BY 4.0) recolorés, choisis par Martin ; couleurs de référence USGS notées dans docs/sources/carte.md.
+
+- 2026-12-30 (nuit, 5) — Ressources v8 : zones colorées retirées (demande de Martin) ; regroupements = pictogramme + petit nombre (plus de gros rond), par ressource. Reste : 6 pictogrammes à choisir (cobalt, chrome, nickel, lithium, zinc, graphite), sources à trouver pour 8 ressources.

@@ -234,5 +234,5 @@ Règles appliquées :
 - Les 9 autres (charbon, bauxite, manganèse, chrome, cobalt, nickel, lithium, graphite, zinc) : **dessinés pour le projet** dans `src/ressourcesIcones.ts` ; pas de licence externe.
 - Essais écartés : game-icons.net (CC BY 3.0), disques à symboles chimiques. Planches de candidats libres consultées le 2026-12-30 (Noto, Fluent, Twemoji, OpenMoji, Streamline, withicons, uix, energy-icons, MDI…).
 
-### Zones de regroupement (2026-12-30)
-- Les zones sont un **regroupement calculé** des sites proches (cases de 3° en vue monde, 1° en vue régionale ; zone coupée si plus large que 30° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5 ; les sites isolés (hors zone) n'apparaissent qu'à partir du zoom 4.
+### Regroupements (2026-12-30)
+- Les « zones » colorées (contours calculés) ont été **retirées** à la demande de Martin. Les sites proches sont maintenant regroupés ressource par ressource, en cases d'écran : pictogramme de la ressource + petit nombre ; un clic zoome, puis les sites apparaissent un par un. Aucun contour, aucune donnée nouvelle.
