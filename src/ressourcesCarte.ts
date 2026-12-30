@@ -225,7 +225,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Zone colorée = regroupement calculé automatiquement quand il y a beaucoup de sites (pas un bassin officiel) : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Symboles : chimie (Fe, Cu, Au…) ou pictogrammes game-icons.net (CC BY 3.0).";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Zone colorée = regroupement calculé automatiquement quand il y a beaucoup de sites (pas un bassin officiel) : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes dessinés pour ce projet.";
     panneau.append(note);
   }
 

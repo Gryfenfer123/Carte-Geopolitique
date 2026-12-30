@@ -224,9 +224,7 @@ Règles appliquées :
 **Pas encore de source (aucun point affiché)** : uranium, bauxite, cuivre, or, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.
 
 ### Pictogrammes des ressources (2026-12-30)
-- Source : game-icons.net (paquet npm `@iconify-json/game-icons`), licence **CC BY 3.0** — mention obligatoire des auteurs.
-- Version du 2026-12-30 (v4, simplifiée à la demande de Martin) : disque de couleur + symbole chimique pour les métaux (Fe, Cu, Au, Ag, Mn, Cr, Co, Ni, Li, Zn, Al, C) ; pictogrammes game-icons.net seulement pour charbon, gaz, pétrole, uranium, diamant. Auteurs utilisés : Delapouite (coal-pile), Carl Olsen (flame), Skoll (oil-drum), Sbed (nuclear), Lorc (cut-diamond).
-- Fiabilité : sans objet (pictogrammes, pas des données). Générés par `scripts/ressources/gen_icones.py`. Mention affichée dans le panneau « Ressources naturelles ».
+- Version finale (v5) : pictogrammes **dessinés pour le projet** (formes géométriques simples dans `src/ressourcesIcones.ts`), aucune source externe, aucune licence à créditer. Les essais précédents (game-icons.net CC BY 3.0 ; disques + symboles chimiques) ont été abandonnés à la demande de Martin.
 
 ### Zones de regroupement (2026-12-30)
 - Les zones sont un **regroupement calculé** des sites proches (cases de 3° en vue monde, 1° en vue régionale ; zone coupée si plus large que 30° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5 ; les sites isolés (hors zone) n'apparaissent qu'à partir du zoom 4.

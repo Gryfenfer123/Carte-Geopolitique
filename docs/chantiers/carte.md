@@ -96,3 +96,5 @@ Concerne ports, détroits, bases militaires, zones sans contour, capitales, poin
 des pipelines et câbles. Métropoles et patrimoine (déjà proportionnels au zoom) : +20 % et +15 %. Positions, formes, couleurs, légende, clics et
 regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et largeur téléphone). Non vérifié : vrai téléphone, tablette.
 - 2026-12-30 (soir) — Ressources v4 : symboles simplifiés (disque de couleur + Fe/Cu/Au/Ag… ; pictogrammes seulement pour énergies, uranium, diamant), zones plus larges en vue monde, sites isolés masqués avant zoom 4, panneau remonté pour ne plus passer sous les crédits de la carte.
+
+- 2026-12-30 (nuit) — Ressources v5 : pictogrammes redessinés à la main (lingots, barres, roches, cristaux, gemme, flamme, baril, trèfle), contour sombre + halo blanc ; plus de game-icons.net.

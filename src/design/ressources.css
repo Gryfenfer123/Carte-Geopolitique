@@ -1,6 +1,6 @@
 /* Couche « Ressources naturelles » : encadré de choix à droite, pictogrammes et pastilles de regroupement. */
 .res-marque { background: none; border: 0; cursor: pointer; }
-.res-marque svg { display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.res-marque svg { display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 .res-groupe { background: none; border: 0; cursor: pointer; }
 .res-groupe span {
   display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%;
@@ -36,7 +36,7 @@ body:has(#infra-panel.open) .res-panneau { max-height: max(150px, calc(100% - 60
 .res-marque.res-inactif svg { opacity: .5; }
 .res-zone { background: none; border: 0; cursor: pointer; }
 .res-zone-ico { position: absolute; left: 0; top: 2px; display: block; }
-.res-zone-ico svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.res-zone-ico svg { display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 .res-zone-n {
   position: absolute; left: 24px; top: 4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #fff; color: #101418;
   border: 1.5px solid #101418; font: 700 11.5px/17px var(--font-ui); text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
