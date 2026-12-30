@@ -1,14 +1,20 @@
-// Outil « Le cycle de l'eau » : schéma plein écran, fiches au centre (une seule à la fois), modifiables par les modérateurs.
-// Textes d'origine : public/data/biologie/cycle-eau.json (sources dans le même fichier). Versions modifiées : table carte_fiches.
+// Outils « cycle de l'eau » et « cycle du carbone » (indépendants, même mécanique) : schéma plein écran, fiches au centre (une seule à la fois), modifiables par les modérateurs.
+// Textes d'origine : public/data/biologie/cycle-*.json (sources dans le même fichier). Versions modifiées : table carte_fiches.
 import "./biologie.css";
 import { chargerFiche, enregistrerFiche, retablirFiche } from "../ficheEditionStore";
 import { editeurFiche } from "../ficheEditionUi";
 import type { SectionEd } from "../ficheEditionModel";
 import { confirmerSuppression } from "../confirmerSuppression";
 import { SCENE_EAU } from "./scene";
+import { CATEGORIES_CARBONE, RESERVOIRS_CARBONE, SCENE_CARBONE } from "./sceneCarbone";
+import { brancherFiltres } from "./filtres";
 
 export type Contenu = { sources: { titre: string; url: string }[]; fiches: Record<string, { titre: string; sections: SectionEd[] }> };
-const CATEGORIE = "biologie-eau";
+const OUTILS = {
+  eau: { nom: "Le cycle de l'eau", fichier: "cycle-eau", categorie: "biologie-eau", scene: SCENE_EAU, plus: "L'essentiel sur l'eau" },
+  carbone: { nom: "Le cycle du carbone", fichier: "cycle-carbone", categorie: "biologie-carbone", scene: SCENE_CARBONE, plus: "Approfondir" },
+};
+export type CleOutil = keyof typeof OUTILS;
 
 function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
   const e = document.createElement(balise);
@@ -23,17 +29,19 @@ function bouton(texte: string, classe: string, clic: () => void): HTMLButtonElem
   return b;
 }
 
-export async function ouvrirCycleEau(): Promise<void> {
+export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
   if (document.getElementById("bio-outil")) return;
-  const reponse = await fetch(import.meta.env.BASE_URL + "data/biologie/cycle-eau.json");
-  if (!reponse.ok) throw new Error("Contenu du cycle de l'eau introuvable.");
+  const reglage = OUTILS[cleOutil];
+  const CATEGORIE = reglage.categorie;
+  const reponse = await fetch(`${import.meta.env.BASE_URL}data/biologie/${reglage.fichier}.json`);
+  if (!reponse.ok) throw new Error(`Contenu introuvable : ${reglage.nom}.`);
   const contenu = (await reponse.json()) as Contenu;
 
   const retour = document.activeElement as HTMLElement | null;
   const outil = el("div", "bio-outil");
   outil.id = "bio-outil";
   outil.setAttribute("role", "dialog");
-  outil.setAttribute("aria-label", "Le cycle de l'eau");
+  outil.setAttribute("aria-label", reglage.nom);
 
   const voile = el("div", "bio-voile");
   voile.hidden = true;
@@ -103,7 +111,7 @@ export async function ouvrirCycleEau(): Promise<void> {
 
   const barre = el("div", "bio-barre");
   const scene = el("div", "bio-scene");
-  scene.innerHTML = SCENE_EAU; // dessin constant du code, jamais une saisie
+  scene.innerHTML = reglage.scene; // dessin constant du code, jamais une saisie
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pause = bouton("", "btn-small", () => basculer(!outil.classList.contains("bio-pause")));
   const basculer = (arret: boolean): void => {
@@ -119,9 +127,9 @@ export async function ouvrirCycleEau(): Promise<void> {
   };
   barre.append(
     bouton("← Biologie", "btn-small", () => void quitter()),
-    el("h1", "bio-nom", "Le cycle de l'eau"),
+    el("h1", "bio-nom", reglage.nom),
     pause,
-    bouton("L'essentiel sur l'eau", "btn-primary", () => void montrer("reperes")),
+    bouton(reglage.plus, "btn-primary", () => void montrer("reperes")),
   );
   const aide = el("p", "bio-aide", "Cliquez sur un élément du schéma ou sur un nom ci-dessous.");
   const liste = el("div", "bio-liste");
@@ -148,5 +156,6 @@ export async function ouvrirCycleEau(): Promise<void> {
   document.addEventListener("keydown", clavier);
 
   outil.append(barre, scene, aide, liste, voile);
+  if (cleOutil === "carbone") scene.before(brancherFiltres(scene, CATEGORIES_CARBONE, RESERVOIRS_CARBONE));
   document.body.append(outil);
 }

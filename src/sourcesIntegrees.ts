@@ -33,4 +33,13 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "CIAAW / IUPAC, Poids atomiques standard des éléments", url: "https://www.ciaaw.org/atomic-weights.htm", usage: "Chimie : masses atomiques relatives et nombres de masse des éléments sans poids standard" },
   { titre: "NIST, Atomic Weights and Isotopic Compositions / Periodic Table", url: "https://www.nist.gov/pml/periodic-table-elements", usage: "Chimie : recoupement des données atomiques" },
   { titre: "USGS, Mineral Commodity Summaries", url: "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", usage: "Chimie : pays producteurs et recyclage (indications à recouper)" },
+  { titre: "Friedlingstein et al., Global Carbon Budget 2025, Earth System Science Data 18, 3211 (2026)", url: "https://essd.copernicus.org/articles/18/3211/2026/", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "NASA, The Carbon Cycle (Earth Observatory)", url: "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "GIEC, AR6 groupe I, chapitre 5, figure 5.12 (2021)", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter05.pdf", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "Globaia, The Carbon Budget (relevé des valeurs de la figure 5.12 du GIEC)", url: "https://globaia.org/budget/", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "NOAA Global Monitoring Laboratory, Annual Greenhouse Gas Index", url: "https://gml.noaa.gov/aggi/aggi.html", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "NOAA AOML, How and why we investigate ocean acidification", url: "https://www.aoml.noaa.gov/101112-2/", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "NOAA Global Monitoring Laboratory, CarbonTracker-CH4 : agriculture and waste", url: "https://gml.noaa.gov/ccgg/carbontracker-ch4/documentation_agr.html", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "GIEC, rapport spécial sur le captage et le stockage du dioxyde de carbone, glossaire (2005)", url: "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_annex2-1.pdf", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "Climate Research (CRI), Climate Change Glossary (équivalent CO2)", url: "https://cri.org/climate-change-glossary/", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
 ];

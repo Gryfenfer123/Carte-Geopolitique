@@ -1,0 +1,1685 @@
+{
+ "sources": [
+  {
+   "titre": "Friedlingstein et al., Global Carbon Budget 2025, Earth System Science Data 18, 3211 (2026)",
+   "url": "https://essd.copernicus.org/articles/18/3211/2026/"
+  },
+  {
+   "titre": "NASA, The Carbon Cycle (Earth Observatory)",
+   "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle"
+  },
+  {
+   "titre": "GIEC, AR6 groupe I, chapitre 5, figure 5.12 (2021)",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter05.pdf"
+  },
+  {
+   "titre": "Globaia, The Carbon Budget (relevé des valeurs de la figure 5.12 du GIEC)",
+   "url": "https://globaia.org/budget/"
+  },
+  {
+   "titre": "NOAA Global Monitoring Laboratory, Annual Greenhouse Gas Index",
+   "url": "https://gml.noaa.gov/aggi/aggi.html"
+  },
+  {
+   "titre": "NOAA AOML, How and why we investigate ocean acidification",
+   "url": "https://www.aoml.noaa.gov/101112-2/"
+  },
+  {
+   "titre": "NOAA Global Monitoring Laboratory, CarbonTracker-CH4 : agriculture and waste",
+   "url": "https://gml.noaa.gov/ccgg/carbontracker-ch4/documentation_agr.html"
+  },
+  {
+   "titre": "GIEC, rapport spécial sur le captage et le stockage du dioxyde de carbone, glossaire (2005)",
+   "url": "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_annex2-1.pdf"
+  },
+  {
+   "titre": "Climate Research (CRI), Climate Change Glossary (équivalent CO2)",
+   "url": "https://cri.org/climate-change-glossary/"
+  }
+ ],
+ "fiches": {
+  "atmosphere": {
+   "titre": "Atmosphère",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "L'air qui entoure la Terre ; le carbone y est surtout sous forme de dioxyde de carbone (CO₂) et de méthane (CH₄).",
+       "s": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Il y reste peu de carbone par rapport aux roches et aux océans, mais il agit sur le climat.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Carrefour des échanges rapides avec les plantes, les sols et l'océan.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Photosynthèse, respiration, feux, échanges avec l'océan, émissions humaines, volcans.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 591 milliards de tonnes de carbone (GtC) avant l'industrie, et 279 GtC de plus en 2019. CO₂ : 422,8 ppm en 2024, contre environ 278 ppm en 1750. Méthane : 1 936 ppb en 2025, plus de 2,5 fois le niveau de 1750.",
+       "s": [
+        0,
+        3,
+        4
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Les mesures mondiales de CO₂ et de méthane de la NOAA.",
+       "s": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "vegetaux": {
+   "titre": "Végétation (forêts, prairies, cultures)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Le carbone contenu dans les plantes vivantes.",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les plantes prennent le CO₂ de l'air par photosynthèse et l'intègrent à leur matière.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Porte d'entrée du carbone dans le monde vivant.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Photosynthèse, respiration, feux, alimentation des animaux, chute de matière morte.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 450 GtC (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Forêts, prairies, champs cultivés.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "animaux": {
+   "titre": "Animaux",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Le carbone contenu dans le corps des animaux.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Ils l'obtiennent en mangeant et en rejettent une partie en CO₂ en respirant.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Ils font circuler le carbone le long des chaînes alimentaires.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Alimentation, respiration, restes décomposés.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une vache ou un mouton, dont la digestion produit aussi du méthane.",
+       "s": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "micro": {
+   "titre": "Micro-organismes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Bactéries et autres êtres microscopiques qui transforment la matière organique.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Ils décomposent les restes d'êtres vivants ; certains, sans oxygène, produisent du méthane.",
+       "s": [
+        1,
+        6
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Ils renvoient le carbone de la matière morte vers l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Décomposition, fermentation.",
+       "s": [
+        1,
+        6
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Sols gorgés d'eau des rizières, panse des ruminants, décharges.",
+       "s": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sols": {
+   "titre": "Sols et pergélisol",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Le carbone de la matière organique du sol, et celui des sols gelés en permanence (pergélisol).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les restes de plantes s'y accumulent ; leur décomposition libère du carbone.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Un des grands stocks terrestres.",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Apport de matière morte, décomposition, respiration.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 1 700 GtC dans les sols, plus 1 200 GtC dans la région du pergélisol (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Sols forestiers, sols agricoles, sols gelés de l'Arctique.",
+       "s": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "surface": {
+   "titre": "Océan de surface",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Les eaux proches de la surface, en contact avec l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le CO₂ s'y dissout et donne surtout des ions bicarbonate.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Il échange en permanence du carbone avec l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Entrée et sortie de CO₂, plancton, mélange avec l'océan profond.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 900 GtC (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La couche brassée par les vents.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "profond": {
+   "titre": "Océan profond",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Les eaux intermédiaires et profondes.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le carbone y descend avec la circulation de l'eau, lentement.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Le plus grand stock de carbone en circulation.",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Mélange avec la surface, chute de particules, sédiments.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 37 100 GtC, auxquelles s'ajoutent environ 700 GtC de carbone organique dissous (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "plancton": {
+   "titre": "Phytoplancton et organismes marins",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Algues microscopiques et autres êtres vivants de la mer.",
+       "s": [
+        1,
+        3
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le phytoplancton fait la photosynthèse ; des organismes fabriquent des coquilles de carbonate de calcium.",
+       "s": [
+        1,
+        5
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Il fait entrer le carbone dans la chaîne alimentaire marine et vers les fonds.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Photosynthèse, respiration, chute des restes.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 3 GtC seulement, un stock très petit (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Coraux, mollusques.",
+       "s": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sediments": {
+   "titre": "Sédiments marins",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Dépôts de restes et de coquilles au fond de l'océan.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Avec le temps, ils se compactent et peuvent devenir des roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Passage du cycle rapide au cycle lent.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Sédimentation, formation de roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 1 750 GtC dans les sédiments du fond des océans (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Boues riches en coquilles.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "roches": {
+   "titre": "Roches (lithosphère)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Le carbone enfermé dans les roches, notamment les calcaires et les schistes.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Environ 80 % du carbone des roches vient surtout de coquilles et de carbonates, le reste de matière organique enfouie.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Le plus grand réservoir de la planète.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Formation des roches, altération, volcanisme.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 65 500 milliards de tonnes de carbone (NASA).",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Calcaire, schiste.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fossiles": {
+   "titre": "Combustibles fossiles (charbon, pétrole, gaz)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Restes organiques transformés en charbon, pétrole et gaz naturel.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Quand la matière végétale morte s'accumule plus vite qu'elle ne se décompose, la chaleur et la pression la transforment sur des millions d'années.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Stock isolé du cycle tant qu'on ne le brûle pas.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Enfouissement, extraction, combustion.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Les ressources en terre sont estimées à 11 490 GtC pour le charbon, 6 780 pour le pétrole et 365 pour le gaz. Ce ne sont pas des réserves exploitables.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une mine de charbon, un gisement de pétrole.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "activites": {
+   "titre": "Activités humaines",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Énergie, industrie, transports, agriculture et changements d'usage des sols.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Elles déplacent vers l'air du carbone qui était stocké dans le sous-sol, les plantes et les sols.",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Principale cause de la hausse actuelle du CO₂ dans l'air.",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Combustion des fossiles, ciment, déforestation.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "CO₂ fossile en 2024 : 10,3 GtC, soit 37,8 milliards de tonnes de CO₂.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Centrales, usines, véhicules.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "photosynthese": {
+   "titre": "Photosynthèse",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Fabrication de matière organique à partir de CO₂, d'eau et de lumière.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les plantes et le phytoplancton captent le CO₂ et libèrent de l'oxygène.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle retire du carbone de l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'atmosphère vers les végétaux.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Environ 113 GtC par an sur les continents (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une forêt au printemps.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "respiration": {
+   "titre": "Respiration",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Utilisation de la matière organique pour obtenir de l'énergie, avec rejet de CO₂.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les plantes, les animaux et les microbes respirent.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle renvoie du carbone vers l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des êtres vivants vers l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Respiration, vie des sols et feux : environ 111 GtC par an (GIEC, figure 5.12).",
+       "s": [
+        2,
+        3
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La respiration d'un animal.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "alimentation": {
+   "titre": "Alimentation",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Passage du carbone d'un être vivant à un autre.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les animaux mangent des plantes ou d'autres animaux.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Il transporte le carbone dans les chaînes alimentaires.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des végétaux vers les animaux.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Un herbivore qui broute.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "decomposition": {
+   "titre": "Décomposition",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Transformation des restes d'êtres vivants par les micro-organismes et d'autres organismes.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Une partie du carbone repart dans l'air, une partie reste dans le sol.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle recycle la matière.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des restes vivants vers les sols, les microbes puis l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Des feuilles mortes qui disparaissent.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fermentation": {
+   "titre": "Fermentation et méthane",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Dégradation sans oxygène par des microbes, pouvant produire du méthane.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Elle a lieu dans la panse des ruminants, les rizières inondées, les déchets.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle envoie du carbone dans l'air sous forme de méthane.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des microbes vers l'atmosphère.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Riziculture : environ 50 millions de tonnes de méthane par an (estimation de la NOAA). Cette unité est une masse de méthane, pas de carbone.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Élevage, rizières, décharges.",
+       "s": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "feux": {
+   "titre": "Combustion de matière organique",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Brûlage de bois ou de végétation.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le carbone de la matière repart vite vers l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Retour rapide du carbone à l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des végétaux vers l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Feux de forêt.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "dissolution": {
+   "titre": "Dissolution du CO₂ (air vers océan)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Entrée du CO₂ de l'air dans l'eau de mer.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Il réagit avec l'eau : acide carbonique, puis bicarbonate et ions hydrogène.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "L'océan absorbe une partie du CO₂ émis.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'atmosphère vers l'océan de surface.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Échange brut d'environ 54 GtC par an dans chaque sens ; absorption nette de 3,2 ± 0,4 GtC par an (2015-2024).",
+       "s": [
+        0,
+        2
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Les mers froides et agitées.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "degazage": {
+   "titre": "Dégazage de l'océan (océan vers air)",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Sortie de CO₂ de l'eau de mer vers l'air.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le vent, les courants et la température règlent le sens et la vitesse des échanges.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Il équilibre en partie la dissolution.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'océan de surface vers l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Échange brut d'environ 54 GtC par an dans chaque sens.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "marine": {
+   "titre": "Vie marine et formation des carbonates",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Capture du carbone par le plancton et fabrication de coquilles en carbonate de calcium.",
+       "s": [
+        1,
+        5
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le phytoplancton utilise le CO₂ dissous ; des organismes fixent du carbonate dans leurs coquilles.",
+       "s": [
+        1,
+        5
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Première étape vers les sédiments.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'eau de surface vers les êtres vivants marins.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Coraux, coquillages.",
+       "s": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "melange": {
+   "titre": "Échanges entre surface et profondeur",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Circulation de l'eau et du carbone entre le haut et le bas de l'océan.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les courants entraînent lentement l'eau de surface vers le fond, et la remontent.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "C'est ce qui rend l'absorption par l'océan lente.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Dans les deux sens.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sedimentation": {
+   "titre": "Sédimentation",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Dépôt de coquilles et de restes au fond de la mer.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les couches s'accumulent puis se cimentent.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle retire du carbone pour très longtemps.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'océan vers les sédiments.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "La formation des calcaires.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "formation": {
+   "titre": "Formation et transformation des roches",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Transformation des sédiments en roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Compactage et cimentation ; la chaleur et la pression agissent sur des millions d'années.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Entrée dans le cycle lent.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des sédiments vers les roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Le cycle lent déplace 10 à 100 millions de tonnes de carbone par an.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Calcaire, schiste.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "enfouissement": {
+   "titre": "Enfouissement et formation des fossiles",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Mise à l'abri de matière organique sous des couches de dépôts.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Sans décomposition complète, elle peut devenir charbon, pétrole ou gaz.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle crée les stocks fossiles.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des restes vivants et des sols vers les fossiles.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Une transformation sur des millions d'années.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Les anciens marécages à l'origine du charbon.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "alteration": {
+   "titre": "Altération chimique des roches",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Attaque des roches par une eau de pluie légèrement acide.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le CO₂ de l'air forme avec l'eau de l'acide carbonique qui dissout les roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Elle retire lentement du CO₂ de l'air et régule le climat.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "De l'atmosphère vers les roches puis l'océan.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Le rééquilibrage prend quelques centaines de milliers d'années.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Le soulèvement de l'Himalaya a exposé beaucoup de roche fraîche.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "erosion": {
+   "titre": "Érosion et transport",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Déplacement des matières arrachées aux roches et aux sols.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Les rivières portent notamment du calcium jusqu'à l'océan, où il se lie au carbonate.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Lien entre les continents et la mer.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des continents vers l'océan.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Export net de carbone des terres vers l'océan : environ 0,8 GtC par an.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Un fleuve chargé de sédiments.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "volcanisme": {
+   "titre": "Volcanisme et dégazage géologique",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Rejet de gaz par les volcans.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Il ramène vers l'air du carbone des roches.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Fin de la boucle lente.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des roches vers l'atmosphère.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "130 à 380 millions de tonnes de CO₂ par an, environ 100 à 300 fois moins que les combustibles fossiles.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Une éruption.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "combustion": {
+   "titre": "Combustion des énergies fossiles et industrie",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Brûlage du charbon, du pétrole et du gaz ; industrie, dont le ciment.",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Le carbone stocké depuis des millions d'années est relâché en CO₂.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Principale source humaine.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des fossiles vers l'atmosphère.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "10,3 ± 0,5 GtC en 2024 (37,8 milliards de tonnes de CO₂), absorption par le ciment déduite.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Voitures, centrales, cimenteries.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "deforestation": {
+   "titre": "Déforestation et changements d'usage des sols",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Transformation de forêts et d'autres milieux, avec émission de carbone.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Explication",
+       "t": "Défrichement, dégradation des forêts, tourbières et récoltes de bois.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Rôle dans le cycle",
+       "t": "Deuxième source humaine de CO₂.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Échanges concernés",
+       "t": "Des végétaux et des sols vers l'atmosphère.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Ordres de grandeur",
+       "t": "Solde net de 1,4 ± 0,7 GtC par an (2015-2024).",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Exemples",
+       "t": "Forêt remplacée par des cultures.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "reperes": {
+   "titre": "Approfondir",
+   "sections": [
+    {
+     "titre": "Les bases",
+     "lignes": [
+      {
+       "l": "Le carbone",
+       "t": "Un élément chimique à la base de la vie : nous en sommes faits et nous en mangeons.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Organique et inorganique",
+       "t": "Organique : la matière des êtres vivants et leurs restes (bois, fossiles). Inorganique : CO₂, bicarbonates, carbonates des roches et des coquilles.",
+       "s": [
+        1,
+        5
+       ]
+      },
+      {
+       "l": "Cycle court et cycle long",
+       "t": "Le cycle rapide (vivant, air, océan de surface) déplace 10 à 100 milliards de tonnes de carbone par an. Le cycle lent (roches, volcans) 10 à 100 millions de tonnes, sur 100 à 200 millions d'années.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Stocks (quantités stockées)",
+     "lignes": [
+      {
+       "l": "En milliards de tonnes de carbone (GtC)",
+       "t": "Roches : environ 65 500 GtC selon la NASA. Océan profond : 37 100. Sédiments marins : 1 750. Sols : 1 700. Pergélisol : 1 200. Océan de surface : 900. Atmosphère : 870 en 2019 (591 + 279). Végétation : 450. Les sources diffèrent : ne pas additionner la valeur de la NASA avec celles du GIEC.",
+       "s": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Flux annuels et bilan 2015-2024",
+     "lignes": [
+      {
+       "l": "Ce qui reste dans l'air",
+       "t": "5,6 GtC par an, environ la moitié des émissions.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Puits océan",
+       "t": "3,2 ± 0,4 GtC par an.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Puits des terres",
+       "t": "2,4 ± 0,8 GtC par an.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Puits et sources",
+       "t": "Un puits absorbe plus de carbone qu'il n'en rejette ; une source fait l'inverse.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Unités : ne pas mélanger",
+     "lignes": [
+      {
+       "l": "Carbone et CO₂",
+       "t": "1 GtC correspond à environ 3,67 milliards de tonnes de CO₂ (10,3 GtC = 37,8 milliards de tonnes de CO₂).",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Équivalent CO₂",
+       "t": "Unité qui ramène les différents gaz à effet de serre à la quantité de CO₂ de même effet sur le climat. Ce n'est ni une masse de carbone, ni une masse de CO₂ seul.",
+       "s": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Climat et océan",
+     "lignes": [
+      {
+       "l": "Effet de serre",
+       "t": "Des gaz de l'air, dont le CO₂ et le méthane, retiennent de la chaleur ; sans ce cycle, le climat ne serait pas stable. Les ajouts humains renforcent cet effet.",
+       "s": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "Acidification",
+       "t": "Plus de CO₂ dans la mer fait baisser son pH (environ 0,1 unité), ce qui fragilise les coquilles et les coraux.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Captage et stockage",
+       "t": "Séparer le CO₂ d'une installation industrielle, le transporter et le stocker à long terme à l'écart de l'atmosphère.",
+       "s": [
+        7
+       ]
+      },
+      {
+       "l": "Perturbations",
+       "t": "Sortir du carbone d'un réservoir en ajoute ailleurs ; l'ajout dans l'air réchauffe le climat.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
