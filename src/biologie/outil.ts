@@ -8,6 +8,8 @@ import { confirmerSuppression } from "../confirmerSuppression";
 import { SCENE_EAU } from "./scene";
 import { CATEGORIES_CARBONE, RESERVOIRS_CARBONE, SCENE_CARBONE } from "./sceneCarbone";
 import { brancherFiltres } from "./filtres";
+import { legendeEau } from "./legende";
+import { creerPleinEcran } from "../outilPleinEcran";
 
 export type Contenu = { sources: { titre: string; url: string }[]; fiches: Record<string, { titre: string; sections: SectionEd[] }> };
 const OUTILS = {
@@ -37,11 +39,8 @@ export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
   if (!reponse.ok) throw new Error(`Contenu introuvable : ${reglage.nom}.`);
   const contenu = (await reponse.json()) as Contenu;
 
-  const retour = document.activeElement as HTMLElement | null;
-  const outil = el("div", "bio-outil");
-  outil.id = "bio-outil";
-  outil.setAttribute("role", "dialog");
-  outil.setAttribute("aria-label", reglage.nom);
+  if (document.getElementById("bio-outil")) return; // un second clic pendant le chargement
+  const { outil, barre, fermer } = creerPleinEcran("bio-outil", reglage.nom, "← Biologie", () => void quitter());
 
   const voile = el("div", "bio-voile");
   voile.hidden = true;
@@ -59,6 +58,8 @@ export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
     voile.hidden = true;
     voile.replaceChildren();
     origine?.focus({ preventScroll: true });
+    // Depuis la légende (sous le dessin), on remonte jusqu'à la partie mise en évidence.
+    if (origine?.dataset.entree) outil.querySelector(".bio-choisi .bio-etiquette")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     return true;
   };
 
@@ -109,7 +110,6 @@ export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
     (tete.lastElementChild as HTMLElement).focus({ preventScroll: true });
   };
 
-  const barre = el("div", "bio-barre");
   const scene = el("div", "bio-scene");
   scene.innerHTML = reglage.scene; // dessin constant du code, jamais une saisie
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,23 +122,35 @@ export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
   const quitter = async (): Promise<void> => {
     if (!(await fermerFiche())) return;
     document.removeEventListener("keydown", clavier);
-    outil.remove();
-    retour?.focus({ preventScroll: true });
+    fermer();
   };
-  barre.append(
-    bouton("← Biologie", "btn-small", () => void quitter()),
-    el("h1", "bio-nom", reglage.nom),
-    pause,
-    bouton(reglage.plus, "btn-primary", () => void montrer("reperes")),
-  );
-  const aide = el("p", "bio-aide", "Cliquez sur un élément du schéma ou sur un nom ci-dessous.");
-  const liste = el("div", "bio-liste");
-  for (const [cle, f] of Object.entries(contenu.fiches)) if (cle !== "reperes") liste.append(bouton(f.titre, "btn-small", () => void montrer(cle)));
+  pause.classList.add("po-action");
+  const actions = el("div", "po-actions"); // les deux boutons passent ensemble à la ligne, jamais l'un sans l'autre
+  actions.append(pause, bouton(reglage.plus, "btn-primary po-action", () => void montrer("reperes")));
+  barre.append(actions);
+  const aide = el("p", "bio-aide", "Cliquez sur un élément du schéma ou de la liste ci-dessous.");
+  // L'élément choisi reste mis en évidence sur le dessin et dans la légende.
+  const choisir = (cle: string): void => {
+    for (const z of scene.querySelectorAll<SVGElement>("[data-fiche]")) z.classList.toggle("bio-choisi", z.dataset.fiche === cle);
+    for (const b of outil.querySelectorAll<HTMLElement>("[data-entree]")) b.setAttribute("aria-pressed", String(b.dataset.entree === cle));
+  };
+  let liste: HTMLElement;
+  if (cleOutil === "eau")
+    liste = legendeEau(contenu.fiches, (cle, b) => {
+      choisir(cle);
+      origine = b;
+      void montrer(cle);
+    });
+  else {
+    liste = el("div", "bio-liste");
+    for (const [cle, f] of Object.entries(contenu.fiches)) if (cle !== "reperes") liste.append(bouton(f.titre, "btn-small", () => void montrer(cle)));
+  }
 
   const activer = (cible: EventTarget | null): boolean => {
     const zone = (cible as Element | null)?.closest<SVGElement>("[data-fiche]");
     if (!zone) return false;
     origine = zone as unknown as HTMLElement;
+    if (cleOutil === "eau") choisir(zone.dataset.fiche!);
     void montrer(zone.dataset.fiche!);
     return true;
   };
@@ -155,7 +167,7 @@ export async function ouvrirSchema(cleOutil: CleOutil): Promise<void> {
   }
   document.addEventListener("keydown", clavier);
 
-  outil.append(barre, scene, aide, liste, voile);
+  outil.append(scene, aide, liste, voile);
   if (cleOutil === "carbone") scene.before(brancherFiltres(scene, CATEGORIES_CARBONE, RESERVOIRS_CARBONE));
   document.body.append(outil);
 }

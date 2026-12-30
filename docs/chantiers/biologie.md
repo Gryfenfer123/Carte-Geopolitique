@@ -9,3 +9,5 @@ Reste sur le cycle de l'eau : illustrations dans les fiches, chiffres à relire 
 - **2026-12-30 (2)** : cycle du carbone livré (réservoirs, flèches par catégorie, isolement d'un réservoir, masquage de catégories, valeurs au choix, rubrique « Approfondir »). Prochaine étape : carte des plaques tectoniques.
 
 Reste sur le cycle du carbone : pas d'illustrations dans les fiches ; stocks du GIEC relevés via Globaia (à relire sur la figure 5.12) ; chiffres issus d'extraits, à relire sur page entière ; détails de la définition du carbone, de l'effet de serre et du captage à sourcer davantage ; essai sur vrai téléphone.
+
+- **2026-12-30 (3), demande de Martin** : le schéma s'ouvrait DERRIÈRE le dossier (`#dossier-view` à 9999, l'outil à 4000), donc « rien ne se passait » (eau et carbone ; le test d'origine n'incluait pas le dossier). Corrigé dans `src/outilPleinEcran.ts`/`.css` (10010, fermeture avec le dossier), désormais commun avec Chimie. Boutons alignés, légende cliquable (`legende.ts`). Testé avec un dossier simulé, pas sur le vrai site.

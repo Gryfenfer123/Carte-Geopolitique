@@ -1,0 +1,18 @@
+/* Cartes d'accès et vue plein écran des outils scientifiques. #dossier-view est à 9999 : la vue doit rester au-dessus,
+   et sous les fiches de chimie (10020), les fenêtres de connexion (10800) et les messages. */
+.po-galerie { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 18px; }
+.po-galerie article { display: flex; flex-direction: column; flex: 1 1 260px; max-width: 340px; padding: 14px; border-radius: var(--d-r-l); background: var(--d-paper); box-shadow: var(--d-elev-1); }
+.po-galerie article p { flex: 1; }
+.po-ecran { position: fixed; inset: 0; z-index: 10010; overflow: auto; background: var(--d-paper-2); color: var(--d-ink); font-family: var(--font-ui); }
+.po-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; }
+.po-barre h1 { flex: 1; min-width: 12em; margin: 0; font: 700 26px/1.1 var(--font-display); }
+/* Même hauteur, même largeur minimale et aucune marge propre : .btn-primary ajoutait 12px en haut, d'où le décalage. */
+.po-barre button { box-sizing: border-box; height: 40px; margin: 0; padding: 0 16px; font-size: 13px; }
+.po-barre button.po-action { min-width: 200px; }
+.po-corps { padding: 0 16px 24px; }
+.po-actions { display: flex; gap: 10px; margin-left: auto; }
+@media (max-width: 560px) {
+  .po-actions { flex: 1 1 100%; }
+  .po-barre h1 { order: -1; flex-basis: 100%; }
+  .po-barre button.po-action { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+}
