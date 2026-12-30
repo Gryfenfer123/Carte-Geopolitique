@@ -24,6 +24,7 @@ import "./unesco.css";
 import "./timbre.css";
 import "./fiche-drapeau.css";
 import "./fiche-actions.css";
+import "./actionsEdition.css";
 import "./devises.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";

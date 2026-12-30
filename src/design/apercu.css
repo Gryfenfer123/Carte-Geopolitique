@@ -7,7 +7,6 @@
 #infra-panel .ap-lignes dt { margin-top: 6px; }
 #infra-panel .ap-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--d-line); font-size: 12.5px; line-height: 1.45; }
 #infra-panel .ap-actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
-#infra-panel .ap-actions .btn-primary { flex: 1; margin: 0; }
 #infra-panel .ap-modifier {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
   border: 1px solid var(--d-line); border-radius: 50%; background: transparent; color: var(--d-ink); cursor: pointer;

@@ -1,0 +1,24 @@
+/* Boutons « Enregistrer » / « Annuler » en bas des fiches ouvertes depuis la carte (demande de Martin, 2026-12-30).
+   Deux composants les affichent : l'éditeur de fiche (.fe-ed-actions, ficheEditionUi.ts) et l'éditeur de note de l'aperçu
+   (.ap-actions, apercu.ts). Même règle pour les deux : même hauteur, même contour, même taille de texte, même largeur. */
+.fe-ed-actions,
+#infra-panel .ap-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.fe-ed-actions > .btn-primary,
+.fe-ed-actions > .btn-small,
+#infra-panel .ap-actions > .btn-primary,
+#infra-panel .ap-actions > .btn-small {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; margin: 0;
+  min-height: 40px; padding: 0 16px; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m);
+  font: 600 13px/1.2 var(--font-ui); text-align: center; white-space: normal;
+}
+.fe-ed-actions > .btn-primary,
+#infra-panel .ap-actions > .btn-primary { border-color: var(--d-btn-bg); }
+/* « Enregistrer » et « Annuler » : même largeur, qui s'adapte à la place disponible */
+.fe-ed-actions > .btn-primary, .fe-ed-actions > .btn-small:not(.fe-ed-reset),
+#infra-panel .ap-actions > .btn-primary, #infra-panel .ap-actions > .btn-small { flex: 1 1 130px; max-width: 240px; min-width: 0; }
+/* « Revenir à la fiche d'origine » reste à droite, à la même hauteur */
+.fe-ed-actions > .fe-ed-reset { flex: 0 1 auto; }
+@media (max-width: 520px) {
+  .fe-ed-actions > .btn-primary, .fe-ed-actions > .btn-small:not(.fe-ed-reset) { max-width: none; }
+  .fe-ed-actions > .fe-ed-reset { flex: 1 1 100%; margin-left: 0; }
+}
