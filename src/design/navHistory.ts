@@ -49,6 +49,8 @@ function lireCouchesOuvertes(): Cle[] {
   if (ouvert("fiche-element-view")) res.push("fiche-element"); // fiche d'un élément de la carte (port, détroit…)
   if (ouvert("devises-view")) res.push("devises"); // comparaison de monnaies, par-dessus la carte du pays
   if (ouvert("plan-ville")) res.push("plan"); // plan détaillé d'une ville, par-dessus la carte
+  if (ouvert("astro-view")) res.push("astro"); // système solaire, par-dessus le dossier Astronomie
+  if (document.getElementById("astro-fiche")) res.push("astro-fiche");
   return res;
 }
 
@@ -83,6 +85,10 @@ function fermer(cle: Cle): void {
     cliquer("fiche-element-close");
   } else if (cle === "devises") {
     cliquer("devises-close");
+  } else if (cle === "astro") {
+    cliquer("astro-close");
+  } else if (cle === "astro-fiche") {
+    cliquer("astro-fiche-close");
   }
 }
 

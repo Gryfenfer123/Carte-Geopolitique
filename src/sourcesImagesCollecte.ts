@@ -54,6 +54,18 @@ export async function collecter(client: SupabaseClient, echecs: string[]): Promi
       (await fichier<{ n: string; photo?: { f: string; a: string; l: string } | null }[]>("data/raw/MERVEILLES.json")).filter((m) => m.photo).map((m) => ({
         src: commons(m.photo!.f), contenu: `Merveille : ${m.n}`, auteur: m.photo!.a, licence: m.photo!.l,
       })),
+    "système solaire": async () => {
+      type Img = { url: string; legende?: string; auteur?: string; licence?: string };
+      const base = await fichier<{ id: string; nom: string; image?: Img }[]>("data/astronomie/astres.json");
+      const { data, error } = await client.from("astro_fiches").select("slug, donnees");
+      if (error) throw error;
+      const retouches = new Map((data ?? []).map((l) => [String(l.slug), l.donnees as { image?: Img | null }]));
+      return base.flatMap((a) => {
+        const r = retouches.get(a.id);
+        const img = r && "image" in r ? r.image : a.image;
+        return img ? [{ src: img.url, contenu: `Système solaire : ${a.nom}`, titre: img.legende, auteur: img.auteur, licence: img.licence }] : [];
+      });
+    },
     "bases de lancement": async () =>
       (await fichier<{ n: string; photo?: { f: string } | null }[]>("data/raw/LANCEMENT.json")).filter((b) => b.photo).map((b) => ({ src: commons(b.photo!.f), contenu: `Base de lancement : ${b.n}` })),
     "drapeaux historiques": async () => {

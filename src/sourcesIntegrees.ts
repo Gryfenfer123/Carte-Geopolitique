@@ -42,4 +42,11 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "NOAA Global Monitoring Laboratory, CarbonTracker-CH4 : agriculture and waste", url: "https://gml.noaa.gov/ccgg/carbontracker-ch4/documentation_agr.html", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
   { titre: "GIEC, rapport spécial sur le captage et le stockage du dioxyde de carbone, glossaire (2005)", url: "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_annex2-1.pdf", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
   { titre: "Climate Research (CRI), Climate Change Glossary (équivalent CO2)", url: "https://cri.org/climate-change-glossary/", usage: "Encyclopédie › Sciences › Biologie : cycle du carbone" },
+  { titre: "NASA/JPL Solar System Dynamics, paramètres physiques des planètes (consulté le 2026-12-30)", url: "https://ssd.jpl.nasa.gov/planets/phys_par.html", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "NASA/JPL, éléments approximatifs des orbites des planètes (consulté le 2026-12-30)", url: "https://ssd.jpl.nasa.gov/planets/approx_pos.html", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "NASA/JPL, paramètres physiques, orbites et découvertes des satellites (consulté le 2026-12-30)", url: "https://ssd.jpl.nasa.gov/sats/phys_par/", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "NASA/JPL, Small-Body Database (astéroïdes, comètes, planètes naines) (consulté le 2026-12-30)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "NASA NSSDCA, Planetary, Sun and Pluto Fact Sheets (consulté le 2026-12-30)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "NASA Science, pages Système solaire (Soleil, planètes, lunes, ceintures, nuage d'Oort) (consulté le 2026-12-30)", url: "https://science.nasa.gov/solar-system/", usage: "Encyclopédie : système solaire interactif" },
+  { titre: "ESA, mission Rosetta (comète 67P) (consulté le 2026-12-30)", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta", usage: "Encyclopédie : système solaire interactif" },
 ];
