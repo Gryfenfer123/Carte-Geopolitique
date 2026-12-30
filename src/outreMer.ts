@@ -83,6 +83,12 @@ export const carteOutreMer: CarteFiches = {
   contenu: async (_categorie, slug) => fiches[slug],
 };
 
+/** Les territoires de la carte, avec leur État et leur statut (dossiers de l'encyclopédie). */
+export async function listeOutreMer(): Promise<{ slug: string; nom: string; etat: string; type: string }[]> {
+  await preparer();
+  return traits.map((t) => ({ slug: t.properties.slug, nom: t.properties.nom, etat: t.properties.etat, type: t.properties.type }));
+}
+
 /** Rouvre une fiche depuis les favoris : les données sont chargées avant l'écran. */
 export async function ouvrirFicheOutreMer(slug: string): Promise<void> {
   await preparer();

@@ -3,5 +3,7 @@
 #infra-panel .fe-ed-rubrique { padding: 12px; }
 #infra-panel .fe-ed-titre { font-size: 16px; }
 #infra-panel .ap-rubrique { margin: 14px 0 4px; font: 700 14px/1.25 var(--font-display); color: var(--d-ink); }
-#infra-panel .ap-modifier { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 6px 12px; }
-#infra-panel .ap-modifier-texte { font: 600 13px var(--font-ui); }
+
+/* Enregistrer et Annuler : même hauteur, même ligne ; « Revenir à l'original » en dessous. */
+#infra-panel .fe-ed-actions > button { flex: 1 1 0; min-width: 0; height: 38px; margin: 0; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; }
+#infra-panel .fe-ed-actions > .fe-ed-reset { flex-basis: 100%; }

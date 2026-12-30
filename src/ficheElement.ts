@@ -170,6 +170,7 @@ class EcranElement {
         bouton("Voir sur la carte", "btn-primary", () => {
           this.fermer();
           fermerTableauFavoris();
+          document.getElementById("dossier-view")?.classList.remove("open"); // fiche ouverte depuis l'encyclopédie
           carte.voir(element);
         }),
       );

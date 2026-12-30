@@ -21,7 +21,14 @@ export type OptionsLieux = {
 export type CategorieLieu = "metropole" | "capitale" | "territoire" | "antarctique";
 
 let options: OptionsLieux | null = null;
-export const brancherFichesLieux = (o: OptionsLieux): void => void (options = o);
+// Codes ISO 3166 de villes dont le territoire n'est pas dans la liste des pays de la carte (noms français usuels).
+const CODES: Record<string, string> = {
+  CUW: "Curaçao", GIB: "Gibraltar", GUF: "Guyane", HKG: "Hong Kong", JEY: "Jersey", MAC: "Macao", MTQ: "Martinique",
+  MYT: "Mayotte", NCL: "Nouvelle-Calédonie", PRI: "Porto Rico", PSE: "Palestine", PYF: "Polynésie française", REU: "La Réunion", XKX: "Kosovo",
+};
+// Capitales sur de petites îles ou côtes que les frontières dessinées ne contiennent pas (Natural Earth, champ « adm0name »).
+const PAYS_CAPITALE: Record<string, string> = { Funafuti: "Tuvalu", Tarawa: "Kiribati", Banjul: "Gambie", Kingstown: "Saint-Vincent-et-les-Grenadines" };
+export const brancherFichesLieux = (o: OptionsLieux): void => void (options = { ...o, nomPays: (iso) => CODES[iso] ?? o.nomPays(iso) });
 
 const json = async <T>(chemin: string): Promise<T> => {
   const r = await fetch(import.meta.env.BASE_URL + chemin);
@@ -70,7 +77,7 @@ function contenuVille(categorie: Categorie, slug: string): ContenuFiche | undefi
   const champs: ContenuFiche["champs"] = {};
   const ajoute = (cle: string, texte: string | null | undefined, s: number) => { if (texte) champs[cle] = { texte, s: [s] }; };
   const v = l.ville;
-  const pays = v ? o.nomPays(v.iso) : o.paysAuPoint([l.lon, l.lat]);
+  const pays = v ? o.nomPays(v.iso) : PAYS_CAPITALE[l.nom] ?? o.paysAuPoint([l.lon, l.lat]);
   const [region, altitude] = regionDe(l.nom, l.lon, l.lat) ?? (v ? regionDe(v.nom, v.lon, v.lat) : undefined) ?? [null, null];
   ajoute("pays", pays, v ? 0 : 2);
   ajoute("region", region, 1);
@@ -141,4 +148,27 @@ export function apercuLieu(categorie: CategorieLieu, slug: string): void {
     })
     .catch((e) => console.error("Aperçu : chargement impossible", e));
 
+}
+
+export const nomDuPays = (iso3: string): string => options!.nomPays(iso3);
+
+export async function ouvrirFicheLieu(categorie: "capitale" | "metropole", slug: string): Promise<void> {
+  await preparer();
+  const { ouvrirEcranElement } = await import("./ficheElement");
+  ouvrirEcranElement(categorie, slug, carteLieux);
+}
+
+/** Toutes les villes de la carte : une capitale n'apparaît qu'une fois, sous sa fiche de capitale. */
+export async function listeVilles(): Promise<{ nom: string; pays: string; slug: string; capitale: boolean; pop: number }[]> {
+  await preparer();
+  const o = options!;
+  const deja = new Set<Ville>();
+  const liste = o.capitales().map((c) => {
+    const v = villeDeLaCapitale(c, villes);
+    if (v) deja.add(v);
+    const pays = v ? o.nomPays(v.iso) : PAYS_CAPITALE[c.n] ?? o.paysAuPoint([c.lon, c.lat]);
+    return { nom: c.n, pays: pays ?? "Autres", slug: o.slug(c.n), capitale: true, pop: v?.pop ?? 0 };
+  });
+  for (const v of villes) if (!deja.has(v)) liste.push({ nom: v.nom, pays: o.nomPays(v.iso), slug: slugVille(v), capitale: false, pop: v.pop });
+  return liste;
 }

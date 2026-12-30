@@ -15,6 +15,8 @@ export type EditionEncadre = {
   cle: string;
   /** Intitulés proposés vides à la modification (à compléter), propres au type d'élément. */
   complements: string[];
+  /** Libellés à afficher autrement, y compris dans les versions déjà enregistrées (les valeurs ne changent pas). */
+  renommer?: Record<string, string>;
 };
 
 const versions = new Map<string, SectionEd[] | null>();
@@ -28,7 +30,7 @@ export async function chargerVersion(e: EditionEncadre): Promise<SectionEd[] | n
   const connue = versions.get(id(e));
   if (connue !== undefined) return connue;
   try {
-    const v = await chargerFiche(e.categorie, e.cle);
+    const v = (await chargerFiche(e.categorie, e.cle))?.map((s) => ({ ...s, lignes: s.lignes.map((l) => ({ ...l, l: e.renommer?.[l.l] ?? l.l })) })) ?? null;
     versions.set(id(e), v);
     return v;
   } catch (err) {

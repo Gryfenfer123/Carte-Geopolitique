@@ -1,6 +1,9 @@
 # Chantier « dossiers » — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-30 (Global 5) — **Encyclopédie › Géographie › Géographie territoriale** : trois dossiers (subdivisions par terme administratif puis pays ; outre-mer par État ; métropoles par pays, une capitale n'apparaît qu'une fois). `geoDossier.ts` + `geoDossierModel.ts` ; rubriques en base : `supabase/dossiers/dossiers_v3.sql` (exécutée). Les vignettes sont calculées depuis les fichiers de la carte : rien n'est copié. Les subdivisions n'ont pas de fiche complète : la vignette ouvre la même petite fenêtre. Territoires contestés non classés (autre catégorie).
+  Petites fiches : bouton « Modifier » rond (subdivisions et ZEE), « Chef-lieu » pour les départements, Enregistrer/Annuler alignés.
+  Vérifié : `check:repo`, `build`, navigateur d'essai (ordinateur, tablette, téléphone ; édition avec faux compte). Non vérifié : vrai compte en ligne.
 - **2026-12-29** : cartes « frise » et « arbre » d'un dossier : l'étoile « favori » est passée dans l'encadré, à droite (`design/carteFiche.css` seulement ; en édition, placée sous les outils). Contrôlé ordinateur et 390 px, édition et lecture.
 - 2026-12-29 — **Images dans les textes** (demande de Martin) : appareil ou bibliothèque du site, disposition, largeur, galerie, légende/crédit, agrandissement (module `src/imagesTexte/`, aucune migration ; seules les images du stockage du site ou de Wikimedia sont acceptées). Vérifié avec une base simulée ; non vérifié avec la vraie base. Prochaine étape : retour de Martin.
 - 2026-12-29 — **Copie des textes découragée** (demande de Martin) : en mode lecture (`body.read-only-mode`), pas de sélection, de Ctrl+C ni de clic droit sur le texte ; liens et zones de saisie libres ; rien en mode édition. Module `protectionTexte.ts`. Ce n'est pas une sécurité (capture d'écran, impression et outils du navigateur restent possibles).

@@ -72,10 +72,10 @@ const surface = (km2: number) => {
   return `${nombre(s.valeur)} ${s.unite}`;
 };
 
-export function lignesDe(p: Proprietes, pays: string): [string, string][] {
+export function lignesDe(p: Proprietes, pays: string, fichier = ""): [string, string][] {
   const l: [string, string][] = [["Pays", pays]];
   if (p.local && p.local !== p.nom) l.push(["Nom d'origine", p.local]);
-  if (p.capitale) l.push(["Capitale", p.capitale]);
+  if (p.capitale) l.push([fichier === "FRA-departements" ? "Chef-lieu" : "Capitale", p.capitale]);
   if (p.population) l.push(["Population", `${nombre(p.population)} habitants${p.anneePop ? ` (${p.anneePop})` : ""}`]);
   if (p.superficie) l.push(["Superficie", surface(p.superficie)]);
   return l;

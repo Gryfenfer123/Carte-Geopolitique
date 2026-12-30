@@ -109,7 +109,7 @@ function dessiner(a: Apercu): void {
   }
   if (a.edition) {
     const modifier = bouton("ap-modifier edit-control", "", () => editerLignes(a));
-    modifier.innerHTML = CRAYON + '<span class="ap-modifier-texte">Modifier</span>';
+    modifier.innerHTML = CRAYON;
     modifier.title = "Modifier cet encadré";
     modifier.setAttribute("aria-label", "Modifier cet encadré");
     const barre = noeud("div", "ap-actions");

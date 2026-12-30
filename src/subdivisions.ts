@@ -46,6 +46,28 @@ export function afficherSubdivisions(iso3: string, m: Montre | null): void {
   else montres.delete(iso3);
   changer();
 }
+/** La petite fenêtre d'une subdivision : la même depuis la carte et depuis l'encyclopédie (même clé, mêmes modifications). */
+export function ouvrirEncadreSubdivision(iso3: string, fichier: string, pays: string, p: Trait["properties"]): void {
+  montrerApercu({
+    categorie: "territoire",
+    slug: p.id,
+    nom: p.nom,
+    type: p.statut,
+    lignes: [...lignesDe(p, pays, fichier), ...(PRECISIONS[iso3] ? [["À savoir", PRECISIONS[iso3]] as [string, string]] : [])],
+    sansFiche: true,
+    carte: SANS_FICHE,
+    edition: {
+      categorie: "subdivision",
+      cle: p.id,
+      complements: complementsDe(iso3, fichier),
+      renommer: fichier === "FRA-departements" ? { Capitale: "Chef-lieu" } : undefined,
+    },
+  });
+}
+
+/** Les subdivisions d'un découpage (pour les dossiers de l'encyclopédie). */
+export const traitsDe = (fichier: string): Promise<Trait[]> => charger(fichier);
+
 function toutMasquer(): void {
   montres.clear();
   changer();
@@ -137,16 +159,7 @@ export function brancherSubdivisions(map: L.Map, o: OptionsSubdivisions): void {
             if (o.occupe()) return;
             L.DomEvent.stopPropagation((e as L.LeafletMouseEvent).originalEvent);
             o.finSurvol();
-            montrerApercu({
-              categorie: "territoire",
-              slug: p.id,
-              nom: p.nom,
-              type: p.statut,
-              lignes: [...lignesDe(p, m.pays), ...(PRECISIONS[m.iso3] ? [["À savoir", PRECISIONS[m.iso3]] as [string, string]] : [])],
-              sansFiche: true,
-              carte: SANS_FICHE,
-              edition: { categorie: "subdivision", cle: p.id, complements: complementsDe(m.iso3, m.fichier) },
-            });
+            ouvrirEncadreSubdivision(m.iso3, m.fichier, m.pays, p);
           });
           pose.couches.push(couche);
           calque.addLayer(couche);
