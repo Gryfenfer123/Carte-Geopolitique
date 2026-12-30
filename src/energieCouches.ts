@@ -1,28 +1,35 @@
-// Couches « énergie » sur la carte Leaflet : tracés des gazoducs et oléoducs, choisis dans le panneau « Ressources et énergie ».
-// Données chargées à la première activation (public/data/raw/energie/). Aperçu au clic (apercu.ts), pas de fiche pour l'instant.
+// Couches « énergie » sur la carte Leaflet : tracés des gazoducs/oléoducs et sites (terminaux, centrales, aciéries), choisis
+// dans le panneau « Ressources et énergie ». Données chargées à la première activation (public/data/raw/energie/).
+// Aperçu au clic (apercu.ts), pas de fiche pour l'instant.
 import L from "leaflet";
 import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
-import { CHOIX_NIVEAU, COUCHES_ENERGIE, FAMILLE_TRANSPORT, capaciteTexte, epaisseurNiveau, niveauPipeline, nomPipeline, styleStatut } from "./energieModel";
-import type { ChoixNiveau } from "./energieModel";
-import type { CoucheEnergie, CoucheEnergieId, Pipeline } from "./energieModel";
+import { CHOIX_NIVEAU, COUCHES_ENERGIE, FAMILLES_ENERGIE, capaciteTexte, epaisseurNiveau, niveauPipeline, niveauSite, nomPipeline, rayonNiveau, styleStatut } from "./energieModel";
+import type { ChoixNiveau, CoucheEnergie, CoucheEnergieId, Pipeline, SiteEnergie } from "./energieModel";
 
 export type OptionsEnergie = { survol: (event: MouseEvent, texte: string) => void; finSurvol: () => void; carte: CarteFiches };
 
 const choisies = new Set<CoucheEnergieId>();
-const donnees = new Map<CoucheEnergieId, Pipeline[]>();
+const donnees = new Map<CoucheEnergieId, (Pipeline | SiteEnergie)[]>();
 const groupes = new Map<CoucheEnergieId, L.LayerGroup>();
 let actif = true;
 let niveau: ChoixNiveau = "principaux";
 const compte: Partial<Record<CoucheEnergieId, number>> = {};
+const NOM_NIVEAU = ["", "très important", "important", "local"];
 
-export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau: (panneau: HTMLElement, redessiner: () => void) => void; toutMasquer: () => void; toutAfficher: () => void; montrer: (visible: boolean) => void } {
+export function brancherEnergie(map: L.Map, o: OptionsEnergie): {
+  remplirPanneau: (panneau: HTMLElement, redessiner: () => void) => void;
+  toutMasquer: () => void;
+  toutAfficher: () => void;
+  montrer: (visible: boolean) => void;
+} {
   const pane = map.createPane("energie");
   pane.style.zIndex = "620";
   const rendu = L.canvas({ pane: "energie", tolerance: 6 });
+  const max = () => CHOIX_NIVEAU.find((x) => x.id === niveau)!.max;
 
-  function apercu(p: Pipeline): void {
-    const lignes: [string, string][] = [["Importance", ["", "grande route", "important", "local"][niveauPipeline(p)]], ["Statut", p.st], ["Pays", p.pays.join(", ") || "non précisé"]];
+  function apercuPipeline(p: Pipeline): void {
+    const lignes: [string, string][] = [["Importance", NOM_NIVEAU[niveauPipeline(p)]], ["Statut", p.st], ["Pays", p.pays.join(", ") || "non précisé"]];
     if (p.de || p.vers) lignes.push(["Trajet", `${p.de || "?"} → ${p.vers || "?"}`]);
     if (p.km != null) lignes.push(["Longueur", `${p.km.toLocaleString("fr-FR")} km`]);
     const cap = capaciteTexte(p);
@@ -43,22 +50,67 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
     });
   }
 
-  function dessiner(c: CoucheEnergie, l: Pipeline[]): L.LayerGroup {
+  function apercuSite(c: CoucheEnergie, s: SiteEnergie): void {
+    const lignes: [string, string][] = [["Statut", s.st], ["Pays", s.pays || "non précisé"]];
+    if (s.cap != null) lignes.push(["Capacité", `${s.cap.toLocaleString("fr-FR")} ${s.capu}`]);
+    if (s.t) lignes.push(["Détail", s.t]);
+    if (s.an) lignes.push(["Mise en service", s.an]);
+    if (s.ex) lignes.push(["Propriétaire ou exploitant", s.ex]);
+    if (s.wiki) lignes.push(["Détail (GEM)", s.wiki]);
+    montrerApercu({
+      categorie: "ressource",
+      slug: c.id + "-" + s.k,
+      nom: s.n,
+      type: c.points!.type,
+      lignes,
+      sansFiche: true,
+      note: "Source : Global Energy Monitor (CC BY 4.0). Les unités d'une même centrale sont additionnées ; seul le statut le plus avancé est compté.",
+      carte: o.carte,
+    });
+  }
+
+  function dessiner(c: CoucheEnergie, l: (Pipeline | SiteEnergie)[]): L.LayerGroup {
     const g = L.layerGroup();
-    const max = CHOIX_NIVEAU.find((x) => x.id === niveau)!.max;
-    for (const p of l) {
-      const nv = niveauPipeline(p);
-      if (nv > max) continue;
-      const st = { ...styleStatut(p.st), weight: epaisseurNiveau(nv) };
-      const couleur = p.fuel === "ngl" ? "#b07a3b" : c.couleur;
-      const ligne = L.polyline(p.l.map((x) => x.map(([lon, lat]) => [lat, lon] as L.LatLngTuple)), { renderer: rendu, color: couleur, weight: st.weight, opacity: st.opacity, dashArray: st.dashArray, lineCap: "round" });
-      ligne.on("mouseover", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, `${nomPipeline(p)} · ${p.st}`));
-      ligne.on("mouseout", () => o.finSurvol());
-      ligne.on("click", (e) => {
-        L.DomEvent.stopPropagation(e);
-        apercu(p);
+    const m = max();
+    if (!c.points) {
+      for (const p of l as Pipeline[]) {
+        const nv = niveauPipeline(p);
+        if (nv > m) continue;
+        const st = { ...styleStatut(p.st), weight: epaisseurNiveau(nv) };
+        const couleur = p.fuel === "ngl" ? "#b07a3b" : c.couleur;
+        const ligne = L.polyline(p.l.map((x) => x.map(([lon, lat]) => [lat, lon] as L.LatLngTuple)), { renderer: rendu, color: couleur, weight: st.weight, opacity: st.opacity, dashArray: st.dashArray, lineCap: "round" });
+        ligne.on("mouseover", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, `${nomPipeline(p)} · ${p.st}`));
+        ligne.on("mouseout", () => o.finSurvol());
+        ligne.on("click", (e) => {
+          L.DomEvent.stopPropagation(e);
+          apercuPipeline(p);
+        });
+        g.addLayer(ligne);
+      }
+      return g;
+    }
+    // Sites : disque plein = en service, anneau = en construction ou projet, pâle = à l'arrêt ; taille = importance.
+    for (const s of l as SiteEnergie[]) {
+      const nv = niveauSite(s, c.points.seuils);
+      if (nv > m) continue;
+      const plein = s.st === "en service";
+      const cm = L.circleMarker(s.ll, {
+        renderer: rendu,
+        radius: rayonNiveau(nv),
+        color: s.st === "à l'arrêt" ? "#888" : c.couleur,
+        weight: plein ? 1 : 2,
+        dashArray: s.st === "projet" ? "2 3" : undefined,
+        fillColor: c.couleur,
+        fillOpacity: plein ? 0.8 : s.st === "à l'arrêt" ? 0.15 : 0.12,
+        opacity: 0.95,
       });
-      g.addLayer(ligne);
+      cm.on("mouseover", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, `${s.n} (${s.pays}) · ${s.st}`));
+      cm.on("mouseout", () => o.finSurvol());
+      cm.on("click", (e) => {
+        L.DomEvent.stopPropagation(e);
+        apercuSite(c, s);
+      });
+      g.addLayer(cm);
     }
     return g;
   }
@@ -71,7 +123,7 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
         try {
           let l = donnees.get(c.id);
           if (!l) {
-            l = (await (await fetch(import.meta.env.BASE_URL + "data/raw/energie/" + c.fichier)).json()) as Pipeline[];
+            l = (await (await fetch(import.meta.env.BASE_URL + "data/raw/energie/" + c.fichier)).json()) as (Pipeline | SiteEnergie)[];
             donnees.set(c.id, l);
             compte[c.id] = l.length;
           }
@@ -113,33 +165,6 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
       void appliquer(() => {});
     },
     remplirPanneau: (panneau, redessiner) => {
-      const t = document.createElement("h4");
-      t.textContent = FAMILLE_TRANSPORT;
-      const ul = document.createElement("ul");
-      for (const c of COUCHES_ENERGIE) {
-        const li = document.createElement("li");
-        const lab = document.createElement("label");
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = choisies.has(c.id);
-        cb.addEventListener("change", () => {
-          if (cb.checked) choisies.add(c.id);
-          else choisies.delete(c.id);
-          void appliquer(redessiner);
-        });
-        const trait = document.createElement("span");
-        trait.className = "res-trait";
-        trait.style.borderTopColor = c.couleur;
-        const nom = document.createElement("span");
-        nom.className = "res-nom";
-        nom.textContent = c.nom;
-        const nb = document.createElement("span");
-        nb.className = "res-nb";
-        nb.textContent = compte[c.id] ? String(compte[c.id]) : c.note;
-        lab.append(cb, trait, nom, nb);
-        li.append(lab);
-        ul.append(li);
-      }
       const choix = document.createElement("div");
       choix.className = "res-niveaux";
       for (const c of CHOIX_NIVEAU) {
@@ -147,11 +172,47 @@ export function brancherEnergie(map: L.Map, o: OptionsEnergie): { remplirPanneau
         b.type = "button";
         b.textContent = c.nom;
         b.className = c.id === niveau ? "res-niveau actif" : "res-niveau";
-        b.title = "Gazoducs et oléoducs affichés : " + c.nom.toLowerCase();
+        b.title = "Niveau de détail des couches énergie (pipelines, terminaux, centrales, aciéries) : " + c.nom.toLowerCase();
         b.addEventListener("click", () => changerNiveau(c.id, redessiner));
         choix.append(b);
       }
-      panneau.append(t, choix, ul);
+      let premiere = true;
+      for (const famille of FAMILLES_ENERGIE) {
+        const t = document.createElement("h4");
+        t.textContent = famille;
+        panneau.append(t);
+        if (premiere) {
+          panneau.append(choix);
+          premiere = false;
+        }
+        const ul = document.createElement("ul");
+        for (const c of COUCHES_ENERGIE.filter((x) => x.famille === famille)) {
+          const li = document.createElement("li");
+          const lab = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = choisies.has(c.id);
+          cb.addEventListener("change", () => {
+            if (cb.checked) choisies.add(c.id);
+            else choisies.delete(c.id);
+            void appliquer(redessiner);
+          });
+          const marque = document.createElement("span");
+          marque.className = c.points ? "res-point" : "res-trait";
+          if (c.points) marque.style.background = c.couleur;
+          else marque.style.borderTopColor = c.couleur;
+          const nom = document.createElement("span");
+          nom.className = "res-nom";
+          nom.textContent = c.nom;
+          const nb = document.createElement("span");
+          nb.className = "res-nb";
+          nb.textContent = compte[c.id] ? String(compte[c.id]) : c.note;
+          lab.append(cb, marque, nom, nb);
+          li.append(lab);
+          ul.append(li);
+        }
+        panneau.append(ul);
+      }
     },
   };
 }

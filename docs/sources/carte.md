@@ -267,3 +267,18 @@ Règles : les identifiants des deux bases USGS **ne correspondent pas** (le MYB 
 - Les 24 anciens tracés dessinés à la main sont retirés de la carte (décision de Martin, 2026-12-30). Le fichier `PIPELINES.json` reste dans le dépôt (non supprimé : des notes ou favoris peuvent s'y rattacher).
 
 Niveaux d'importance des gazoducs/oléoducs (règle de présentation, pas une donnée) : grande route = longueur ≥ 1 000 km, ou capacité ≥ 20 milliards de m³/an (gaz) / ≥ 200 000 barils/jour (pétrole), ou international ≥ 150 km ; important = ≥ 300 km, ou capacité ≥ 8 Gm³/an / 80 000 b/j, ou international ; le reste = local. Seuils choisis par nous, modifiables.
+
+## Terminaux, centrales et aciéries (GEM) — 2026-12-30
+
+Tous téléchargés par Martin sur le site de Global Energy Monitor (licence CC BY 4.0 à revérifier sur chaque page de téléchargement ; données modifiées par nous : regroupées par site). Source de référence de la profession pour ces infrastructures. Script : `scripts/energie/sites.py` → `public/data/raw/energie/`.
+
+| Couche | Fichier GEM | Sites gardés |
+|---|---|---|
+| Terminaux GNL | Global Gas Infrastructure Tracker, LNG Terminals, octobre 2026 | 491 |
+| Centrales nucléaires | Global Nuclear Power Tracker, août 2026 | 305 |
+| Centrales à charbon | Global Coal Plant Tracker, juillet 2026 | 2 768 |
+| Centrales à gaz et pétrole | Global Oil and Gas Plant Tracker (GOGPT), août 2026 (unités à combustible gaz, mixte ou GNL) | 5 113 |
+| Aciéries | Global Iron and Steel Tracker, plant-level data, décembre 2026 | 945 |
+| Terminaux charbon | Global Coal Terminals Tracker, décembre 2024 (plus ancien : à signaler dans l'aperçu) | 394 |
+
+Règles : statuts gardés = en service, en construction, projet (annoncé, pré-construction, permis), à l'arrêt (mis sous cocon, inactif) ; annulés, suspendus, retirés écartés ; sites sans coordonnées valides écartés ; unités d'une même centrale additionnées, statut = le plus avancé. Capacité : MW (centrales), Mt/an (GNL, charbon), kt d'acier brut/an (aciéries). Niveaux d'importance par capacité (seuils nôtres) : nucléaire/charbon/gaz ≥ 2 000 MW très important, ≥ 800 MW important ; GNL ≥ 10 / 3 Mt/an ; terminaux charbon ≥ 30 / 10 Mt/an ; aciéries ≥ 4 000 / 1 500 kt/an. Précision des positions : celle de GEM (champ « accuracy » non repris, certaines positions sont approximatives).

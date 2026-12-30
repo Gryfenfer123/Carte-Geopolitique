@@ -1,7 +1,7 @@
 // Couches « énergie » de la carte (demande de Martin, 2026-12-30) : logique pure, sans DOM.
 // Première couche : tracés réels des gazoducs et oléoducs (GEM, CC BY 4.0), scripts/energie/pipelines.py.
 
-export type CoucheEnergieId = "pipelines-gaz" | "pipelines-petrole";
+export type CoucheEnergieId = "pipelines-gaz" | "pipelines-petrole" | "gnl" | "nucleaire" | "centrales-charbon" | "centrales-gaz" | "acieries" | "terminaux-charbon";
 
 export type Pipeline = {
   k: string;
@@ -23,14 +23,22 @@ export type Pipeline = {
   l: [number, number][][];
 };
 
-export type CoucheEnergie = { id: CoucheEnergieId; nom: string; fichier: string; couleur: string; note: string };
+export type CoucheEnergie = { id: CoucheEnergieId; nom: string; fichier: string; couleur: string; note: string; famille: string; points?: { type: string; seuils: [number, number] } };
+
+/** Un site ponctuel (terminal, centrale, aciérie) : scripts/energie/sites.py. */
+export type SiteEnergie = { k: string; n: string; ll: [number, number]; pays: string; st: Pipeline["st"]; cap: number | null; capu: string; t: string; an: string; ex: string; wiki: string };
 
 export const COUCHES_ENERGIE: CoucheEnergie[] = [
-  { id: "pipelines-gaz", nom: "Gazoducs", fichier: "pipelines-gaz.json", couleur: "#2f86e8", note: "tracés réels, GEM" },
-  { id: "pipelines-petrole", nom: "Oléoducs et NGL", fichier: "pipelines-petrole.json", couleur: "#6b4423", note: "pétrole et liquides de gaz, GEM" },
+  { id: "pipelines-gaz", nom: "Gazoducs", fichier: "pipelines-gaz.json", couleur: "#2f86e8", note: "tracés réels, GEM", famille: "Transporter" },
+  { id: "pipelines-petrole", nom: "Oléoducs et NGL", fichier: "pipelines-petrole.json", couleur: "#6b4423", note: "pétrole et liquides de gaz, GEM", famille: "Transporter" },
+  { id: "gnl", nom: "Terminaux GNL", fichier: "gnl.json", couleur: "#13a8b8", note: "GEM", famille: "Transporter", points: { type: "Terminal de gaz naturel liquéfié", seuils: [10, 3] } },
+  { id: "terminaux-charbon", nom: "Terminaux charbon", fichier: "terminaux-charbon.json", couleur: "#444b57", note: "GEM, 2024", famille: "Transporter", points: { type: "Terminal charbonnier", seuils: [30, 10] } },
+  { id: "nucleaire", nom: "Centrales nucléaires", fichier: "nucleaire.json", couleur: "#d4a017", note: "GEM", famille: "Transformer et consommer", points: { type: "Centrale nucléaire", seuils: [2000, 800] } },
+  { id: "centrales-charbon", nom: "Centrales à charbon", fichier: "centrales-charbon.json", couleur: "#2b2b2b", note: "GEM", famille: "Transformer et consommer", points: { type: "Centrale à charbon", seuils: [2000, 800] } },
+  { id: "centrales-gaz", nom: "Centrales à gaz et pétrole", fichier: "centrales-gaz.json", couleur: "#e0662a", note: "GEM", famille: "Transformer et consommer", points: { type: "Centrale à gaz (ou à pétrole)", seuils: [2000, 800] } },
+  { id: "acieries", nom: "Aciéries", fichier: "acieries.json", couleur: "#8a3ffc", note: "GEM", famille: "Transformer et consommer", points: { type: "Aciérie", seuils: [4000, 1500] } },
 ];
 
-export const FAMILLE_TRANSPORT = "Transporter";
 
 /** Trait selon le statut : plein = en service ; tirets = en construction ; pointillés = projet ; pâle = à l'arrêt. */
 export function styleStatut(st: Pipeline["st"]): { dashArray?: string; opacity: number; weight: number } {
@@ -50,6 +58,8 @@ export function capaciteTexte(p: Pipeline): string | null {
 /** Importance d'un ouvrage : 1 = grande route (traverse des frontières, ou très long, ou très gros débit), 2 = important, 3 = local. */
 export type NiveauPipeline = 1 | 2 | 3;
 export function niveauPipeline(p: Pipeline): NiveauPipeline {
+  // Un réseau national (des dizaines de tronçons rassemblés, ex. 29 000 km en France) n'est pas une « route » : niveau local, visible avec « Tous ».
+  if (p.l.length > 40) return 3;
   const km = p.km ?? 0;
   const gros = p.cap != null && (p.fuel === "gaz" ? p.cap >= 20 : p.cap >= 200000);
   const moyen = p.cap != null && (p.fuel === "gaz" ? p.cap >= 8 : p.cap >= 80000);
@@ -61,10 +71,19 @@ export function niveauPipeline(p: Pipeline): NiveauPipeline {
 
 export type ChoixNiveau = "principaux" | "importants" | "tous";
 export const CHOIX_NIVEAU: { id: ChoixNiveau; nom: string; max: NiveauPipeline }[] = [
-  { id: "principaux", nom: "Grandes routes", max: 1 },
+  { id: "principaux", nom: "Les plus importants", max: 1 },
   { id: "importants", nom: "+ importants", max: 2 },
   { id: "tous", nom: "Tous", max: 3 },
 ];
 
 /** Épaisseur du trait selon l'importance : les grandes routes ressortent. */
 export const epaisseurNiveau = (n: NiveauPipeline): number => (n === 1 ? 3 : n === 2 ? 2 : 1.2);
+
+export const FAMILLES_ENERGIE = ["Transporter", "Transformer et consommer"];
+
+/** Même idée que pour les pipelines : 1 = très gros site, 2 = gros, 3 = les autres (sans capacité connue = 3). */
+export function niveauSite(s: SiteEnergie, seuils: [number, number]): NiveauPipeline {
+  const c = s.cap ?? 0;
+  return c >= seuils[0] ? 1 : c >= seuils[1] ? 2 : 3;
+}
+export const rayonNiveau = (n: NiveauPipeline): number => (n === 1 ? 8 : n === 2 ? 6 : 4);
