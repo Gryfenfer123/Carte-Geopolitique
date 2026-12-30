@@ -229,7 +229,9 @@ Règles appliquées :
   - Pétrole : « oil-drum » d'**OpenMoji** (openmoji.org), licence **CC BY-SA 4.0** — mention des auteurs obligatoire ; si l'image est modifiée, elle reste sous la même licence.
   - Uranium : « radioactive » de **Fluent Emoji Flat** (Microsoft), licence **MIT**.
   - Diamant : « gem-stone » de **Fluent Emoji Flat** (Microsoft), licence **MIT**.
-- Les 13 autres (charbon, or, argent, cuivre, fer, bauxite, manganèse, chrome, cobalt, nickel, lithium, graphite, zinc) : **dessinés pour le projet** dans `src/ressourcesIcones.ts` ; pas de licence externe.
+- Or, argent, cuivre, fer : « gold-bars » de **Streamline Ultimate Color** (Streamline, github.com/webalys-hq/streamline-vectors), licence **CC BY 4.0** — mention de l'auteur obligatoire ; **modifié** (recoloré : or jaune, argent gris argenté, cuivre orange, fer gris acier).
+- Couleurs : convention des cartes de ressources minérales USGS / Circum-Pacific (pubs.usgs.gov/cp/47/report.pdf) : métaux précieux jaune, cuivre orange, chrome-nickel-cobalt vert, plomb-zinc bleu (note de la Commission géologique du Japon, gsj.jp/Map/JP/docs/overseas_doc/ExplanatoryNote.pdf). Pas de convention trouvée pour fer (gris acier), argent (gris argenté, choix du projet pour le distinguer de l'or), charbon, manganèse, lithium, graphite, bauxite : choix du projet, à marquer comme tels.
+- Les 9 autres (charbon, bauxite, manganèse, chrome, cobalt, nickel, lithium, graphite, zinc) : **dessinés pour le projet** dans `src/ressourcesIcones.ts` ; pas de licence externe.
 - Essais écartés : game-icons.net (CC BY 3.0), disques à symboles chimiques. Planches de candidats libres consultées le 2026-12-30 (Noto, Fluent, Twemoji, OpenMoji, Streamline, withicons, uix, energy-icons, MDI…).
 
 ### Zones de regroupement (2026-12-30)

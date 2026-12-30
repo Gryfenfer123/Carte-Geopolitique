@@ -102,3 +102,5 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (nuit, 2) — Ressources v5.1 : baril de pétrole (fût métallique à nervures et goutte) ; bauxite = roche rouge-brun à billes (pisolithes), couleur corrigée (la bauxite n'est pas bleue).
 
 - 2026-12-30 (nuit, 3) — Ressources v6 : gaz, pétrole, uranium et diamant remplacés par des pictogrammes libres choisis par Martin (MDI, OpenMoji, Fluent Emoji Flat) ; les 13 autres restent dessinés pour le projet.
+
+- 2026-12-30 (nuit, 4) — Ressources v7 : or, argent, cuivre, fer = lingots Streamline (CC BY 4.0) recolorés, choisis par Martin ; couleurs de référence USGS notées dans docs/sources/carte.md.
