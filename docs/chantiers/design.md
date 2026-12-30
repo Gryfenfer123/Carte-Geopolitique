@@ -141,4 +141,4 @@ l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos cl
 
 - **2026-12-30** (demande de Martin) : « Police d'écriture » passe de Accessibilité à **Paramètres → Apparence** (rubrique renommée), en cartes avec aperçu, 12 polices + celle du site, bouton de retour par défaut. Appliquée aussi à la page de lecture des dossiers. Enregistrement inchangé (compte, sinon navigateur). Les images et PDF exportés gardent leurs polices. Modules `preferences/polices.ts` et `policeRubrique.ts`. Vérifié en simulation (chargement des polices, rechargement, visiteur) ; pas sur un vrai compte.
 
-- **2026-12-30** (demande de Martin) : retirer un favori (étoile, ou carte du tableau Favoris) se confirme en **1,5 s** au lieu de 3. Les autres suppressions restent à 3 s. Vérifié sur la fenêtre seule dans le navigateur ; pas avec un vrai compte.
+- **2026-12-30** (demande de Martin) : toutes les confirmations de suppression se maintiennent **1,5 s** (avant : 3 s). Une seule valeur, `DUREE_MAINTIEN`.

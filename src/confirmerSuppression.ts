@@ -1,11 +1,9 @@
 // Confirmation commune à TOUTES les suppressions (demande de Martin, 2026-12-29) : fenêtre, rappel de ce qui part, et bouton
-// rouge à maintenir 3 secondes. Ne supprime rien : répond oui/non, et l'appelant garde sa logique et ses droits.
+// rouge à maintenir 1,5 seconde (assez pour éviter un faux clic et voir la barre monter). Ne supprime rien : répond oui/non, et l'appelant garde sa logique et ses droits.
 // TOUTE nouvelle suppression doit passer par confirmerSuppression() (docs/CONVENTIONS.md).
 import "./confirmerSuppression.css";
 
-export const DUREE_MAINTIEN = 3000;
-/** Retirer un favori : geste plus court (demande de Martin, 2026-12-30). */
-export const DUREE_MAINTIEN_FAVORI = 1500;
+export const DUREE_MAINTIEN = 1500;
 
 export type Suppression = {
   /** Ce qui va disparaître, nommé clairement. */
@@ -14,8 +12,6 @@ export type Suppression = {
   details?: string;
   /** « retirer » quand l'élément existe encore ailleurs ou que le retrait peut s'annuler. */
   retrait?: boolean;
-  /** Durée du maintien, en millisecondes (3 secondes par défaut). */
-  duree?: number;
   /** Champ supplémentaire (ex. choix d'un thème d'accueil) ; `pret` dit si l'on peut confirmer. */
   champ?: HTMLElement;
   pret?: () => boolean;
@@ -45,9 +41,8 @@ export function confirmerSuppression(s: Suppression): Promise<boolean> {
   if (ouverte) return Promise.resolve(false); // jamais deux fenêtres, donc jamais deux suppressions
   ouverte = true;
   const verbe = s.retrait ? "retirer" : "supprimer";
-  const duree = s.duree ?? DUREE_MAINTIEN;
   const d = el("dialog", "sup-fenetre");
-  d.style.setProperty("--sup-duree", `${duree}ms`);
+  d.style.setProperty("--sup-duree", `${DUREE_MAINTIEN}ms`);
   const titre = el("h3", undefined, s.titre);
   titre.id = "sup-titre";
   d.setAttribute("aria-labelledby", titre.id);
@@ -93,10 +88,10 @@ export function confirmerSuppression(s: Suppression): Promise<boolean> {
       if (fini || minuteur || fort.disabled) return;
       const debut = Date.now();
       fort.classList.add("tenu");
-      const afficher = () => (texte.textContent = `Continuez… ${Math.max(1, Math.ceil((duree - (Date.now() - debut)) / 1000))} s`);
+      const afficher = () => (texte.textContent = `Continuez… ${Math.max(1, Math.ceil((DUREE_MAINTIEN - (Date.now() - debut)) / 1000))} s`);
       afficher();
       compte = window.setInterval(afficher, 100);
-      minuteur = window.setTimeout(() => terminer(true), duree);
+      minuteur = window.setTimeout(() => terminer(true), DUREE_MAINTIEN);
     };
 
     fort.addEventListener("pointerdown", (e) => {
