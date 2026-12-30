@@ -11,3 +11,5 @@
 - Les 18 autres villes n'ont pas été essayées une par une. À Tokyo, la limite lue est celle de la préfecture entière (62 communes,
   dont les 23 arrondissements spéciaux), et les niveaux n'ont pas de nom dans les données lues.
 - Photos : corrigées (elles ne s'affichaient pas) ; vérifié en ligne sur le Panthéon (photo, auteur, licence).
+
+- 2026-12-30 (Global 4, demande n° 21) — Le plan ne se dézoome plus au-delà de la vue générale de la ville et ne glisse plus à côté (`src/plans/vue.ts`).

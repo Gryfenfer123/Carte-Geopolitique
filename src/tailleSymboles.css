@@ -1,5 +1,5 @@
 /* Symboles posés sur la carte (les légendes gardent leur taille). --echelle-symboles vient de tailleSymboles.ts. */
-.res-marque > svg, .res-groupe > span, .symbole-conflit > svg, .mv-point > span { scale: var(--echelle-symboles, 1); }
+.onu-casque > svg, .res-marque > svg, .res-groupe > span, .symbole-conflit > svg, .mv-point > span { scale: var(--echelle-symboles, 1); }
 /* La fusée est son propre repère : on agrandit la boîte et on la recentre, sans toucher à sa position. */
 .leaflet-marker-icon.lc-point {
   width: calc(22px * var(--echelle-symboles, 1)) !important;

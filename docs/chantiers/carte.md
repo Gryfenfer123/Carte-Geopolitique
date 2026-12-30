@@ -119,3 +119,5 @@ Demande de Martin : le bouton était ovale (style du petit bouton rond « crayon
 - (jour) Énergie : trois niveaux de détail pour gazoducs et oléoducs (grandes routes par défaut / + importants / tous), trait plus épais pour les grandes routes ; règles dans energieModel.ts.
 - (jour) Énergie : terminaux GNL, centrales nucléaires/charbon/gaz, aciéries et terminaux charbon (GEM) ajoutés au panneau (familles « Transporter » et « Transformer et consommer ») ; réseaux nationaux de pipelines classés « local ».
 - (jour) Énergie : couche « Passages maritimes (volumes) » (EIA, 8 passages, pétrole et GNL par année).
+
+- 2026-12-30 (Global 4, demande n° 18) — « Les symboles ne grandissent pas » : le grossissement (1,12 à 1,7) était trop faible. Désormais 1 en vue monde, 2,5 au zoom 8 (`tailleSymbolesModel.ts`) ; les casques de l’ONU suivent aussi.

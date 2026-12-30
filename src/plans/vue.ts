@@ -70,8 +70,18 @@ export function ouvrirPlan(ville: VillePlan): void {
   L.control.zoom({ position: "bottomright" }).addTo(carte);
   carte.attributionControl.setPrefix(false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>' }).addTo(carte);
-  const vueGenerale = () => carte.fitBounds([[boite[0], boite[1]], [boite[2], boite[3]]]);
+  const limites = L.latLngBounds([boite[0], boite[1]], [boite[2], boite[3]]);
+  const vueGenerale = () => carte.fitBounds(limites);
   vueGenerale();
+  // Le plan reste sur la ville (demande de Martin) : on ne dézoome pas au-delà de la vue générale et on ne glisse pas à côté.
+  const borner = () => {
+    carte.options.minZoom = 0; // sinon l'ancien minimum fausse le calcul après un changement de taille
+    carte.setMinZoom(carte.getBoundsZoom(limites));
+  };
+  borner();
+  carte.options.maxBoundsViscosity = 1;
+  carte.setMaxBounds(limites.pad(0.05));
+  carte.on("resize", borner);
 
   const connus = new Map<string, Lieu & { calque: L.LayerGroup }>(); // ce que la recherche sait retrouver
   let ouverte = true;
