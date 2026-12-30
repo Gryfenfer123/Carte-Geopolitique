@@ -1622,7 +1622,8 @@ frontieresPretes.then(() => Promise.all([
   fetch(import.meta.env.BASE_URL + "data/raw/DISP.json").then((r) => r.json()),
   fetch(import.meta.env.BASE_URL + "data/raw/PORTS.json").then((r) => r.json()) as Promise<PortEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/STRAITS.json").then((r) => r.json()) as Promise<StraitEntry[]>,
-  fetch(import.meta.env.BASE_URL + "data/raw/PIPELINES.json").then((r) => r.json()) as Promise<PipelineEntry[]>,
+  // Les 24 pipelines dessinés à la main sont remplacés par les tracés réels de GEM (energieCouches.ts, 2026-12-30) ; PIPELINES.json est conservé dans le dépôt, mais plus chargé.
+  Promise.resolve([] as PipelineEntry[]),
   fetch(import.meta.env.BASE_URL + "data/raw/MILITARY_BASES.json").then((r) => r.json()) as Promise<BaseEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/NATURAL_FEATURES.json").then((r) => r.json()) as Promise<NaturalFeatureEntry[]>,
   fetch(import.meta.env.BASE_URL + "data/raw/SUBMARINE_CABLES.json").then((r) => r.json()) as Promise<CableEntry[]>,

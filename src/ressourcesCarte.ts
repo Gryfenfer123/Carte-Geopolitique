@@ -4,6 +4,7 @@
 import L from "leaflet";
 import "./design/ressources.css";
 import { montrerApercu } from "./apercu";
+import { brancherEnergie } from "./energieCouches";
 import type { CarteFiches } from "./ficheElement";
 import type { ContenuFiche, ElementCarte } from "./ficheElementModel";
 import { svgRessource } from "./ressourcesIcones";
@@ -163,18 +164,19 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
   const pane = map.createPane("ressources");
   pane.style.zIndex = "630";
   const calque = L.layerGroup().addTo(map);
+  const energie = brancherEnergie(map, { survol: o.survol, finSurvol: o.finSurvol, carte: carteRessources });
   const caseLegende = document.getElementById("toggle-ressources") as HTMLInputElement;
 
   const panneau = document.createElement("aside");
   panneau.className = "res-panneau";
   panneau.hidden = true;
-  panneau.setAttribute("aria-label", "Choix des ressources naturelles");
+  panneau.setAttribute("aria-label", "Choix des ressources et des couches énergie");
   hote.append(panneau);
 
   function dessinerPanneau(): void {
     panneau.replaceChildren();
     const h = document.createElement("h3");
-    h.textContent = "Ressources naturelles";
+    h.textContent = "Ressources et énergie";
     const actions = document.createElement("div");
     actions.className = "res-actions";
     for (const [texte, tout] of [["Tout afficher", true], ["Tout masquer", false]] as const) {
@@ -184,6 +186,8 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       b.addEventListener("click", () => {
         if (tout) RESSOURCES.forEach((r) => choisies.add(r.id));
         else choisies.clear();
+        if (tout) energie.toutAfficher();
+        else energie.toutMasquer();
         dessinerPanneau();
         chargerChoisies();
       });
@@ -222,10 +226,11 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       }
       panneau.append(t, ul);
     }
+    energie.remplirPanneau(panneau, dessinerPanneau);
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite ; USGS (2024) pour diamant et uranium, en couverture PARTIELLE (mines nommées dont la position est sourcée : Afrique, Chine, Iran, Canada, Australie, Brésil ; Russie et Kazakhstan, par exemple, manquent faute de coordonnées sourcées). Symbole pâle = site pas (ou plus) en activité. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite ; USGS (2024) pour diamant et uranium, en couverture PARTIELLE (mines nommées dont la position est sourcée : Afrique, Chine, Iran, Canada, Australie, Brésil ; Russie et Kazakhstan, par exemple, manquent faute de coordonnées sourcées). Symbole pâle = site pas (ou plus) en activité. Gazoducs et oléoducs : Global Energy Monitor (2026), tracés allégés ; trait plein = en service, tirets = en construction, pointillés = projet, pâle = à l'arrêt. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
     panneau.append(note);
   }
 
@@ -294,6 +299,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
 
   caseLegende.addEventListener("change", () => {
     panneau.hidden = !caseLegende.checked;
+    energie.montrer(caseLegende.checked);
     if (!caseLegende.checked) {
       calque.clearLayers();
       return;

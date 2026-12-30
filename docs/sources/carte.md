@@ -257,3 +257,11 @@ Règles : les identifiants des deux bases USGS **ne correspondent pas** (le MYB 
 
 ### Regroupements (2026-12-30)
 - Les « zones » colorées (contours calculés) ont été **retirées** à la demande de Martin. Les sites proches sont maintenant regroupés ressource par ressource, en cases d'écran : pictogramme de la ressource + petit nombre ; un clic zoome, puis les sites apparaissent un par un. Aucun contour, aucune donnée nouvelle.
+
+## Gazoducs et oléoducs (tracés réels) — 2026-12-30
+
+- **Global Energy Monitor, Global Gas Infrastructure Tracker (GGIT), gazoducs, édition d'octobre 2026** — fichier `GEM-GGIT-Gas-Pipelines-2026-10.geojson` (4 608 éléments), téléchargé par Martin sur le site de GEM. Licence : CC BY 4.0 (à revérifier sur la page de téléchargement de GEM). Fiabilité : source de référence de la profession pour ces infrastructures.
+- **Global Energy Monitor, Global Oil Infrastructure Tracker (GOIT), oléoducs et liquides de gaz (NGL), édition de juillet 2026** — fichier `GEM-GOIT-Oil-NGL-Pipelines-2026-07-21.geojson` (1 926 éléments). Même licence et même fiabilité.
+- Traitement (`scripts/energie/pipelines.py`) : statuts gardés = en service, en construction, projet, à l'arrêt, sous cocon ; annulés, suspendus, retirés et éléments sans tracé écartés ; tronçons voisins rassemblés par ouvrage ; tracé allégé (précision ~1 km, Douglas-Peucker) et arrondi à 3 décimales. **Données modifiées par nous** : le crédit le dit. Rien n'est ajouté ni corrigé à la main.
+- Résultat : `public/data/raw/energie/pipelines-gaz.json` (3 479 ouvrages) et `pipelines-petrole.json` (1 416).
+- Les 24 anciens tracés dessinés à la main sont retirés de la carte (décision de Martin, 2026-12-30). Le fichier `PIPELINES.json` reste dans le dépôt (non supprimé : des notes ou favoris peuvent s'y rattacher).

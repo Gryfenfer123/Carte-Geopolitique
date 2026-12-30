@@ -37,3 +37,5 @@ body:has(#infra-panel.open) .res-panneau { max-height: max(150px, calc(100% - 60
   position: absolute; left: 25px; top: 4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #fff; color: #101418;
   border: 1.5px solid #101418; font: 700 11.5px/17px var(--font-ui); text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
+
+.res-trait { flex: none; width: 22px; height: 0; border-top: 3px solid; border-radius: 2px; }
