@@ -5,6 +5,7 @@ thème Jour et Nuit), le menu de navigation, la petite carte « timbre » au cli
 l'habillage de chaque écran. Migrations : `design_v1` à `design_v12` (infos clés, dirigeants, rôles et droits). Règles et jetons : `docs/DESIGN.md`.
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2026-12-30 — **Mode sombre refait** (demande de Martin) : anthracite et graphite, texte blanc cassé, accent bleu ardoise (`design/tokens.css` ; retouches `design/nuit.css`). En Nuit, l'arbre et la feuille de rédaction suivent aussi le thème (avant : crème et blanc). Carte et mode Jour inchangés. Vérifié en base simulée ; arbres et graphiques remplis non vus.
 
 - **2026-12-30** (demande de Martin) : la silhouette de la fiche du Danemark montrait le Groenland (plus grand morceau du tracé). Cadre propre au Danemark dans `design/stamp.ts` (Jutland, îles, Bornholm). Aucune donnée ni frontière modifiée ; comparaison avant/après : seul le Danemark change sur 200 dessins.
 - **2026-12-29** (demande de Martin) : encadrés frise / arbre / hémicycle, les boutons modifier, supprimer (et historique) forment un onglet à cheval sur le coin supérieur droit et ne prennent plus de place ; titre et étoile identiques avec ou sans eux. Vérifié ordinateur et 390 px avec données simulées, pas sur un vrai compte.

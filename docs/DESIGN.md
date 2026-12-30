@@ -9,7 +9,7 @@ des feuilles superposées éclairées d'en haut à gauche, et chaque donnée chi
 dit d'où elle vient.
 
 ## Deux thèmes : Jour et Nuit
-- Jour = thème par défaut (papier crème, encre bleu nuit). Nuit = bleu profond, encre crème, accent or.
+- Jour = thème par défaut (papier crème, encre bleu nuit). Nuit = anthracite et graphite, texte blanc cassé, accent bleu ardoise ; le bleu n’y est jamais un fond général. Profondeur : champs < page (`--d-paper-2`) < panneaux (`--d-paper`) < survol (`--d-hover`). Retouches propres à la Nuit : `design/nuit.css`.
 - Choix mémorisé dans `localStorage` (clé `atlas-theme`) ; **pas** de détection automatique du système
   (décision de Martin : Jour par défaut). Le bouton lune/soleil est en bas à gauche.
 - Un petit script dans `index.html` applique le thème avant le premier affichage (pas d'éclair).

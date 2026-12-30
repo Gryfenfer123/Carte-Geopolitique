@@ -1,11 +1,11 @@
 /* ===========================================================================
    Arbres généalogiques : fond crème (demande de Martin, 2026-12-27).
    Plan de travail ivoire (ni blanc pur, ni bleu), cartes en papier plus clair, traits assombris
-   pour garder le contraste. La zone de l'arbre utilise la palette « Jour » dans les DEUX thèmes
-   (sinon, en thème Nuit, des cartes bleu sombre sur crème). Contrastes visés : texte ≥ 6,7:1,
+   pour garder le contraste. Jour seulement : en Nuit, l'arbre suit le thème anthracite
+   (demande de Martin, 2026-12-30). Contrastes visés : texte ≥ 6,7:1,
    traits et bordures ≥ 3:1 sur le fond crème.
    =========================================================================== */
-#genealogy-canvas-wrap {
+:where(:root:not([data-theme="nuit"])) #genealogy-canvas-wrap {
   --d-canvas-creme: #f4ecd8;
   --d-ink: #1b2447;
   --d-ink-2: #44507a;
@@ -25,14 +25,14 @@
   background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.55) 0, transparent 70%), var(--d-canvas-creme);
   color: var(--d-ink);
 }
-.gen-card {
+:where(:root:not([data-theme="nuit"])) .gen-card {
   border: 1px solid rgba(27, 36, 71, 0.28);
   box-shadow: 0 1px 0 rgba(var(--d-sh), 0.18), 0 6px 14px -6px rgba(var(--d-sh), 0.38), inset 1px 1px 0 var(--d-rim);
 }
-.gen-card-flag { color: var(--d-ink-2); }
+:where(:root:not([data-theme="nuit"])) .gen-card-flag { color: var(--d-ink-2); }
 /* Bandes de générations : encre légère sur crème */
-.gen-band { fill: rgba(27, 36, 71, 0.055); }
-.gen-band-label { fill: rgba(27, 36, 71, 0.5); }
+:where(:root:not([data-theme="nuit"])) .gen-band { fill: rgba(27, 36, 71, 0.055); }
+:where(:root:not([data-theme="nuit"])) .gen-band-label { fill: rgba(27, 36, 71, 0.5); }
 /* Loin (zoom arrière) : cartes simplifiées, toujours lisibles sur crème */
-.gen-lod-2 .gen-card { background: color-mix(in srgb, var(--d-paper) 55%, #cfc3a6); border: 1px solid rgba(27, 36, 71, 0.3); }
-.gen-lod-2 .gen-card-leader { background: color-mix(in srgb, var(--d-paper) 80%, #cfc3a6); }
+:where(:root:not([data-theme="nuit"])) .gen-lod-2 .gen-card { background: color-mix(in srgb, var(--d-paper) 55%, #cfc3a6); border: 1px solid rgba(27, 36, 71, 0.3); }
+:where(:root:not([data-theme="nuit"])) .gen-lod-2 .gen-card-leader { background: color-mix(in srgb, var(--d-paper) 80%, #cfc3a6); }

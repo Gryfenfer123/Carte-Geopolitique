@@ -15,7 +15,7 @@
 
 /* Contraste renforcé. */
 :root[data-contraste="fort"] { --d-ink: #05081a; --d-ink-2: #141c3d; --d-paper: #ffffff; --d-paper-2: #f2f2f2; --d-line: rgba(5, 8, 26, 0.75); --d-line-2: rgba(5, 8, 26, 0.5); }
-:root[data-theme="nuit"][data-contraste="fort"] { --d-ink: #ffffff; --d-ink-2: #f0f4ff; --d-paper: #07142b; --d-paper-2: #030a18; --d-line: rgba(255, 255, 255, 0.8); --d-line-2: rgba(255, 255, 255, 0.55); }
+:root[data-theme="nuit"][data-contraste="fort"] { --d-ink: #ffffff; --d-ink-2: #f0f4ff; --d-paper: #141718; --d-paper-2: #0b0d0e; --d-well: #000000; --d-line: rgba(255, 255, 255, 0.8); --d-line-2: rgba(255, 255, 255, 0.55); }
 :root[data-contraste="fort"] :is(button, input, select, textarea):not(.leaflet-control-zoom button) { border-color: var(--d-ink); }
 :root[data-contraste="fort"] :is([aria-selected="true"], [aria-pressed="true"], .actif, .active) { outline: 2px solid var(--d-ink); outline-offset: -2px; }
 :root[data-contraste="fort"] :focus-visible { outline: 3px solid #b35900 !important; outline-offset: 2px; }

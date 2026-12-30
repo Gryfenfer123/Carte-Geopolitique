@@ -3,7 +3,7 @@
    Une seule source pour les couleurs, les polices, les ombres et les arrondis de TOUT le site.
    Règle : aucun fichier de style n'écrit une couleur en dur ; il utilise ces variables (voir docs/DESIGN.md).
 
-   Deux thèmes : Jour (papier clair, pastels) et Nuit (bleu nuit, papier plus clair en hauteur, liseré crème).
+   Deux thèmes : Jour (papier clair, pastels) et Nuit (anthracite et graphite, plus clair en hauteur, accent bleu ardoise).
    Le thème est posé par src/design/theme.ts sur <html data-theme="jour|nuit">.
    =========================================================================== */
 
@@ -85,62 +85,69 @@
   --map-glass-ink: #f3ebdd;
 }
 
-/* ---------- NUIT ---------- */
+/* ---------- NUIT : « atlas anthracite » (demande de Martin, 2026-12-30) ----------
+   Fonds gris chauds (le bleu n'est plus qu'un accent), texte blanc cassé, accent bleu ardoise.
+   Profondeur, du plus sombre au plus clair : champs < fond de page < cartes et panneaux < survol / surélevé. */
 :root[data-theme="nuit"] {
   color-scheme: dark;
-  --d-ink: #f3ebdd;
-  --d-ink-2: #b7c5de;
-  --d-paper: #1b3c69;
-  --d-paper-2: #16325a;
-  --d-well: #0f2747;
-  --d-line: rgba(243, 235, 221, 0.26);
-  --d-line-2: rgba(243, 235, 221, 0.14);
-  --d-sh: 3, 8, 24;
-  --d-rim: rgba(255, 255, 255, 0.16);
-  --d-hover: #23497d;
-  --d-focus: #f6d27a;
+  --d-ink: #f0eee8;
+  --d-ink-2: #b8b9b5;
+  --d-paper: #2e3538;        /* cartes, panneaux, fenêtres */
+  --d-paper-2: #23282a;      /* fond de page et surfaces en retrait */
+  --d-well: #1d2123;         /* champs de saisie */
+  --d-line: #4f585c;
+  --d-line-2: #3d4448;
+  --d-sh: 8, 9, 10;
+  --d-rim: rgba(255, 255, 255, 0.07);
+  --d-hover: #384145;        /* survol et encadrés surélevés */
+  --d-focus: #a9bbc0;
 
-  --d-sky: #6fa8dc;
-  --d-lilac: #a894db;
-  --d-sage: #8fc194;
-  --d-butter: #f6d27a;
-  --d-coral: #f0907c;
-  --d-pink: #e48db3;
+  /* aplats décoratifs : mêmes familles de teintes qu'en Jour, assourdies */
+  --d-sky: #7f9dab;
+  --d-lilac: #9c93ae;
+  --d-sage: #95a98d;
+  --d-butter: #d3c094;
+  --d-coral: #d09080;
+  --d-pink: #c293a4;
 
-  --d-cat-1: #245f8a;
-  --d-cat-2: #5a4e96;
-  --d-cat-3: #80651a;
-  --d-cat-4: #2f6f4a;
-  --d-cat-5: #9b4f73;
-  --d-cat-6: #9a4a38;
-  --d-on-cat: #f3ebdd;
+  --d-cat-1: #32586b;
+  --d-cat-2: #534c70;
+  --d-cat-3: #70602f;
+  --d-cat-4: #3b604b;
+  --d-cat-5: #78475d;
+  --d-cat-6: #824838;
+  --d-on-cat: #f0eee8;
 
   --d-pays-1: #4a92ee;
   --d-pays-2: #d9463f;
   --d-pays-3: #1aa374;
   --d-pays-4: #b98a00;
 
-  --d-accent: #f6d27a;
-  --d-on-accent: #0f2747;
-  --d-btn-bg: #f6d27a;
-  --d-btn-fg: #0f2747;
-  --d-sel: #245f8a;
-  --d-on-sel: #f3ebdd;
+  --d-accent: #9cb8c3;       /* liens, titres d'action, traits actifs */
+  --d-on-accent: #16191a;
+  --d-btn-bg: #86a4b0;       /* bouton principal */
+  --d-btn-fg: #14181a;
+  --d-sel: #3f5862;          /* élément actif (menu, onglet, case cochée) */
+  --d-on-sel: #f6f4ee;
 
-  --d-danger: #f0907c;
-  --d-danger-bg: #4a2630;
-  --d-ok: #8fc194;
+  --d-danger: #e8917f;
+  --d-danger-bg: #47302c;
+  --d-ok: #94c09d;
 
+  /* sur la carte : mêmes surbrillances qu'avant, la géographie ne change pas */
   --map-select-stroke: #f6d27a;
   --map-select-fill: rgba(246, 210, 122, 0.14);
-  --d-band: #245f8a;
-  --d-canvas: #0f2747;
-  --d-sil-land: #f3ebdd;
   --map-hover-stroke: rgba(246, 210, 122, 0.9);
+  --map-glass: rgba(29, 33, 35, 0.84);
+  --map-glass-ink: #f0eee8;
+
+  --d-band: #2c3a41;         /* bandeau de tête des dossiers */
+  --d-canvas: #1b1f21;       /* plan de travail des arbres */
+  --d-sil-land: #f0eee8;
 }
 
 /* ---------- Élévation « papier » : une seule lumière, en haut à gauche ----------
-   Les ombres tombent vers le bas à droite. En Nuit, l'ombre noire disparaît : on ajoute un liseré crème. */
+   Les ombres tombent vers le bas à droite. En Nuit, l'ombre noire se voit peu : on ajoute un liseré gris. */
 :root {
   --d-elev-1: 0 0 0 0.5px rgba(var(--d-sh), 0.28), 1px 2px 3px rgba(var(--d-sh), 0.3);
   --d-elev-2: 0 0 0 0.5px rgba(var(--d-sh), 0.3), 1px 2px 3px rgba(var(--d-sh), 0.28),

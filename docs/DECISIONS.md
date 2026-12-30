@@ -80,7 +80,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Couleur d'accent de la carte retirée des réglages « Apparence »** (`MAP_COLOR_META.json`) : l'accent n'est plus une couleur libre, il suit le thème (sinon la valeur enregistrée `#eac643` écrasait le thème). La valeur enregistrée en base n'est pas touchée.
 - Sauvegarde d'avant le chantier : branche GitHub `avant-design` (le dépôt refuse les tags depuis l'environnement de travail).
 - Dossiers : les 6 teintes de bandeau de catégorie (`CATEGORY_BANNER_PALETTE` dans `dossier.ts`) deviennent des jetons du thème ; le choix par identifiant (donc « même catégorie = même couleur ») est conservé. Seule retouche de `dossier.ts` par le chantier design.
-- Arbres : le plan de travail reste bleu sombre en Jour comme en Nuit (les couleurs de légende sont des données choisies pour un fond sombre).
+- Arbres et rédaction (2026-12-30, Martin, refonte du mode sombre) : fond crème et feuille blanche en Jour seulement ; en Nuit ils suivent le thème anthracite. Le bleu n'est plus qu'un accent en Nuit.
 
 - 2026-12-25 (optimisation) — `leaflet.vectorgrid` retiré (inutilisé). Toute liste qui peut dépasser 1 000 lignes se lit avec `fetchAll.ts`. Au glisser de la carte, on ne recalcule pas les tracés (seulement au zoom).
 

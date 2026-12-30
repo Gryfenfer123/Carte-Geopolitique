@@ -1,0 +1,26 @@
+/* Retouches propres au thème Nuit (refonte du 2026-12-30). Les couleurs sont dans tokens.css : ici, seulement les
+   endroits qui écrivaient une couleur en dur, ou une matière claire à adapter. La géographie de la carte ne change pas. */
+
+/* Commandes posées sur la carte */
+:root[data-theme="nuit"] .leaflet-control-attribution { background: var(--map-glass) !important; }
+:root[data-theme="nuit"] .leaflet-control-zoom a:hover { background: var(--d-hover) !important; }
+:root[data-theme="nuit"] :is(.zee-legende button, .sub-masquer) { background: var(--d-paper); color: var(--d-ink); }
+
+/* Vignettes : les bandeaux en dégradé pastel sont assourdis (pas les images de couverture) */
+:root[data-theme="nuit"] .dsc-banner[style*="linear-gradient"] { filter: saturate(0.6) brightness(0.66); }
+
+/* Écran de rédaction : la feuille suit le thème */
+:root[data-theme="nuit"] #dossier-text-form { --ed-feuille: var(--d-well); --ed-encre: var(--d-ink); --ed-encre-2: var(--d-ink-2); --ed-trait: var(--d-line-2); }
+:root[data-theme="nuit"] :is(#dossier-text-body, .dossier-rt-editor, #dossier-read-body) a { color: var(--d-accent); }
+/* couleurs de texte choisies sur fond blanc : éclaircies, comme à la lecture (lecture.css) */
+:root[data-theme="nuit"] #dossier-text-body span[style*="color"]:not(:has(span[style*="color"])) { filter: brightness(1.45); }
+:root[data-theme="nuit"] :is(.dossier-rt-editor, .entry-body) blockquote { color: var(--d-ink-2); }
+
+/* Boutons et onglets « pleins » : en Jour ils prennent l'encre (bleu nuit) ; en Nuit l'encre est blanc cassé,
+   trop vive en aplat : ils prennent l'accent. */
+:root[data-theme="nuit"] :is(.set-onglet.actif, .set-btn, .me-side button.me-on, .me-side button.me-primary, #classement .clt-vues [aria-pressed="true"], .tableau .tb-export .plein, body #auth-panel.fenetre .auth-submit) {
+  background: var(--d-btn-bg); border-color: var(--d-btn-bg); color: var(--d-btn-fg);
+}
+
+:root[data-theme="nuit"] #dossier-view .dossier-entry.cf-ouverture.frise:hover .frise-open-sub,
+:root[data-theme="nuit"] #dossier-view .carte-fiche .cf-outils :is(.entry-edit, .entry-replace-photo, .entry-history):hover { background: var(--d-btn-bg); color: var(--d-btn-fg); }

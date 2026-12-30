@@ -24,7 +24,7 @@ export function setTheme(t: ThemeName, memoriser = true): void {
   document.documentElement.dataset.theme = t;
   // Barre d'adresse du navigateur mobile : même teinte que le papier du thème.
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = t === "nuit" ? "#1b3c69" : "#fffbf2";
+  if (meta) meta.content = t === "nuit" ? "#23282a" : "#fffbf2";
   if (memoriser) {
     try {
       localStorage.setItem(CLE, t);
