@@ -3701,3 +3701,5 @@ Dernière régénération : voir `git log` de ce fichier.
 - [ ] **Ziying** (?–-206 ; Qin (Ying) · Dernier souverain de Qin (-207), tué par Xiang Yu) `5b44e1ea` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Zoltán** (880–947 ; Árpád · Grand-prince des Hongrois) `734cb1d9` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
 - [ ] **Zubayda bint Jafar** (765–831 ; Abbassides · Épouse de Haroun al-Rachid, mère d'al-Amin) `db9e0dab` — cherché sans résultat libre (Wikidata + Wikipédia fr/en, par nom)
+
+- **Vague 7 (v197)** : 121 photos à vérifier par Martin — liste complète (fiche, fichier, licence, Wikidata) dans `docs/sources/arbres-photos.md`, section « Vague 7 ».

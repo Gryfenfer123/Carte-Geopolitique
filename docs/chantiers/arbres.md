@@ -237,7 +237,7 @@
 
 Code : `src/genealogy.ts`, `genealogyLayers.ts`, `genealogyBus.ts`, `genealogyLod.ts/.css`, `genealogyLayersWorker.ts`,
 `genealogyLayout.ts`, `genealogyRouting.ts`. Outils de remplissage : [`scripts/arbres/`](../../scripts/arbres/README.md).
-Prochaine migration : **arbres_v197** (`supabase/arbres/arbres_v197.sql`).  (v190 à v196 livrées et exécutées.)
+Prochaine migration : **arbres_v198** (`supabase/arbres/arbres_v198.sql`).  (v190 à v197 livrées et exécutées.)
 
 ## Règles de contenu (décidées par Martin — ne pas rouvrir)
 - Un pays n'a que les dynasties qui ont **régné sur lui**. Dynastie étrangère : branche principale dans son pays
@@ -306,3 +306,4 @@ Sima Zhou → Sima Jin → Yuan de Jin non confirmée ; fautes de saisie de la b
 
 - **2026-12-30** (conversation « Global 5 », demande n° 5 de Martin) : arbres_v195 exécutée — naissance de Victoire de Saxe-Cobourg (1786), mère de Liutgarde (Édith), année de Sabah II laissée vide.
 - **2026-12-30** — arbres_v196 (demande n° 6, « reprendre la mise en page en profondeur ») : nouvelle disposition par rangées (module `src/genealogyLayered.ts`, sans DOM ; le bouton « Organiser par dates » l'utilise aussi). Chaque couple forme un bloc, la génération = chemin le plus long, ordre des blocs par moyennes des voisins (14 passes) puis abscisses par régression isotone. Mesures sur 169 arbres (ancienne → nouvelle) : écart horizontal moyen parent-enfant 640 → 371 px, maximal 46 420 → 5 927 px ; lignes de conjoints passant sur une carte 68 → 0 ; arbre le plus large 50 250 → 15 240 px ; chevauchements 0. Limite connue : certains longs liens traversent une carte (le dessin les contourne). Positions membres (4831) et étrangers (1885) réécrites, exécutée en 7 morceaux, contrôle md5 des positions OK. Sauvegardes `arbres_v196_sauvegarde_pos` (4835 lignes) et `arbres_v196_sauvegarde_foreign` (1884). Outils : `scripts/arbres/mise-en-page-tests/`. Prochaine migration : arbres_v197.
+- **2026-12-30** — arbres_v197 (demande n° 7, photos) : 121 photos libres posées (recoupement par les proches via Wikidata, licences relues sur Commons, sources dans `docs/sources/arbres-photos.md`, vague 7). Il reste 1291 fiches sans photo. Prochaine migration : arbres_v198.

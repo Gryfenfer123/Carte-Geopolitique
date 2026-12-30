@@ -264,6 +264,7 @@ RLS**. Règles :
 | arbres_v193 | 4 corrections validées par Martin : suppression de 4 fiches (3 tests + 1 doublon) et de 5 liens faux, report d'un lien de parenté, dates de Richard d'York, 2 liens de parenté corrigés. Sauvegarde des lignes supprimées dans `arbres_v193_sauvegarde_members` et `arbres_v193_sauvegarde_relations`. |
 | arbres_v194 | Suppression de 2 arbres vides (doublon « Palatinat-Deux-Ponts (Suède) », « MAISON DE HABSBOURG »). Sauvegardes `arbres_v194_sauvegarde_entries/members/foreign_states`. |
 | arbres_v196 | Nouvelle disposition par rangées de tous les arbres (module `genealogyLayered.ts`) : pos_x/pos_y des membres et des étrangers recalculés. Sauvegardes `arbres_v196_sauvegarde_pos` et `arbres_v196_sauvegarde_foreign`. Aucune suppression ; exécutée en 7 morceaux. |
+| arbres_v197 | 121 photos libres (recoupement par les proches via Wikidata), cadrées. Ne remplit que les fiches sans photo. Idempotente, aucune suppression. |
 | arbres_v189 | Ponts ottomans : Théodora Cantacuzène (Orhan), Olivera Lazarević (Bayezid Ier), Mara Branković (Mourad II), créées dans l'arbre de leur dynastie et reliées. Idempotente, aucune suppression. |
 | arbres_v188 | Ottomans : 20 mères de sultans (sources TDV), reliées à leur fils et à leur époux. Idempotente, aucune suppression. |
 | arbres_v187 | Cadrage exact de 1209 portraits par détection de visage (ne modifie que « #cadre=50,Y » à la fin de photo_url). Idempotente, aucune suppression. |
