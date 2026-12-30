@@ -32,6 +32,7 @@ import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndex
 import { tamponMemoire } from "./memoireDonnees";
 import { confirmerSuppression } from "./confirmerSuppression";
 import { installerRechercheSources } from "./rechercheSources";
+import { installerSourcesImages, chercherImages } from "./sourcesImages";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -705,7 +706,8 @@ export function initSearchSystem(deps: {
   }
 
   async function renderSourcesPanel() {
-    installerRechercheSources();
+    installerRechercheSources(chercherImages);
+    installerSourcesImages({ client: supabase, peutModifier: () => peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode") });
     const manualList = document.getElementById("sources-manual-list")!;
     const entriesList = document.getElementById("sources-entries-list")!;
     manualList.innerHTML = '<p class="muted">Chargement…</p>';

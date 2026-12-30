@@ -120,9 +120,7 @@ export function ouvrirPlan(ville: VillePlan): void {
         const img = h("img");
         img.src = p.photo.src;
         img.alt = nom;
-        const credit = h("p", "pv-credit", `Photo : ${p.photo.auteur}, ${p.photo.licence}. `);
-        credit.append(lien("Wikimedia Commons", p.photo.page));
-        morceaux.push(img, credit);
+        morceaux.push(img);
       }
       corpsFiche.prepend(...morceaux, h("p", "", p.texte));
     }, aucune);

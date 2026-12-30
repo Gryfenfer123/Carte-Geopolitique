@@ -295,5 +295,16 @@
  "Source générale": "一般来源",
  "Citée dans un dossier": "档案中引用",
  "Autre source du site": "网站其他来源",
- "Chef-lieu": "首府"
+ "Chef-lieu": "首府",
+  "Sources des images et photographies": "图片和照片来源",
+  "Afficher les références des images": "显示图片出处",
+  "Montrer seulement les références à compléter": "仅显示待补充的出处",
+  "Montrer toutes les références": "显示全部出处",
+  "Afficher plus": "显示更多",
+  "Modifier la référence": "编辑出处",
+  "Page d'origine": "来源页面",
+  "Page d'origine inconnue": "来源页面未知",
+  "Fichier original": "原始文件",
+  "Voir l'image": "查看图片",
+  "Wikimedia Commons ne répond pas : certains auteurs et licences ne sont pas affichés pour le moment.": "维基共享资源没有响应：部分作者和许可协议暂时无法显示。"
 }

@@ -68,7 +68,7 @@ export function brancherAgrandissement(corps: HTMLElement, ouvrir: (src: string,
     if (!img || (e.type === "keydown" && (e as KeyboardEvent).key !== "Enter")) return;
     e.preventDefault();
     const i = lireFigure(img.closest("figure")!);
-    ouvrir(i.src, [i.titre, i.legende, i.credit].filter(Boolean).join(" — "));
+    ouvrir(i.src, [i.titre, i.legende].filter(Boolean).join(" — "));
   };
   corps.addEventListener("click", agir);
   corps.addEventListener("keydown", agir);

@@ -165,3 +165,13 @@ l'auteur à l'écran (page « Crédits des images » à faire).
 Méthode : image principale (propriété P18) de la fiche Wikidata correspondant au personnage ; tri à l'œil
 (monnaies, sceaux, médailles, statues, bustes, scènes, images illisibles et mineur vivant écartés).
 **Limite** : la ressemblance ou l'identité représentée n'est pas vérifiée une par une par une seconde source.
+
+## Références affichées dans le site (2026-12-30)
+Demande de Martin : **aucun crédit, source ou provenance d'image ailleurs que dans l'onglet « Sources »**
+(catégorie « Sources des images et photographies », `src/sourcesImages*.ts`). La liste est calculée à partir des contenus
+(une référence par image, avec tous les contenus qui l'utilisent) ; auteur et licence des fichiers Commons sont lus
+chez Wikimedia Commons à l'affichage. Table `sources_images` (images_v3) : seulement les renseignements saisis à la main.
+Ce qu'on ignore est affiché « inconnu » ; rien n'est supposé.
+Exceptions conservées : mention « Représentation imaginée » (avertissement, pas une source) et mention obligatoire des
+fonds de carte (Esri, OpenStreetMap) sur la carte.
+Toute nouvelle famille d'images doit être ajoutée à `src/sourcesImagesCollecte.ts`.

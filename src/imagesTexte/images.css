@@ -8,7 +8,7 @@
 .img-bloc figcaption { margin-top: 0.65em; font: 400 0.8rem/1.5 var(--font-ui); font-style: normal; opacity: 0.82; }
 .img-bloc figcaption span { display: block; }
 .img-bloc .img-titre { font: 700 0.98rem/1.35 var(--font-display); opacity: 1; margin-bottom: 1px; }
-.img-bloc .img-credit { font-size: 0.72rem; opacity: 0.75; margin-top: 2px; overflow-wrap: anywhere; }
+.img-bloc .img-credit { display: none; } /* le crédit ne s'affiche que dans la page « Sources » */
 .img-galerie { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 14px; margin: 1.8em 0; align-items: start; }
 .img-galerie .img-bloc { margin: 0; width: auto; }
 .img-galerie .img-bloc img { aspect-ratio: 4 / 3; object-fit: cover; }

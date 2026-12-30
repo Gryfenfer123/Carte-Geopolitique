@@ -16,7 +16,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe: string, texte
   return e;
 }
 
-export function installerRechercheSources(): void {
+type Extra = (requete: string) => Promise<{ note: number; ligne: HTMLElement }[]>;
+
+export function installerRechercheSources(images?: Extra): void {
   const volet = document.getElementById("sources-panel");
   const titre = volet?.querySelector("h2");
   if (!volet || !titre || volet.querySelector(".src-barre")) return;
@@ -46,6 +48,7 @@ export function installerRechercheSources(): void {
   const deplacees = new Map<HTMLElement, Comment>();
   const observateur = new MutationObserver(() => appliquer());
   let attente = 0;
+  let tour = 0;
 
   const restaurer = () => {
     for (const [ligne, repere] of deplacees) {
@@ -130,6 +133,21 @@ export function installerRechercheSources(): void {
         : trouvees.length === 1 ? "1 résultat" : `${trouvees.length} résultats`;
     }
     surligner(trouvees, requete);
+    // Les références d'images arrivent ensuite (elles sont lues à la demande) ; on ignore une réponse dépassée.
+    const numero = ++tour;
+    if (actif && images) {
+      void images(requete).then((liste) => {
+        if (numero !== tour || !liste.length) return;
+        observateur.disconnect();
+        for (const { ligne } of liste) {
+          ligne.querySelector(".simg-corps")?.appendChild(el("span", "source-row-sub src-genre", "Image ou photographie"));
+          resultats.appendChild(ligne);
+        }
+        const total = trouvees.length + liste.length;
+        compte.textContent = total === 1 ? "1 résultat" : `${total} résultats`;
+        surligner([...trouvees, ...liste.map((l) => l.ligne)], requete);
+      }, (e) => console.warn("Recherche dans les images impossible :", e));
+    }
     // Les listes se remplissent en différé (et après un ajout ou une suppression) : on suit.
     for (const [id] of LISTES) {
       const liste = document.getElementById(id);

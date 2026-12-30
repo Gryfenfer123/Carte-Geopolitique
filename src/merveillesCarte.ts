@@ -42,8 +42,8 @@ export function figurePhoto(m: Merveille, largeur: number): HTMLElement {
   img.referrerPolicy = "no-referrer";
   img.src = urlPhoto(m.photo.f, largeur)!;
   img.addEventListener("error", () => f.classList.add("mv-sans-photo"), { once: true });
-  const credit = noeud("figcaption", "", `${m.photo.illustration ? "Représentation imaginée. " : ""}${m.photo.a}, ${m.photo.l}, Wikimedia Commons`);
-  f.append(img, credit);
+  f.append(img);
+  if (m.photo.illustration) f.append(noeud("figcaption", "", "Représentation imaginée."));
   return f;
 }
 

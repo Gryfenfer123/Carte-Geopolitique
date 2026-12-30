@@ -1,5 +1,4 @@
-// Photo d'une base avec son crédit (obligation des licences Commons), lu sur Wikimedia Commons à l'affichage.
-// La photo n'apparaît qu'une fois le crédit connu : jamais d'image sans auteur ni licence.
+// Photo d'une base. Elle n'apparaît que si Commons donne sa licence ; le crédit s'affiche dans la page « Sources ».
 import { urlPhoto } from "./design/dirigeants";
 import { lireCredit } from "./lancementModel";
 import type { BaseLancement, Credit } from "./lancementModel";
@@ -35,9 +34,7 @@ export function figureBase(b: BaseLancement, largeur: number, prete: () => void 
       img.src = urlPhoto(fichier, largeur)!;
       img.addEventListener("error", () => (f.hidden = true), { once: true });
       img.addEventListener("load", prete, { once: true });
-      const texte = document.createElement("figcaption");
-      texte.textContent = `${c.auteur}, ${c.licence}, Wikimedia Commons`;
-      f.replaceChildren(img, texte);
+      f.replaceChildren(img);
       f.hidden = false;
       prete();
     },

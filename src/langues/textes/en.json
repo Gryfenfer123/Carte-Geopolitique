@@ -295,5 +295,16 @@
  "Source générale": "General source",
  "Citée dans un dossier": "Cited in a file",
  "Autre source du site": "Other site source",
- "Chef-lieu": "Administrative seat"
+ "Chef-lieu": "Administrative seat",
+  "Sources des images et photographies": "Image and photo sources",
+  "Afficher les références des images": "Show image references",
+  "Montrer seulement les références à compléter": "Show only incomplete references",
+  "Montrer toutes les références": "Show all references",
+  "Afficher plus": "Show more",
+  "Modifier la référence": "Edit reference",
+  "Page d'origine": "Source page",
+  "Page d'origine inconnue": "Source page unknown",
+  "Fichier original": "Original file",
+  "Voir l'image": "View image",
+  "Wikimedia Commons ne répond pas : certains auteurs et licences ne sont pas affichés pour le moment.": "Wikimedia Commons is not responding: some authors and licences are not shown for now."
 }

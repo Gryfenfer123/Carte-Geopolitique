@@ -1,0 +1,8 @@
+#sources-images-list .simg-tete { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.simg-ligne { flex-wrap: wrap; }
+.simg-corps { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.simg-ligne .simg-liens { display: flex; flex-wrap: wrap; gap: 14px; }
+.simg-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.simg-form { display: grid; gap: 6px; width: 100%; margin-top: 8px; }
+.simg-form label { display: grid; gap: 2px; font-size: 12px; }
+.simg-form input { width: 100%; box-sizing: border-box; }

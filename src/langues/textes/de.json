@@ -295,5 +295,16 @@
  "Source générale": "Allgemeine Quelle",
  "Citée dans un dossier": "In einem Dossier zitiert",
  "Autre source du site": "Weitere Quelle der Website",
- "Chef-lieu": "Verwaltungssitz"
+ "Chef-lieu": "Verwaltungssitz",
+  "Sources des images et photographies": "Quellen der Bilder und Fotos",
+  "Afficher les références des images": "Bildnachweise anzeigen",
+  "Montrer seulement les références à compléter": "Nur unvollständige Angaben anzeigen",
+  "Montrer toutes les références": "Alle Angaben anzeigen",
+  "Afficher plus": "Mehr anzeigen",
+  "Modifier la référence": "Angaben bearbeiten",
+  "Page d'origine": "Ursprungsseite",
+  "Page d'origine inconnue": "Ursprungsseite unbekannt",
+  "Fichier original": "Originaldatei",
+  "Voir l'image": "Bild ansehen",
+  "Wikimedia Commons ne répond pas : certains auteurs et licences ne sont pas affichés pour le moment.": "Wikimedia Commons antwortet nicht: Einige Urheber und Lizenzen werden vorerst nicht angezeigt."
 }

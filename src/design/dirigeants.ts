@@ -42,11 +42,6 @@ export function urlPhoto(fichier: string | null | undefined, largeur = 360): str
   return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fichier)}?width=${Math.round(largeur)}`;
 }
 
-/** Crédit à afficher sous la photo (obligation des licences Commons : auteur et licence). */
-export function creditPhoto(d: Pick<Dirigeant, "photo_author" | "photo_license">): string {
-  return [d.photo_author, d.photo_license].filter(Boolean).join(", ") || "Wikimedia Commons";
-}
-
 /** La date n'est montrée que si elle est confirmée par une source ; sinon on préfère ne rien afficher (règle « dans le doute, on n'écrit pas »). */
 export function phraseDate(d: Pick<Dirigeant, "start_date" | "start_precision" | "start_verified">): string | null {
   return d.start_verified === true ? enPosteDepuis(d.start_date, d.start_precision) : null;

@@ -32,6 +32,7 @@
     "test:visuels-org": "node scripts/tests/visuelsOrganisations.test.mjs",
     "test:outremer": "tsc src/outreMerModel.ts --ignoreConfig --outDir node_modules/.cache/outremer --module esnext --target es2020 --lib es2020 --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/outremer/package.json && node scripts/tests/outreMerPays.test.mjs",
     "test:infobulle": "tsc src/infobulleModel.ts --ignoreConfig --outDir node_modules/.cache/infobulle --module esnext --target es2020 --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/infobulle/package.json && node scripts/tests/infobulle.test.mjs",
+    "test:sources-images": "node --experimental-strip-types scripts/test-sources-images.ts",
     "test:recherche-sources": "node --experimental-strip-types scripts/test-recherche-sources.ts",
     "test:geo-dossier": "node --experimental-strip-types scripts/test-geo-dossier.ts",
     "test:unesco": "tsc src/unescoModel.ts --ignoreConfig --outDir node_modules/.cache/unesco --module esnext --target es2020 --lib es2020,dom --skipLibCheck && echo '{\"type\":\"module\"}' > node_modules/.cache/unesco/package.json && node scripts/tests/unesco.test.mjs",

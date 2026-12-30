@@ -295,5 +295,16 @@
  "Source générale": "Общий источник",
  "Citée dans un dossier": "Цитируется в досье",
  "Autre source du site": "Другой источник сайта",
- "Chef-lieu": "Административный центр"
+ "Chef-lieu": "Административный центр",
+  "Sources des images et photographies": "Источники изображений и фотографий",
+  "Afficher les références des images": "Показать ссылки на изображения",
+  "Montrer seulement les références à compléter": "Только неполные ссылки",
+  "Montrer toutes les références": "Показать все ссылки",
+  "Afficher plus": "Показать ещё",
+  "Modifier la référence": "Изменить ссылку",
+  "Page d'origine": "Страница источника",
+  "Page d'origine inconnue": "Страница источника неизвестна",
+  "Fichier original": "Исходный файл",
+  "Voir l'image": "Открыть изображение",
+  "Wikimedia Commons ne répond pas : certains auteurs et licences ne sont pas affichés pour le moment.": "Викисклад не отвечает: часть авторов и лицензий пока не показана."
 }

@@ -103,6 +103,8 @@ export const GABARIT_APPLICATION = `
       <div id="sources-indicators-list"></div>
       <div class="field-label" style="margin-top:14px;">Autres sources du site</div>
       <div id="sources-integrees-list"></div>
+      <div class="field-label" style="margin-top:14px;">Sources des images et photographies</div>
+      <div id="sources-images-list"></div>
     </div>
 
     <!-- Résumé minimal pour les entités d'infrastructure cliquées (ports,

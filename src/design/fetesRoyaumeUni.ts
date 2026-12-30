@@ -15,6 +15,9 @@ const FETES = [
     photo: "Scottish Flag.jpg", credit: "flickrtickr2009, CC BY 2.0", alt: "Drapeau écossais à la croix de Saint André" },
 ];
 
+/** Pour la page « Sources » : les crédits ne s'affichent que là. */
+export const FETES_PHOTOS = FETES.map(({ photo, credit, alt }) => ({ photo, credit, alt }));
+
 let fenetre: HTMLElement | null = null;
 let ancre: HTMLButtonElement | null = null;
 let delai = 0;
@@ -44,7 +47,7 @@ function creer(): HTMLElement {
     cadre.append(img);
     const corps = noeud("div", "fn-corps");
     const pied = noeud("p", "fn-pied");
-    pied.append(noeud("span", x.ferie ? "fn-statut fn-ferie" : "fn-statut", x.ferie ? "Férié" : "Non férié"), noeud("span", "ldp-credit", `Photo : ${x.credit}`));
+    pied.append(noeud("span", x.ferie ? "fn-statut fn-ferie" : "fn-statut", x.ferie ? "Férié" : "Non férié"));
     corps.append(noeud("p", "ldp-nom", x.nom), noeud("p", "ldp-depuis", `${x.date} · ${x.nation}`), noeud("p", "fn-texte", x.texte), pied);
     li.append(cadre, corps);
     liste.append(li);

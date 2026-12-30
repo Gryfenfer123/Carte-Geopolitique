@@ -2,7 +2,7 @@
 //
 // POURQUOI un module à part : countryCard.ts et dossier.ts ne doivent pas grossir. dossier.ts ne fait que déposer les données de
 // chaque dirigeant sur sa ligne (attributs data-*) ; ce module construit l'affichage et la petite fenêtre de photo.
-import { creditPhoto, phraseDate, urlPhoto, type Dirigeant } from "./dirigeants";
+import { phraseDate, urlPhoto, type Dirigeant } from "./dirigeants";
 import "./dirigeantsCarte.css";
 
 const SILHOUETTE = `<svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" class="ldp-fond"/><circle cx="60" cy="56" r="24" class="ldp-forme"/><path d="M12 150c0-30 22-50 48-50s48 20 48 50z" class="ldp-forme"/></svg>`;
@@ -67,12 +67,7 @@ function remplir(f: HTMLElement, d: Dirigeant) {
   depuis.className = "ldp-depuis";
   depuis.textContent = phraseDate(d) ?? "Date de prise de poste non renseignée";
   f.append(cadre, nom, depuis);
-  const c = document.createElement("p");
-  c.className = "ldp-credit";
-  c.textContent = src ? `Photo : ${creditPhoto(d)}` : "Photo non disponible";
-  f.appendChild(c);
-  // Si l'image ne se charge pas (fichier retiré de Commons, réseau), on n'affiche plus de crédit pour une photo absente.
-  cadre.addEventListener("ldp-neutre", () => (c.textContent = "Photo non disponible"));
+  if (!src) f.appendChild(Object.assign(document.createElement("p"), { className: "ldp-credit", textContent: "Photo non disponible" }));
 }
 
 function ouvrir(bouton: HTMLElement, d: Dirigeant) {

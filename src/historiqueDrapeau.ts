@@ -43,14 +43,8 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   const legende = el(
     "figcaption",
     "fe-drapeau-legende",
-    associe ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté) · " : `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `,
+    associe ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)" : `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`,
   );
-  const lien = el("a", "fe-drapeau-source", "Wikimedia Commons");
-  lien.href = p[4];
-  lien.target = "_blank";
-  lien.rel = "noopener noreferrer";
-  lien.title = `Fichier « ${p[5]} » — licence : ${p[3]}`;
-  legende.append(lien);
   const img = el("img", "fe-drapeau-img");
   // Image copiée sur le site, sinon chargée par le navigateur depuis Wikimedia Commons (miniature de la page du fichier)
   img.src = p[2] ? BASE + "drapeaux/" + p[2] : p[4].replace("/wiki/File:", "/wiki/Special:FilePath/") + "?width=320";
@@ -62,8 +56,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   img.addEventListener("error", () => {
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
-    legende.textContent = `${associe ? "Drapeau associé" : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
-    legende.append(lien);
+    legende.textContent = `${associe ? "Drapeau associé" : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
   });
   bloc.append(img, legende);
   return bloc;

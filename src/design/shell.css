@@ -209,5 +209,5 @@ body:has(#dossier-view.open) #shell-top-right { z-index: 10001; }
 .src-croix { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 6px; }
 .src-compte { margin: 0 0 6px; }
 .src-compte:empty { display: none; }
-#sources-panel.src-active > :is(.field-label, #sources-manual-list, #sources-manual-add, #sources-entries-list, #sources-indicators-list, #sources-integrees-list) { display: none !important; }
+#sources-panel.src-active > :is(.field-label, #sources-manual-list, #sources-manual-add, #sources-entries-list, #sources-indicators-list, #sources-integrees-list, #sources-images-list) { display: none !important; }
 ::highlight(sources) { background: #ffe08a; color: #14140f; }
