@@ -24,6 +24,7 @@ import { ARBRE_PICTO, FRISE_PICTO, HEMICYCLE_PICTO } from "./pictosOuverture";
 import "./pictosOuverture.css";
 import { decorerMerveilles } from "./merveillesDossier";
 import { decorerGeo } from "./geoDossier";
+import { decorerGeoNature } from "./geoNature";
 import { habillerCarte, type SourcesCarte } from "./carteFiche";
 import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
@@ -1805,6 +1806,7 @@ export function initFicheDossierSystem(deps: {
     renderGenealogyLinkBanner($("dossier-genealogy-link-banner"), deepestSectionName);
     decorerMerveilles(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Arts
     decorerGeo(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // Encyclopédie › Géographie
+    decorerGeoNature(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // fleuves, lacs, ressources
     // Barre "+ Sous-catégorie" : masquée seulement tout en haut ("Toutes les
     // entrées") — demande de Martin, 2026-10-03 : "je dois pouvoir rajouter
     // des sous-sous-sous catégorie", donc plus de plafond de profondeur

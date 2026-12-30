@@ -10,6 +10,7 @@ import { brancherVilles } from "./villes";
 import { brancherUnescoCarte } from "./unescoCarte";
 import { brancherOnuCarte } from "./onuCarte";
 import { brancherRessourcesCarte } from "./ressourcesCarte";
+import { brancherGeoNature } from "./geoNature";
 import { brancherMerveilles } from "./merveillesCarte";
 import { brancherLancement } from "./lancementCarte";
 import { brancherFichesUnesco } from "./unescoFiches";
@@ -1720,6 +1721,7 @@ brancherFichesUnesco({
 brancherUnescoCarte(map, { survol: showEntityTip, finSurvol: hideEntityTip, pointPays: creerPointPays(() => sovFeatures as never) });
 brancherLegendeUnesco();
 brancherOnuCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
+brancherGeoNature(carteFiches);
 brancherRessourcesCarte(map, document.querySelector(".map-wrap")!, { survol: showEntityTip, finSurvol: hideEntityTip, volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
 brancherSubdivisions(map, { survol: showEntityTip, finSurvol: hideEntityTip, occupe: () => poiSystem.isPlacementActive() });
 brancherLancement(map, { volVers: (lonlat, zoom) => flyToLonLat(lonlat, zoom) });
