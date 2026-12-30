@@ -225,8 +225,8 @@ Règles appliquées :
 
 ### Pictogrammes des ressources (2026-12-30)
 - Source : game-icons.net (paquet npm `@iconify-json/game-icons`), licence **CC BY 3.0** — mention obligatoire des auteurs.
-- Auteurs : Delapouite (coal-pile, gold-nuggets, gold-stack, stone-pile, stone-stack, metal-plate), Lorc (stone-block, cut-diamond, crystal-cluster, crystal-growth, crystal-bars), Faithtoken (ore, minerals), Skoll (oil-drum), Carl Olsen (flame), Willdabeast (gold-bar), Sbed (nuclear).
+- Version du 2026-12-30 (v4, simplifiée à la demande de Martin) : disque de couleur + symbole chimique pour les métaux (Fe, Cu, Au, Ag, Mn, Cr, Co, Ni, Li, Zn, Al, C) ; pictogrammes game-icons.net seulement pour charbon, gaz, pétrole, uranium, diamant. Auteurs utilisés : Delapouite (coal-pile), Carl Olsen (flame), Skoll (oil-drum), Sbed (nuclear), Lorc (cut-diamond).
 - Fiabilité : sans objet (pictogrammes, pas des données). Générés par `scripts/ressources/gen_icones.py`. Mention affichée dans le panneau « Ressources naturelles ».
 
 ### Zones de regroupement (2026-12-30)
-- Les zones sont un **regroupement calculé** des sites proches (cases de 2° en vue monde, 1° en vue régionale ; zone coupée si plus large que 22° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5.
+- Les zones sont un **regroupement calculé** des sites proches (cases de 3° en vue monde, 1° en vue régionale ; zone coupée si plus large que 30° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5 ; les sites isolés (hors zone) n'apparaissent qu'à partir du zoom 4.

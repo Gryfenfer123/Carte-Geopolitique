@@ -7,7 +7,7 @@ import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
 import type { ContenuFiche, ElementCarte } from "./ficheElementModel";
 import { COULEUR_RESSOURCE, svgRessource } from "./ressourcesIcones";
-import { GROUPES, PAR_DEFAUT, RESSOURCES, ZONES_FINES, ZONES_GROSSES, ZOOM_GROSSES_ZONES, ZOOM_MAX_ZONES, ZOOM_SANS_REGROUPEMENT, construireZones, decrireZone, nomRessource, regrouper } from "./ressourcesModel";
+import { GROUPES, PAR_DEFAUT, RESSOURCES, ZONES_FINES, ZONES_GROSSES, ZOOM_ISOLES, ZOOM_GROSSES_ZONES, ZOOM_MAX_ZONES, ZOOM_SANS_REGROUPEMENT, construireZones, decrireZone, nomRessource, regrouper } from "./ressourcesModel";
 import type { RessourceId, Site, Zone } from "./ressourcesModel";
 
 export type OptionsRessources = {
@@ -225,7 +225,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Zone colorée = regroupement calculé automatiquement quand il y a beaucoup de sites (pas un bassin officiel) : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : game-icons.net (CC BY 3.0).";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse. Symbole pâle = site pas (ou plus) en activité. Zone colorée = regroupement calculé automatiquement quand il y a beaucoup de sites (pas un bassin officiel) : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Symboles : chimie (Fe, Cu, Au…) ou pictogrammes game-icons.net (CC BY 3.0).";
     panneau.append(note);
   }
 
@@ -243,7 +243,8 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         continue;
       }
       const { zones, isoles } = zonesDe(id, zoom < ZOOM_GROSSES_ZONES);
-      candidats = candidats.concat(isoles);
+      // Vue d'ensemble : seules les zones sont montrées (les sites isolés apparaissent en zoomant) pour que la carte reste lisible.
+      if (zoom >= ZOOM_ISOLES) candidats = candidats.concat(isoles);
       for (const z of zones) {
         const [s0, w0, n0, e0] = z.cadre;
         if (!zone.intersects(L.latLngBounds([s0, w0], [n0, e0]))) continue;
@@ -252,7 +253,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         const texte = `Zone : ${decrireZone(z, nomRessource(id))} (regroupement calculé, pas un bassin officiel)`;
         const badge = L.marker(z.centre, {
           pane: "ressources",
-          icon: L.divIcon({ className: "res-zone", html: `<span class="res-zone-ico">${svgRessource(id, 26)}</span><span class="res-zone-n">${z.membres.length}</span>`, iconSize: [44, 30], iconAnchor: [22, 15] }),
+          icon: L.divIcon({ className: "res-zone", html: `<span class="res-zone-ico">${svgRessource(id, 28)}</span><span class="res-zone-n">${z.membres.length}</span>`, iconSize: [44, 30], iconAnchor: [22, 15] }),
         });
         badge.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));
         badge.on("mouseout", o.finSurvol);
@@ -274,7 +275,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
       const centre = map.unproject([g.x, g.y], zoom);
       if (g.membres.length === 1) {
         const s = g.membres[0]!;
-        const icone = L.divIcon({ html: svgRessource(s.r, 22), iconSize: [22, 22], className: s.act === false ? "res-marque res-inactif" : "res-marque" });
+        const icone = L.divIcon({ html: svgRessource(s.r, 24), iconSize: [24, 24], className: s.act === false ? "res-marque res-inactif" : "res-marque" });
         const mk = L.marker(centre, { icon: icone, pane: "ressources" });
         const texte = `${s.n} — ${nomRessource(s.r)} (${s.pays})`;
         mk.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, texte));

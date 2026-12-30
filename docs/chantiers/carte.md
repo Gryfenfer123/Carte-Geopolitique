@@ -95,3 +95,4 @@ Demande de Martin. Facteur continu de 1,12 (vue d'ensemble) à 1,7 (zoom 9 et pl
 Concerne ports, détroits, bases militaires, zones sans contour, capitales, points d'intérêt, ressources, lancements, merveilles, conflits, et l'épaisseur
 des pipelines et câbles. Métropoles et patrimoine (déjà proportionnels au zoom) : +20 % et +15 %. Positions, formes, couleurs, légende, clics et
 regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et largeur téléphone). Non vérifié : vrai téléphone, tablette.
+- 2026-12-30 (soir) — Ressources v4 : symboles simplifiés (disque de couleur + Fe/Cu/Au/Ag… ; pictogrammes seulement pour énergies, uranium, diamant), zones plus larges en vue monde, sites isolés masqués avant zoom 4, panneau remonté pour ne plus passer sous les crédits de la carte.

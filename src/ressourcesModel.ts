@@ -95,10 +95,12 @@ export type Zone = {
 
 export type FinesseZones = { cellule: number; maxDegres: number };
 /** Vue d'ensemble (carte du monde) : grandes zones ; vue régionale : zones plus fines. Cellule = degrés entre sites voisins ; maxDegres = largeur maximale d'une zone. */
-export const ZONES_GROSSES: FinesseZones = { cellule: 2, maxDegres: 22 };
+export const ZONES_GROSSES: FinesseZones = { cellule: 3, maxDegres: 30 };
 export const ZONES_FINES: FinesseZones = { cellule: 1, maxDegres: 8 };
 /** En dessous de ce zoom, on utilise les grandes zones. */
 export const ZOOM_GROSSES_ZONES = 4;
+/** Les sites isolés (hors zone) ne sont dessinés qu'à partir de ce zoom. */
+export const ZOOM_ISOLES = 4;
 export const ZONE_MIN_SITES = 4; // en dessous, les sites restent individuels
 
 function enveloppe(pts: [number, number][]): [number, number][] {
