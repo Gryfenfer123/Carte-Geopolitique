@@ -108,4 +108,4 @@ regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et
 - 2026-12-30 (nuit, 5) — Ressources v8 : zones colorées retirées (demande de Martin) ; regroupements = pictogramme + petit nombre (plus de gros rond), par ressource. Reste : 6 pictogrammes à choisir (cobalt, chrome, nickel, lithium, zinc, graphite), sources à trouver pour 8 ressources.
 
 - 2026-12-30 (nuit, 6) — Ressources v9 : cobalt, chrome, nickel, zinc, lithium, graphite en roche Noto (Apache 2.0) recolorée, dans un même style ; à valider par Martin.
-- 2026-12-30 (nuit, 7) Ressources : or, argent, cuivre, zinc, nickel, chrome, diamant maintenant sur la carte (USGS « Major mineral deposits of the world », 2005, via le lien ArcGIS de Martin) ; uranium et bauxite restent « bientôt ». Script `usgs_monde.py`, source notée dans `docs/sources/carte.md`.
+- 2026-12-30 (nuit, 7) Ressources : or, argent, cuivre, zinc, nickel, chrome, bauxite sur la carte avec l'ICMM Global Mining Dataset v2 (novembre 2026, CC BY 4.0) ; la version USGS 2005, jugée trop ancienne par Martin, est retirée. Uranium et diamant restent « bientôt ». Script `icmm.py`.
