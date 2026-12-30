@@ -222,3 +222,11 @@ Règles appliquées :
 - Les chiffres (production, capacité, réserves) sont repris tels quels avec leur année ; unités converties en français sans calcul (aucun calcul de notre part).
 
 **Pas encore de source (aucun point affiché)** : uranium, bauxite, cuivre, or, argent, nickel, diamant, chrome, zinc. Le nickel n'est pas déduit des gisements de cobalt. Fichiers GEM déjà reçus mais non utilisables pour cette couche : centrales (charbon, gaz, nucléaire, hydro, éolien, bio, géothermie), terminaux GNL, gazoducs/oléoducs, aciéries, ciment, chimie, méthane.
+
+### Pictogrammes des ressources (2026-12-30)
+- Source : game-icons.net (paquet npm `@iconify-json/game-icons`), licence **CC BY 3.0** — mention obligatoire des auteurs.
+- Auteurs : Delapouite (coal-pile, gold-nuggets, gold-stack, stone-pile, stone-stack, metal-plate), Lorc (stone-block, cut-diamond, crystal-cluster, crystal-growth, crystal-bars), Faithtoken (ore, minerals), Skoll (oil-drum), Carl Olsen (flame), Willdabeast (gold-bar), Sbed (nuclear).
+- Fiabilité : sans objet (pictogrammes, pas des données). Générés par `scripts/ressources/gen_icones.py`. Mention affichée dans le panneau « Ressources naturelles ».
+
+### Zones de regroupement (2026-12-30)
+- Les zones sont un **regroupement calculé** des sites proches (cases de 2° en vue monde, 1° en vue régionale ; zone coupée si plus large que 22° / 8° ; au moins 4 sites). Ce n'est **pas un bassin officiel** : aucune donnée nouvelle, uniquement un affichage. Visibles jusqu'au zoom 5,5.

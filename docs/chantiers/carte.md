@@ -88,3 +88,4 @@ chapitre « Économie de… ») et de l'écriture dans la phrase ; pays et perso
 `MOTS_COMMUNS_FR.txt` (environ 170 Ko transférés, chargé avec l'index des liens). Corrigé au passage : les noms commençant par une lettre accentuée
 (« États-Unis ») n'étaient jamais liés. Limites : une expression nommée écrite tout en minuscules et absente de la petite liste (`NOMMES`) n'est pas liée ;
 un titre fait d'un seul mot courant (« Islam ») ne l'est jamais. Vérifié : `npm run test:liens`, `build`. Non vérifié : sur les vrais textes du site.
+- 2026-12-30 — Ressources : pictogrammes refaits (game-icons.net, CC BY 3.0, `gen_icones.py`) ; zones de regroupement calculées pour les ressources denses (contour pointillé + pastille icône/nombre, clic = zoom sur la zone, zones grossières en vue monde, fines en vue régionale). Vérifié : typecheck, build, test navigateur (aucune erreur). Non vérifié : tactile réel.
