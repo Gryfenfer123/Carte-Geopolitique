@@ -89,3 +89,9 @@ chapitre « Économie de… ») et de l'écriture dans la phrase ; pays et perso
 (« États-Unis ») n'étaient jamais liés. Limites : une expression nommée écrite tout en minuscules et absente de la petite liste (`NOMMES`) n'est pas liée ;
 un titre fait d'un seul mot courant (« Islam ») ne l'est jamais. Vérifié : `npm run test:liens`, `build`. Non vérifié : sur les vrais textes du site.
 - 2026-12-30 — Ressources : pictogrammes refaits (game-icons.net, CC BY 3.0, `gen_icones.py`) ; zones de regroupement calculées pour les ressources denses (contour pointillé + pastille icône/nombre, clic = zoom sur la zone, zones grossières en vue monde, fines en vue régionale). Vérifié : typecheck, build, test navigateur (aucune erreur). Non vérifié : tactile réel.
+
+## 2026-12-30 (conversation « Global 4 ») — symboles de la carte plus grands selon le zoom
+Demande de Martin. Facteur continu de 1,12 (vue d'ensemble) à 1,7 (zoom 9 et plus) : `src/tailleSymbolesModel.ts`, `tailleSymboles.ts`/`.css`.
+Concerne ports, détroits, bases militaires, zones sans contour, capitales, points d'intérêt, ressources, lancements, merveilles, conflits, et l'épaisseur
+des pipelines et câbles. Métropoles et patrimoine (déjà proportionnels au zoom) : +20 % et +15 %. Positions, formes, couleurs, légende, clics et
+regroupements inchangés. Vérifié : `build`, navigateur d'essai (ordinateur et largeur téléphone). Non vérifié : vrai téléphone, tablette.

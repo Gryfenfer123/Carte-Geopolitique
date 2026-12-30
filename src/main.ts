@@ -83,6 +83,8 @@ import { creerChoixDesChiffres } from "./design/cardIndicators";
 import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
 import { ANCRE } from "./portSymbole";
+import { suivreTailleSymboles } from "./tailleSymboles";
+import { echelleSymboles } from "./tailleSymbolesModel";
 import { chargerFleuvesEurope, fleuvesVisibles, type Fleuve } from "./fleuvesEurope";
 
 // ---------------------------------------------------------------------------
@@ -848,6 +850,7 @@ function resetOverlay() {
 }
 
 map.on("move", placerOverlay);
+suivreTailleSymboles(map);
 // Un changement de vue sans animation émet « viewreset » puis « zoom » : un seul redessin suffit.
 let dernierRepere = "";
 map.on("zoom viewreset", () => {
@@ -1478,7 +1481,7 @@ function redrawInfraLayers() {
       .attr("d", baseSymbol)
       .attr("transform", (d) => {
         const c = projectLonLat([d.lon, d.lat]);
-        return "translate(" + c[0] + "," + c[1] + ")";
+        return "translate(" + c[0] + "," + c[1] + ") scale(" + echelleSymboles(map.getZoom()) + ")";
       })
       .on("mousemove", (event, d) =>
         showEntityTip(event, d.name)
@@ -1512,7 +1515,7 @@ function redrawInfraLayers() {
       .attr("d", (d) =>
         d.geometry ? geoPath(d.geometry as unknown as GeoJSON.GeoJSON) : naturalFallbackSymbol()
       )
-      .attr("transform", (d) => (d.geometry ? null : "translate(" + projectLonLat([d.lon, d.lat]).join(",") + ")"))
+      .attr("transform", (d) => (d.geometry ? null : "translate(" + projectLonLat([d.lon, d.lat]).join(",") + ") scale(" + echelleSymboles(map.getZoom()) + ")"))
       .attr("fill", (d) => NATURAL_TYPE_COLOR[d.type])
       .attr("fill-opacity", (d) => (d.geometry ? 0.3 : 1))
       .attr("stroke", (d) => (d.geometry ? NATURAL_TYPE_COLOR[d.type] : "none"))
@@ -1540,7 +1543,7 @@ function redrawInfraLayers() {
       .attr("d", ANCRE)
       .attr("transform", (d) => {
         const [x, y] = projectLonLat([d.lon, d.lat]);
-        return `translate(${x},${y}) scale(${portEchelle(d.teu)})`;
+        return `translate(${x},${y}) scale(${portEchelle(d.teu) * echelleSymboles(map.getZoom())})`;
       })
       .on("mousemove", (event, d) => showEntityTip(event, d.name))
       .on("mouseleave", hideEntityTip)
@@ -1568,7 +1571,7 @@ function redrawInfraLayers() {
       .attr("d", shapeD)
       .attr("transform", (d) => {
         const c = projectLonLat([d.lon, d.lat]);
-        return "translate(" + c[0] + "," + c[1] + ")";
+        return "translate(" + c[0] + "," + c[1] + ") scale(" + echelleSymboles(map.getZoom()) + ")";
       })
       .on("mousemove", (event, d) => showEntityTip(event, d.name))
       .on("mouseleave", hideEntityTip)
@@ -1599,7 +1602,7 @@ function redrawInfraLayers() {
       const c = projectLonLat([d.lon, d.lat]);
       return "translate(" + c[0] + "," + c[1] + ")";
     });
-    const labelSel = cityG.select(".city-label");
+    const labelSel = cityG.select(".city-label").attr("x", 3 + 6 * echelleSymboles(map.getZoom()));
     if (showLabels) labelSel.style("display", null);
     else labelSel.style("display", "none");
     cityG

@@ -316,7 +316,8 @@ export function initPoiSystem(deps: {
       })
       .attr("transform", (d) => {
         const c = deps.projectLonLat([d.lon, d.lat]);
-        return "translate(" + c[0] + "," + c[1] + ")";
+        const k = Number(document.documentElement.style.getPropertyValue("--echelle-symboles")) || 1; // tailleSymboles.ts
+        return "translate(" + c[0] + "," + c[1] + ") scale(" + k + ")";
       })
       .on("click", (event, d) => {
         event.stopPropagation();

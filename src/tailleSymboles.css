@@ -1,0 +1,12 @@
+/* Symboles posés sur la carte (les légendes gardent leur taille). --echelle-symboles vient de tailleSymboles.ts. */
+.res-marque > svg, .res-groupe > span, .symbole-conflit > svg, .mv-point > span { scale: var(--echelle-symboles, 1); }
+/* La fusée est son propre repère : on agrandit la boîte et on la recentre, sans toucher à sa position. */
+.leaflet-marker-icon.lc-point {
+  width: calc(22px * var(--echelle-symboles, 1)) !important;
+  height: calc(22px * var(--echelle-symboles, 1)) !important;
+  margin-left: calc(-11px * var(--echelle-symboles, 1)) !important;
+  margin-top: calc(-11px * var(--echelle-symboles, 1)) !important;
+}
+#cities-layer .city-dot, .city .city-dot { r: calc(6px * var(--echelle-symboles, 1)); }
+path.pipeline { stroke-width: calc(3.3px * var(--echelle-symboles, 1)); }
+path.cable { stroke-width: calc(1.6px * var(--echelle-symboles, 1)); }

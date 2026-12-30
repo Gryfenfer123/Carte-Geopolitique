@@ -44,7 +44,7 @@ export function brancherUnescoCarte(map: L.Map, o: OptionsUnescoCarte): void {
         const p = m.point;
         if (!vue.contains([p.lat, p.lon])) continue;
         const c = L.circleMarker([p.lat, p.lon], {
-          renderer: rendu, radius: rayonBien(zoom), weight: p.bien.d ? 2 : 1,
+          renderer: rendu, radius: rayonBien(zoom) * 1.15, weight: p.bien.d ? 2 : 1,
           color: p.bien.d ? "#d6342b" : "#ffffff", fillColor: COULEUR_CAT[p.bien.c], fillOpacity: 0.95, className: "unesco-bien",
         });
         const nom = p.composante ? `${p.bien.n} — ${p.composante}` : p.bien.n;

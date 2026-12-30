@@ -27,7 +27,7 @@ export function brancherVilles(map: L.Map, caseACocher: HTMLInputElement, o: Opt
     const capitales = new Set(o.capitales().map((c) => villeDeLaCapitale(c, villes!)));
     for (const v of villes) {
       if (capitales.has(v) || !villeVisible(v, zoom) || !vue.contains([v.lat, v.lon])) continue;
-      const point = L.circleMarker([v.lat, v.lon], { renderer: rendu, radius: rayonVille(v, zoom), className: "metropole" });
+      const point = L.circleMarker([v.lat, v.lon], { renderer: rendu, radius: rayonVille(v, zoom) * 1.2, className: "metropole" });
       point.on("mouseover mousemove", (e) => o.survol((e as L.LeafletMouseEvent).originalEvent, v.nom));
       point.on("mouseout", o.finSurvol);
       point.on("click", (e) => {
