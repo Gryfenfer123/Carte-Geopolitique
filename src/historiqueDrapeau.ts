@@ -45,12 +45,11 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   const legende = el(
     "figcaption",
     "fe-drapeau-legende",
-    associe ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)" : `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`,
     !associe
-      ? `Drapeau en vigueur en ${formatAnnee(annee)} (${periode}) · `
+      ? `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`
       : p[6] === "associe"
-        ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté) · "
-        : `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`} à cet État (représentait l'État, non daté ; pas un drapeau au sens moderne) · `,
+        ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)"
+        : `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`} à cet État (représentait l'État, non daté ; pas un drapeau au sens moderne)`,
   );
   const img = el("img", "fe-drapeau-img");
   // Image copiée sur le site, sinon chargée par le navigateur depuis Wikimedia Commons (miniature de la page du fichier)
@@ -63,9 +62,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   img.addEventListener("error", () => {
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
-    legende.textContent = `${associe ? "Drapeau associé" : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
-    legende.textContent = `${associe ? `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`}` : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible · `;
-    legende.append(lien);
+    legende.textContent = `${associe ? (nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`) : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
   });
   bloc.append(img, legende);
   return bloc;
