@@ -21,9 +21,6 @@
 .auth-form textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; }
 .cpt-inactif .auth-form { opacity: .45; pointer-events: none; filter: grayscale(1); }
 .cpt-inactif .cpt-info { opacity: 1; font-weight: 600; }
-.cpt-apparence { border: 0; border-top: 1px solid var(--d-line); margin-inline: 0; padding-inline: 0; min-width: 0; }
-.cpt-apparence legend { font-weight: 600; font-size: 13px; padding: 0; }
-.cpt-apparence label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 18px 4px 0; font-size: 13px; cursor: pointer; }
 .cpt-consent { margin: 8px 0; display: grid; gap: 6px; }
 .auth-form .cpt-case { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; cursor: pointer; }
 .auth-form .cpt-case input { width: auto; margin: 3px 0 0; flex: none; }
