@@ -34,8 +34,11 @@ export const GROUPES: [GroupeRessource, string][] = [
   ["metaux", "Métaux et minerais"],
 ];
 
-/** Affichage de départ : 2 ressources seulement, pour ne pas surcharger la carte. */
-export const PAR_DEFAUT: RessourceId[] = ["lithium", "cobalt"];
+/** Affichage de départ : rien de coché (demande de Martin) ; on choisit ce qu'on veut voir. */
+export const PAR_DEFAUT: RessourceId[] = [];
+
+/** Ressources dont la couverture est connue pour être incomplète : le panneau l'indique (« partiel »). */
+export const PARTIELLES: ReadonlySet<string> = new Set(["diamant", "uranium", "chrome", "argent"]);
 
 export const nomRessource = (id: string): string => RESSOURCES.find((r) => r.id === id)?.nom ?? id;
 

@@ -7,7 +7,7 @@ import { montrerApercu } from "./apercu";
 import type { CarteFiches } from "./ficheElement";
 import type { ContenuFiche, ElementCarte } from "./ficheElementModel";
 import { svgRessource } from "./ressourcesIcones";
-import { GROUPES, PAR_DEFAUT, RESSOURCES, ZOOM_SANS_REGROUPEMENT, nomRessource, regrouper } from "./ressourcesModel";
+import { GROUPES, PAR_DEFAUT, PARTIELLES, RESSOURCES, ZOOM_SANS_REGROUPEMENT, nomRessource, regrouper } from "./ressourcesModel";
 import type { RessourceId, Site } from "./ressourcesModel";
 
 export type OptionsRessources = {
@@ -214,7 +214,8 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
         const nb = document.createElement("span");
         nb.className = "res-nb";
         const c = compte[r.id];
-        nb.textContent = Object.keys(compte).length ? (c ? String(c) : "bientôt") : "";
+        nb.textContent = Object.keys(compte).length ? (c ? String(c) + (PARTIELLES.has(r.id) ? " · partiel" : "") : "bientôt") : "";
+        if (c && PARTIELLES.has(r.id)) nb.title = "Couverture incomplète : des mines importantes manquent faute de position sourcée (voir la note en bas du panneau).";
         lab.append(cb, ico, nom, nb);
         li.append(lab);
         ul.append(li);
