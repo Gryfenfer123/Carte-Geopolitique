@@ -1,0 +1,109 @@
+/* Dossier « Chimie » : tableau périodique, légende, fiches flottantes, comparaison, quiz.
+   Couleurs des familles : deux jeux (Jour / Nuit) choisis pour rester contrastés avec le texte ; le reste vient des jetons du site. */
+:root[data-theme="jour"], :root { --chi-t: #1d2430; --chi-ink: var(--d-ink, #1d2430); }
+:root[data-theme="jour"], :root {
+  --chi-alcalin: #f2a29a; --chi-alcalino-terreux: #f6c48a; --chi-transition: #9cc3ea; --chi-post-transition: #9fd3b5; --chi-metalloide: #d3b8ec;
+  --chi-non-metal: #f1de8f; --chi-halogene: #f4aed0; --chi-gaz-noble: #8fdcdc; --chi-lanthanide: #d9c7a1; --chi-actinide: #b8bde0;
+}
+:root[data-theme="nuit"] {
+  --chi-t: #f2f2ee; --chi-ink: var(--d-ink, #f2f2ee);
+  --chi-alcalin: #8f3b36; --chi-alcalino-terreux: #8a5a22; --chi-transition: #2f5f8f; --chi-post-transition: #2f6b4c; --chi-metalloide: #5d3f86;
+  --chi-non-metal: #7d6c1e; --chi-halogene: #8a3b6b; --chi-gaz-noble: #1f6d6d; --chi-lanthanide: #6f5f33; --chi-actinide: #484f85;
+}
+[data-cat="alcalin"] { --chi-c: var(--chi-alcalin); } [data-cat="alcalino-terreux"] { --chi-c: var(--chi-alcalino-terreux); }
+[data-cat="transition"] { --chi-c: var(--chi-transition); } [data-cat="post-transition"] { --chi-c: var(--chi-post-transition); }
+[data-cat="metalloide"] { --chi-c: var(--chi-metalloide); } [data-cat="non-metal"] { --chi-c: var(--chi-non-metal); }
+[data-cat="halogene"] { --chi-c: var(--chi-halogene); } [data-cat="gaz-noble"] { --chi-c: var(--chi-gaz-noble); }
+[data-cat="lanthanide"] { --chi-c: var(--chi-lanthanide); } [data-cat="actinide"] { --chi-c: var(--chi-actinide); }
+
+.chi-outil { color: var(--d-ink); font-family: var(--font-ui); }
+.chi-attente, .chi-note, .chi-compte { margin: 6px 0; font-size: 13.5px; color: var(--d-ink-2); }
+.chi-compte { min-height: 1.3em; font-variant-numeric: tabular-nums; }
+.chi-barre-outils { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+.chi-recherche { flex: 1 1 260px; max-width: 420px; padding: 10px 12px; font: 500 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); }
+.chi-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.chi-champ { display: grid; gap: 2px; font-size: 12px; color: var(--d-ink-2); }
+.chi-champ select { padding: 8px 8px; font: 500 13px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); max-width: 240px; }
+.chi-reset { min-height: 38px; }
+.chi-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.chi-mode { padding: 8px 14px; font: 600 13px var(--font-ui); color: var(--d-ink); background: transparent; border: 1.5px solid var(--d-ink); border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+.chi-mode:hover { background: var(--d-paper-2); }
+.chi-mode[aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
+
+/* Légende */
+.chi-legende { margin-bottom: 8px; }
+.chi-fams { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.chi-fam { display: inline-flex; border: 1.5px solid var(--d-line); border-radius: 999px; overflow: hidden; background: var(--d-paper); }
+.chi-fam-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font: 600 12.5px var(--font-ui); color: var(--d-ink); background: transparent; border: 0; cursor: pointer; }
+.chi-fam-btn[aria-pressed="true"] { background: var(--d-paper-2); box-shadow: inset 0 0 0 2px var(--d-ink); }
+.chi-puce { width: 14px; height: 14px; border-radius: 4px; background: var(--chi-c); border: 1px solid rgba(0, 0, 0, .25); }
+.chi-fam small { opacity: .65; font-variant-numeric: tabular-nums; }
+.chi-oeil { padding: 6px 9px; font: 500 12px var(--font-ui); color: var(--d-ink-2); background: transparent; border: 0; border-left: 1.5px solid var(--d-line); cursor: pointer; }
+.chi-oeil:hover { color: var(--d-ink); background: var(--d-paper-2); }
+.chi-details { font-size: 13px; color: var(--d-ink-2); max-width: 90ch; } .chi-details summary { cursor: pointer; font-weight: 600; }
+.chi-echelle { display: flex; align-items: center; gap: 8px; font-size: 12.5px; max-width: 520px; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.chi-echelle i { flex: 1; height: 14px; border-radius: 4px; border: 1px solid var(--d-line); }
+.chi-echelle-liste { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; font-size: 13px; }
+.chi-echelle-item { display: inline-flex; align-items: center; gap: 6px; } .chi-echelle-item i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--d-line); }
+
+/* Tableau */
+.chi-zoom { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; } .chi-zoom-aide { font-size: 12px; color: var(--d-ink-2); }
+.chi-defile { overflow-x: auto; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; border-radius: var(--d-r-m); }
+.chi-grille { --chi-cell: 60px; display: grid; grid-template-columns: 26px repeat(18, var(--chi-cell)); grid-auto-rows: calc(var(--chi-cell) * 1.1); grid-template-rows: 22px repeat(7, calc(var(--chi-cell) * 1.1)) 14px repeat(2, calc(var(--chi-cell) * 1.1)); gap: 3px; width: max-content; }
+.chi-gnum, .chi-pnum { display: grid; place-items: center; font-size: 11.5px; font-weight: 600; color: var(--d-ink-2); }
+.chi-renvoi, .chi-serie { display: grid; place-items: center; font-size: 11px; font-weight: 600; border-radius: 6px; color: var(--chi-t); }
+.chi-renvoi { background: var(--chi-c); opacity: .75; border: 1.5px dashed var(--d-ink-2); }
+.chi-serie { justify-self: end; font-size: 12px; color: var(--d-ink-2); padding-right: 6px; place-items: center end; }
+.chi-case { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 2px; overflow: hidden; color: var(--chi-t); background: var(--chi-fond, var(--chi-c)); border: 1.5px solid rgba(0, 0, 0, .22); border-radius: 6px; font-family: var(--font-ui); cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .2s, outline-color .12s; }
+.chi-case:hover, .chi-case:focus-visible { transform: translateY(-2px) scale(1.06); box-shadow: var(--d-elev-2); z-index: 2; outline: 2px solid var(--d-ink); outline-offset: 1px; }
+.chi-case.chi-fond-fonce { color: #fff; }
+.chi-z { position: absolute; left: 4px; top: 2px; font-size: calc(var(--chi-cell) * .17); font-weight: 600; opacity: .85; }
+.chi-s { font: 700 calc(var(--chi-cell) * .38)/1 var(--font-display); }
+.chi-s-seul { font-size: calc(var(--chi-cell) * .5); opacity: .55; }
+.chi-nom { font-size: calc(var(--chi-cell) * .15); font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: clip; line-height: 1.15; }
+.chi-m { font-size: calc(var(--chi-cell) * .15); opacity: .8; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.chi-case.chi-dim { opacity: .17; }
+.chi-case.chi-cache { visibility: hidden; }
+.chi-case.chi-trouve { outline: 3px solid var(--d-ink); outline-offset: 1px; z-index: 1; }
+.chi-case.chi-sel, .chi-case.chi-cmp { outline: 3px solid var(--d-ink); outline-offset: 2px; transform: scale(1.08); z-index: 3; box-shadow: var(--d-elev-2); }
+.chi-case.chi-cmp::after { content: "✓"; position: absolute; right: 3px; top: 1px; font-size: 13px; font-weight: 800; }
+.chi-case.chi-sans-donnee { background: repeating-linear-gradient(135deg, var(--d-paper-2) 0 5px, var(--d-paper) 5px 10px); color: var(--d-ink-2); }
+@media (max-width: 700px) { .chi-nom { display: none; } .chi-m { display: none; } }
+@media (prefers-reduced-motion: reduce) { .chi-case { transition: none; } .chi-case:hover { transform: none; } }
+
+/* Fiche flottante */
+.chi-fenetre { position: fixed; z-index: 10020; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(800px, calc(100vw - 20px)); max-height: min(88vh, 780px); display: flex; flex-direction: column; color: var(--d-ink); background: var(--d-paper); border: 2px solid var(--d-ink); border-top: 8px solid var(--chi-c, var(--d-ink)); border-radius: var(--d-r-m); box-shadow: var(--d-elev-3); font-family: var(--font-ui); }
+.chi-entete { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1.5px solid var(--d-line); }
+.chi-pastille { flex: none; width: 66px; height: 66px; display: grid; place-items: center; align-content: center; background: var(--chi-c); color: var(--chi-t); border-radius: 8px; border: 1.5px solid rgba(0, 0, 0, .25); }
+.chi-pz { font-size: 12px; font-weight: 700; } .chi-ps { font: 700 28px/1 var(--font-display); }
+.chi-titres { flex: 1; min-width: 0; } .chi-titres h2 { margin: 0; font: 700 26px/1.1 var(--font-display); } .chi-sous { margin: 2px 0 0; font-size: 13px; color: var(--d-ink-2); }
+.chi-outils { display: flex; gap: 6px; }
+.chi-nav, .chi-fermer { width: 40px; height: 40px; font: 600 22px/1 var(--font-ui); color: var(--d-ink); background: transparent; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); cursor: pointer; }
+.chi-fermer { background: var(--d-ink); color: var(--d-paper); } .chi-nav:disabled { opacity: .3; cursor: default; } .chi-nav:hover:not(:disabled) { background: var(--d-paper-2); }
+.chi-barre { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 6px 14px 0; } .chi-etat { font-size: 12px; color: var(--d-ink-2); }
+.chi-corps { overflow-y: auto; padding: 8px 14px 18px; overscroll-behavior: contain; }
+.chi-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 10px; }
+.chi-fig { margin: 0; padding: 8px; border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); background: var(--d-paper-2); } .chi-fig img { width: 100%; height: 170px; object-fit: contain; display: block; border-radius: 4px; background: #11151c; }
+.chi-fig figcaption { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--d-ink-2); } .chi-fig-vide p { margin: 0; padding: 40px 6px; text-align: center; font-size: 13px; color: var(--d-ink-2); }
+.chi-dessin svg { width: 100%; height: 170px; display: block; }
+.chi-orbite { fill: none; stroke: var(--d-ink-2); stroke-width: .8; opacity: .55; } .chi-electron { fill: var(--d-ink); } .chi-noyau { fill: var(--chi-c, var(--d-ink)); stroke: var(--d-ink); stroke-width: 1.2; } .chi-noyau-txt { font: 700 11px var(--font-ui); fill: var(--chi-t); }
+.chi-atome { fill: var(--chi-c, var(--d-ink)); stroke: var(--d-ink); stroke-width: 1.2; } .chi-arete { stroke: var(--d-ink-2); stroke-width: 1.2; fill: none; } .chi-remplit { fill: none; }
+.chi-rubrique { margin-top: 14px; } .chi-rubrique h3 { margin: 0 0 6px; font: 700 16px var(--font-display); padding-bottom: 3px; border-bottom: 1.5px dashed var(--d-line); }
+.chi-lignes { margin: 0; display: grid; grid-template-columns: minmax(130px, 220px) 1fr; gap: 4px 12px; font-size: 14px; line-height: 1.45; } .chi-lignes dt { font-weight: 600; color: var(--d-ink-2); } .chi-lignes dd { margin: 0; }
+@media (max-width: 600px) { .chi-lignes { grid-template-columns: 1fr; gap: 0; } .chi-lignes dt { margin-top: 6px; } .chi-fenetre { max-height: 92vh; } .chi-titres h2 { font-size: 21px; } .chi-pastille { width: 54px; height: 54px; } }
+.chi-edition { padding-top: 12px; }
+
+/* Comparaison, quiz, recherche par usage */
+.chi-cmp-panneau { margin-top: 12px; padding: 12px; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); background: var(--d-paper-2); }
+.chi-cmp-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; } .chi-cmp-tete h3 { margin: 0; font: 700 18px var(--font-display); }
+.chi-cmp-defile { overflow-x: auto; } .chi-cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 13.5px; }
+.chi-cmp th, .chi-cmp td { padding: 7px 9px; border: 1px solid var(--d-line); text-align: left; vertical-align: top; line-height: 1.4; }
+.chi-cmp thead th { background: var(--chi-c, var(--d-paper)); color: var(--chi-t); } .chi-cmp tbody th { background: var(--d-paper); width: 150px; font-weight: 600; }
+.chi-quiz, .chi-usage { max-width: 760px; } .chi-quiz-entete { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 10px; }
+.chi-quiz-carte { padding: 14px; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); background: var(--d-paper); } .chi-quiz-carte h3 { margin: 0 0 12px; font: 700 19px/1.3 var(--font-display); }
+.chi-quiz-choix { display: grid; gap: 8px; } .chi-quiz-btn { text-align: left; padding: 11px 14px; font: 600 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); cursor: pointer; }
+.chi-quiz-btn:hover:not(:disabled) { border-color: var(--d-ink); } .chi-quiz-btn.juste { background: #2f8f5b; border-color: #2f8f5b; color: #fff; } .chi-quiz-btn.faux { background: #b8453d; border-color: #b8453d; color: #fff; }
+.chi-quiz-retour { margin-top: 12px; font-size: 14px; line-height: 1.5; } .chi-quiz-retour .btn-primary { display: block; margin-top: 10px; }
+.chi-usage-res { display: grid; gap: 6px; margin: 10px 0; } .chi-usage-ligne { display: grid; gap: 2px; text-align: left; padding: 9px 12px; color: var(--d-ink); font: 400 13.5px/1.4 var(--font-ui); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-left: 8px solid var(--chi-c); border-radius: var(--d-r-s); cursor: pointer; } .chi-usage-ligne:hover { border-color: var(--d-ink); border-left-color: var(--chi-c); }
+
+.chi-poignee { cursor: grab; touch-action: none; user-select: none; } .chi-poignee:active { cursor: grabbing; }

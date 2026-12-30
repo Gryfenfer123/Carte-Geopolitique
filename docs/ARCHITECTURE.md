@@ -174,3 +174,5 @@ solidité, par ordre d'importance.
 Ce qui est **déjà solide** : TypeScript passe en mode `strict` sans aucune erreur ; le
 déploiement est reproductible et bloqué en cas d'échec ; la logique des frises est isolée
 dans un fichier pur.
+
+| `chimie*.ts` | Chimie (Encyclopédie › Sciences) : `chimieModel` (logique pure, testée), `chimieDonnees` (JSON), `chimieOutil` (tableau, modes), `chimieFiche` (fenêtre flottante + édition), `chimieSvg`, `chimieDossier` (accroche), `chimie.css` ; données `public/data/chimie/elements.json` |

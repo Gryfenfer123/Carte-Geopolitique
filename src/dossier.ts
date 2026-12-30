@@ -23,6 +23,7 @@
 import { ARBRE_PICTO, FRISE_PICTO, HEMICYCLE_PICTO } from "./pictosOuverture";
 import "./pictosOuverture.css";
 import { decorerMerveilles } from "./merveillesDossier";
+import { decorerChimie } from "./chimieDossier";
 import { decorerGeo } from "./geoDossier";
 import { decorerBiologie } from "./biologie/biologieDossier";
 import { decorerGeoNature } from "./geoNature";
@@ -1807,6 +1808,7 @@ export function initFicheDossierSystem(deps: {
     renderGenealogyLinkBanner($("dossier-genealogy-link-banner"), deepestSectionName);
     decorerMerveilles(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Arts
     decorerBiologie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
+    decorerChimie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Chimie
     decorerGeo(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // Encyclopédie › Géographie
     decorerGeoNature(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null, categoryBannerGradient); // fleuves, lacs, ressources
     // Barre "+ Sous-catégorie" : masquée seulement tout en haut ("Toutes les

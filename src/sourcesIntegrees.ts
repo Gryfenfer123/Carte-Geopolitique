@@ -29,4 +29,8 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "GIEC, AR6 groupe I, chapitre 8 : Water Cycle Changes (2021)", url: "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/", usage: "Encyclopédie › Sciences › Biologie : cycle de l'eau" },
   { titre: "GIEC, AR6 groupe I, FAQ du chapitre 8 (2021)", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_08.pdf", usage: "Encyclopédie › Sciences › Biologie : cycle de l'eau" },
   { titre: "OMS / UNICEF, Programme commun de suivi, rapport 2000-2024 (2025)", url: "https://data.unicef.org/resources/jmp-report-2025/", usage: "Encyclopédie › Sciences › Biologie : cycle de l'eau" },
+  { titre: "mendeleev 1.4.0 (Lmmentum, licence MIT), qui compile les données de NIST, CIAAW/IUPAC et d'ouvrages de référence", url: "https://github.com/lmmentum/mendeleev", usage: "Chimie : propriétés des 118 éléments (masses, températures, rayons, configurations, énergies d'ionisation…)" },
+  { titre: "CIAAW / IUPAC, Poids atomiques standard des éléments", url: "https://www.ciaaw.org/atomic-weights.htm", usage: "Chimie : masses atomiques relatives et nombres de masse des éléments sans poids standard" },
+  { titre: "NIST, Atomic Weights and Isotopic Compositions / Periodic Table", url: "https://www.nist.gov/pml/periodic-table-elements", usage: "Chimie : recoupement des données atomiques" },
+  { titre: "USGS, Mineral Commodity Summaries", url: "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", usage: "Chimie : pays producteurs et recyclage (indications à recouper)" },
 ];

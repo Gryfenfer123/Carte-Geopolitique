@@ -340,3 +340,5 @@ RLS**. Règles :
 - `supabase/securite/securite_v3.sql` (2026-12-30) : compteur des essais de connexion (empreintes, effacées après une heure), utilisé par la fonction serveur `connexion`.
 - `supabase/securite/securite_v4.sql` (2026-12-30) : limite par compte visé ramenée à 20 essais par quart d’heure.
 - `supabase/biologie/biologie_v1.sql` (2026-12-30, **exécutée par Claude**, ajout seul, contrôlée) : rubrique « Biologie » dans la catégorie « Sciences » de l’encyclopédie (identifiant fixe utilisé par `biologie/biologieDossier.ts`).
+
+- `supabase/chimie/chimie_v1.sql` (2026-12-30, **exécutée par Claude**, ajout seul, contrôlée) : rubrique « Chimie » (id fixe `63686d69-0000-4000-8000-000000000000`) dans la catégorie « Sciences » de l'encyclopédie. Les fiches modifiées sont dans `carte_fiches` (catégorie `chimie`).
