@@ -4,6 +4,8 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-30 — **Drapeaux complétés** (demande n° 14 de Martin) : Bonaire, Saint-Eustache, Saba, îles Cocos, et 9 territoires contestés (drapeau des autorités du territoire, jamais d'un État revendiquant ; légende au survol). Sahara occidental sans drapeau : à trancher par Martin. Sans drapeau propre officiel relevé : départements et collectivités français restants, bases d'Akrotiri et Dhekelia, îles norvégiennes, Heard-et-McDonald, Clipperton, et les autres territoires contestés.
+
 - 2026-12-29 — **Drapeaux des territoires ultramarins** (demande de Martin) : 37 des 54 territoires, à côté du nom dans l'aperçu, la fiche, la liste « Autres fiches » et les cartes Favoris. Uniquement un drapeau propre et officiel. Territoires contestés : à faire, la règle de Martin est arrivée coupée. Module `src/drapeauxTerritoires.ts`.
 - 2026-12-29 — **Subdivisions de 7 pays de plus** (Argentine, Nouvelle-Zélande à 2 niveaux, Irlande, Arabie saoudite, Corée du Sud à 16 depuis juillet, Indonésie à 38, Danemark) : même système. Le Danemark passe seul à 4 régions au 1er janvier 2027.
 - 2026-12-29 — **« Source : Carte Géopolitique » sur les PNG** (demande de Martin) : en bas à droite de l'image de carte (le crédit du fond est décalé à gauche) et des frises (bande ajoutée en bas, rien n'est recouvert). Module `src/pngProvenance.ts`, même texte que les PDF. Aucun export PNG n'existe pour les arbres ni les hémicycles.

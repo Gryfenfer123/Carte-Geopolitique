@@ -33,6 +33,8 @@ const OUTRE_MER: Readonly<Record<string, readonly DrapeauTerritoire[]>> = {
   "sint-maarten": [["sx", "Drapeau du territoire"]],
   "groenland": [["gl", "Drapeau du territoire"]],
   "iles-feroe": [["fo", "Drapeau du territoire"]],
+  "pays-bas-caribeens": [["bq-bo", "Drapeau de Bonaire"], ["bq-se", "Drapeau de Saint-Eustache"], ["bq-sab", "Drapeau de Saba"]],
+  "iles-cocos": [["cc", "Drapeau du territoire"]],
   "iles-cook": [["ck", "Drapeau du territoire"]],
   "niue": [["nu", "Drapeau du territoire"]],
   "tokelau": [["tk", "Drapeau du territoire"]],
@@ -44,6 +46,25 @@ const OUTRE_MER: Readonly<Record<string, readonly DrapeauTerritoire[]>> = {
   "sainte-helene-ascension-tristan": [["sh-hl", "Drapeau de Sainte-Hélène"], ["sh-ac", "Drapeau de l’île de l’Ascension"], ["sh-ta", "Drapeau de Tristan da Cunha"]],
 };
 
-/** Drapeaux d'un élément de la carte (liste vide : aucun). Les territoires contestés ne sont pas encore renseignés. */
-export const drapeauxDe = (categorie: string, slug: string): readonly DrapeauTerritoire[] =>
-  (categorie === "outremer" && Object.hasOwn(OUTRE_MER, slug) && OUTRE_MER[slug]) || [];
+// Territoires contestés : seulement le drapeau des autorités du territoire lui-même, jamais celui d'un État qui le revendique
+// (règle de Martin). La légende dit qui l'utilise ; un drapeau ne vaut pas reconnaissance. Sahara occidental : aucun, le
+// drapeau sahraoui est celui d'une partie qui le revendique (à trancher par Martin).
+const CONTESTES: Readonly<Record<string, readonly DrapeauTerritoire[]>> = {
+  "kosovo": [["xk", "Drapeau de la République du Kosovo"]],
+  "taiwan": [["tw", "Drapeau de la République de Chine (Taïwan)"]],
+  "somaliland": [["so-sl", "Drapeau des autorités du Somaliland"]],
+  "chypre-du-nord": [["cy-n", "Drapeau de la « République turque de Chypre du Nord »"]],
+  "abkhazie": [["ge-ab", "Drapeau des autorités d’Abkhazie"]],
+  "ossetie-du-sud": [["ge-os", "Drapeau des autorités d’Ossétie du Sud"]],
+  "transnistrie": [["md-pmr", "Drapeau des autorités de Transnistrie"]],
+  "crimee": [["ua-43", "Drapeau de la Crimée"]],
+  "sabah-nord-de-borneo": [["my-12", "Drapeau de l’État de Sabah"]],
+};
+
+const TABLES: Readonly<Record<string, typeof OUTRE_MER>> = { outremer: OUTRE_MER, territoire: CONTESTES };
+
+/** Drapeaux d'un élément de la carte (liste vide : aucun). */
+export const drapeauxDe = (categorie: string, slug: string): readonly DrapeauTerritoire[] => {
+  const table = TABLES[categorie];
+  return (table && Object.hasOwn(table, slug) && table[slug]) || [];
+};

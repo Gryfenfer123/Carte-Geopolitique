@@ -290,3 +290,21 @@ Règles : statuts gardés = en service, en construction, projet (annoncé, pré-
 - Fichier : `public/data/raw/energie/passages-maritimes.json` (8 passages). Valeurs recopiées du tableau, sans arrondi ni calcul.
 - Positions : repères géographiques des passages (détroits d'Ormuz, Malacca, Bab-el-Mandeb, canaux de Suez et Panama, Dardanelles : positions déjà utilisées par la couche « détroits » ; détroits danois : Øresund à Helsingør ; Cap de Bonne-Espérance : cap). Ce sont des repères d'affichage, pas des données mesurées.
 - Pas encore fait : flux par destination (ex. 69 % du brut d'Ormuz vers la Chine, l'Inde, le Japon et la Corée du Sud en 2024, source EIA, à intégrer plus tard) et routes tracées.
+
+## Drapeaux des territoires : complément (2026-12-30, demande n° 14)
+
+Consultés le 2026-12-30. Fiabilité : moyenne (collections de drapeaux, pas les textes officiels des autorités) ; dessins contrôlés à l'œil. Sahara occidental volontairement sans drapeau.
+
+| Territoire | Source du fichier |
+|---|---|
+| Kosovo, Taïwan | paquet npm `flag-icons` 7.10.0 (MIT), https://github.com/lipis/flag-icons |
+| Bonaire, Saint-Eustache | paquet `flag-icons` 7.10.0 ; adoption officielle (1981 et 2004) : https://crwflags.com/FOTW/flags/bq.html |
+| Saba | https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg ; adoption officielle (1985) : https://crwflags.com/FOTW/flags/bq.html |
+| Îles Cocos | paquet `flag-icons` 7.10.0 ; proclamation du 6 avril 2004 : https://crwflags.com/FOTW/FLAGs/cc.html |
+| Somaliland | https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg (domaine public) |
+| Chypre du Nord | https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg (domaine public) |
+| Abkhazie | https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg (licence non relevée) |
+| Ossétie du Sud | https://commons.wikimedia.org/wiki/File:Flag_of_South_Ossetia.svg (licence non relevée) |
+| Transnistrie | https://commons.wikimedia.org/wiki/File:Flag_of_Transnistria_(state).svg (licence non relevée) |
+| Crimée | https://commons.wikimedia.org/wiki/File:Flag_of_Crimea.svg (licence non relevée) |
+| Sabah | https://commons.wikimedia.org/wiki/File:Flag_of_Sabah.svg (licence non relevée) ; adopté en 1988 : https://en.wikipedia.org/wiki/Flag_of_Sabah (piste) |
