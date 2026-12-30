@@ -24,7 +24,7 @@
 .crx-puces[data-n="1"] .crx-puce { grid-template-columns: auto auto auto 1fr auto; column-gap: 14px; }
 .crx-puces[data-n="1"] .crx-puce > * { grid-column: auto; grid-row: 1; margin: 0; }
 .crx-puces[data-n="1"] .crx-puce > .crx-x { grid-column: 5; }
-#classement .crx-x { width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 18px; }
+#classement .crx-x { font-family: inherit; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 18px; }
 #classement .crx-x:hover { background: var(--d-hover); }
 /* Graphique */
 .crx-panneau { margin-top: 14px; padding: 16px 18px 10px; background: var(--d-paper); border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); box-shadow: 0 1px 4px rgba(20, 28, 60, .06); }

@@ -3,17 +3,8 @@ import L from "leaflet";
 import { ECHELLES, matriceCorrection, type Preferences } from "./modele";
 import { activerClavier } from "./clavier";
 import { creerFormats } from "./formats";
+import { POLICES_SITE } from "./polices";
 import "./preferences.css";
-
-const POLICES: Record<Preferences["police"], { famille: string; charger?: () => Promise<unknown> }> = {
-  site: { famille: "" },
-  arial: { famille: "Arial, Helvetica, sans-serif" },
-  inter: { famille: '"Inter Variable", sans-serif', charger: () => import("@fontsource-variable/inter/index.css") },
-  roboto: { famille: '"Roboto Variable", sans-serif', charger: () => import("@fontsource-variable/roboto/index.css") },
-  "open-sans": { famille: '"Open Sans Variable", sans-serif', charger: () => import("@fontsource-variable/open-sans/index.css") },
-  lato: { famille: '"Lato", sans-serif', charger: () => Promise.all([import("@fontsource/lato/400.css"), import("@fontsource/lato/700.css")]) },
-  "source-sans": { famille: '"Source Sans 3 Variable", sans-serif', charger: () => import("@fontsource-variable/source-sans-3/index.css") },
-};
 
 const mouvementReduitAppareil = window.matchMedia("(prefers-reduced-motion: reduce)");
 export const animationsActives = (p: Preferences) => p.animations ?? !mouvementReduitAppareil.matches;
@@ -72,8 +63,11 @@ export function appliquerPreferences(p: Preferences): void {
   racine.dataset.contraste = p.contraste ? "fort" : "normal";
   racine.dataset.clavier = p.clavier ? "oui" : "non";
   racine.style.setProperty("--echelle-texte", String(ECHELLES[p.taille]));
-  const police = POLICES[p.police];
+  const police = POLICES_SITE[p.police];
   void police.charger?.();
+  // Les textes qui ont leur propre police (page de lecture des dossiers) suivent aussi le choix (preferences.css).
+  if (police.famille) racine.dataset.police = p.police;
+  else delete racine.dataset.police;
   for (const nom of ["--font-ui", "--font-display"]) {
     if (police.famille) racine.style.setProperty(nom, police.famille);
     else racine.style.removeProperty(nom);

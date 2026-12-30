@@ -1,4 +1,4 @@
-// Fenêtre « Paramètres » : « Apparence de la carte » pour tout le monde ; comptes et rôles, tableau « qui peut quoi »
+// Fenêtre « Paramètres » : « Apparence » (police, couleurs de la carte) pour tout le monde ; comptes et rôles, tableau « qui peut quoi »
 // et journal des changements de rôle pour les seuls administrateurs.
 //
 // POURQUOI un module à part : main.ts, dossier.ts et style.css ne doivent pas grossir (CONVENTIONS). main.ts n'appelle ici
@@ -12,6 +12,7 @@ import { sectionRetraits } from "../comptes/retraitsAdmin";
 import { rubriqueLangue } from "../langues/reglage";
 import { rubriqueRegion } from "../preferences/region";
 import { rubriqueAccessibilite } from "../preferences/rubrique";
+import { rubriquePolice } from "../preferences/policeRubrique";
 import { rubriqueSauvegarde } from "../sauvegarde/rubrique";
 import "./parametres.css";
 import { initFenetres } from "./fenetres";
@@ -36,7 +37,7 @@ const dateCourte = (iso: string | null) =>
 
 // Rubriques de la fenêtre : on ne propose que ce qui existe réellement. Les trois dernières sont réservées aux administrateurs.
 const RUBRIQUES: { id: string; titre: string; admin: boolean }[] = [
-  { id: "apparence", titre: "Apparence de la carte", admin: false },
+  { id: "apparence", titre: "Apparence", admin: false },
   { id: "langue", titre: "Langue et région", admin: false },
   { id: "accessibilite", titre: "Accessibilité", admin: false },
   { id: "demandes", titre: "Demandes", admin: true },
@@ -129,6 +130,7 @@ function creerPanneau(): HTMLElement {
     (couleurs as HTMLDetailsElement).open = true; // la rubrique a sa propre page : plus de bloc à déplier
     contenu.querySelector("#set-page-apparence")!.appendChild(couleurs);
   }
+  contenu.querySelector("#set-page-apparence")!.appendChild(rubriquePolice());
   document.body.appendChild(p); // au <body> comme la fiche pays : le menu de gauche (shell.ts) repère ainsi le panneau ouvert
 
   // Le contenu (liste des comptes) se recharge à chaque ouverture : jamais une liste périmée.

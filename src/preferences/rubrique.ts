@@ -1,12 +1,11 @@
 // Contenu de la rubrique « Accessibilité » des Paramètres. Chaque changement s'applique et s'enregistre tout de suite.
-import { DEFAUTS_ACCESSIBILITE, DALTONISMES, POLICES, TAILLES, type Preferences } from "./modele";
+import { DEFAUTS_ACCESSIBILITE, DALTONISMES, TAILLES, type Preferences } from "./modele";
 import { changerPreferences, suivrePreferences } from "./stockage";
 import { animationsActives } from "./appliquer";
 
 const NOMS = {
   daltonisme: { aucun: "Aucun", protan: "Protanopie / protanomalie (rouge)", deutan: "Deutéranopie / deutéranomalie (vert)", tritan: "Tritanopie / tritanomalie (bleu)", general: "Mode adapté général" },
   taille: { petite: "Petite", normale: "Normale", grande: "Grande" },
-  police: { site: "Police du site", inter: "Inter", arial: "Arial", roboto: "Roboto", "open-sans": "Open Sans", lato: "Lato", "source-sans": "Source Sans 3" },
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
@@ -21,7 +20,7 @@ export function rubriqueAccessibilite(): HTMLElement {
   bloc.append(el("h3", undefined, "Accessibilité"), el("p", "set-help", "Ces réglages ne changent que votre affichage. Ils vous suivent sur vos appareils si vous êtes connecté."));
   const majs: ((p: Preferences) => void)[] = [];
 
-  const liste = <C extends "daltonisme" | "taille" | "police">(cle: C, titre: string, aide: string, valeurs: readonly Preferences[C][]) => {
+  const liste = <C extends "daltonisme" | "taille">(cle: C, titre: string, aide: string, valeurs: readonly Preferences[C][]) => {
     const champ = el("label", "pref-champ");
     const s = el("select");
     for (const v of valeurs) s.add(new Option((NOMS[cle] as Record<string, string>)[v], v));
@@ -44,7 +43,6 @@ export function rubriqueAccessibilite(): HTMLElement {
 
   liste("daltonisme", "Mode daltonien", "Ajuste les couleurs de tout le site : cartes, légendes, graphiques, frises, hémicycles.", DALTONISMES);
   liste("taille", "Taille du texte", "Menus, fiches, fenêtres, tableaux et panneaux.", TAILLES);
-  liste("police", "Police d’écriture", "Police de l’interface.", POLICES);
   case_("Animations", "Transitions, ouvertures de volets et déplacements animés.", animationsActives, (v) => ({ animations: v }));
   case_("Contraste renforcé", "Textes plus marqués, contours et sélections plus visibles.", (p) => p.contraste, (v) => ({ contraste: v }));
   case_("Navigation au clavier", "Tab et Maj+Tab pour avancer et reculer, Entrée ou Espace pour activer, Échap pour fermer.", (p) => p.clavier, (v) => ({ clavier: v }));

@@ -315,3 +315,7 @@ Une ligne « Hymne national : titre dans la langue d'origine (traduction frança
 - Polices Inter, Roboto, Open Sans, Lato, Source Sans 3 : paquets Fontsource, licence SIL OFL 1.1 (https://fontsource.org).
 - Mile international = 1,609344 km exactement (définition : accord international de 1959 sur le yard, 1 yd = 0,9144 m ;
   NIST, https://www.nist.gov/pml/special-publication-811, annexe B). Utilisé pour km²→mi².
+- 2026-12-30, polices ajoutées au choix : Nunito Sans, Montserrat, Merriweather, Libre Baskerville, Playfair Display, Arimo
+  (secours d'Arial) et Gelasio (secours de Georgia). Paquets `@fontsource-variable/*` et `@fontsource/arimo` 6.0.x,
+  licence SIL OFL 1.1 (champ « license » des paquets, registre npm). https://fontsource.org — fiabilité élevée.
+  Arial et Georgia : polices de l'appareil, non copiées dans le site.

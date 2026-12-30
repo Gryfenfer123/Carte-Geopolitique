@@ -1,7 +1,7 @@
 // Préférences d'affichage propres à chaque personne : valeurs possibles et valeurs par défaut. Sans DOM.
 export const DALTONISMES = ["aucun", "protan", "deutan", "tritan", "general"] as const;
 export const TAILLES = ["petite", "normale", "grande"] as const;
-export const POLICES = ["site", "inter", "arial", "roboto", "open-sans", "lato", "source-sans"] as const;
+export const POLICES = ["site", "inter", "arial", "roboto", "open-sans", "lato", "source-sans", "nunito-sans", "montserrat", "merriweather", "georgia", "libre-baskerville", "playfair"] as const;
 
 export const FORMATS_DATE = ["site", "jma", "mja", "amj"] as const;
 export const FORMATS_NOMBRE = ["fr", "en", "point"] as const;
@@ -24,9 +24,9 @@ export type Preferences = {
   surface: "km2" | "mi2";
 };
 
-export const DEFAUTS_ACCESSIBILITE = { daltonisme: "aucun", taille: "normale", police: "site", animations: null, clavier: false, contraste: false } as const;
+export const DEFAUTS_ACCESSIBILITE = { daltonisme: "aucun", taille: "normale", animations: null, clavier: false, contraste: false } as const;
 export const DEFAUTS_REGION = { date: "site", nombre: "fr", symbole: "apres", decimales: "auto", fuseau: "auto", distance: "km", surface: "km2" } as const;
-export const DEFAUTS: Preferences = { ...DEFAUTS_ACCESSIBILITE, ...DEFAUTS_REGION };
+export const DEFAUTS: Preferences = { police: "site", ...DEFAUTS_ACCESSIBILITE, ...DEFAUTS_REGION };
 
 function fuseauConnu(v: unknown): string {
   if (typeof v !== "string" || v === "auto") return "auto";

@@ -31,3 +31,21 @@
 .pref-ligne { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .pref-ligne input { width: 20px; height: 20px; }
 .pref-champ input:not([type="checkbox"]) { max-width: 320px; padding: 8px; font: inherit; }
+
+/* Police choisie : aussi sur la page de lecture des dossiers, qui a sa propre police d'origine. */
+:root[data-police] #dossier-entry-read-view.est-article #dossier-read-body { font-family: var(--font-ui); }
+
+/* Paramètres → Apparence → « Police d'écriture ». */
+.pref-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pref-police { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; padding: 12px 14px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-s); cursor: pointer; }
+.pref-police:hover { border-color: var(--d-ink-2); }
+.pref-police input { position: absolute; top: 12px; right: 12px; width: 17px; height: 17px; accent-color: var(--d-ink); margin: 0; }
+.pref-police:has(:checked) { border-color: var(--d-ink); background: var(--d-paper-2); box-shadow: inset 0 0 0 1px var(--d-ink); }
+.pref-police:has(:focus-visible) { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+.pref-apercu { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.pref-aa { font-size: 28px; line-height: 1.1; }
+.pref-nom { font-size: 15px; font-weight: 700; }
+.pref-phrase { font-size: 13px; line-height: 1.45; color: var(--d-ink-2); }
+.pref-police small { font-size: 11px; color: var(--d-ink-2); }
+.pref-polices .set-btn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 480px) { .pref-grille { grid-template-columns: minmax(0, 1fr); } }
