@@ -4,7 +4,10 @@
 import type { SectionEd } from "./ficheEditionModel";
 
 export type Isotope = { a: number; ab?: number; t?: number; u?: string; rad: boolean };
+export type PhotoChimie = { f: string; c: string; l: string | null };
 export type ElementChimie = {
+  /** Photographie libre de Wikimedia Commons (fichier, « auteur, licence », légende) ; null quand il n'en existe pas. */
+  photo?: PhotoChimie | null;
   z: number; s: string; fr: string; en: string;
   g: number | null; p: number; row: number; col: number; bloc: string; cat: string;
   m: number | null; mi: number | null; nm: number | null;
@@ -18,7 +21,12 @@ export type ElementChimie = {
   an: number | null; dec: string; ancien: boolean;
   croute: number | null; mer: number | null;
   iso: Isotope[];
-  prod: string[] | null; recyc: string | null;
+  /** Principaux producteurs en 2025 (USGS) : nature de la mesure, unité, [pays, valeur]. */
+  prod: { n: string; u: string; l: [string, number][] } | null;
+  /** Dureté : Mohs, Vickers (MPa), Brinell (MPa), en texte (plages possibles). */
+  dur?: { m: string | null; v: string | null; b: string | null } | null;
+  /** Résistivité électrique à 20 °C, en nΩ·m. */
+  res?: number | null;
   incert: string | null;
   origine: string; nature: string; usages: { d: string; t: string }[]; eco: string; prec: string;
 };
@@ -266,7 +274,9 @@ export function sectionsFiche(e: ElementChimie): SectionEd[] {
   ] });
   sec.push({ titre: "Propriétés physiques", lignes: [
     L("État à température ambiante", etatLibelle(e)), L("Masse volumique", fmtDensite(e)), L("Point de fusion", fmtTemp(e.pf)), L("Point d'ébullition", fmtTemp(e.pe)),
-    L("Structure cristalline", e.reseau ? `${e.reseau} (schématisée ci-dessous)` : null), L("Conductivité électrique", e.cond + " (indication qualitative de la famille)"),
+    L("Structure cristalline", e.reseau ? `${e.reseau} (schématisée ci-dessous)` : null), L("Conductivité électrique", e.z >= 104 ? null : e.res != null ? `Résistivité de ${nf(e.res, 4)} nΩ·m à 20 °C (plus elle est faible, mieux le métal conduit) ; ${e.cond.toLowerCase()}` : e.cond + " (indication qualitative de la famille ; pas de mesure retenue)"),
+    L("Dureté (échelle de Mohs)", e.dur?.m ? `${e.dur.m} (indicatif : dépend beaucoup de l'état du métal)` : null),
+    L("Dureté Vickers", e.dur?.v ? `${e.dur.v} MPa` : null), L("Dureté Brinell", e.dur?.b ? `${e.dur.b} MPa` : null),
     L("Conductivité thermique", e.ctherm === null ? null : `${nf(e.ctherm, 4)} W/(m·K)`),
     L("Propriétés magnétiques", e.mag ?? "Rien de notable à température ambiante."),
   ] });
@@ -289,8 +299,7 @@ export function sectionsFiche(e: ElementChimie): SectionEd[] {
   sec.push({ titre: "Utilisations et applications", lignes: e.usages.map((u) => ({ l: u.d, t: u.t })) });
   sec.push({ titre: "Importance économique et stratégique", lignes: [
     L("Vue d'ensemble", e.eco),
-    ...(e.prod ? [{ l: "Principaux pays producteurs (indication à recouper)", t: e.prod.map((p, i) => `${i + 1}. ${p}`).join(" ; ") }] : []),
-    ...(e.recyc ? [{ l: "Taux de recyclage en fin de vie (indication)", t: e.recyc.replace(">", "plus de ").replace("<", "moins de ") + " %" }] : []),
+    ...(e.prod ? [{ l: "Principaux pays producteurs en 2025", t: `${e.prod.l.map(([p, v], i) => `${i + 1}. ${p} (${new Intl.NumberFormat("fr-FR").format(v)} ${e.prod!.u})`).join(" ; ")} — mesure : ${e.prod.n} ; estimations arrondies de l'USGS.` }] : []),
     L("À ne pas confondre", "Production minière, réserves, ressources géologiques et capacités de raffinage sont quatre notions différentes."),
   ] });
   sec.push({ titre: "Précautions et environnement", lignes: [
@@ -303,8 +312,8 @@ export function sectionsFiche(e: ElementChimie): SectionEd[] {
     L("Unités", "Températures en °C et en kelvins (K) ; masse volumique en g/cm³ (g/L pour les gaz) ; rayons en picomètres (pm) ; énergie d'ionisation en électronvolts (eV)."),
   ] });
   sec.push({ titre: TITRE_PHOTO, lignes: [
-    { l: "Photographie (nom du fichier Wikimedia Commons)", t: "" }, { l: "Crédit de la photographie (auteur, licence)", t: "" },
-    { l: "Légende", t: "" },
+    { l: "Photographie (nom du fichier Wikimedia Commons)", t: e.photo?.f ?? "" }, { l: "Crédit de la photographie (auteur, licence)", t: e.photo?.c ?? "" },
+    { l: "Légende", t: e.photo?.l ?? "" },
   ] });
   return sec;
 }

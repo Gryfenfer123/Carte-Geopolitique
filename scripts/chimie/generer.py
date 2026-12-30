@@ -9,6 +9,10 @@ from mendeleev import element
 from noms_fr import NOMS_FR
 import textes_1, textes_2, textes_3
 from decouvertes import D as DECOUVERTES
+from photos import P as PHOTOS
+from durete import H as DURETE
+from resistivite import R as RESIST
+from production import P as PRODUCTION
 
 TEXTES = {**textes_1.T, **textes_2.T, **textes_3.T}
 SORTIE = os.path.join(os.path.dirname(__file__), "..", "..", "public", "data", "chimie", "elements.json")
@@ -139,8 +143,10 @@ for z in range(1, 119):
         an=DECOUVERTES[z][0], dec=DECOUVERTES[z][1], ancien=DECOUVERTES[z][1].startswith("Connu depuis l'Antiquité"),
         croute=arrondi(e.abundance_crust, 6), mer=arrondi(e.abundance_sea, 8),
         iso=iso(e),
-        prod=pays(e.top_3_producers), recyc=e.recycling_rate,
+        prod=(dict(n=PRODUCTION[z][0], u=PRODUCTION[z][1], l=[list(x) for x in PRODUCTION[z][2]]) if z in PRODUCTION else None),
+        dur=(dict(m=DURETE[z][0], v=DURETE[z][1], b=DURETE[z][2]) if z in DURETE else None), res=RESIST.get(z),
         incert=INCERTAIN.get(z),
+        photo=(dict(f=PHOTOS[z][0], c=PHOTOS[z][1] + ", " + PHOTOS[z][2], l=PHOTOS[z][3]) if z in PHOTOS else None),
         origine=origine, nature=nature, usages=[dict(d=a, t=b) for a, b in usages], eco=eco, prec=prec,
     ))
 

@@ -64,4 +64,8 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "OCHA / BPS (CC BY-IGO)", url: "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802", usage: "Régions d'Indonésie" },
   { titre: "Statistics Korea / admdongkor (CC BY)", url: "https://github.com/vuski/admdongkor", usage: "Régions de Corée du Sud" },
   { titre: "GeoNames (CC BY 4.0)", url: "https://www.geonames.org/", usage: "Capitales des régions, coordonnées de lieux" },
+  { titre: "Wikimedia Commons : photographies libres des éléments (auteurs et licences CC BY, CC BY-SA, GFDL, Licence Art Libre ou domaine public, indiqués sous chaque photo)", url: "https://commons.wikimedia.org/wiki/Category:Chemical_elements", usage: "Chimie : photographies des éléments" },
+  { titre: "Samsonov (dir.), Handbook of the physicochemical properties of the elements, IFI-Plenum, 1968 ; Harris, Benenson, Stöcker, Handbook of physics, Springer, 2002 (relevé via Wikipédia, « Hardnesses of the elements (data page) »)", url: "https://en.wikipedia.org/wiki/Hardnesses_of_the_elements_(data_page)", usage: "Chimie : dureté de Mohs, Vickers et Brinell (indicative)" },
+  { titre: "CRC Handbook of Chemistry and Physics (relevé via Wikipédia, « Electrical resistivities of the elements (data page) »)", url: "https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)", usage: "Chimie : résistivité électrique à 20 °C" },
+  { titre: "USGS, Mineral Commodity Summaries 2026 (domaine public), reprise en CSV par DataHub", url: "https://datahub.io/core/world-mineral-production", usage: "Chimie : principaux pays producteurs en 2025" },
 ];
