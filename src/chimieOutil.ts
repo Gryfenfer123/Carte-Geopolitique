@@ -72,7 +72,7 @@ export async function monterChimie(hote: HTMLElement): Promise<void> {
   let selection: number[] = [];
   let selZ: number | null = null;
   let decouverts = lireDecouverts();
-  let taille = Number(sessionStorage.getItem("chimie-taille")) || 60;
+  let taille = Number(sessionStorage.getItem("chimie-taille")) || 0; // 0 : taille ajustée à l'écran (voir ajuster)
 
   const racine = n("div", "chi-outil");
   racine.id = "chimie-outil";
@@ -185,7 +185,6 @@ export async function monterChimie(hote: HTMLElement): Promise<void> {
       cases.set(e.z, b);
       gridEl.append(b);
     }
-    gridEl.style.setProperty("--chi-cell", taille + "px");
     enveloppe.append(gridEl);
     return enveloppe;
   }
@@ -212,7 +211,7 @@ export async function monterChimie(hote: HTMLElement): Promise<void> {
       b.append(n("span", "chi-s chi-s-seul", "?"));
       return;
     }
-    b.append(n("span", "chi-z", String(e.z)), n("span", "chi-s", e.s), n("span", "chi-nom", e.fr), n("span", "chi-m", fmtMasseCourte(e)));
+    b.append(n("span", "chi-z", String(e.z)), n("span", "chi-s", e.s), n("span", e.fr.length > 10 ? "chi-nom chi-long" : "chi-nom", e.fr), n("span", "chi-m", fmtMasseCourte(e)));
   }
   const prop = () => PROPRIETES.find((p) => p.id === propriete);
   function appliquer(): void {
@@ -425,20 +424,32 @@ export async function monterChimie(hote: HTMLElement): Promise<void> {
     outils.append(
       bouton("btn-small", "A−", () => zoomer(-6), "Cases plus petites"),
       bouton("btn-small", "A+", () => zoomer(6), "Cases plus grandes"),
-      n("span", "chi-zoom-aide", "Faites défiler le tableau pour voir toutes les colonnes.")
+      aideDefile
     );
     zone.append(legende(), compteResultats, outils, construireGrille(), panneauCmp);
     dessinerComparaison();
     appliquer();
+    ajuster();
   }
   function fermerFichePourEcran(): void {
     if (ecran !== "tableau") fermerFiche();
   }
   function zoomer(delta: number): void {
-    taille = Math.min(96, Math.max(42, taille + delta));
+    taille = Math.min(96, Math.max(42, (taille || parseFloat(gridEl.style.getPropertyValue("--chi-cell"))) + delta));
     try { sessionStorage.setItem("chimie-taille", String(taille)); } catch { /* sans effet */ }
-    gridEl.style.setProperty("--chi-cell", taille + "px");
+    ajuster();
   }
+  // Sans réglage A− / A+, les 18 colonnes tiennent dans la fiche entre 44 et 64 px ; en dessous de 44 px, on fait défiler.
+  function ajuster(): void {
+    const enveloppe = gridEl.parentElement;
+    if (!enveloppe) return;
+    const libre = Math.floor((enveloppe.clientWidth - 4 - 26 - 29 - 18 * 3) / 18);
+    gridEl.style.setProperty("--chi-cell", (taille || Math.min(64, Math.max(44, libre))) + "px");
+    aideDefile.hidden = enveloppe.scrollWidth <= enveloppe.clientWidth;
+  }
+  const aideDefile = n("span", "chi-zoom-aide", "Faites défiler le tableau pour voir toutes les colonnes.");
+  const surveille = new ResizeObserver(() => (racine.isConnected ? ajuster() : surveille.disconnect()));
+  surveille.observe(racine);
 
   dessinerModes();
   dessinerZone();

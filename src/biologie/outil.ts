@@ -5,7 +5,7 @@ import type { Reglage } from "../outilScientifique";
 import { SCENE_EAU } from "./scene";
 import { CATEGORIES_CARBONE, RESERVOIRS_CARBONE, SCENE_CARBONE } from "./sceneCarbone";
 import { brancherFiltres } from "./filtres";
-import { legendeEau } from "./legende";
+import { legendeCarbone, legendeEau } from "./legende";
 
 const commun = { retour: "← Biologie" };
 const OUTILS = {
@@ -17,6 +17,7 @@ const OUTILS = {
     categorie: "biologie-carbone",
     scene: SCENE_CARBONE,
     plus: "Approfondir",
+    legende: legendeCarbone,
     apres: ({ scene }) => scene.before(brancherFiltres(scene, CATEGORIES_CARBONE, RESERVOIRS_CARBONE)),
   },
 } satisfies Record<string, Reglage>;
