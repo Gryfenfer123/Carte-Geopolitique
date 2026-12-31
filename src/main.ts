@@ -2198,7 +2198,7 @@ document.getElementById("compare-btn")!.addEventListener("click", () => {
   compareSystem.openPanel();
 });
 
-// Outil « Niveau de vie » (src/niveauVie.ts) : salaire et budgets des États, chargé à la première ouverture.
+// Outil « Budgets » (src/niveauVie.ts) : salaires, ménages et budgets des États, chargé à la première ouverture.
 let niveauVie: Promise<{ ouvrir(): void }> | null = null;
 document.getElementById("niveau-vie-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("niveau-panel");
