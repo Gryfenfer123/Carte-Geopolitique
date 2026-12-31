@@ -1,15 +1,18 @@
 // Menu du panneau « Indicateurs sur la carte » : remplace les deux listes déroulantes (Catégorie, Indicateur)
-// par une recherche puis la liste compacte des catégories, qui se déplient.
+// par une recherche puis la planche de « timbres » des catégories (comme la carte du pays) : un clic sur un timbre
+// déroule ses indicateurs, un second clic les replie.
 //
 // POURQUOI sans toucher à indicators.ts : on pilote le même état par la même interface (getSelected / selectIndicator /
 // onSelectionChange). Les deux listes d'origine restent dans la page, simplement masquées : la légende, « Classement et
 // évolution » et « Retirer de la carte » continuent de fonctionner comme avant.
 import { blocDefinition } from "./definitionIndicateur";
-import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT } from "./cardIcons";
+import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT, NOM_COURT_CATEGORIE } from "./cardIcons";
 import type { IndicateursApi } from "./cardIndicators";
 import { owidCategories } from "./owid";
 import { filtrer } from "./rechercheIndicateursModel";
 import "./panneauIndicateurs.css";
+
+const TEINTES = ["--d-cat-1", "--d-cat-2", "--d-cat-3", "--d-cat-4", "--d-cat-5", "--d-cat-6"];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, texte?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -46,37 +49,54 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
   }
   const definition = blocDefinition();
   actif.querySelector("#indicator-legend")?.after(definition.element); // « actif » n'est pas encore dans la page
-  menu.append(actif, recherche, liste);
+  const planche = el("div", "ci-planche");
+  planche.setAttribute("role", "group");
+  planche.setAttribute("aria-label", "Catégories d'indicateurs");
+  menu.append(recherche, planche, actif, liste);
   selCat.before(menu);
 
   let ouverte: string | null = api.getSelected().cat;
 
+  const timbres = cats.map((cat, i) => {
+    const cadre = el("div", "ci-tabw");
+    const t = el("button", "ci-tab d-perfo");
+    t.type = "button";
+    t.dataset.cat = cat.id;
+    t.style.setProperty("--tab", `var(${TEINTES[i % TEINTES.length]})`);
+    t.title = cat.indicators.length ? cat.label : `${cat.label} (bientôt)`;
+    t.disabled = !cat.indicators.length;
+    t.innerHTML = ICONE_CATEGORIE[cat.id] ?? ICONE_CATEGORIE_DEFAUT;
+    t.append(el("span", "ci-tab-nom", NOM_COURT_CATEGORIE[cat.id] ?? cat.label));
+    t.addEventListener("click", () => {
+      recherche.value = "";
+      ouverte = ouverte === cat.id ? null : cat.id;
+      dessiner();
+      if (ouverte) liste.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    cadre.append(t);
+    planche.append(cadre);
+    return { cadre, t, id: cat.id };
+  });
+
   function dessiner() {
     const s = api.getSelected();
     const cherche = recherche.value.trim() !== "";
-    const trouvees = filtrer(cats!, recherche.value);
     actif.hidden = !s.ind; // rien sur la carte : ni légende ni boutons
     definition.montrer(s.ind);
+    planche.hidden = cherche; // pendant une recherche, seuls les résultats comptent
+    for (const { cadre, t, id } of timbres) {
+      t.setAttribute("aria-pressed", String(id === ouverte));
+      t.setAttribute("aria-expanded", String(id === ouverte));
+      cadre.toggleAttribute("data-courant", id === ouverte);
+      t.toggleAttribute("data-carte", !!s.ind && s.cat === id);
+    }
+    const montrees = cherche ? filtrer(cats!, recherche.value) : cats!.filter((c) => c.id === ouverte);
     liste.replaceChildren();
-    if (!trouvees.length) liste.append(el("p", "pi-vide", "Aucun indicateur ne correspond."));
-    for (const cat of trouvees) {
-      const deplie = cherche || cat.id === ouverte;
-      const tete = el("button", "pi-cat");
-      tete.type = "button";
-      tete.dataset.cat = cat.id;
-      tete.setAttribute("aria-expanded", String(deplie));
-      tete.disabled = !cat.indicators.length;
-      tete.innerHTML = ICONE_CATEGORIE[cat.id] ?? ICONE_CATEGORIE_DEFAUT;
-      tete.append(el("span", "pi-cat-nom", cat.label), el("span", "pi-compte", cat.indicators.length ? String(cat.indicators.length) : "bientôt"));
-      tete.toggleAttribute("data-carte", !!s.ind && s.cat === cat.id);
-      tete.addEventListener("click", () => {
-        if (cherche) return;
-        ouverte = deplie ? null : cat.id;
-        dessiner();
-        liste.querySelector<HTMLButtonElement>(`.pi-cat[data-cat="${cat.id}"]`)?.focus();
-      });
-      liste.append(tete);
-      if (!deplie) continue;
+    if (cherche && !montrees.length) liste.append(el("p", "pi-vide", "Aucun indicateur ne correspond."));
+    for (const cat of montrees) {
+      const entete = el("div", "ci-entete");
+      entete.append(el("h4", "ci-titre", cat.label), el("span", "ci-compte", `${cat.indicators.length} indicateur${cat.indicators.length > 1 ? "s" : ""}`));
+      liste.append(entete);
       for (const ind of cat.indicators) {
         const b = el("button", "pi-row");
         b.type = "button";
