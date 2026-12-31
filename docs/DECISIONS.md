@@ -281,3 +281,9 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Algérie : 69 wilayas** (droit en vigueur depuis la loi n° 26-06 du 4 avril 2026), et non les 58 écrites dans la demande. Réponse de Martin à la question posée.
 - **Maroc** : les 12 régions sont dessinées, y compris Laâyoune-Sakia El Hamra et Dakhla-Oued Ed-Dahab, qui recouvrent le Sahara occidental ; leur statut le dit et l'encadré précise que le tracé ne vaut pas reconnaissance. Différent du traitement de la Crimée (retirée de la Russie) ; **à confirmer par Martin**.
 - Pas de fiche complète pour une subdivision : l'encadré est la fiche (décision antérieure, reprise telle quelle).
+
+## 2026-12-31 — Module « Fonctionnement d'une centrale nucléaire » (Martin)
+- La rubrique Chimie montre **deux cartes indépendantes** : « Tableau périodique des éléments » et « Fonctionnement d'une centrale nucléaire ». Aucun outil ne s'ouvre tout seul.
+- Module séparé (`src/centrale/`), même mécanique que le cycle de l'eau. Trois circuits toujours séparés sur le dessin (primaire rouge-orange, secondaire bleu, refroidissement turquoise).
+- Strictement pédagogique : schéma simplifié, aucune valeur de conception ni procédure de conduite. Les chiffres cités viennent tous d'une source (voir `docs/sources/chimie.md`).
+- Les deux autres modules de la demande (Sciences de la Terre : structure interne de la Terre et atmosphère ; Biologie : arbre de l'évolution du vivant) ne figuraient pas dans le texte reçu : **non faits**, en attente du texte de Martin.

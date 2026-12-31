@@ -1,0 +1,41 @@
+/* Schéma « Fonctionnement d'une centrale nucléaire » (chantier chimie). Réutilise les classes bio-* de biologie.css (fenêtre, légende, pause). */
+.cen-et { font-size: 14px; }
+.cen-et[text-anchor="start"] { text-anchor: start; }
+.cen-et.cen-vert { font-size: 13px; }
+.cen-hall { text-anchor: end; font: 600 14px var(--font-ui); fill: #5a6370; }
+.cen-tuyau { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cen-tuyau.cen-fin { stroke-width: 6; pointer-events: none; }
+.cen-p { stroke: #d9481c; }
+.cen-s { stroke: #1f6fb5; }
+.cen-s.cen-vap { stroke: #8fb9e0; }
+.cen-r { stroke: #0f9d98; }
+.cen-flux { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 2 14; pointer-events: none; animation: cen-avance 1.2s linear infinite; }
+.cen-fp { stroke: #ffe1d3; }
+.cen-fs { stroke: #dbeeff; }
+.cen-fr { stroke: #d5fbf8; }
+.cen-prise { stroke-width: 18; }
+.cen-pylone { fill: none; stroke: #4a5361; stroke-width: 3; stroke-linejoin: round; }
+.cen-elec-fond { fill: none; stroke: #8d7a1f; stroke-width: 3; }
+.cen-elec { fill: none; stroke: #ffd23f; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 4 18; pointer-events: none; animation: cen-avance 0.9s linear infinite; }
+.cen-pale { fill: none; stroke: #3b4452; stroke-width: 4; stroke-linecap: round; }
+.cen-tourne { transform-box: fill-box; transform-origin: center; animation: cen-tour 1.6s linear infinite; }
+.cen-bouffee { fill: #fff; stroke: #7fb0d8; opacity: 0.9; animation: cen-monte 2.4s ease-out infinite; pointer-events: none; }
+.cen-panache { fill: #fff; stroke: #7f8c9b; stroke-width: 2; opacity: 0.95; animation: cen-monte-large 3.2s ease-out infinite; pointer-events: none; }
+.cen-bulle { fill: #fff; stroke: #d98a6a; animation: cen-monte-court 2.4s ease-out infinite; pointer-events: none; }
+.cen-goutte { fill: #12a5a0; animation: cen-tombe 1.6s linear infinite; pointer-events: none; }
+.cen-chaleur { fill: #ff8a1f; pointer-events: none; animation: cen-pulse 1.6s ease-in-out infinite; }
+.cen-eclair { animation: cen-pulse 1s ease-in-out infinite; pointer-events: none; }
+.cen-relance * { animation: none !important; }
+.cen-circuits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.cen-circuits li { display: flex; align-items: center; gap: 10px; }
+.cen-circuits button { width: 100%; }
+.cen-trait { flex: none; width: 34px; height: 0; border-top: 6px solid; border-radius: 3px; }
+.cen-note { margin: 4px 0 0; font-size: 13px; color: var(--d-ink-2); }
+.cen-zoom { display: block; width: 100%; height: 230px; margin: 12px 0 0; border-radius: var(--d-r-m); }
+@keyframes cen-avance { to { stroke-dashoffset: -32; } }
+@keyframes cen-tour { to { transform: rotate(360deg); } }
+@keyframes cen-monte { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-34px); opacity: 0; } }
+@keyframes cen-monte-court { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-22px); opacity: 0; } }
+@keyframes cen-monte-large { from { transform: translate(0, 0); opacity: 0.9; } to { transform: translate(34px, -80px) scale(1.7); opacity: 0; } }
+@keyframes cen-tombe { from { transform: translateY(0); opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+@keyframes cen-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }

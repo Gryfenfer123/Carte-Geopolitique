@@ -1,0 +1,289 @@
+{
+  "sources": [
+    { "titre": "U.S. NRC, Pressurized Water Reactors", "url": "https://www.nrc.gov/reactors/pwrs.html" },
+    { "titre": "U.S. NRC, Reactor Concepts Manual : Pressurized Water Reactor Systems", "url": "https://www.nrc.gov/docs/ML1427/ML14274A090.pdf" },
+    { "titre": "U.S. NRC, Introduction to Pressurized Water Reactor Generating Systems", "url": "https://www.nrc.gov/docs/ML1122/ML11223A195.pdf" },
+    { "titre": "U.S. NRC, Nuclear Reactors and Energy Generation (ressource éducative)", "url": "https://www.nrc.gov/reading-rm/basic-ref/students/for-educators/unit3-nuclear-reactors-energy-generation.html" },
+    { "titre": "EDF, Le fonctionnement d'une centrale nucléaire", "url": "https://www.edf.fr/groupe-edf/comprendre/production/nucleaire/fonctionnement-centrale-nucleaire" },
+    { "titre": "EDF, Le nucléaire d'EDF (2021)", "url": "https://www.edf.fr/sites/default/files/contrib/groupe-edf/energies/nucleaire/Le%20nucl%C3%A9aire%20d%27EDF%20-%202021.pdf" },
+    { "titre": "ASNR, Exposition radioactivité : le fonctionnement d'une centrale nucléaire", "url": "https://expo-radioactivite.asnr.fr/app/uploads/2026/02/expo-v2025-7-4.pdf" },
+    { "titre": "World Nuclear Association, Nuclear Fuel Cycle Overview", "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/introduction/nuclear-fuel-cycle-overview" },
+    { "titre": "AIEA, Introduction to the Nuclear Fuel Cycle (reportage photo)", "url": "https://www.iaea.org/newscenter/multimedia/photoessays/nuclearfuelcycle" },
+    { "titre": "U.S. EIA, The nuclear fuel cycle", "url": "https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php" },
+    { "titre": "Andra, Les essentiels 2022 de l'Inventaire national des matières et déchets radioactifs (données à fin 2020)", "url": "https://asn.fr/Media/Files/00-PNGMDR/essentiels-2022-de-l-inventaire-national-des-matieres-et-dechets-radioactifs" },
+    { "titre": "World Nuclear Association, Carbon Dioxide Emissions From Electricity", "url": "https://world-nuclear.org/information-library/energy-and-the-environment/carbon-dioxide-emissions-from-electricity" },
+    { "titre": "World Nuclear Association, Cooling Power Plants", "url": "https://world-nuclear.org/Information-Library/Current-and-future-generation/Cooling-Power-Plants" },
+    { "titre": "U.S. NRC, NUREG-1437 : Environmental Impacts of Operation (refroidissement à passage unique)", "url": "https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/nureg-1437/nureg-1437-volume-1/part04" },
+    { "titre": "World Nuclear Association, Nuclear Fusion Power", "url": "https://www.world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power.aspx" },
+    { "titre": "Parlement européen (EPRS), La fusion nucléaire (2026)", "url": "https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/05/EPRS_BRI(2026)785740.html" },
+    { "titre": "AIEA, Overview of SSR-2/1 (fonctions fondamentales de sûreté)", "url": "https://indico.ictp.it/event/a14286/session/20/contribution/102/material/slides/0.pdf" },
+    { "titre": "AIEA, Assessment of Defence in Depth for Nuclear Power Plants", "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/p15147-PUB2008_web.pdf" },
+    { "titre": "World Nuclear Association, World Nuclear Outlook Report : Review of nuclear energy", "url": "https://world-nuclear.org/our-association/publications/world-nuclear-outlook-report/chapter-1-review-of-nuclear-energy" },
+    { "titre": "World Nuclear Association, World Nuclear Performance Report 2025", "url": "https://world-nuclear.org/images/articles/World%20Nuclear%20Performance%20Report%202025.pdf" },
+    { "titre": "AIEA, Shrinking nuclear waste and increasing efficiency for a sustainable energy future", "url": "https://iaea.org/bulletin/shrinking-nuclear-waste-and-increasing-efficiency-for-a-sustainable-energy-future" },
+    { "titre": "World Nuclear Association, Fast Neutron Reactors", "url": "https://world-nuclear.org/information-library/current-and-future-generation/fast-neutron-reactors" },
+    { "titre": "AIEA, World Status of Fast Reactors (V. Kriventsev, 29 septembre 2025)", "url": "https://conferences.iaea.org/event/408/contributions/37703/attachments/20983/35731/2025-09-29%20TM%20FR%20-%20World%20Status%20Vladimir.pdf" },
+    { "titre": "World Nuclear Association, Small Modular Reactors", "url": "https://world-nuclear.org/information-library/Nuclear-Fuel-Cycle/Nuclear-Power-Reactors/small-nuclear-power-reactors" },
+    { "titre": "AIE, Global Energy Review 2026 : nucléaire", "url": "https://www.iea.org/reports/global-energy-review-2026/technology-nuclear" },
+    { "titre": "World Nuclear Association, Nuclear Essentials : How is uranium made into nuclear fuel?", "url": "https://www.world-nuclear.org/nuclear-essentials/how-is-uranium-made-into-nuclear-fuel.aspx" },
+    { "titre": "Connaissance des Énergies, Les dernières données de l'Andra sur les déchets radioactifs en France", "url": "https://www.connaissancedesenergies.org/les-dernieres-donnees-de-landra-sur-les-stocks-de-dechets-radioactifs-en-france-241104" },
+    { "titre": "EDF, Le fonctionnement d'une centrale nucléaire (espace jeunes et enseignants)", "url": "https://www.edf.fr/groupe-edf/espaces-dedies/jeunes-enseignants/pour-les-jeunes/lenergie-de-a-a-z/produire-de-lelectricite/le-fonctionnement-dune-centrale-nucleaire" },
+    { "titre": "Larousse, Mémo : L'énergie électrique (transport à très haute tension)", "url": "https://www.larousse.fr/dictionnaires/memo/Solides_et_patrons/11" },
+    { "titre": "Vie publique, Parlons nucléaire : comment fonctionne un réacteur nucléaire ?", "url": "https://www.vie-publique.fr/files/2023-02/9782111577114-Extrait.pdf" },
+    { "titre": "World Nuclear Association, Nuclear Power Reactors", "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/overview/nuclear-power-reactors" },
+    { "titre": "U.S. Department of Energy, Nuclear 101 : How does a nuclear reactor work?", "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work" },
+    { "titre": "EDF, Le fonctionnement d'une centrale nucléaire (espace énergie de A à Z)", "url": "https://www.edf.fr/groupe-edf/espaces-dedies/l-energie-de-a-a-z/tout-sur-l-energie/produire-de-l-electricite/le-fonctionnement-d-une-centrale-nucleaire" },
+    { "titre": "AIEA, The Nuclear Fuel Cycle (brochure)", "url": "https://www.iaea.org/sites/default/files/nfc0811.pdf" },
+    { "titre": "US ITER / ORNL, Fusion ecosystem fact sheet (2026)", "url": "https://usiter.ornl.gov/wp-content/uploads/2026/02/FUSION_ECOSYSTEM_fact_sheet_2026_02_17.pdf" },
+    { "titre": "Connaissance des Énergies, Le point sur les déchets radioactifs en France", "url": "https://www.connaissancedesenergies.org/le-point-sur-les-dechets-radioactifs-en-france-241104" }
+  ],
+  "fiches": {
+    "reacteur": {
+      "titre": "Réacteur nucléaire",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Ensemble où se produit la réaction de fission : la cuve, le combustible du cœur et les barres de contrôle. Il se trouve dans le bâtiment réacteur, la zone nucléaire de la centrale.", "s": [5, 0] },
+          { "l": "Rôle", "t": "Produire de la chaleur. En se divisant, les noyaux d'uranium libèrent de l'énergie ; cette chaleur est récupérée par l'eau sous pression du circuit primaire.", "s": [0, 30] },
+          { "l": "Fonctionnement général", "t": "Le cœur crée la chaleur à l'intérieur de la cuve. L'eau du circuit primaire la transporte jusqu'au générateur de vapeur.", "s": [0] },
+          { "l": "Relations avec les autres équipements", "t": "Il est relié au générateur de vapeur par le circuit primaire et au pressuriseur, qui maintient la pression de l'eau. La chaleur qu'il produit alimente ensuite tout le reste de la centrale : générateur de vapeur, turbine, alternateur.", "s": [1] }
+        ] }
+      ]
+    },
+    "combustible": {
+      "titre": "Combustible nucléaire",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Matière qui subit la fission. Dans un réacteur à eau, c'est de l'uranium enrichi, mis en forme de pastilles placées dans des tubes (les crayons), eux-mêmes regroupés en assemblages.", "s": [9, 7, 1] },
+          { "l": "Rôle", "t": "Fournir l'énergie de la centrale : la fission d'un noyau d'uranium 235 libère environ 200 MeV, soit de la chaleur.", "s": [14] },
+          { "l": "Fonctionnement général", "t": "L'uranium naturel contient 0,7 % d'uranium 235 (le reste est presque entièrement de l'uranium 238). Pour la plupart des réacteurs, on l'enrichit à 3,5–5 % d'uranium 235 avant de fabriquer le combustible.", "s": [8, 7] },
+          { "l": "Ordre de grandeur", "t": "Dans les modèles de réacteurs à eau sous pression décrits par la NRC, un cœur compte de 121 à 193 assemblages (réacteurs Westinghouse à 2, 3 ou 4 boucles).", "s": [1] },
+          { "l": "Relations avec les autres équipements", "t": "Il est placé dans la cuve, refroidi par l'eau du circuit primaire et régulé par les barres de contrôle. Après usage, il quitte le réacteur : voir « L'essentiel sur la centrale ».", "s": [1] }
+        ] }
+      ]
+    },
+    "cuve": {
+      "titre": "Cuve du réacteur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Récipient en acier robuste qui contient le cœur du réacteur et l'eau du circuit primaire.", "s": [30] },
+          { "l": "Rôle", "t": "Contenir le cœur et résister à la pression de l'eau. Comme cette eau est maintenue sous pression, elle reste liquide même très chaude.", "s": [30, 2] },
+          { "l": "Fonctionnement général", "t": "L'eau du circuit primaire entre dans la cuve, traverse le cœur où elle s'échauffe, puis repart vers le générateur de vapeur.", "s": [0] },
+          { "l": "Rôle de sûreté", "t": "Le circuit primaire, cuve comprise, est l'une des trois barrières qui retiennent la radioactivité : la gaine du combustible, le circuit primaire, l'enceinte du bâtiment réacteur.", "s": [16] },
+          { "l": "Relations avec les autres équipements", "t": "Elle est reliée au générateur de vapeur et au pressuriseur par des tuyauteries.", "s": [1] }
+        ] }
+      ]
+    },
+    "barres": {
+      "titre": "Barres de contrôle",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Barres faites d'un matériau qui absorbe les neutrons, placées dans le cœur du réacteur.", "s": [3] },
+          { "l": "Rôle", "t": "Contrôler la réaction en chaîne. Quand les barres absorbent des neutrons, moins de neutrons atteignent les noyaux d'uranium : la réaction ralentit.", "s": [3] },
+          { "l": "Fonctionnement général", "t": "Contrôler la réactivité est l'une des trois fonctions fondamentales de sûreté définies par l'AIEA. Pour contrôler la puissance du réacteur, l'AIEA cite les barres de contrôle et la concentration en bore de l'eau.", "s": [16] },
+          { "l": "Relations avec les autres équipements", "t": "Elles agissent sur le combustible. L'eau du circuit primaire contient de l'acide borique, qui participe aussi au contrôle de la réaction.", "s": [2, 16] },
+          { "l": "Précision", "t": "Ce module est pédagogique : il explique le principe et ne décrit aucune procédure de conduite d'un réacteur." }
+        ] }
+      ]
+    },
+    "pressuriseur": {
+      "titre": "Pressuriseur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Réservoir relié au circuit primaire, qui contient de l'eau et de la vapeur.", "s": [1] },
+          { "l": "Rôle", "t": "Maintenir à une valeur élevée la pression de l'eau du circuit primaire. Cela empêche l'eau, chauffée à plus de 500 °F (environ 260 °C), de bouillir.", "s": [2] },
+          { "l": "Fonctionnement général", "t": "Des résistances électriques chauffent l'eau pour faire monter la pression ; une aspersion d'eau condense de la vapeur pour la faire baisser. Des soupapes protègent l'installation.", "s": [1] },
+          { "l": "Relations avec les autres équipements", "t": "Il est branché sur le circuit primaire par une tuyauterie.", "s": [1] }
+        ] }
+      ]
+    },
+    "generateur": {
+      "titre": "Générateur de vapeur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Échangeur de chaleur : un grand réservoir d'eau traversé par des tubes en U dans lesquels circule l'eau du circuit primaire.", "s": [2] },
+          { "l": "Rôle", "t": "Passer la chaleur du circuit primaire au circuit secondaire pour fabriquer de la vapeur, sans que les deux eaux se mélangent. L'eau du circuit primaire ne sort jamais du réacteur.", "s": [0, 6] },
+          { "l": "Fonctionnement général", "t": "L'eau chaude du primaire circule dans les tubes. À leur contact, l'eau du secondaire s'échauffe et se transforme en vapeur, qui part vers la turbine.", "s": [5, 2] },
+          { "l": "Nombre", "t": "Un réacteur compte plusieurs générateurs de vapeur, de 2 à 4 selon les modèles décrits par la NRC.", "s": [1] },
+          { "l": "Relations avec les autres équipements", "t": "Il reçoit l'eau chaude de la cuve (circuit primaire), la lui renvoie plus froide, et fournit la vapeur à la turbine. L'eau issue du condenseur lui revient pour être de nouveau chauffée.", "s": [0] }
+        ] }
+      ]
+    },
+    "turbine": {
+      "titre": "Turbine",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Machine tournante entraînée par la pression de la vapeur.", "s": [32] },
+          { "l": "Rôle", "t": "Transformer l'énergie de la vapeur en mouvement de rotation (énergie mécanique).", "s": [32] },
+          { "l": "Fonctionnement général", "t": "La vapeur produite au générateur de vapeur est envoyée à la turbine par une conduite. La vapeur qui n'a pas servi est évacuée vers le condenseur.", "s": [0] },
+          { "l": "Relations avec les autres équipements", "t": "Elle entraîne l'alternateur. Ce qui sort de la turbine passe au condenseur, qui le remet à l'état liquide.", "s": [0, 32] }
+        ] }
+      ]
+    },
+    "alternateur": {
+      "titre": "Alternateur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Machine qui transforme un mouvement de rotation en courant électrique alternatif.", "s": [32] },
+          { "l": "Rôle", "t": "Produire l'électricité de la centrale à partir de l'énergie fournie par la turbine.", "s": [32] },
+          { "l": "Fonctionnement général", "t": "La turbine l'entraîne ; grâce à l'énergie qu'elle fournit, il produit un courant alternatif.", "s": [32] },
+          { "l": "Relations avec les autres équipements", "t": "Il reçoit son mouvement de la turbine et envoie son courant au transformateur.", "s": [4] }
+        ] }
+      ]
+    },
+    "transformateur": {
+      "titre": "Transformateur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Appareil qui élève la tension du courant électrique produit par l'alternateur.", "s": [4] },
+          { "l": "Rôle", "t": "Permettre le transport de l'électricité : à très haute tension, le courant circule dans les lignes avec un minimum de pertes.", "s": [4, 28] },
+          { "l": "Relations avec les autres équipements", "t": "Il est placé entre l'alternateur et les lignes à très haute tension.", "s": [4] }
+        ] }
+      ]
+    },
+    "lignes": {
+      "titre": "Lignes à très haute tension",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Lignes électriques portées par des pylônes, qui relient la centrale au réseau électrique.", "s": [4, 29] },
+          { "l": "Rôle", "t": "Transporter l'électricité produite vers le réseau et les consommateurs.", "s": [4, 28] },
+          { "l": "Relations avec les autres équipements", "t": "Elles prolongent le transformateur, qui élève la tension du courant avant son transport.", "s": [4] }
+        ] }
+      ]
+    },
+    "condenseur": {
+      "titre": "Condenseur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Échangeur de chaleur où la vapeur sortant de la turbine redevient de l'eau liquide.", "s": [0] },
+          { "l": "Rôle", "t": "Condenser la vapeur pour pouvoir la renvoyer vers le générateur de vapeur, et évacuer vers le circuit de refroidissement la chaleur qui n'a pas servi.", "s": [0, 1] },
+          { "l": "Fonctionnement général", "t": "De l'eau froide du circuit de refroidissement circule dans des tubes ; à leur contact, la vapeur se condense. Le condenseur fonctionne sous vide. L'eau obtenue est pompée, réchauffée, puis renvoyée au générateur de vapeur.", "s": [1, 0] },
+          { "l": "Relations avec les autres équipements", "t": "Il reçoit la vapeur de la turbine et l'eau du circuit de refroidissement. La chaleur traverse la paroi des tubes : l'eau de refroidissement et l'eau du circuit secondaire restent séparées.", "s": [1] }
+        ] }
+      ]
+    },
+    "tour": {
+      "titre": "Tour aéroréfrigérante",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Grande tour dans laquelle l'eau chauffée au condenseur est refroidie au contact de l'air. On l'appelle aussi aéroréfrigérant.", "s": [5, 27] },
+          { "l": "Rôle", "t": "Évacuer la chaleur dans l'atmosphère quand la centrale ne dispose pas d'assez d'eau pour refroidir directement. Elle n'est pas nécessaire à toutes les centrales : celles qui disposent de beaucoup d'eau, en bord de mer par exemple, peuvent refroidir directement.", "s": [6, 12] },
+          { "l": "Fonctionnement général", "t": "L'eau est pulvérisée dans la tour et refroidie par un courant d'air ascendant. Jusqu'à 5 % environ du débit s'évapore ; le reste revient au condenseur.", "s": [12, 27] },
+          { "l": "Le panache blanc", "t": "Ce n'est pas de la fumée mais de la vapeur d'eau. Elle vient du circuit de refroidissement, dont l'eau ne passe jamais dans le réacteur.", "s": [5, 6] },
+          { "l": "Relations avec les autres équipements", "t": "Elle reçoit l'eau tiède du condenseur et lui renvoie de l'eau refroidie ; elle appartient au circuit de refroidissement.", "s": [5] }
+        ] }
+      ]
+    },
+    "primaire": {
+      "titre": "Circuit primaire",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Circuit fermé d'eau sous pression qui traverse le cœur du réacteur. Il comprend la cuve, les générateurs de vapeur, les pompes, le pressuriseur et les tuyauteries.", "s": [1, 6] },
+          { "l": "Rôle", "t": "Transférer la chaleur du combustible vers les générateurs de vapeur. Il sert aussi à retenir les produits de fission qui s'échapperaient du combustible.", "s": [1] },
+          { "l": "Fonctionnement général", "t": "Des pompes électriques font circuler l'eau, additionnée d'acide borique. Elle atteint plus de 300 °C selon la World Nuclear Association et reste liquide grâce à la pression que maintient le pressuriseur.", "s": [0, 2, 30] },
+          { "l": "Relations avec les autres équipements", "t": "Il cède sa chaleur au circuit secondaire à travers les tubes du générateur de vapeur. Les deux eaux ne se mélangent pas, et l'eau du primaire ne sort jamais du réacteur.", "s": [2, 6] },
+          { "l": "Sur le schéma", "t": "Rouge-orange." }
+        ] }
+      ]
+    },
+    "secondaire": {
+      "titre": "Circuit secondaire",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Circuit d'eau et de vapeur qui reçoit la chaleur du générateur de vapeur et entraîne la turbine.", "s": [0] },
+          { "l": "Rôle", "t": "Transformer la chaleur en mouvement, puis en électricité.", "s": [0, 32] },
+          { "l": "Fonctionnement général", "t": "L'eau devient vapeur dans le générateur de vapeur. La vapeur fait tourner la turbine, qui entraîne l'alternateur. Elle est ensuite condensée dans le condenseur, puis l'eau est pompée, réchauffée et renvoyée au générateur de vapeur.", "s": [0] },
+          { "l": "Relations avec les autres équipements", "t": "Il touche le circuit primaire seulement à travers les tubes du générateur de vapeur, et le circuit de refroidissement seulement à travers les tubes du condenseur : aucun mélange d'eau.", "s": [1, 2] },
+          { "l": "Sur le schéma", "t": "Bleu." }
+        ] }
+      ]
+    },
+    "refroidissement": {
+      "titre": "Circuit de refroidissement",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Troisième circuit d'eau : il passe dans les tubes du condenseur et évacue la chaleur dont la centrale n'a plus l'usage.", "s": [5, 1] },
+          { "l": "Rôle", "t": "Condenser la vapeur du circuit secondaire en lui prenant sa chaleur, puis rejeter cette chaleur dans l'environnement.", "s": [1, 12] },
+          { "l": "Deux montages", "t": "Refroidissement direct : l'eau est prélevée dans un fleuve ou la mer, traverse le condenseur et y est rejetée. Refroidissement avec tour : l'eau chauffée est refroidie dans une tour aéroréfrigérante puis renvoyée au condenseur.", "s": [12, 5] },
+          { "l": "Effets sur le milieu", "t": "Un refroidissement direct prélève beaucoup d'eau, la réchauffe, y ajoute des produits biocides, puis la rejette.", "s": [13] },
+          { "l": "Relations avec les autres équipements", "t": "Il est relié au condenseur, à la source d'eau et, selon le cas, à la tour aéroréfrigérante.", "s": [5] },
+          { "l": "Sur le schéma", "t": "Turquoise." }
+        ] }
+      ]
+    },
+    "source": {
+      "titre": "Source d'eau froide",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Fleuve, rivière ou mer d'où le circuit de refroidissement tire son eau et où il la rejette.", "s": [5, 12] },
+          { "l": "Rôle", "t": "Fournir l'eau froide qui permet de condenser la vapeur. Rien n'oblige à installer une centrale loin de la côte, où l'eau de mer permet un refroidissement direct.", "s": [12] },
+          { "l": "Effets sur le milieu", "t": "Le prélèvement, le réchauffement et les rejets modifient la qualité de l'eau du milieu.", "s": [13] }
+        ] }
+      ]
+    },
+    "batiment": {
+      "titre": "Bâtiment réacteur",
+      "sections": [
+        { "titre": "Comprendre", "lignes": [
+          { "l": "Définition", "t": "Bâtiment de la zone nucléaire qui abrite le réacteur, le circuit primaire, le pressuriseur et les générateurs de vapeur. Il est distinct de la salle des machines (zone non nucléaire), qui abrite la turbine, l'alternateur et le condenseur.", "s": [5] },
+          { "l": "Rôle", "t": "Son enceinte de confinement est l'une des trois barrières qui retiennent la radioactivité : la gaine du combustible, le circuit primaire, l'enceinte du bâtiment réacteur.", "s": [16] },
+          { "l": "Fonctionnement général", "t": "Selon la NRC, son revêtement d'acier forme une barrière étanche à la vapeur ; des ventilateurs-refroidisseurs et un système d'aspersion servent à réduire la température et la pression après un accident.", "s": [1] },
+          { "l": "Relations avec les autres équipements", "t": "La conduite de vapeur et la conduite d'eau d'alimentation relient le générateur de vapeur à la salle des machines.", "s": [5] }
+        ] }
+      ]
+    },
+    "essentiel": {
+      "titre": "L'essentiel sur la centrale",
+      "sections": [
+        { "titre": "Le principe", "lignes": [
+          { "l": "La fission", "t": "Un noyau d'uranium 235 qui reçoit un neutron se divise. La division libère de l'énergie (environ 200 MeV) et des neutrons, qui peuvent provoquer d'autres fissions : c'est la réaction en chaîne.", "s": [14, 29, 3] },
+          { "l": "Le rôle de l'eau", "t": "Dans les réacteurs à eau légère, l'eau est à la fois le fluide qui transporte la chaleur et le modérateur, c'est-à-dire la matière qui ralentit les neutrons pour entretenir la réaction en chaîne.", "s": [30, 31] },
+          { "l": "De la fission à la chaleur", "t": "La chaleur libérée par la fission est transmise à l'eau du circuit primaire.", "s": [0] },
+          { "l": "De la chaleur au mouvement", "t": "La chaleur du primaire fait bouillir l'eau du secondaire dans le générateur de vapeur. La pression de la vapeur fait tourner la turbine.", "s": [0, 32] },
+          { "l": "De la rotation à l'électricité", "t": "La turbine entraîne l'alternateur, qui produit un courant alternatif ; le transformateur en élève la tension avant son transport.", "s": [32, 4] },
+          { "l": "Le refroidissement", "t": "La vapeur est condensée dans le condenseur par l'eau du circuit de refroidissement, qui rejette la chaleur dans une rivière, la mer ou, par évaporation, dans l'air d'une tour.", "s": [0, 12] }
+        ] },
+        { "titre": "Fission et fusion", "lignes": [
+          { "l": "Principe", "t": "La fission casse un noyau lourd (uranium). La fusion assemble deux noyaux légers, par exemple le deutérium et le tritium.", "s": [14, 15] },
+          { "l": "Énergie libérée", "t": "Environ 200 MeV pour la fission d'un noyau d'uranium 235, contre 17,6 MeV pour une fusion deutérium-tritium. À masse égale, la fusion deutérium-tritium libère plus de quatre fois l'énergie de la fission de l'uranium.", "s": [14] },
+          { "l": "Où en est-on", "t": "La fission alimente des centrales en service dans le monde. Pour la fusion, les conditions d'une production d'énergie exploitable ne sont pas encore réunies : l'installation américaine NIF a atteint l'« ignition » en laboratoire, mais sur des durées inférieures à une seconde.", "s": [15, 33] },
+          { "l": "Déchets", "t": "Selon le Parlement européen, la fusion produirait des déchets de faible et moyenne activité, et non de haute activité comme la fission.", "s": [15] }
+        ] },
+        { "titre": "Le combustible et son cycle", "lignes": [
+          { "l": "Avant le réacteur", "t": "Extraction et traitement du minerai d'uranium, conversion, enrichissement, puis fabrication du combustible : c'est l'amont du cycle.", "s": [7] },
+          { "l": "Après le réacteur", "t": "Le combustible usé est entreposé. Il peut être retraité : il contient environ 96 % d'uranium, 1 % de plutonium et 3 % de déchets.", "s": [7, 8] },
+          { "l": "Cycle ouvert ou fermé", "t": "Si le combustible usé n'est pas retraité, on parle de cycle ouvert ; s'il est retraité et en partie réutilisé, de cycle fermé. Le MOX, fabriqué à partir de plutonium recyclé, représente près de 5 % du combustible neuf utilisé dans le monde.", "s": [34, 25] }
+        ] },
+        { "titre": "Les déchets radioactifs", "lignes": [
+          { "l": "Classement", "t": "En France, l'Andra classe les déchets selon leur activité et leur durée de vie : haute activité (HA), moyenne activité à vie longue (MA-VL), faible activité à vie longue (FA-VL), faible et moyenne activité à vie courte (FMA-VC), très faible activité (TFA).", "s": [10] },
+          { "l": "Volumes en France", "t": "À fin 2020, l'Andra comptait environ 1,7 million de m³ de déchets, toutes activités confondues (pas seulement les centrales) : HA 4 190 m³ ; MA-VL 42 900 m³ ; FA-VL 93 800 m³ ; FMA-VC 971 000 m³ ; TFA 586 000 m³.", "s": [10] },
+          { "l": "Volume et radioactivité", "t": "Les déchets HA et MA-VL représentent environ 3 % du volume, mais plus de 99 % de la radioactivité.", "s": [26] },
+          { "l": "Gestion", "t": "Les déchets de très faible activité et de faible et moyenne activité à vie courte vont dans des centres de stockage de surface (Manche, Aube). Pour les plus actifs, un stockage en couche géologique profonde est prévu (projet Cigéo).", "s": [35] }
+        ] },
+        { "titre": "La sûreté nucléaire", "lignes": [
+          { "l": "Trois fonctions", "t": "Dans toutes les situations, il faut contrôler la réactivité, refroidir le combustible et confiner les matières radioactives.", "s": [16] },
+          { "l": "Trois barrières", "t": "Les matières radioactives sont retenues par la gaine du combustible, le circuit primaire et l'enceinte du bâtiment réacteur.", "s": [16] },
+          { "l": "Défense en profondeur", "t": "L'AIEA décrit cinq niveaux de défense successifs, qui doivent chacun être efficaces indépendamment des autres. Les premiers cherchent à éviter les incidents ; les derniers limitent les conséquences en cas de rejet.", "s": [17] }
+        ] },
+        { "titre": "Impacts sur l'environnement", "lignes": [
+          { "l": "Climat", "t": "La fission ne produit pas de CO₂ ; sur tout le cycle de vie (construction, combustible, démantèlement), le nucléaire émet quelques grammes d'équivalent CO₂ par kWh. La médiane d'une synthèse du GIEC est de 12 g par kWh, proche de l'éolien.", "s": [11] },
+          { "l": "Eau", "t": "Un refroidissement direct prélève beaucoup d'eau, la réchauffe et y ajoute des biocides. Avec une tour, 3 à 5 % environ de l'eau est consommée par évaporation et doit être remplacée.", "s": [13, 12] },
+          { "l": "Déchets", "t": "Voir la rubrique sur les déchets radioactifs ci-dessus : leur gestion s'étend sur de très longues durées." }
+        ] },
+        { "titre": "Avantages et limites", "lignes": [
+          { "l": "Avantages", "t": "Une électricité sans émission de CO₂ au moment de la fission, avec des émissions sur le cycle de vie comparables à celles de l'éolien. Le nucléaire produit environ 9 % de l'électricité mondiale.", "s": [11, 30] },
+          { "l": "Limites", "t": "La gestion des déchets sur de très longues durées, le besoin d'eau de refroidissement, des barrières de sûreté multiples à entretenir, et des chantiers longs : en moyenne 6 à 7 ans entre le premier béton et le raccordement au réseau.", "s": [13, 16, 18] }
+        ] },
+        { "titre": "Les filières de réacteurs", "lignes": [
+          { "l": "Réacteur à eau sous pression (REP)", "t": "Statut : commercial, filière dominante. Eau ordinaire sous pression, générateur de vapeur, deux circuits fermés. Fin 2024, 313 des 440 réacteurs en exploitation dans le monde étaient de ce type, et la plupart des réacteurs en construction le sont aussi.", "s": [19, 18] },
+          { "l": "Réacteur à eau bouillante (REB)", "t": "Statut : commercial. L'eau bout directement dans la cuve et la vapeur va à la turbine : il n'y a pas de générateur de vapeur. Selon la World Nuclear Association, les deux seuls REB en construction sont au Japon.", "s": [3, 30, 18] },
+          { "l": "Réacteurs à neutrons rapides (RNR)", "t": "Statut : quelques unités en service, entre prototype, démonstration et exploitation. Ils n'utilisent pas l'eau comme fluide de refroidissement (sodium pour les exemples ci-dessous). L'AIEA compte cinq réacteurs rapides en service : BN-600, BN-800 et BOR-60 en Russie, FBTR en Inde, CEFR en Chine. En 2025, l'AIEA classe le BN-800 comme commercial et le BN-600 comme prototype. Le CFR-600 chinois est un démonstrateur de 600 MWe, en service depuis 2023. Intérêt avancé : mieux utiliser le combustible et réduire les déchets.", "s": [20, 22, 21] },
+          { "l": "Petits réacteurs modulaires (SMR)", "t": "Statut : premiers exemplaires en service, la plupart des projets en développement ou à l'étude. Un SMR est un réacteur d'au plus 300 MWe environ, conçu pour être fabriqué par modules en usine. Selon l'AIE, la Chine exploite un SMR terrestre et la Russie un SMR flottant ; presque tous les réacteurs en construction sont de grande taille.", "s": [23, 24] },
+          { "l": "Lecture du comparatif", "t": "« Commercial » : exploité à grande échelle pour produire de l'électricité. « Prototype, démonstration » : quelques exemplaires pour valider la technologie. « En développement ou à l'étude » : projets non encore en service. Les statuts évoluent : ils datent des sources citées." }
+        ] },
+        { "titre": "Cadre de ce module", "lignes": [
+          { "l": "Un schéma pédagogique", "t": "Le schéma est volontairement simplifié. Il ne représente aucune installation réelle et ne donne aucune consigne pour construire, modifier ou conduire une installation nucléaire." }
+        ] }
+      ]
+    }
+  }
+}

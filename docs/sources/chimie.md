@@ -14,3 +14,15 @@ Format : titre — lien — licence — fiabilité. Affichage : uniquement dans 
 - Production 2025 — USGS Mineral Commodity Summaries 2026 (<https://doi.org/10.3133/mcs2026>, domaine public), reprise en CSV <https://datahub.io/core/world-mineral-production> (`scripts/chimie/production.py`) — estimations ; 39 éléments ; « autres pays » exclus du classement. Remplace les anciens pays producteurs et taux de recyclage de mendeleev (retirés, car non sourcés précisément).
 
 Limites : Z ≥ 104 : propriétés non mesurées et prévisions publiées en désaccord (ex. masse volumique prévue du rutherfordium de 17 à 23 g/cm³) : rien n'est écrit (règle de désaccord) ; résistivité absente pour les non-métaux, lanthanides lourds et actinides (pas de valeur à 293 K claire) ; dureté absente pour les gaz, liquides et éléments sans mesure.
+
+## Fonctionnement d'une centrale nucléaire (2026-12-31)
+Les 36 sources sont listées avec titre et lien dans `public/data/chimie/centrale-nucleaire.json` (champ `sources`) et dans la page « Sources » ; chaque ligne de fiche renvoie à ses sources (`s`). Principales, par sujet :
+- Fonctionnement d'un réacteur à eau sous pression, pressuriseur, générateur de vapeur, condenseur sous vide, confinement : U.S. NRC (*Pressurized Water Reactors*, *Reactor Concepts Manual*, cours PWR) — agence de réglementation, domaine public — fiabilité : référence.
+- Circuits, tour aéroréfrigérante, transformateur, alternateur : EDF (pages de fonctionnement et brochure 2021), ASNR (exposition), Larousse — exploitant, autorité et dictionnaire — fiabilité : bonne (exploitant pour les schémas de principe).
+- Fission (200 MeV), fusion (17,6 MeV), refroidissement, cycle du combustible, filières, SMR, réacteurs rapides, chiffres du parc : World Nuclear Association — association professionnelle — fiabilité : bonne, à recouper pour les statuts (AIEA : *World Status of Fast Reactors*, bulletin ; AIE : *Global Energy Review 2026* pour les SMR en service).
+- Sûreté (trois fonctions fondamentales, trois barrières, cinq niveaux de défense en profondeur) : AIEA — référence.
+- Déchets (volumes à fin 2020, classes) : Andra, *Les essentiels 2022* (publié par l'ASN) — référence pour la France ; la part « 3 % du volume, plus de 99 % de la radioactivité » vient de Connaissance des Énergies d'après l'Andra — source secondaire, à remplacer par le rapport de l'Andra si on le retrouve.
+- Émissions : médiane de 12 g d'équivalent CO₂/kWh du GIEC, telle que reprise par la WNA — fiabilité : bonne (valeur d'une synthèse du GIEC citée par l'association, non relue dans le rapport lui-même).
+- Fusion : Parlement européen (EPRS, 2026), US ITER/ORNL (NIF, ignition sur moins d'une seconde).
+- Pistes non reprises comme preuve : Wikipédia (REB, REP, réacteurs rapides), jechange.fr, enseignons.be, supports de cours en ligne.
+- Non écrits faute de source solide : pressions et températures chiffrées du circuit secondaire, puissances des réacteurs, kilovolts des lignes, statut précis de chaque projet de SMR.

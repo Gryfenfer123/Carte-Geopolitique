@@ -175,4 +175,5 @@ Ce qui est **déjà solide** : TypeScript passe en mode `strict` sans aucune err
 déploiement est reproductible et bloqué en cas d'échec ; la logique des frises est isolée
 dans un fichier pur.
 
+| `centrale/` | Chimie › « Fonctionnement d'une centrale nucléaire » (schéma pédagogique d'un réacteur à eau sous pression) : `outil.ts` (vue plein écran, commandes pause/reprise/recommencer, légende, fenêtre de fiche et édition, zoom = copie du morceau de schéma), `scene.ts` (dessin SVG constant, 3 circuits en 3 couleurs, zones cliquables `data-fiche`, listes `EQUIPEMENTS`/`CIRCUITS`), `centrale.css` ; réutilise les classes `bio-*` de `biologie/biologie.css` ; textes et sources `public/data/chimie/centrale-nucleaire.json` ; modifications dans `carte_fiches` (catégorie `chimie-centrale`, aucune migration) ; test `npm run test:centrale` |
 | `chimie*.ts` | Chimie (Encyclopédie › Sciences) : `chimieModel` (logique pure, testée), `chimieDonnees` (JSON), `chimieOutil` (tableau, modes), `chimieFiche` (fenêtre flottante + édition), `chimieSvg`, `chimieDossier` (accroche), `chimie.css` ; données `public/data/chimie/elements.json` |
