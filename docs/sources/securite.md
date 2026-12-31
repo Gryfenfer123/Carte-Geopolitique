@@ -16,3 +16,9 @@ Essai du 2026-12-29 (version construite, Chrome sans écran) : carte, fiche pays
 | Adresse de GitHub, Inc. et téléphone | RIPE NCC, liste des membres | https://www.ripe.net/membership/member-support/list-of-members/us/github/ | Registre tenu par le RIPE |
 | Raison sociale de l'hébergeur de la base | Supabase, politique de confidentialité | https://supabase.com/privacy | Officielle |
 | Adresse de Supabase Pte. Ltd. | Reprises du registre ACRA de Singapour | https://www.companies.sg/business/202005760H/SUPABASE-PTE-LTD ; https://recordowl.com/company/supabase-pte-ltd ; https://sg.ltddir.com/companies/supabase-pte-ltd/ | Secondaire (même registre d'origine), à revérifier avant ouverture |
+
+## Contrôle avant mise en ligne (2026-12-31)
+
+| Sujet | Source | Lien | Fiabilité |
+|---|---|---|---|
+| Version précise des actions utilisées pour publier le site | Étiquettes des dépôts officiels `actions/*` (relevées par `git ls-remote`) | https://github.com/actions/checkout/releases ; https://github.com/actions/setup-node/releases ; https://github.com/actions/upload-pages-artifact/releases ; https://github.com/actions/deploy-pages/releases | Officielle |

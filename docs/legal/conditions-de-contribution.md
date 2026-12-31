@@ -61,7 +61,7 @@ Le site s'efforce de fournir des informations sourcées, mais ne garantit pas l'
 ## 10. Modifications et droit applicable
 Ces conditions peuvent évoluer ; tout changement important vous est notifié. Droit français.
 
-## 10. Protection de l'ensemble des données du site
+## 11. Protection de l'ensemble des données du site
 Le site protège **l'ensemble de ses données**, pas seulement vos contributions : base de données, textes, organisation et mise en forme, code.
 - **Interdit sans autorisation écrite des éditeurs** : extraire ou copier en masse (automatiquement ou non), republier, revendre, ou intégrer à un autre service ; **entraîner, affiner ou alimenter un système d'intelligence artificielle** (y compris par collecte automatique) ; contourner les limites techniques du site.
 - **Autorisé** : consulter, citer brièvement avec mention du site, utiliser les exports proposés dans l'interface pour un usage personnel ou d'étude.

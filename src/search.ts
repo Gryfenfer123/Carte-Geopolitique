@@ -31,6 +31,7 @@ import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
 import { tamponMemoire } from "./memoireDonnees";
 import { confirmerSuppression } from "./confirmerSuppression";
+import { lienSur } from "./liensSurs";
 import { installerRechercheSources } from "./rechercheSources";
 import { installerSourcesImages, chercherImages } from "./sourcesImages";
 
@@ -720,7 +721,7 @@ export function initSearchSystem(deps: {
       const left = document.createElement("span");
       if (s.url) {
         const a = document.createElement("a");
-        a.href = s.url;
+        a.href = lienSur(s.url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = s.label;
@@ -773,7 +774,7 @@ export function initSearchSystem(deps: {
       row.appendChild(btn);
       if (source.url) {
         const link = document.createElement("a");
-        link.href = source.url;
+        link.href = lienSur(source.url);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "↗";
