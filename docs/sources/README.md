@@ -8,6 +8,11 @@ signale comme « à sourcer » et on ne l'affiche pas comme acquis).
 Un jour, ces fichiers serviront à écrire le grand document de sources du projet. Il faut donc que
 chaque ligne soit utilisable seule, des mois plus tard.
 
+## Ces tableaux sont affichés sur le site
+
+Depuis le 2026-12-31, la page « Sources » reprend le titre, le lien, l'usage et la licence de chaque ligne de tableau.
+N'écrire dans ces colonnes que ce qu'un lecteur peut lire (pas de note de travail ni de nom de personne du projet).
+
 ## Barème de preuve (décidé par Martin le 2026-11-02) — il PRIME sur le reste
 Martin veut des données **sursourcées, surrecoupées, uniquement des faits non contestés, issus de la littérature
 universitaire** (précisé le 2026-12-26 : « très vérifié », tout type de source). Il est inconcevable de publier quelque chose de faux ou d'approximatif.
