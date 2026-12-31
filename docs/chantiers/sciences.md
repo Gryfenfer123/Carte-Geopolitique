@@ -1,0 +1,9 @@
+# Journal — chantier sciences
+
+Demande de Martin (2026-12-31) : trois modules interactifs (Sciences de la Terre, centrale nucléaire dans Chimie, arbre de l'évolution dans Biologie). Les parties 1 à 3 de son texte n'étaient pas dans le message : construits d'après la liste de tests et l'arborescence, à ajuster s'il les envoie.
+
+Mécanique commune : `src/outilScientifique.ts` (plein écran, fiches au centre, titre/image/légende/textes modifiables, rubrique réservée `__entete` dans `carte_fiches`). Le cycle de l'eau et du carbone l'utilisent aussi. La carte des plaques tectoniques citée par Martin n'est pas encore dans le dépôt.
+
+## Dernières nouvelles (la plus récente en haut)
+
+- **2026-12-31** : dossier « Sciences de la Terre » (`sciences_v1`, exécutée), coupe de la Terre (deux découpages) et de l'atmosphère (comparateur). Vérifié : construction, ouverture, fiches, écran d'ordinateur sans session. Non vérifié : enregistrement avec un compte modérateur, envoi d'image, vrai téléphone.

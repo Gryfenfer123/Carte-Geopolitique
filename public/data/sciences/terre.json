@@ -1,0 +1,329 @@
+{
+ "sources": [
+  {
+   "titre": "USGS, This Dynamic Earth : Inside the Earth",
+   "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+  },
+  {
+   "titre": "CEA, Clefs CEA n° 57, mémo « Structure interne de la Terre » (2008)",
+   "url": "https://www.cea.fr/multimedia/Documents/publications/clefs-cea/archives/fr/clefs200857memoA.pdf"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "Lire la coupe de la Terre",
+   "sections": [
+    {
+     "titre": "Deux façons de découper",
+     "lignes": [
+      {
+       "l": "Composition chimique",
+       "t": "Croûte, manteau, noyau : on range les roches et les métaux selon ce qui les compose."
+      },
+      {
+       "l": "Comportement mécanique",
+       "t": "Lithosphère rigide, asthénosphère qui se déforme lentement, puis le reste : on range les couches selon leur résistance."
+      }
+     ]
+    },
+    {
+     "titre": "Dimensions",
+     "lignes": [
+      {
+       "l": "Diamètre moyen",
+       "t": "Environ 12 750 km."
+      },
+      {
+       "l": "Échelle du schéma",
+       "t": "Les profondeurs sont à peu près à l'échelle, sauf la croûte et la lithosphère, très épaissies pour rester visibles."
+      }
+     ]
+    },
+    {
+     "titre": "Comment on le sait",
+     "lignes": [
+      {
+       "l": "Méthode",
+       "t": "Personne n'a jamais atteint le manteau : l'intérieur de la Terre est reconstitué surtout à partir des ondes des séismes, qui changent de vitesse ou de direction d'une couche à l'autre."
+      },
+      {
+       "l": "Degré de certitude",
+       "t": "Les profondeurs des grandes limites sont déduites de mesures sismiques. Les températures et les densités du noyau sont des estimations."
+      }
+     ]
+    }
+   ]
+  },
+  "croute": {
+   "titre": "La croûte",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Sous les continents",
+       "t": "Environ 30 km en moyenne, jusqu'à une centaine de km sous les grands massifs montagneux. Elle est surtout granitique, parfois couverte de roches sédimentaires."
+      },
+      {
+       "l": "Sous les océans",
+       "t": "Environ 5 à 8 km, faite de basaltes."
+      },
+      {
+       "l": "État",
+       "t": "Solide, rigide et cassante."
+      },
+      {
+       "l": "Limite basse",
+       "t": "La discontinuité de Mohorovičić (le « Moho »)."
+      }
+     ]
+    }
+   ]
+  },
+  "manteau-sup": {
+   "titre": "Le manteau supérieur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "Sous la croûte jusqu'à environ 670 km."
+      },
+      {
+       "l": "Composition",
+       "t": "Surtout des péridotites, riches en fer et en magnésium."
+      },
+      {
+       "l": "État",
+       "t": "Des roches solides qui se déforment très lentement. Il est moins rigide que le manteau inférieur dans sa partie haute (l'asthénosphère)."
+      }
+     ]
+    }
+   ]
+  },
+  "manteau-inf": {
+   "titre": "Le manteau inférieur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "D'environ 670 km à environ 2 900 km."
+      },
+      {
+       "l": "Composition",
+       "t": "Surtout des minéraux de type pérovskite."
+      },
+      {
+       "l": "État",
+       "t": "Solide."
+      },
+      {
+       "l": "Limite basse",
+       "t": "La discontinuité de Gutenberg, frontière avec le noyau."
+      }
+     ]
+    },
+    {
+     "titre": "Manteau entier",
+     "lignes": [
+      {
+       "l": "Volume",
+       "t": "Environ 84 % du volume de la Terre."
+      },
+      {
+       "l": "Température (estimation)",
+       "t": "Plus de 1 200 °C."
+      }
+     ]
+    }
+   ]
+  },
+  "noyau-ext": {
+   "titre": "Le noyau externe",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "D'environ 2 900 à 5 100 km."
+      },
+      {
+       "l": "État",
+       "t": "Liquide."
+      },
+      {
+       "l": "Composition",
+       "t": "Surtout du fer (environ 80 %), avec du nickel et des éléments plus légers."
+      },
+      {
+       "l": "Température (estimation)",
+       "t": "Environ 4 000 °C."
+      },
+      {
+       "l": "Rôle",
+       "t": "Les mouvements de ce métal liquide créent le champ magnétique terrestre."
+      }
+     ]
+    }
+   ]
+  },
+  "noyau-int": {
+   "titre": "Le noyau interne (la graine)",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "D'environ 5 100 km jusqu'au centre, à 6 378 km."
+      },
+      {
+       "l": "État",
+       "t": "Solide et métallique : la pression le maintient solide malgré la chaleur."
+      },
+      {
+       "l": "Formation",
+       "t": "Il grossit par cristallisation du noyau externe."
+      },
+      {
+       "l": "Température (estimation)",
+       "t": "Plus de 5 000 °C."
+      }
+     ]
+    }
+   ]
+  },
+  "lithosphere": {
+   "titre": "La lithosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Ce qu'elle regroupe",
+       "t": "La croûte et le sommet rigide du manteau."
+      },
+      {
+       "l": "Épaisseur (ordre de grandeur)",
+       "t": "Une centaine de km : plus mince sous les océans et les régions volcaniques, jusqu'à environ 300 km sous certains continents. Les sources ne donnent pas toutes la même moyenne."
+      },
+      {
+       "l": "Plaques",
+       "t": "Elle est découpée en plaques tectoniques qui se déplacent les unes par rapport aux autres."
+      }
+     ]
+    }
+   ]
+  },
+  "asthenosphere": {
+   "titre": "L'asthénosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Position",
+       "t": "Dans le manteau supérieur, juste sous la lithosphère."
+      },
+      {
+       "l": "Comportement",
+       "t": "Chaude et déformable : les plaques glissent dessus. Ce n'est pas un océan de magma."
+      },
+      {
+       "l": "Limite basse",
+       "t": "Floue : elle n'est pas dessinée comme une frontière nette."
+      }
+     ]
+    }
+   ]
+  },
+  "manteau-profond": {
+   "titre": "Le manteau sous l'asthénosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Étendue",
+       "t": "De la base de l'asthénosphère jusqu'au noyau, vers 2 900 km."
+      },
+      {
+       "l": "Comportement",
+       "t": "Solide, plus résistant que l'asthénosphère ; il se déforme malgré tout très lentement sur des millions d'années."
+      }
+     ]
+    }
+   ]
+  },
+  "moho": {
+   "titre": "Discontinuité de Mohorovičić (Moho)",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Sépare",
+       "t": "La croûte et le manteau."
+      },
+      {
+       "l": "Profondeur",
+       "t": "En moyenne environ 30 km sous les continents, quelques km seulement sous le fond des océans."
+      },
+      {
+       "l": "Découverte",
+       "t": "1909, grâce aux ondes des séismes."
+      }
+     ]
+    }
+   ]
+  },
+  "gutenberg": {
+   "titre": "Discontinuité de Gutenberg",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Sépare",
+       "t": "Le manteau (solide) et le noyau externe (liquide)."
+      },
+      {
+       "l": "Profondeur",
+       "t": "Environ 2 900 km."
+      },
+      {
+       "l": "Histoire",
+       "t": "Localisée en 1912. Elle porte le nom du sismologue Beno Gutenberg."
+      }
+     ]
+    }
+   ]
+  },
+  "lehmann": {
+   "titre": "Discontinuité de Lehmann",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Sépare",
+       "t": "Le noyau externe (liquide) et le noyau interne (solide)."
+      },
+      {
+       "l": "Profondeur",
+       "t": "Environ 5 100 km."
+      },
+      {
+       "l": "Nom",
+       "t": "Celui de la sismologue Inge Lehmann."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

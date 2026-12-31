@@ -1,0 +1,40 @@
+/* Schémas des sciences de la Terre (chantier sciences). Le reste vient de biologie/biologie.css. */
+.terre-nom .bio-etiquette, .atmo-couche .atmo-nom { text-anchor: start; }
+.terre-nom .bio-etiquette { font-size: 17px; }
+.terre-detail { font: 500 13px var(--font-ui); fill: #cdd8f0; }
+.terre-trait { fill: none; stroke: #cdd8f0; stroke-width: 1.2; }
+.terre-pointilles { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 7 6; }
+.terre-courants path { fill: none; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.terre-conv { stroke: #ffd9a0; stroke-dasharray: 16 40; opacity: 0.8; animation: terre-tourne 14s linear infinite; }
+.terre-metal { stroke: #fff6c2; stroke-dasharray: 10 24; animation: terre-tourne 5s linear infinite; }
+.terre-inverse { animation-direction: reverse; }
+@keyframes terre-tourne { to { stroke-dashoffset: -224; } }
+.atmo-couche .atmo-nom { fill: #10243d; }
+.atmo-detail { font: 600 14px var(--font-ui); fill: #fff; paint-order: stroke; stroke: #10243d; stroke-width: 3px; }
+.atmo-pause { fill: none; stroke: #fff; stroke-width: 1.5; stroke-dasharray: 8 6; }
+.atmo-altitude { font: 600 13px var(--font-ui); text-anchor: end; fill: #fff; paint-order: stroke; stroke: #10243d; stroke-width: 3px; pointer-events: none; }
+.atmo-karman { fill: none; stroke: #ffd45c; stroke-width: 3; }
+.atmo-courbe { pointer-events: none; }
+.atmo-courbe path { fill: none; stroke: #ff6b57; stroke-width: 4; }
+.atmo-temp { font: 700 14px var(--font-ui); fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #a1241a; stroke-width: 4px; }
+.atmo-nuage { animation: atmo-derive 12s ease-in-out infinite alternate; }
+.atmo-avion { animation: atmo-vole 18s linear infinite; }
+.atmo-meteore { animation: atmo-file 3.5s ease-in infinite; }
+.atmo-aurore { animation: atmo-ondule 4s ease-in-out infinite alternate; }
+.atmo-satellite { animation: atmo-orbite 24s linear infinite; }
+@keyframes atmo-derive { to { transform: translateX(70px); } }
+@keyframes atmo-vole { from { transform: translate(-80px, 688px); } to { transform: translate(940px, 688px); } }
+@keyframes atmo-file { 0% { transform: translate(40px, -30px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-70px, 52px); opacity: 0; } }
+@keyframes atmo-ondule { from { opacity: 0.35; transform: translateY(0); } to { opacity: 0.85; transform: translateY(-10px); } }
+@keyframes atmo-orbite { from { transform: translate(-40px, 45px); } to { transform: translate(940px, 45px); } }
+@media (prefers-reduced-motion: reduce) { .atmo-avion { transform: translate(400px, 688px); } .atmo-satellite { transform: translate(600px, 45px); } }
+.sci-comparateur { margin: 0 16px 24px; padding: 14px 18px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: var(--d-paper); }
+.sci-comparateur h2 { margin: 0 0 8px; font: 700 20px/1.2 var(--font-display); }
+.sci-comparateur label { display: inline-flex; flex-direction: column; gap: 4px; margin: 0 12px 10px 0; font-size: 13px; color: var(--d-ink-2); }
+.sci-comparateur select { padding: 8px; font: 600 14px var(--font-ui); border-radius: var(--d-r-m); }
+.sci-table { overflow-x: auto; }
+.sci-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sci-table th, .sci-table td { padding: 8px; text-align: left; vertical-align: top; border-top: 1px solid var(--d-line-2); }
+.sci-resultat { margin: 0 0 8px; font-weight: 700; }
+/* Le schéma tient dans l'écran ; sur téléphone il défile de côté pour rester lisible. */
+.bio-scene svg.sci-svg { min-width: 620px; max-height: max(460px, calc(100vh - 150px)); }

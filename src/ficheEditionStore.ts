@@ -30,3 +30,15 @@ export async function retablirFiche(categorie: string, cle: string): Promise<voi
   if (error) throw error;
   if (!data?.length) throw new Error("Rien n'a été retiré (droits insuffisants ?).");
 }
+
+/** Toutes les fiches modifiées d'une catégorie, en une seule lecture (outils scientifiques). */
+export async function chargerFiches(categorie: string): Promise<Map<string, SectionEd[]>> {
+  const { data, error } = await supabase.from("carte_fiches").select("cle, sections").eq("categorie", categorie);
+  if (error) throw error;
+  const fiches = new Map<string, SectionEd[]>();
+  for (const l of (data ?? []) as { cle: string; sections: unknown }[]) {
+    const s = lireSections(l.sections);
+    if (s) fiches.set(l.cle, s);
+  }
+  return fiches;
+}

@@ -1,0 +1,243 @@
+{
+ "sources": [
+  {
+   "titre": "NASA Science, Earth's Atmosphere: A Multi-layered Cake",
+   "url": "https://science.nasa.gov/earth/earths-atmosphere/earths-atmosphere-a-multi-layered-cake/"
+  },
+  {
+   "titre": "NOAA, Layers of the atmosphere",
+   "url": "https://noaa.gov/node/8394"
+  },
+  {
+   "titre": "NOAA JetStream, Introduction to the Atmosphere",
+   "url": "https://www.noaa.gov/jetstream/atmosphere"
+  },
+  {
+   "titre": "Met Office, Earth's atmosphere",
+   "url": "https://weather.metoffice.gov.uk/climate/climate-explained/earths-atmosphere"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "Lire la coupe de l'atmosphère",
+   "sections": [
+    {
+     "titre": "Composition de l'air sec (mesures)",
+     "lignes": [
+      {
+       "l": "Azote",
+       "t": "Environ 78 %."
+      },
+      {
+       "l": "Oxygène",
+       "t": "Environ 21 %."
+      },
+      {
+       "l": "Argon",
+       "t": "Environ 0,9 %."
+      },
+      {
+       "l": "Dioxyde de carbone",
+       "t": "Environ 0,04 %, en hausse."
+      },
+      {
+       "l": "Vapeur d'eau",
+       "t": "Variable, non comptée dans l'air « sec »."
+      }
+     ]
+    },
+    {
+     "titre": "Les limites",
+     "lignes": [
+      {
+       "l": "Cinq couches",
+       "t": "Elles se distinguent surtout par la façon dont la température change avec l'altitude."
+      },
+      {
+       "l": "Altitudes approximatives",
+       "t": "Les limites varient selon la latitude, la saison et l'activité du Soleil, et les organismes n'arrondissent pas tous de la même façon."
+      },
+      {
+       "l": "Échelle du schéma",
+       "t": "Elle n'est pas proportionnelle : les hautes couches seraient des centaines de fois plus épaisses que la première."
+      }
+     ]
+    }
+   ]
+  },
+  "troposphere": {
+   "titre": "La troposphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "Du sol à environ 12 km en moyenne : près de 6 km aux pôles, jusqu'à 18-20 km à l'équateur."
+      },
+      {
+       "l": "Température (moyennes)",
+       "t": "D'environ 17 °C au sol à environ -51 °C à son sommet : elle baisse quand on monte."
+      },
+      {
+       "l": "Phénomènes",
+       "t": "Presque toute la météo : nuages, pluie, orages. Elle contient environ 99 % de la vapeur d'eau et c'est la couche la plus dense."
+      },
+      {
+       "l": "Limite haute",
+       "t": "La tropopause."
+      }
+     ]
+    }
+   ]
+  },
+  "stratosphere": {
+   "titre": "La stratosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "D'environ 12 à 50 km."
+      },
+      {
+       "l": "Température (moyennes)",
+       "t": "Elle monte avec l'altitude, d'environ -51 °C à environ -15 °C."
+      },
+      {
+       "l": "Pourquoi",
+       "t": "L'ozone absorbe les rayons ultraviolets du Soleil et réchauffe l'air."
+      },
+      {
+       "l": "Phénomènes",
+       "t": "Très peu de nuages ; les avions de ligne peuvent atteindre sa base."
+      },
+      {
+       "l": "Limite haute",
+       "t": "La stratopause."
+      }
+     ]
+    }
+   ]
+  },
+  "ozone": {
+   "titre": "La couche d'ozone",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "Concentration maximale entre environ 15 et 35 km, dans la stratosphère."
+      },
+      {
+       "l": "Rôle",
+       "t": "Elle absorbe une grande partie des rayons ultraviolets dangereux du Soleil."
+      },
+      {
+       "l": "Attention",
+       "t": "Ce n'est pas une couche d'ozone pur : l'ozone y reste un gaz très minoritaire."
+      }
+     ]
+    }
+   ]
+  },
+  "mesosphere": {
+   "titre": "La mésosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "D'environ 50 à 80-85 km selon les sources."
+      },
+      {
+       "l": "Température",
+       "t": "Elle baisse avec l'altitude. Son sommet est l'endroit le plus froid, autour de -85 à -90 °C."
+      },
+      {
+       "l": "Phénomènes",
+       "t": "La plupart des météores (« étoiles filantes ») s'y consument. Des nuages très hauts, dits noctulescents, se forment près du sommet."
+      },
+      {
+       "l": "Limite haute",
+       "t": "La mésopause."
+      }
+     ]
+    }
+   ]
+  },
+  "thermosphere": {
+   "titre": "La thermosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "D'environ 80-85 km à 600-700 km selon les sources."
+      },
+      {
+       "l": "Température",
+       "t": "Elle monte beaucoup, jusqu'à environ 2 000 °C près du sommet. L'air y est si rare qu'on ne ressentirait pourtant pas cette chaleur."
+      },
+      {
+       "l": "Phénomènes",
+       "t": "Les aurores polaires s'observent surtout ici ; la Station spatiale internationale y tourne. La partie chargée électriquement est appelée ionosphère."
+      },
+      {
+       "l": "Limite haute",
+       "t": "La thermopause."
+      }
+     ]
+    }
+   ]
+  },
+  "exosphere": {
+   "titre": "L'exosphère",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "D'environ 600-700 km à près de 10 000 km : il n'y a pas de frontière nette avec l'espace."
+      },
+      {
+       "l": "Gaz",
+       "t": "Extrêmement rares ; des particules s'échappent vers l'espace."
+      },
+      {
+       "l": "Phénomènes",
+       "t": "De nombreux satellites y circulent."
+      }
+     ]
+    }
+   ]
+  },
+  "karman": {
+   "titre": "La ligne de Kármán",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Altitude",
+       "t": "100 km."
+      },
+      {
+       "l": "Ce que c'est",
+       "t": "Une convention souvent utilisée pour dire où commence l'espace. Ce n'est pas la fin physique de l'atmosphère."
+      },
+      {
+       "l": "Position",
+       "t": "Dans la thermosphère."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
