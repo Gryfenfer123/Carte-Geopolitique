@@ -33,6 +33,9 @@
 .bud-ligne .cmps-v { text-align: right; }
 .bud-ligne.choisi { font-weight: 700; }
 .bud-rangs { max-width: 760px; margin-top: 12px; }
+.bud-ligne.large { grid-template-columns: minmax(120px, 34%) 1fr 92px; }
+.bud-detail summary { cursor: pointer; margin-top: 6px; color: var(--d-ink-2); font-size: 13px; text-decoration: underline; }
+.bud-detail h5 { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--d-ink-2); }
 .cmps label.bud-choix { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
 .bud-choix select { height: 38px; max-width: 420px; border: 1px solid var(--d-line); border-radius: var(--d-r-m); background: var(--d-paper); color: var(--d-ink); font: 600 15px var(--font-ui); padding: 0 10px; }
 
