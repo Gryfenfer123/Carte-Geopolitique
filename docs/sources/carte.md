@@ -260,7 +260,7 @@ Aucune base mondiale à la fois récente, libre de droits et avec coordonnées n
 | Positions (Canada, Australie, Brésil) | ICMM Global Mining Dataset v2 (nov. 2026), seulement les sites de confiance « High » | voir plus haut | CC BY 4.0 | multi-sources |
 
 Règles : les identifiants des deux bases USGS **ne correspondent pas** (le MYB 2024 a été renuméroté ; en Chine le même identifiant désigne des sites différents) → rapprochement **par le nom**, table relue à la main dans `scripts/ressources/usgs_diamant_uranium.py` (`MATCH`) ; **en cas de doute la mine est omise**. Jamais de position déduite d'une province. Exclus : sites génériques (« Mine in Lunda Norte », « Sites in various locations », mines artisanales), usines/enrichissement (Iran, Port Hope…), mines à plusieurs lignes ambiguës (Orange River, Namibie ; Marange, Chimanimani, Zimbabwe), « Kimberley Mine » en double (deux exploitants, même point). Total : **diamant 37, uranium 21**.
-**Manques connus (à dire à Martin) :** uranium — Kazakhstan (31 sites dans le MYB, environ 40 % de la production mondiale), Ouzbékistan, Russie, Ukraine, Tchéquie, Inde, Cigar Lake et Honeymoon (aucune position sourcée trouvée) ; diamant — Russie (24 lignes), Angola/RDC/Congo génériques, Canada (Gahcho Kué, Renard), Australie (Ellendale), Inde. Pistes : positions de Wikipédia/Wikidata (CC0) vérifiées par OSM/rapports d'exploitants, mine par mine ; les pages Wikipédia n'ont pas pu être interrogées depuis l'environnement (limite de requêtes). Grib (Russie) : Wikipédia donne 65,5075 N 41,4228 E mais une seule source, non retenue.
+**Manques connus au 2026-12-30** (uranium : remplacé par la section « Uranium : les mines en activité ») : uranium — Kazakhstan (31 sites dans le MYB, environ 40 % de la production mondiale), Ouzbékistan, Russie, Ukraine, Tchéquie, Inde, Cigar Lake et Honeymoon (aucune position sourcée trouvée) ; diamant — Russie (24 lignes), Angola/RDC/Congo génériques, Canada (Gahcho Kué, Renard), Australie (Ellendale), Inde. Pistes : positions de Wikipédia/Wikidata (CC0) vérifiées par OSM/rapports d'exploitants, mine par mine ; les pages Wikipédia n'ont pas pu être interrogées depuis l'environnement (limite de requêtes). Grib (Russie) : Wikipédia donne 65,5075 N 41,4228 E mais une seule source, non retenue.
 
 ### Pictogrammes des ressources (2026-12-30)
 - 4 pictogrammes **choisis par Martin** dans des jeux libres (récupérés via api.iconify.design) :
@@ -333,16 +333,40 @@ Consultés le 2026-12-30. Fiabilité : moyenne (collections de drapeaux, pas les
 Aucune donnée nouvelle : mêmes contours (Natural Earth), mêmes indicateurs, mêmes sources. Palettes ajoutées au choix
 (Reds, Blues, Greys) : ColorBrewer via d3 (voir plus haut). La méthode « adaptée aux grands écarts » (bornes en progression
 géométrique) est un réglage d'affichage, pas une donnée.
-## Uranium : 14 mines ajoutées (2026-12-31)
+## Uranium : les mines en activité (2026-12-31)
 
-Script `scripts/ressources/uranium_2026.py` (à relancer après `usgs_diamant_uranium.py`). Total uranium : 35, toujours partiel. Consulté le 2026-12-31.
+Demande de Martin : toutes les mines d'uranium **en activité** dans le monde. Script `scripts/ressources/uranium_2026.py`
+(à relancer après `usgs_diamant_uranium.py`) : il écrit la couche entière (60 points) et en retire les mines absentes des
+listes en activité (Cooke, Beverley, Benxi, Chongyi, Fuzhou, Lantian, Qinglong, Gachin, Akouta, Azelik). Consulté le 2026-12-31.
+
+**Liste et statut (quelles mines sont en activité)**
 
 | Donnée | Source | Lien | Licence | Fiabilité |
 |---|---|---|---|---|
-| Positions de 12 gisements du Kazakhstan | WISE Uranium Project, « Uranium Mine Ownership - Kazakhstan » (liens cartographiques) | https://www.wise-uranium.org/uokz.html | non précisée (coordonnées reprises comme faits) | organisme spécialisé ; contrôlé sur Inkai contre Cameco (écart d'environ 15 km) ; Akdala, Boudenovskoïé, Kharasan, Zaretchnoïé concordent avec les pages Wikipédia (piste, pas preuve) ; position **indicative** |
-| Existence, exploitant, district de ces gisements | SRK Consulting, Competent Person's Report Kazatomprom 2024 | https://www.kazatomprom.kz/storage/55/uk31126_kap_2024_cpr_letter.pdf | tous droits réservés (faits repris) | rapport d'expert publié par l'exploitant ; ne donne pas de coordonnées |
-| Position d'Inkai (45°20′ N, 67°30′ E) | Cameco, rapport technique NI 43-101 Inkai 2024 | https://www.cameco.com/sites/default/files/documents/Cameco-2024-Inkai-Technical%20Report.pdf | faits repris | exploitant, fait autorité |
-| Cigar Lake (UTM 13N 527220 / 6436470, converti) | Gouvernement de la Saskatchewan, SMDI n° 1856 | https://mineraldeposits.saskatchewan.ca/Home/Viewdetails/1856 | publication officielle | fait autorité |
-| Honeymoon : position / situation | WISE https://www.wise-uranium.org/uoaus.html ; gouvernement d'Australie-Méridionale https://www.energymining.sa.gov.au/industry/minerals-and-mining/mining/major-projects-and-mining-activities/major-operating-and-approved-mines/honeymoon-uranium-mine (75 km au nord-ouest de Broken Hill) | | publication officielle / non précisée | 2 sources concordantes |
+| Centres de production, exploitants (situation au 1er janvier 2025, mises à jour jusqu'à fin 2025) | AEN/OCDE et AIEA, « Uranium 2026: Resources, Production and Demand » (Livre rouge) | https://nucleus.iaea.org/sites/connect/UPCpublic/Documents/Uranium%202026_%20Resources,%20Production%20and%20Demand.pdf | © OCDE/AEN, faits repris | référence |
+| États-Unis : installations en activité | EIA, Domestic Uranium Production Report | https://www.eia.gov/uranium/production/quarterly/qupdtable4.php | domaine public | référence |
+| McClean Lake : reprise 2025 | World Nuclear News | https://wnn.world-nuclear.org/articles/mcclean-lake-mine-resumes-production-after-17-year-hiatus | faits | presse spécialisée |
+| Arlit : arrêt 2023, nationalisation 2025, reprise annoncée par la société d'État (volume inconnu) | WISE Uranium Project | https://www.wise-uranium.org/umopne.html | faits | une seule source |
+| Ross (Lance) : redémarrage en décembre 2024 | WISE Uranium Project | https://wise-uranium.org/umopuswy.html | faits | secondaire |
+| Sunday : minerai extrait et stocké (inspection de février 2025) | Colorado DRMS | https://dnrweblink.state.co.us/DRMSSearch/0/edoc/1444432/2025-04-07_INSPECTION%20-%20M1977285.pdf | document public | officielle |
 
-**Toujours sans point, faute de coordonnées sûres :** Russie, Ouzbékistan, Ukraine, Inde, États-Unis, et au Kazakhstan Mynkoudouk (centre, ouest), Moinkum, Tortkuduk, Zhalpak, Semizbai. Diamant, chrome, argent : pas de nouveaux points (voir `indicateurs.md` pour les chiffres par pays).
+**Positions** (précision affichée sur chaque point : précise, approximative ou indicative)
+
+| Points | Source | Lien |
+|---|---|---|
+| Honeymoon, Caetité, McArthur River, Cigar Lake, McClean Lake, Talvivaara, Husab, Langer Heinrich, Rössing, Kayelekera, Arlit, Ingoulska, Smith Ranch, Pinyon Plain, La Sal, Priargounski, Tummalapalle, Uchkuduk, 2 sites de lixiviation ouzbeks ; Kazakhstan : Moinkum, Tortkuduk, les 3 Mynkoudouk, Akdala, Karatau, Inkai, Inkai-Sud, Baiken | OpenStreetMap (ODbL), objets cartographiés du site | https://www.openstreetmap.org/ (identifiants : r15997721, w1273556137, w185742292, w671256676, w295492082, w155297135, w491337608, w315533552, w211419999, w1270322046, w211195670, w189210782, w212081331, w1366048899, w360587881, w738108481, w963431375, w384630969, w1453562645, w1453562646, w211369269, w211369277, w212013374, w212013373, w212013376, w212013369, w211944301, w212013371, w212013377, w524400564) |
+| Positions indicatives ou approximatives : Zafarabad, Nurabad (villes des unités minières), Qianjiadian (Tongliao), Uksyanskoye (Dalur), Oshoto (Ross), Khiagda (bureau de la société), Semyzbai (bureau), Christensen Ranch | OpenStreetMap | https://www.openstreetmap.org/ (r10560806, n7850150285, n6150783489, n151817842, n369135331) |
+| Khiagda : gisement confirmé | AIEA, UDEPO (TE-1629) | https://www-pub.iaea.org/MTCD/publications/PDF/TE_1629_CD/Deposits/503.html |
+| Kanjougan, Boudenovskoïé (Akbastau), Kharasan-Nord (Khorasan-U), Irkol, Karamouroun N et S, Ouvanas, Zaretchnoïé | WISE Uranium Project, propriété des mines au Kazakhstan | https://www.wise-uranium.org/uokz.html |
+| Four Mile, Olympic Dam | ICMM Global Mining Dataset v2 (CC BY 4.0) | https://www.icmm.com/en-gb/research/data/2025/global-mining-dataset |
+| Yining, Shaoguan, Saghand | USGS, données géographiques des industries minérales (CC0) | https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf |
+| Jaduguda | Mindat | https://www.mindat.org/locstrunz-54903.html |
+| Narwapahar (indicative), Turamdih, Banduhurang | Gouvernement de l'Inde, dossiers d'autorisation environnementale | https://environmentclearance.nic.in/writereaddata/Online/TOR/09_Oct_2017_193044543TEYA70Q8PFR_NarwapaharMine.pdf ; .../10_Oct_2017_183552393JL2M1H50PFR.pdf ; .../10_Oct_2017_151723453RIGPFHABPFR_Bandugurang.pdf |
+| Bagjata | UCIL, évaluation d'impact radiologique | https://uraniumcorp.in/public/uploads/feature_article/Radiologica%20impact%20assessment%20-%20Bagjata.pdf |
+| Alta Mesa | enCore Energy, rapport S-K 1300 (2025) | https://encoreuranium.com/wp-content/uploads/2025/03/Alta-Mesa-S-K-1300-Technical-Report-Summary_ROpt_2025.02.25.pdf |
+| Lost Creek, Sunday | USGS MRDS, reproduit par Western Mining History | https://westernmininghistory.com/mine-detail/10400355 ; https://westernmininghistory.com/mine-detail/10009384 |
+| Moab Khotsong (approximative) | Wikipédia + Mining Data Online (10 km à l'est d'Orkney) : deux sources secondaires | https://en.wikipedia.org/wiki/Moab_Khotsong_mine ; https://miningdataonline.com/property/1190/Moab_Khotsong-.aspx |
+
+**Manques :** sans point, faute de position sourcée : Zhalpak (Kazakhstan), Novokonstantinovska (Ukraine), Erenhot et Ordos
+(Chine), Bhatin et Mohuldih (Inde). En Ouzbékistan, le Livre rouge compte 22 gisements répartis en 3 unités : ils ne sont pas
+placés un par un. Les sources chinoise, russe et ouzbèke sont peu détaillées : une mine peut manquer sans qu'on le voie.
