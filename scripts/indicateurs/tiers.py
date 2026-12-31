@@ -163,6 +163,30 @@ def ocde_medecins():
     return out
 
 
+def onu_stress_hydrique():
+    """ONU, base des Objectifs de développement durable (indicateur 6.4.2, données FAO AQUASTAT), tous secteurs."""
+    d = s.fetch_json("onu_stress_hydrique.json",
+                     "https://unstats.un.org/sdgs/UNSDGAPIV5/v1/sdg/Series/Data?seriesCode=ER_H2O_STRESS&pageSize=100000")
+    assert d["totalPages"] == 1, "ONU ODD : réponse incomplète"
+    m49, out = s.m49(), {}
+    for r in d["data"]:
+        if r["dimensions"].get("Activity") == "TOTAL" and s.DEBUT <= int(r["timePeriodStart"]) <= 2025:
+            s.add(out, m49.get(int(r["geoAreaCode"])), int(r["timePeriodStart"]), r["value"])
+    return [out]
+
+
+def ocde_aide_recue():
+    """OCDE (CAD, tableau 2A) : aide publique au développement nette reçue de tous les donneurs, dollars courants."""
+    path = s.fetch("oecd_dac2a.csv", "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,/ALLD..206.USD.V"
+                   "?startPeriod=2016&endPeriod=2025&format=csvfile")
+    out = {}
+    with open(path, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["RECIPIENT"] in s.pays() and r["OBS_VALUE"]:
+                s.add(out, r["RECIPIENT"], r["TIME_PERIOD"], float(r["OBS_VALUE"]) * 10 ** int(r["UNIT_MULT"]))
+    return [out]
+
+
 def cnuced_ide():
     """CNUCED (ONU Commerce et développement) : investissements directs entrants, % du PIB."""
     import py7zr

@@ -34,7 +34,8 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
 - **Années plus récentes** (2026-12-31) : pour les médecins (OCDE, même statut) et les parts du PIB et du commerce
   (comptes nationaux de l'ONU), une année plus récente est reprise si les deux sources concordent (2 %, ou 0,05 médecin /
-  0,5 point) à la dernière année de la source principale. Ces chiffres comptent comme « 1 source ».
+  0,5 point) à la dernière année de la source principale. De même pour le stress hydrique (base ODD de l'ONU, mêmes
+  données FAO) et l'aide reçue (base du CAD de l'OCDE). Ces chiffres comptent comme « 1 source ».
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 
@@ -126,7 +127,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `exports_minerais_pct` | [Banque mondiale](https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN) | aucune | — | 183 | 2016–2025 | 183 / 0 / 0 | 0 |
 | `dependance_energie` | [AIE et ONU, via la Banque mondiale](https://data.worldbank.org/indicator/EG.IMP.CONS.ZS) | aucune | — | 143 | 2017–2024 | 143 / 0 / 0 | 0 |
 | `dependance_cereales` | [FAO, sécurité alimentaire](https://www.fao.org/faostat/en/#data/FS) | aucune | — | 178 | 2017–2023 | 178 / 0 / 0 | 0 |
-| `stress_hydrique` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) | aucune | — | 178 | 2021–2022 | 178 / 0 / 0 | 0 |
+| `stress_hydrique` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/ER.H2O.FWST.ZS) | aucune | — | 178 | 2021–2023 | 178 / 0 / 0 | 0 |
 | `terres_arables_hab` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/AG.LND.ARBL.HA.PC) | aucune | — | 206 | 2022–2024 | 206 / 0 / 0 | 0 |
 | `mil_pct_pib` | [SIPRI, base des dépenses militaires](https://www.sipri.org/databases/milex) | [Banque mondiale (reprise SIPRI)](https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS) (recopie) | [OTAN](https://www.nato.int/cps/en/natohq/topics_49198.htm)<br>[FMI, dépenses publiques par fonction](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG) | 160 | 2017–2025 | 110 / 36 / 14 | 0 |
 | `mil_depenses` | [SIPRI, base des dépenses militaires](https://www.sipri.org/databases/milex) | aucune | [OTAN](https://www.nato.int/cps/en/natohq/topics_49198.htm)<br>[FMI, dépenses publiques par fonction](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG) | 157 | 2018–2025 | 107 / 36 / 14 | 0 |
@@ -149,7 +150,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `membre_ue` | [Union européenne](https://european-union.europa.eu/principles-countries-history/eu-countries_fr) | aucune | [l'administration autrichienne](https://www.oesterreich.gv.at/themen/eu_und_international/recht_in_der_eu/die-eu/Seite.2393003.html) | 237 | 2026–2026 | 0 / 237 / 0 | 0 |
 | `aide_donnee` | [OCDE, Comité d'aide au développement (équivalent-don)](https://data-explorer.oecd.org/) | aucune | — | 49 | 2024–2025 | 49 / 0 / 0 | 0 |
 | `aide_developpement_pct_pib` | [OCDE, Comité d'aide au développement (équivalent-don)](https://data-explorer.oecd.org/) | aucune | — | 49 | 2019–2025 | 49 / 0 / 0 | 0 |
-| `aide_recue` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.CD) | aucune | — | 140 | 2017–2023 | 140 / 0 / 0 | 0 |
+| `aide_recue` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.CD) | aucune | — | 140 | 2017–2025 | 140 / 0 / 0 | 0 |
 | `aide_recue_pct_rnb` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.GN.ZS) | aucune | — | 137 | 2017–2023 | 137 / 0 / 0 | 0 |
 | `mortalite_infantile` | [Groupe interinstitutions de l'ONU (IGME), via l'OMS](https://www.who.int/data/gho) | [ONU, World Population Prospects 2024](https://population.un.org/wpp/downloads) (indépendant) | — | 194 | 2024–2024 | 0 / 194 / 0 | 6 |
 | `depenses_sante_pct_pib` | [OMS, Global Health Expenditure Database](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS) (recopie) | — | 166 | 2021–2024 | 166 / 0 / 0 | 29 |
