@@ -1,15 +1,14 @@
 // Menu du panneau « Indicateurs sur la carte » : remplace les deux listes déroulantes (Catégorie, Indicateur)
-// par la même planche de « timbres » que la carte du pays (cardIndicators.ts), puis la liste des indicateurs de la catégorie.
+// par une recherche puis la liste compacte des catégories, qui se déplient.
 //
 // POURQUOI sans toucher à indicators.ts : on pilote le même état par la même interface (getSelected / selectIndicator /
 // onSelectionChange). Les deux listes d'origine restent dans la page, simplement masquées : la légende, « Classement et
 // évolution » et « Retirer de la carte » continuent de fonctionner comme avant.
-import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT, NOM_COURT_CATEGORIE } from "./cardIcons";
+import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT } from "./cardIcons";
 import type { IndicateursApi } from "./cardIndicators";
-import { owidCategories, type OwidCategory } from "./owid";
+import { owidCategories } from "./owid";
+import { filtrer } from "./rechercheIndicateursModel";
 import "./panneauIndicateurs.css";
-
-const TEINTES = ["--d-cat-1", "--d-cat-2", "--d-cat-3", "--d-cat-4", "--d-cat-5", "--d-cat-6"];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, texte?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -33,79 +32,69 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
   });
 
   const menu = el("div", "pi-menu");
-  const planche = el("div", "ci-planche");
-  planche.setAttribute("role", "group");
-  planche.setAttribute("aria-label", "Catégories d'indicateurs");
+  const recherche = el("input", "pi-recherche");
+  recherche.type = "search";
+  recherche.placeholder = "Chercher un indicateur";
+  recherche.setAttribute("aria-label", "Chercher un indicateur");
   const liste = el("div", "pi-liste");
-  // Légende et boutons de l'indicateur actif : déplacés ici (mêmes éléments, mêmes identifiants) pour rester visibles sous les timbres.
+  // Légende et boutons de l'indicateur actif : déplacés ici (mêmes éléments, mêmes identifiants) pour rester en tête.
   const actif = el("div", "pi-actif");
   for (const id of ["indicator-legend", "indicator-ranking", "indicator-clear"]) {
     const n = document.getElementById(id);
     if (n) actif.appendChild(n);
   }
-  menu.append(planche, actif, liste);
+  menu.append(actif, recherche, liste);
   selCat.before(menu);
 
-  let courante = api.getSelected().cat ?? cats.find((c) => c.indicators.length)?.id ?? cats[0].id;
-  const onglets = new Map<string, HTMLButtonElement>();
+  let ouverte: string | null = api.getSelected().cat;
 
-  cats.forEach((c: OwidCategory, i) => {
-    const cadre = el("div", "ci-tabw");
-    const b = el("button", "ci-tab d-perfo");
-    b.type = "button";
-    b.dataset.cat = c.id;
-    b.style.setProperty("--tab", `var(${TEINTES[i % TEINTES.length]})`);
-    b.title = c.indicators.length ? c.label : `${c.label} (bientôt)`;
-    b.disabled = !c.indicators.length;
-    b.innerHTML = (ICONE_CATEGORIE[c.id] ?? ICONE_CATEGORIE_DEFAUT) + '<span class="ci-tab-nom"></span>';
-    (b.querySelector(".ci-tab-nom") as HTMLElement).textContent = NOM_COURT_CATEGORIE[c.id] ?? c.label;
-    b.addEventListener("click", () => choisir(c.id));
-    cadre.appendChild(b);
-    planche.appendChild(cadre);
-    onglets.set(c.id, b);
-  });
-
-  function synchroniser() {
+  function dessiner() {
     const s = api.getSelected();
-    onglets.forEach((b, id) => {
-      b.setAttribute("aria-pressed", String(id === courante));
-      (b.parentElement as HTMLElement).toggleAttribute("data-courant", id === courante);
-      b.toggleAttribute("data-carte", !!s.ind && s.cat === id);
-    });
-    liste.querySelectorAll<HTMLButtonElement>(".pi-row").forEach((r) => r.setAttribute("aria-pressed", String(!!s.ind && r.dataset.ind === s.ind)));
-  }
-
-  function choisir(id: string) {
-    courante = id;
-    const cat = cats!.find((c) => c.id === id);
+    const cherche = recherche.value.trim() !== "";
+    const trouvees = filtrer(cats!, recherche.value);
+    actif.hidden = !s.ind; // rien sur la carte : ni légende ni boutons
     liste.replaceChildren();
-    if (!cat) return synchroniser();
-    const entete = el("div", "ci-entete");
-    entete.append(el("h4", "ci-titre", cat.label), el("span", "ci-compte", `${cat.indicators.length} indicateur${cat.indicators.length > 1 ? "s" : ""}`));
-    liste.append(entete, el("p", "ci-aide", "Cliquez sur un indicateur pour colorier la carte. Un second clic le retire."));
-    const lignes = el("div", "ci-lignes");
-    for (const ind of cat.indicators) {
-      const b = el("button", "pi-row");
-      b.type = "button";
-      b.dataset.ind = ind.id;
-      const nom = el("span", "pi-nom", ind.label);
-      const sous = el("span", "pi-sous", ind.unit === "oui/non" ? "Oui / non" : ind.unit);
-      b.append(nom, sous, el("span", "pi-coche", "✓"));
-      b.addEventListener("click", () => api.selectIndicator(cat.id, api.getSelected().ind === ind.id ? null : ind.id));
-      lignes.appendChild(b);
+    if (!trouvees.length) liste.append(el("p", "pi-vide", "Aucun indicateur ne correspond."));
+    for (const cat of trouvees) {
+      const deplie = cherche || cat.id === ouverte;
+      const tete = el("button", "pi-cat");
+      tete.type = "button";
+      tete.dataset.cat = cat.id;
+      tete.setAttribute("aria-expanded", String(deplie));
+      tete.disabled = !cat.indicators.length;
+      tete.innerHTML = ICONE_CATEGORIE[cat.id] ?? ICONE_CATEGORIE_DEFAUT;
+      tete.append(el("span", "pi-cat-nom", cat.label), el("span", "pi-compte", cat.indicators.length ? String(cat.indicators.length) : "bientôt"));
+      tete.toggleAttribute("data-carte", !!s.ind && s.cat === cat.id);
+      tete.addEventListener("click", () => {
+        if (cherche) return;
+        ouverte = deplie ? null : cat.id;
+        dessiner();
+        liste.querySelector<HTMLButtonElement>(`.pi-cat[data-cat="${cat.id}"]`)?.focus();
+      });
+      liste.append(tete);
+      if (!deplie) continue;
+      for (const ind of cat.indicators) {
+        const b = el("button", "pi-row");
+        b.type = "button";
+        b.dataset.ind = ind.id;
+        b.setAttribute("aria-pressed", String(s.ind === ind.id));
+        b.title = s.ind === ind.id ? "Retirer de la carte" : "Afficher sur la carte";
+        b.append(el("span", "pi-nom", ind.label), el("span", "pi-sous", ind.unit === "oui/non" ? "Oui / non" : ind.unit), el("span", "pi-coche", "✓"));
+        b.addEventListener("click", () => api.selectIndicator(cat.id, api.getSelected().ind === ind.id ? null : ind.id));
+        liste.append(b);
+      }
     }
-    liste.appendChild(lignes);
-    synchroniser();
   }
 
+  recherche.addEventListener("input", dessiner);
+  let precedent = api.getSelected().ind;
   api.onSelectionChange(() => {
     const s = api.getSelected();
-    if (s.ind && s.cat && s.cat !== courante) courante = s.cat; // choix fait ailleurs (carte du pays) : on suit
-    if (liste.dataset.cat !== courante) {
-      liste.dataset.cat = courante;
-      choisir(courante);
-    } else synchroniser();
+    if (s.ind && s.ind !== precedent) ouverte = s.cat; // choix fait ailleurs (carte du pays) : on suit
+    precedent = s.ind;
+    const haut = panneau!.scrollTop;
+    dessiner();
+    panneau!.scrollTop = haut;
   });
-  liste.dataset.cat = courante;
-  choisir(courante);
+  dessiner();
 }
