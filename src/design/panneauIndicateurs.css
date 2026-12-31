@@ -1,4 +1,4 @@
-/* Menu du panneau Indicateurs (src/design/panneauIndicateurs.ts) : planche de timbres (styles .ci-* de cardIndicators.css) + liste. */
+/* Menu du panneau Indicateurs (src/design/panneauIndicateurs.ts) : recherche, puis catégories qui se déplient. */
 .pi-cache { display: none !important; }
 .pi-menu { margin: 6px 0 4px; }
 .pi-row {
@@ -14,7 +14,22 @@
 .pi-coche { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
   font: 700 13px/1 var(--font-ui); opacity: 0; border: 1.5px solid currentColor; }
 .pi-row[aria-pressed="true"] .pi-coche { opacity: 1; }
-.ci-tab:disabled { opacity: 0.45; cursor: default; }
+.pi-recherche {
+  box-sizing: border-box; width: 100%; margin: 0 0 8px; padding: 9px 11px; border: 1.5px solid var(--d-line); border-radius: 9px;
+  background: var(--d-paper); color: var(--d-ink); font: 500 13.5px var(--font-ui);
+}
+.pi-cat {
+  appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 7px 6px; border: 0;
+  border-bottom: 1px solid var(--d-line-2); background: transparent; color: var(--d-ink); text-align: left; cursor: pointer; font: inherit;
+}
+.pi-cat:hover { background: var(--d-paper-2); }
+.pi-cat:disabled { opacity: 0.45; cursor: default; }
+.pi-cat svg { flex: none; width: 20px; height: 20px; }
+.pi-cat-nom { flex: 1; font: 650 13.5px/1.3 var(--font-ui); }
+.pi-compte { font: 500 11.5px var(--font-ui); color: var(--d-ink-2); }
+.pi-cat[data-carte] .pi-cat-nom::after { content: " ●"; font-size: 9px; }
+.pi-liste .pi-row { padding-left: 36px; }
+.pi-vide { margin: 8px 6px; font: 500 12.5px var(--font-ui); color: var(--d-ink-2); }
 .pi-actif { margin: 0 0 14px; padding: 2px 0 12px; border-bottom: 1.5px dashed var(--d-line); }
 .pi-actif #indicator-legend-title { margin-top: 2px !important; }
 .pi-actif .btn-small { margin-top: 10px !important; }

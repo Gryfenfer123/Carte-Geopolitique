@@ -1,0 +1,5 @@
+.legende-carte { grid-column: 1 / -1; font-weight: 400; }
+.legende-carte .muted { margin: 6px 0 0 !important; font-size: 11px; line-height: 1.35; }
+.legende-carte a { color: inherit; }
+/* Pays sans donnée : un gris franc, pour ne plus les confondre avec la mer (remplace le voile presque invisible de fin.css). */
+#indicator-layer path.no-data { fill: #9a9a96 !important; }
