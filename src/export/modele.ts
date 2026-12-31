@@ -7,6 +7,7 @@ import * as d3 from "d3";
 import { formatOwidNumber } from "../indicators";
 import { classBreaks, classIndex, classLabels, divergingBreaks, TOTALS, type Method } from "../mapLegendModel";
 import type { Block, Indicator, LegendRow } from "../mapData";
+import { echelleContinue, logPossible, type Echelle } from "../echelleModel";
 
 // --- Formats de l'image (largeur × hauteur avant choix de la finesse) --------
 export const FORMATS = [
@@ -80,6 +81,8 @@ export type Settings = {
   mode: "couleurs" | "ronds";
   palette: string;
   reverse: boolean;
+  echelle: Echelle;
+  echelleCarte: Echelle | null; // dernier choix vu sur la carte : s'il change, l'export le reprend
   count: number;
   method: Method | "manuel";
   thresholds: number[];
@@ -112,7 +115,7 @@ export function defaults(title: string, category: string, total = false): Settin
   return {
     format: "diapo", region: "monde", view: { k: 1, dx: 0, dy: 0 },
     look: "clair", colors: {}, borderWidth: 1.5,
-    mode: "couleurs", palette: defaultPalette(category), reverse: false, count: 6, method: total ? "progressif" : "quantiles", thresholds: [], classColors: {}, accent: ACCENTS[0],
+    mode: "couleurs", palette: defaultPalette(category), reverse: false, echelle: "classes", echelleCarte: null, count: 6, method: total ? "progressif" : "quantiles", thresholds: [], classColors: {}, accent: ACCENTS[0],
     showTitle: true, title, subtitle: null, titleSize: 1, titlePanel: true,
     showLegend: true, legendTitle: null, legendSource: null, legendLabels: {}, legendSize: 1, legendFlat: false, legendPanel: true, noDataRow: true,
     spots: {}, names: "aucun", values: false, nameSize: 1, countries: {}, insets: [], notes: [], arrows: [],
@@ -172,10 +175,19 @@ export function buildTheme(ind: Indicator, s: Settings, years: string): Theme {
     const rows: LegendRow[] = signed ? [{ label: "Solde positif", color: CIRCLE, rank: 0 }, { label: "Solde négatif", color: CIRCLE_NEG, rank: 0 }] : [];
     return { fills: null, circles, breaks: [], block: { title: "Unité : " + ind.unit, lines, rows: [...rows, ...noData], circles: legend } };
   }
+  const chosen = (PALETTES.find((p) => p.id === s.palette) ?? PALETTES[0]).scheme;
+  if (s.echelle === "degrade" || (s.echelle === "log" && logPossible(values))) {
+    let stops: string[] = signed ? d3.schemeRdBu[9].map((c) => (c === "#f7f7f7" ? "#e9e3cf" : c)) : chosen[8].slice(1);
+    if (s.reverse) stops = [...stops].reverse();
+    const color = d3.piecewise(d3.interpolateRgb, stops);
+    const e = echelleContinue(values, s.echelle, signed);
+    const fills = new Map(Array.from(ind.entries, ([iso, x]) => [iso, color(e.t(x.v)) as string]));
+    const ticks = [0, 0.5, 1].map((t) => format(Number(e.valeur(t).toPrecision(2))));
+    return { fills, circles: [], breaks: [], block: { title: "Unité : " + ind.unit, lines, rows: noData, bar: { stops, ticks } } };
+  }
   const manual = [...new Set(s.thresholds)].sort((a, b) => a - b);
   const breaks = s.method === "manuel" && manual.length ? manual : signed ? divergingBreaks(values, s.count, s.method === "egaux" ? "egaux" : "quantiles") : classBreaks(values, s.count, s.method === "manuel" ? "quantiles" : s.method);
   const n = breaks.length + 1;
-  const chosen = (PALETTES.find((p) => p.id === s.palette) ?? PALETTES[0]).scheme;
   // La teinte la plus pâle de la palette est écartée, sinon le pays disparaît dans le fond.
   const size = Math.max(3, Math.min(n, 8));
   let scheme: string[] = signed

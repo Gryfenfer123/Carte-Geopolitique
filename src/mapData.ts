@@ -21,7 +21,7 @@ export type MapExportDeps = {
 export type Territory = GeoJSON.Feature<GeoJSON.Geometry, { name: string; iso_a3: string; CONTINENT: string }>;
 export type GroupItem = { iso3: string; color: string; rank: number; slot: number; slots: number; feature: GeoJSON.Feature };
 export type LegendRow = { label: string; color: string; rank: number; hatch?: boolean };
-export type Block = { title: string; lines: string[]; rows: LegendRow[]; circles?: { r: number; label: string }[] };
+export type Block = { title: string; lines: string[]; rows: LegendRow[]; circles?: { r: number; label: string }[]; bar?: { stops: string[]; ticks: string[] } };
 export type Indicator = {
   id: string;
   category: string;

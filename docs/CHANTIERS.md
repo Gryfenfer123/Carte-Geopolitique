@@ -38,6 +38,7 @@ pas dessus, **chaque conversation a UN chantier** et ne touche qu'à ce qui lui 
 | `astronomie` | Encyclopédie › Sciences › Astronomie : système solaire interactif et ses fiches | `astro/`, `astronomieDossier.ts`, `scripts/astronomie/` ; données `public/data/astronomie/` | `supabase/astronomie/astronomie_vN.sql` (**astronomie_v1**) | [`chantiers/astronomie.md`](chantiers/astronomie.md) |
 | `actualites` | Liens d'articles et de posts rattachés à des pays : Encyclopédie › Relations internationales › Actualités, et fiche pays | `actualites/`, `actualitesDossier.ts` | `supabase/actualites/actualites_vN.sql` (**actualites_v1**) | [`chantiers/actualites.md`](chantiers/actualites.md) |
 | `accueil` | Page d'accueil avant la carte : globe, recherche, timbres (Encyclopédie, Forum à venir, Mon compte) | `accueil/`, une couche « carte » dans `design/navHistory.ts` | aucune | [`chantiers/accueil.md`](chantiers/accueil.md) |
+| `sources` | Page « Sources » : présentation, catégories, recherche | `sources/`, `scripts/registres-sources.ts`, `sourcesImages*.ts`, `sourcesIntegrees.ts` | aucune | [`chantiers/sources.md`](chantiers/sources.md) |
 
 Fichiers **partagés** (tout le monde peut avoir à y brancher une ligne, jamais plus) : `main.ts`,
 `style.css`, `supabase.ts`, `index.html`. Pour une nouvelle fonctionnalité : un **nouveau fichier**

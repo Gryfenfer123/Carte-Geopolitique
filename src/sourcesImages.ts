@@ -19,6 +19,7 @@ let echecs: string[] = [];
 let chargement: Promise<void> | null = null;
 let montrees = PAR_PAGE;
 let aCompleter = false;
+let famille = "";
 const saisies = new Map<string, Fiche>();
 const distants = new Map<string, Fiche>();
 let commonsMuet = false;
@@ -151,13 +152,32 @@ function dessiner(r: ImageSource): HTMLElement {
   return ligne;
 }
 
+/** « Arbre généalogique : X » → « Arbre généalogique » : la partie du site où l'image apparaît. */
+const famillesDe = (r: ImageSource): string[] => r.usages.map((u) => u.split(" : ")[0]);
+
+function choixFamille(boite: HTMLElement): HTMLSelectElement {
+  const s = el("select", "simg-famille") as HTMLSelectElement;
+  s.setAttribute("aria-label", "Partie du site où l'image apparaît");
+  s.add(new Option("Toutes les parties du site", ""));
+  for (const f of [...new Set(refs.flatMap(famillesDe))].sort((a, b) => a.localeCompare(b, "fr"))) s.add(new Option(f, f));
+  s.value = famille;
+  s.addEventListener("change", () => {
+    famille = s.value;
+    montrees = PAR_PAGE;
+    void afficher(boite);
+  });
+  return s;
+}
+
 async function afficher(boite: HTMLElement): Promise<void> {
-  const liste = aCompleter ? refs.filter(incomplete) : refs;
+  const choisies = famille ? refs.filter((r) => famillesDe(r).includes(famille)) : refs;
+  const liste = aCompleter ? choisies.filter(incomplete) : choisies;
   const visibles = liste.slice(0, montrees);
   await completer(visibles);
   boite.replaceChildren();
   const tete = el("div", "simg-tete");
   tete.append(
+    choixFamille(boite),
     el("span", "source-row-sub", `${liste.length} référence(s)`),
     bouton(aCompleter ? "Montrer toutes les références" : "Montrer seulement les références à compléter", () => {
       aCompleter = !aCompleter;
@@ -172,26 +192,24 @@ async function afficher(boite: HTMLElement): Promise<void> {
   if (liste.length > montrees) boite.append(bouton("Afficher plus", () => ((montrees += PAR_PAGE), void afficher(boite))));
 }
 
-/** Prépare la catégorie ; la liste n'est lue que lorsqu'on la demande. */
-export function installerSourcesImages(c: Ctx): void {
+/** Remplit la catégorie « Images » de la page : la liste n'est lue que lorsqu'on ouvre cette catégorie. */
+export async function installerSourcesImages(c: Ctx, boite: HTMLElement): Promise<void> {
   ctx = c;
-  const boite = document.getElementById("sources-images-list");
-  if (!boite) return;
-  chargement = null; // les contenus ont pu changer depuis la dernière ouverture du volet
   montrees = PAR_PAGE;
-  const ouvrir = bouton("Afficher les références des images", async () => {
-    ouvrir.disabled = true;
-    ouvrir.textContent = "Chargement…";
-    try {
-      await charger();
-      await afficher(boite);
-    } catch (e) {
-      console.error(e);
-      ouvrir.disabled = false;
-      ouvrir.textContent = "Lecture impossible. Réessayer";
-    }
-  });
-  boite.replaceChildren(ouvrir);
+  boite.replaceChildren(el("p", "muted", "Chargement des images…"));
+  try {
+    await charger();
+    await afficher(boite);
+  } catch (e) {
+    console.error(e);
+    boite.replaceChildren(el("p", "muted", "Lecture des images impossible."), bouton("Réessayer", () => void installerSourcesImages(c, boite)));
+  }
+}
+
+/** Les contenus ont pu changer depuis la dernière ouverture de la page. */
+export function oublierImages(c: Ctx): void {
+  ctx = c;
+  chargement = null;
 }
 
 /** Pour la recherche par mots-clés du volet. */

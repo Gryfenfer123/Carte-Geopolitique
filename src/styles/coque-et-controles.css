@@ -264,50 +264,6 @@
 #link-banner.open { display: block; }
 .map-wrap.group-add-cursor #map { cursor: crosshair; }
 
-/* --- Page Sources (bouton #info-btn, rangée d'icônes bas-droite) ----------
-   Demande de Martin, 2026-10-14 : "Ajouter un page pour pouvoir mettre nos
-   sources (a mettre avec les éléments en bas à droite)", confirmée "les
-   deux" (agrégation auto + sources générales ajoutables à la main) — ce
-   panneau remplace le texte statique de crédits cartographiques qui
-   occupait #sources-panel jusqu'ici (migré en données, schema_v25.sql) par
-   deux listes dynamiques, voir renderSourcesPanel()/src/search.ts : les
-   sources générales (public.site_sources, éditables par un admin) et
-   l'agrégation automatique des sources citées entrée par entrée
-   (dossier_entries.sources) dans tous les dossiers. */
-#sources-panel {
-  display: none;
-  position: absolute; right: 16px; bottom: 104px;
-  width: min(380px, calc(100% - 32px));
-  max-height: min(70vh, 560px); overflow-y: auto;
-  padding: 16px 18px;
-}
-#sources-panel.open { display: block; }
-#sources-panel h2 { font-family: var(--font-display); font-size: 15px; margin: 0 0 10px; color: var(--text); }
-#sources-panel p { font-size: 12px; line-height: 1.5; color: var(--text-dim); margin: 0; }
-#sources-manual-list, #sources-entries-list { margin: 4px 0 2px; }
-.source-row-item {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
-  font-size: 12px; line-height: 1.5; color: var(--text-dim); padding: 4px 0;
-  border-bottom: 1px solid var(--surface-border);
-}
-.source-row-item:last-child { border-bottom: none; }
-.source-row-item a { color: var(--accent); text-decoration: none; }
-.source-row-item a:hover { text-decoration: underline; }
-.source-row-item .source-row-sub { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 1px; }
-.source-row-item button {
-  appearance: none; border: none; background: transparent; color: var(--text-dim); cursor: pointer;
-  font-size: 13px; line-height: 1; flex: none; padding: 0 2px;
-}
-.source-row-item button:hover { color: var(--accent); }
-.source-row-entry-btn {
-  appearance: none; border: none; background: transparent; color: var(--text); text-align: left;
-  cursor: pointer; font: inherit; padding: 0; flex: 1;
-}
-.source-row-entry-btn:hover { color: var(--accent); }
-#sources-manual-add { display: flex; gap: 6px; margin: 6px 0 2px; flex-wrap: wrap; }
-#sources-manual-add input { flex: 1; min-width: 110px; }
-#sources-manual-add .btn-small { flex: none; }
-
 .tile-fallback-note {
   position: absolute;
   top: 16px;

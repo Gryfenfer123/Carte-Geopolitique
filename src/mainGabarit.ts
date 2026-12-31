@@ -89,23 +89,15 @@ export const GABARIT_APPLICATION = `
     <div id="link-banner"></div>
 
     <div id="sources-panel" class="panel">
-      <button class="close-x" id="sources-panel-close" aria-label="Fermer">&times;</button>
-      <h2>Sources</h2>
-      <div class="field-label">Sources générales</div>
-      <div id="sources-manual-list"></div>
-      <div id="sources-manual-add" class="edit-control" style="display:none;">
-        <input type="text" id="sources-manual-label" placeholder="Libellé (ex. Our World in Data)">
-        <input type="text" id="sources-manual-url" placeholder="URL (optionnel)">
-        <button id="sources-manual-add-btn" class="btn-small">&#43; Ajouter une source</button>
+      <header class="src-tete">
+        <h2>Sources</h2>
+        <div id="sources-recherche"></div>
+        <button class="close-x" id="sources-panel-close" aria-label="Fermer les sources">&times;</button>
+      </header>
+      <div class="src-corps">
+        <nav id="sources-nav" aria-label="Catégories de sources"></nav>
+        <div id="sources-contenu" tabindex="-1"></div>
       </div>
-      <div class="field-label" style="margin-top:14px;">Sources citées dans les dossiers</div>
-      <div id="sources-entries-list"></div>
-      <div class="field-label" style="margin-top:14px;">Sources des indicateurs</div>
-      <div id="sources-indicators-list"></div>
-      <div class="field-label" style="margin-top:14px;">Autres sources du site</div>
-      <div id="sources-integrees-list"></div>
-      <div class="field-label" style="margin-top:14px;">Sources des images et photographies</div>
-      <div id="sources-images-list"></div>
     </div>
 
     <!-- Résumé minimal pour les entités d'infrastructure cliquées (ports,

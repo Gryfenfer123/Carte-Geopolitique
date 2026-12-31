@@ -22,6 +22,7 @@ import * as d3 from "d3";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { rangementCouleurs } from "./couleursPerso";
 import { ecarts, fusion } from "./couleursPersoModel";
+import { peindreEchelle } from "./echelleIndicateur";
 import { confirmerSuppression } from "./confirmerSuppression";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
@@ -118,15 +119,6 @@ function deriveGradientFromBaseColor(hexColor: string, steps = 7): string[] {
     stops.push(d3.hsl(hue, saturation, lightness).formatHex());
   }
   return stops;
-}
-function gradientToColorFn(stops: string[]): (t: number) => string {
-  const scale = d3
-    .scaleLinear<string>()
-    .domain(stops.map((_s, i) => i / (stops.length - 1)))
-    .range(stops)
-    .interpolate(d3.interpolateRgb)
-    .clamp(true);
-  return (t: number) => scale(t);
 }
 
 export function initIndicatorsSystem(deps: {
@@ -376,13 +368,17 @@ export function initIndicatorsSystem(deps: {
       legend.style.display = "none";
       return;
     }
-    const min = Math.min(...values);
-    const max = Math.max(...values);
     const baseColor = normalizeGradientBase(appearance.indicatorGradients[catId || ""], defaultAppearance.indicatorGradients.demographie || "#5b9fe0");
     const stops = deriveGradientFromBaseColor(baseColor, 7);
-    const colorFn = gradientToColorFn(stops);
-    const valueToT = max === min ? () => 0.5 : d3.scaleSqrt().domain([min, max]).range([0, 1]).clamp(true);
-    $("indicator-legend-gradient").style.background = "linear-gradient(90deg, " + stops.join(", ") + ")";
+    const yesNo = meta.unit === "oui/non";
+    const couleur = peindreEchelle({
+      id: meta.id,
+      values,
+      stops,
+      ouiNon: yesNo,
+      format: (v) => formatOwidNumber(v, meta.decimals),
+      redessiner: applyIndicatorToMap,
+    });
     deps.gIndicatorLayer
       .selectAll<SVGPathElement, SovFeatureLike>("path")
       .data(features)
@@ -391,15 +387,10 @@ export function initIndicatorsSystem(deps: {
       .attr("d", (d) => deps.geoPath(d as unknown as GeoJSON.GeoJSON) || "")
       .attr("fill", (d) => {
         const e = colored(d);
-        return e ? colorFn(valueToT(e.v)) : null;
+        return e ? couleur(e.v) : null;
       });
     deps.gIndicatorLayer.style("display", null);
     $("indicator-legend-title").textContent = meta.label;
-    const yesNo = meta.unit === "oui/non";
-    if (yesNo) $("indicator-legend-gradient").style.background = colorFn(valueToT(1));
-    $("indicator-legend-ticks").innerHTML = yesNo
-      ? "<span>Membre</span>"
-      : "<span>" + formatOwidNumber(min, meta.decimals) + "</span><span>" + formatOwidNumber(max, meta.decimals) + "</span>";
     const note = $("indicator-legend-note");
     note.textContent = yesNo
       ? "Zones grisées = non membre. Source : "

@@ -3,6 +3,7 @@
 // téléchargement ou copie de l'image. Les réglages sont retenus sur l'appareil, carte par carte.
 // ---------------------------------------------------------------------------
 
+import { lireEchelle } from "../echelleModel";
 import { countryAt, countryName, render, type Data, type Frame, type Hit } from "./rendu";
 import { defaults, formatOf, isTotal, type Settings } from "./modele";
 import { toImage, toMap } from "./geometrie";
@@ -21,6 +22,9 @@ export function openMapEditor(data: Data, showBanner: (text: string) => void) {
   } catch {
     /* réglages illisibles : on repart de zéro */
   }
+  // L'échelle choisie sur la carte est reprise ici.
+  const surCarte = data.indicator ? lireEchelle(data.indicator.id) : null;
+  if (surCarte && surCarte !== s.echelleCarte) s.echelle = s.echelleCarte = surCarte;
 
   const canvas = el("canvas");
   const ctx = canvas.getContext("2d")!;

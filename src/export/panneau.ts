@@ -3,6 +3,7 @@
 // réglages puis demande un redessin.
 // ---------------------------------------------------------------------------
 
+import { ECHELLES, logPossible, type Echelle } from "../echelleModel";
 import { REGIONS } from "../mapRegions";
 import type { Method } from "../mapLegendModel";
 import { countryName, type Data, type Frame } from "./rendu";
@@ -74,6 +75,12 @@ function couleurs(h: Host): Node[] {
         s.classColors = {};
         h.change(true);
       }), check("Inverser les couleurs", s.reverse, (v) => ((s.reverse = v), (s.classColors = {}), h.change(true)))),
+      section("Échelle de couleurs", select(ECHELLES.filter(([e]) => e !== "log" || logPossible(Array.from(ind.entries.values(), (x) => x.v))), s.echelle, (v) => {
+        s.echelle = v as Echelle;
+        h.change(true);
+      }))
+    );
+    if (s.echelle === "classes") out.push(
       section(
         "Paliers",
         select([["quantiles", "Autant de pays par palier"], ["egaux", "Paliers de même largeur"], ["progressif", "Adaptés aux grands écarts"], ["manuel", "Mes propres seuils"]], s.method, (v) => {
@@ -105,7 +112,7 @@ function couleurs(h: Host): Node[] {
       )
     );
     const rows = theme?.block.rows.filter((r) => !r.hatch) ?? [];
-    out.push(section("Couleur de chaque palier", ...rows.map((r, i) => colorField(r.label, r.color, (v) => ((s.classColors[i] = v), h.change())))));
+    if (s.echelle === "classes") out.push(section("Couleur de chaque palier", ...rows.map((r, i) => colorField(r.label, r.color, (v) => ((s.classColors[i] = v), h.change())))));
   }
   if (data.groups.length === 1 || ind?.unit === "oui/non") {
     out.push(section("Couleur des pays mis en avant", row(
