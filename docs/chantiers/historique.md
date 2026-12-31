@@ -1,5 +1,10 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2026-12-31 — Noms périmés de l'ancien audit (§1.2)
+- Un nom peut maintenant changer avec l'année : « Royaume-Uni » à partir de 1801, « Portugal (Estado Novo)» 1933-1974, « Îles néerlandaises des Caraïbes » à partir de 2010, « Cabinda » pour le tracé de 2024 rangé sous « Estado Novo ».
+- Les 367 noms traduits proposés ont été relus : aucune erreur trouvée (restent marqués « proposés »).
+- Non vérifié à l'écran.
+
 ## 2026-12-31 — Emblèmes des grands États (demande de Martin)
 - 38 ajouts à la main (Perses, Sassanides, Suède, Suisse, Portugal, Royaume-Uni, Venise, Byzance, Timourides…) : 603 États ont une image (588 avant).
 - Plusieurs reposent sur la seule page Commons : marqués « source unique » (`docs/sources/historique_drapeaux.md`).

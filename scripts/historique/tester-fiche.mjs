@@ -56,7 +56,7 @@ for (const meta of metas) {
   }
   const id = `${nomSource} (meta ${meta})`;
   verifier(e.meta === meta && e.nomSource === nomSource, `${id} : identité`);
-  verifier(e.nom === M.nomAffiche(nomsFr, nomSource) && e.nom.length > 0, `${id} : nom français`);
+  verifier(e.nom === M.nomAffiche(nomsFr, nomSource, e.anneeReference) && e.nom.length > 0, `${id} : nom français`);
   verifier(e.existence.debut === debut && e.existence.fin === fin, `${id} : existence ${e.existence.debut}–${e.existence.fin} ≠ ${debut}–${fin}`);
   verifier(e.anneeReference >= debut && e.anneeReference <= fin, `${id} : année de référence dans l'existence`);
   verifier(e.segments.length >= 1, `${id} : au moins un intervalle`);

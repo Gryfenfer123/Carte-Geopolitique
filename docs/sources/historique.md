@@ -111,3 +111,10 @@ Aucune donnée ajoutée : on a **retiré** 79 entrées de liens (123 champs de l
 
 ## Emblèmes, lot 2 (2026-12-31)
 Lignes et liens : `historique_drapeaux.md`. Fiabilité : « source unique » = seule la page du fichier sur Commons a été lue (attribution d'usage courant, non recoupée). Recoupées : royal.uk (Union Jack, 1801) et elysee.fr (tricolore), organismes officiels ; bar.admin.ch (croix suisse, 1814 et 1889), Archives fédérales ; iranicaonline.org, encyclopédie universitaire ; crwflags.com (FOTW), association de vexillologie ; medievalists.net, vulgarisation. FOTW signale pour le Portugal le retrait de la croix de l'Ordre du Christ sous Jean III (1521). Licences lues sur Commons : libres (Géorgie : GFDL / CC BY-SA ; Timourides : GFDL).
+
+## Noms qui changent avec l'année (2026-12-31)
+
+- Royaume-Uni à partir du 1er janvier 1801 : royal.uk, https://www.royal.uk/union-jack (source de référence).
+- Estado Novo, 1933-1974 : Parlement portugais, https://www.parlamento.pt/Parlamento/Paginas/EstadoNovo.aspx (source de référence).
+- 10 octobre 2010 (fin des Antilles néerlandaises) : gouvernement néerlandais, https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom (autonomie de Curaçao et Saint-Martin) et https://smn-news.com/st-maarten-st-martin-news/7024-the-kingdom-of-the-netherlands-new-constitutional-structure (fin du pays « Antilles néerlandaises »).
+- « Cabinda » (tracé de 2024) et « Îles néerlandaises des Caraïbes » (tracé de 2024) : libellés géographiques, choisis d'après la position des tracés dans les données (contrôlée par leurs coordonnées).
