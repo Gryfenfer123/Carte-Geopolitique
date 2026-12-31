@@ -1,0 +1,198 @@
+== ventricules | Les ventricules du cœur
+# Anatomie
+Organisation :: Le cœur a quatre cavités : deux oreillettes (qui reçoivent le sang) et deux ventricules (qui l'éjectent). Une cloison sépare le côté droit du côté gauche.
+Parois :: La paroi du ventricule gauche est nettement plus épaisse que celle du ventricule droit, car il doit pousser le sang dans tout le corps.
+Dimensions :: Le cœur mesure environ 12 cm de long, 8 cm de large et 6 cm d'épaisseur, et pèse de l'ordre de 250 à 350 g chez l'adulte.
+# Fonctionnement
+Ventricule droit :: Il envoie le sang pauvre en oxygène vers les poumons, par le tronc pulmonaire.
+Ventricule gauche :: Il envoie le sang riche en oxygène vers tout le corps, par l'aorte.
+# Relations anatomiques
+Situation :: Dans le médiastin, entre les deux poumons ; la pointe est tournée à gauche.
+
+== oreillettes | Les oreillettes du cœur
+# Anatomie
+Oreillette droite :: Elle reçoit les veines caves supérieure et inférieure et le sinus coronaire.
+Oreillette gauche :: Elle reçoit les quatre veines pulmonaires.
+# Fonctionnement
+Rôle :: Elles recueillent le sang et complètent le remplissage des ventricules en se contractant.
+# Culture scientifique
+Fosse ovale :: Sur la cloison, elle est la trace d'un passage ouvert avant la naissance.
+
+== valves | Les valves du cœur
+# Anatomie
+Tricuspide :: Entre oreillette et ventricule droits, trois feuillets.
+Mitrale :: Entre oreillette et ventricule gauches, deux feuillets.
+Pulmonaire et aortique :: À la sortie des ventricules.
+Cordages et piliers :: Des cordages tendineux attachent les feuillets des deux premières aux muscles papillaires.
+# Fonctionnement
+Rôle :: Imposer un sens unique au sang et empêcher tout reflux.
+
+== arteres-coronaires | Les artères coronaires
+# Anatomie
+Origine :: Elles naissent de l'aorte ascendante, juste au-dessus de la valve aortique.
+Gauche :: Elle donne l'interventriculaire antérieure et la circonflexe.
+Droite :: Elle suit le sillon entre oreillettes et ventricules et donne notamment l'interventriculaire postérieure.
+# Fonctionnement
+Rôle :: Nourrir le muscle cardiaque lui-même.
+# Culture scientifique
+Infarctus :: Les communications entre ces artères sont petites : le bouchage d'une coronaire entraîne souvent la mort d'une zone du muscle.
+
+== veines-coronaires | Les veines du cœur
+# Anatomie
+Sinus coronaire :: Large veine à l'arrière du cœur, qui recueille la plupart des veines cardiaques et se jette dans l'oreillette droite.
+Grande veine du cœur :: Elle suit les sillons jusqu'au sinus coronaire.
+
+== arteres-pulmonaires | Le tronc et les artères pulmonaires
+# Anatomie
+Trajet :: Le tronc pulmonaire sort du ventricule droit et se divise en artères pulmonaires droite et gauche, qui se ramifient dans les poumons.
+# Fonctionnement
+Particularité :: Ce sont des artères (elles partent du cœur) mais elles transportent du sang pauvre en oxygène, vers les alvéoles où se font les échanges gazeux.
+
+== veines-pulmonaires | Les veines pulmonaires
+# Anatomie
+Trajet :: Quatre veines, deux par poumon, qui rejoignent l'oreillette gauche.
+# Fonctionnement
+Particularité :: Après la naissance, ce sont les seules veines à transporter du sang riche en oxygène.
+
+== aorte | L'aorte
+# Anatomie
+Parties :: Aorte ascendante, arc aortique, aorte thoracique puis aorte abdominale, qui se divise au niveau de la 4e vertèbre lombaire en deux artères iliaques communes.
+Branches de l'arc :: Tronc brachio-céphalique, carotide commune gauche et subclavière gauche.
+# Fonctionnement
+Rôle :: C'est la plus grosse artère : elle distribue à tout le corps le sang sorti du ventricule gauche.
+
+== tronc-brachio-cephalique | Le tronc brachio-céphalique
+# Anatomie
+Trajet :: Première branche de l'arc aortique, à droite seulement ; il se divise en subclavière droite et carotide commune droite.
+# Fonctionnement
+Territoire :: Tête, cou, membre supérieur droit et paroi du thorax.
+
+== carotides | Les artères carotides
+# Anatomie
+Carotide commune :: Elle monte dans le cou et se divise en carotides interne et externe.
+Carotide interne :: Elle entre dans le crâne et donne les artères cérébrales antérieure et moyenne et l'artère ophtalmique.
+# Fonctionnement
+Capteurs :: À l'origine de la carotide interne, le sinus carotidien renseigne le cerveau sur la pression et les gaz du sang.
+
+== artere-subclaviere | L'artère subclavière et ses branches du cou
+# Anatomie
+Origine :: À droite du tronc brachio-céphalique, à gauche directement de l'arc aortique ; elle devient l'artère axillaire.
+Branches :: Artère thoracique interne, artère vertébrale, tronc thyro-cervical.
+
+== arteres-vertebrales | Les artères vertébrales et basilaire
+# Anatomie
+Trajet :: Les deux vertébrales montent par les trous des vertèbres cervicales, entrent dans le crâne et s'unissent en artère basilaire.
+# Fonctionnement
+Territoire :: Moelle, tronc cérébral, cervelet et partie arrière du cerveau.
+
+== cercle-arteriel | Le cercle artériel du cerveau et les artères cérébrales
+# Anatomie
+Cercle de Willis :: Anneau à la base du cerveau qui relie les carotides internes et le système basilaire, par des artères communicantes.
+Territoires :: Cérébrale antérieure (lobe frontal), moyenne (lobes temporal et pariétal), postérieure (arrière du cerveau).
+# Fonctionnement
+Secours :: Il peut maintenir l'irrigation si une voie se bouche.
+# Culture scientifique
+AVC :: L'artère cérébrale moyenne est un siège fréquent d'accident vasculaire cérébral.
+
+== arteres-tronc | Les artères de la paroi et des organes du thorax
+# Anatomie
+Thorax :: Artères intercostales (paroi), bronchiques (poumons), œsophagiennes et phréniques, issues de l'aorte thoracique ; la thoracique interne vient de la subclavière.
+Abdomen :: Artères phréniques inférieures et lombaires.
+
+== artere-brachiale | Les artères axillaire et brachiale
+# Anatomie
+Trajet :: La subclavière devient axillaire à l'aisselle puis brachiale au bras ; au pli du coude, la brachiale se divise en radiale et ulnaire.
+
+== arteres-avant-bras | Les artères de l'avant-bras et de la main
+# Anatomie
+Trajet :: Les artères radiale et ulnaire longent les deux os puis se rejoignent dans la main par les arcades palmaires, d'où partent les artères des doigts.
+# Culture scientifique
+Pouls :: C'est sur l'artère radiale, au poignet, qu'on le prend habituellement.
+
+== tronc-coeliaque | Le tronc cœliaque et ses branches
+# Anatomie
+Branches :: Artère gastrique gauche (estomac, œsophage), artère splénique (rate) et artère hépatique commune (foie, estomac, vésicule, duodénum, pancréas).
+
+== arteres-renales | Les artères rénales et surrénales
+# Anatomie
+Trajet :: Elles naissent de l'aorte abdominale ; la droite est plus longue.
+# Fonctionnement
+Débit :: Les reins reçoivent environ un quart du sang pompé par le cœur au repos.
+
+== arteres-mesenteriques | Les artères mésentériques
+# Anatomie
+Supérieure :: Irrigue duodénum, jéjunum, iléon, pancréas et la plus grande partie du gros intestin.
+Inférieure :: Irrigue la fin du gros intestin et le rectum.
+
+== arteres-iliaques | Les artères iliaques
+# Anatomie
+Communes :: Nées de la bifurcation de l'aorte, elles se divisent en iliaques interne et externe.
+Interne :: Vessie, parois du bassin, organes génitaux externes, partie interne de la cuisse.
+Externe :: Elle devient l'artère fémorale en passant dans le membre inférieur.
+Testiculaire :: Elle naît directement de l'aorte et descend jusqu'au testicule.
+
+== artere-femorale | L'artère fémorale
+# Anatomie
+Trajet :: Suite de l'iliaque externe ; elle donne l'artère profonde de la cuisse et devient poplitée derrière le genou.
+
+== artere-poplitee | L'artère poplitée
+# Anatomie
+Trajet :: Derrière le genou ; elle se divise en artères tibiales antérieure et postérieure.
+
+== arteres-tibiales | Les artères de la jambe et du pied
+# Anatomie
+Tibiale antérieure :: Loge avant de la jambe, puis artère dorsale du pied.
+Tibiale postérieure :: Loge arrière ; elle donne l'artère fibulaire et les artères plantaires.
+
+== veines-caves | Les veines caves et leurs affluents du tronc
+# Anatomie
+Supérieure :: Recueille le sang de la tête, du cou, des membres supérieurs et du thorax.
+Inférieure :: Formée par les deux veines iliaques communes, elle remonte à côté de l'aorte avec le sang de tout ce qui est sous le diaphragme.
+# Fonctionnement
+Arrivée :: Les deux se jettent dans l'oreillette droite.
+
+== veines-cou | Les veines du cou et de l'épaule
+# Anatomie
+Jugulaire interne :: Elle draine l'essentiel de l'encéphale et longe la carotide.
+Subclavière :: Elle prolonge la veine axillaire.
+Brachio-céphaliques :: Formées par la réunion des jugulaires et subclavière ; les deux s'unissent en veine cave supérieure.
+
+== veines-azygos | Les veines azygos et de la paroi du tronc
+# Anatomie
+Azygos :: Elle monte à droite de la colonne et rejoint la veine cave supérieure ; elle draine la paroi du thorax, l'œsophage et les bronches.
+Hémiazygos :: Son équivalent du côté gauche.
+
+== veines-bras | Les veines du membre supérieur
+# Anatomie
+Superficielles :: Céphalique (côté latéral) et basilique (côté médial), reliées au coude par la veine médiane cubitale.
+Profondes :: Radiales, ulnaires, brachiales, puis axillaire.
+# Culture scientifique
+Prise de sang :: La veine médiane cubitale est le point de prélèvement habituel.
+
+== veine-porte | La veine porte hépatique
+# Anatomie
+Formation :: Union de la veine mésentérique supérieure et de la veine splénique ; la mésentérique inférieure rejoint la splénique.
+# Fonctionnement
+Rôle :: Elle amène au foie les nutriments absorbés par l'intestin avant leur passage dans le reste du corps.
+
+== veines-hepatiques | Les veines hépatiques
+# Anatomie
+Trajet :: Trois veines (droite, moyenne, gauche) sortent du foie et se jettent dans la veine cave inférieure.
+
+== veines-renales | Les veines rénales et testiculaires
+# Anatomie
+Rénales :: Elles rejoignent la veine cave inférieure.
+Testiculaires :: La droite se jette dans la veine cave inférieure, la gauche dans la veine rénale gauche.
+
+== veines-iliaques | Les veines iliaques
+# Anatomie
+Trajet :: Les veines iliaques communes, droite et gauche, se réunissent pour former la veine cave inférieure.
+
+== veines-jambe | Les veines profondes du membre inférieur
+# Anatomie
+Trajet :: Les arcades veineuses du pied alimentent les veines tibiales et fibulaires, qui forment la veine poplitée derrière le genou, puis la veine fémorale.
+
+== veines-saphenes | Les veines saphènes
+# Anatomie
+Petite saphène :: Longe le côté latéral de la jambe et rejoint la veine poplitée.
+Grande saphène :: Longue veine superficielle du côté interne du membre inférieur.

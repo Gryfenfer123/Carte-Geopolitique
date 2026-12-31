@@ -1,0 +1,490 @@
+# Catalogue des structures de l'atlas (chantier anatomie). Une ligne = une structure sélectionnable.
+# cle | nom français | nom latin | synonymes | systèmes | régions | côtés | fiche | noms anglais du modèle BodyParts3D (; séparés, * = joker, sans left/right)
+# systèmes : peau, muscle, muscle-profond, os, articulation, nerf, coeur, artere, veine, respiratoire, digestif, urinaire, endocrinien, lymphatique, sens, reproducteur
+# régions : tete, cou, thorax, abdomen, bassin, dos, bras (membre supérieur), jambe (membre inférieur) ; côtés : 1 = impaire, 2 = droite et gauche
+# fiche vide = la fiche porte la même clé que la structure.
+
+# --- Peau
+peau|Peau|Cutis|tégument, revêtement cutané|peau|tete,cou,thorax,abdomen,bassin,dos,bras,jambe|1||skin
+oreille-externe|Oreille externe|Auris externa|pavillon, auricule|peau,sens|tete|2|oreille|external ear
+sourcil|Sourcil|Supercilium||peau|tete|2|poils|eyebrow
+cheveux|Cheveux|Capilli|chevelure|peau|tete|1|poils|hair of head
+poils|Poils du tronc|Pili|pilosité|peau|thorax,bassin|1||hair of trunk;pubic hair;set of facial hairs
+
+# --- Os du crâne et de la face
+os-frontal|Os frontal|Os frontale|front|os|tete|1||frontal bone
+os-parietal|Os pariétal|Os parietale||os|tete|2||parietal bone
+os-temporal|Os temporal|Os temporale|rocher|os|tete|2||temporal bone
+os-occipital|Os occipital|Os occipitale|occiput|os|tete|1||occipital bone
+os-sphenoide|Os sphénoïde|Os sphenoidale||os|tete|1||sphenoid bone
+os-ethmoide|Os ethmoïde|Os ethmoidale||os|tete|1||ethmoid
+os-nasal|Os nasal|Os nasale|os propre du nez|os|tete|2|os-face|nasal bone
+os-lacrymal|Os lacrymal|Os lacrimale|unguis|os|tete|2|os-face|lacrimal bone
+os-zygomatique|Os zygomatique|Os zygomaticum|os malaire, pommette|os|tete|2|os-face|zygomatic bone
+maxillaire|Maxillaire|Maxilla|mâchoire supérieure|os|tete|2||maxilla
+os-palatin|Os palatin|Os palatinum||os|tete|2|os-face|palatine bone
+cornet-inferieur|Cornet nasal inférieur|Concha nasalis inferior||os|tete|2|os-face|inferior nasal concha
+vomer|Vomer|Vomer||os|tete|1|os-face|vomer
+mandibule|Mandibule|Mandibula|mâchoire inférieure, maxillaire inférieur|os|tete|1||mandible
+os-hyoide|Os hyoïde|Os hyoideum||os|cou|1||hyoid bone
+
+# --- Colonne vertébrale
+atlas|Atlas (C1)|Atlas|première vertèbre cervicale|os|cou,dos|1||atlas
+axis|Axis (C2)|Axis|deuxième vertèbre cervicale|os|cou,dos|1||axis
+c3|Troisième vertèbre cervicale (C3)|Vertebra cervicalis III||os|cou,dos|1|vertebres-cervicales|third cervical vertebra
+c4|Quatrième vertèbre cervicale (C4)|Vertebra cervicalis IV||os|cou,dos|1|vertebres-cervicales|fourth cervical vertebra
+c5|Cinquième vertèbre cervicale (C5)|Vertebra cervicalis V||os|cou,dos|1|vertebres-cervicales|fifth cervical vertebra
+c6|Sixième vertèbre cervicale (C6)|Vertebra cervicalis VI||os|cou,dos|1|vertebres-cervicales|sixth cervical vertebra
+c7|Septième vertèbre cervicale (C7)|Vertebra cervicalis VII|vertèbre proéminente|os|cou,dos|1|vertebres-cervicales|seventh cervical vertebra
+t1|Première vertèbre thoracique (T1)|Vertebra thoracica I||os|thorax,dos|1|vertebres-thoraciques|first thoracic vertebra
+t2|Deuxième vertèbre thoracique (T2)|Vertebra thoracica II||os|thorax,dos|1|vertebres-thoraciques|second thoracic vertebra
+t3|Troisième vertèbre thoracique (T3)|Vertebra thoracica III||os|thorax,dos|1|vertebres-thoraciques|third thoracic vertebra
+t4|Quatrième vertèbre thoracique (T4)|Vertebra thoracica IV||os|thorax,dos|1|vertebres-thoraciques|fourth thoracic vertebra
+t5|Cinquième vertèbre thoracique (T5)|Vertebra thoracica V||os|thorax,dos|1|vertebres-thoraciques|fifth thoracic vertebra
+t6|Sixième vertèbre thoracique (T6)|Vertebra thoracica VI||os|thorax,dos|1|vertebres-thoraciques|sixth thoracic vertebra
+t7|Septième vertèbre thoracique (T7)|Vertebra thoracica VII||os|thorax,dos|1|vertebres-thoraciques|seventh thoracic vertebra
+t8|Huitième vertèbre thoracique (T8)|Vertebra thoracica VIII||os|thorax,dos|1|vertebres-thoraciques|eighth thoracic vertebra
+t9|Neuvième vertèbre thoracique (T9)|Vertebra thoracica IX||os|thorax,dos|1|vertebres-thoraciques|ninth thoracic vertebra
+t10|Dixième vertèbre thoracique (T10)|Vertebra thoracica X||os|thorax,dos|1|vertebres-thoraciques|tenth thoracic vertebra
+t11|Onzième vertèbre thoracique (T11)|Vertebra thoracica XI||os|thorax,dos|1|vertebres-thoraciques|eleventh thoracic vertebra
+t12|Douzième vertèbre thoracique (T12)|Vertebra thoracica XII||os|thorax,dos|1|vertebres-thoraciques|twelfth thoracic vertebra
+l1|Première vertèbre lombaire (L1)|Vertebra lumbalis I||os|abdomen,dos|1|vertebres-lombaires|first lumbar vertebra
+l2|Deuxième vertèbre lombaire (L2)|Vertebra lumbalis II||os|abdomen,dos|1|vertebres-lombaires|second lumbar vertebra
+l3|Troisième vertèbre lombaire (L3)|Vertebra lumbalis III||os|abdomen,dos|1|vertebres-lombaires|third lumbar vertebra
+l4|Quatrième vertèbre lombaire (L4)|Vertebra lumbalis IV||os|abdomen,dos|1|vertebres-lombaires|fourth lumbar vertebra
+l5|Cinquième vertèbre lombaire (L5)|Vertebra lumbalis V||os|abdomen,dos|1|vertebres-lombaires|fifth lumbar vertebra
+sacrum|Sacrum et coccyx|Os sacrum||os|bassin,dos|1||sacrum;coccyx
+disques|Disques intervertébraux|Disci intervertebrales|disque vertébral|articulation|cou,thorax,abdomen,dos|1||intervertebral disk of *;intervertebral symphysis
+
+# --- Thorax osseux
+manubrium|Manubrium sternal|Manubrium sterni||os|thorax|1|sternum|manubrium
+sternum|Corps du sternum|Corpus sterni|sternum|os|thorax|1||body of sternum
+processus-xiphoide|Processus xiphoïde|Processus xiphoideus|appendice xiphoïde|os|thorax|1|sternum|xiphoid process
+cote-1|Première côte|Costa I||os|thorax,dos|2|cotes|first rib
+cote-2|Deuxième côte|Costa II||os|thorax,dos|2|cotes|second rib
+cote-3|Troisième côte|Costa III||os|thorax,dos|2|cotes|third rib
+cote-4|Quatrième côte|Costa IV||os|thorax,dos|2|cotes|fourth rib
+cote-5|Cinquième côte|Costa V||os|thorax,dos|2|cotes|fifth rib
+cote-6|Sixième côte|Costa VI||os|thorax,dos|2|cotes|sixth rib
+cote-7|Septième côte|Costa VII||os|thorax,dos|2|cotes|seventh rib
+cote-8|Huitième côte|Costa VIII||os|thorax,dos|2|cotes|eighth rib
+cote-9|Neuvième côte|Costa IX||os|thorax,dos|2|cotes|ninth rib
+cote-10|Dixième côte|Costa X||os|thorax,dos|2|cotes|tenth rib
+cote-11|Onzième côte|Costa XI|côte flottante|os|thorax,dos|2|cotes|eleventh rib
+cote-12|Douzième côte|Costa XII|côte flottante|os|thorax,dos|2|cotes|twelfth rib
+cartilages-costaux|Cartilages costaux|Cartilagines costales||articulation|thorax|2|cotes|* costal cartilage
+
+# --- Membre supérieur : os
+clavicule|Clavicule|Clavicula||os|thorax,bras|2||clavicle
+scapula|Scapula|Scapula|omoplate|os|dos,bras|2||scapula
+humerus|Humérus|Humerus|os du bras|os|bras|2||humerus
+radius|Radius|Radius||os|bras|2||radius
+ulna|Ulna|Ulna|cubitus|os|bras|2||ulna
+scaphoide|Os scaphoïde|Os scaphoideum||os|bras|2|carpe|scaphoid
+lunatum|Os lunatum|Os lunatum|semi-lunaire|os|bras|2|carpe|lunate
+triquetrum|Os triquétrum|Os triquetrum|pyramidal|os|bras|2|carpe|triquetral
+pisiforme|Os pisiforme|Os pisiforme||os|bras|2|carpe|pisiform
+trapeze-os|Os trapèze|Os trapezium|grand multangulaire|os|bras|2|carpe|trapezium
+trapezoide|Os trapézoïde|Os trapezoideum|petit multangulaire|os|bras|2|carpe|trapezoid
+capitatum|Os capitatum|Os capitatum|grand os|os|bras|2|carpe|capitate
+hamatum|Os hamatum|Os hamatum|os crochu|os|bras|2|carpe|hamate
+metacarpien-1|Premier métacarpien|Os metacarpi I||os|bras|2|metacarpiens|first metacarpal bone
+metacarpien-2|Deuxième métacarpien|Os metacarpi II||os|bras|2|metacarpiens|second metacarpal bone
+metacarpien-3|Troisième métacarpien|Os metacarpi III||os|bras|2|metacarpiens|third metacarpal bone
+metacarpien-4|Quatrième métacarpien|Os metacarpi IV||os|bras|2|metacarpiens|fourth metacarpal bone
+metacarpien-5|Cinquième métacarpien|Os metacarpi V||os|bras|2|metacarpiens|fifth metacarpal bone
+phalanges-pouce|Phalanges du pouce|Phalanges pollicis||os|bras|2|phalanges-main|* phalanx of thumb
+phalanges-index|Phalanges de l'index|Phalanges indicis||os|bras|2|phalanges-main|* phalanx of index finger
+phalanges-majeur|Phalanges du majeur|Phalanges digiti medii|médius|os|bras|2|phalanges-main|* phalanx of middle finger
+phalanges-annulaire|Phalanges de l'annulaire|Phalanges digiti anularis||os|bras|2|phalanges-main|* phalanx of ring finger
+phalanges-auriculaire|Phalanges de l'auriculaire|Phalanges digiti minimi|petit doigt|os|bras|2|phalanges-main|* phalanx of little finger
+
+# --- Bassin et membre inférieur : os
+os-coxal|Os coxal|Os coxae|os iliaque, ilion, ischion, pubis|os|bassin|2||hip bone
+femur|Fémur|Femur|os de la cuisse|os|jambe|2||femur
+patella|Patella|Patella|rotule|os|jambe|2||patella
+tibia|Tibia|Tibia||os|jambe|2||tibia
+fibula|Fibula|Fibula|péroné|os|jambe|2||fibula
+talus|Talus|Talus|astragale|os|jambe|2|tarse|talus
+calcaneus|Calcanéus|Calcaneus|calcanéum, os du talon|os|jambe|2|tarse|calcaneus
+naviculaire|Os naviculaire|Os naviculare|scaphoïde tarsien|os|jambe|2|tarse|navicular bone of foot
+cuboide|Os cuboïde|Os cuboideum||os|jambe|2|tarse|cuboid bone
+cuneiforme-medial|Os cunéiforme médial|Os cuneiforme mediale||os|jambe|2|tarse|medial cuneiform bone
+cuneiforme-intermediaire|Os cunéiforme intermédiaire|Os cuneiforme intermedium||os|jambe|2|tarse|intermediate cuneiform bone
+cuneiforme-lateral|Os cunéiforme latéral|Os cuneiforme laterale||os|jambe|2|tarse|lateral cuneiform bone
+metatarsien-1|Premier métatarsien|Os metatarsi I||os|jambe|2|metatarsiens|first metatarsal bone
+metatarsien-2|Deuxième métatarsien|Os metatarsi II||os|jambe|2|metatarsiens|second metatarsal bone
+metatarsien-3|Troisième métatarsien|Os metatarsi III||os|jambe|2|metatarsiens|third metatarsal bone
+metatarsien-4|Quatrième métatarsien|Os metatarsi IV||os|jambe|2|metatarsiens|fourth metatarsal bone
+metatarsien-5|Cinquième métatarsien|Os metatarsi V||os|jambe|2|metatarsiens|fifth metatarsal bone
+phalanges-hallux|Phalanges du gros orteil|Phalanges hallucis|hallux|os|jambe|2|phalanges-pied|* phalanx of big toe
+phalanges-orteil-2|Phalanges du deuxième orteil|Phalanges digiti pedis II||os|jambe|2|phalanges-pied|* phalanx of second toe
+phalanges-orteil-3|Phalanges du troisième orteil|Phalanges digiti pedis III||os|jambe|2|phalanges-pied|* phalanx of third toe
+phalanges-orteil-4|Phalanges du quatrième orteil|Phalanges digiti pedis IV||os|jambe|2|phalanges-pied|* phalanx of fourth toe
+phalanges-orteil-5|Phalanges du petit orteil|Phalanges digiti minimi pedis||os|jambe|2|phalanges-pied|* phalanx of little toe
+sesamoides-pied|Os sésamoïdes du pied|Ossa sesamoidea pedis||os|jambe|2|metatarsiens|sesamoid bone of foot
+
+# --- Ligaments, membranes, tendons
+membrane-avant-bras|Membrane interosseuse de l'avant-bras|Membrana interossea antebrachii||articulation|bras|2|membranes-interosseuses|interosseous membrane of forearm
+membrane-jambe|Membrane interosseuse de la jambe|Membrana interossea cruris||articulation|jambe|2|membranes-interosseuses|interosseous membrane of leg
+retinaculum-flechisseurs|Rétinaculum des fléchisseurs|Retinaculum musculorum flexorum|ligament annulaire antérieur du carpe|articulation|bras|2|carpe|flexor retinaculum of wrist
+tendon-calcaneen|Tendon calcanéen|Tendo calcaneus|tendon d'Achille|articulation|jambe|2||calcaneal tendon
+tractus-ilio-tibial|Tractus ilio-tibial|Tractus iliotibialis|bandelette ilio-tibiale|articulation|jambe|2||iliotibial tract
+ligne-blanche|Ligne blanche|Linea alba|ligne médiane de l'abdomen|articulation|abdomen|1||linea alba
+ligament-plantaire-long|Ligament plantaire long|Ligamentum plantare longum||articulation|jambe|2|tarse|long plantar ligament
+ligament-stylo-hyoidien|Ligament stylo-hyoïdien|Ligamentum stylohyoideum||articulation|cou|2|os-hyoide|stylohyoid ligament
+raphe-pterygomandibulaire|Raphé ptérygo-mandibulaire|Raphe pterygomandibularis||articulation|tete|2|pharynx|pterygomandibular raphe
+
+# --- Muscles : œil
+muscle-droit-superieur|Muscle droit supérieur de l'œil|Musculus rectus superior||muscle-profond,sens|tete|2|muscles-oeil|superior rectus
+muscle-droit-inferieur|Muscle droit inférieur de l'œil|Musculus rectus inferior||muscle-profond,sens|tete|2|muscles-oeil|inferior rectus
+muscle-droit-medial|Muscle droit médial de l'œil|Musculus rectus medialis||muscle-profond,sens|tete|2|muscles-oeil|medial rectus;check ligament of medial rectus
+muscle-droit-lateral|Muscle droit latéral de l'œil|Musculus rectus lateralis||muscle-profond,sens|tete|2|muscles-oeil|lateral rectus;check ligament of lateral rectus
+muscle-oblique-superieur|Muscle oblique supérieur de l'œil|Musculus obliquus superior|grand oblique de l'œil|muscle-profond,sens|tete|2|muscles-oeil|superior oblique;trochlea of superior oblique
+muscle-oblique-inferieur|Muscle oblique inférieur de l'œil|Musculus obliquus inferior|petit oblique de l'œil|muscle-profond,sens|tete|2|muscles-oeil|inferior oblique
+releveur-paupiere|Muscle élévateur de la paupière supérieure|Musculus levator palpebrae superioris|releveur de la paupière|muscle-profond,sens|tete|2|muscles-oeil|levator palpebrae superioris;tendon of levator palpebrae superioris;common tendinous ring
+
+# --- Muscles : langue, palais, pharynx, larynx
+genioglosse|Muscle génioglosse|Musculus genioglossus||muscle-profond|tete|2|muscles-langue|genioglossus
+hyoglosse|Muscle hyoglosse|Musculus hyoglossus||muscle-profond|tete,cou|2|muscles-langue|hyoglossus
+elevateur-voile|Muscle élévateur du voile du palais|Musculus levator veli palatini||muscle-profond|tete|2|muscles-pharynx|levator veli palatini
+tenseur-voile|Muscle tenseur du voile du palais|Musculus tensor veli palatini||muscle-profond|tete|2|muscles-pharynx|tensor veli palatini
+muscle-uvulaire|Muscle uvulaire|Musculus uvulae|luette|muscle-profond|tete|1|muscles-pharynx|uvular muscle
+palatopharyngien|Muscle palatopharyngien|Musculus palatopharyngeus||muscle-profond|cou|2|muscles-pharynx|palatopharyngeus
+salpingopharyngien|Muscle salpingopharyngien|Musculus salpingopharyngeus||muscle-profond|cou|2|muscles-pharynx|salpingopharyngeus
+stylopharyngien|Muscle stylopharyngien|Musculus stylopharyngeus||muscle-profond|cou|2|muscles-pharynx|stylopharyngeus
+constricteur-superieur|Muscle constricteur supérieur du pharynx|Musculus constrictor pharyngis superior||muscle-profond|cou|2|muscles-pharynx|superior pharyngeal constrictor
+constricteur-moyen|Muscle constricteur moyen du pharynx|Musculus constrictor pharyngis medius||muscle-profond|cou|2|muscles-pharynx|middle pharyngeal constrictor
+constricteur-inferieur|Muscle constricteur inférieur du pharynx|Musculus constrictor pharyngis inferior||muscle-profond|cou|2|muscles-pharynx|inferior pharyngeal constrictor
+muscles-larynx|Muscles intrinsèques du larynx|Musculi laryngis|muscle vocal, crico-thyroïdien, aryténoïdien|muscle-profond,respiratoire|cou|1|larynx|* part of cricothyroid;* crico-arytenoid;thyro-arytenoid;vocalis;aryepiglotticus;oblique arytenoid;transverse arytenoid
+
+# --- Muscles : cou
+platysma|Platysma|Platysma|muscle peaucier du cou|muscle|cou|2||platysma
+sterno-cleido-mastoidien|Muscle sterno-cléido-mastoïdien|Musculus sternocleidomastoideus|SCM, sternocléidomastoïdien|muscle|cou|2||sternocleidomastoid
+digastrique|Muscle digastrique|Musculus digastricus||muscle-profond|cou|2|muscles-supra-hyoidiens|digastric;intermediate tendon
+stylo-hyoidien|Muscle stylo-hyoïdien|Musculus stylohyoideus||muscle-profond|cou|2|muscles-supra-hyoidiens|stylohyoid
+mylo-hyoidien|Muscle mylo-hyoïdien|Musculus mylohyoideus||muscle-profond|cou|2|muscles-supra-hyoidiens|mylohyoid
+genio-hyoidien|Muscle génio-hyoïdien|Musculus geniohyoideus||muscle-profond|cou|2|muscles-supra-hyoidiens|geniohyoid
+omo-hyoidien|Muscle omo-hyoïdien|Musculus omohyoideus||muscle-profond|cou|2|muscles-infra-hyoidiens|omohyoid
+sterno-hyoidien|Muscle sterno-hyoïdien|Musculus sternohyoideus||muscle-profond|cou|2|muscles-infra-hyoidiens|sternohyoid
+thyro-hyoidien|Muscle thyro-hyoïdien|Musculus thyrohyoideus||muscle-profond|cou|2|muscles-infra-hyoidiens|thyrohyoid
+sterno-thyroidien|Muscle sterno-thyroïdien|Musculus sternothyroideus||muscle-profond|cou|2|muscles-infra-hyoidiens|sternothyroid
+scalene-anterieur|Muscle scalène antérieur|Musculus scalenus anterior||muscle-profond|cou|2|scalenes|scalenus anterior
+scalene-moyen|Muscle scalène moyen|Musculus scalenus medius||muscle-profond|cou|2|scalenes|scalenus medius
+scalene-posterieur|Muscle scalène postérieur|Musculus scalenus posterior||muscle-profond|cou|2|scalenes|scalenus posterior
+long-du-cou|Muscle long du cou|Musculus longus colli||muscle-profond|cou|1|muscles-sous-occipitaux|* part of longus colli
+long-de-la-tete|Muscle long de la tête|Musculus longus capitis||muscle-profond|cou|2|muscles-sous-occipitaux|longus capitis
+muscles-sous-occipitaux|Muscles sous-occipitaux|Musculi suboccipitales|droits et obliques de la tête|muscle-profond|cou,dos|2||rectus capitis *;obliquus capitis *
+
+# --- Muscles : dos
+trapeze|Muscle trapèze|Musculus trapezius||muscle|dos,cou|2||* part of trapezius
+grand-dorsal|Muscle grand dorsal|Musculus latissimus dorsi||muscle|dos|2||latissimus dorsi
+elevateur-scapula|Muscle élévateur de la scapula|Musculus levator scapulae|angulaire de l'omoplate|muscle-profond|cou,dos|2||levator scapulae
+rhomboides|Muscles rhomboïdes|Musculi rhomboidei|grand rhomboïde, petit rhomboïde|muscle-profond|dos|2||rhomboid major;rhomboid minor
+denteles-posterieurs|Muscles dentelés postérieurs|Musculi serrati posteriores||muscle-profond|dos|2|muscles-intercostaux|serratus posterior *
+splenius|Muscles splénius|Musculi splenii|splénius de la tête, splénius du cou|muscle-profond|cou,dos|2||splenius capitis;splenius cervicis
+ilio-costal|Muscle ilio-costal|Musculus iliocostalis||muscle-profond|dos|2|erecteurs-rachis|iliocostalis *
+longissimus|Muscle longissimus|Musculus longissimus|long dorsal|muscle-profond|dos|2|erecteurs-rachis|longissimus *
+epineux|Muscle épineux|Musculus spinalis||muscle-profond|dos|2|erecteurs-rachis|spinalis;spinalis thoracis
+semi-epineux|Muscle semi-épineux|Musculus semispinalis||muscle-profond|dos,cou|2|transversaires-epineux|semispinalis *
+muscles-segmentaires|Petits muscles segmentaires du rachis|Musculi interspinales, intertransversarii et rotatores|interépineux, intertransversaires, rotateurs|muscle-profond|dos|2|transversaires-epineux|* rotator;* intertransversarius;interspinalis thoracis;set of interspinales *;set of * cervical intertransversarii;set of levatores costarum *
+
+# --- Muscles : thorax et abdomen
+grand-pectoral|Muscle grand pectoral|Musculus pectoralis major|pectoraux|muscle|thorax|2||* part of pectoralis major
+petit-pectoral|Muscle petit pectoral|Musculus pectoralis minor||muscle-profond|thorax|2||pectoralis minor
+subclavier|Muscle subclavier|Musculus subclavius|sous-clavier|muscle-profond|thorax|2||subclavius
+dentele-anterieur|Muscle dentelé antérieur|Musculus serratus anterior|grand dentelé|muscle|thorax|2||serratus anterior
+intercostaux-externes|Muscles intercostaux externes|Musculi intercostales externi||muscle-profond|thorax|2|muscles-intercostaux|external intercostal muscle
+intercostaux-internes|Muscles intercostaux internes|Musculi intercostales interni||muscle-profond|thorax|2|muscles-intercostaux|internal intercostal muscle
+intercostaux-intimes|Muscles intercostaux intimes|Musculi intercostales intimi||muscle-profond|thorax|2|muscles-intercostaux|innermost intercostal muscle
+transverse-thorax|Muscle transverse du thorax|Musculus transversus thoracis|triangulaire du sternum|muscle-profond|thorax|2|muscles-intercostaux|transversus thoracis
+diaphragme|Diaphragme|Diaphragma||muscle-profond,respiratoire|thorax,abdomen|1||diaphragm
+oblique-externe|Muscle oblique externe de l'abdomen|Musculus obliquus externus abdominis|grand oblique, abdominaux|muscle|abdomen|2||external oblique
+grand-psoas|Muscle grand psoas|Musculus psoas major|psoas|muscle-profond|abdomen,bassin|2|ilio-psoas|psoas major
+iliaque|Muscle iliaque|Musculus iliacus||muscle-profond|bassin|2|ilio-psoas|iliacus
+plancher-pelvien|Muscles du plancher pelvien|Diaphragma pelvis|élévateur de l'anus, pubo-coccygien, ilio-coccygien, pubo-rectal, coccygien|muscle-profond|bassin|1||coccygeus;iliococcygeus;pubococcygeus;puborectalis;tendinous arch of levator ani
+muscles-perinee|Muscles du périnée|Musculi perinei|sphincter externe de l'anus|muscle-profond|bassin|1||perineal muscle;external anal sphincter
+
+# --- Muscles : épaule et bras
+deltoide|Muscle deltoïde|Musculus deltoideus||muscle|bras|2||* part of deltoid
+supra-epineux|Muscle supra-épineux|Musculus supraspinatus|sus-épineux|muscle-profond|dos,bras|2|coiffe-rotateurs|supraspinatus
+infra-epineux|Muscle infra-épineux|Musculus infraspinatus|sous-épineux|muscle|dos,bras|2|coiffe-rotateurs|infraspinatus;infraspinatus muscle
+petit-rond|Muscle petit rond|Musculus teres minor||muscle|dos,bras|2|coiffe-rotateurs|teres minor
+subscapulaire|Muscle subscapulaire|Musculus subscapularis|sous-scapulaire|muscle-profond|dos,bras|2|coiffe-rotateurs|subscapularis
+grand-rond|Muscle grand rond|Musculus teres major||muscle|dos,bras|2||teres major
+coraco-brachial|Muscle coraco-brachial|Musculus coracobrachialis||muscle-profond|bras|2||coracobrachialis
+biceps-brachial|Muscle biceps brachial|Musculus biceps brachii|biceps|muscle|bras|2||* head of biceps brachii
+brachial|Muscle brachial|Musculus brachialis|brachial antérieur|muscle-profond|bras|2||brachialis
+triceps-brachial|Muscle triceps brachial|Musculus triceps brachii|triceps|muscle|bras|2||* head of triceps brachii
+ancone|Muscle anconé|Musculus anconeus||muscle|bras|2|triceps-brachial|anconeus
+
+# --- Muscles : avant-bras et main
+brachio-radial|Muscle brachio-radial|Musculus brachioradialis|long supinateur|muscle|bras|2||brachioradialis
+rond-pronateur|Muscle rond pronateur|Musculus pronator teres||muscle|bras|2|pronateurs-supinateur|* head of pronator teres
+carre-pronateur|Muscle carré pronateur|Musculus pronator quadratus||muscle-profond|bras|2|pronateurs-supinateur|pronator quadratus
+supinateur|Muscle supinateur|Musculus supinator|court supinateur|muscle-profond|bras|2|pronateurs-supinateur|supinator
+flechisseur-radial-carpe|Muscle fléchisseur radial du carpe|Musculus flexor carpi radialis|grand palmaire|muscle|bras|2|flechisseurs-avant-bras|flexor carpi radialis
+long-palmaire|Muscle long palmaire|Musculus palmaris longus|petit palmaire|muscle|bras|2|flechisseurs-avant-bras|palmaris longus
+flechisseur-ulnaire-carpe|Muscle fléchisseur ulnaire du carpe|Musculus flexor carpi ulnaris|cubital antérieur|muscle|bras|2|flechisseurs-avant-bras|* head of flexor carpi ulnaris
+flechisseur-superficiel-doigts|Muscle fléchisseur superficiel des doigts|Musculus flexor digitorum superficialis||muscle|bras|2|flechisseurs-avant-bras|flexor digitorum superficialis
+flechisseur-profond-doigts|Muscle fléchisseur profond des doigts|Musculus flexor digitorum profundus||muscle-profond|bras|2|flechisseurs-avant-bras|flexor digitorum profundus
+long-flechisseur-pouce|Muscle long fléchisseur du pouce|Musculus flexor pollicis longus||muscle-profond|bras|2|flechisseurs-avant-bras|flexor pollicis longus
+long-extenseur-radial|Muscle long extenseur radial du carpe|Musculus extensor carpi radialis longus|premier radial|muscle|bras|2|extenseurs-avant-bras|extensor carpi radialis longus
+court-extenseur-radial|Muscle court extenseur radial du carpe|Musculus extensor carpi radialis brevis|deuxième radial|muscle|bras|2|extenseurs-avant-bras|extensor carpi radialis brevis
+extenseur-doigts|Muscle extenseur des doigts|Musculus extensor digitorum|extenseur commun des doigts|muscle|bras|2|extenseurs-avant-bras|extensor digitorum
+extenseur-petit-doigt|Muscle extenseur du petit doigt|Musculus extensor digiti minimi||muscle|bras|2|extenseurs-avant-bras|extensor digiti minimi
+extenseur-ulnaire-carpe|Muscle extenseur ulnaire du carpe|Musculus extensor carpi ulnaris|cubital postérieur|muscle|bras|2|extenseurs-avant-bras|extensor carpi ulnaris
+long-abducteur-pouce|Muscle long abducteur du pouce|Musculus abductor pollicis longus||muscle-profond|bras|2|extenseurs-avant-bras|abductor pollicis longus
+court-extenseur-pouce|Muscle court extenseur du pouce|Musculus extensor pollicis brevis||muscle-profond|bras|2|extenseurs-avant-bras|extensor pollicis brevis
+long-extenseur-pouce|Muscle long extenseur du pouce|Musculus extensor pollicis longus||muscle-profond|bras|2|extenseurs-avant-bras|extensor pollicis longus
+extenseur-index|Muscle extenseur de l'index|Musculus extensor indicis||muscle-profond|bras|2|extenseurs-avant-bras|extensor indicis
+muscles-thenar|Muscles du thénar|Musculi thenares|éminence thénar, muscles du pouce|muscle|bras|2|muscles-main|abductor pollicis brevis;opponens pollicis;flexor pollicis brevis;superficial head of flexor pollicis brevis;* head of adductor pollicis
+muscles-hypothenar|Muscles de l'hypothénar|Musculi hypothenares|éminence hypothénar|muscle|bras|2|muscles-main|abductor digiti minimi of hand;flexor digiti minimi brevis of hand;opponens digiti minimi of hand
+lombricaux-main|Muscles lombricaux de la main|Musculi lumbricales manus||muscle-profond|bras|2|muscles-main|set of lumbricals of hand
+interosseux-main|Muscles interosseux de la main|Musculi interossei manus||muscle-profond|bras|2|muscles-main|set of * interossei of hand
+
+# --- Muscles : hanche et cuisse
+grand-gluteal|Muscle grand glutéal|Musculus gluteus maximus|grand fessier|muscle|bassin|2||gluteus maximus
+moyen-gluteal|Muscle moyen glutéal|Musculus gluteus medius|moyen fessier|muscle|bassin|2||gluteus medius
+petit-gluteal|Muscle petit glutéal|Musculus gluteus minimus|petit fessier|muscle-profond|bassin|2|moyen-gluteal|gluteus minimus
+tenseur-fascia-lata|Muscle tenseur du fascia lata|Musculus tensor fasciae latae||muscle|bassin,jambe|2|tractus-ilio-tibial|tensor fasciae latae
+piriforme|Muscle piriforme|Musculus piriformis|pyramidal du bassin|muscle-profond|bassin|2|rotateurs-hanche|piriformis
+obturateur-interne|Muscle obturateur interne|Musculus obturatorius internus||muscle-profond|bassin|2|rotateurs-hanche|obturator internus
+obturateur-externe|Muscle obturateur externe|Musculus obturatorius externus||muscle-profond|bassin|2|rotateurs-hanche|obturator externus
+jumeaux-hanche|Muscles jumeaux supérieur et inférieur|Musculi gemelli||muscle-profond|bassin|2|rotateurs-hanche|gemellus inferior;gemellus superior
+carre-femoral|Muscle carré fémoral|Musculus quadratus femoris||muscle-profond|bassin|2|rotateurs-hanche|quadratus femoris
+long-adducteur|Muscle long adducteur|Musculus adductor longus|moyen adducteur|muscle|jambe|2|adducteurs|adductor longus
+court-adducteur|Muscle court adducteur|Musculus adductor brevis|petit adducteur|muscle-profond|jambe|2|adducteurs|adductor brevis
+grand-adducteur|Muscle grand adducteur|Musculus adductor magnus||muscle-profond|jambe|2|adducteurs|adductor magnus;adductor minimus
+pectine|Muscle pectiné|Musculus pectineus||muscle|jambe|2|adducteurs|pectineus
+gracile|Muscle gracile|Musculus gracilis|droit interne|muscle|jambe|2|adducteurs|gracilis
+sartorius|Muscle sartorius|Musculus sartorius|couturier|muscle|jambe|2||sartorius
+droit-femoral|Muscle droit fémoral|Musculus rectus femoris|droit antérieur, quadriceps|muscle|jambe|2|quadriceps|rectus femoris
+vaste-lateral|Muscle vaste latéral|Musculus vastus lateralis|vaste externe, quadriceps|muscle|jambe|2|quadriceps|vastus lateralis
+vaste-medial|Muscle vaste médial|Musculus vastus medialis|vaste interne, quadriceps|muscle|jambe|2|quadriceps|vastus medialis
+vaste-intermediaire|Muscle vaste intermédiaire|Musculus vastus intermedius|crural, quadriceps|muscle-profond|jambe|2|quadriceps|vastus intermedius
+biceps-femoral|Muscle biceps fémoral|Musculus biceps femoris|ischio-jambiers|muscle|jambe|2|ischio-jambiers|* head of biceps femoris
+semi-tendineux|Muscle semi-tendineux|Musculus semitendinosus|demi-tendineux, ischio-jambiers|muscle|jambe|2|ischio-jambiers|semitendinosus
+semi-membraneux|Muscle semi-membraneux|Musculus semimembranosus|demi-membraneux, ischio-jambiers|muscle|jambe|2|ischio-jambiers|semimembranosus
+
+# --- Muscles : jambe et pied
+tibial-anterieur|Muscle tibial antérieur|Musculus tibialis anterior|jambier antérieur|muscle|jambe|2|muscles-jambe-anterieurs|tibialis anterior
+long-extenseur-orteils|Muscle long extenseur des orteils|Musculus extensor digitorum longus||muscle|jambe|2|muscles-jambe-anterieurs|extensor digitorum longus
+long-extenseur-hallux|Muscle long extenseur de l'hallux|Musculus extensor hallucis longus|gros orteil|muscle-profond|jambe|2|muscles-jambe-anterieurs|extensor hallucis longus
+troisieme-fibulaire|Muscle troisième fibulaire|Musculus fibularis tertius|péronier antérieur|muscle|jambe|2|muscles-jambe-anterieurs|fibularis tertius
+long-fibulaire|Muscle long fibulaire|Musculus fibularis longus|long péronier latéral|muscle|jambe|2|muscles-fibulaires|fibularis longus
+court-fibulaire|Muscle court fibulaire|Musculus fibularis brevis|court péronier latéral|muscle|jambe|2|muscles-fibulaires|fibularis brevis
+gastrocnemien|Muscle gastrocnémien|Musculus gastrocnemius|jumeaux, mollet, triceps sural|muscle|jambe|2||* head of gastrocnemius
+soleaire|Muscle soléaire|Musculus soleus|mollet, triceps sural|muscle|jambe|2||soleus
+plantaire|Muscle plantaire|Musculus plantaris|plantaire grêle|muscle-profond|jambe|2|gastrocnemien|plantaris
+poplite|Muscle poplité|Musculus popliteus||muscle-profond|jambe|2|muscles-jambe-profonds|popliteus
+tibial-posterieur|Muscle tibial postérieur|Musculus tibialis posterior|jambier postérieur|muscle-profond|jambe|2|muscles-jambe-profonds|tibialis posterior
+long-flechisseur-orteils|Muscle long fléchisseur des orteils|Musculus flexor digitorum longus||muscle-profond|jambe|2|muscles-jambe-profonds|flexor digitorum longus
+long-flechisseur-hallux|Muscle long fléchisseur de l'hallux|Musculus flexor hallucis longus||muscle-profond|jambe|2|muscles-jambe-profonds|flexor hallucis longus
+muscles-pied-dorsaux|Muscles dorsaux du pied|Musculi dorsi pedis|court extenseur des orteils, court extenseur de l'hallux|muscle|jambe|2|muscles-pied|extensor hallucis brevis;extensor digitorum brevis
+muscles-pied-plantaires|Muscles plantaires du pied|Musculi plantae pedis|voûte plantaire|muscle|jambe|2|muscles-pied|abductor hallucis;flexor digitorum brevis;abductor digiti minimi of foot;flexor accessorius;* lumbrical of foot;* head of flexor hallucis brevis;* head of adductor hallucis;flexor digiti minimi brevis of foot;opponens digiti minimi of foot;* plantar interosseous of foot;* dorsal interosseous of foot;set of dorsal interossei of foot
+
+# --- Encéphale et moelle
+gyrus-precentral|Gyrus précentral|Gyrus precentralis|cortex moteur primaire, lobe frontal|nerf|tete|2|lobe-frontal|precentral gyrus
+lobe-frontal|Gyrus frontaux|Gyri frontales|lobe frontal|nerf|tete|2||* frontal gyrus;orbital gyrus
+gyrus-postcentral|Gyrus postcentral|Gyrus postcentralis|cortex somatosensoriel, lobe pariétal|nerf|tete|2|lobe-parietal|postcentral gyrus
+lobe-parietal|Lobules pariétaux|Lobuli parietales|lobe pariétal, gyrus angulaire, gyrus supramarginal|nerf|tete|2||superior parietal lobule;angular gyrus;supramarginal gyrus
+lobe-temporal|Gyrus temporaux|Gyri temporales|lobe temporal|nerf|tete|2||* part of superior temporal gyrus;middle temporal gyrus;inferior temporal gyrus;fusiform gyrus
+lobe-occipital|Lobe occipital|Lobus occipitalis|cortex visuel|nerf|tete|2||occipital lobe
+insula|Insula|Insula|cortex insulaire|nerf|tete|2|cortex|insula
+gyrus-cingulaire|Gyrus cingulaire|Gyrus cinguli|circonvolution du corps calleux, système limbique|nerf|tete|2|systeme-limbique|cingulate gyrus
+gyrus-parahippocampique|Gyrus parahippocampique|Gyrus parahippocampalis|système limbique|nerf|tete|2|systeme-limbique|parahippocampal gyrus
+substance-blanche|Substance blanche cérébrale|Substantia alba cerebri|capsule interne|nerf|tete|2|cortex|cerebral white matter;internal capsule;white matter of cerebral hemisphere
+corps-calleux|Corps calleux|Corpus callosum||nerf|tete|1||corpus callosum
+commissures|Commissures antérieure et postérieure|Commissurae cerebri||nerf|tete|1|corps-calleux|anterior commissure;posterior commissure;habenula;lamina terminalis;septum of telencephalon
+fornix|Fornix|Fornix|trigone cérébral|nerf|tete|1|systeme-limbique|fornix of forebrain;commissure of fornix of forebrain;stria terminalis;stria medullaris of thalamus;mammillary body
+noyau-caude|Noyau caudé|Nucleus caudatus|ganglions de la base, striatum|nerf|tete|2|noyaux-gris|caudate nucleus
+putamen|Putamen|Putamen|ganglions de la base, striatum|nerf|tete|2|noyaux-gris|putamen
+globus-pallidus|Globus pallidus|Globus pallidus|pallidum, ganglions de la base|nerf|tete|2|noyaux-gris|globus pallidus
+hippocampe|Hippocampe|Hippocampus||nerf|tete|2||hippocampus
+amygdale|Corps amygdaloïde|Corpus amygdaloideum|amygdale cérébrale|nerf|tete|2||amygdala
+thalamus|Thalamus|Thalamus||nerf|tete|2||thalamus;lateral geniculate body;medial geniculate body
+hypothalamus|Hypothalamus|Hypothalamus||nerf,endocrinien|tete|1||hypothalamus;tuber cinereum
+hypophyse|Hypophyse|Hypophysis|glande pituitaire|endocrinien,nerf|tete|1||pituitary gland
+epiphyse|Glande pinéale|Glandula pinealis|épiphyse|endocrinien,nerf|tete|1||pineal body
+ventricules-cerebraux|Ventricules cérébraux|Ventriculi cerebri|troisième ventricule, quatrième ventricule, aqueduc de Sylvius, plexus choroïdes|nerf|tete|1||lateral ventricle;third ventricle;fourth ventricle;cerebral aqueduct;choroid plexus of cerebral hemisphere;interventricular foramen
+mesencephale|Mésencéphale|Mesencephalon|pédoncules cérébraux, colliculus|nerf|tete|1||peduncle of midbrain;superior colliculus;inferior colliculus;brachium of * colliculus;midbrain;cardinal segment of brain
+pont|Pont|Pons|protubérance annulaire|nerf|tete|1||pons;segment of metencephalon
+bulbe|Bulbe rachidien|Medulla oblongata|moelle allongée, bulbe|nerf|tete,cou|1||medulla oblongata;segment of hindbrain
+cervelet|Cervelet|Cerebellum||nerf|tete|1||cerebellum
+moelle|Moelle épinière|Medulla spinalis|moelle spinale|nerf|cou,thorax,abdomen,dos|1||spinal cord;central canal of spinal cord
+dure-mere|Dure-mère|Dura mater|méninges, tente du cervelet|nerf|tete|1|meninges|region of dura mater;tentorium cerebelli;subarachnoid incisure
+
+# --- Nerfs
+nerf-optique|Nerf optique (II)|Nervus opticus|chiasma optique, tractus optique|nerf,sens|tete|1||optic nerve;optic chiasm;optic tract
+nerf-oculomoteur|Nerf oculomoteur (III)|Nervus oculomotorius|moteur oculaire commun|nerf|tete|2|nerfs-craniens|* branch of oculomotor nerve;ciliary ganglion;branch of ciliary ganglion;oculomotor nerve
+nerf-trochleaire|Nerf trochléaire (IV)|Nervus trochlearis|pathétique|nerf|tete|2|nerfs-craniens|trochlear nerve
+nerf-ophtalmique|Nerf ophtalmique (V1)|Nervus ophthalmicus|branche du trijumeau|nerf|tete|2|nerfs-craniens|ophthalmic nerve;frontal nerve;supra-orbital nerve;supratrochlear nerve;infratrochlear nerve;lacrimal nerve;nasociliary nerve;* ethmoidal nerve;long ciliary nerve;short ciliary nerve;communicating branch of nasociliary nerve*
+
+# --- Œil et annexes
+cornee|Cornée|Cornea||sens|tete|2||cornea
+sclere|Sclère|Sclera|blanc de l'œil, sclérotique|sens|tete|2||sclera
+choroide|Choroïde|Choroidea||sens|tete|2||choroid;corona ciliaris
+iris|Iris et pupille|Iris||sens|tete|2||iris
+retine|Rétine|Retina||sens|tete|2||optic part of retina
+cristallin|Cristallin|Lens||sens|tete|2||lens;suspensory ligament of lens
+corps-vitre|Corps vitré et chambre antérieure|Corpus vitreum|humeur vitrée, humeur aqueuse|sens|tete|2||vitreous body;anterior chamber of eyeball
+appareil-lacrymal|Appareil lacrymal|Apparatus lacrimalis|glande lacrymale, larmes|sens|tete|2||lacrimal gland;lacrimal sac;lacrimal canaliculus;lacrimal lake;nasolacrimal duct
+paupieres|Tarses des paupières|Tarsi palpebrarum|paupière|sens|tete|2|appareil-lacrymal|tarsal plate of * eyelid
+
+# --- Cœur
+oreillette-parois|Parois des oreillettes|Atria cordis|oreillette droite, oreillette gauche, atrium|coeur|thorax|2|oreillettes|wall of atrium
+ventricule-parois|Myocarde des ventricules|Ventriculi cordis|ventricule droit, ventricule gauche, septum interventriculaire, cœur|coeur|thorax|1|ventricules|wall of ventricle
+oreillettes|Cavités des oreillettes|Atrium cordis||coeur|thorax|1||cavity of atrium
+ventricules-cavites|Cavités des ventricules|Ventriculus cordis||coeur|thorax|1|ventricules|cavity of ventricle;outflow part of * ventricle
+valve-tricuspide|Valve tricuspide|Valva atrioventricularis dextra|valve atrio-ventriculaire droite|coeur|thorax|1|valves|* leaflet of tricuspid valve
+valve-mitrale|Valve mitrale|Valva atrioventricularis sinistra|valve bicuspide, valve atrio-ventriculaire gauche|coeur|thorax|1|valves|* leaflet of mitral valve
+valve-pulmonaire|Valve pulmonaire|Valva trunci pulmonalis|valve sigmoïde pulmonaire|coeur|thorax|1|valves|* cusp of pulmonary valve
+valve-aortique|Valve aortique|Valva aortae|valve sigmoïde aortique|coeur|thorax|1|valves|* cusp of aortic valve
+muscles-papillaires|Muscles papillaires|Musculi papillares|piliers du cœur|coeur|thorax|1|valves|*papillary muscle of*ventricle
+artere-coronaire|Artères coronaires|Arteriae coronariae|coronaire droite, coronaire gauche, interventriculaire antérieure, circonflexe|coeur,artere|thorax|1|arteres-coronaires|* coronary artery;*of coronary artery*;* anterior interventricular artery;* posterior interventricular artery;conus artery;conus branch*
+veines-coeur|Veines du cœur|Venae cordis|sinus coronaire, grande veine du cœur|coeur,veine|thorax|1|veines-coronaires|* cardiac vein;coronary sinus;anterior interventricular vein;posterior vein of * ventricle;posterior vein of ventricle;marginal vein
+
+# --- Artères
+tronc-pulmonaire|Tronc et artères pulmonaires|Truncus pulmonalis|artère pulmonaire|artere|thorax|1|arteres-pulmonaires|pulmonary trunk;pulmonary artery;* lobar artery
+arteres-segmentaires-poumon|Artères segmentaires des poumons|Arteriae segmentales pulmonis||artere|thorax|1|arteres-pulmonaires|* segmental artery;* lingular artery;* of * segmental artery;*subsuperior branch*segmental artery
+aorte-ascendante|Aorte ascendante|Aorta ascendens||artere|thorax|1|aorte|ascending aorta
+arc-aorte|Arc aortique|Arcus aortae|crosse de l'aorte|artere|thorax|1|aorte|arch of aorta
+aorte-thoracique|Aorte thoracique|Aorta thoracica|aorte descendante|artere|thorax|1|aorte|descending aorta;descending thoracic aorta
+aorte-abdominale|Aorte abdominale|Aorta abdominalis||artere|abdomen|1|aorte|abdominal aorta
+tronc-brachio-cephalique|Tronc brachio-céphalique|Truncus brachiocephalicus||artere|thorax|1||brachiocephalic artery
+carotide-commune|Artère carotide commune|Arteria carotis communis|carotide primitive|artere|cou|2|carotides|common carotid artery
+carotide-interne|Artère carotide interne|Arteria carotis interna||artere|cou,tete|2|carotides|internal carotid artery
+carotide-externe|Artère carotide externe|Arteria carotis externa||artere|cou,tete|2|carotides|external carotid artery;facial artery;maxillary artery;superficial temporal artery
+artere-ophtalmique|Artère ophtalmique|Arteria ophthalmica||artere|tete|2|carotides|ophthalmic artery
+artere-subclaviere|Artère subclavière|Arteria subclavia|sous-clavière|artere|cou,thorax|2||subclavian artery
+artere-vertebrale|Artère vertébrale|Arteria vertebralis||artere|cou|2|arteres-vertebrales|vertebral artery
+artere-basilaire|Artère basilaire|Arteria basilaris|tronc basilaire|artere|tete|1|arteres-vertebrales|basilar artery;* pontine artery;anterior spinal artery
+arteres-cerebelleuses|Artères cérébelleuses|Arteriae cerebelli||artere|tete|1|arteres-vertebrales|* cerebellar artery
+artere-cerebrale-anterieure|Artère cérébrale antérieure|Arteria cerebri anterior||artere|tete|2|cercle-arteriel|anterior cerebral artery;* callosomarginal artery;callosomarginal artery;pericallosal artery;* pericallosal artery;medial frontobasal artery;polar frontal artery;* postcommunicating part of anterior cerebral artery
+artere-cerebrale-moyenne|Artère cérébrale moyenne|Arteria cerebri media|artère sylvienne|artere|tete|2|cercle-arteriel|*middle cerebral artery*;prefrontal artery;artery of * sulcus;* parietal artery;*temporal artery;lateral frontobasal artery
+artere-cerebrale-posterieure|Artère cérébrale postérieure|Arteria cerebri posterior||artere|tete|2|cercle-arteriel|*posterior cerebral artery;*occipital artery;thalamogeniculate artery;thalamoperforating artery;splenial artery;posterior medial choroidal artery
+arteres-communicantes|Artères communicantes cérébrales|Arteriae communicantes cerebri|cercle de Willis, polygone de Willis|artere|tete|1|cercle-arteriel|anterior communicating artery;posterior communicating artery;* posterior communicating artery;*anterior choroidal artery*
+arteres-cou|Artères du cou et de l'épaule|Truncus thyrocervicalis et rami|tronc thyro-cervical, tronc costo-cervical, thyroïdienne inférieure|artere|cou|2|artere-subclaviere|thyrocervical trunk;costocervical trunk;inferior thyroid artery;transverse cervical artery;superficial cervical artery;deep cervical artery;suprascapular artery;dorsal scapular artery
+artere-thoracique-interne|Artère thoracique interne|Arteria thoracica interna|mammaire interne|artere|thorax,abdomen|2|arteres-tronc|internal thoracic artery;superior epigastric artery;musculophrenic artery
+arteres-intercostales|Artères intercostales|Arteriae intercostales||artere|thorax|1|arteres-tronc|*intercostal arter*;subcostal artery;supreme intercostal artery
+arteres-bronchiques-oeso|Artères bronchiques et œsophagiennes|Arteriae bronchiales et oesophageales||artere|thorax|1|arteres-tronc|bronchial artery;esophageal artery;set of oesophageal branches of thoracic aorta
+artere-axillaire|Artère axillaire|Arteria axillaris||artere|bras|2|artere-brachiale|axillary artery;*thoraco-acromial artery;lateral thoracic artery;subscapular artery;thoracodorsal artery;circumflex scapular artery;* circumflex humeral artery;superior thoracic artery
+artere-brachiale|Artère brachiale|Arteria brachialis|artère humérale|artere|bras|2||brachial artery;deep brachial artery;* deep brachial artery;* ulnar collateral artery
+artere-radiale|Artère radiale|Arteria radialis||artere|bras|2|arteres-avant-bras|radial artery;radial recurrent artery;* radial artery
+artere-ulnaire|Artère ulnaire|Arteria ulnaris|artère cubitale|artere|bras|2|arteres-avant-bras|ulnar artery;* ulnar artery;* interosseous artery;* ulnar recurrent artery;recurrent interosseous artery
+arteres-main|Artères de la main|Arcus palmares et arteriae digitales|arcades palmaires|artere|bras|2|arteres-avant-bras|deep palmar arch;superficial palmar arterial arch;* palmar digital artery*;arteria princeps pollicis;arteria radialis indicis;*metacarpal arter*
+arteres-phreniques|Artères phréniques inférieures|Arteriae phrenicae inferiores||artere|abdomen|2|arteres-tronc|inferior phrenic artery
+arteres-lombaires|Artères lombaires|Arteriae lumbales||artere|abdomen|1|arteres-tronc|lumbar artery;median sacral artery
+tronc-coeliaque|Tronc cœliaque|Truncus coeliacus||artere|abdomen|1||celiac trunk;celiac artery;gastric artery;* gastric artery;gastro-epiploic artery;*gastroduodenal artery;*pancreatic artery;*pancreaticoduodenal artery
+artere-hepatique|Artère hépatique|Arteria hepatica||artere|abdomen|1|tronc-coeliaque|*hepatic artery;*of hepatic artery;hepatic artery proper;common hepatic artery;cystic artery
+artere-splenique|Artère splénique|Arteria splenica||artere|abdomen|1|tronc-coeliaque|splenic artery
+arteres-surrenales|Artères surrénales|Arteriae suprarenales||artere|abdomen|2|arteres-renales|* suprarenal artery
+artere-renale|Artère rénale|Arteria renalis||artere|abdomen|2|arteres-renales|*renal artery
+artere-mesenterique-superieure|Artère mésentérique supérieure|Arteria mesenterica superior||artere|abdomen|1|arteres-mesenteriques|*superior mesenteric artery;*ileocolic artery;ileal artery;jejunal artery;middle colic artery;colic artery;right colic artery;* cecal artery;appendicular artery;*of colic artery;marginal artery of colon;marginal colic artery
+artere-mesenterique-inferieure|Artère mésentérique inférieure|Arteria mesenterica inferior||artere|abdomen|1|arteres-mesenteriques|inferior mesenteric artery;sigmoid artery;superior rectal artery
+artere-testiculaire|Artère testiculaire|Arteria testicularis|artère gonadique|artere,reproducteur|abdomen,bassin|2|arteres-iliaques|testicular artery
+artere-iliaque-commune|Artère iliaque commune|Arteria iliaca communis||artere|bassin|2|arteres-iliaques|common iliac artery
+artere-iliaque-externe|Artère iliaque externe|Arteria iliaca externa||artere|bassin|2|arteres-iliaques|external iliac artery;inferior epigastric artery;deep circumflex iliac artery
+artere-iliaque-interne|Artère iliaque interne|Arteria iliaca interna|artère hypogastrique|artere|bassin|2|arteres-iliaques|internal iliac artery;*gluteal artery;obturator artery;internal pudendal artery;dorsal artery of penis;iliolumbar artery
+artere-femorale|Artère fémorale|Arteria femoralis||artere|jambe|2||femoral artery;deep femoral artery;*circumflex femoral artery;set of perforating arteries;superficial epigastric artery;descending genicular artery;* external pudendal artery
+artere-poplitee|Artère poplitée|Arteria poplitea||artere|jambe|2||popliteal artery;* genicular artery
+artere-tibiale-anterieure|Artère tibiale antérieure|Arteria tibialis anterior||artere|jambe|2|arteres-tibiales|anterior tibial artery;*tibial recurrent artery
+artere-tibiale-posterieure|Artère tibiale postérieure|Arteria tibialis posterior|artère fibulaire|artere|jambe|2|arteres-tibiales|posterior tibial artery;fibular artery;*of posterior tibial artery
+arteres-pied|Artères du pied|Arteria dorsalis pedis et arteriae plantares|artère dorsale du pied, artères plantaires, artère pédieuse|artere|jambe|2|arteres-tibiales|dorsalis pedis artery;arcuate artery;* plantar artery;plantar arch;*tarsal artery;*digital arter* of foot;*metatarsal artery;*plantar digital arteries*;set of dorsal digital arteries
+
+# --- Veines
+veine-cave-superieure|Veine cave supérieure|Vena cava superior||veine|thorax|1|veines-caves|superior vena cava
+veine-cave-inferieure|Veine cave inférieure|Vena cava inferior||veine|abdomen,thorax|1|veines-caves|inferior vena cava
+veines-pulmonaires|Veines pulmonaires|Venae pulmonales||veine|thorax|1||* pulmonary vein;* segmental vein;*lingular vein;*lobar vein;trunk of pulmonary vein;* of * segmental vein
+veine-brachio-cephalique|Veine brachio-céphalique|Vena brachiocephalica|tronc veineux innominé|veine|thorax|2|veines-cou|brachiocephalic vein
+veine-jugulaire-interne|Veine jugulaire interne|Vena jugularis interna||veine|cou|2|veines-cou|internal jugular vein
+veine-jugulaire-externe|Veine jugulaire externe|Vena jugularis externa||veine|cou|2|veines-cou|external jugular vein;anterior jugular vein
+veine-subclaviere|Veine subclavière|Vena subclavia||veine|cou,thorax|2|veines-cou|subclavian vein;suprascapular vein
+veines-azygos|Veines azygos|Venae azygos|hémiazygos|veine|thorax|1||azygos vein;hemiazygos vein;accessory hemiazygos vein;*intercostal vein*;subcostal vein;ascending lumbar vein
+veines-paroi-thorax|Veines de la paroi du tronc|Venae thoracicae internae et epigastricae||veine|thorax,abdomen|2|veines-azygos|internal thoracic vein;*epigastric vein;musculophrenic vein;lateral thoracic vein
+veines-phreniques|Veines phréniques|Venae phrenicae||veine|thorax,abdomen|1|veines-azygos|* phrenic vein
+veine-axillaire|Veine axillaire|Vena axillaris||veine|bras|2|veines-bras|axillary vein;subscapular vein;circumflex scapular vein;thoracodorsal vein;* circumflex humeral vein
+veine-brachiale|Veines brachiales|Venae brachiales||veine|bras|2|veines-bras|brachial vein;*brachial vein
+veine-cephalique|Veine céphalique|Vena cephalica||veine|bras|2|veines-bras|cephalic vein
+veine-basilique|Veine basilique|Vena basilica||veine|bras|2|veines-bras|basilic vein;median antebrachial vein;median cubital vein
+veines-avant-bras|Veines radiales et ulnaires|Venae radiales et ulnares||veine|bras|2|veines-bras|radial vein;ulnar vein;*interosseous vein
+veines-main|Veines de la main|Rete venosum dorsale manus|arcades veineuses palmaires|veine|bras|2|veines-bras|dorsal venous network of hand;*palmar venous arch;*palmar digital vein*;*metacarpal vein;*digital vein of * finger
+veine-porte|Veine porte|Vena portae hepatis|système porte hépatique|veine|abdomen|1||hepatic portal vein;*portal vein
+veine-mesenterique-superieure|Veine mésentérique supérieure|Vena mesenterica superior||veine|abdomen|1|veine-porte|superior mesenteric vein;ileal vein;ileocolic vein;*colic vein;*gastroepiploic vein;*pancreaticoduodenal vein;jejunal vein
+veine-mesenterique-inferieure|Veine mésentérique inférieure|Vena mesenterica inferior||veine|abdomen|1|veine-porte|inferior mesenteric vein;sigmoid vein;superior rectal vein
+veine-splenique|Veine splénique|Vena splenica||veine|abdomen|1|veine-porte|splenic vein;gastric vein
+veines-hepatiques|Veines hépatiques|Venae hepaticae|veines sus-hépatiques|veine|abdomen|1||*hepatic vein
+veine-renale|Veine rénale|Vena renalis||veine|abdomen|2|veines-renales|renal vein;suprarenal vein
+veine-testiculaire|Veine testiculaire|Vena testicularis|veine gonadique|veine,reproducteur|abdomen,bassin|2|veines-renales|testicular vein
+veines-lombaires|Veines lombaires et sacrée médiane|Venae lumbales||veine|abdomen,bassin|1|veines-caves|lumbar vein;median sacral vein;iliolumbar vein
+veine-iliaque-commune|Veine iliaque commune|Vena iliaca communis||veine|bassin|2|veines-iliaques|common iliac vein
+veine-iliaque-externe|Veine iliaque externe|Vena iliaca externa||veine|bassin|2|veines-iliaques|external iliac vein
+veine-iliaque-interne|Veine iliaque interne|Vena iliaca interna||veine|bassin|2|veines-iliaques|internal iliac vein;*gluteal vein;obturator vein;*internal pudendal vein;lateral sacral vein;*dorsal vein of penis;*external pudendal vein
+veine-femorale|Veine fémorale|Vena femoralis||veine|jambe|2|veines-jambe|femoral vein;deep femoral vein;*circumflex femoral vein;set of perforating veins
+veine-grande-saphene|Grande veine saphène|Vena saphena magna|saphène interne|veine|jambe|2|veines-saphenes|great saphenous vein
+veine-petite-saphene|Petite veine saphène|Vena saphena parva|saphène externe|veine|jambe|2|veines-saphenes|small saphenous vein
+veine-poplitee|Veine poplitée|Vena poplitea||veine|jambe|2|veines-jambe|popliteal vein;genicular vein
+veines-tibiales|Veines tibiales et fibulaires|Venae tibiales||veine|jambe|2|veines-jambe|* tibial vein;fibular vein
+veines-pied|Veines du pied|Arcus venosus dorsalis pedis|arcade veineuse dorsale|veine|jambe|2|veines-jambe|dorsal venous arch of foot;*plantar venous arch*;*plantar digital veins;*metatarsal vein;set of dorsal digital veins
+
+# --- Appareil respiratoire
+cartilages-nez|Cartilages du nez|Cartilagines nasi|septum nasal, fosses nasales|respiratoire,sens|tete|1|nez|* nasal cartilage;major alar cartilage
+pharynx|Pharynx|Pharynx|gorge|respiratoire,digestif|tete,cou|1||pharyngeal raphe;subdivision of pharynx
+epiglotte|Épiglotte|Epiglottis||respiratoire|cou|1||epiglottis;thyro-epiglottic ligament;hyo-epiglottic ligament
+cartilage-thyroide|Cartilage thyroïde|Cartilago thyroidea|pomme d'Adam|respiratoire|cou|1|larynx|thyroid cartilage
+cartilage-cricoide|Cartilage cricoïde|Cartilago cricoidea||respiratoire|cou|1|larynx|cricoid cartilage
+cartilages-arytenoides|Petits cartilages du larynx|Cartilagines arytenoideae, corniculatae et cuneiformes|aryténoïdes, corniculés, cunéiformes|respiratoire|cou|1|larynx|arytenoid cartilage;corniculate cartilage;cuneiform cartilage
+ligaments-larynx|Ligaments et membranes du larynx|Ligamenta laryngis|cordes vocales, ligament vocal|respiratoire|cou|1|larynx|vocal ligament;conus elasticus;cricothyroid ligament;median cricothyroid ligament;* thyrohyoid ligament;thyrohyoid membrane;extrinsic ligament of larynx
+trachee|Trachée|Trachea||respiratoire|cou,thorax|1||trachea
+bronches-principales|Bronches principales|Bronchi principales|bronches souches|respiratoire|thorax|1|bronches|main bronchus;main bronchus proper;* lobar bronchus;* lobar bronchial tree
+bronches-segmentaires|Bronches lobaires et segmentaires|Bronchi segmentales|bronches secondaires, bronchioles|respiratoire|thorax|1|bronches|* segmental bronchial tree;* lingular bronchial tree
+# Poumons : le modèle ne contient pas leur surface (seulement bronches et vaisseaux).
+
+# --- Appareil digestif
+bouche|Muqueuse de la bouche|Tunica mucosa oris|cavité buccale, lèvres|digestif|tete|1||subdivision of mouth;lip
+gencives|Gencives|Gingivae||digestif|tete|1|dents|gingiva of * jaw
+incisives|Incisives|Dentes incisivi||digestif|tete|2|dents|* incisor tooth
+canines|Canines|Dentes canini||digestif|tete|2|dents|* canine tooth
+premolaires|Prémolaires|Dentes premolares||digestif|tete|2|dents|* premolar tooth
+molaires|Molaires|Dentes molares|dents de sagesse|digestif|tete|2|dents|* molar tooth
+langue|Langue|Lingua||digestif,sens|tete|1||tongue
+glande-submandibulaire|Glande submandibulaire|Glandula submandibularis|sous-maxillaire|digestif|tete,cou|2|glandes-salivaires|submandibular gland
+glande-sublinguale|Glande sublinguale|Glandula sublingualis||digestif|tete|2|glandes-salivaires|sublingual gland
+oesophage|Œsophage|Oesophagus||digestif|cou,thorax|1||esophagus
+estomac|Estomac|Gaster|ventriculus|digestif|abdomen|1||stomach
+duodenum|Duodénum|Duodenum||digestif|abdomen|1||duodenum
+jejunum|Jéjunum|Jejunum|intestin grêle|digestif|abdomen|1|jejunum-ileon|*jejunum
+ileon|Iléon|Ileum|intestin grêle|digestif|abdomen|1|jejunum-ileon|*ileum
+mesentere|Mésentère et mésocôlon|Mesenterium|péritoine|digestif|abdomen|1|peritoine|mesentery of small intestine;transverse mesocolon;mesoappendix;sigmoid mesocolon
+caecum|Cæcum|Caecum||digestif|abdomen|1||cecum;ileocecal junction
+appendice|Appendice vermiforme|Appendix vermiformis|appendice iléo-cæcal|digestif,lymphatique|abdomen|1||appendix
+colon-ascendant|Côlon ascendant|Colon ascendens|gros intestin|digestif|abdomen|1|colon|ascending colon
+colon-transverse|Côlon transverse|Colon transversum|gros intestin|digestif|abdomen|1|colon|transverse colon
+colon-descendant|Côlon descendant|Colon descendens|gros intestin|digestif|abdomen|1|colon|descending colon
+colon-sigmoide|Côlon sigmoïde|Colon sigmoideum|gros intestin|digestif|abdomen,bassin|1|colon|sigmoid colon
+tenias|Ténias du côlon|Taeniae coli|bandelettes du côlon|digestif|abdomen|1|colon|taenia *
+rectum|Rectum et canal anal|Rectum|anus|digestif|bassin|1||rectum;anal canal
+foie|Foie|Hepar|segments hépatiques|digestif|abdomen|1||hepatovenous segment *;caudate lobe of liver;liver
+vesicule-biliaire|Vésicule biliaire|Vesica biliaris|vésicule|digestif|abdomen|1||gallbladder
+voies-biliaires|Voies biliaires|Ductus biliferi|conduit cholédoque, conduit cystique, conduit hépatique|digestif|abdomen|1||common hepatic duct;hepatic duct;cystic duct;bile duct;common bile duct;* tributary of hepatic biliary tree;duct of caudate lobe of liver;*biliary tree
+pancreas|Pancréas|Pancreas||digestif,endocrinien|abdomen|1||pancreas;pancreatic duct;pancreatic duct tree;parenchyma
+
+# --- Appareil urinaire
+rein|Rein|Ren||urinaire|abdomen,dos|2||kidney
+uretere|Uretère|Ureter||urinaire|abdomen,bassin|2|ureteres|ureter
+vessie|Vessie|Vesica urinaria||urinaire|bassin|1||urinary bladder
+uretre|Urètre|Urethra||urinaire,reproducteur|bassin|1||urethra
+
+# --- Glandes et organes lymphoïdes
+surrenale|Glande surrénale|Glandula suprarenalis|surrénales|endocrinien|abdomen|2|surrenales|adrenal gland
+thymus|Thymus|Thymus||lymphatique,endocrinien|thorax|1||lobe of thymus;thymus
+rate|Rate|Splen||lymphatique|abdomen|1||spleen
+
+# --- Appareil reproducteur masculin
+testicule|Testicule|Testis||reproducteur,endocrinien|bassin|2|testicules|testis
+epididyme|Épididyme|Epididymis||reproducteur|bassin|2|voies-spermatiques|epididymis
+canal-deferent|Conduit déférent|Ductus deferens|canal déférent|reproducteur|bassin|2|voies-spermatiques|deferent duct
+vesicule-seminale|Vésicule séminale|Glandula vesiculosa||reproducteur|bassin|2|voies-spermatiques|seminal vesicle
+prostate|Prostate|Prostata||reproducteur|bassin|1||prostate
+penis|Pénis|Penis|corps caverneux, corps spongieux|reproducteur|bassin|1||corpus cavernosum of penis;corpus spongiosum of penis;glans penis

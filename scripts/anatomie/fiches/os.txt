@@ -1,0 +1,254 @@
+== os-frontal | L'os frontal
+# Anatomie
+Situation :: Os impair qui forme le front et le toit des orbites. La glabelle est la zone lisse entre les sourcils.
+Articulations :: Avec les deux os pariétaux, par la suture coronale.
+# Culture scientifique
+Variation :: Le relief des arcades sourcilières varie d'une personne à l'autre ; il est en moyenne plus marqué chez l'homme.
+
+== os-parietal | L'os pariétal
+# Anatomie
+Situation :: Os pair qui forme la plus grande partie du dessus et des côtés du crâne.
+Articulations :: Les deux pariétaux se rejoignent au sommet du crâne par la suture sagittale ; ils touchent aussi le frontal en avant, le temporal en bas et l'occipital en arrière.
+# Fonctionnement
+Rôle :: Il protège le cerveau en formant la voûte de la boîte crânienne.
+
+== os-temporal | L'os temporal
+# Anatomie
+Situation :: Os pair de la partie basse et latérale du crâne.
+Reliefs :: Le processus mastoïde (derrière l'oreille, où s'attachent des muscles), le processus styloïde, le processus zygomatique (arrière de l'arcade de la pommette), le conduit auditif externe et le rocher.
+Articulations :: Avec le pariétal, l'occipital et la mandibule (articulation temporo-mandibulaire).
+# Fonctionnement
+Rôle :: Il abrite l'oreille moyenne et l'oreille interne.
+
+== os-occipital | L'os occipital
+# Anatomie
+Situation :: Os impair de l'arrière et de la base du crâne.
+Reliefs :: Le foramen magnum, grande ouverture où passe la moelle épinière ; les condyles occipitaux ; la protubérance occipitale externe et les lignes nuchales, où s'attachent des muscles du cou.
+# Relations anatomiques
+Articulations :: Les condyles reposent sur la première vertèbre cervicale (atlas) ; la suture lambdoïde l'unit aux pariétaux et aux temporaux.
+
+== os-sphenoide | L'os sphénoïde
+# Anatomie
+Situation :: Os impair au centre de la base du crâne.
+Reliefs :: Petites et grandes ailes, processus ptérygoïdes, et la selle turcique, creux où loge l'hypophyse. Plusieurs orifices laissent passer des nerfs, dont le canal optique.
+# Culture scientifique
+Clé de voûte :: Il touche presque tous les autres os du crâne.
+
+== os-ethmoide | L'os ethmoïde
+# Anatomie
+Situation :: Os impair de la ligne médiane, entre les cavités nasales et les orbites.
+Parties :: La lame perpendiculaire (haut de la cloison nasale), la lame criblée, la crista galli, les cornets nasaux supérieurs et moyens.
+# Fonctionnement
+Rôle :: Les trous de la lame criblée laissent passer les filets du nerf olfactif (odorat) ; la crista galli ancre une méninge.
+
+== os-face | Les petits os de la face
+# Anatomie
+Os nasaux :: Ils forment la racine du nez et soutiennent ses cartilages latéraux ; ce sont eux qui cassent lors d'une fracture du nez.
+Os lacrymaux :: À la partie avant et interne de l'orbite ; ils participent au canal qui évacue les larmes vers les fosses nasales.
+Os zygomatiques :: Les pommettes ; avec le temporal, ils forment l'arcade zygomatique, et ils participent à la paroi latérale de l'orbite.
+Os palatins :: Ils forment le quart arrière du palais osseux et une petite partie des parois du nez et de l'orbite.
+Cornets inférieurs :: Lames osseuses recourbées de la paroi latérale des fosses nasales, les plus grands des cornets.
+Vomer :: Os triangulaire qui forme le bas et l'arrière de la cloison nasale.
+
+== maxillaire | Le maxillaire
+# Anatomie
+Situation :: Os pair de la mâchoire supérieure, qui participe à l'orbite et aux côtés du nez.
+Parties :: Le processus alvéolaire porte les dents du haut ; le processus palatin forme les trois quarts avant du palais osseux.
+# Culture scientifique
+Fente palatine :: Elle résulte d'un défaut de soudure entre les os du palais pendant le développement.
+
+== mandibule | La mandibule
+# Anatomie
+Situation :: Os de la mâchoire inférieure ; c'est le seul os mobile du crâne.
+Parties :: Le corps (avec le menton et les dents du bas), deux branches montantes, le processus coronoïde (attache de muscles de la mastication) et le condyle.
+# Fonctionnement
+Rôle :: Elle permet d'ouvrir et fermer la bouche grâce à l'articulation temporo-mandibulaire, avec l'os temporal.
+# Culture scientifique
+Développement :: À la naissance elle est en deux moitiés, qui se soudent pendant la première année.
+
+== os-hyoide | L'os hyoïde et son ligament
+# Anatomie
+Situation :: Petit os en forme de U dans le haut du cou.
+Particularité :: Il ne s'articule avec aucun autre os : il est suspendu par des muscles et des ligaments, dont le ligament stylo-hyoïdien, attaché au processus styloïde du temporal.
+# Fonctionnement
+Rôle :: Il sert de point d'appui à la langue et au larynx.
+
+== atlas | L'atlas (première vertèbre cervicale)
+# Anatomie
+Forme :: Un anneau formé d'un arc antérieur et d'un arc postérieur, sans corps ni processus épineux.
+Articulations :: En haut avec les condyles de l'occipital ; en bas avec l'axis.
+# Culture scientifique
+Nom :: Il porte la tête comme le titan Atlas portait le ciel.
+
+== axis | L'axis (deuxième vertèbre cervicale)
+# Anatomie
+Repère :: La dent (processus odontoïde), qui se dresse dans l'anneau de l'atlas, où un ligament la maintient.
+# Fonctionnement
+Rôle :: C'est le pivot qui permet de tourner la tête de droite à gauche.
+
+== vertebres-cervicales | Les vertèbres cervicales (C3 à C7)
+# Anatomie
+Forme :: Corps petit, processus épineux souvent fourchu, et un trou dans chaque processus transverse (passage de l'artère vertébrale).
+Repère :: La septième (C7) a un long processus épineux, qu'on sent à la base du cou.
+# Culture scientifique
+Constante :: Presque tous les mammifères, girafe comprise, ont sept vertèbres cervicales.
+
+== vertebres-thoraciques | Les vertèbres thoraciques (T1 à T12)
+# Anatomie
+Forme :: Corps plus grand que les cervicales, long processus épineux dirigé vers le bas, et des facettes pour les côtes.
+# Fonctionnement
+Rôle :: Elles portent les douze paires de côtes ; l'orientation de leurs surfaces articulaires limite les mouvements de cette région.
+
+== vertebres-lombaires | Les vertèbres lombaires (L1 à L5)
+# Anatomie
+Forme :: Corps épais et massif, processus épineux court et large.
+# Fonctionnement
+Rôle :: Ce sont les vertèbres qui supportent le plus de poids.
+# Culture scientifique
+Hernie discale :: Elle touche le plus souvent le disque L4-L5 ou L5-S1.
+
+== sacrum | Le sacrum et le coccyx
+# Anatomie
+Sacrum :: Os triangulaire formé par la soudure de cinq vertèbres, commencée après 20 ans ; il est percé de trous pour les nerfs.
+Coccyx :: Petit os terminal, formé de quatre petites vertèbres soudées.
+# Relations anatomiques
+Articulations :: Avec la cinquième lombaire en haut et les os coxaux sur les côtés (articulations sacro-iliaques).
+
+== disques | Les disques intervertébraux
+# Anatomie
+Structure :: Un anneau fibreux solide entoure un noyau gélatineux riche en eau.
+# Fonctionnement
+Rôle :: Ils unissent les vertèbres, amortissent les charges et permettent les mouvements. Ils représentent environ un quart de la hauteur de la colonne, entre le bassin et le crâne.
+# Culture scientifique
+Âge :: Leur teneur en eau diminue avec les années.
+
+== sternum | Le sternum
+# Anatomie
+Parties :: Le manubrium en haut, le corps, puis le processus xiphoïde, cartilagineux au début et qui s'ossifie à partir de l'âge mûr.
+Articulations :: Avec les clavicules et les cartilages des sept premières côtes.
+# Culture scientifique
+Repère médical :: L'angle entre manubrium et corps marque la deuxième côte, point de départ pour compter les côtes.
+
+== cotes | Les côtes et leurs cartilages
+# Anatomie
+Organisation :: Douze paires, attachées en arrière aux vertèbres thoraciques.
+Trois catégories :: Les côtes 1 à 7 (vraies) rejoignent directement le sternum par leur cartilage ; les côtes 8 à 10 le rejoignent indirectement par le cartilage du dessus ; les côtes 11 et 12 (flottantes) ne le rejoignent pas.
+# Fonctionnement
+Rôle :: La cage thoracique protège le cœur et les poumons et participe à la respiration.
+
+== clavicule | La clavicule
+# Anatomie
+Forme :: Os en S à l'avant de l'épaule.
+Articulations :: Avec le manubrium du sternum (seule attache osseuse du membre supérieur au tronc) et l'acromion de la scapula.
+# Fonctionnement
+Rôle :: Elle maintient l'épaule écartée, transmet les forces du bras au sternum et protège des nerfs et vaisseaux.
+# Culture scientifique
+Fracture :: C'est l'os le plus souvent fracturé.
+
+== scapula | La scapula (omoplate)
+# Anatomie
+Forme :: Os plat triangulaire à l'arrière de l'épaule.
+Reliefs :: L'épine, l'acromion, le processus coracoïde, et la cavité glénoïdale qui reçoit la tête de l'humérus.
+# Fonctionnement
+Rôle :: Elle ancre le membre supérieur et offre de larges surfaces d'attache aux muscles de l'épaule.
+
+== humerus | L'humérus
+# Anatomie
+Situation :: Unique os du bras.
+Reliefs :: En haut la tête, les tubercules et le col chirurgical ; au milieu la tubérosité deltoïdienne ; en bas les épicondyles, la trochlée et le capitulum.
+Articulations :: Avec la scapula à l'épaule, le radius et l'ulna au coude.
+# Culture scientifique
+Fracture :: Le col chirurgical est une zone de fracture fréquente.
+
+== radius | Le radius
+# Anatomie
+Situation :: Os de l'avant-bras, du côté du pouce.
+Articulations :: Avec l'humérus (capitulum), avec l'ulna en haut et en bas, et avec les os du carpe au poignet.
+# Culture scientifique
+Fracture de Pouteau-Colles :: La fracture de l'extrémité basse du radius est la plus fréquente de l'avant-bras.
+
+== ulna | L'ulna (cubitus)
+# Anatomie
+Situation :: Os de l'avant-bras, du côté du petit doigt.
+Reliefs :: L'olécrane forme la pointe du coude ; en bas, la tête et le processus styloïde.
+Articulations :: Avec l'humérus (trochlée) et le radius ; il ne touche pas directement le carpe.
+
+== carpe | Les os du poignet (carpe)
+# Anatomie
+Rangée proximale :: Du pouce vers le petit doigt : scaphoïde, lunatum, triquétrum, pisiforme.
+Rangée distale :: Trapèze, trapézoïde, capitatum, hamatum.
+Canal carpien :: Les os forment une gouttière fermée par le rétinaculum des fléchisseurs ; des tendons et un nerf y passent.
+# Culture scientifique
+Pathologies :: Le scaphoïde est le carpien le plus souvent fracturé ; le syndrome du canal carpien est la compression du nerf dans ce passage.
+
+== metacarpiens | Les métacarpiens
+# Anatomie
+Situation :: Cinq os de la paume, numérotés à partir du pouce ; leurs têtes forment les « articulations » du poing fermé.
+Articulations :: Avec le carpe en bas de la main et les premières phalanges.
+# Fonctionnement
+Rôle :: La grande mobilité du premier métacarpien permet les mouvements du pouce.
+
+== phalanges-main | Les phalanges de la main
+# Anatomie
+Nombre :: Quatorze par main : deux au pouce (proximale et distale), trois aux autres doigts (proximale, moyenne, distale).
+# Fonctionnement
+Rôle :: Leurs articulations permettent de plier les doigts et de saisir.
+
+== os-coxal | L'os coxal (os de la hanche)
+# Anatomie
+Trois os soudés :: L'ilion (en haut), l'ischion (en bas et en arrière) et le pubis (en avant), soudés à la fin de l'adolescence.
+Repères :: La crête iliaque, les épines iliaques, la tubérosité ischiatique (sur laquelle on s'assoit) et l'acétabulum, cavité qui reçoit le fémur.
+# Relations anatomiques
+Bassin :: Les deux os coxaux, le sacrum et le coccyx forment le bassin ; ils se rejoignent en avant à la symphyse pubienne.
+# Culture scientifique
+Détermination du sexe :: C'est l'os le plus fiable pour déterminer le sexe d'un squelette.
+
+== femur | Le fémur
+# Anatomie
+Situation :: Os de la cuisse, le plus long et le plus solide du corps (environ un quart de la taille).
+Reliefs :: La tête, le col, les grand et petit trochanters, la ligne âpre et les condyles.
+Articulations :: Avec l'os coxal (hanche), le tibia et la patella (genou).
+# Culture scientifique
+Fracture :: Le col du fémur est une zone de fracture fréquente.
+
+== patella | La patella (rotule)
+# Anatomie
+Situation :: Dans le tendon du quadriceps, en avant du genou. Elle s'articule avec le fémur seulement.
+# Fonctionnement
+Rôle :: Elle évite au tendon de frotter sur le fémur et augmente l'efficacité du quadriceps.
+# Culture scientifique
+Record :: C'est le plus gros os sésamoïde (os inclus dans un tendon).
+
+== tibia | Le tibia
+# Anatomie
+Situation :: Os médial (interne) de la jambe, qui porte le poids du corps.
+Reliefs :: Les condyles en haut, la tubérosité (attache du tendon de la patella), la malléole médiale à la cheville. Sa face interne se palpe sur toute sa longueur.
+Articulations :: Avec le fémur, la fibula et le talus.
+
+== fibula | La fibula (péroné)
+# Anatomie
+Situation :: Os fin du côté latéral de la jambe ; son extrémité basse forme la malléole latérale.
+# Fonctionnement
+Rôle :: Elle ne porte pas le poids du corps ; elle sert surtout d'attache à des muscles et participe à la cheville.
+
+== tarse | Les os du tarse
+# Anatomie
+Sept os :: Talus, calcanéus (le talon, le plus grand), naviculaire, cuboïde et trois cunéiformes.
+# Fonctionnement
+Transmission du poids :: Le poids passe du tibia au talus puis au calcanéus. Les cunéiformes et le cuboïde participent à la voûte transversale du pied.
+
+== metatarsiens | Les métatarsiens
+# Anatomie
+Situation :: Cinq os du milieu du pied, numérotés à partir du gros orteil ; leurs têtes forment l'avant de la plante.
+Repères :: Le premier est court et épais, le deuxième le plus long, et la base du cinquième fait une bosse sur le bord du pied.
+Sésamoïdes :: De petits os inclus dans des tendons complètent l'avant-pied.
+
+== phalanges-pied | Les phalanges du pied
+# Anatomie
+Nombre :: Quatorze par pied : deux au gros orteil, trois aux quatre autres, comme à la main.
+
+== membranes-interosseuses | Les membranes interosseuses
+# Anatomie
+Situation :: Lames fibreuses tendues entre le radius et l'ulna à l'avant-bras, et entre le tibia et la fibula à la jambe.
+# Fonctionnement
+Rôle :: Elles relient les deux os et offrent des surfaces d'attache à des muscles.

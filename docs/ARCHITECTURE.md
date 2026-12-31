@@ -178,3 +178,7 @@ déploiement est reproductible et bloqué en cas d'échec ; la logique des frise
 dans un fichier pur.
 
 | `chimie*.ts` | Chimie (Encyclopédie › Sciences) : `chimieModel` (logique pure, testée), `chimieDonnees` (JSON), `chimieOutil` (tableau, modes), `chimieFiche` (fenêtre flottante + édition), `chimieSvg`, `chimieDossier` (accroche), `chimie.css` ; données `public/data/chimie/elements.json` |
+
+## Atlas d'anatomie (`src/anatomie/`)
+
+Carte d'accès dans Encyclopédie › Sciences › Santé. `atlas.ts` (panneau), `scene3d.ts` (three.js), `lecteur.ts` (animations), `schemas.ts`. Données statiques dans `public/data/anatomie/` (modèle par système, `fiches.json`, `parcours.json`), chargées à la demande. Les fiches se modifient dans `scripts/anatomie/fiches/*.txt` puis `node scripts/anatomie/construire-fiches.mjs` ; les retouches faites sur le site vont dans `carte_fiches` (catégorie `sante-anatomie`).

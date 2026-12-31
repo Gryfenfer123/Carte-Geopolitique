@@ -1,0 +1,226 @@
+== lobe-frontal | Le lobe frontal
+# Anatomie
+Situation :: En avant du sillon central.
+# Fonctionnement
+Mouvement :: Le gyrus précentral est le cortex moteur primaire : il commande les muscles volontaires.
+Autres fonctions :: Planification des gestes, regard, langage parlé (aire de Broca, le plus souvent à gauche), et, pour le cortex préfrontal, raisonnement, personnalité et mémoire à court terme.
+
+== lobe-parietal | Le lobe pariétal
+# Anatomie
+Situation :: En arrière du sillon central.
+# Fonctionnement
+Sensibilité :: Le gyrus postcentral reçoit le toucher, la pression, la douleur, la température, les vibrations et la position du corps.
+
+== lobe-temporal | Le lobe temporal
+# Anatomie
+Situation :: Sous le sillon latéral.
+# Fonctionnement
+Rôle :: Il contient le cortex auditif primaire, participe à la mémoire à long terme et à la reconnaissance des objets et des visages.
+
+== lobe-occipital | Le lobe occipital
+# Anatomie
+Situation :: À l'arrière du cerveau.
+# Fonctionnement
+Rôle :: C'est le siège du cortex visuel primaire, qui reçoit les informations des yeux.
+
+== cortex | Le cortex et la substance blanche
+# Anatomie
+Cortex :: Couche de substance grise plissée en gyrus et sillons ; déplié, il couvrirait environ un mètre carré.
+Substance blanche :: Faisceaux de fibres qui relient les régions entre elles et avec le reste du système nerveux.
+
+== systeme-limbique | Le système limbique
+# Anatomie
+Composition :: Un ensemble de structures comprenant le gyrus cingulaire, le gyrus parahippocampique, l'hippocampe, l'amygdale et des parties de l'hypothalamus.
+# Fonctionnement
+Rôle :: Émotions, mémoire et comportement.
+
+== corps-calleux | Le corps calleux et les commissures
+# Anatomie
+Situation :: Épais faisceau de substance blanche entre les deux hémisphères cérébraux.
+# Fonctionnement
+Rôle :: C'est la principale voie de communication entre l'hémisphère droit et le gauche.
+# Culture scientifique
+Cerveau divisé :: Sa section a été utilisée pour traiter des épilepsies rebelles.
+
+== noyaux-gris | Les noyaux de la base
+# Anatomie
+Composition :: Noyau caudé et putamen (qui forment le striatum) et globus pallidus, au cœur des hémisphères.
+# Fonctionnement
+Rôle :: Ils participent surtout à la préparation des mouvements et à la décision de les déclencher.
+
+== hippocampe | L'hippocampe
+# Anatomie
+Situation :: Dans la partie interne du lobe temporal.
+# Fonctionnement
+Rôle :: Essentiel à la formation des souvenirs à long terme ; il est très sensible aux hormones du stress (glucocorticoïdes).
+
+== amygdale | L'amygdale cérébrale
+# Anatomie
+Situation :: Dans la partie interne du lobe temporal, en avant de l'hippocampe.
+# Fonctionnement
+Rôle :: Réactions émotionnelles et mémoire associée.
+
+== thalamus | Le thalamus
+# Anatomie
+Situation :: Au centre du cerveau, de part et d'autre du troisième ventricule.
+# Fonctionnement
+Relais :: Toutes les informations sensorielles sauf l'odorat y font relais avant d'atteindre le cortex ; il les traite aussi.
+
+== hypothalamus | L'hypothalamus
+# Anatomie
+Situation :: Sous le thalamus, relié à l'hypophyse par une tige.
+# Fonctionnement
+Homéostasie :: Il maintient l'équilibre du corps en commandant le système nerveux autonome et le système endocrinien.
+Hormones :: Il fabrique l'ocytocine et l'hormone antidiurétique, stockées dans la post-hypophyse.
+
+== hypophyse | L'hypophyse
+# Anatomie
+Taille :: De la taille d'un haricot, logée dans la selle turcique du sphénoïde.
+Deux parties :: L'antéhypophyse (glandulaire) et la posthypophyse (nerveuse).
+# Fonctionnement
+Antéhypophyse :: Hormone de croissance, TSH (thyroïde), ACTH (surrénales), FSH et LH (glandes sexuelles), prolactine.
+Posthypophyse :: Libère l'hormone antidiurétique (le rein retient l'eau) et l'ocytocine (accouchement, allaitement).
+
+== epiphyse | La glande pinéale
+# Anatomie
+Situation :: Petite glande en arrière du thalamus.
+# Fonctionnement
+Mélatonine :: Elle en sécrète surtout dans l'obscurité ; la lumière l'inhibe. La mélatonine participe au rythme veille-sommeil.
+# Culture scientifique
+Connaissance :: Toutes ses fonctions ne sont pas encore bien comprises.
+
+== ventricules-cerebraux | Les ventricules cérébraux
+# Anatomie
+Quatre cavités :: Deux ventricules latéraux, le troisième et le quatrième, reliés par l'aqueduc du mésencéphale.
+# Fonctionnement
+Liquide cérébro-spinal :: Les plexus choroïdes en produisent environ 500 mL par jour ; il amortit le cerveau et la moelle et évacue des déchets.
+
+== mesencephale | Le mésencéphale
+# Anatomie
+Situation :: Partie haute du tronc cérébral, entre le thalamus et le pont.
+# Fonctionnement
+Colliculus :: Les supérieurs orientent le regard vers un stimulus ; les inférieurs sont un relais de l'audition.
+
+== pont | Le pont
+# Anatomie
+Situation :: Renflement avant du tronc cérébral.
+# Fonctionnement
+Rôle :: Principale liaison avec le cervelet ; avec le bulbe, il participe à la régulation du cœur et de la respiration.
+
+== bulbe | Le bulbe rachidien
+# Anatomie
+Situation :: Partie basse du tronc cérébral, qui se continue par la moelle épinière.
+# Fonctionnement
+Rôle :: Centres réflexes du cœur et de la respiration.
+
+== cervelet | Le cervelet
+# Anatomie
+Situation :: À l'arrière du tronc cérébral ; environ 10 % de la masse de l'encéphale.
+# Fonctionnement
+Coordination :: Il compare l'ordre de mouvement envoyé par le cerveau avec les informations revenant du corps, et corrige.
+
+== moelle | La moelle épinière
+# Anatomie
+Organisation :: Substance grise au centre (cornes), substance blanche autour. Les racines dorsales apportent les sensations, les racines ventrales emportent les ordres moteurs.
+Fin :: Elle s'arrête avant le bas de la colonne ; les racines nerveuses continuent en « queue de cheval ».
+# Fonctionnement
+Rôle :: Transmettre les messages entre cerveau et corps et organiser des réflexes. Elle donne 31 paires de nerfs spinaux.
+
+== meninges | Les méninges
+# Anatomie
+Trois feuillets :: De l'extérieur vers l'intérieur : la dure-mère (épaisse et résistante), l'arachnoïde, puis la pie-mère collée au tissu nerveux.
+# Fonctionnement
+Rôle :: Protéger l'encéphale et la moelle ; le liquide cérébro-spinal circule sous l'arachnoïde.
+# Culture scientifique
+Ponction lombaire :: On prélève ce liquide dans le bas du dos, là où la moelle ne descend plus.
+
+== nerf-optique | Le nerf optique
+# Anatomie
+Trajet :: Il quitte la rétine ; au chiasma, une partie des fibres change de côté.
+# Fonctionnement
+Rôle :: Il transmet la vision ; chaque côté du cerveau reçoit la moitié opposée du champ visuel.
+
+== nerfs-craniens | Les nerfs crâniens visibles dans le modèle
+# Anatomie
+Vue d'ensemble :: Il existe douze paires de nerfs crâniens ; le modèle n'en montre que quelques branches autour de l'orbite.
+# Fonctionnement
+Oculomoteur (III) :: Commande la plupart des muscles de l'œil, relève la paupière et resserre la pupille.
+Trochléaire (IV) :: Commande le muscle oblique supérieur.
+Ophtalmique (V1) :: Branche du trijumeau, le grand nerf sensitif de la face.
+
+== cornee | La cornée
+# Anatomie
+Situation :: Fenêtre transparente à l'avant de l'œil.
+# Fonctionnement
+Rôle :: Avec le cristallin, elle focalise la lumière.
+
+== sclere | La sclère
+# Anatomie
+Situation :: Enveloppe blanche et résistante qui forme la plus grande partie de la surface de l'œil.
+
+== choroide | La choroïde
+# Anatomie
+Situation :: Couche riche en vaisseaux entre la sclère et la rétine.
+# Fonctionnement
+Rôle :: Elle nourrit l'œil.
+
+== iris | L'iris et la pupille
+# Anatomie
+Situation :: Disque coloré devant le cristallin, percé par la pupille.
+# Fonctionnement
+Diaphragme :: Ses muscles resserrent la pupille en forte lumière et la dilatent dans la pénombre.
+
+== retine | La rétine
+# Anatomie
+Couches :: Photorécepteurs (bâtonnets pour la faible lumière, cônes pour les couleurs et le détail), puis neurones relais.
+Repères :: La fovéa donne la vision la plus précise ; la papille, d'où part le nerf optique, est un point aveugle.
+
+== cristallin | Le cristallin
+# Anatomie
+Situation :: Lentille transparente derrière l'iris, suspendue par des fibres au corps ciliaire.
+# Fonctionnement
+Accommodation :: Le muscle ciliaire modifie sa courbure pour voir de près ou de loin.
+
+== corps-vitre | Le corps vitré et les humeurs
+# Anatomie
+Devant le cristallin :: L'humeur aqueuse, liquide fluide.
+Derrière :: L'humeur vitrée, plus épaisse.
+
+== appareil-lacrymal | L'appareil lacrymal et les paupières
+# Anatomie
+Glande lacrymale :: En haut et en dehors du globe, dans l'orbite.
+# Fonctionnement
+Trajet des larmes :: Elles balaient l'œil jusqu'à l'angle interne, puis s'écoulent vers les fosses nasales.
+
+== oreille | L'oreille
+# Anatomie
+Oreille externe :: Le pavillon, le conduit auditif et le tympan.
+Oreille moyenne :: Une cavité avec trois osselets (marteau, enclume, étrier), reliée au pharynx par la trompe auditive.
+Oreille interne :: La cochlée (audition) et le vestibule avec les canaux semi-circulaires (équilibre).
+# Fonctionnement
+Audition :: Le son fait vibrer le tympan puis les osselets ; les cellules ciliées de la cochlée le transforment en signal nerveux, pour des fréquences d'environ 20 à 20 000 Hz.
+# Culture scientifique
+Modèle 3D :: Seul le pavillon est représenté.
+
+== peau | La peau
+# Anatomie
+Épiderme :: Couche superficielle sans vaisseaux, renouvelée environ toutes les quatre semaines.
+Derme :: Couche de soutien avec vaisseaux, nerfs, follicules pileux et glandes.
+Hypoderme :: Tissu gras sous la peau (isolation, réserve, amortissement).
+# Fonctionnement
+Rôles :: Barrière protectrice, régulation de la température par la sueur, sensibilité. La mélanine protège contre les ultraviolets.
+
+== poils | Les cheveux, sourcils et poils
+# Anatomie
+Structure :: Une tige de kératine morte, dont la racine est logée dans un follicule du derme.
+# Fonctionnement
+Croissance :: Environ 0,3 mm par jour ; on perd de l'ordre de 50 cheveux quotidiennement.
+Rôles :: Protection, sensibilité, thermorégulation. Les sourcils empêchent la sueur de couler dans les yeux.
+
+== surrenales | Les glandes surrénales
+# Anatomie
+Situation :: Coiffent le sommet des reins.
+Deux parties :: Le cortex en périphérie et la médulla au centre.
+# Fonctionnement
+Cortex :: Aldostérone (équilibre du sodium), cortisol (métabolisme, stress, inflammation), un peu d'androgènes.
+Médulla :: Adrénaline et noradrénaline, pour la réaction de lutte ou de fuite.

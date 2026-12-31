@@ -30,6 +30,7 @@ import { decorerGeoPays } from "./geoPays";
 import { themeRetire } from "./geoPaysModel";
 import { decorerBiologie } from "./biologie/biologieDossier";
 import { decorerTerre } from "./sciences/terreDossier";
+import { decorerSante } from "./anatomie/santeDossier";
 import { habillerCarte, type SourcesCarte } from "./carteFiche";
 import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
@@ -1812,6 +1813,7 @@ export function initFicheDossierSystem(deps: {
     decorerMerveilles(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Arts
     decorerBiologie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences
     decorerChimie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Chimie
+    decorerSante(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Santé
     decorerTerre(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences › Sciences de la Terre
     decorerGeoPays(currentOwner, categoryDocs.get(activeCategory)?.name, deepestSectionName); // Pays › Géographie : éléments de la carte
     decorerAstronomie(activeCategory !== "__all__" ? activeSectionPath[activeSectionPath.length - 1] : null); // Encyclopédie › Sciences

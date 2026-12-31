@@ -1,0 +1,72 @@
+== theme-organisation | De la cellule à l'organisme
+# Les niveaux
+Six niveaux :: Chimique (atomes, molécules), cellulaire, tissulaire, organe, système d'organes, organisme entier.
+Définitions :: La cellule est la plus petite unité capable de fonctionner seule ; un tissu est un groupe de cellules semblables ; un organe associe au moins deux types de tissus.
+Systèmes :: On distingue onze systèmes d'organes chez l'être humain.
+
+== theme-cellules | La cellule et ses organites
+# Organites
+Noyau :: Il contient l'ADN.
+Réticulum et appareil de Golgi :: Ils fabriquent, trient et expédient protéines et lipides.
+Mitochondries :: Elles produisent l'essentiel de l'ATP en utilisant l'oxygène.
+Lysosomes et peroxysomes :: Digestion, recyclage et détoxification.
+Cytosquelette :: Il donne sa forme à la cellule et permet les mouvements.
+# Des cellules spécialisées
+Exemples :: Les cellules du foie détoxifient ; les cellules musculaires et les neurones ont beaucoup de mitochondries ; le spermatozoïde est la seule cellule humaine à flagelle.
+
+== theme-tissus | Les quatre grands tissus
+# Types
+Épithélial :: Couvre les surfaces, tapisse les cavités et forme des glandes.
+Conjonctif :: Relie, soutient et protège (os, sang, graisse…).
+Musculaire :: Se contracte : squelettique, lisse ou cardiaque.
+Nerveux :: Conduit l'influx nerveux.
+
+== theme-homeostasie | L'homéostasie
+# Principe
+Définition :: Maintenir les valeurs du corps (température, sucre du sang…) autour d'un point de référence.
+Rétrocontrôle négatif :: Un capteur détecte l'écart, un centre décide, un effecteur corrige. Exemples : sueur quand il fait chaud, insuline quand le sucre monte.
+Rétrocontrôle positif :: Il amplifie le changement jusqu'à un terme : accouchement, coagulation du sang.
+
+== theme-metabolisme | Métabolisme et énergie
+# Deux versants
+Catabolisme :: Dégrade les molécules et libère de l'énergie : environ 40 % part dans l'ATP, le reste en chaleur.
+Anabolisme :: Construit les molécules du corps en dépensant de l'ATP.
+Carburants :: Le glucose est le principal ; l'excès est stocké en glycogène (foie, muscles) ou en graisse.
+
+== theme-immunite | L'immunité
+# Défense innée
+Barrières :: Peau, sueur, salive, acide de l'estomac, mucus et cils, flore normale.
+Cellules :: Macrophages et neutrophiles avalent les intrus ; les cellules NK tuent des cellules infectées.
+Inflammation :: Chaleur, rougeur, douleur, gonflement.
+# Défense adaptative
+Principe :: Spécifique et dotée d'une mémoire : la deuxième rencontre déclenche une réponse plus rapide et plus forte.
+Lymphocytes T :: Les cytotoxiques détruisent les cellules infectées, les auxiliaires coordonnent, les régulateurs freinent.
+
+== theme-regulation | Système nerveux et hormones
+# Deux messageries
+Nerveux :: Signaux électriques et neurotransmetteurs : rapide et localisé.
+Endocrinien :: Hormones transportées par le sang : plus lent, à distance.
+Organes hormonaux :: Hypophyse, thyroïde, parathyroïdes, surrénales, pinéale, mais aussi pancréas, reins, cœur, intestin, glandes sexuelles et tissu gras.
+
+== theme-sens | Les sens
+# Aperçu
+Vue :: La rétine transforme la lumière en signaux, envoyés au lobe occipital.
+Ouïe et équilibre :: L'oreille interne : cochlée pour les sons, vestibule pour l'équilibre.
+Odorat :: Seul sens qui ne passe pas par le thalamus avant le cortex.
+Goût :: Les bourgeons de la langue, reliés à trois nerfs crâniens.
+Toucher :: Récepteurs de la peau : pression, vibration, température, douleur.
+
+== theme-sommeil | Sommeil et rythmes biologiques
+# Horloge interne
+Lumière :: Certaines cellules de la rétine renseignent une petite zone de l'hypothalamus qui règle le rythme sur 24 heures.
+Mélatonine :: La glande pinéale en sécrète dans l'obscurité ; la lumière la freine.
+Horloge principale :: Le noyau suprachiasmatique synchronise les horloges des autres organes ; il est perturbé par le décalage horaire, le travail de nuit et la lumière des écrans le soir.
+# Limite
+Fiche partielle :: Les phases du sommeil ne sont pas encore traitées.
+
+== theme-vieillissement | Le vieillissement
+# Une piste étudiée
+Stress oxydant :: Des dommages dus à des molécules très réactives sont liés à des maladies de l'âge ; cette théorie reste débattue.
+Hormones :: Certaines sécrétions diminuent normalement avec l'âge.
+# Limite
+Fiche partielle :: Les effets de l'âge organe par organe ne sont pas encore traités.

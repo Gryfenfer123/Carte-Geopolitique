@@ -346,3 +346,7 @@ RLS**. Règles :
 - `supabase/biologie/biologie_v1.sql` (2026-12-30, **exécutée par Claude**, ajout seul, contrôlée) : rubrique « Biologie » dans la catégorie « Sciences » de l’encyclopédie (identifiant fixe utilisé par `biologie/biologieDossier.ts`).
 
 - `supabase/chimie/chimie_v1.sql` (2026-12-30, **exécutée par Claude**, ajout seul, contrôlée) : rubrique « Chimie » (id fixe `63686d69-0000-4000-8000-000000000000`) dans la catégorie « Sciences » de l'encyclopédie. Les fiches modifiées sont dans `carte_fiches` (catégorie `chimie`).
+
+## Anatomie
+
+`supabase/anatomie/anatomie_v1.sql` (exécutée le 2026-12-31) : crée la rubrique « Santé » sous « Sciences ».
