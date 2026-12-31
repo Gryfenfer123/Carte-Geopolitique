@@ -1,4 +1,5 @@
-// Chargement des fichiers de l'outil « Niveau de vie » (un seul téléchargement, à la première utilisation).
+// Chargement des fichiers de l'outil « Budgets » (un seul téléchargement, à la première utilisation).
+import type { DonneesSalaire } from "./comparaisonSalaireModel";
 import type { DonneesDetail, DonneesMonde } from "./niveauVieModel";
 
 const memoire = new Map<string, Promise<unknown>>();
@@ -15,5 +16,6 @@ function lire<T>(nom: string): Promise<T | null> {
   return p;
 }
 
+export const chargerSalaire = () => lire<DonneesSalaire>("salaire.json");
 export const chargerDetail = () => lire<DonneesDetail>("detail.json");
 export const chargerMonde = () => lire<DonneesMonde>("monde.json");

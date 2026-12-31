@@ -1,4 +1,4 @@
-// Outil « Niveau de vie » : détail des budgets, dépenses des ménages et indicateurs mondiaux (calculs seuls,
+// Outil « Budgets » : détail des budgets, dépenses des ménages et indicateurs mondiaux (calculs seuls,
 // aucun accès à la page). Données produites par scripts/comparateur/detail.mjs, voir docs/sources/comparateur.md.
 
 export type DonneesDetail = {
