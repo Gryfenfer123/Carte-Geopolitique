@@ -7,7 +7,7 @@
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
 import { barreUnesco, estUnesco } from "./unescoDossier";
 import { barreOnu, estOnu } from "./onuDossier";
-import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
+import { statusBuckets, fullMemberCount, type OrgView } from "./groupModel";
 
 export type HeroApi = {
   getOrg(id: string): OrgView | null;
@@ -54,12 +54,13 @@ export function createGroupHero(api: HeroApi) {
     actuel.className = "gh-actuel";
     const total = document.createElement("div");
     total.className = "gh-stat main";
-    total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">pays au total</span>';
-    (total.querySelector(".gh-num") as HTMLElement).textContent = String(visibleMemberCount(org.members));
+    total.innerHTML = '<span class="gh-num"></span><span class="gh-lab">membres</span>';
+    (total.querySelector(".gh-num") as HTMLElement).textContent = String(fullMemberCount(org.members));
     // Certains organismes n'ont pas d'États membres (ex. UNICEF, fonds de l'ONU) : ni compteur ni bouton carte.
     const aDesMembres = org.members.size > 0;
     if (aDesMembres) actuel.appendChild(total);
-    buckets.forEach((b) => {
+    // Les membres ordinaires sont déjà le premier chiffre : pas de seconde case identique.
+    buckets.filter((b) => !(b.label === "Membre" && b.isos.length === fullMemberCount(org.members))).forEach((b) => {
       const s = document.createElement("div");
       s.className = "gh-stat";
       s.innerHTML = '<span class="gh-num"></span><span class="gh-lab"></span>';

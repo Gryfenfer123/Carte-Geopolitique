@@ -32,6 +32,7 @@ import { decorerBiologie } from "./biologie/biologieDossier";
 import { decorerTerre } from "./sciences/terreDossier";
 import { decorerSante } from "./anatomie/santeDossier";
 import { habillerCarte, type SourcesCarte } from "./carteFiche";
+import { publicGroupTags } from "./groupModel";
 import { mentionDates } from "./datesFiche";
 import { cleLecture, type Reprise } from "./retourLectureModel";
 import { presenterArticle, retirerArticle } from "./lectureArticle";
@@ -1453,10 +1454,12 @@ export function initFicheDossierSystem(deps: {
       div.appendChild(btn);
     }
 
-    if (entry.tags && entry.tags.length) {
+    // Organisations : les mentions de travail (« À relire », « Exemple »…) ne s'affichent pas (Martin, 2026-12-31).
+    const tags = currentOwner?.type === "group" ? publicGroupTags(entry.tags || []) : entry.tags;
+    if (tags && tags.length) {
       const tagsWrap = document.createElement("div");
       tagsWrap.className = "entry-tags";
-      entry.tags.forEach((tag) => {
+      tags.forEach((tag) => {
         const chip = document.createElement("span");
         chip.className = "entry-tag-chip";
         chip.textContent = "#" + tag;
@@ -1467,7 +1470,7 @@ export function initFicheDossierSystem(deps: {
     // Les sources d'une entrée ne s'affichent plus ici : elles sont toutes dans la page « Sources » (src/search.ts), demande de Martin, 2026-12-29.
     // Elles restent enregistrées (colonne sources) et modifiables dans l'éditeur.
     // « Afficher sur la carte » d'une bataille : seulement dans la fiche complète (vue de lecture), plus sur l'encadré d'ouverture.
-    habillerCarte(div, entry, sourcesCartes()); // refonte graphique des cartes (src/carteFiche.ts) : n'enlève aucun bouton
+    habillerCarte(div, { ...entry, tags }, sourcesCartes()); // refonte graphique des cartes (src/carteFiche.ts) : n'enlève aucun bouton
     return div;
   }
 
@@ -1784,13 +1787,16 @@ export function initFicheDossierSystem(deps: {
     btn.textContent = "🌳 Voir « " + name + " » dans l'arbre généalogique →";
     btn.onclick = () => void resolveLinkTarget(target);
   }
+  // Sur une organisation, les entrées sans thème sont sa fiche principale.
+  const nomSansTheme = () => (currentOwner?.type === "group" ? "Vue d'ensemble" : "Non classé");
+
   function renderCategoryHeading() {
     const heading = $("dossier-theme-heading");
     const backBtn = $("dossier-summary-back") as HTMLButtonElement;
     let deepestSectionName: string | null = null;
     if (activeCategory === "__all__") {
       backBtn.style.display = "";
-      heading.textContent = "Non classé";
+      heading.textContent = nomSansTheme();
       backBtn.textContent = "← Sommaire";
     } else {
       backBtn.style.display = "";
@@ -2004,7 +2010,7 @@ export function initFicheDossierSystem(deps: {
     body.className = "dsc-body";
     const nameEl = document.createElement("div");
     nameEl.className = "dsc-name";
-    nameEl.textContent = "Non classé";
+    nameEl.textContent = nomSansTheme();
     body.appendChild(nameEl);
     card.append(banner, body);
     card.addEventListener("click", () => showThemeView("__all__"));
@@ -2017,6 +2023,8 @@ export function initFicheDossierSystem(deps: {
     const cats = orderedCategories();
     cats.forEach(([id, cat]) => {
       const inCat = currentEntries.filter((e) => (e.category_id || null) === id);
+      // En lecture, une organisation n'affiche pas ses rubriques vides (elles restent là en modification).
+      if (!inCat.length && currentOwner?.type === "group" && !isAdmin()) return;
       themesEl.appendChild(buildSummaryCard(id, cat, inCat.length));
     });
     // Entrées sans thème : une carte à part, pour qu'elles restent accessibles.

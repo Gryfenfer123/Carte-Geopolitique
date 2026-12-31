@@ -7,7 +7,7 @@
 
 import { flagSvgSpan } from "./countryNames";
 import type { BackdropId, GroupStyleId } from "./groupStyles";
-import { groupByFamily, orgMatches, statusBuckets, visibleMemberCount, type OrgView, type StatusBucket } from "./groupModel";
+import { groupByFamily, groupByRegion, groupsPartners, matchedCountryNote, memberCounts, orgMatches, statusBuckets, type OrgView, type StatusBucket } from "./groupModel";
 
 export type CountryInfo = { name: string; slug: string; iso2: string | null };
 
@@ -21,6 +21,9 @@ export type DirectoryApi = {
   focusOrg(id: string): void;
   clearHighlights(): void;
   highlightedCount(): number;
+  /** « Superposer » : plusieurs organisations à la fois sur la carte (sinon une seule, la dernière choisie). */
+  isSuperposing(): boolean;
+  setSuperposing(on: boolean): void;
   openDossier(id: string): void;
   canEdit(): boolean;
   editingId(): string | null;
@@ -108,6 +111,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
   // pour que rien ne se referme ni ne remonte quand on clique ailleurs.
   const familyOpen = new Map<string, boolean>();
   let listScroll = 0;
+  let axis: "domaine" | "region" = "domaine";
+  let styleOpen = false;
   const scroller = () => host.parentElement;
 
   function render() {
@@ -121,7 +126,34 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     if (sc) sc.scrollTop = keep;
   }
 
-  // ----- Aspect du surlignage sur la carte -------------------------------------
+  // ----- Apparence de la carte : un seul bouton, les réglages ne s'ouvrent que sur demande (Martin, 2026-12-31) -----
+  function appearance(): HTMLElement {
+    const box = el("div", "gd-appearance");
+    const btn = el("button", "gd-appearance-btn", "Apparence de la carte");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", String(styleOpen));
+    btn.addEventListener("click", () => {
+      styleOpen = !styleOpen;
+      render();
+    });
+    box.appendChild(btn);
+    if (styleOpen) box.appendChild(styleRow());
+    return box;
+  }
+
+  function superposeButton(): HTMLElement {
+    const b = el("button", "gd-appearance-btn", "Superposer");
+    b.type = "button";
+    const on = api.isSuperposing();
+    b.setAttribute("aria-pressed", String(on));
+    b.title = on ? "Plusieurs organisations à la fois sur la carte. Cliquer pour n'en garder qu'une." : "Afficher plusieurs organisations à la fois sur la carte";
+    b.addEventListener("click", () => {
+      api.setSuperposing(!api.isSuperposing());
+      render();
+    });
+    return b;
+  }
+
   function styleRow(): HTMLElement {
     const wrap = el("div", "gd-styles");
     wrap.appendChild(el("div", "gd-styles-title", "Aspect sur la carte"));
@@ -166,7 +198,13 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     input.setAttribute("aria-label", "Chercher une organisation ou un pays");
     bar.appendChild(input);
     host.appendChild(bar);
-    host.appendChild(styleRow());
+
+    const axes = el("div", "gd-axis");
+    axes.setAttribute("role", "group");
+    axes.setAttribute("aria-label", "Classement des organisations");
+    const tools = el("div", "gd-tools");
+    tools.append(superposeButton(), appearance());
+    host.append(axes, tools);
 
     const clear = el("button", "gd-clear");
     clear.type = "button";
@@ -185,6 +223,17 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     const results = el("div", "gd-results");
     host.appendChild(results);
 
+    ([["domaine", "Par domaine"], ["region", "Par région"]] as const).forEach(([id, label]) => {
+      const b = el("button", "gd-axis-btn", label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(axis === id));
+      b.addEventListener("click", () => {
+        axis = id;
+        render();
+      });
+      axes.appendChild(b);
+    });
+
     const draw = () => {
       results.innerHTML = "";
       const shown = orgs.filter((o) => orgMatches(o, query, countryName));
@@ -193,7 +242,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
         return;
       }
       const searching = query.trim().length > 0;
-      groupByFamily(shown, api.familyName, api.familyOrder).forEach((fam) => {
+      const blocks = axis === "region" ? groupByRegion(shown) : groupByFamily(shown, api.familyName, api.familyOrder);
+      blocks.forEach((fam) => {
         const det = el("details", "gd-family");
         // Toutes repliées à l'ouverture (demande de Martin, 2026-12-31) ; la recherche les déplie.
         det.open = searching || familyOpen.get(fam.name) === true;
@@ -202,7 +252,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
         sum.appendChild(el("span", "gd-family-name", fam.name));
         sum.appendChild(el("span", "gd-family-count", String(fam.orgs.length)));
         det.appendChild(sum);
-        fam.orgs.forEach((o) => det.appendChild(buildRow(o)));
+        fam.orgs.forEach((o) => det.appendChild(buildRow(o, matchedCountryNote(o, query, countryName))));
         results.appendChild(det);
       });
     };
@@ -214,7 +264,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     if (query) input.focus();
   }
 
-  function buildRow(o: OrgView): HTMLElement {
+  function buildRow(o: OrgView, note: string): HTMLElement {
     const row = el("div", "gd-row");
     const open = el("button", "gd-open");
     open.type = "button";
@@ -222,9 +272,14 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     const dot = el("span", "gd-dot");
     dot.style.background = o.color || "#999";
     open.appendChild(dot);
-    open.appendChild(el("span", "gd-name", o.name));
-    // Sans États membres (ex. UNICEF), ni compteur à zéro ni bouton de surlignage.
-    open.appendChild(el("span", "gd-count", o.members.size > 0 ? String(visibleMemberCount(o.members)) : "—"));
+    const name = el("span", "gd-name", o.name);
+    if (note) name.appendChild(el("span", "gd-note", note));
+    open.appendChild(name);
+    // Membres à part des autres statuts, avec une unité (demande de Martin, 2026-12-31).
+    const counts = memberCounts(o.members);
+    const count = el("span", "gd-count", counts.main);
+    if (counts.extra) count.appendChild(el("span", "gd-extra", counts.extra));
+    open.appendChild(count);
     open.addEventListener("click", () => select(o.id));
     const eye = el("button", "gd-eye");
     eye.type = "button";
@@ -234,18 +289,25 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     eye.title = on ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
     eye.setAttribute("aria-label", eye.title);
     if (o.members.size === 0) eye.style.visibility = "hidden";
+    eye.dataset.org = o.id;
     eye.addEventListener("click", () => {
       api.setHighlighted(o.id, !api.isHighlighted(o.id));
-      // On ne redessine pas la liste : on met seulement l'œil (et le compteur) à jour sur place.
-      const now = api.isHighlighted(o.id);
-      eye.setAttribute("aria-pressed", String(now));
-      eye.title = now ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
-      eye.setAttribute("aria-label", eye.title);
+      // On ne redessine pas la liste : on met à jour tous les yeux sur place (un seul groupe à la fois : l'ancien s'éteint).
+      paintEyes();
       paintClear();
     });
     row.appendChild(open);
     row.appendChild(eye);
     return row;
+  }
+
+  function paintEyes() {
+    host.querySelectorAll<HTMLButtonElement>(".gd-eye").forEach((eye) => {
+      const on = api.isHighlighted(eye.dataset.org || "");
+      eye.setAttribute("aria-pressed", String(on));
+      eye.title = on ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
+      eye.setAttribute("aria-label", eye.title);
+    });
   }
 
   // ----- Fiche d'une organisation --------------------------------------------
@@ -266,7 +328,8 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     title.appendChild(document.createTextNode(o.name));
     head.appendChild(title);
     const aDesMembres = o.members.size > 0;
-    head.appendChild(el("div", "gd-total", aDesMembres ? visibleMemberCount(o.members) + " pays" : "Sans États membres"));
+    const counts = memberCounts(o.members);
+    head.appendChild(el("div", "gd-total", [counts.main, counts.extra].filter(Boolean).join(" · ").replace(/^sans/, "Sans")));
     host.appendChild(head);
 
     const actions = el("div", "gd-actions");
@@ -289,11 +352,15 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     if (aDesMembres) actions.appendChild(show);
     actions.appendChild(dossier);
     host.appendChild(actions);
-    if (aDesMembres) host.appendChild(styleRow());
+    if (aDesMembres) {
+      const tools = el("div", "gd-tools");
+      tools.append(superposeButton(), appearance());
+      host.appendChild(tools);
+    }
 
     const buckets = statusBuckets(o.members);
     if (buckets.some((b) => b.rank > 0)) {
-      host.appendChild(el("p", "gd-legend-note", "Sur la carte : teinte pleine = " + buckets[0].label.toLowerCase() + ", teinte claire pointillée = autres statuts."));
+      host.appendChild(el("p", "gd-legend-note", "Sur la carte : teinte pleine = " + buckets[0].label.toLowerCase() + ", teinte claire pointillée = " + (groupsPartners(o.members) ? "partenaires (détail au survol)." : "autres statuts.")));
     }
     const members = el("div", "gd-members");
     renderMemberBuckets(members, buckets, o.color || "#999", api.country);

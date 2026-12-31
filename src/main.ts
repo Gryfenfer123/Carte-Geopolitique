@@ -794,7 +794,8 @@ function redrawBorders() {
       const territoire = survolTerritoire(pointGeo(event));
       // Indicateur affiché : la valeur est celle du pays qui porte la couleur, même sur un territoire contesté.
       const donnee = indicatorsSystem.donneeSurvol(d.properties as never);
-      showEntityTip(event, territoire ?? nom, donnee && { ...donnee, libelle: territoire ? `${donnee.libelle} (donnée : ${nom})` : donnee.libelle });
+      const groupe = territoire ? "" : groupsSystem.hoverNote(d.properties.iso_a3);
+      showEntityTip(event, territoire ?? (groupe ? `${nom} · ${groupe}` : nom), donnee && { ...donnee, libelle: territoire ? `${donnee.libelle} (donnée : ${nom})` : donnee.libelle });
     })
     .on("mouseout", function (_event, d) {
       d3.select(this)
@@ -2192,6 +2193,7 @@ const compareSystem = initCompareSystem({
   getAllCountries: getAllCountryRefs,
   getCountryIndicatorRows: (c) => indicatorsSystem.getCountryIndicatorRows(c),
   formatIndicatorValue: (v, decimals, unit) => indicatorsSystem.formatCountryIndicatorValue(v, decimals, unit),
+  getFeature: (iso) => sovFeatures[getAllCountryRefs().findIndex((c) => c.isoA3 === iso)] as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined,
 });
 document.getElementById("compare-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("compare-panel");

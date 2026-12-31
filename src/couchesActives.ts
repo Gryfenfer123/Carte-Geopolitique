@@ -2,6 +2,7 @@
 // son × pour le retirer, et « Tout effacer » dès qu'il y en a plusieurs. Les couches de la « Légende »
 // (capitales, ports, câbles…) sont indépendantes : ce module n'y touche pas, ni au zoom, ni aux données.
 import { colonneInfos } from "./colonneInfos";
+import { copieLegende } from "./legendeCarte";
 import "./couchesActives.css";
 
 export function initCouchesActives(deps: {
@@ -65,7 +66,12 @@ export function initCouchesActives(deps: {
       l.appendChild(retour);
       lignes.push(l);
     }
-    if (indicateur) lignes.push(ligne(indicateur, null, retirerIndicateur));
+    if (indicateur) {
+      const l = ligne(indicateur, null, retirerIndicateur);
+      const legende = copieLegende();
+      if (legende) l.appendChild(legende);
+      lignes.push(l);
+    }
     if (flux) lignes.push(ligne(flux.titre, flux.detail, deps.flux.arreter));
     donnees.replaceChildren(...lignes);
     const total = lignes.length + deps.groupes.highlightedCount();
@@ -82,6 +88,7 @@ export function initCouchesActives(deps: {
   deps.indicateurs.onSelectionChange(actualiser);
   deps.flux.onChange(actualiser);
   deps.conflit.onChange(actualiser);
+  document.addEventListener("indicateur:legende", actualiser); // couleurs ou échelle changées sans changer d'indicateur
   actualiser();
   return { actualiser };
 }

@@ -47,7 +47,7 @@ export type StaticSearchEntry = {
   matchText: string;
 };
 
-type GroupLite = { id: string; name: string; color: string; members: Set<string> };
+type GroupLite = { id: string; name: string; color: string; members: Set<string>; countLabel?: string };
 type LinkEntityKindLite = "country" | "group";
 
 const ENTRY_TYPE_LABEL_FR: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle", frise: "Frise chronologique" };
@@ -460,7 +460,7 @@ export function initSearchSystem(deps: {
       kind: "group" as const,
       id: g.id,
       label: g.name || g.id,
-      sub: "Groupe (" + g.members.size + " pays)",
+      sub: "Groupe (" + (g.countLabel || g.members.size + " pays") + ")",
       matchText: normalizeSearch(g.name || g.id),
       color: g.color,
     }));

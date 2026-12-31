@@ -10,7 +10,7 @@ import { normalizeSearch } from "./search";
 
 export type PaysClasse = { iso: string; nom: string; slug: string; iso2: string | null; props: Record<string, unknown> };
 // places : rang du pays dans le comparateur (0 = A…), pour que sa couleur le suive jusqu'aux courbes.
-export type Ouverture = { indicateur?: string | null; pays?: string[]; places?: number[]; vue?: "indicateurs" };
+export type Ouverture = { indicateur?: string | null; pays?: string[]; places?: number[]; vue?: "indicateurs"; couleurs?: string[] };
 
 const MAX = 4; // au-delà, les courbes ne se distinguent plus
 
@@ -226,6 +226,11 @@ export function initClassement(deps: { getPays: () => PaysClasse[] }, place?: Ch
     if (o.pays) {
       teintes.clear();
       o.pays.slice(0, MAX).forEach((iso, i) => teintes.set(iso, o.places?.[i] ?? i));
+    }
+    // Le comparateur laisse choisir l'encre de chaque pays : les courbes la reprennent.
+    for (let i = 0; i < MAX; i++) {
+      if (o.couleurs?.[i]) ecran.style.setProperty(`--clt-${i}`, o.couleurs[i]);
+      else ecran.style.removeProperty(`--clt-${i}`);
     }
     filtre.value = "";
     ecran.hidden = false;

@@ -63,6 +63,16 @@
   --d-pays-3: #12804a;
   --d-pays-4: #c28a00;
 
+  /* encres du comparateur : une par pays, au choix (les quatre premières sont proposées d'office) */
+  --d-encre-1: #1c8a72;
+  --d-encre-2: #8c3670;
+  --d-encre-3: #2a4a9a;
+  --d-encre-4: #c4622d;
+  --d-encre-5: #a8324a;
+  --d-encre-6: #1d6f8a;
+  --d-encre-7: #7a6a1e;
+  --d-encre-8: #5a4a8a;
+
   /* action principale, accent, état sélectionné */
   --d-accent: #1b2447;
   --d-on-accent: #fffbf2;
@@ -131,6 +141,15 @@
   --d-pays-2: #d9463f;
   --d-pays-3: #1aa374;
   --d-pays-4: #b98a00;
+
+  --d-encre-1: #0f9d7a;
+  --d-encre-2: #d06aa8;
+  --d-encre-3: #5a86e0;
+  --d-encre-4: #d9762c;
+  --d-encre-5: #d8607a;
+  --d-encre-6: #3b9fc0;
+  --d-encre-7: #a8942a;
+  --d-encre-8: #9a84d8;
 
   --d-accent: #9cb8c3;       /* liens, titres d'action, traits actifs */
   --d-on-accent: #16191a;

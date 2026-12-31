@@ -5,13 +5,16 @@
 // ---------------------------------------------------------------------------
 
 import type { MemberStatus } from "./groupModel";
-import { usedStatuses } from "./groupModel";
+import { groupsPartners, isFullMember, usedStatuses } from "./groupModel";
 
 export type LegendOrg = { id: string; name: string; color: string; members: Map<string, MemberStatus> };
 
 /** Lignes de légende d'une organisation : un statut = une ligne (rang 0 = plein ; rang >0 = clair pointillé ; rang ≥2 = plus clair encore). Pure. */
 export function legendRows(members: Map<string, MemberStatus>): MemberStatus[] {
-  return usedStatuses(members);
+  const rows = usedStatuses(members);
+  if (!groupsPartners(members)) return rows;
+  // OTAN : les différents partenariats partagent une teinte, donc une seule ligne (le détail est au survol).
+  return [...rows.filter(isFullMember), { label: "Partenaires (détail au survol)", rank: 1 }];
 }
 
 /** `onRemove` : bouton × à côté du nom, pour retirer l'organisation directement depuis la carte. */
