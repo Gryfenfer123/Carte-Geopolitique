@@ -161,6 +161,13 @@ for (const [libelle, liste] of parLibelle) {
     `libellé français « ${libelle} » porté par plusieurs États : ${triee.map((n) => `« ${n} » [${periode.get(n)?.join("→")}]`).join(" ; ")} — à examiner (même État à deux phases ? l'ajouter à partages_revus ; sinon corriger le nom dans corrections_noms_fr.json)`);
 }
 
+// ---- 6 bis. Noms qui changent avec l'année -------------------------------------------------------------------------
+verifier(M.nomAffiche(nomsFr, "Kingdom of Great Britain", 1800) === "Grande-Bretagne", "en 1800 : « Grande-Bretagne »");
+verifier(M.nomAffiche(nomsFr, "Kingdom of Great Britain", 1801) === "Royaume-Uni", "à partir de 1801 : « Royaume-Uni »");
+verifier(M.nomAffiche(nomsFr, "Estado Novo", 1930) === "Portugal", "avant 1933 : « Portugal »");
+verifier(M.nomAffiche(nomsFr, "Estado Novo", 1950) === "Portugal (Estado Novo)", "1933-1974 : « Portugal (Estado Novo) »");
+verifier(M.nomAffiche(nomsFr, "Netherlands Antilles", 2024) === "Îles néerlandaises des Caraïbes", "après 2010, plus d'« Antilles néerlandaises »");
+
 // ---- 7. Le registre lisible des retraits (généré) est à jour : « rien n'est pris s'il n'est pas sourcé » -----------
 const registre = readFileSync(path.resolve(ici, "..", "..", "docs", "sources", "historique_liens_retires.md"), "utf8");
 for (const r of corrLiens.retraits) {

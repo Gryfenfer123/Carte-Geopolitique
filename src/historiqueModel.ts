@@ -109,19 +109,26 @@ export function groupeDeLigne(index: HistoriqueIndex, ligne: Ligne): string {
 
 /** Noms français (voir scripts/historique/construire_noms_fr.py) : `fr` = nom anglais sans parenthèses → nom français ;
  *  `traduits` = ceux qui sont des propositions de traduction (pas issus de Wikidata), à relire. */
-export type NomsFr = { version: number; fr: Record<string, string>; traduits: string[] };
+export type NomsFr = {
+  version: number;
+  fr: Record<string, string>;
+  traduits: string[];
+  /** Libellés propres à une période (un État change de nom ; la donnée source garde l'ancien) : [début, fin, libellé]. */
+  periodes?: Record<string, [number, number, string][]>;
+};
 
 function majuscule(texte: string): string {
   return texte.charAt(0).toLocaleUpperCase("fr-FR") + texte.slice(1);
 }
 
 /** Nom à afficher : français si on le connaît, sinon le nom d'origine (anglais). Gère « (Ensemble) » et « (A);(B) ». */
-export function nomAffiche(noms: NomsFr | null, nomSource: string): string {
+export function nomAffiche(noms: NomsFr | null, nomSource: string, annee?: number): string {
   return nomSource
     .split(";")
     .map((p) => {
       const sans = nomSansParentheses(p.trim());
-      return majuscule(noms?.fr[sans] ?? sans);
+      const daté = annee === undefined ? undefined : noms?.periodes?.[sans]?.find(([debut, fin]) => annee >= debut && annee <= fin);
+      return majuscule(daté?.[2] ?? noms?.fr[sans] ?? sans);
     })
     .join(" / ");
 }

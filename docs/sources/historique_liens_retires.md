@@ -101,7 +101,7 @@ Fiabilité : tertiaire / à recouper (Wikipédia et Wikidata ne sont jamais des 
 | Spanish Empire | Wikipédia « History of Spain (1808–1874) » | page sur un autre sujet | La page « History of Spain (1808–1874) » est une histoire d'une période de l'Espagne, pas la page de l'empire espagnol ; l'identifiant Q80702 (dates Wikidata 1492 → 1976) reste, car il correspond bien à l'Empire espagnol. |
 | Dutch Cape Colony | Wikipédia « Dutch Cape Coast » | page sur un autre sujet | La page « Dutch Cape Coast » n'est pas celle de la colonie du Cap ; l'identifiant Q4807130 (dates Wikidata 1652 → 1795) reste, car il correspond bien à la colonie hollandaise du Cap. |
 
-## Noms français corrigés (7)
+## Noms français corrigés (8)
 
 | État (nom Cliopatria) | Avant | Après | Raison |
 |---|---|---|---|
@@ -112,6 +112,7 @@ Fiabilité : tertiaire / à recouper (Wikipédia et Wikidata ne sont jamais des 
 | Principality of Serbia | « Rascie » | « Principauté de Serbie » (traduction proposée, à confirmer) | « Rascie » est le nom français de la grande principauté de Serbie (identifiant Q1311990, XIe–XIIIe siècle), pas de la principauté de l'État de la carte (768–961) : traduction littérale du nom d'origine. |
 | Great Yuan | « dynastie Yuan en Chine » | aucun (le nom d'origine s'affiche) | Le libellé venait de l'identifiant Q7313 (dynastie Yuan de Chine, 1271–1368), sans rapport avec l'entité de la carte (-110 → 50). Pas de traduction sûre : le nom d'origine s'affiche. |
 | Éire | « Éire » | « Irlande » (traduction proposée, à confirmer) | Décision de Martin (2026-12-28) : l'État s'affiche « Irlande », pas « Éire » (nom d'origine Cliopatria, gardé comme repère interne). |
+| Estado Novo | « Estado Novo » | « Portugal » (traduction proposée, à confirmer) | Ancien audit §1.2 : « Estado Novo » est un régime (1933-1974), pas le nom de l'État ; les tracés 1926-1974 sont ceux du Portugal et de ses colonies. |
 
 ## Limites connues (non traitées)
 

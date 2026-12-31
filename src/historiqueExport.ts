@@ -45,7 +45,7 @@ export async function exporterHistorique(vue: VueAExporter): Promise<void> {
     const c = couleurEntite(couleurs, nomSource, groupe, ensemble);
     return {
       ...decoderTrace(brut),
-      nom: nomAffiche(noms, nomSource),
+      nom: nomAffiche(noms, nomSource, vue.annee),
       remplissage: c.remplissage,
       contour: c.contour,
       famille: unite.startsWith("f:") ? couleurs!.unites[unite] ?? null : null,
