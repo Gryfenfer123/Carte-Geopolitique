@@ -1,5 +1,10 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2026-12-31 — Rome et les Mongols : l'image la plus connue (demande de Martin)
+- Vexillum SPQR (Commons, CC BY 3.0) pour la République romaine, l'Empire romain et les empires d'Occident et d'Orient (le drapeau byzantin du XIVe siècle affiché pour 395–632 est retiré).
+- Empire mongol : dessin du projet (flamme, soleil, lune sur fond bleu) d'après le modèle de Martin.
+- Nouvelle nature « reconstitution » : la fiche dit « Reconstitution moderne… pas un drapeau d'époque ».
+
 ## Dernières nouvelles (la plus récente en haut)
 
 - **2026-12-29** (demande de Martin) : export PDF de la carte historique (`historiqueExport.ts`, `historiqueExportModel.ts`, `historiqueExportLien.ts`), test `npm run test:historique-pdf`. Rendu vectoriel A4, page d'index pour les petits territoires. Non vérifié : impression papier, vrai téléphone.

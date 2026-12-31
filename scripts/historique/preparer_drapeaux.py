@@ -378,11 +378,17 @@ def main():
             manuels[(q_, a_, f_)] = c_
             retenus[q_].append((a_, b_, f_))
             ajoutes.add((q_, (a_, b_, f_)))
+    # Ligne manuelle qui donne elle-même « page » et « licence » : dessin du projet (« local » = fichier déjà dans drapeaux/) ou fichier dont
+    # la licence a été relue à la main. Rien n'est demandé à Commons pour elle.
+    directs = {k[2]: c for k, c in manuels.items() if "page" in c}
     fichiers = sorted({f for v in retenus.values() for (_, _, f) in v})
-    infos = commons(fichiers)
+    infos = commons([f for f in fichiers if f not in directs])
     os.makedirs(DOSSIER_IMG, exist_ok=True)
     table = {}
     for f in fichiers:
+        if f in directs:
+            table[f] = {"image": f if directs[f].get("local") else "", "licence": directs[f]["licence"], "page": directs[f]["page"]}
+            continue
         i = infos.get(f)
         if not i and (f in fichiers_wd or sur_commons(f)):
             # Licence pas encore lue fichier par fichier (Commons limite le débit), mais le fichier est hébergé sur Commons (contenus libres uniquement)

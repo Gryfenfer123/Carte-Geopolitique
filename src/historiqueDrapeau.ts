@@ -42,10 +42,13 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   const associe = p[6] != null; // image non datée : drapeau associé, ou autre emblème (blason, bannière…)
   const nat = NATURES[p[6] ?? "drapeau"];
   const nomNature = nat.nom;
+  const reconstitution = p[6] === "reconstitution"; // image moderne la plus connue : jamais présentée comme d'époque
   const legende = el(
     "figcaption",
     "fe-drapeau-legende",
-    !associe
+    reconstitution
+      ? "Reconstitution moderne : l'image la plus connue, pas un drapeau d'époque"
+      : !associe
       ? `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`
       : p[6] === "associe"
         ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)"
@@ -63,7 +66,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   img.addEventListener("error", () => {
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
-    legende.textContent = `${associe ? (nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`) : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
+    legende.textContent = `${reconstitution ? "Reconstitution moderne" : associe ? (nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`) : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
   });
   bloc.append(img, legende);
   return bloc;

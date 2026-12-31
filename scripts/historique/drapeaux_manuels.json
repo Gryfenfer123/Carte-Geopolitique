@@ -1467,5 +1467,75 @@
   ],
   "nature": "blason",
   "note": "hermine plain, adoptée en 1316 par le duc Jean III"
+ },
+ {
+  "cle": "nom:Roman Republic",
+  "debut": -500,
+  "fin": -32,
+  "fichier": "Vexilloid of the Roman Empire.svg",
+  "nature": "reconstitution",
+  "licence": "CC BY 3.0 (Ssolbergj)",
+  "page": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+   "https://crwflags.com/FOTW/flags/it_rmemp.html"
+  ],
+  "note": "Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu."
+ },
+ {
+  "cle": "nom:Roman Empire",
+  "debut": -31,
+  "fin": 394,
+  "fichier": "Vexilloid of the Roman Empire.svg",
+  "nature": "reconstitution",
+  "licence": "CC BY 3.0 (Ssolbergj)",
+  "page": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+   "https://crwflags.com/FOTW/flags/it_rmemp.html"
+  ],
+  "note": "Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu."
+ },
+ {
+  "cle": "Q42834",
+  "debut": 395,
+  "fin": 475,
+  "fichier": "Vexilloid of the Roman Empire.svg",
+  "nature": "reconstitution",
+  "licence": "CC BY 3.0 (Ssolbergj)",
+  "page": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+   "https://crwflags.com/FOTW/flags/it_rmemp.html"
+  ],
+  "note": "Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu."
+ },
+ {
+  "cle": "Q12544",
+  "debut": 395,
+  "fin": 632,
+  "fichier": "Vexilloid of the Roman Empire.svg",
+  "nature": "reconstitution",
+  "licence": "CC BY 3.0 (Ssolbergj)",
+  "page": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+   "https://crwflags.com/FOTW/flags/it_rmemp.html"
+  ],
+  "note": "Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu."
+ },
+ {
+  "cle": "Q12557",
+  "debut": 1206,
+  "fin": 1293,
+  "fichier": "Reconstitution_Empire_mongol.svg",
+  "nature": "reconstitution",
+  "local": true,
+  "licence": "CC0 (dessin du projet)",
+  "page": "https://crwflags.com/FOTW/flags/mn-early.html",
+  "sources": [
+   "https://crwflags.com/FOTW/flags/mn-early.html"
+  ],
+  "note": "Dessin du projet d'après le modèle envoyé par Martin. FOTW : les chroniques décrivent des bannières blanches et noires à neuf queues ; le drapeau bleu est moderne."
  }
 ]
