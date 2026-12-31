@@ -48,3 +48,20 @@ export function repartir(somme: number, depenses: (number | null)[]): (number | 
 export function totalDepenses(depenses: (number | null)[]): number {
   return depenses.reduce<number>((s, d) => s + Math.max(0, d ?? 0), 0);
 }
+
+export type Unite = "cent" | "pib";
+
+/** Les 10 postes d'un pays : en % du PIB (valeur publiée) ou « sur 100 dépensés ». */
+export function postes(depenses: (number | null)[], unite: Unite): (number | null)[] {
+  return unite === "pib" ? depenses : repartir(100, depenses);
+}
+
+/** Tous les pays qui ont un chiffre pour ce poste, du plus fort au plus faible. */
+export function classement(pays: Record<string, PaysSalaire>, poste: number, unite: Unite): { iso: string; v: number }[] {
+  return Object.entries(pays)
+    .flatMap(([iso, p]) => {
+      const v = p.depenses ? postes(p.depenses, unite)[poste] : null;
+      return v === null || v === undefined ? [] : [{ iso, v }];
+    })
+    .sort((a, b) => b.v - a.v);
+}

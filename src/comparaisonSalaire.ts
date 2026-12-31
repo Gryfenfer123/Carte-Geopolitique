@@ -1,6 +1,6 @@
-// Onglet d'essai du comparateur (demande de Martin, 2026-12-31) : « je gagne 1 000, où va cet argent ? »,
-// pays par pays. Chargé seulement à l'ouverture de l'onglet ; données dans public/data/comparateur/.
-import { FONCTIONS, fichePaie, repartir, totalDepenses, type DonneesSalaire, type Niveau, type PaysSalaire } from "./comparaisonSalaireModel";
+// Outil « Niveau de vie », vue « Mon salaire » : « je gagne 1 000, qu'est-ce qui me reste et où va le reste ? ».
+// Données dans public/data/comparateur/.
+import { FONCTIONS, fichePaie, repartir, type DonneesSalaire, type Niveau, type PaysSalaire } from "./comparaisonSalaireModel";
 import "./comparaisonSalaire.css";
 
 export type PaysCompare = { iso: string; nom: string; place: number };
@@ -22,7 +22,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", texte = "")
 const nombre = (v: number, d = 0) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 let donnees: Promise<DonneesSalaire | null> | null = null;
-function charger() {
+export function charger() {
   donnees ??= fetch(import.meta.env.BASE_URL + "data/comparateur/salaire.json")
     .then((r) => (r.ok ? (r.json() as Promise<DonneesSalaire>) : null))
     .catch(() => null);
@@ -51,7 +51,7 @@ export function creerComparaisonSalaire() {
     l.append(el("span", "", texte), champ);
     return l;
   };
-  reglages.append(etiquette("Je gagne (salaire brut)", champMontant), etiquette("Niveau de salaire", niveau), etiquette("Compter aussi la part payée par l'employeur", patron, "cmps-case"));
+  reglages.append(etiquette("Je gagne (salaire brut)", champMontant), etiquette("Niveau de salaire", niveau), etiquette("Au point 2, compter aussi la part de l'employeur", patron, "cmps-case"));
 
   let pays: PaysCompare[] = [];
   const montant = () => Math.min(1e12, Math.max(0, Number(champMontant.value) || 0));
@@ -119,25 +119,31 @@ export function creerComparaisonSalaire() {
       return boite;
     }
     const f = fichePaie(montant(), r);
+    // « Sur 100 que vous coûtez à votre employeur, combien arrivent dans votre poche ? »
+    const touche = f.coutTotal ? (f.net / f.coutTotal) * 100 : 0;
+    const titre = el("p", "cmps-reste");
+    titre.append(el("strong", "", nombre(f.net)), ` vous restent, sur ${nombre(f.coutTotal)} payés par l'employeur`);
     const barre = el("div", "cmps-barre");
-    for (const [cls, v] of [["net", f.net], ["impot", f.impot], ["cot", f.salarie]] as const) {
+    for (const [cls, v] of [["net", f.net], ["impot", f.impot], ["cot", f.salarie], ["pat", f.employeur]] as const) {
       const i = el("i", cls);
-      i.style.width = `${f.brut ? (v / f.brut) * 100 : 0}%`;
+      i.style.width = `${f.coutTotal ? (v / f.coutTotal) * 100 : 0}%`;
       barre.appendChild(i);
     }
     const liste = el("dl");
-    const ligne = (cls: string, texte: string, v: number) => {
+    const ligne = (cls: string, texte: string, v: string, taux?: number) => {
       const dt = el("dt", cls, texte);
-      const dd = el("dd", cls, nombre(v));
-      liste.append(dt, dd);
+      if (taux !== undefined) dt.appendChild(el("small", "", ` ${nombre(taux, 1)} % du brut`));
+      liste.append(dt, el("dd", cls, v));
     };
-    ligne("net", "Il vous reste", f.net);
-    ligne("impot", "Impôt sur le revenu", f.impot);
-    ligne("cot", "Cotisations sociales", f.salarie);
-    ligne("patron", "En plus, payé par l'employeur", f.employeur);
-    ligne("patron", "Coût total de votre travail", f.coutTotal);
-    boite.append(barre, liste);
-    if (d?.salaireMoyen) boite.appendChild(el("p", "cmps-note", `Salaire moyen du pays : ${nombre(d.salaireMoyen)} brut par an (monnaie nationale).`));
+    ligne("total", "Ce que paie l'employeur en tout", nombre(f.coutTotal));
+    ligne("pat", "− cotisations de l'employeur", nombre(f.employeur), r.employeur);
+    ligne("total", "= votre salaire brut", nombre(f.brut));
+    ligne("cot", "− vos cotisations sociales", nombre(f.salarie), r.salarie);
+    ligne("impot", "− impôt sur le revenu", nombre(f.impot), r.impot);
+    ligne("net", "= net en poche", nombre(f.net));
+    boite.append(titre, barre, liste, el("p", "cmps-note", `Soit ${nombre(touche)} sur 100 payés par l'employeur.`));
+    if (d?.salaireMoyen)
+      boite.appendChild(el("p", "cmps-note", `Taux calculés par l'OCDE pour un salaire brut moyen d'environ ${nombre((d.salaireMoyen * Number(niveau.value)) / 100 / 12)} par mois ici (monnaie du pays).`));
     return boite;
   }
 
@@ -166,15 +172,14 @@ export function creerComparaisonSalaire() {
       return repartir(p.impot + p.salarie + (patron.checked ? p.employeur : 0), f.depenses);
     });
     const somme = (v: (number | null)[]) => (v.every((x) => x === null) ? null : v.reduce<number>((s, x) => s + (x ?? 0), 0));
-    const public_ = fiches.map((f) => FONCTIONS.map((_, i) => f?.depenses?.[i] ?? null));
     const sante = fiches.map((f) => SANTE.map((_, i) => f?.sante?.[i] ?? null));
     const pib = (v: number) => `${nombre(v, 1)} %`;
 
     resultats.replaceChildren(
       section(
-        "1. Votre fiche de paie",
+        "1. De ce que paie l'employeur à ce qui vous reste",
         paies,
-        `Personne seule, sans enfant, ${d.annees.retenues}. Seuls les impôts sur le revenu et les cotisations sociales obligatoires sont comptés : ni la TVA, ni les impôts fonciers, ni les assurances privées prélevées sur le salaire (mutuelle, assurance santé d'entreprise aux États-Unis, fonds de pension obligatoire au Chili ou en Suisse, assurance santé aux Pays-Bas).`
+        `Comment lire : le montant choisi est un salaire brut d'un mois, dans la monnaie du pays (1 000 euros en France, 1 000 dollars aux États-Unis). Ce n'est pas un vrai salaire de 1 000 : on lui applique les taux d'une personne seule, sans enfant, au niveau de salaire choisi (${d.annees.retenues}). Il reste beaucoup parce que tout n'est pas encore retiré : avec ce net, vous payez ensuite le loyer, la nourriture (TVA comprise), les transports et une partie de votre santé. Seuls les impôts sur le revenu et les cotisations sociales obligatoires sont comptés : ni la TVA, ni les impôts fonciers, ni les assurances privées prélevées sur le salaire (mutuelle, assurance santé d'entreprise aux États-Unis, fonds de pension obligatoire au Chili ou en Suisse, assurance santé aux Pays-Bas).`
       ),
       section(
         "2. Si ce que vous versez suivait les dépenses publiques",
@@ -185,11 +190,6 @@ export function creerComparaisonSalaire() {
         "3. La santé : qui paie vraiment ?",
         tableau(SANTE, sante, pib, sante.map(somme)),
         `En part de la richesse produite (PIB), ${d.annees.sante}. Aux États-Unis, la première ligne comprend des assurances privées obligatoires : une partie de la santé n'apparaît donc pas dans les impôts ci-dessus.`
-      ),
-      section(
-        "4. Ce que l'État dépense, en part de la richesse produite",
-        tableau(FONCTIONS, public_, pib, fiches.map((f) => (f?.depenses ? totalDepenses(f.depenses) : null))),
-        `Toutes les administrations publiques (État, régions, communes, sécurité sociale), ${d.annees.depenses}.`
       ),
       el("p", "cmps-source", `Source : OCDE (Taxing Wages, comptes des administrations publiques, comptes de la santé), relevé le ${new Date(d.releve).toLocaleDateString("fr-FR")}.`)
     );
