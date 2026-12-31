@@ -19,8 +19,7 @@ def main():
     brut = json.load(open(os.path.join(ICI, "wikidata_drapeaux_brut.json"), encoding="utf8"))
     noms = collections.defaultdict(set)
     for m in index["meta"]:
-        if m[2]:
-            noms[m[2]].add(index["noms"][m[0]])
+        noms[m[2] or "nom:" + index["noms"][m[0]]].add(index["noms"][m[0]])
     L = ["# Drapeaux de la carte historique — registre des sources (généré)\n",
          "Fichier **généré** par `scripts/historique/generer_doc_drapeaux.py` (ne pas l'éditer à la main).\n",
          "**Règle (exactitude avant couverture).** Un drapeau n'est affiché pour un État et une année que si **deux indications indépendantes concordent** : "
@@ -40,10 +39,19 @@ def main():
     L.append("| État (nom Cliopatria) | Identifiant Wikidata | Période | Nature | Fichier Commons | Licence |")
     L.append("|---|---|---|---|---|---|")
     for q, liste in sorted(dr["parQid"].items(), key=lambda kv: sorted(noms[kv[0]])[0].lower()):
-        for l in sorted(liste):
+        for l in sorted(liste, key=lambda x: x[0]):
             fin = "…" if l[1] is None else l[1]
-            nature = {"associe": "drapeau associé (non daté)", "banniere": "bannière (non datée)", "etendard": "étendard (non daté)", "blason": "blason (non daté)", "embleme": "emblème (non daté)", "sceau": "sceau (non daté)"}.get(l[6] if len(l) > 6 else "", "drapeau daté") + (" — source unique (infobox Wikipédia)" if len(l) > 7 and l[7] == "unique" else "")
+            nature = {"associe": "drapeau associé (non daté)", "banniere": "bannière (non datée)", "etendard": "étendard (non daté)", "blason": "blason (non daté)", "embleme": "emblème (non daté)", "sceau": "sceau (non daté)"}.get(l[6] if len(l) > 6 else "", "drapeau daté") + (" — source unique" if len(l) > 7 and l[7] == "unique" else "")
             L.append(f"| {cel(' / '.join(sorted(noms[q])))} | {q} | {l[0]}–{fin} | {nature} | [{cel(l[5])}]({l[4]}) | {cel(l[3])} |")
+    L.append("")
+    manuels = json.load(open(os.path.join(ICI, "drapeaux_manuels.json"), encoding="utf8"))
+    L.append(f"## Liste établie à la main, avec ses sources ({len(manuels)} lignes)\n")
+    L.append("Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dates d'adoption et Flags of the World (FOTW) ; quand les deux diffèrent, on garde la plus récente (les deux s'accordent alors sur l'usage). Fiabilité : tertiaire (Wikipédia) et spécialisée (FOTW, association de vexillologie).\n")
+    L.append("| État | Période | Nature | Fichier | Sources |")
+    L.append("|---|---|---|---|---|")
+    for c in manuels:
+        liens = " · ".join(f"[{i + 1}]({u})" for i, u in enumerate(c["sources"]))
+        L.append(f"| {cel(' / '.join(sorted(noms[c['cle']])))} | {c['debut']}–{'…' if c['fin'] is None else c['fin']} | {c.get('nature') or 'drapeau'} | {cel(c['fichier'])} | {liens} {cel(c.get('note', ''))} |")
     L.append("")
     L.append(f"## Énoncés écartés : {len(ec)}\n")
     raisons = collections.Counter(re.sub(r"\(.*", "", r[3]).strip() for r in ec)

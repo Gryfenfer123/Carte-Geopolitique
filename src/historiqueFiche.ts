@@ -15,6 +15,7 @@
 import { assurerTraces } from "./historiqueData";
 import { sectionFrises } from "./pontHistoire";
 import { blocDrapeau, chargerDrapeaux } from "./historiqueDrapeau";
+import { cleDrapeau } from "./historiqueDrapeauModel";
 import type { Drapeaux } from "./historiqueDrapeauModel";
 import { chargerDonnees, decoderLigne } from "./historiqueVue";
 import { boutonFavori } from "./favoris";
@@ -404,7 +405,7 @@ class EcranFiche {
     }
     if (this.actions.retour) actions.append(bouton(this.actions.retour.libelle, "btn-small", () => this.fermer()));
     // Le drapeau en vigueur À L'ANNÉE de la fiche (jamais le drapeau actuel) : voir historiqueDrapeau.ts
-    const drapeau = blocDrapeau(this.drapeaux, this.donnees!.index.meta[etat.meta][2], etat.anneeReference, etat.nom);
+    const drapeau = blocDrapeau(this.drapeaux, cleDrapeau(this.donnees!.index.meta[etat.meta][2], this.donnees!.index.noms[this.donnees!.index.meta[etat.meta][0]]), etat.anneeReference, etat.nom);
     // Favori : l'État est repéré par son nom d'origine et son identifiant (l'ordre des données peut changer).
     actions.append(boutonFavori({ ref: `etat:${etat.nomSource}|${this.donnees!.index.meta[etat.meta][2]}`, titre: etat.nom, type: "État historique", contexte: formatExistence(etat.existence.debut, etat.existence.fin) }));
     const interieur = el("div", "fe-bandeau-in", drapeau, pastille(etat.couleur, etat.contour, "fe-pastille"), identite);

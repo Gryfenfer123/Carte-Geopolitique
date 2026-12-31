@@ -8,7 +8,7 @@
 //  - aucun fichier image orphelin.
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { drapeauPourAnnee } from "../../src/historiqueDrapeauModel.ts";
+import { cleDrapeau, drapeauPourAnnee } from "../../src/historiqueDrapeauModel.ts";
 
 const ici = path.dirname(new URL(import.meta.url).pathname);
 const dossier = path.resolve(ici, "..", "..", "public", "data", "historique");
@@ -27,13 +27,12 @@ const verifier = (ok, msg) => {
 const existence = new Map(); // identifiant Wikidata -> [première, dernière année sur la carte]
 const noms = new Map();
 for (const l of index.lignes) {
-  const q = index.meta[l[0]][2];
-  if (!q) continue;
+  const q = cleDrapeau(index.meta[l[0]][2], index.noms[index.meta[l[0]][0]]);
   const e = existence.get(q) ?? [Infinity, -Infinity];
   existence.set(q, [Math.min(e[0], l[1]), Math.max(e[1], l[2])]);
   noms.set(q, index.noms[index.meta[l[0]][0]]);
 }
-const LICENCE_LIBRE = /^(libre \(hébergé sur Wikimedia Commons|public domain|pd\b|pd-|cc0|cc[- ]zero|cc[- ]by(-sa)?\b)/i;
+const LICENCE_LIBRE = /^(libre \(hébergé sur Wikimedia Commons|public domain|pd\b|pd-|cc0|cc[- ]zero|cc[- ]by(-sa)?\b|attribution)/i;
 let periodes = 0;
 const fichiersUtiles = new Set();
 for (const [q, liste] of Object.entries(dr.parQid)) {

@@ -38,12 +38,6 @@
 [
 "Q1013",
 "Lesotho",
-"Flag of Lesotho (1966–1987).svg",
-"licence non retenue : «  »"
-],
-[
-"Q1013",
-"Lesotho",
 "Flag of Lesotho.svg",
 "dates Wikidata (2006–None) absentes de la description Commons"
 ],
@@ -198,6 +192,12 @@
 "dates Wikidata (1996–None) absentes de la description Commons"
 ],
 [
+"Q1042069",
+"Imamate of Yemen",
+"Coat_of_arms_of_the_kingdom_of_Yemen_(1956-1962).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
+],
+[
 "Q1044",
 "Sierra Leone",
 "Flag of Sierra Leone.svg",
@@ -228,6 +228,12 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q1050326",
+"Sultan of Yogyakarta",
+"Yogyakarta_Sultanate_Hamengkubhuwono_X_Emblem.svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
+],
+[
 "Q1055",
 "Free City of Hamburg",
 "Flag of Hamburg.svg",
@@ -240,16 +246,10 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q1057542",
-"Republic of Hawai'i",
-"Flag_of_Hawaii_(1896).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q1059707",
 "Lan Na",
 "Lanna-khammeuang.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q1061057",
@@ -294,16 +294,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q1071439",
-"Merina Kingdom",
-"Merina_Kingdom_flag.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Q107299",
+"Kingdom of Northumbria",
+"Flag of Northumbria.svg",
+"Wikidata sans date et nom de fichier sans période"
 ],
 [
 "Q107299",
 "Kingdom of Northumbria",
 "Flag of Northumbria.svg",
-"Wikidata sans date et nom de fichier sans période"
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q1077630",
@@ -404,8 +404,8 @@
 [
 "Q1158126",
 "House of Khalifa",
-"File:Coat_of_Arms_of_The_Kingdom_of_Bahrain.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Coat_of_Arms_of_The_Kingdom_of_Bahrain.svg",
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q1165546",
@@ -432,28 +432,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q1179",
+"Aquitaine",
+"Flag of Aquitaine.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q1209822",
 "Kingdom of Kakheti",
 "Flag of Kingdom of Kakheti.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q121932",
-"People's Republic of Bulgaria",
-"Flag of Bulgaria (1948–1967).svg",
-"licence non retenue : «  »"
-],
-[
-"Q121932",
-"People's Republic of Bulgaria",
-"Flag of Bulgaria (1967–1971).svg",
-"licence non retenue : «  »"
-],
-[
-"Q121932",
-"People's Republic of Bulgaria",
-"Flag of Bulgaria (1971–1990).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q121932",
@@ -549,7 +537,7 @@
 "Q126936",
 "Visigothic Kingdom",
 "Leovigild_CNG_97-722237_(obverse).jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q12719",
@@ -576,16 +564,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q130875",
-"House of Hohenstaufen",
-"Or_three_leopards_sable.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q13131807",
 "Kingdom of Morgannwg",
 "Glamorgan Flag.svg",
 "Wikidata sans date et nom de fichier sans période"
+],
+[
+"Q13131807",
+"Kingdom of Morgannwg",
+"Glamorgan_Flag.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q131964",
@@ -620,18 +608,6 @@
 [
 "Q13474305",
 "Francoist Spain",
-"Flag of Spain (1938–1945).svg",
-"licence non retenue : «  »"
-],
-[
-"Q13474305",
-"Francoist Spain",
-"Flag of Spain (1945–1977).svg",
-"licence non retenue : «  »"
-],
-[
-"Q13474305",
-"Francoist Spain",
 "Flag of Spain (1977–1981).svg",
 "période 1977–1981 hors de l'existence de l'État sur la carte (1939–1975)"
 ],
@@ -639,7 +615,7 @@
 "Q13522657",
 "County of Rosellón",
 "Flag_of_Roussillon.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q1365493",
@@ -669,19 +645,13 @@
 "Q139377",
 "Kingdom of Axum",
 "KingEndybisEthiopia227-235CE.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q139708",
 "French Mandate for Syria and Lebanon",
 "Flag of Syria French mandate.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q1406298",
-"Serbian Empire",
-"Flag_of_the_Serbian_Empire,_reconstruction.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q1407718",
@@ -714,18 +684,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q146862",
-"Emirate of Nejd",
-"Flag of the First and Second Saudi State (1744-1891).svg",
-"licence non retenue : «  »"
-],
-[
-"Q146871",
-"Emirate of Diriyah",
-"Flag of the First and Second Saudi State (1744-1891).svg",
-"licence non retenue : «  »"
-],
-[
 "Q146885",
 "Second Syrian Republic",
 "Flag of Syria (1930–1958, 1961–1963).svg",
@@ -747,7 +705,7 @@
 "Q1474791",
 "Sultanate of Darfur",
 "Flag_of_Darfur_Liberation_Front.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q1479726",
@@ -766,12 +724,6 @@
 "Electorate of Brandenburg",
 "Flag of Brandenburg (1657-1701).svg",
 "période 1657–1701 hors de l'existence de l'État sur la carte (1260–1617)"
-],
-[
-"Q148499",
-"Electorate of Brandenburg",
-"Pabellon_de_Brandeburgo_(c._1684).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q148540",
@@ -804,16 +756,28 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q15146034",
+"Göktürk Khaganate",
+"Flag of the Göktürks Khaganate.svg",
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
+],
+[
 "Q151536",
 "Novgorod Republic",
 "Nowogród.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q151624",
 "German Confederation",
 "War ensign of the German Empire Navy 1848-1852.svg",
 "Wikidata sans date et nom de fichier sans période"
+],
+[
+"Q151624",
+"German Confederation",
+"War ensign of the German Empire Navy 1848-1852.svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q15180",
@@ -984,12 +948,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q156418",
-"Kingdom of Hawaï'i",
-"Flag_of_Hawaii.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q157070",
 "County of Flanders",
 "Generieke vlag van Vlaanderen.svg",
@@ -1077,7 +1035,7 @@
 "Q160307",
 "Fatimid Caliphate",
 "Green_and_white_flag.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q160440",
@@ -1191,7 +1149,7 @@
 "Q1709007",
 "Portuguese Ceylon",
 "Flag_Portugal_(1640).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q171150",
@@ -1404,12 +1362,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q175276",
-"Kingdom of León",
-"Royal_Banner_of_León.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q17557",
 "California Republic",
 "First Bear Flag of California (1846).svg",
@@ -1444,12 +1396,6 @@
 "Third Hellenic Republic",
 "Flag of Greece.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q178038",
-"Second Spanish Republic",
-"Flag of Spain (1931–1939).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q178084",
@@ -1497,7 +1443,7 @@
 "Q18211496",
 "Chaulukya Dynasty",
 "Chaulukya-Paramara_coin_circa_AD_950-1050.jpg",
-"licence non retenue : «  »"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q183",
@@ -1557,7 +1503,7 @@
 "Q184536",
 "Mali Empire",
 "Flag_of_the_Mali_Empire.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q1852345",
@@ -1644,6 +1590,12 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q188836",
+"Southern Xiongnu",
+"Flag of Xiongnu (16 Great Turkic Empires).svg",
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
+],
+[
 "Q189",
 "Republic of Iceland",
 "Flag of Iceland.svg",
@@ -1686,28 +1638,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q194355",
-"House of Jagiellon",
-"Jagajła,_Bojča.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q1986139",
 "Parthian Empire",
-"File:Flag_of_Parthian_Empire.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Flag_of_Parthian_Empire.svg",
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q1990528",
 "Zaydi Alid dynasties",
 "Single Color Flag - FFFFFF.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q1990528",
-"Zaydi Alid dynasties",
-"White_flag.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q199389",
@@ -1734,16 +1674,16 @@
 "dates Wikidata (1821–None) absentes de la description Commons"
 ],
 [
-"Q200262",
-"Kingdom of Navarre",
-"Bandera de Reino de Navarra.svg",
-"Wikidata sans date et nom de fichier sans période"
+"Q200229",
+"House of Savoy",
+"Lesser_coat_of_arms_of_the_Kingdom_of_Italy_(1890)_(2).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q200262",
 "Kingdom of Navarre",
-"Bandera_de_Reino_de_Navarra.svg",
-"licence non retenue : «  »"
+"Bandera de Reino de Navarra.svg",
+"Wikidata sans date et nom de fichier sans période"
 ],
 [
 "Q200464",
@@ -1776,16 +1716,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q20135",
-"Grand Duchy of Hesse",
-"Flagge Großherzogtum Hessen mit Wappen.svg",
-"dates Wikidata (1806–1918) absentes de la description Commons"
+"Q200797",
+"Principality of Polotsky",
+"Flag_of_the_city_of_Polotsk_Belarus.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q20135",
 "Grand Duchy of Hesse",
-"Flagge_Großherzogtum_Hessen_ohne_Wappen.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Flagge Großherzogtum Hessen mit Wappen.svg",
+"dates Wikidata (1806–1918) absentes de la description Commons"
 ],
 [
 "Q2014442",
@@ -1794,22 +1734,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2014442",
-"Republic of the Rio Grande",
-"Flag_of_the_Republic_of_the_Rio_Grande_(historical).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q201705",
 "Khmer Empire",
 "Flag_of_Cambodia_(pre-1863).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q202266",
 "Old Kingdom of Norway",
 "Flag_of_Norway.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q2029317",
@@ -1833,7 +1767,7 @@
 "Q2039087",
 "Chandela Kingdom",
 "Chandelas_of_Jejakabhukti._Sallakshana_Varman._Circa_1120-1135_CE.jpg",
-"licence non retenue : «  »"
+"refusé à la relecture : photo d'un objet (sculpture, pièce) ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q204920",
@@ -1854,10 +1788,10 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q205662",
-"Tokugawa Shogunate",
-"Mitsubaaoi.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Q205466",
+"Eastern Göktürks",
+"Flag of the Göktürks Khaganate.svg",
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q205718",
@@ -1884,12 +1818,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2077648",
-"Sultanate of Cirebon",
-"COLLECTIE_TROPENMUSEUM_Katoenen_banier_met_Arabische_kalligrafie_TMnr_5663-1.svg",
-"licence non retenue : «  »"
-],
-[
 "Q208169",
 "Republic of Ragusa",
 "St. Blaise - National Flag of the Ragusan Republic.png",
@@ -1904,8 +1832,8 @@
 [
 "Q208404",
 "Kingdom of Armenia",
-"File:Coin_of_Tigranes_II_the_Great,_Antioch_mint.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"Coin_of_Tigranes_II_the_Great,_Antioch_mint.jpg",
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q208404",
@@ -1935,7 +1863,7 @@
 "Q211661",
 "Jaemtland",
 "Jämtland_landskapsvapen_-_Riksarkivet_Sverige.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q212056",
@@ -1960,12 +1888,6 @@
 "Rasulid Dynasty",
 "Flag of the Rasulid State The Red Rose.png",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q2132267",
-"Rasulid Dynasty",
-"Flag_of_the_Rasulid_Dynasty.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q213353",
@@ -2072,12 +1994,6 @@
 [
 "Q221",
 "Former Yugoslav Republic of Macedonia",
-"Flag of Macedonia (1992–1995).svg",
-"licence non retenue : «  »"
-],
-[
-"Q221",
-"Former Yugoslav Republic of Macedonia",
 "Flag of North Macedonia.svg",
 "dates Wikidata (1995–None) absentes de la description Commons"
 ],
@@ -2090,12 +2006,6 @@
 [
 "Q222",
 "Albania",
-"Flag of Albania (1943–1944).svg",
-"licence non retenue : «  »"
-],
-[
-"Q222",
-"Albania",
 "Flag of Albania (1946–1992).svg",
 "période 1946–1992 hors de l'existence de l'État sur la carte (1912–1945)"
 ],
@@ -2104,12 +2014,6 @@
 "Albania",
 "Flag of Albania.svg",
 "période 1992–… hors de l'existence de l'État sur la carte (1912–1945)"
-],
-[
-"Q222",
-"Albania",
-"Flag of Albanian Provisional Government (1912-1914).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q223",
@@ -2154,12 +2058,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2261321",
-"Ramadanid Emirate",
-"Yuregir.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q227",
 "Azerbaijan Democratic Republic",
 "Flag of Azerbaijan.svg",
@@ -2196,6 +2094,12 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q2295939",
+"Duchy of Gascony",
+"Gascogne_drapeau.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q230791",
 "Kingdom of Scotland",
 "Flag of Scotland (1542–2003, sky blue).svg",
@@ -2208,16 +2112,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q23148",
+"Cornwall",
+"Flag of Cornwall.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q232",
 "Kazakhstan",
 "Flag of Kazakhstan.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q2320005",
-"Ptolemaic Kingdom",
-"File:Ptolemaic_eagle.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q232806",
@@ -2286,12 +2190,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q238445",
-"Emirate of Granada",
-"Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg",
-"licence non retenue : «  »"
-],
-[
 "Q241",
 "Communist Cuba",
 "Flag of Cuba.svg",
@@ -2307,13 +2205,19 @@
 "Q2429397",
 "Carthage",
 "Tanit_Symbol.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q2431480",
 "Tibetan Empire",
 "Tibetan snow leopard.svg",
 "Wikidata sans date et nom de fichier sans période"
+],
+[
+"Q2431480",
+"Tibetan Empire",
+"Tibetan snow leopard.svg",
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q244",
@@ -2358,12 +2262,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2578028",
-"Sikh Confederacy",
-"Incomplete_seal_of_the_Sikh_Khalsa,_from_a_stamp_impression_left_on_a_hukamnama_regarding_reconstruction_efforts_of_the_Harmandir_Sahib,_dated_to_12_April_1759.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q258",
 "South Africa",
 "Flag of South Africa.svg",
@@ -2385,7 +2283,7 @@
 "Q2594661",
 "Kingdom of Gwent",
 "Flag_of_Monmouthshire.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q2608489",
@@ -2421,7 +2319,7 @@
 "Q2649311",
 "Sultanate of Perak",
 "Royal_Standard_of_the_Sultan_of_Perak.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q265",
@@ -2448,12 +2346,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2670751",
-"Margraviate of Moravia",
-"Historická_moravská_vlajka.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q26996",
 "Kidarites",
 "Kidarite Tamga.png",
@@ -2472,34 +2364,10 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2723760",
-"Giudicato of Gallura",
-"Gallura-Bandiera.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q27306",
 "Kingdom of Prussia",
 "Flag of Prussia (1892-1918).svg",
 "période 1892–1918 hors de l'existence de l'État sur la carte (1701–1863)"
-],
-[
-"Q27306",
-"Kingdom of Prussia",
-"Flag of the Kingdom of Prussia (1701-1750).svg",
-"licence non retenue : « Attribution »"
-],
-[
-"Q27306",
-"Kingdom of Prussia",
-"Flag of the Kingdom of Prussia (1750-1801).svg",
-"licence non retenue : « Attribution »"
-],
-[
-"Q27306",
-"Kingdom of Prussia",
-"Flag of the Kingdom of Prussia (1803-1892).svg",
-"licence non retenue : « Attribution »"
 ],
 [
 "Q28",
@@ -2652,12 +2520,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2817348",
-"Sultanate of Bima",
-"Panggusu_Lima_Kesultanan_Bimaa.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q28208",
 "Goryeo",
 "Royal flag of Goryeo (Bong-gi).svg",
@@ -2676,12 +2538,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q282428",
-"Mamluk Sultanate",
-"Mameluke_Flag.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q28370",
 "Goguryeo",
 "Military Flag of Goguryeo (Ssangyeongchong).svg",
@@ -2698,12 +2554,6 @@
 "Goguryeo",
 "Military Flag of Goguryeo.svg (Tonggu No. 12).svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q28456",
-"Silla",
-"Military_Banner_of_Silla.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q28513",
@@ -2726,12 +2576,6 @@
 [
 "Q29",
 "Kingdom of Spain",
-"Flag of Spain (1701–1760).svg",
-"licence non retenue : «  »"
-],
-[
-"Q29",
-"Kingdom of Spain",
 "Flag of Spain (1760–1785).svg",
 "fin en désaccord (Wikidata 1843, nom du fichier 1785)"
 ],
@@ -2740,24 +2584,6 @@
 "Kingdom of Spain",
 "Flag of Spain (1785–1873, 1875–1931).svg",
 "dates Wikidata (1874–1931) absentes de la description Commons"
-],
-[
-"Q29",
-"Kingdom of Spain",
-"Flag of Spain (1938–1945).svg",
-"licence non retenue : «  »"
-],
-[
-"Q29",
-"Kingdom of Spain",
-"Flag of Spain (1945–1977).svg",
-"licence non retenue : «  »"
-],
-[
-"Q29",
-"Kingdom of Spain",
-"Flag of Spain (1977–1981).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q29",
@@ -2802,12 +2628,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q2980623",
-"Kingdom of Bosnia",
-"Military_banner_of_the_Kingdom_of_Bosnia_01.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q30",
 "United States of America",
 "Flag of the United States (1776–1777).svg",
@@ -2847,7 +2667,7 @@
 "Q3037",
 "Kathmandu",
 "Flag of Kathmandu, Nepal.svg",
-"licence non retenue : «  »"
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q3045696",
@@ -2895,7 +2715,7 @@
 "Q3109927",
 "Sultanate of Sambas",
 "Royal_Malay_Banner_(Yellow).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q31113",
@@ -2932,12 +2752,6 @@
 "Irish Free State",
 "Flag of Ireland.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q325461",
-"Kingdom of Thessalonica",
-"Kingdom_of_Thessalonica_arms.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q326029",
@@ -3024,6 +2838,12 @@
 "période 1911–1920 hors de l'existence de l'État sur la carte (1836–1839)"
 ],
 [
+"Q3462133",
+"Saxe-Coburg and Gotha",
+"Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
+],
+[
 "Q347",
 "Principality of Liechtenstein",
 "Flag of Liechtenstein.svg",
@@ -3046,12 +2866,6 @@
 "Kingdom of Bulungan",
 "Flag of Bulungan.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q3503555",
-"Sultanate of Palembang",
-"Old_Flag_of_Sultanate_of_Palembang.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q36",
@@ -3093,7 +2907,7 @@
 "Q3708255",
 "Seljuk Dynasty",
 "Ince_minare_sculpture_1.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'un objet (sculpture, pièce) ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q37102",
@@ -3148,12 +2962,6 @@
 "Freetown Colony",
 "Flag of Freetown, Sierra Leone.png",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q38",
-"Republic of Italy",
-"Flag of Italy (2003–2006).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q38",
@@ -3232,12 +3040,6 @@
 "Ahmadnagar Sultanate",
 "Flag of the Ahmadnagar Sultanate.png",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q400998",
-"Ahmadnagar Sultanate",
-"Flag_of_the_Ahmadnagar_Sultanate.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q402145",
@@ -3414,6 +3216,12 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q43048",
+"Domain of Rhodes",
+"Flag of Rhodes Island.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q4492881",
 "Frisia",
 "Flag of Frisia.svg",
@@ -3429,7 +3237,7 @@
 "Q449639",
 "Alodia",
 "Possible_Flag_of_the_Kingdom_of_Alodia_(c._1350).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q45",
@@ -3549,7 +3357,7 @@
 "Q466803",
 "Late Pallava Empire",
 "Simha_flag_of_Pallava_Kingdom.png",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q467627",
@@ -3618,12 +3426,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q49326",
-"Majapahit",
-"Naval_flag_of_Majapahit_Kingdom.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q4948",
 "Republic of Venice",
 "Flag of Most Serene Republic of Venice.svg",
@@ -3666,6 +3468,12 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q5261548",
+"Qasimids",
+"Coat_of_arms_of_the_kingdom_of_Yemen_(1956-1962).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
+],
+[
 "Q529605",
 "Electorate of Hesse",
 "Flag of Hesse.svg",
@@ -3678,10 +3486,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q5311389",
+"Duchy of Thuringia",
+"Grunwald_Brunszwik.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q5324",
 "Gurjara-Pratihara Dynasty",
 "Pratihara_bhoja.JPG",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q5362837",
@@ -3708,10 +3522,22 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
+"Q546266",
+"County of Champagne",
+"Blason_région_fr_Champagne-Ardenne.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
+],
+[
 "Q547629",
 "Principality of Lichtenberg",
 "Flagge Herzogtum Sachsen-Coburg-Gotha (1911-1920).svg",
 "période 1911–1920 hors de l'existence de l'État sur la carte (1816–1827)"
+],
+[
+"Q547629",
+"Principality of Lichtenberg",
+"Flagge_Herzogtum_Sachsen-Coburg-Gotha_(1911-1920).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q55",
@@ -3744,12 +3570,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q550374",
-"South African Republic",
-"Flag_of_Transvaal.svg",
-"licence non retenue : «  »"
-],
-[
 "Q552157",
 "Nieuwe Republiek",
 "Flag of Nieuwe Republiek.svg",
@@ -3780,16 +3600,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q555994",
-"Aq Qoyunlu",
-"راية_اوزون_حسن.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q5582862",
 "Cuzco",
 "Flag of Cusco (2021).svg",
 "Wikidata sans date et nom de fichier sans période"
+],
+[
+"Q5582862",
+"Cuzco",
+"Flag_of_Cusco_(2021).svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q5705",
@@ -3831,7 +3651,7 @@
 "Q583038",
 "Ostrogothic Kingdom",
 "Teodorico_re_dei_Goti_(493-526)_white.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'un objet (sculpture, pièce) ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q58326",
@@ -3852,12 +3672,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q600093",
-"Pro-Habsburg Spain",
-"Flag_of_Cross_of_Burgundy.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q605051",
 "County of Touraine",
 "Flag of Touraine.svg",
@@ -3868,12 +3682,6 @@
 "Icelandic Commonwealth",
 "Flag of The Icelandic Commonwealth.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q625380",
-"Eastern Hungarian Kingdom",
-"File:Flag_of_John_I_of_Hungary.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q62651",
@@ -3897,7 +3705,7 @@
 "Q631210",
 "Nogai Horde",
 "Nogai_flag.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q63149558",
@@ -3927,7 +3735,7 @@
 "Q642314",
 "Free County of Burgundy",
 "Flag_of_Franche-Comté.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q646374",
@@ -3939,25 +3747,13 @@
 "Q646374",
 "French India",
 "Flag_of_France_(1794–1815).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q646390",
 "Electorate of Salzburg",
 "Flag of Salzburg, Vienna, Vorarlberg.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q6500483",
-"Nguyễn dynasty",
-"Long_tinh_flag.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
-"Q655621",
-"Principality of Transylvania",
-"Transylvanian_flag,_1601.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q657",
@@ -3970,12 +3766,6 @@
 "Ligurian Republic",
 "Flag of Genoa.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q65968",
-"House of Habsburg",
-"File:Arms_of_Counts_of_Habsbourg.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q664",
@@ -4005,7 +3795,7 @@
 "Q6737189",
 "Maitraka Dynasty",
 "Valabhi_(Saurashtra)_drachms._Late_5th-8th_century_Capped_head_right_in_Ksatrapa_style_Trident;_Brahmi_legend_around.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q676184",
@@ -4023,7 +3813,7 @@
 "Q6806806",
 "Chola Empire",
 "Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_(AV)._Chola,_conqueror_of_the_Gangas_in_Tamil,_seated_tiger_with_two_fish.jpg",
-"licence non retenue : «  »"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q685",
@@ -4068,12 +3858,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q697084",
-"Duchy of Oldenburg",
-"Flag_of_Oldenburg_(Scandinavian_Cross).svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q69808",
 "Vichy France",
 "Flag of France.svg",
@@ -4092,12 +3876,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q701969",
-"Principality of Regensberg",
-"Flag_of_the_Principality_of_Regensburg.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q704288",
 "Duchy of Holstein",
 "Merchant Ensign of Holstein-Gottorp (Lions sinister).svg",
@@ -4113,7 +3891,7 @@
 "Q705904",
 "Seleucid Empire",
 "201209071746a_Berlin_Pergamonmuseum,_Tetradrachme_Seleukos'_I,_Silber,_Pergamon,_281-280_v.u.Z.jpg",
-"licence non retenue : «  »"
+"refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q706018",
@@ -4230,12 +4008,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q717112",
-"Beylik of Aydin",
-"Flag_of_the_Beylik_of_Aydin.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q71747",
 "Duchy of Brittany",
 "Drapeau de la province de Bretagne (1532).svg",
@@ -4245,7 +4017,7 @@
 "Q71747",
 "Duchy of Brittany",
 "Drapeau_de_la_province_de_Bretagne_(1532).svg",
-"licence non retenue : «  »"
+"refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État"
 ],
 [
 "Q722071",
@@ -4278,22 +4050,16 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q7318",
-"Nazi Germany",
-"Flag of Germany (1935–1945).svg",
-"licence non retenue : «  »"
-],
-[
 "Q732738",
 "County of Maine",
 "Flag of Maine (province).svg",
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q733",
-"Paraguay",
-"Flag of Paraguay (1812-1826).svg",
-"licence non retenue : «  »"
+"Q732738",
+"County of Maine",
+"Flag of Maine (province).svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q733",
@@ -4336,12 +4102,6 @@
 "Republic of Ecuador",
 "Flag of Ecuador.svg",
 "dates Wikidata (2009–None) absentes de la description Commons"
-],
-[
-"Q736839",
-"Kamakura Shogunate",
-"Sasa_Rindo.svg",
-"licence non retenue : «  »"
 ],
 [
 "Q738264",
@@ -4428,12 +4188,6 @@
 "dates Wikidata (2002–None) absentes de la description Commons"
 ],
 [
-"Q762943",
-"County of Holland",
-"Wapen_graafschap_Holland.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q766",
 "Jamaica",
 "Flag of Jamaica.svg",
@@ -4468,6 +4222,12 @@
 "Duchy of Aquitaine",
 "Flag of Aquitaine.svg",
 "Wikidata sans date et nom de fichier sans période"
+],
+[
+"Q7703611",
+"Duchy of Aquitaine",
+"Flag of Aquitaine.svg",
+"refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État"
 ],
 [
 "Q770776",
@@ -4668,12 +4428,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q79965",
-"Golden Horde",
-"Golden_Horde_flag_1339.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q800",
 "Republic of Costa Rica",
 "Flag of Costa Rica (1821–1823).svg",
@@ -4726,18 +4480,6 @@
 "Spanish Empire",
 "Flag of Cross of Burgundy.svg",
 "dates Wikidata (1506–1701) absentes de la description Commons"
-],
-[
-"Q80702",
-"Spanish Empire",
-"Flag of Spain (1701–1760).svg",
-"licence non retenue : «  »"
-],
-[
-"Q80702",
-"Spanish Empire",
-"Flag of Spain (1760–1785).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q80702",
@@ -4808,12 +4550,6 @@
 [
 "Q817",
 "Kuwait",
-"Flag of Kuwait (1915–1956).svg",
-"licence non retenue : «  »"
-],
-[
-"Q817",
-"Kuwait",
 "Flag of Kuwait.svg",
 "dates Wikidata (1961–None) absentes de la description Commons"
 ],
@@ -4828,12 +4564,6 @@
 "Communist Laos",
 "Flag of Laos.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q81931",
-"Confederate States of America",
-"Flag of the Confederate States (1863–1865).svg",
-"licence non retenue : «  »"
 ],
 [
 "Q824489",
@@ -4878,12 +4608,6 @@
 "dates Wikidata (1963–None) absentes de la description Commons"
 ],
 [
-"Q83546",
-"Principality of Rostov-Suzdal",
-"Seal_of_Alexander_Nevsky_1236_Avers.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q836",
 "Burma",
 "Flag of Myanmar.svg",
@@ -4902,12 +4626,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q836676",
-"Kingdom of Majorca",
-"Bandera_del_Reino_de_Mallorca.svg",
-"licence non retenue : «  »"
-],
-[
 "Q837",
 "Nepal",
 "Flag of Nepal.svg",
@@ -4923,7 +4641,7 @@
 "Q83958",
 "Macedonian Empire",
 "Vergina_Sun_WIPO.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État"
 ],
 [
 "Q840601",
@@ -4953,7 +4671,7 @@
 "Q842091",
 "Duchy of Normandy",
 "Flag_of_Normandie.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q843",
@@ -5064,12 +4782,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q862404",
-"Sultanate of Hobyo",
-"Majeerteen_sultanate_flag.jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q863",
 "Republic of Tajikistan",
 "Flag of Tajikistan.svg",
@@ -5092,12 +4804,6 @@
 "Kingdom of Thailand",
 "Flag of Thailand.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q870517",
-"Odrysian Kingdom",
-"Labrys-symbol-transparent.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ],
 [
 "Q874",
@@ -5268,12 +4974,6 @@
 "Wikidata sans date et nom de fichier sans période"
 ],
 [
-"Q912382",
-"Danish India",
-"Naval_Ensign_of_Denmark.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
-],
-[
 "Q916",
 "People's Republic of Angola",
 "Flag of Angola.svg",
@@ -5290,6 +4990,12 @@
 "British Ceylon",
 "Flag of Ceylon (1875–1948).svg",
 "période 1875–1948 hors de l'existence de l'État sur la carte (1796–1814)"
+],
+[
+"Q918153",
+"British Ceylon",
+"Flag_of_Ceylon_(1875–1948).svg",
+"refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque"
 ],
 [
 "Q921067",
@@ -5337,7 +5043,7 @@
 "Q940785",
 "Sabaeans",
 "Sabaen_kingdom’s_coat_of_arms_(cropped).jpg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
+"refusé à la relecture : photo d'un objet (sculpture, pièce) ou image non identifiable : ce n'est ni un drapeau ni un blason"
 ],
 [
 "Q945",
@@ -5451,7 +5157,7 @@
 "Q9683",
 "Tang Dynasty",
 "Flag of Tang Dynasty (China).svg",
-"licence non retenue : «  »"
+"refusé à la relecture : reconstitution incertaine ou drapeau sans lien attesté avec l'époque de cet État"
 ],
 [
 "Q977",
@@ -5476,11 +5182,5 @@
 "State of Eritrea",
 "Flag of Eritrea.svg",
 "Wikidata sans date et nom de fichier sans période"
-],
-[
-"Q9903",
-"Ming Dynasty",
-"Seal_of_Ming_dynasty.svg",
-"fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"
 ]
 ]
