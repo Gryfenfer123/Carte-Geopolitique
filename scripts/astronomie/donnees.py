@@ -14,8 +14,11 @@ def astre(id, nom, cat, type_, presentation, sections, couleur, parent=None, a=N
          "liens": list(liens)}
     for k, v in (("parent", parent), ("a", a), ("e", e or None), ("rayon", rayon), ("akm", akm)):
         if v is not None: o[k] = v
-    if image: o["image"] = {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/" + image[0] + "?width=900", "legende": image[1],
-                            "auteur": image[2], "licence": image[3]}
+    if image:
+        page = "https://commons.wikimedia.org/wiki/File:" + image[0]
+        # Les huit planètes ont leur photo dans le site (nette et sans dépendre d'un autre serveur) ; les autres astres sont lus chez Commons.
+        url = f"data/astronomie/images/{id}.webp" if cat == "planete" else "https://commons.wikimedia.org/wiki/Special:FilePath/" + image[0] + "?width=900"
+        o["image"] = {"url": url, "legende": image[1], "auteur": image[2], "licence": image[3], "page": page}
     A.append(o)
 
 PD = "Domaine public"
@@ -47,41 +50,47 @@ planete("mercure", "Mercure", "Planète rocheuse (tellurique)", ("La planète la
   ("Intérieur", [("Noyau", "Grand noyau métallique (environ 2\u202f074 km de rayon, ~85 % du rayon), partiellement fondu d'après les indices disponibles."), ("Manteau et croûte", "Environ 400 km d'épaisseur.")]),
   ("Géologie", [("Surface", "Cratères, grands bassins (Caloris), falaises formées par le refroidissement de l'intérieur."), ("Glace", "Les cratères polaires toujours à l'ombre pourraient contenir de la glace d'eau (hypothèse).")]),
   ("Exploration", [("Mission", "La sonde MESSENGER (NASA) a photographié Mercure.")]),
-  ("Anneaux", [("Anneaux", "Aucun")])], ["soleil", "venus"], ("Mercury_in_true_color.jpg", "Mercure vue par la sonde MESSENGER (2008)", "NASA / Johns Hopkins APL / Carnegie Institution", PD))
+  ("Anneaux", [("Anneaux", "Aucun")])], ["soleil", "venus"],
+ image=("Mercury_in_true_color.jpg", "Mercure en couleurs naturelles, sonde MESSENGER (2008)", "NASA / Johns Hopkins APL / Arizona State University / Carnegie Institution", PD))
 planete("venus", "Vénus", "Planète rocheuse (tellurique)", ("Presque de la taille de la Terre, enveloppée d'une atmosphère très dense : c'est la planète la plus chaude.", "2ᵉ planète"),
  0.723, 0.0068, "108,2", 6051.8, "4,867 × 10²⁴ kg", 8.87, "243 jours terrestres, à l'envers (rétrograde)", "225 jours", "464 °C", "Aucun", "#e6c17a",
  [("Atmosphère", [("Composition", "Surtout du dioxyde de carbone, avec d'épais nuages d'acide sulfurique."), ("Pression au sol", "Environ 92 à 93 fois celle de la Terre."), ("Vents", "Environ 360 km/h au sommet des nuages.")]),
   ("Intérieur et surface", [("Structure", "Noyau de fer, manteau rocheux chaud, croûte mince. Pas de champ magnétique propre."), ("Géologie", "Volcans, montagnes déformées, très peu de cratères ; surface d'environ 150 millions d'années (estimation)."), ("Hauts plateaux", "Ishtar Terra et Aphrodite Terra")]),
   ("Particularités", [("Jour et année", "Un jour sidéral y est plus long qu'une année. Le Soleil se lève à l'ouest.")]),
   ("Exploration", [("Venera (URSS)", "Sondes de 1961 à 1984 ; dix ont atteint la surface."), ("Mariner 10 (NASA)", "Survol en 1974."), ("Magellan (NASA)", "Cartographie radar, mission terminée en 1994.")]),
-  ("Anneaux", [("Anneaux", "Aucun")])], ["mercure", "terre"])
+  ("Anneaux", [("Anneaux", "Aucun")])], ["mercure", "terre"],
+ image=("Venus_from_Mariner_10.jpg", "Les nuages de Vénus, sonde Mariner 10 (1974) : couleurs reconstituées à partir de filtres orange et ultraviolet", "NASA / JPL-Caltech", PD))
 planete("terre", "Terre", "Planète rocheuse (tellurique)", ("Notre planète : la seule connue où l'eau liquide persiste en surface et où la vie existe.", "3ᵉ planète"),
  1.000, 0.0167, "149,6", 6371.0, "5,972 × 10²⁴ kg", 9.80, "23 h 56 min (le jour solaire dure 24 h)", "365,25 jours", "15 °C", "1 (la Lune)", "#4f8fd8",
  [("Atmosphère", [("Composition", "Environ 78 % d'azote, 21 % d'oxygène, 1 % d'autres gaz (argon, dioxyde de carbone, néon…).")]),
   ("Intérieur", [("Noyau interne", "Solide, fer et nickel, environ 1\u202f221 km de rayon."), ("Noyau externe", "Liquide, environ 2\u202f300 km d'épaisseur."), ("Manteau", "Environ 2\u202f900 km de roche chaude et visqueuse."), ("Croûte", "Environ 30 km sous les continents, 5 km sous les océans.")]),
   ("Particularités", [("Océans", "Environ 71 % de la surface, 3,6 km de profondeur moyenne."), ("Champ magnétique", "Produit par le noyau en fusion ; il dévie le vent solaire et crée les aurores.")]),
-  ("Anneaux", [("Anneaux", "Aucun")])], ["lune", "venus", "mars"])
+  ("Anneaux", [("Anneaux", "Aucun")])], ["lune", "venus", "mars"],
+ image=("The_Earth_seen_from_Apollo_17.jpg", "La Terre photographiée par l'équipage d'Apollo 17 (7 décembre 1972)", "NASA / équipage d'Apollo 17", PD))
 planete("mars", "Mars", "Planète rocheuse (tellurique)", ("La « planète rouge », froide et désertique, qui a connu de l'eau liquide par le passé.", "4ᵉ planète"),
  1.524, 0.0934, "228", 3389.5, "6,417 × 10²³ kg", 3.71, "24 h 37 min", "687 jours (1,88 an)", "−65 °C (d'environ −143 °C à 20 °C)", "2 (Phobos et Déimos)" + J, "#c96a3d",
  [("Atmosphère", [("Composition", "Mince, surtout du dioxyde de carbone, avec azote et argon. Grandes tempêtes de poussière.")]),
   ("Intérieur", [("Noyau", "Fer, nickel et soufre (1\u202f500 à 2\u202f100 km de rayon)."), ("Manteau et croûte", "Manteau rocheux ; croûte de 10 à 50 km.")]),
   ("Géologie", [("Valles Marineris", "Le plus grand canyon du Système solaire (environ 3\u202f870 km)."), ("Olympus Mons", "Le plus grand volcan du Système solaire."), ("Eau", "Glace près des pôles ; écoulements d'eau salée saisonniers signalés sur certaines pentes."), ("Couleur", "Due à l'oxydation du fer.")]),
   ("Exploration", [("Rovers", "Curiosity et Perseverance (recherche de traces de vie ancienne)."), ("ESCAPADE", "Deux sondes jumelles parties étudier le vent solaire à Mars, arrivée prévue en 2027.")]),
-  ("Anneaux", [("Anneaux", "Aucun")])], ["phobos", "deimos", "terre", "ceinture-asteroides"], ("OSIRIS_Mars_true_color.jpg", "Mars vue par la sonde Rosetta (2007)", "ESA & MPS for OSIRIS Team", "CC BY-SA 3.0 IGO"))
+  ("Anneaux", [("Anneaux", "Aucun")])], ["phobos", "deimos", "terre", "ceinture-asteroides"],
+ image=("OSIRIS_Mars_true_color.jpg", "Mars en couleurs naturelles, sonde Rosetta (2007)", "ESA & MPS for OSIRIS Team", "CC BY-SA 3.0 IGO"))
 planete("jupiter", "Jupiter", "Géante gazeuse", ("La plus grande planète : un géant d'hydrogène et d'hélium.", "5ᵉ planète"),
  5.203, 0.0484, "778,5", 69911, "1,898 × 10²⁷ kg", 24.79, "9 h 55 min", "11,86 ans", "−110 °C", "115" + J, "#d9b38c",
  [("Atmosphère et nuages", [("Composition", "Hydrogène et hélium, avec des nuages d'ammoniac et d'eau (probablement trois couches)."), ("Grande Tache rouge", "Tempête observée depuis plus de 300 ans, qui plonge à environ 500 km sous les nuages."), ("Pôles", "Huit cyclones au nord, cinq au sud (sonde Juno).")]),
   ("Intérieur", [("Structure", "L'hydrogène devient liquide puis conducteur comme un métal sous la pression."), ("Cœur", "Plus grand que prévu et « dilué », d'après Juno.")]),
   ("Anneaux", [("Anneaux", "Très discrets, faits de poussières sombres ; découverts par Voyager 1 en 1979.")]),
   ("Exploration", [("Missions", "Voyager 1, Galileo, Juno ; Europa Clipper (lancée en octobre 2024) vers Europe.")])],
- ["io", "europe", "ganymede", "callisto", "amalthee", "troyens"], ("Jupiter_and_its_shrunken_Great_Red_Spot.jpg", "Jupiter et la Grande Tache rouge (télescope Hubble, 2014)", "NASA, ESA, A. Simon", PD))
+ ["io", "europe", "ganymede", "callisto", "amalthee", "troyens"],
+ image=("Jupiter_and_its_shrunken_Great_Red_Spot.jpg", "Jupiter et la Grande Tache rouge (télescope Hubble, 2014)", "NASA, ESA, A. Simon", PD))
 planete("saturne", "Saturne", "Géante gazeuse", ("La planète aux grands anneaux, moins dense que l'eau.", "6ᵉ planète"),
  9.537, 0.0539, "1\u202f432", 58232, "5,683 × 10²⁶ kg", 10.44, "10 h 39 min", "29,45 ans", "−140 °C", "293" + J + ". La page NASA en indiquait 274 en mars 2025.", "#e3cf9a",
  [("Atmosphère", [("Aspect", "Bandes jaunes, brunes et grises, courants-jets et tempêtes."), ("Vents", "Environ 500 m/s à l'équateur."), ("Pôle nord", "Un courant-jet de forme hexagonale.")]),
   ("Intérieur", [("Structure", "Cœur dense (métaux et roches), puis hydrogène métallique liquide, puis hydrogène liquide.")]),
   ("Anneaux", [("Étendue", "Jusqu'à environ 282\u202f000 km de la planète ; les anneaux principaux ont environ 10 m d'épaisseur."), ("Composition", "Des milliards de blocs de glace et de roche."), ("Division de Cassini", "Vide d'environ 4\u202f700 km entre les anneaux A et B.")]),
   ("Exploration", [("Voyager", "Survols au début des années 1980."), ("Cassini", "En orbite de 2004 au 15 septembre 2017.")])],
- ["titan", "encelade", "rhea", "japet", "dione", "tethys", "mimas", "hyperion", "phoebe"])
+ ["titan", "encelade", "rhea", "japet", "dione", "tethys", "mimas", "hyperion", "phoebe"],
+ image=("Saturn_during_Equinox.jpg", "Saturne en couleurs naturelles, sonde Cassini (2008), assemblage de plusieurs prises de vue", "NASA / JPL / Space Science Institute", PD))
 planete("uranus", "Uranus", "Géante de glaces", ("Une géante bleu-vert qui roule presque couchée sur son orbite.", "7ᵉ planète"),
  19.189, 0.0473, "2\u202f867", 25362, "8,681 × 10²⁵ kg", 8.87, "17 h 14 min, rétrograde", "84 ans", "−195 °C (minimum mesuré : −224 °C)", "29" + J + ". La page NASA en indiquait 28.", "#8fd3da",
  [("Atmosphère", [("Composition", "Surtout hydrogène et hélium, un peu de méthane (qui lui donne sa couleur)."), ("Vents", "Jusqu'à environ 900 km/h.")]),
@@ -89,7 +98,8 @@ planete("uranus", "Uranus", "Géante de glaces", ("Une géante bleu-vert qui rou
   ("Particularités", [("Inclinaison", "Axe incliné de 97,8° ; peut-être la trace d'une ancienne collision (hypothèse).")]),
   ("Anneaux", [("Anneaux", "Neuf anneaux intérieurs étroits et sombres, plus deux anneaux extérieurs.")]),
   ("Exploration", [("Voyager 2", "Seul survol, en 1986.")])],
- ["miranda", "ariel", "umbriel", "titania", "oberon"], ("Uranus2.jpg", "Uranus vue par Voyager 2 (1986)", "NASA", PD))
+ ["miranda", "ariel", "umbriel", "titania", "oberon"],
+ image=("Uranus2.jpg", "Uranus vue par Voyager 2 (1986)", "NASA / JPL-Caltech", PD))
 planete("neptune", "Neptune", "Géante de glaces", ("La planète la plus lointaine, balayée par les vents les plus violents du Système solaire.", "8ᵉ planète"),
  30.070, 0.0086, "4\u202f515", 24622, "1,024 × 10²⁶ kg", 11.15, "16 h 7 min", "164,8 ans", "−200 °C", "16" + J, "#4a6fd6",
  [("Atmosphère", [("Composition", "Hydrogène, hélium et un peu de méthane."), ("Vents", "Plus de 2\u202f000 km/h.")]),
@@ -97,7 +107,8 @@ planete("neptune", "Neptune", "Géante de glaces", ("La planète la plus lointai
   ("Anneaux", [("Anneaux", "Au moins cinq anneaux principaux et quatre arcs dans l'anneau Adams.")]),
   ("Découverte", [("1846", "Position calculée par Urbain Le Verrier, observée par Johann Galle : première planète trouvée par le calcul.")]),
   ("Exploration", [("Voyager 2", "Seul survol, à l'été 1989.")])],
- ["triton", "nereide", "protee", "ceinture-kuiper"])
+ ["triton", "nereide", "protee", "ceinture-kuiper"],
+ image=("Neptune_Voyager2_color_calibrated.png", "Neptune, sonde Voyager 2 (1989) : couleurs recalibrées, plus proches de la teinte réelle", "NASA / Voyager 2 / PDS, traitement Ardenau4", "CC0"))
 
 # ───────── Planètes naines
 UAI = ("Statut", "Planète naine selon l'Union astronomique internationale (2006) : elle tourne autour du Soleil, est presque ronde, mais n'a pas « nettoyé » son orbite.")
