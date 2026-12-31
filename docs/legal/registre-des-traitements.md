@@ -24,3 +24,8 @@ Points ouverts : durée de vie des codes (réglage Supabase), politique d'inacti
 ## Ajout 2026-12-29 — plans de villes
 
 À l'ouverture d'un plan, le navigateur du visiteur contacte OpenStreetMap (tuiles, Nominatim : texte cherché), overpass-api.de, Wikidata, Wikipédia et Wikimedia Commons. Données transmises : adresse IP, zone ou lieu consulté. Aucune donnée de compte ; rien n'est enregistré par le site (cache local du navigateur seulement, 30 jours).
+
+## Ajout 2026-12-31 — limite des tentatives de connexion
+
+- **Tentatives de connexion** (`tentatives_connexion`) : empreintes (md5) de l'identifiant saisi et de l'adresse IP, heure. Une empreinte d'adresse IP reste une donnée personnelle. Personnes : toute personne qui essaie de se connecter ou demande un nouveau mot de passe. Base : intérêt légitime (6-1-f, sécurité). Durée : une heure, effacement à la tentative suivante. Accès : fonction serveur seulement.
+- **Profils** : la liste des comptes n'est plus lisible publiquement ; chacun lit le sien, les administrateurs les lisent tous.

@@ -16,6 +16,7 @@ Les éditeurs du site (voir Mentions légales). Contact pour toute question ou d
 | **Favoris** (tableau de favoris) | Retrouver vos éléments | 6-1-b | Tant que le compte existe |
 | **Preuve d'acceptation** des textes (date, version) | Pouvoir prouver votre accord | Intérêt légitime (6-1-f) | Tant que le compte existe |
 | **Adresse IP et journaux techniques** | Sécurité, lutte contre les abus et les inscriptions automatiques, fonctionnement | Intérêt légitime (6-1-f) ; obligation légale pour les hébergeurs (conservation 1 an) | Selon les hébergeurs (voir § 4) |
+| **Tentatives de connexion** : empreinte de l'identifiant saisi et de l'adresse IP, heure | Bloquer les essais répétés de mots de passe | Intérêt légitime de sécurité (6-1-f) | Une heure ; effacées à la première tentative (de n'importe qui) qui suit ce délai |
 Aujourd'hui, le site ne contient **ni publicité, ni statistiques de fréquentation, ni profilage**, et nous ne collectons aucune donnée sensible. Nous ne vendons aucune donnée.
 **Si une publicité ou un outil de mesure d'audience est ajouté plus tard**, nous mettrons d'abord en place un bandeau vous permettant de **refuser**, nous mettrons cette page à jour et nous vous préviendrons.
 
@@ -30,7 +31,7 @@ Le site n'utilise **que des éléments strictement nécessaires** au service dem
 | **GitHub (Pages)** | Hébergement des pages du site ; voit l'adresse IP des visiteurs | États-Unis / Pays-Bas ; clauses contractuelles types et Data Privacy Framework |
 | **[À COMPLÉTER : fournisseur d'envoi de mails, ex. Resend]** *(à venir)* | Envoyer le code de confirmation et le lien de mot de passe | [À COMPLÉTER] |
 | **[Cloudflare Turnstile]** *(à venir)* | Vérifier qu'un humain s'inscrit | [À COMPLÉTER] |
-Pour afficher le site, **votre navigateur contacte aussi directement** : **Esri / ArcGIS** (fonds de carte), **Wikimedia Commons** (images et drapeaux) **YouTube** (miniatures, seulement sur une fiche qui contient une vidéo) et, **seulement quand vous ouvrez le plan d'une ville**, **OpenStreetMap** (fond du plan et recherche d'adresse : ce que vous tapez lui est envoyé), **Overpass** (lieux de la ville), **Wikidata et Wikipédia** (présentation d'un lieu). Ces services voient votre adresse IP, comme tout site que l'on visite. Aucune donnée de compte ne leur est transmise.
+Pour afficher le site, **votre navigateur contacte aussi directement** : **Esri / ArcGIS** (fonds de carte), **Wikimedia Commons** (images et drapeaux), **YouTube** (miniatures, seulement sur une fiche qui contient une vidéo) et, **seulement quand vous ouvrez le plan d'une ville**, **OpenStreetMap** (fond du plan et recherche d'adresse : ce que vous tapez lui est envoyé), **Overpass** (lieux de la ville), **Wikidata et Wikipédia** (présentation d'un lieu). Ces services voient votre adresse IP, comme tout site que l'on visite. Aucune donnée de compte ne leur est transmise.
 Aucune de vos données n'est vendue ou cédée à d'autres fins. Elles ne sont accessibles qu'aux administrateurs, dans la limite de leur mission.
 
 ## 5. Vos droits

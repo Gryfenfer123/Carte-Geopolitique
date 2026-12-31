@@ -11,6 +11,10 @@ const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ORIGINES = (Deno.env.get("ORIGINES_AUTORISEES") ??
   "https://gryfenfer123.github.io,http://localhost:5173,http://localhost:4173").split(",").map((s) => s.trim());
+/** Origine exacte d'une adresse (« » si illisible) : comparer le début du texte laisserait passer « github.io.autre-site ». */
+function origineDe(adresse: string): string {
+  try { return new URL(adresse).origin; } catch { return ""; }
+}
 
 function cors(req: Request) {
   const o = req.headers.get("origin") ?? "";
@@ -70,7 +74,7 @@ Deno.serve(async (req) => {
   if (b.action === "oubli") {
     const email = await emailDe(identifiant);
     if (email) {
-      const redirectTo = typeof b.redirectTo === "string" && ORIGINES.some((o) => b.redirectTo!.startsWith(o)) ? b.redirectTo : undefined;
+      const redirectTo = typeof b.redirectTo === "string" && ORIGINES.includes(origineDe(b.redirectTo)) ? b.redirectTo : undefined;
       await anon.auth.resetPasswordForEmail(email, { redirectTo });
     }
     return rep(req, 200, { ok: true }); // même réponse que le compte existe ou non
