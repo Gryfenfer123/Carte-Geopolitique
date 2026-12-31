@@ -21,6 +21,8 @@ export type Contexte = {
   fiches: Record<string, Fiche>;
   /** Met l'élément en évidence et ouvre sa fiche. */
   ouvrir: (cle: string, origine?: HTMLElement | null) => void;
+  /** Appelé après chaque enregistrement ou retour à l'origine (pour redessiner ce qui reprend les titres). */
+  apresModification: (suite: () => void) => void;
   /** Ajoute un bouton dans la barre du haut. */
   action: (texte: string, classe: string, clic: () => void) => HTMLButtonElement;
 };
@@ -37,6 +39,8 @@ export type Reglage = {
   aide?: string;
   /** Liste sous le schéma ; par défaut, un bouton par fiche. */
   legende?: (fiches: Record<string, Fiche>, choisir: (cle: string, bouton: HTMLButtonElement) => void) => HTMLElement;
+  /** Pas de dessin animé : pas de bouton de pause. */
+  sansAnimation?: boolean;
   apres?: (contexte: Contexte) => void;
 };
 
@@ -240,6 +244,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
         if (fiche.legende) figure.append(el("figcaption", "", fiche.legende));
         corps.append(figure);
       }
+      if (!fiche.sections.length) corps.append(el("p", "bio-rubrique", "Fiche à compléter : les liens de parenté sont visibles dans l'arbre."));
       for (const s of fiche.sections) {
         const bloc = el("section", "bio-rubrique");
         bloc.append(el("h3", "", s.titre));
@@ -274,7 +279,8 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
     fermer();
   };
   const actions = el("div", "po-actions"); // les boutons passent ensemble à la ligne, jamais l'un sans l'autre
-  actions.append(pause);
+  if (!reglage.sansAnimation) actions.append(pause);
+  const suites: (() => void)[] = [];
   const action: Contexte["action"] = (texte, classe, clic) => {
     const b = bouton(texte, classe + " po-action", clic);
     actions.append(b);
@@ -295,6 +301,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
     composer(cle);
     nonEnregistre = false;
     dessinerListe();
+    for (const suite of suites) suite();
     marquer();
     montrer(cle);
   }
@@ -319,6 +326,6 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
   document.addEventListener("keydown", clavier);
 
   outil.append(scene, aide, liste, voile);
-  reglage.apres?.({ outil, scene, fiches, ouvrir, action });
+  reglage.apres?.({ outil, scene, fiches, ouvrir, action, apresModification: (s) => void suites.push(s) });
   document.body.append(outil);
 }

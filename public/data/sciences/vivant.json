@@ -1,0 +1,909 @@
+{
+ "sources": [
+  {
+   "titre": "NCBI Taxonomy, classification de référence (lignées)",
+   "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9606"
+  },
+  {
+   "titre": "NCBI Taxonomy, lignée des plantes",
+   "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3702"
+  },
+  {
+   "titre": "NCBI Taxonomy, lignée des arthropodes (Ecdysozoa)",
+   "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=7227"
+  },
+  {
+   "titre": "Encyclopædia Universalis, Archées",
+   "url": "https://www.universalis.fr/encyclopedie/archeobacteries-archees/"
+  },
+  {
+   "titre": "Encyclopædia Universalis, La phylogénie et l'évolution des Bilateria",
+   "url": "https://www.universalis.fr/encyclopedie/phylogenie-animale/6-la-phylogenie-et-l-evolution-des-bilateria/"
+  },
+  {
+   "titre": "Encyclopædia Universalis, Tétrapodes",
+   "url": "https://www.universalis.fr/encyclopedie/tetrapodes/"
+  },
+  {
+   "titre": "Encyclopædia Universalis, Plantes",
+   "url": "https://www.universalis.fr/encyclopedie/plantes/"
+  },
+  {
+   "titre": "Ministère de l'Éducation du Manitoba, les plantes (bryophytes, trachéophytes)",
+   "url": "https://www.edu.gov.mb.ca/m12/frpub/ped/sn/dmo_6e/annexes_word/reg1_ann_16.doc"
+  },
+  {
+   "titre": "Parc zoologique de Montpellier, Classer le vivant (livret enseignant)",
+   "url": "https://zoo.montpellier.fr/sites/default/files/livret_enseignant_classer_le_vivant.pdf"
+  },
+  {
+   "titre": "Commission internationale de stratigraphie, Charte chronostratigraphique (2024/12)",
+   "url": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+  },
+  {
+   "titre": "Oxford University Museum of Natural History, Earth's five mass extinctions",
+   "url": "https://oumnh.ox.ac.uk/node/4106296"
+  },
+  {
+   "titre": "Natural History Museum (Londres), What is mass extinction",
+   "url": "https://www.nhm.ac.uk/discover/what-is-mass-extinction-and-are-we-facing-a-sixth-one"
+  },
+  {
+   "titre": "Our World in Data, Mass extinctions",
+   "url": "https://ourworldindata.org/mass-extinctions"
+  },
+  {
+   "titre": "Encyclopædia Universalis, Phylogénomique",
+   "url": "https://www.universalis.fr/encyclopedie/phylogenomique/4-une-complexite-des-genomes-acquise-des-le-cambrien/"
+  },
+  {
+   "titre": "Larousse, histoire de la vie",
+   "url": "https://www.larousse.fr/encyclopedie/divers/wd/50228"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "Lire l'arbre du vivant",
+   "sections": [
+    {
+     "titre": "Principe",
+     "lignes": [
+      {
+       "l": "Ce que montre une branche",
+       "t": "Des groupes qui partagent un ancêtre commun. Plus la séparation est loin du tronc, plus la parenté est proche."
+      },
+      {
+       "l": "Ce n'est pas une échelle",
+       "t": "Aucun groupe actuel n'est l'ancêtre d'un autre, et aucun n'est « plus évolué »."
+      },
+      {
+       "l": "Longueurs",
+       "t": "La longueur des traits ne représente pas une durée."
+      }
+     ]
+    },
+    {
+     "titre": "Limites",
+     "lignes": [
+      {
+       "l": "Arbre simplifié",
+       "t": "Seuls quelques grands groupes sont représentés ; beaucoup de lignées manquent."
+      },
+      {
+       "l": "Débats",
+       "t": "Les relations tout en bas de l'arbre, entre les trois domaines, sont encore discutées."
+      }
+     ]
+    }
+   ]
+  },
+  "vivant": {
+   "titre": "Êtres vivants",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Classement enseigné",
+       "t": "Trois domaines : bactéries, archées et eucaryotes."
+      },
+      {
+       "l": "Ancienneté",
+       "t": "Les plus anciennes cellules fossiles connues ont environ 3,5 milliards d'années."
+      }
+     ]
+    }
+   ]
+  },
+  "bacteries": {
+   "titre": "Bactéries",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Cellule",
+       "t": "Organismes d'une seule cellule, sans noyau."
+      }
+     ]
+    }
+   ]
+  },
+  "archees": {
+   "titre": "Archées",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Cellule",
+       "t": "Organismes d'une seule cellule, sans noyau, qui forment un domaine distinct des bactéries."
+      }
+     ]
+    }
+   ]
+  },
+  "eucaryotes": {
+   "titre": "Eucaryotes",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Cellule",
+       "t": "Leurs cellules ont un noyau et des compartiments internes."
+      },
+      {
+       "l": "Diversité",
+       "t": "Animaux, champignons, plantes et de nombreuses lignées d'organismes microscopiques."
+      }
+     ]
+    }
+   ]
+  },
+  "opisthochontes": {
+   "titre": "Opisthochontes",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Parenté",
+       "t": "Les champignons sont plus proches des animaux que des plantes."
+      }
+     ]
+    }
+   ]
+  },
+  "champignons": {
+   "titre": "Champignons",
+   "sections": []
+  },
+  "animaux": {
+   "titre": "Animaux",
+   "sections": []
+  },
+  "eponges": {
+   "titre": "Éponges",
+   "sections": []
+  },
+  "cnidaires": {
+   "titre": "Cnidaires (méduses, coraux)",
+   "sections": []
+  },
+  "bilateriens": {
+   "titre": "Bilatériens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Animaux à symétrie bilatérale : un côté droit et un côté gauche."
+      },
+      {
+       "l": "Deux grands ensembles",
+       "t": "Protostomiens et deutérostomiens."
+      }
+     ]
+    }
+   ]
+  },
+  "protostomiens": {
+   "titre": "Protostomiens",
+   "sections": []
+  },
+  "deuterostomiens": {
+   "titre": "Deutérostomiens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Les échinodermes et les chordés, dont les vertébrés."
+      }
+     ]
+    }
+   ]
+  },
+  "ecdysozoaires": {
+   "titre": "Ecdysozoaires",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Ils grandissent en changeant d'enveloppe : la mue."
+      }
+     ]
+    }
+   ]
+  },
+  "lophotrochozoaires": {
+   "titre": "Lophotrochozoaires",
+   "sections": []
+  },
+  "arthropodes": {
+   "titre": "Arthropodes (insectes, crustacés, araignées)",
+   "sections": []
+  },
+  "nematodes": {
+   "titre": "Nématodes (vers ronds)",
+   "sections": []
+  },
+  "mollusques": {
+   "titre": "Mollusques",
+   "sections": []
+  },
+  "annelides": {
+   "titre": "Annélides (vers annelés)",
+   "sections": []
+  },
+  "echinodermes": {
+   "titre": "Échinodermes (étoiles de mer, oursins)",
+   "sections": []
+  },
+  "chordes": {
+   "titre": "Chordés",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Les vertébrés, mais aussi les tuniciers et les lancettes."
+      }
+     ]
+    }
+   ]
+  },
+  "vertebres": {
+   "titre": "Vertébrés",
+   "sections": []
+  },
+  "chondrichtyens": {
+   "titre": "Poissons cartilagineux (requins, raies)",
+   "sections": []
+  },
+  "actinopterygiens": {
+   "titre": "Poissons à nageoires rayonnées",
+   "sections": []
+  },
+  "sarcopterygiens": {
+   "titre": "Sarcoptérygiens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Quelques poissons à nageoires charnues et tous les tétrapodes."
+      },
+      {
+       "l": "Parenté",
+       "t": "Les poissons à nageoires charnues sont plus proches de nous que des poissons à nageoires rayonnées."
+      }
+     ]
+    }
+   ]
+  },
+  "tetrapodes": {
+   "titre": "Tétrapodes",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Vertébrés pourvus, au moins à l'origine, de quatre membres avec des doigts."
+      }
+     ]
+    }
+   ]
+  },
+  "amphibiens": {
+   "titre": "Amphibiens (grenouilles, salamandres)",
+   "sections": []
+  },
+  "amniotes": {
+   "titre": "Amniotes",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Les mammifères, les reptiles et les oiseaux."
+      }
+     ]
+    }
+   ]
+  },
+  "mammiferes": {
+   "titre": "Mammifères",
+   "sections": []
+  },
+  "monotremes": {
+   "titre": "Monotrèmes (ornithorynque, échidnés)",
+   "sections": []
+  },
+  "theriens": {
+   "titre": "Thériens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Les marsupiaux et les placentaires."
+      }
+     ]
+    }
+   ]
+  },
+  "marsupiaux": {
+   "titre": "Marsupiaux",
+   "sections": []
+  },
+  "placentaires": {
+   "titre": "Mammifères placentaires",
+   "sections": []
+  },
+  "primates": {
+   "titre": "Primates",
+   "sections": []
+  },
+  "hominides": {
+   "titre": "Hominidés (grands singes et humains)",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Espèce humaine",
+       "t": "Homo sapiens fait partie de ce groupe : nous ne descendons pas des singes actuels, nous partageons des ancêtres avec eux."
+      }
+     ]
+    }
+   ]
+  },
+  "sauropsides": {
+   "titre": "Sauropsides (reptiles et oiseaux)",
+   "sections": []
+  },
+  "lepidosauriens": {
+   "titre": "Lézards, serpents et apparentés",
+   "sections": []
+  },
+  "tortues": {
+   "titre": "Tortues",
+   "sections": []
+  },
+  "archosauriens": {
+   "titre": "Archosauriens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Parenté",
+       "t": "Les crocodiles sont plus proches des oiseaux que des lézards. Les dinosaures en font partie."
+      }
+     ]
+    }
+   ]
+  },
+  "archelosauriens": {
+   "titre": "Tortues et archosauriens",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Parenté",
+       "t": "Les analyses génétiques rapprochent les tortues des crocodiles et des oiseaux."
+      }
+     ]
+    }
+   ]
+  },
+  "crocodiliens": {
+   "titre": "Crocodiliens",
+   "sections": []
+  },
+  "oiseaux": {
+   "titre": "Oiseaux",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Parenté",
+       "t": "Les oiseaux font partie des dinosaures."
+      }
+     ]
+    }
+   ]
+  },
+  "plantes-vertes": {
+   "titre": "Plantes vertes",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Comprend",
+       "t": "Les algues vertes et les plantes terrestres."
+      }
+     ]
+    }
+   ]
+  },
+  "plantes-terrestres": {
+   "titre": "Plantes terrestres",
+   "sections": []
+  },
+  "mousses": {
+   "titre": "Mousses et apparentées",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Sans vaisseaux ; elles se reproduisent par des spores."
+      }
+     ]
+    }
+   ]
+  },
+  "plantes-vasculaires": {
+   "titre": "Plantes à vaisseaux",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Des tissus conducteurs transportent l'eau et la sève."
+      }
+     ]
+    }
+   ]
+  },
+  "fougeres": {
+   "titre": "Fougères et apparentées",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Des vaisseaux mais pas de graines."
+      }
+     ]
+    }
+   ]
+  },
+  "plantes-graines": {
+   "titre": "Plantes à graines",
+   "sections": []
+  },
+  "gymnospermes": {
+   "titre": "Gymnospermes (conifères)",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Graines nues, sans fruit."
+      }
+     ]
+    }
+   ]
+  },
+  "angiospermes": {
+   "titre": "Plantes à fleurs",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Caractère",
+       "t": "Elles portent des fleurs et des fruits."
+      }
+     ]
+    }
+   ]
+  },
+  "ediacarien": {
+   "titre": "Édiacarien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "environ 635 à 538,8"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "cambrien": {
+   "titre": "Cambrien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "538,8 à 486,9"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "ordovicien": {
+   "titre": "Ordovicien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "486,9 à 443,1"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "silurien": {
+   "titre": "Silurien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "443,1 à 419,6"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "devonien": {
+   "titre": "Dévonien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "419,6 à 358,9"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "carbonifere": {
+   "titre": "Carbonifère",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "358,9 à 298,9"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "permien": {
+   "titre": "Permien",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "298,9 à 251,9"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "trias": {
+   "titre": "Trias",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "251,9 à 201,4"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "jurassique": {
+   "titre": "Jurassique",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "201,4 à 143,1"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "cretace": {
+   "titre": "Crétacé",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "143,1 à 66"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "paleogene": {
+   "titre": "Paléogène",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "66 à 23"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "neogene": {
+   "titre": "Néogène",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "23 à 2,58"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "quaternaire": {
+   "titre": "Quaternaire",
+   "sections": [
+    {
+     "titre": "Période géologique",
+     "lignes": [
+      {
+       "l": "Âge (millions d'années)",
+       "t": "depuis 2,58"
+      },
+      {
+       "l": "Nature de la donnée",
+       "t": "Limites mesurées, révisées de temps en temps par les géologues."
+      }
+     ]
+    }
+   ]
+  },
+  "precambrien": {
+   "titre": "Avant l'Édiacarien",
+   "sections": [
+    {
+     "titre": "Très longue histoire",
+     "lignes": [
+      {
+       "l": "Formation de la Terre",
+       "t": "Environ 4 567 millions d'années."
+      },
+      {
+       "l": "Premières cellules fossiles",
+       "t": "Environ 3,5 milliards d'années."
+      },
+      {
+       "l": "Sur la frise",
+       "t": "Cette durée est fortement raccourcie."
+      }
+     ]
+    }
+   ]
+  },
+  "ext-ordovicien": {
+   "titre": "Extinction de la fin de l'Ordovicien",
+   "sections": [
+    {
+     "titre": "Extinction de masse",
+     "lignes": [
+      {
+       "l": "Date",
+       "t": "Il y a environ 445 à 440 millions d'années."
+      },
+      {
+       "l": "Ampleur (estimation)",
+       "t": "Jusqu'à environ 85 % des espèces marines."
+      },
+      {
+       "l": "Ce qu'on en sait",
+       "t": "La crise touche surtout la vie marine."
+      }
+     ]
+    }
+   ]
+  },
+  "ext-devonien": {
+   "titre": "Extinction du Dévonien supérieur",
+   "sections": [
+    {
+     "titre": "Extinction de masse",
+     "lignes": [
+      {
+       "l": "Date",
+       "t": "Vers 372 millions d'années, avec plusieurs phases."
+      },
+      {
+       "l": "Ampleur (estimation)",
+       "t": "Beaucoup d'espèces marines."
+      },
+      {
+       "l": "Ce qu'on en sait",
+       "t": "Les récifs et les poissons cuirassés sont très touchés. Les causes restent discutées."
+      }
+     ]
+    }
+   ]
+  },
+  "ext-permien": {
+   "titre": "Extinction de la fin du Permien",
+   "sections": [
+    {
+     "titre": "Extinction de masse",
+     "lignes": [
+      {
+       "l": "Date",
+       "t": "Il y a environ 252 millions d'années."
+      },
+      {
+       "l": "Ampleur (estimation)",
+       "t": "La plus grande connue : jusqu'à environ 96 % des espèces marines."
+      },
+      {
+       "l": "Ce qu'on en sait",
+       "t": "C'est surtout dans les mers qu'elle est mesurée."
+      }
+     ]
+    }
+   ]
+  },
+  "ext-trias": {
+   "titre": "Extinction de la fin du Trias",
+   "sections": [
+    {
+     "titre": "Extinction de masse",
+     "lignes": [
+      {
+       "l": "Date",
+       "t": "Il y a environ 201 millions d'années."
+      },
+      {
+       "l": "Ampleur (estimation)",
+       "t": "Environ 75 à 80 % des espèces."
+      },
+      {
+       "l": "Ce qu'on en sait",
+       "t": "Elle marque la limite entre le Trias et le Jurassique."
+      }
+     ]
+    }
+   ]
+  },
+  "ext-cretace": {
+   "titre": "Extinction de la fin du Crétacé",
+   "sections": [
+    {
+     "titre": "Extinction de masse",
+     "lignes": [
+      {
+       "l": "Date",
+       "t": "Il y a 66 millions d'années."
+      },
+      {
+       "l": "Ampleur (estimation)",
+       "t": "Beaucoup d'espèces marines."
+      },
+      {
+       "l": "Ce qu'on en sait",
+       "t": "Les dinosaures autres que les oiseaux disparaissent."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

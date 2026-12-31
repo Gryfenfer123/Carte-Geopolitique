@@ -57,3 +57,21 @@
 @keyframes nuc-tourne { to { transform: rotate(360deg); } }
 @keyframes nuc-chaud { to { fill: #ffd23c; } }
 @keyframes nuc-monte { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-55px); opacity: 0; } }
+/* Arbre du vivant. */
+.arbre-cadre { overflow: auto; max-height: calc(100vh - 230px); min-height: 320px; background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); padding: 12px; cursor: grab; }
+.arbre-cadre svg { display: block; min-width: 0; margin: 0; border-radius: 0; }
+.bio-scene .arbre-cadre svg { min-width: 0; max-width: none; }
+.arbre-branche { fill: none; stroke-width: 3; }
+.arbre-noeud rect { fill: #fff; stroke-width: 2; }
+.arbre-noeud text { font: 600 13px var(--font-ui); fill: #10243d; }
+.arbre-plier { cursor: pointer; }
+.arbre-plier text { font: 700 16px var(--font-ui); fill: #fff; text-anchor: middle; pointer-events: none; }
+.arbre-plier:focus-visible circle { stroke: #10243d; stroke-width: 3; }
+.arbre-recherche { padding: 8px 10px; min-width: 220px; font: 500 14px var(--font-ui); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); }
+.bio-scene .bio-filtres { padding-left: 0; }
+.arbre-piste { display: flex; overflow-x: auto; gap: 1px; padding-bottom: 6px; }
+.arbre-periode { flex: 1 0 0; min-width: 34px; height: 118px; padding: 6px 2px; writing-mode: vertical-rl; font: 600 12px var(--font-ui); color: #10243d; border: 0; cursor: pointer; overflow: hidden; }
+.arbre-avant { flex: 0 0 46px; background: #e3b8c4; }
+.arbre-periode:hover, .arbre-periode:focus-visible { filter: brightness(1.1); outline: 2px solid #10243d; }
+.arbre-crises { display: flex; flex-wrap: wrap; gap: 8px; }
+.arbre-crise { border-color: #c0392b; color: #c0392b; }

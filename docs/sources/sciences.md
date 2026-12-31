@@ -28,3 +28,25 @@ Notes : sommet de la mésosphère (80 ou 85 km) et de la thermosphère (600 ou 7
 | [EDF, fonctionnement d'une centrale](https://www.edf.fr/groupe-edf/comprendre/production/nucleaire/fonctionnement-centrale-nucleaire) | trois circuits, turbine, alternateur, transformateur, tours | référence (exploitant) ; droits réservés |
 
 Valeurs propres aux réacteurs français ; schéma de principe, pas à l'échelle. Lues sur des extraits fournis par l'outil de lecture.
+
+## Arbre de l'évolution du vivant (consulté le 2026-12-31)
+
+| Source | Lien | Sert à | Fiabilité |
+|---|---|---|---|
+| NCBI Taxonomy, classification de référence (lignées) | https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9606 | Emboîtements de l'arbre | Référence |
+| NCBI Taxonomy, lignée des plantes | https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3702 | Emboîtements de l'arbre | Référence |
+| NCBI Taxonomy, lignée des arthropodes (Ecdysozoa) | https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=7227 | Emboîtements de l'arbre | Référence |
+| Encyclopædia Universalis, Archées | https://www.universalis.fr/encyclopedie/archeobacteries-archees/ | Textes des fiches | Institution ou encyclopédie |
+| Encyclopædia Universalis, La phylogénie et l'évolution des Bilateria | https://www.universalis.fr/encyclopedie/phylogenie-animale/6-la-phylogenie-et-l-evolution-des-bilateria/ | Textes des fiches | Institution ou encyclopédie |
+| Encyclopædia Universalis, Tétrapodes | https://www.universalis.fr/encyclopedie/tetrapodes/ | Textes des fiches | Institution ou encyclopédie |
+| Encyclopædia Universalis, Plantes | https://www.universalis.fr/encyclopedie/plantes/ | Textes des fiches | Institution ou encyclopédie |
+| Ministère de l'Éducation du Manitoba, les plantes (bryophytes, trachéophytes) | https://www.edu.gov.mb.ca/m12/frpub/ped/sn/dmo_6e/annexes_word/reg1_ann_16.doc | Textes des fiches | Institution ou encyclopédie |
+| Parc zoologique de Montpellier, Classer le vivant (livret enseignant) | https://zoo.montpellier.fr/sites/default/files/livret_enseignant_classer_le_vivant.pdf | Textes des fiches | Institution ou encyclopédie |
+| Commission internationale de stratigraphie, Charte chronostratigraphique (2024/12) | https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf | Dates des périodes | Référence |
+| Oxford University Museum of Natural History, Earth's five mass extinctions | https://oumnh.ox.ac.uk/node/4106296 | Extinctions (estimations) | Institution ou encyclopédie |
+| Natural History Museum (Londres), What is mass extinction | https://www.nhm.ac.uk/discover/what-is-mass-extinction-and-are-we-facing-a-sixth-one | Extinctions (estimations) | Institution ou encyclopédie |
+| Our World in Data, Mass extinctions | https://ourworldindata.org/mass-extinctions | Extinctions (estimations) | Institution ou encyclopédie |
+| Encyclopædia Universalis, Phylogénomique | https://www.universalis.fr/encyclopedie/phylogenomique/4-une-complexite-des-genomes-acquise-des-le-cambrien/ | Textes des fiches | Institution ou encyclopédie |
+| Larousse, histoire de la vie | https://www.larousse.fr/encyclopedie/divers/wd/50228 | Textes des fiches | Institution ou encyclopédie |
+
+Notes : NCBI précise que sa classification n'est pas une autorité taxonomique ; les grands emboîtements retenus sont ceux enseignés, recoupés avec Universalis. Les longueurs de branches ne représentent pas le temps. Pages OpenStax et leurs reprises écartées (réutilisation par une IA interdite par l'éditeur). Textes à renforcer : plusieurs fiches de groupes restent volontairement vides ou courtes, faute de source relue.

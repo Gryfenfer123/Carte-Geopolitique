@@ -13,6 +13,7 @@ const CARTES = [
   { cle: "eau", titre: "Le cycle de l'eau", image: IMAGE_EAU, texte: "Schéma interactif : évaporation, nuages, pluies, rivières et nappes souterraines." },
   { cle: "carbone", titre: "Le cycle du carbone", image: IMAGE_CARBONE, texte: "Schéma interactif : réservoirs de carbone et échanges entre l'air, le vivant, l'océan et les roches." },
 ] as const;
+const IMAGE_ARBRE = `<rect width="300" height="120" rx="8" fill="#f7f4ec"/><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M20 60h50M70 60V25h60" stroke="#2f86c5"/><path d="M70 60v35h60" stroke="#c4506d"/><path d="M70 60h80V35h90" stroke="#e8853c"/><path d="M150 60v30h90" stroke="#3c9b55"/><path d="M150 60h90" stroke="#9a6bbf"/></g><g fill="#1d2443"><circle cx="130" cy="25" r="6"/><circle cx="130" cy="95" r="6"/><circle cx="240" cy="35" r="6"/><circle cx="240" cy="60" r="6"/><circle cx="240" cy="90" r="6"/></g>`;
 
 export function decorerBiologie(sectionId: string | null | undefined): void {
   document.getElementById("bio-galerie")?.remove();
@@ -26,6 +27,13 @@ export function decorerBiologie(sectionId: string | null | undefined): void {
       texte: "Cellules animale et végétale en coupe : organites cliquables, comparaison et mécanismes animés.",
       action: "Explorer la cellule",
       ouvrir: () => import("../cellule/outil").then((m) => m.ouvrirCellule()),
+    },
+    {
+      titre: "Arbre de l'évolution du vivant",
+      texte: "Arbre dépliable avec recherche, temps géologiques, extinctions et comparateur de parenté.",
+      image: IMAGE_ARBRE,
+      action: "Ouvrir l'arbre",
+      ouvrir: () => import("../sciences/outilArbre").then((m) => m.ouvrirArbre()),
     },
   ]);
 }
