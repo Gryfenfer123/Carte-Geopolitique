@@ -2,9 +2,12 @@
 // elles sont regroupées dans la page « Sources » (demande de Martin, 2026-12-29). Logique pure, sans DOM.
 // Règle générale : toute nouvelle source de ce genre s'ajoute ICI, et nulle part ailleurs à l'écran.
 
+import { SOURCES_ARBRE } from "./biologie/arbreSources";
+
 export type SourceIntegree = { titre: string; url: string; usage: string };
 
 export const SOURCES_INTEGREES: SourceIntegree[] = [
+  ...SOURCES_ARBRE,
   { titre: "Natural Earth 5.1.2, rivières et axes de lacs 1:10m, dont le complément Europe (domaine public)", url: "https://www.naturalearthdata.com/downloads/10m-physical-vectors/", usage: "Carte : cours d'eau d'Europe" },
   { titre: "OpenStreetMap, © les contributeurs (licence ODbL), lu le 2026-12-30", url: "https://www.openstreetmap.org/copyright", usage: "Carte : Orne, Oise, Isère, Sambre, Havel, Mersey, Tyne, Clyde, Liffey, Tagliamento, Vardar" },
   { titre: "USGS, Global Distribution of Selected Mines, Deposits, and Districts of Critical Minerals (Labay et al., 2017, domaine public)", url: "https://www.usgs.gov/data/global-distribution-selected-mines-deposits-and-districts-critical-minerals", usage: "Ressources naturelles : cobalt, graphite, lithium, manganèse (état 2017)" },

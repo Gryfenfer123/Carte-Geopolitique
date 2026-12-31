@@ -1,0 +1,217 @@
+{
+ "bacteries": {
+  "f": "E coli at 10000x, original.jpg",
+  "a": "Photo by Eric Erbe, digital colorization by Christopher Pooley, both of USDA, ARS, EMU.",
+  "l": "Domaine public"
+ },
+ "archees": {
+  "f": "Halobacteria.jpg",
+  "a": "NASA",
+  "l": "Domaine public"
+ },
+ "eucaryotes": {
+  "f": "Amoeba proteus with many pseudopodia.jpg",
+  "a": "SmallRex",
+  "l": "CC BY-SA 4.0"
+ },
+ "champignons": {
+  "f": "Amanita muscaria Aberystwyth 2023.jpg",
+  "a": "Kieran Roy Powell",
+  "l": "CC BY 4.0"
+ },
+ "animaux": {
+  "f": "Animal diversity b.png",
+  "a": "Chiswick Chap",
+  "l": "CC BY-SA 4.0"
+ },
+ "eponges": {
+  "f": "Aplysina archeri (Stove-pipe Sponge-pink variation).jpg",
+  "a": "Nhobgood ( talk ) Nick Hobgood",
+  "l": "CC BY-SA 3.0"
+ },
+ "ctenaires": {
+  "f": "Bathocyroe fosteri.jpg",
+  "a": "Photo courtesy of Marsh Youngbluth",
+  "l": "Domaine public"
+ },
+ "arthropodes": {
+  "f": "Monarch Butterfly Danaus plexippus Male 2664px.jpg",
+  "a": "Photo by and (c)2007 Derek Ramsey ( Ram-Man )",
+  "l": "GFDL"
+ },
+ "nematodes": {
+  "f": "Adult Caenorhabditis elegans.jpg",
+  "a": "The original uploader was Kbradnam at English Wikipedia . ( Original text: Zeynep F. Altun",
+  "l": "CC BY-SA 2.5"
+ },
+ "mollusques": {
+  "f": "Octopus2.jpg",
+  "a": "albert kok",
+  "l": "CC BY-SA 3.0"
+ },
+ "annelides": {
+  "f": "Regenwurm1.jpg",
+  "a": "Michael Linnenbach",
+  "l": "CC BY-SA 3.0"
+ },
+ "echinodermes": {
+  "f": "Asterias rubens.jpg",
+  "a": "Hans Hillewaert",
+  "l": "CC BY-SA 4.0"
+ },
+ "chordes": {
+  "f": "Branchiostoma lanceolatum.jpg",
+  "a": "Hans Hillewaert",
+  "l": "CC BY-SA 4.0"
+ },
+ "myxines": {
+  "f": "Purple hagfish on seafloor (OOI 237) (cropped).jpg",
+  "a": "Ocean Observatories Initiative",
+  "l": "Domaine public"
+ },
+ "lamproies": {
+  "f": "Jõesilmud2.jpg",
+  "a": "Tiit Hunt",
+  "l": "CC BY-SA 3.0"
+ },
+ "chondrichthyens": {
+  "f": "White shark.jpg",
+  "a": "English: Pterantula (Terry Goss) at en.wikipedia",
+  "l": "CC BY-SA 3.0"
+ },
+ "actinopterygiens": {
+  "f": "YellowPerch.jpg",
+  "a": "Originally uploaded to English Wikipedia by en:User:Hadal",
+  "l": "Domaine public"
+ },
+ "coelacanthes": {
+  "f": "Coelacanth off Pumula on the KwaZulu-Natal South Coast, South Africa, on 22 November 2019.png",
+  "a": "Bruce A.S. Henderson",
+  "l": "CC BY 4.0"
+ },
+ "dipneustes": {
+  "f": "Neoceratodus forsteri, 2014-09-19.JPG",
+  "a": "Mitch Ames",
+  "l": "CC BY-SA 4.0"
+ },
+ "amphibiens": {
+  "f": "European Common Frog Rana temporaria.jpg",
+  "a": "Richard Bartz , Munich aka Makro Freak",
+  "l": "CC BY-SA 2.5"
+ },
+ "lepidosaures": {
+  "f": "Tuatara (5205719005).jpg",
+  "a": "Sid Mosdell from New Zealand",
+  "l": "CC BY 2.0"
+ },
+ "crocodiles": {
+  "f": "NileCrocodile.jpg",
+  "a": "Dewet",
+  "l": "CC BY-SA 2.0"
+ },
+ "oiseaux": {
+  "f": "Erithacus rubecula with cocked head.jpg",
+  "a": "Francis C. Franklin",
+  "l": "CC BY-SA 3.0"
+ },
+ "marsupiaux": {
+  "f": "Red kangaroo - melbourne zoo.jpg",
+  "a": "fir0002 (flagstaffotos)",
+  "l": "Domaine public"
+ },
+ "autres_plac": {
+  "f": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0"
+ },
+ "rongeurs": {
+  "f": "Squirrel posing.jpg",
+  "a": "Peter Trimming",
+  "l": "CC BY 2.0"
+ },
+ "lagomorphes": {
+  "f": "Oryctolagus cuniculus - euqirneto - 419737670 (cropped).jpeg",
+  "a": "euqirneto",
+  "l": "CC BY 4.0"
+ },
+ "cetaces": {
+  "f": "Humpback whale breaching off Cabo San Lucas.jpg",
+  "a": "Juan Cruzado Cortés",
+  "l": "CC BY 4.0"
+ },
+ "hippopotames": {
+  "f": "Portrait Hippopotamus in the water.jpg",
+  "a": "Muhammad Mahdi Karim",
+  "l": "CC BY-SA 4.0"
+ },
+ "chevaux": {
+  "f": "Nokota Horses cropped.jpg",
+  "a": "François Marchal ; retouche : Dana boomer",
+  "l": "CC BY-SA 2.5"
+ },
+ "carnivores": {
+  "f": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0"
+ },
+ "chiropteres": {
+  "f": "Pipistrellus female-1.jpg",
+  "a": "Drahkrub",
+  "l": "CC BY-SA 4.0"
+ },
+ "orangs": {
+  "f": "Tanjung Puting30477.jpg",
+  "a": "Nanosanchez",
+  "l": "CC BY-SA 4.0"
+ },
+ "gorilles": {
+  "f": "Male gorilla in SF zoo.jpg",
+  "a": "Brocken Inaglory",
+  "l": "CC BY-SA 3.0"
+ },
+ "chimpanze": {
+  "f": "015 Chimpanzee at Kibale forest National Park Photo by Giles Laurent.jpg",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0"
+ },
+ "algues_rouges": {
+  "f": "Chondrus crispus - Köhler–s Medizinal-Pflanzen-034.jpg",
+  "a": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "l": "Domaine public"
+ },
+ "plantes_terrestres": {
+  "f": "Tionesta-ac-moss2.jpg",
+  "a": "IvoShandor",
+  "l": "CC BY-SA 3.0"
+ },
+ "vasculaires": {
+  "f": "The ferns of Great Britain, and their allies the club-mosses, pepperworts, and horsetails (Pl. 2) (8515393495).jpg",
+  "a": "Pratt, Anne; Pratt, Anne; Society for Promoting Christian Knowledge (Great Britain)",
+  "l": "CC BY 2.0"
+ },
+ "fleurs": {
+  "f": "Magnolia sieboldii flower 1.jpg",
+  "a": "William (Ned) Friedman",
+  "l": "CC BY-SA 4.0"
+ },
+ "cnidaires": {
+  "f": "Actiniaria.jpg",
+  "a": "Giacomo Merculiano (1859–1935)",
+  "l": "Domaine public"
+ },
+ "tortues": {
+  "f": "Green sea turtle (Chelonia mydas) Moorea.jpg",
+  "a": "Charles J. Sharp",
+  "l": "CC BY-SA 4.0"
+ },
+ "monotremes": {
+  "f": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale.jpg",
+  "a": "Charles J. Sharp",
+  "l": "CC BY-SA 4.0"
+ },
+ "primates": {
+  "f": "Ring-tailed lemur (Lemur catta).jpg",
+  "a": "Charles J. Sharp",
+  "l": "CC BY-SA 4.0"
+ }
+}

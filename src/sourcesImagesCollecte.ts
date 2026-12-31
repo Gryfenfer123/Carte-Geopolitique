@@ -66,6 +66,8 @@ export async function collecter(client: SupabaseClient, echecs: string[]): Promi
         return img ? [{ src: img.url, contenu: `Système solaire : ${a.nom}`, titre: img.legende, auteur: img.auteur, licence: img.licence }] : [];
       });
     },
+    "arbre du vivant": async () =>
+      Object.values((await fichier<{ photos: Record<string, { f: string; a: string; l: string; leg: string }> }>("data/biologie/arbre.json")).photos).map((p) => ({ src: commons(p.f), contenu: `Arbre du vivant : ${p.leg}`, auteur: p.a, licence: p.l })),
     "bases de lancement": async () =>
       (await fichier<{ n: string; photo?: { f: string } | null }[]>("data/raw/LANCEMENT.json")).filter((b) => b.photo).map((b) => ({ src: commons(b.photo!.f), contenu: `Base de lancement : ${b.n}` })),
     "drapeaux historiques": async () => {
