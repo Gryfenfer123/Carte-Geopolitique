@@ -328,6 +328,11 @@ Consultés le 2026-12-30. Fiabilité : moyenne (collections de drapeaux, pas les
 | Crimée | https://commons.wikimedia.org/wiki/File:Flag_of_Crimea.svg (licence non relevée) |
 | Sabah | https://commons.wikimedia.org/wiki/File:Flag_of_Sabah.svg (licence non relevée) ; adopté en 1988 : https://en.wikipedia.org/wiki/Flag_of_Sabah (piste) |
 
+## Export refait (2026-12-31)
+
+Aucune donnée nouvelle : mêmes contours (Natural Earth), mêmes indicateurs, mêmes sources. Palettes ajoutées au choix
+(Reds, Blues, Greys) : ColorBrewer via d3 (voir plus haut). La méthode « adaptée aux grands écarts » (bornes en progression
+géométrique) est un réglage d'affichage, pas une donnée.
 ## Uranium : 14 mines ajoutées (2026-12-31)
 
 Script `scripts/ressources/uranium_2026.py` (à relancer après `usgs_diamant_uranium.py`). Total uranium : 35, toujours partiel. Consulté le 2026-12-31.

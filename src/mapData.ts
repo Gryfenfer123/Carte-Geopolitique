@@ -5,7 +5,10 @@
 
 import * as d3 from "d3";
 import { owidCategories, owidData } from "./design/owid";
-import type { Atlas } from "./mapBackdrop";
+export type Atlas = {
+  pays: Record<string, [number, number, number, string]>; // nom Natural Earth -> longitude, latitude, importance, nom français
+  lakes: GeoJSON.Geometry[];
+};
 
 export type CountryRef = { isoA3: string; slug: string; iso2: string | null };
 export type MapExportDeps = {
