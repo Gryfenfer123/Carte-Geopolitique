@@ -1,0 +1,106 @@
+/* Module « séisme » (chantier sciences). Les dessins gardent leurs couleurs en mode Nuit ; l'habillage suit les jetons du site. */
+#bio-outil .sei-onglets { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; padding: 8px 16px 12px; overflow-x: auto; background: var(--d-paper-2); }
+#bio-outil .bio-voile { z-index: 5; } /* la fenêtre passe au-dessus des onglets */
+.sei-onglet { flex: none; padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-pill); cursor: pointer; }
+.sei-onglet[aria-selected="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+.sei-ailleurs > .bio-scene, .sei-ailleurs > .bio-aide, .sei-ailleurs > .bio-legende, .sei-ailleurs > .oz-barre { display: none; }
+.sei-partie { max-width: 1400px; margin: 0 auto; padding: 0 16px 28px; }
+.sei-partie > h2 { margin: 6px 0 4px; font: 700 24px/1.2 var(--font-display); }
+.sei-partie > h3 { margin: 26px 0 8px; font: 700 19px/1.2 var(--font-display); }
+.sei-intro { margin: 0 0 14px; max-width: 75ch; color: var(--d-ink-2); line-height: 1.5; }
+.sei-note { margin: 8px 0 0; font-size: 13px; color: var(--d-ink-2); }
+.sei-cadre { border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: #f3f8fb; overflow: hidden; }
+.sei-cadre svg { display: block; width: 100%; height: auto; }
+.sei-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.sei-commandes button { height: 40px; margin: 0; padding: 0 16px; }
+.sei-commandes [aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
+.sei-duo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .sei-duo { grid-template-columns: minmax(0, 1fr); } }
+/* Légende et cartes : une pastille de la couleur de l'élément sur le dessin. */
+.sei-puce { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.35); }
+.sei-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.sei-carte { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; font: 700 15px/1.3 var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); cursor: pointer; }
+.sei-carte:hover { border-color: var(--d-ink); }
+.sei-carte[aria-pressed="true"] { border-color: #e08600; box-shadow: inset 0 0 0 1.5px #e08600; }
+.sei-carte svg { display: block; width: 100%; aspect-ratio: 600 / 260; background: #f3f8fb; }
+.sei-carte svg text { display: none; } /* illisible à cette taille : les légendes du dessin sont dans la fiche */
+.sei-carte > span { padding: 12px 14px 4px; }
+.sei-carte > small { padding: 0 14px 14px; font: 500 13px/1.45 var(--font-ui); color: var(--d-ink-2); }
+/* Schéma principal. */
+.sei-svg .bio-etiquette { font-size: 17px; }
+.sei-detail { font: 600 13px var(--font-ui); text-anchor: middle; fill: #10243d; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.sei-nom path { fill: none; stroke: #10243d; stroke-width: 1.4; }
+.sei-nom circle { fill: #10243d; stroke: #fff; stroke-width: 1.5; }
+.sei-nom.bio-choisi { filter: none; }
+.sei-nom.bio-choisi path { stroke: #e08600; stroke-width: 3; }
+.sei-bloc-contour path { fill: none; stroke: transparent; stroke-width: 5; pointer-events: none; }
+.sei-bloc-contour.bio-choisi path { fill: rgba(255, 212, 92, 0.28); stroke: #ff9d00; }
+.sei-herbe { fill: none; stroke: #5f9e4a; stroke-width: 8; }
+.sei-faille { fill: none; stroke: #c0261c; stroke-width: 6; }
+.sei-rupture { fill: none; stroke: #ffb347; stroke-width: 13; stroke-linecap: round; opacity: 0.85; }
+.sei-verticale { fill: none; stroke: #10243d; stroke-width: 2.5; stroke-dasharray: 7 7; pointer-events: none; }
+.sei-etoile { fill: #ff3b2f; stroke: #fff; stroke-width: 3; }
+.sei-front { fill: none; stroke-width: 5; pointer-events: none; }
+.sei-p { stroke: #1f6fd1; }
+.sei-s { stroke: #d9480f; }
+.sei-onde { fill: none; stroke-width: 4; vector-effect: non-scaling-stroke; pointer-events: none; animation: sei-grandit 6s linear infinite; }
+@keyframes sei-grandit { from { transform: scale(0.03); opacity: 0.9; } 70% { opacity: 0.6; } to { transform: scale(1); opacity: 0; } }
+.sei-vague { fill: none; stroke: #7b3fb5; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 34 14; animation: sei-file 1.6s linear infinite; }
+.sei-retour { animation-direction: reverse; }
+@keyframes sei-file { to { stroke-dashoffset: -48; } }
+.sei-tremble { animation: sei-secoue 0.45s ease-in-out infinite alternate; }
+.sei-lent { animation-duration: 0.32s; }
+@keyframes sei-secoue { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.sei-jet { fill: none; stroke: #3f8fb5; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 5 8; animation: bio-avance 0.9s linear infinite; }
+/* Fiches : illustration, liens. */
+.sei-vignette { margin: 12px 0 4px; border-radius: var(--d-r-m); overflow: hidden; background: #f3f8fb; }
+.sei-vignette svg { display: block; width: 100%; max-height: 300px; }
+.sei-vignette .bio-zone { cursor: default; }
+.sei-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
+.sei-liens button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; font: 600 12px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-pill); cursor: pointer; }
+.sei-liens .sei-puce { width: 10px; height: 10px; }
+.sei-suite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 14px 0; padding-top: 12px; border-top: 1px solid var(--d-line-2); }
+/* Textes des dessins. */
+.sei-t { font: 600 15px var(--font-ui); fill: #10243d; }
+.sei-t2 { font: 700 18px var(--font-ui); fill: #10243d; }
+.sei-blanc { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+/* Déroulement. */
+.sei-etapes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.sei-etapes button { display: grid; grid-template-columns: 26px 1fr; gap: 8px; width: 100%; padding: 8px 10px; text-align: left; font: 600 14px/1.35 var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: pointer; }
+.sei-etapes button::before { counter-increment: etape; content: counter(etape); font: 700 18px/1.1 var(--font-display); }
+.sei-etapes button[aria-current="step"] { border-color: #e08600; box-shadow: inset 0 0 0 1.5px #e08600; }
+.sei-recit { min-height: 92px; margin-top: 12px; padding: 12px 16px; border-left: 4px solid #e08600; background: var(--d-paper); line-height: 1.5; }
+.sei-recit b { display: block; font: 700 18px/1.2 var(--font-display); }
+.sei-progres { height: 5px; background: #d5dde6; }
+.sei-progres i { display: block; height: 100%; background: #e08600; }
+/* Curseurs. */
+.sei-curseur { display: grid; gap: 4px; flex: 1 1 260px; font: 600 14px var(--font-ui); }
+.sei-curseur input { width: 100%; min-height: 30px; accent-color: #e08600; }
+/* Intensité. */
+.sei-degres { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.sei-degres button { min-width: 0; min-height: 46px; padding: 0; font: 700 15px var(--font-ui); color: #10243d; border: 2px solid transparent; border-radius: var(--d-r-s); cursor: pointer; }
+.sei-degres button[aria-pressed="true"] { border-color: var(--d-ink); }
+@media (max-width: 560px) { .sei-degres { grid-template-columns: repeat(6, 1fr); } }
+.sei-lecture { margin: 10px 0 0; padding: 12px 16px; border-left: 4px solid #e08600; background: var(--d-paper); line-height: 1.5; min-height: 48px; }
+.sei-lecture b { display: block; }
+.sei-duo > .sei-lecture { margin-top: 0; }
+.sei-lecture button { margin: 8px 0 0; }
+.sei-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 10px; }
+.sei-chiffres p { margin: 0; padding: 12px 16px; background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); }
+.sei-chiffres strong { display: block; font: 700 28px/1.1 var(--font-display); }
+/* Sismogramme et carte. */
+.sei-zone-t { cursor: pointer; outline: none; }
+.sei-zone-t rect { fill-opacity: 0.12; }
+.sei-zone-t:hover rect, .sei-zone-t:focus-visible rect, .sei-zone-t.sei-ici rect { fill-opacity: 0.3; }
+.sei-question .sei-zone-t rect { fill-opacity: 0; }
+.sei-question .sei-zone-t text, .sei-question .sei-zone-t path { display: none; }
+.sei-lim { cursor: pointer; outline: none; }
+.sei-lim path { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.sei-lim .sei-large { stroke: transparent; stroke-width: 16; }
+.sei-lim:hover path:not(.sei-large), .sei-lim:focus-visible path:not(.sei-large) { stroke-width: 5; }
+.sei-carte-monde.sei-choix .sei-lim:not(.bio-choisi) { opacity: 0.28; }
+.sei-lim.bio-choisi path:not(.sei-large) { stroke-width: 5.5; }
+.sei-mobile { animation: sei-secoue 0.4s ease-in-out infinite alternate; }
+.sei-sol { animation: sei-sol 0.5s ease-in-out infinite alternate; }
+@keyframes sei-sol { from { transform: translateX(-9px); } to { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .sei-onde { opacity: 0; } }
