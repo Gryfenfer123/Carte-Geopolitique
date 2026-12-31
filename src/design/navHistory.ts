@@ -31,6 +31,9 @@ const cliquer = (id: string): void => {
 /** Toutes les couches ouvertes en ce moment, dans l'ordre du site. */
 function lireCouchesOuvertes(): Cle[] {
   const res: Cle[] = [];
+  // Entré dans la carte depuis l'accueil : la carte est elle-même une couche, « Retour » ramène à l'accueil (src/accueil/).
+  const accueil = document.getElementById("accueil");
+  if (accueil?.childElementCount && (accueil.hidden || accueil.classList.contains("sort"))) res.push("carte");
   for (const p of PANNEAUX) if (ouvert(p.id)) res.push("panneau:" + p.id);
   const connexion = document.getElementById("auth-panel");
   if (connexion && !connexion.hidden) res.push("dialogue:auth-panel");
@@ -57,7 +60,9 @@ function lireCouchesOuvertes(): Cle[] {
 /** Ferme UNE couche en cliquant sur son bouton de fermeture. */
 function fermer(cle: Cle): void {
   const [genre, id] = cle.split(":");
-  if (genre === "panneau") {
+  if (cle === "carte") {
+    document.getElementById("accueil")?.dispatchEvent(new Event("accueil:ouvrir"));
+  } else if (genre === "panneau") {
     const p = document.getElementById(id);
     const croix = p?.querySelector<HTMLElement>(".close-x, #fiche-close");
     if (croix) croix.click();
@@ -218,6 +223,7 @@ export function initNavHistory(options: Options = {}): void {
     ["fiche-etat-view", CLASSE],
     ["devises-view", CLASSE],
     ["auth-panel", CACHE],
+    ["accueil", { attributes: true, attributeFilter: ["class", "hidden"] }],
   ];
   const obs = new MutationObserver(planifier);
   const suivis = new Set<Element>();

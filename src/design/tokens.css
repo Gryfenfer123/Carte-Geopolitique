@@ -43,6 +43,10 @@
   --d-butter: #ffe29a;
   --d-coral: #ff9e86;
   --d-pink: #f5a9c6;
+  --d-trait: #1b2447;        /* traits des dessins posés sur les pastels (reste sombre en Nuit) */
+  --d-tampon: #c93a26;       /* rouge du tampon de poste, bouton « Explorer » de l'accueil */
+  --d-sur-tampon: #ffffff;
+  --d-bleu: #24408f;         /* bleu franc des dessins */
 
   /* couleurs de catégories (le texte posé dessus est --d-on-cat) */
   --d-cat-1: #a9d3f5;
@@ -109,6 +113,10 @@
   --d-butter: #d3c094;
   --d-coral: #d09080;
   --d-pink: #c293a4;
+  --d-trait: #1b1f21;
+  --d-tampon: #a8483a;
+  --d-sur-tampon: #ffffff;
+  --d-bleu: #3f5862;
 
   --d-cat-1: #32586b;
   --d-cat-2: #534c70;

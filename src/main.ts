@@ -85,6 +85,7 @@ import { initCountryCard } from "./design/countryCard";
 import { creerChoixDesChiffres } from "./design/cardIndicators";
 import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
+import { initAccueil } from "./accueil/accueil";
 import { ANCRE } from "./portSymbole";
 import { suivreTailleSymboles } from "./tailleSymboles";
 import { echelleSymboles } from "./tailleSymbolesModel";
@@ -120,6 +121,10 @@ initShell(); // menu de gauche, recherche, légende… (src/design/shell.ts) —
 initPreferences(supabase); // affichage et accessibilité de chaque personne (src/preferences/)
 initLangues(supabase); // interface multilingue (docs/specs/langues.md)
 initNavHistory({ avertir: (m) => showTransientBanner(m) }); // bouton Retour du navigateur = ferme la couche du dessus (src/design/navHistory.ts)
+initAccueil({ // page d'accueil, devant la carte à la première visite (src/accueil/)
+  pays: () => frontieresPretes.then(() => sovFeatures.map((f) => ({ nom: frenchCountryName(f.properties.name), continent: String(f.properties.CONTINENT ?? ""), geometrie: f.geometry }))),
+  echec: () => showTransientBanner("L'accueil n'a pas pu être chargé : vérifiez la connexion et réessayez."),
+});
 
 // #fiche-panel et les autres panneaux latéraux (.panel.side-panel) sont
 // injectés directement dans document.body par dossier.ts/groups.ts/
