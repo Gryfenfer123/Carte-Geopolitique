@@ -22,5 +22,6 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2026-12-31** : 5 indicateurs dans « Ressources & dépendances » (uranium ressources et production, argent, chrome, diamant), `minerais_2026.py`. Prochaine étape : réserves par pays pour les autres minerais, si Martin le souhaite.
 - **2026-12-30** (demande de Martin) : fenêtre « Classement et évolution » refaite en présentation : commandes en pastilles à droite du titre, barre Pays / Indicateurs, cartes chiffrées (valeur en grand, couleur et trait de la courbe), graphique encadré à la largeur réelle avec points au survol, « Chiffres année par année » en encadré dépliable (tableau à titres fixes), classement harmonisé. Calculs, données et fonctions inchangés (`croisement.ts`, `classement.ts`, `evolution.ts` + CSS). La capture annoncée n'est pas arrivée : référence = le site. Vérifié en simulation ordinateur / tablette / téléphone / mode sombre, pas sur un vrai appareil.
 - **2026-12-28 (chantier carte)** : au survol ou au toucher d'un pays, la carte montre la valeur de l'indicateur affiché (`donneeSurvol` ajouté dans `src/indicators.ts`, affichage dans `src/survolIndicateur.ts`).
