@@ -301,7 +301,9 @@ def controle_pib(ind):
 # Années plus récentes publiées par une autre source faisant autorité, pour la même mesure : on ne les reprend que si
 # les deux sources disent la même chose à la dernière année de la source principale (même définition, même série).
 UNSD = "ONU, comptes nationaux (UNSD)"
-PROLONGE = {"medecins_pour_1000": ("OCDE", t.ocde_medecins_statuts, .05, .02)}
+PROLONGE = {"medecins_pour_1000": ("OCDE", t.ocde_medecins_statuts, .05, .02),
+            "stress_hydrique": ("ONU, objectifs de développement durable", t.onu_stress_hydrique, .5, .02),
+            "aide_recue": ("OCDE, base du CAD", t.ocde_aide_recue, 1e6, .02)}
 for _ind in ("part_agriculture_pib", "part_industrie_pib", "part_services_pib", "commerce_pct_pib", "balance_commerciale_pct_pib"):
     PROLONGE[_ind] = (UNSD, None, .5, .02)  # None : les séries de la source de contrôle
 PROLONGES = Counter()
@@ -541,7 +543,8 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
 - **Années plus récentes** (2026-12-31) : pour les médecins (OCDE, même statut) et les parts du PIB et du commerce
   (comptes nationaux de l'ONU), une année plus récente est reprise si les deux sources concordent (2 %, ou 0,05 médecin /
-  0,5 point) à la dernière année de la source principale. Ces chiffres comptent comme « 1 source ».
+  0,5 point) à la dernière année de la source principale. De même pour le stress hydrique (base ODD de l'ONU, mêmes
+  données FAO) et l'aide reçue (base du CAD de l'OCDE). Ces chiffres comptent comme « 1 source ».
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 

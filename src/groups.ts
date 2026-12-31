@@ -163,17 +163,10 @@ export function initGroupsSystem(deps: {
   legendHost.setAttribute("aria-label", "Légende des organisations surlignées");
   root.appendChild(legendHost);
   while (root.firstChild) document.body.appendChild(root.firstChild);
-  const legend = createGroupLegend(
-    legendHost,
-    (id) => {
-      setHighlighted(id, false);
-      if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
-    },
-    () => {
-      clearHighlights();
-      if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
-    },
-  );
+  const legend = createGroupLegend(legendHost, (id) => {
+    setHighlighted(id, false);
+    if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
+  });
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const banner = document.getElementById("link-banner");
   function showBanner(text: string) {
