@@ -42,3 +42,21 @@
 .historique-embleme figure { margin: 0; display: grid; gap: 6px; justify-items: start; }
 .historique-embleme img { max-width: 150px; max-height: 96px; object-fit: contain; border: 1px solid var(--d-line); border-radius: var(--d-r-s); }
 .historique-embleme figcaption { max-width: 260px; font: 500 11.5px/1.35 var(--font-ui); color: var(--d-ink-2); }
+
+/* Recherche d'un État dans la vue historique. */
+#historical-view .historique-recherche { position: relative; display: inline-block; }
+#historical-view .historique-recherche input {
+  width: 210px; box-sizing: border-box; padding: 6px 14px; font: inherit; font-size: 13px;
+  color: var(--d-ink); background: var(--d-paper); border: 1px solid var(--d-line); border-radius: 999px;
+}
+/* La liste des résultats doit passer au-dessus de la carte. */
+#historical-view #historical-topbar { position: relative; z-index: 1100; }
+#historical-view .historique-resultats {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 1300; width: 280px; max-height: 300px; overflow-y: auto;
+  display: flex; flex-direction: column; background: var(--d-paper); color: var(--d-ink);
+  border: 1px solid var(--d-line); border-radius: var(--d-r-m, 8px); box-shadow: var(--d-sh); font-size: 13px;
+}
+#historical-view .historique-resultats[hidden] { display: none; }
+#historical-view .historique-resultats button { appearance: none; flex: none; min-height: 0; border: none; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: left; padding: 7px 12px; cursor: pointer; }
+#historical-view .historique-resultats button:hover, #historical-view .historique-resultats button:focus-visible { background: var(--d-hover); }
+#historical-view .historique-resultats small { display: block; font-size: 11px; opacity: 0.65; }

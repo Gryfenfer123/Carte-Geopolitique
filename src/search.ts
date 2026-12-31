@@ -30,6 +30,7 @@ import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
 import { tamponMemoire } from "./memoireDonnees";
 import { afficherSources } from "./sources/page";
+import { chargerEtats, etatsCharges, trouverEtats } from "./rechercheHistorique";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -165,6 +166,7 @@ export type UnifiedSearchResult =
       snippet: string;
       status: "draft" | "published";
     }
+  | { kind: "etat-historique"; id: string; label: string; sub: string; matchText: string; meta: number; annee: number }
   | {
       // Personne d'un arbre généalogique (demande de Martin, 2026-10-03 :
       // "recherche globale couvrant absolument tout, personne dans les
@@ -205,6 +207,8 @@ export function initSearchSystem(deps: {
   // fiche — même fonction que ficheDeps.openGenealogyMember (src/main.ts),
   // réutilisée ici pour le résultat de recherche "genealogy-member".
   openGenealogyMember: (ownerType: string, ownerId: string, memberId: string) => Promise<void> | void;
+  /** Ouvre la carte historique sur un État. */
+  ouvrirEtatHistorique: (meta: number, annee: number) => void;
 }) {
   const { supabase } = deps;
   function isAdmin(): boolean {
@@ -515,6 +519,7 @@ export function initSearchSystem(deps: {
   }
 
   async function selectResult(entry: UnifiedSearchResult) {
+    if (entry.kind === "etat-historique") return deps.ouvrirEtatHistorique(entry.meta, entry.annee);
     if (entry.kind === "genealogy-member") {
       await deps.openGenealogyMember(entry.ownerType, entry.ownerId, entry.memberId);
       return;
@@ -578,9 +583,25 @@ export function initSearchSystem(deps: {
         if (normalizeSearch(topInput.value.trim()) === q) runTopSearch();
       });
     }
+    if (!etatsCharges()) {
+      void chargerEtats().then(() => {
+        if (normalizeSearch(topInput.value.trim()) === q) runTopSearch();
+      }, () => {});
+    }
+    // Quatre places gardées aux États de la carte historique, pour qu'ils ne soient pas chassés par les dossiers.
+    const historiques = trouverEtats(q, 4).map((e): UnifiedSearchResult => ({
+      kind: "etat-historique",
+      id: "etat-" + e.meta,
+      label: e.nom,
+      sub: "Carte historique · " + e.periode,
+      matchText: e.texte,
+      meta: e.meta,
+      annee: e.annee,
+    }));
     const matches = searchIndexAll()
       .filter((e) => e.matchText.includes(q))
-      .slice(0, 10);
+      .slice(0, 10 - historiques.length)
+      .concat(historiques);
     if (!matches.length) {
       topResults.classList.remove("open");
       return;

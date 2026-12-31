@@ -102,3 +102,9 @@ Aucune donnée ajoutée : on a **retiré** 79 entrées de liens (123 champs de l
 | 2026-12-26 | « Principality of Serbia » sur Wikipédia = principauté de 1815–1882 (≠ principauté du haut Moyen Âge de la carte, 768–961) | Wikipédia en anglais, « Principality of Serbia » et « Grand Principality of Serbia » (bandeaux d'homonymie) | https://en.wikipedia.org/wiki/Principality_of_Serbia ; https://en.wikipedia.org/wiki/Principality_of_Rascia (consultés le 2026-12-26) | CC BY-SA 4.0 | Tertiaire / à recouper (sert à constater une homonymie) |
 | 2026-12-26 | Noms français corrigés : « Yougoslavie » (1919–1945), « Ceylan », « Norvège-Danemark », « Principauté de Serbie » ; libellés retirés : « Great Yuan », « Luxembourg » | Traductions littérales du nom d'origine, **proposées par Claude, non sourcées, « à confirmer »** dans la fiche ; ancien libellé Wikidata retiré car venu d'un identifiant d'un autre État | `scripts/historique/corrections_noms_fr.json` | — | SOURCE MANQUANTE pour les traductions (elles restent signalées « à relire ») |
 
+
+## Autres écritures pour la recherche d'un État (2026-12-31)
+
+| Écriture ajoutée | Nom dans la carte | Source | Fiabilité |
+|---|---|---|---|
+| Kin | Grands Jin (dynastie jurchen, 1115-1234) | Encyclopædia Universalis, entrée « JIN ou KIN, dynastie de la Chine du Nord (1115-1234) » : https://www.universalis.fr/index/jin-kin/ | Encyclopédie de référence ; sert seulement à retrouver l'État, aucun texte repris |

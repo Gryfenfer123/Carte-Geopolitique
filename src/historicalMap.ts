@@ -36,6 +36,7 @@ import type { ActionsFiche } from "./historiqueFiche";
 import L from "leaflet";
 import "./historique.css";
 import { creerRepere } from "./historiqueRepere";
+import { champRechercheEtat } from "./rechercheHistorique";
 import { poserEmbleme } from "./historiqueDrapeau";
 import { cleUnite, couleurEntite, ensembleDeLigne, } from "./historiqueCouleurs";
 import type { CouleursFamilles } from "./historiqueCouleurs";
@@ -129,6 +130,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   let visibles: Visible[] = [];
   let groupeSelectionne: string | null = null;
   let majEmbleme: (() => void) | null = null; // l'emblème de l'encadré suit l'année
+  let aChoisir: number | null = null; // État à montrer après le prochain dessin (recherche)
   let jeton = 0; // une réponse réseau en retard ne doit pas écraser un affichage plus récent
   let enChargement = false;
   let minuterie: number | undefined;
@@ -137,6 +139,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   const repere = creerRepere(ANNEE_MIN, ANNEE_MAX, (an, immediat) => definirAnnee(an, immediat));
   $("historical-toolbar").prepend(repere.element);
+  racine.querySelector(".historique-commandes")!.prepend(champRechercheEtat((meta, an) => openAt(an, null, meta)));
   const champAnnee = $<HTMLInputElement>("historical-year-input");
 
   function decoder(idTrace: number, brut: number[][][]): TraceDecodee {
@@ -283,16 +286,32 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     return {
       voirSurLaCarte: ({ annee: an, boite }) => {
         definirAnnee(an, true);
-        if (!boite || !carte) return;
-        // Cette carte n'a que des zooms entiers et Leaflet arrondit vers le bas : un zoom d'ajustement de 5,98 donnerait 5 (État deux fois trop
-        // petit). On tolère un petit dépassement (0,15 niveau, que la marge de 12 % de la zone absorbe) plutôt que de reculer d'un niveau entier.
-        const taille = carte.getSize();
-        const zoom = Math.max(1, Math.min(7, Math.floor(zoomPourBoite(boite, taille.x, taille.y, 48) + 0.15)));
-        const centre = carte.unproject(carte.project(L.latLng(boite[0]), zoom).add(carte.project(L.latLng(boite[1]), zoom)).divideBy(2), zoom);
-        carte.setView(centre, zoom);
+        if (boite) cadrer(boite);
       },
       comparer: ({ unite, anneeA, anneeB }) => void ouvrirComparaisonDifferee({ annee: anneeA, anneeB, bornes: null, unite: unite ?? undefined }),
     };
+  }
+
+  /** Depuis une recherche : cadre l'État demandé et ouvre son encadré, une fois la carte de l'année dessinée. */
+  function montrerEtat(idx: HistoriqueIndex, meta: number) {
+    const v = visibles.find((x) => x.ligne[0] === meta);
+    aChoisir = null;
+    if (!v) return;
+    // Après le cadrage par région que fait activer() à la première ouverture.
+    window.setTimeout(() => {
+      cadrer(v.decode.boite);
+      selectionner(idx, v.ligne, v.groupe);
+    }, 120);
+  }
+
+  function cadrer(boite: Boite) {
+    if (!carte) return;
+    // Cette carte n'a que des zooms entiers et Leaflet arrondit vers le bas : un zoom d'ajustement de 5,98 donnerait 5 (État deux fois trop
+    // petit). On tolère un petit dépassement (0,15 niveau, que la marge de 12 % de la zone absorbe) plutôt que de reculer d'un niveau entier.
+    const taille = carte.getSize();
+    const zoom = Math.max(1, Math.min(7, Math.floor(zoomPourBoite(boite, taille.x, taille.y, 48) + 0.15)));
+    const centre = carte.unproject(carte.project(L.latLng(boite[0]), zoom).add(carte.project(L.latLng(boite[1]), zoom)).divideBy(2), zoom);
+    carte.setView(centre, zoom);
   }
 
   function fermerFiche() {
@@ -340,6 +359,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       if (mon !== jeton) return; // une sélection plus récente a pris le dessus
       dessiner(idx, lignes);
       montrerErreur(false);
+      if (aChoisir !== null) montrerEtat(idx, aChoisir);
       void precharger(idx, an, mon);
     } catch (err) {
       if (mon !== jeton) return;
@@ -458,7 +478,8 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   // Point d'extension pour le lien date ↔ vue historique (demande de Martin du 2026-10-06 : cliquer
   // une date dans une fiche ou une frise ouvre la carte à cette époque) — câblage prévu plus tard.
-  function openAt(an: number, boite: Boite | null = null) {
+  function openAt(an: number, boite: Boite | null = null, meta?: number) {
+    aChoisir = meta ?? null;
     definirAnnee(an, true); // si la vue est déjà ouverte, ceci l'affiche ; sinon activer() s'en charge
     activer();
     // Après le cadrage par région que fait activer() à la première ouverture.
