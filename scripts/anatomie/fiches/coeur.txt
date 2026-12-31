@@ -1,0 +1,13 @@
+== ventricules | Les ventricules du cœur
+# Identification
+Catégorie :: Cavités musculaires du cœur, organe creux situé dans le thorax, entre les deux poumons (médiastin).
+# Anatomie
+Organisation :: Le cœur a quatre cavités : deux oreillettes (qui reçoivent le sang) et deux ventricules (qui l'éjectent). Une cloison sépare le côté droit du côté gauche.
+Parois :: La paroi du ventricule gauche est nettement plus épaisse que celle du ventricule droit, car il doit pousser le sang dans tout le corps.
+Dimensions :: Le cœur entier mesure environ 12 cm de long, 8 cm de large et 6 cm d'épaisseur, et pèse de l'ordre de 250 à 350 g chez l'adulte, avec des variations d'une personne à l'autre.
+# Fonctionnement
+Ventricule droit :: Il envoie le sang pauvre en oxygène vers les poumons, par le tronc pulmonaire.
+Ventricule gauche :: Il envoie le sang riche en oxygène vers tout le corps, par l'aorte.
+# Relations anatomiques
+En amont :: Chaque oreillette remplit le ventricule du même côté à travers une valve (tricuspide à droite, mitrale à gauche).
+En aval :: Les valves pulmonaire et aortique empêchent le sang de revenir dans les ventricules.

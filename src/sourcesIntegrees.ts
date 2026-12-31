@@ -111,4 +111,6 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "OpenStax, Biology 2e, 3.4 Proteins (résumé ch. 3) (licence CC BY 4.0)", url: "https://openstax.org/books/biology-2e/pages/3-chapter-summary", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
   { titre: "Kang et al., Current Progress in Tonoplast Proteomics (PMC3584717)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3584717/", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
   { titre: "A physical perspective on cytoplasmic streaming (PMC4590424)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590424/", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
+  { titre: "BodyParts3D 4.0 — BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (modèle 3D allégé pour le site)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (modèle 3D)" },
+  { titre: "OpenStax — Anatomy and Physiology 2e (CC BY 4.0)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
 ];
