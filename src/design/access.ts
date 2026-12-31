@@ -18,8 +18,8 @@ export const ROLE_LIBELLE: Record<Role, string> = {
 
 export const ROLE_DESCRIPTION: Record<Role, string> = {
   reader: "Consulte l'atlas. Ne modifie rien.",
-  contributor: "Peut ajouter du contenu, sans modifier ni supprimer l'existant.",
-  moderator: "Ajoute, modifie et supprime tout le contenu (dossiers, groupes, indicateurs, arbres, frises…).",
+  contributor: "Propose des ajouts, des modifications et des suppressions ; rien n'est publié sans la validation d'un modérateur.",
+  moderator: "Ajoute, modifie et supprime tout le contenu (dossiers, arbres, frises…) et valide les propositions des contributeurs.",
   admin: "Tout, plus la gestion des comptes, des rôles et des réglages du site.",
 };
 
@@ -47,8 +47,9 @@ export const peutAdministrer = (r: unknown): boolean => auMoins(r, "admin");
 /** Tableau « qui peut quoi » affiché dans les Paramètres (même règles que la base). */
 export const MATRICE: { action: string; min: Role }[] = [
   { action: "Consulter la carte, les dossiers, les arbres et les frises", min: "reader" },
-  { action: "Ajouter du contenu et téléverser des photos", min: "contributor" },
+  { action: "Proposer du contenu et téléverser des photos (publié après validation)", min: "contributor" },
   { action: "Modifier et supprimer le contenu", min: "moderator" },
+  { action: "Valider ou refuser les propositions, consulter le journal", min: "moderator" },
   { action: "Exporter en PDF (en mode édition)", min: "moderator" },
   { action: "Changer les réglages du site (couleurs de la carte…)", min: "admin" },
   { action: "Gérer les comptes et les rôles", min: "admin" },

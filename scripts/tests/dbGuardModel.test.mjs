@@ -11,6 +11,7 @@ t("lecture réussie", { method: "GET", url: R + "groups", status: 200 }, null);
 t("lecture 406 (.single sans résultat) = normal", { method: "GET", url: R + "groups?id=eq.1", status: 406 }, null);
 t("lecture 404 = normal", { method: "GET", url: R + "x", status: 404 }, null);
 t("lecture 500 → prévient", { method: "GET", url: R + "x", status: 500 }, "erreur");
+t("validation refusée : l'écran le dit lui-même", { method: "POST", url: R + "rpc/valider_contribution", status: 500 }, null);
 t("réseau coupé", { method: "POST", url: R + "x", status: 0 }, "Connexion");
 t("écriture refusée 42501", { method: "POST", url: R + "x", status: 403, code: "42501" }, "pas le droit");
 t("écriture 401 JWT", { method: "PATCH", url: R + "x?id=eq.1", status: 401, message: "JWT expired" }, "session a expiré");

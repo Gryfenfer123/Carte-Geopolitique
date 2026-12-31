@@ -2194,6 +2194,7 @@ const compareSystem = initCompareSystem({
   getAllCountries: getAllCountryRefs,
   getCountryIndicatorRows: (c) => indicatorsSystem.getCountryIndicatorRows(c),
   formatIndicatorValue: (v, decimals, unit) => indicatorsSystem.formatCountryIndicatorValue(v, decimals, unit),
+  getFeature: (iso) => sovFeatures[getAllCountryRefs().findIndex((c) => c.isoA3 === iso)] as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined,
 });
 document.getElementById("compare-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("compare-panel");

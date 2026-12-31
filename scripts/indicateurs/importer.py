@@ -23,7 +23,7 @@ import minerais_2026 as mi
 import ressources as n  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CONSULTE = "2026-12-26"
+CONSULTE = "2026-12-31"
 AN_MIN = 2016  # plus ancien que dix ans : on n'affiche pas
 
 # Nature du contrôle
@@ -298,6 +298,35 @@ def controle_pib(ind):
     return s.wb("NY.GDP.PCAP.PP.CD"), s.imf("PPPPC")
 
 
+# Années plus récentes publiées par une autre source faisant autorité, pour la même mesure : on ne les reprend que si
+# les deux sources disent la même chose à la dernière année de la source principale (même définition, même série).
+UNSD = "ONU, comptes nationaux (UNSD)"
+PROLONGE = {"medecins_pour_1000": ("OCDE", t.ocde_medecins_statuts, .05, .02)}
+for _ind in ("part_agriculture_pib", "part_industrie_pib", "part_services_pib", "commerce_pct_pib", "balance_commerciale_pct_pib"):
+    PROLONGE[_ind] = (UNSD, None, .5, .02)  # None : les séries de la source de contrôle
+PROLONGES = Counter()
+
+
+def prolonger(ind, serie, autres, plafond):
+    """Ajoute à `serie` les années plus récentes ; rend les (pays, année) ajoutés."""
+    _, _, marge_abs, marge_rel = PROLONGE[ind]
+    ajoutes = set()
+    for iso, d in serie.items():
+        annees = [y for y in d if s.DEBUT <= y <= plafond]
+        if not annees:
+            continue
+        an = max(annees)
+        for autre in autres:
+            x = autre.get(iso, {})
+            if an in x and abs(d[an] - x[an]) <= max(marge_abs, marge_rel * abs(d[an])):
+                neuf = {y: v for y, v in x.items() if an < y <= plafond}
+                if neuf:
+                    serie[iso] = {**d, **neuf}
+                    ajoutes.update((iso, y) for y in neuf)
+                    break
+    return ajoutes
+
+
 def calculer(ind):
     officiel, controle, nature, marge_abs, marge_rel, opt = PLAN[ind]
     nom, url, lire = officiel
@@ -322,6 +351,10 @@ def calculer(ind):
                 autre = {i: {y: sum(x[i][y] for x in t) for y in d if all(y in x.get(i, {}) for x in t)} for i, d in t[0].items()}
 
     valeurs, ecarts, stats, series = {}, [], Counter(), {}
+    ajoutes = set()
+    if ind in PROLONGE:
+        lire_statuts = PROLONGE[ind][1]
+        ajoutes = prolonger(ind, serie, lire_statuts() if lire_statuts else [autre], plafond)
     plus = []
     for nom_t, url_t, lire_t, abs_t, rel_t, cmp_t in TIERS.get(ind, []):
         base = PLAN["mil_pct_pib"][0][2]() if cmp_t == "part" else serie
@@ -372,6 +405,9 @@ def calculer(ind):
             stats["écartés"] += 1
             stats[statut] += 0
             continue
+        if (iso, an) in ajoutes:  # la seconde source ne peut pas se confirmer elle-même
+            n = 1
+            PROLONGES[ind] += 1
         if ind in ("membre_otan", "membre_ue"):
             n = 2  # listes comparées le 2026-12-26 à une autre publication (voir LISTES)
         stats[statut] += 1
@@ -396,6 +432,9 @@ def calculer(ind):
 
         series[iso] = [(x, d[x]) for x in sorted(annees) if x == an or admise(x)]
     return valeurs, ecarts, stats, (nom, url, ctrl_nom, ctrl_url, nature), series
+
+
+MARQUE = "<!-- Notes écrites à la main : tout ce qui suit est conservé par le programme. -->"
 
 
 def main():
@@ -425,7 +464,7 @@ def main():
             nom, url, ctrl_nom, _, nature = fiches[i["id"]][3]
             controle = fiches[i["id"]][2]["contrôlé"]
             i["unit"] = UNITES.get(i["id"], i["unit"])
-            i["source"] = nom
+            i["source"] = nom + (f" ; années plus récentes : {PROLONGE[i['id']][0]}" if PROLONGES[i["id"]] else "")
             i["url"] = url
             if i["id"] in LISTES:
                 i["controle"] = "liste comparée à " + LISTES[i["id"]][0]
@@ -461,7 +500,11 @@ def main():
             plus = [f"[{LISTES[ind][0]}]({LISTES[ind][1]})"]
         lignes.append(f"| `{ind}` | [{nom}]({url}) | {ctrl} | {'<br>'.join(plus) or '—'} | {n} | {min(ans)}–{max(ans)} | "
                       f"{st['n1']} / {st['n2']} / {st['n3']} | {st['écartés']} |")
-    with open(os.path.join(RACINE, "docs/sources/indicateurs.md"), "w", encoding="utf-8") as f:
+    fiche = os.path.join(RACINE, "docs/sources/indicateurs.md")
+    with open(fiche, encoding="utf-8") as f:
+        ancien = f.read()
+    a_la_main = ancien[ancien.index(MARQUE):] if MARQUE in ancien else ""
+    with open(fiche, "w", encoding="utf-8") as f:
         f.write(f"""# Sources — chantier indicateurs
 
 Consultées le {CONSULTE}. Fichier **généré** par `scripts/indicateurs/importer.py` (ne pas l'éditer à la main).
@@ -496,6 +539,9 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
   non commercial avec mention de la source : à revérifier avant ouverture au public. OIM : CC BY-IGO.
 - **Sous-alimentation** (FAO) : la valeur 2,5 signifie « 2,5 % ou moins ».
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
+- **Années plus récentes** (2026-12-31) : pour les médecins (OCDE, même statut) et les parts du PIB et du commerce
+  (comptes nationaux de l'ONU), une année plus récente est reprise si les deux sources concordent (2 %, ou 0,05 médecin /
+  0,5 point) à la dernière année de la source principale. Ces chiffres comptent comme « 1 source ».
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 
@@ -520,7 +566,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 
 | Indicateur | Source affichée | Contrôle | Sources en plus | Pays | Années | Concordance 1 / 2 / 3+ | Écartés |
 |---|---|---|---|---|---|---|---|
-""" + "\n".join(lignes) + "\n")
+""" + "\n".join(lignes) + "\n" + ("\n" + a_la_main if a_la_main else ""))
 
 
 if __name__ == "__main__":
