@@ -229,3 +229,18 @@ body.groups-focus #legend-pill,
 body.groups-focus #legend,
 body.groups-focus #theme-toggle,
 body.groups-focus #readonly-toggle-btn { display: none !important; }
+
+/* Panneau : classement, « Superposer » et « Apparence de la carte » (demande de Martin, 2026-12-31) */
+.gd-axis { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--d-line); border-radius: 8px; overflow: hidden; }
+.gd-axis-btn { flex: 1; padding: 6px 8px; font: inherit; font-size: 12.5px; background: transparent; color: var(--d-ink-2); border: 0; cursor: pointer; }
+.gd-axis-btn[aria-pressed="true"] { background: var(--d-paper-2); color: var(--d-ink); font-weight: 600; }
+.gd-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin: 0 0 10px; }
+.gd-appearance { flex: 1; min-width: 0; }
+.gd-appearance-btn { padding: 6px 10px; font: inherit; font-size: 12.5px; background: transparent; color: var(--d-ink); border: 1px solid var(--d-line); border-radius: 8px; cursor: pointer; }
+.gd-appearance-btn:hover, .gd-appearance-btn[aria-expanded="true"] { background: var(--d-paper-2); }
+.gd-appearance-btn[aria-pressed="true"] { border-color: var(--d-accent); background: var(--d-paper-2); font-weight: 600; }
+.gd-appearance-btn:focus-visible, .gd-axis-btn:focus-visible { outline: 2px solid var(--d-accent); outline-offset: -2px; }
+.gd-appearance .gd-styles { margin: 10px 0 0; }
+.gd-count { text-align: right; white-space: nowrap; line-height: 1.25; }
+.gd-extra { display: block; font-size: 11px; opacity: .8; }
+.gd-note { display: block; font-size: 11.5px; color: var(--d-ink-2); }

@@ -24,6 +24,7 @@ import type { SupabaseClient, Session } from "@supabase/supabase-js";
 import * as d3 from "d3";
 import { frenchCountryName, flagSvgSpan } from "./countryNames";
 import { createGroupDirectory } from "./groupDirectory";
+import { familyChoices, groupsPartners, hoverNote, isFullMember, memberCounts, statusNote } from "./groupModel";
 import { createGroupHero } from "./groupHero";
 import { createGroupFiche } from "./groupFiche";
 import { initGroupBackLink, armBackLink } from "./groupBackLink";
@@ -63,6 +64,7 @@ type Group = {
   members: Set<string>;
   founded_year?: number | null;
   founded_note?: string | null;
+  region?: string | null;
   // Statut de chaque pays membre dans l'organisation (groupes_v5) : « Membre », « Pays candidat »…
   status: Map<string, MemberStatus>;
 };
@@ -255,7 +257,7 @@ export function initGroupsSystem(deps: {
   }
   async function loadGroups() {
     const [{ data: groupRows }, { data: memberRows }] = await Promise.all([
-      supabase.from("groups").select("id, name, color, category_id, created_by, kind, founded_year, founded_note"),
+      supabase.from("groups").select("id, name, color, category_id, created_by, kind, founded_year, founded_note, region"),
       fetchAll<{ group_id: string; country_id: string; status: string | null; status_rank: number | null }>((a, b) => supabase.from("group_members").select("group_id, country_id, status, status_rank").order("group_id").order("country_id").range(a, b)),
     ]);
     groupDocs.clear();
@@ -270,6 +272,7 @@ export function initGroupsSystem(deps: {
         created_by: row.created_by,
         founded_year: row.founded_year,
         founded_note: row.founded_note,
+        region: row.region,
         members: new Set(),
         status: new Map(),
       });
@@ -354,12 +357,13 @@ export function initGroupsSystem(deps: {
   // -------------------------------------------------------------------------
   // Panneau Groupes
   // -------------------------------------------------------------------------
+  const usedFamilies = () => new Set(Array.from(groupDocs.values(), (g) => g.category_id || ""));
+
   function populateNewGroupCategorySelect() {
     const sel = $("group-new-category") as HTMLSelectElement;
     const prev = sel.value;
     sel.innerHTML = '<option value="">— aucune catégorie —</option>';
-    Array.from(groupCategoryDocs.entries())
-      .sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"))
+    familyChoices(groupCategoryDocs, usedFamilies())
       .forEach(([id, cat]) => {
         const opt = document.createElement("option");
         opt.value = id;
@@ -393,8 +397,7 @@ export function initGroupsSystem(deps: {
 
   function populateGroupCategorySelect(sel: HTMLSelectElement, selectedId: string | null) {
     sel.innerHTML = '<option value="">— aucune —</option>';
-    Array.from(groupCategoryDocs.entries())
-      .sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"))
+    familyChoices(groupCategoryDocs, usedFamilies())
       .forEach(([id, cat]) => {
         const opt = document.createElement("option");
         opt.value = id;
@@ -595,7 +598,7 @@ export function initGroupsSystem(deps: {
   }
 
   // Panneau en annuaire (src/groupDirectory.ts) : ce fichier ne fournit que les données et les actions.
-  const FAMILY_ORDER = ["gcat-securite", "gcat-institutions", "gcat-economie", "gcat-puissances"];
+  const FAMILY_ORDER = ["gfam-securite", "gfam-onu", "gfam-regions", "gfam-puissances", "gfam-economie", "gfam-culture"];
   function orgViews(): OrgView[] {
     return Array.from(groupDocs.values()).map((gr) => ({
       id: gr.id,
@@ -605,15 +608,31 @@ export function initGroupsSystem(deps: {
       members: gr.status,
       foundedYear: gr.founded_year,
       foundedNote: gr.founded_note,
+      region: gr.region,
     }));
   }
   function countryInfo(iso3: string) {
     const c = deps.getAllCountries().find((x) => x.isoA3 === iso3);
     return c ? { name: frenchCountryName(c.name), slug: c.slug, iso2: c.iso2 } : null;
   }
+  // Une seule organisation à la fois sur la carte, sauf si « Superposer » est enclenché (Martin, 2026-12-31).
+  let superposing = false;
+  function showOnMap(id: string) {
+    if (!superposing) visibleGroups.clear();
+    visibleGroups.add(id);
+  }
+  function setSuperposing(on: boolean) {
+    superposing = on;
+    if (on || visibleGroups.size < 2) return;
+    const last = Array.from(visibleGroups).pop()!;
+    visibleGroups.clear();
+    visibleGroups.add(last);
+    renderGroupHighlights();
+    deps.onVisibleGroupsChanged?.();
+  }
   function setHighlighted(id: string, on: boolean) {
     // Rien à colorier pour un organisme sans États membres (ex. UNICEF) : pas d'entrée en légende.
-    if (on && groupDocs.get(id)?.members.size !== 0) visibleGroups.add(id);
+    if (on && groupDocs.get(id)?.members.size !== 0) showOnMap(id);
     else visibleGroups.delete(id);
     renderGroupHighlights();
     deps.onVisibleGroupsChanged?.();
@@ -651,6 +670,8 @@ export function initGroupsSystem(deps: {
       deps.onVisibleGroupsChanged?.();
     },
     highlightedCount: () => visibleGroups.size,
+    isSuperposing: () => superposing,
+    setSuperposing,
     openDossier: (id) => {
       const gr = groupDocs.get(id);
       if (!gr) return;
@@ -803,7 +824,7 @@ export function initGroupsSystem(deps: {
     const categoryId = catSelect.value || null;
     const id = newGroupId();
     groupDocs.set(id, { id, name, color, category_id: categoryId, created_by: session.user.id, members: new Set(), status: new Map() });
-    visibleGroups.add(id);
+    showOnMap(id);
     nameInput.value = "";
     renderGroupsPanel();
     status.textContent = "Enregistrement…";
@@ -828,12 +849,15 @@ export function initGroupsSystem(deps: {
     groupDocs.forEach((gr, id) => {
       if (!visibleGroups.has(id)) return;
       visibleOrgs.push({ id, name: gr.name || id, color: gr.color || "#e8b34a", members: gr.status });
+      const partners = groupsPartners(gr.status);
       gr.members.forEach((iso3) => {
         const f = byIso.get(iso3);
         if (!f) return;
         const slot = perCountry.get(iso3) ?? 0;
         perCountry.set(iso3, slot + 1);
-        items.push({ id: id + "__" + iso3, iso3, color: gr.color || "#e8b34a", rank: gr.status.get(iso3)?.rank ?? 0, slot, slots: 0, feature: f });
+        const st = gr.status.get(iso3);
+        const rank = st && partners && !isFullMember(st) ? 1 : st?.rank ?? 0;
+        items.push({ id: id + "__" + iso3, iso3, color: gr.color || "#e8b34a", rank, slot, slots: 0, feature: f });
       });
     });
     items.forEach((it) => (it.slots = perCountry.get(it.iso3) ?? 1));
@@ -936,7 +960,8 @@ export function initGroupsSystem(deps: {
       dot.className = "group-dot";
       dot.style.background = gr.color || "#999";
       chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(gr.name || id));
+      const note = statusNote(gr.status.get(country.isoA3));
+      chip.appendChild(document.createTextNode((gr.name || id) + (note ? " (" + note + ")" : "")));
       if (canModify(gr)) {
         const rm = document.createElement("button");
         rm.type = "button";
@@ -1038,8 +1063,10 @@ export function initGroupsSystem(deps: {
     renderFicheGroups: renderFicheGroupsWidget,
     // Pour la recherche unifiée (src/search.ts) — porté de
     // buildGroupSearchEntries() : liste plate {id,name,color,members}.
-    getGroupsList: (): { id: string; name: string; color: string; members: Set<string> }[] =>
-      Array.from(groupDocs.entries()).map(([id, gr]) => ({ id, name: gr.name, color: gr.color, members: gr.members })),
+    getGroupsList: (): { id: string; name: string; color: string; members: Set<string>; countLabel: string }[] =>
+      Array.from(groupDocs.entries()).map(([id, gr]) => ({ id, name: gr.name, color: gr.color, members: gr.members, countLabel: memberCounts(gr.status).main })),
+    // Survol de la carte : la place du pays dans les organisations surlignées (« OTAN : partenaire pour la paix »).
+    hoverNote: (iso3: string): string => hoverNote(Array.from(visibleGroups, (id) => groupDocs.get(id)!).filter(Boolean), iso3),
     // Mode "ajouter pays sur la carte" — appelé par main.ts avant d'ouvrir la
     // fiche/le dossier d'un pays cliqué sur la carte (voir handleMapCountryClick
     // ci-dessus) ; renvoie true si le clic a été consommé par ce mode.

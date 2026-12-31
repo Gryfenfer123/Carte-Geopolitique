@@ -8,7 +8,7 @@
 import { habillerTimbre } from "./design/timbreLateral";
 import { boutonFavori } from "./favoris";
 import { renderMemberBuckets, type CountryInfo } from "./groupDirectory";
-import { statusBuckets, visibleMemberCount, type OrgView } from "./groupModel";
+import { statusBuckets, fullMemberCount, type OrgView } from "./groupModel";
 
 export type GroupFicheApi = {
   getOrg(id: string): OrgView | null;
@@ -88,12 +88,13 @@ export function createGroupFiche(api: GroupFicheApi) {
     const buckets = statusBuckets(org.members);
     const stats = el("div", "gh-stats");
     const total = el("div", "gh-stat main");
-    total.appendChild(el("span", "gh-num", String(visibleMemberCount(org.members))));
-    total.appendChild(el("span", "gh-lab", "pays au total"));
+    total.appendChild(el("span", "gh-num", String(fullMemberCount(org.members))));
+    total.appendChild(el("span", "gh-lab", "membres"));
     // Certains organismes n'ont pas d'États membres (ex. UNICEF) : ni compteur ni bouton carte.
     const aDesMembres = org.members.size > 0;
     if (aDesMembres) stats.appendChild(total);
-    buckets.forEach((b) => {
+    // Les membres ordinaires sont déjà le premier chiffre : pas de seconde case identique.
+    buckets.filter((b) => !(b.label === "Membre" && b.isos.length === fullMemberCount(org.members))).forEach((b) => {
       const s = el("div", "gh-stat");
       s.appendChild(el("span", "gh-num", String(b.isos.length)));
       s.appendChild(el("span", "gh-lab", b.label));

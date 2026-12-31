@@ -294,3 +294,11 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 Demande de Martin : `CLAUDE.md` n'impose plus de lire toute la documentation au début de chaque tâche ;
 chaque document est lu quand la tâche le demande, par passages. Aucune règle de travail n'est retirée.
+
+## 2026-12-31 — Onglet Groupes (Martin)
+
+- Classement en six domaines (Sécurité ; Système des Nations unies ; Unions et organisations régionales ; Clubs de puissances ; Commerce, économie et énergie ; Langue, histoire et religion), avec un choix « Par région ». Tout est replié à l'ouverture, pas de courte sélection.
+- Les membres se comptent à part des candidats, observateurs, associés et partenaires ; le statut reste visible.
+- Carte : un seul groupe à la fois ; « Superposer » permet d'en garder plusieurs. Un seul bouton « Apparence de la carte » dans le panneau.
+- Téléphone : pas traité pour l'instant.
+
