@@ -6,9 +6,11 @@
 // ces rubriques ne sont dessinées que pour les administrateurs, et même forcées à la main elles ne changeraient rien.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, verifierChangement, type Compte, type Role } from "./access";
+import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, peutEditer, verifierChangement, type Compte, type Role } from "./access";
 import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
+import { compterAValider, dessinerJournal, dessinerValidation } from "../comptes/moderation";
+import { noterRole } from "../dbGuard";
 import { rubriqueLangue } from "../langues/reglage";
 import { rubriqueRegion } from "../preferences/region";
 import { rubriqueAccessibilite } from "../preferences/rubrique";
@@ -24,6 +26,7 @@ const ICONE = `<svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" 
 let panneau: HTMLElement | null = null;
 let bouton: HTMLElement | null = null;
 let courant: { supabase: SupabaseClient; moi: NonNullable<Profil> } | null = null;
+let moderation: SupabaseClient | null = null; // connexion à la base quand le compte peut valider
 
 function noeud<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -35,24 +38,28 @@ function noeud<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, t
 const dateCourte = (iso: string | null) =>
   iso ? (globalThis.atlasFormats?.instant(new Date(iso), { day: "numeric", month: "short", year: "numeric" }) ?? new Date(iso).toLocaleDateString("fr-FR")) : "jamais";
 
-// Rubriques de la fenêtre : on ne propose que ce qui existe réellement. Les trois dernières sont réservées aux administrateurs.
-const RUBRIQUES: { id: string; titre: string; admin: boolean }[] = [
+// Rubriques de la fenêtre : on ne propose que ce qui existe réellement. `moderateur` : modérateurs et administrateurs ; `admin` : administrateurs.
+type Acces = { admin: boolean; moderateur?: boolean };
+const RUBRIQUES: ({ id: string; titre: string } & Acces)[] = [
   { id: "apparence", titre: "Apparence", admin: false },
   { id: "langue", titre: "Langue et région", admin: false },
   { id: "accessibilite", titre: "Accessibilité", admin: false },
+  { id: "validation", titre: "À valider", admin: false, moderateur: true },
+  { id: "journal", titre: "Journal", admin: false, moderateur: true },
   { id: "demandes", titre: "Demandes", admin: true },
   { id: "comptes", titre: "Comptes et droits", admin: true },
   { id: "sauvegarde", titre: "Sauvegarde", admin: true },
 ];
 let rubriqueActive = "apparence"; // gardée d'une ouverture à l'autre
 let estAdmin = false;
+let estModerateur = false;
+const permise = (r: Acces) => (!r.admin || estAdmin) && (!r.moderateur || estModerateur);
 
 const page = (id: string) => panneau?.querySelector<HTMLElement>(`#set-page-${id}`) ?? null;
 
 /** Affiche une rubrique, et elle seule ; une rubrique réservée aux administrateurs retombe sur la première. */
 function choisirRubrique(id: string): void {
   if (!panneau) return;
-  const permise = (r: { id: string; admin: boolean }) => !r.admin || estAdmin;
   if (!RUBRIQUES.some((r) => r.id === id && permise(r))) id = RUBRIQUES[0].id;
   rubriqueActive = id;
   for (const r of RUBRIQUES) {
@@ -107,7 +114,7 @@ function creerPanneau(): HTMLElement {
   }
   nav.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const visibles = RUBRIQUES.filter((r) => !r.admin || estAdmin);
+    const visibles = RUBRIQUES.filter(permise);
     const i = visibles.findIndex((r) => r.id === rubriqueActive);
     const sens = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
     const suivante = visibles[(i + sens + visibles.length) % visibles.length];
@@ -139,6 +146,7 @@ function creerPanneau(): HTMLElement {
     if (ouvert) {
       choisirRubrique(rubriqueActive);
       if (courant) void dessiner(courant.supabase, courant.moi);
+      if (moderation) dessinerModeration(moderation);
     }
   }).observe(p, { attributes: true, attributeFilter: ["class"] });
   choisirRubrique(rubriqueActive);
@@ -298,6 +306,22 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
   pComptes.replaceChildren(sComptes, sMatrice, sJournal);
 }
 
+/** Compteur « À valider (n) » : sur l'onglet et sur le bouton du menu (jamais d'alerte à chaque action, voir docs/specs/moderation.md). */
+function afficherCompteur(n: number): void {
+  const o = document.getElementById("set-onglet-validation");
+  if (o) o.textContent = n ? `À valider (${n})` : "À valider";
+  if (!bouton) return;
+  bouton.classList.toggle("a-valider", n > 0);
+  bouton.title = n ? `Paramètres — ${n} contribution${n > 1 ? "s" : ""} à valider` : "Paramètres";
+  bouton.setAttribute("aria-label", bouton.title);
+}
+
+function dessinerModeration(supabase: SupabaseClient): void {
+  const v = page("validation"), j = page("journal");
+  if (v) void dessinerValidation(supabase, v, afficherCompteur, () => { if (j) void dessinerJournal(supabase, j); });
+  if (j) void dessinerJournal(supabase, j);
+}
+
 const ROLE_LABEL = (r: Role) => ROLE_LIBELLE[r];
 
 /** À appeler quand le compte change (connexion, déconnexion). Les rubriques d'administration suivent le rôle. */
@@ -307,10 +331,20 @@ export function majParametres(supabase: SupabaseClient, profil: Profil): void {
   if (!bouton || !bouton.isConnected) bouton = creerBouton();
   courant = admin ? { supabase, moi: profil! } : null;
   estAdmin = admin;
+  estModerateur = !!profil && peutEditer(profil.role);
+  moderation = estModerateur ? supabase : null;
+  noterRole(normaliserRole(profil?.role));
+  if (moderation) void compterAValider(moderation).then(afficherCompteur);
+  else {
+    afficherCompteur(0);
+    page("validation")?.replaceChildren();
+    page("journal")?.replaceChildren();
+  }
   if (!admin) {
     page("demandes")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
     page("comptes")?.replaceChildren();
   }
   choisirRubrique(rubriqueActive);
   if (admin && panneau.classList.contains("open")) void dessiner(supabase, profil!);
+  if (moderation && panneau.classList.contains("open")) dessinerModeration(moderation);
 }

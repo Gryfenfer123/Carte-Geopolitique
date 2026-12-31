@@ -2,6 +2,7 @@
 // Tout le texte saisi ou venant de la base est posé avec textContent : jamais interprété comme du HTML.
 // Voir docs/specs/comptes.md. La base reste la vraie barrière (acces_v3.sql) ; ce fichier ne fait que l'interface.
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
+import { dessinerMesPropositions } from "./moderation";
 import { cadreRubriques, section, type Rubrique } from "./compteRubriques";
 import { ROLE_LIBELLE, normaliserRole } from "../design/access";
 import { adresseRetourMail, avecDelai, erreurLienMail, interpreterInscription, messageAuthFrancais } from "../inscription";
@@ -305,6 +306,11 @@ export function initComptes(o: Options) {
       const zone = el("div");
       rubriques.push({ id: "contribution", titre: "Contribution", noeuds: [section("Devenir contributeur", "Un contributeur peut ajouter et compléter des contenus du site.", zone)] });
       void blocDemande(zone, verifie);
+    }
+    if (role === "contributor") {
+      const zone = el("div");
+      rubriques.push({ id: "propositions", titre: "Mes propositions", noeuds: [section("Mes propositions", "Ce que tu ajoutes ou modifies est publié après validation par un modérateur.", zone)] });
+      void dessinerMesPropositions(supabase, zone);
     }
     rubriques.push(
       { id: "securite", titre: "Mot de passe", noeuds: [section("Changer mon mot de passe", `Au moins ${MDP_MIN} caractères.`, formNouveauMdp(() => afficher(), "Changer le mot de passe"))] },
