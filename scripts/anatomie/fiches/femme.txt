@@ -1,0 +1,85 @@
+== glande-mammaire | Les glandes mammaires
+# Anatomie
+Situation :: Dans le sein, en avant du muscle grand pectoral.
+# Fonctionnement
+Rôle :: Produire le lait après une grossesse.
+
+== ovaire | Les ovaires
+# Anatomie
+Dimensions :: Environ 3,5 cm sur 2 sur 1, de part et d'autre de l'utérus.
+# Fonctionnement
+Rôle :: Ils libèrent les ovocytes (ovulation, déclenchée par l'hormone LH) ; le corps jaune produit ensuite de la progestérone.
+
+== trompe-uterine | Les trompes utérines
+# Anatomie
+Situation :: Leur extrémité frangée s'ouvre près de l'ovaire ; elles rejoignent l'utérus.
+# Fonctionnement
+Rôle :: La fécondation a généralement lieu dans la trompe.
+
+== uterus | L'utérus
+# Anatomie
+Situation :: Organe musculaire du bassin, avec une muqueuse interne, l'endomètre.
+# Fonctionnement
+Rôle :: Il accueille la grossesse.
+
+== col-uterus | Le col de l'utérus
+# Anatomie
+Situation :: Partie basse de l'utérus, qui s'ouvre dans le vagin.
+
+== vagin | Le vagin
+# Anatomie
+Description :: Conduit fibro-musculaire d'environ 10 cm, entre le rectum et la vessie, du col de l'utérus à l'extérieur.
+
+== graisse-sous-cutanee | La graisse sous la peau de l'abdomen
+# Anatomie
+Situation :: Tissu gras situé sous la peau, ici au niveau du ventre.
+# Fonctionnement
+Rôle :: Réserve d'énergie, isolation et amortissement.
+
+== graisse-viscerale | La graisse viscérale
+# Anatomie
+Situation :: Graisse profonde, entre les organes ; ici le grand omentum, replié devant l'intestin.
+# Culture scientifique
+Santé :: C'est la graisse la plus liée aux risques métaboliques et cardiaques.
+
+== ligaments-uterus | Les ligaments de l'utérus et des ovaires
+# Anatomie
+Rôle :: Ils maintiennent l'utérus et les ovaires en place dans le bassin (ligaments large, rond, utéro-sacré, ovarique).
+
+== cerveau | Le cerveau
+# Anatomie
+Cortex :: Couche de substance grise plissée ; dessous, la substance blanche relie les régions entre elles.
+
+== oeil | Les yeux
+# Anatomie
+Parties :: Cornée, iris et pupille, cristallin, rétine et nerf optique.
+# Fonctionnement
+Vision :: La cornée et le cristallin focalisent la lumière sur la rétine, qui la transforme en signaux électriques.
+
+== amygdales | Les amygdales palatines
+# Anatomie
+Situation :: De chaque côté, au fond de la bouche.
+# Fonctionnement
+Rôle :: Tissu lymphoïde qui participe à la défense contre les microbes.
+
+== coeur | Le cœur
+# Anatomie
+Cavités :: Deux oreillettes et deux ventricules, séparés par une cloison.
+# Fonctionnement
+Rôle :: Le côté droit envoie le sang vers les poumons, le côté gauche vers tout le corps.
+
+== vaisseaux | Les vaisseaux sanguins des organes
+# Anatomie
+Contenu :: Dans ce modèle, les vaisseaux de quelques organes forment une seule pièce.
+
+== poumons | Les poumons
+# Fonctionnement
+Échanges :: Dans les alvéoles, l'oxygène passe vers le sang et le gaz carbonique en sort.
+
+== vertebres | Les vertèbres
+# Anatomie
+Colonne :: Vertèbres cervicales, thoraciques et lombaires, séparées par des disques.
+
+== genou | Le genou
+# Anatomie
+Parties :: Les os du genou et leurs ligaments, à la jonction de la cuisse et de la jambe.

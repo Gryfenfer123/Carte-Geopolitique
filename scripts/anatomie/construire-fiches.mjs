@@ -8,7 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const donnees = join(ici, "../../public/data/anatomie");
-const { structures } = JSON.parse(readFileSync(join(donnees, "modele/catalogue.json"), "utf8"));
+// Catalogues des deux corps ; une structure commune garde une seule fiche.
+const lireCatalogue = (d) => JSON.parse(readFileSync(join(donnees, d, "catalogue.json"), "utf8")).structures;
+const structures = lireCatalogue("modele");
+structures.push(...lireCatalogue("modele-femme").filter((s) => !structures.some((x) => x.c === s.c)));
 
 const ecrites = {};
 for (const nom of readdirSync(join(ici, "fiches")).filter((f) => f.endsWith(".txt")).sort()) {
@@ -46,6 +49,8 @@ for (const s of structures) {
 for (const [cle, f] of Object.entries(ecrites)) fiches[cle] ??= f;
 
 const sources = [
+  { titre: "Human Reference Atlas (HuBMAP), 3D Reference Organ Set, United Female, CC BY 4.0 (modèle 3D féminin)", url: "https://humanatlas.io/3d-reference-library" },
+  { titre: "NCBI Bookshelf (NIH), Clinical Guidelines on Overweight and Obesity, glossaire", url: "https://www.ncbi.nlm.nih.gov/books/NBK84544/" },
   { titre: "NHLBI (NIH), How the Heart Works", url: "https://www.nhlbi.nih.gov/health/heart" },
   { titre: "National Eye Institute (NIH), How the Eyes Work", url: "https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work" },
   { titre: "NIDCD (NIH), How Do We Hear?", url: "https://www.nidcd.nih.gov/health/how-do-we-hear" },

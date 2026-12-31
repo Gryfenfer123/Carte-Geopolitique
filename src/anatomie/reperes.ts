@@ -19,7 +19,19 @@ export const COUCHES: Couche[] = [
   { cle: "lymphatique", nom: "Lymphatique et immunitaire", couleur: 0x5f9e62, note: "Très incomplet : ni ganglions ni vaisseaux lymphatiques dans le modèle." },
   { cle: "sens", nom: "Organes des sens", couleur: 0x4f8f9b, note: "Partiel : oreille moyenne et interne absentes du modèle." },
   { cle: "reproducteur", nom: "Reproducteur masculin", couleur: 0xa9785f, note: "Le modèle est un homme adulte : aucun organe féminin." },
+  { cle: "graisse", nom: "Tissu graisseux", couleur: 0xf2d675, note: "Seulement la graisse du ventre et le grand omentum." },
 ];
+
+/** Notes propres au modèle féminin (elles remplacent celles du modèle masculin). */
+export const NOTES_FEMME: Record<string, string> = {
+  "muscle-profond": "Chez la femme, seuls les muscles de l'œil sont modélisés.",
+  os: "Partiel : vertèbres, sternum, bassin et genoux.",
+  articulation: "Disques et genoux seulement.",
+  nerf: "Cerveau, moelle et nerfs de l'œil.",
+  artere: "Vaisseaux de quelques organes, en une seule pièce.",
+  lymphatique: "Rate, thymus, amygdales et un ganglion d'exemple.",
+  reproducteur: "Femme adulte, hors grossesse.",
+};
 
 /** Étapes de l'exploration progressive : de la surface vers la profondeur. */
 export const ETAPES: { nom: string; couches: string[] }[] = [

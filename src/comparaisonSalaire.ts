@@ -1,6 +1,8 @@
 // Outil « Niveau de vie », vue « Mon salaire » : « je gagne 1 000, qu'est-ce qui me reste et où va le reste ? ».
 // Données dans public/data/comparateur/.
 import { FONCTIONS, fichePaie, repartir, type DonneesSalaire, type Niveau, type PaysSalaire } from "./comparaisonSalaireModel";
+import { CONSOMMATION } from "./niveauVieModel";
+import { chargerDetail } from "./niveauVieDonnees";
 import "./comparaisonSalaire.css";
 
 export type PaysCompare = { iso: string; nom: string; place: number };
@@ -51,7 +53,7 @@ export function creerComparaisonSalaire() {
     l.append(el("span", "", texte), champ);
     return l;
   };
-  reglages.append(etiquette("Je gagne (salaire brut)", champMontant), etiquette("Niveau de salaire", niveau), etiquette("Au point 2, compter aussi la part de l'employeur", patron, "cmps-case"));
+  reglages.append(etiquette("Je gagne (salaire brut)", champMontant), etiquette("Niveau de salaire", niveau), etiquette("Au point 3, compter aussi la part de l'employeur", patron, "cmps-case"));
 
   let pays: PaysCompare[] = [];
   const montant = () => Math.min(1e12, Math.max(0, Number(champMontant.value) || 0));
@@ -154,7 +156,7 @@ export function creerComparaisonSalaire() {
       resultats.replaceChildren(el("p", "cmpt-vide", "Choisissez au moins un pays ci-dessus."));
       return;
     }
-    const d = await charger();
+    const [d, plus] = await Promise.all([charger(), chargerDetail()]);
     if (moi !== tour) return;
     if (!d) {
       resultats.replaceChildren(el("p", "cmpt-vide", "Les chiffres n'ont pas pu être chargés. Rouvrez l'onglet pour réessayer."));
@@ -175,23 +177,38 @@ export function creerComparaisonSalaire() {
     const sante = fiches.map((f) => SANTE.map((_, i) => f?.sante?.[i] ?? null));
     const pib = (v: number) => `${nombre(v, 1)} %`;
 
+    // Le net réparti comme la consommation moyenne des ménages du pays.
+    const conso = pays.map((p) => plus?.menages[p.iso]);
+    const courses = pays.map((_, j) => {
+      const r = fiches[j]?.retenues?.[niveau.value as Niveau];
+      const parts = conso[j]?.parts;
+      const net = r ? fichePaie(montant(), r).net : null;
+      return CONSOMMATION.map((_, i) => (net === null || !parts ? null : (net * parts[i]) / 100));
+    });
+    const anneesConso = pays.flatMap((p, j) => (conso[j] ? [`${p.nom} ${conso[j]!.annee}`] : [])).join(", ");
+
     resultats.replaceChildren(
       section(
         "1. De ce que paie l'employeur à ce qui vous reste",
         paies,
-        `Comment lire : le montant choisi est un salaire brut d'un mois, dans la monnaie du pays (1 000 euros en France, 1 000 dollars aux États-Unis). Ce n'est pas un vrai salaire de 1 000 : on lui applique les taux d'une personne seule, sans enfant, au niveau de salaire choisi (${d.annees.retenues}). Il reste beaucoup parce que tout n'est pas encore retiré : avec ce net, vous payez ensuite le loyer, la nourriture (TVA comprise), les transports et une partie de votre santé. Seuls les impôts sur le revenu et les cotisations sociales obligatoires sont comptés : ni la TVA, ni les impôts fonciers, ni les assurances privées prélevées sur le salaire (mutuelle, assurance santé d'entreprise aux États-Unis, fonds de pension obligatoire au Chili ou en Suisse, assurance santé aux Pays-Bas).`
+        `Comment lire : le montant choisi est un salaire brut d'un mois, dans la monnaie du pays (1 000 euros en France, 1 000 dollars aux États-Unis). Ce n'est pas un vrai salaire de 1 000 : on lui applique les taux d'une personne seule, sans enfant, au niveau de salaire choisi (${d.annees.retenues}). Il reste beaucoup parce que tout n'est pas encore retiré : ce que vous payez ensuite avec ce net est détaillé au point 2. Seuls les impôts sur le revenu et les cotisations sociales obligatoires sont comptés : ni la TVA, ni les impôts fonciers, ni les assurances privées prélevées sur le salaire (mutuelle, assurance santé d'entreprise aux États-Unis, fonds de pension obligatoire au Chili ou en Suisse, assurance santé aux Pays-Bas).`
       ),
       section(
-        "2. Si ce que vous versez suivait les dépenses publiques",
+        "2. Et avec ce net ? Les postes de dépense des ménages",
+        tableau(CONSOMMATION, courses, (v) => nombre(v), courses.map(somme)),
+        `Le net du point 1, réparti comme la consommation moyenne des ménages du pays (${anneesConso || "pas de chiffre"}). C'est une moyenne tous revenus confondus : avec un petit salaire, le logement et la nourriture pèsent en général plus lourd. L'épargne n'est pas retirée. La TVA est déjà dans les prix. La ligne logement compte aussi le loyer que les propriétaires « se paient à eux-mêmes » (convention des comptes nationaux).`
+      ),
+      section(
+        "3. Si ce que vous versez suivait les dépenses publiques",
         tableau(FONCTIONS, parts, (v) => nombre(v), parts.map(somme)),
         `Une image, pas une comptabilité : dans la réalité l'argent n'est pas réservé à un poste (sauf en partie les cotisations), et les dépenses publiques sont aussi financées par la TVA, les impôts sur les entreprises et l'emprunt. Répartition des dépenses de ${d.annees.depenses}. Un 0 est la valeur publiée par l'OCDE (environnement aux États-Unis, par exemple).`
       ),
       section(
-        "3. La santé : qui paie vraiment ?",
+        "4. La santé : qui paie vraiment ?",
         tableau(SANTE, sante, pib, sante.map(somme)),
         `En part de la richesse produite (PIB), ${d.annees.sante}. Aux États-Unis, la première ligne comprend des assurances privées obligatoires : une partie de la santé n'apparaît donc pas dans les impôts ci-dessus.`
       ),
-      el("p", "cmps-source", `Source : OCDE (Taxing Wages, comptes des administrations publiques, comptes de la santé), relevé le ${new Date(d.releve).toLocaleDateString("fr-FR")}.`)
+      el("p", "cmps-source", `Source : OCDE (Taxing Wages, comptes nationaux, comptes des administrations publiques, comptes de la santé), relevé le ${new Date(d.releve).toLocaleDateString("fr-FR")}.`)
     );
   }
 

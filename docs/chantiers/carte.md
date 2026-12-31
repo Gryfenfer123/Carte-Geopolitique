@@ -4,6 +4,8 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-31 — **Uranium : les mines en activité** (demande de Martin) : 60 points d'après le Livre rouge AEN/AIEA 2026, 10 mines absentes de ces listes retirées, positions sourcées (précision affichée). 6 restent sans point (voir docs/sources/carte.md). Vérifié : `check:repo`, `build`. Non vérifié : affichage à l'écran. Autres ressources non revues.
+
 - 2026-12-31 — **Export de carte entièrement refait** (demande de Martin : lent, et les totaux sortaient en ronds). Code dans `src/export/` ; anciens `mapScene/mapEditor/mapCards/mapInsets/mapBackdrop/mapStyle/mapLooks` supprimés. **Fluidité** : contours projetés une fois par zone, zoom et recadrage en direct. **Carte coloriée par défaut**, y compris pour les totaux (paliers « adaptés aux grands écarts ») ; les ronds restent au choix. Réglages : 8 zones, 5 formats, 4 fonds + couleurs libres, palettes, paliers et seuils manuels, couleur par palier ou par pays, titre / sous-titre / légende / source modifiables et déplaçables, légende en bandeau, noms des pays (aucun, choisis, coloriés, tous) déplaçables et renommables, valeurs, loupes, textes et flèches, annuler / rétablir, réglages retenus par carte, télécharger (3 tailles) ou copier.
   Vérifié : `check:repo`, `build`, navigateur d'essai (indicateur total et taux, groupe d'essai, téléchargement, ouverture depuis le vrai site construit). Non vérifié : vraies organisations (compte), téléphone réel et tactile, copie dans le presse-papiers, fluidité sur l'ordinateur de Martin.
 

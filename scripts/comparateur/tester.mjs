@@ -27,3 +27,22 @@ console.log("comparateur : calculs et données conformes");
   assert(Math.abs(somme - 100) < 1e-6, "les postes sur 100 font 100");
   console.log("budgets des États conformes");
 }
+{
+  const { SOUS_POSTES, CONSOMMATION, codeSousPoste, classementMonde } = await import("../../src/niveauVieModel.ts");
+  const assert = (await import("node:assert")).default;
+  const lire = async (nom) => JSON.parse((await import("node:fs")).readFileSync(new URL(`../../public/data/comparateur/${nom}`, import.meta.url)));
+  const d = await lire("detail.json");
+  const codes = new Set(SOUS_POSTES.flatMap((l, i) => l.map((_, k) => codeSousPoste(i, k))));
+  assert.equal(codes.size, 69);
+  for (const [iso, b] of Object.entries(d.budgets)) {
+    for (const c of Object.keys(b)) assert(codes.has(c), `${iso} ${c}`);
+    SOUS_POSTES.forEach((l, i) => {
+      const parts = l.map((_, k) => b[codeSousPoste(i, k)]).filter((v) => v !== undefined);
+      if (parts.length === l.length) assert(Math.abs(parts.reduce((s, v) => s + v, 0) - 100) < 2, `${iso} poste ${i + 1}`);
+    });
+  }
+  for (const [iso, m] of Object.entries(d.menages)) assert.equal(m.parts.length, CONSOMMATION.length, iso);
+  const liste = classementMonde(await lire("monde.json"), "armee");
+  assert(liste.length > 100 && liste.every((x, k) => !k || liste[k - 1].v >= x.v));
+  console.log("détail, ménages et monde conformes");
+}
