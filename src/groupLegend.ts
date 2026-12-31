@@ -17,11 +17,35 @@ export function legendRows(members: Map<string, MemberStatus>): MemberStatus[] {
   return [...rows.filter(isFullMember), { label: "Partenaires (détail au survol)", rank: 1 }];
 }
 
+/** Chapeau de légende quand plusieurs organisations sont superposées. */
+function superposedHead(count: number, overlap: boolean, onClear?: () => void): HTMLElement {
+  const head = document.createElement("div");
+  head.className = "gl-head";
+  const title = document.createElement("strong");
+  title.textContent = count + " organisations superposées";
+  head.appendChild(title);
+  if (overlap) {
+    const hint = document.createElement("span");
+    // L'aspect « Drapeaux » n'a pas de rayures : chaque organisation ajoute un contour.
+    hint.textContent = document.body.dataset.groupStyle === "drapeaux" ? "Plusieurs contours : pays présent dans plusieurs." : "Pays rayé : présent dans plusieurs.";
+    head.appendChild(hint);
+  }
+  if (onClear) {
+    const all = document.createElement("button");
+    all.type = "button";
+    all.textContent = "Tout retirer";
+    all.addEventListener("click", onClear);
+    head.appendChild(all);
+  }
+  return head;
+}
+
 /** `onRemove` : bouton × à côté du nom, pour retirer l'organisation directement depuis la carte. */
-export function createGroupLegend(host: HTMLElement, onRemove?: (id: string) => void) {
-  function render(orgs: LegendOrg[]) {
+export function createGroupLegend(host: HTMLElement, onRemove?: (id: string) => void, onClear?: () => void) {
+  function render(orgs: LegendOrg[], overlap = false) {
     host.innerHTML = "";
     host.hidden = orgs.length === 0;
+    if (orgs.length > 1) host.appendChild(superposedHead(orgs.length, overlap, onClear));
     orgs.forEach((o) => {
       const block = document.createElement("div");
       block.className = "gl-org";
