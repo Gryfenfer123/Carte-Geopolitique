@@ -102,6 +102,12 @@ async function preparer(): Promise<void> {
   if (!cache.elements.size) for (const x of e) cache.elements.set(x.i, x);
 }
 
+/** Ouvre directement la fiche complète d'un bien, sans passer par la carte (liens depuis l'encyclopédie). */
+export async function ouvrirFicheBien(id: number): Promise<void> {
+  const [{ ouvrirEcranElement }] = await Promise.all([import("./ficheElement"), preparer()]);
+  ouvrirEcranElement("patrimoine", String(id), carteUnesco);
+}
+
 export function apercuBien(id: number, composante?: string): void {
   void Promise.all([preparer(), ficheBien(id)])
     .then(([, f]) => {
