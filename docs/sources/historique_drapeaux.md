@@ -8,7 +8,7 @@ Fichier **généré** par `scripts/historique/generer_doc_drapeaux.py` (ne pas l
 
 Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (réponse Wikidata), `commons_drapeaux_brut.json` (réponse Commons), `drapeaux_ecartes.json` (énoncés écartés et raison). **Emblèmes** (bannière, étendard, blason, emblème, sceau) : un fichier n'est retenu que si Wikidata (P41, P94, P158) ET l'encadré (infobox) de l'article Wikipédia de l'État donnent le même fichier ; données brutes `wikidata_emblemes_brut.json`, `wikipedia_infobox_brut.json` ; résultat `emblemes_candidats.json`.
 
-## Drapeaux retenus : 785 périodes pour 584 États
+## Drapeaux retenus : 789 périodes pour 588 États
 
 | État (nom Cliopatria) | Identifiant Wikidata | Période | Nature | Fichier Commons | Licence |
 |---|---|---|---|---|---|
@@ -189,7 +189,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | East Timor | Q574 | 2006–… | drapeau associé (non daté) | [Flag of East Timor](https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg) | PD-shape |
 | Eastern Ganga Kingdom | Q250515 | 1056–1351 | blason (non daté) | [Eastern Ganga fanam Chodaganga](https://commons.wikimedia.org/wiki/File:Eastern_Ganga_fanam_Chodaganga.png) | cc-by-sa-4.0 |
 | Eastern Hungarian Kingdom | Q625380 | 1526–1569 | drapeau associé (non daté) — source unique | [Flag of John I of Hungary](https://commons.wikimedia.org/wiki/File:Flag_of_John_I_of_Hungary.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
-| Eastern Roman Empire | Q12544 | 395–632 | drapeau associé (non daté) — source unique | [Byzantine imperial flag, 14th century](https://commons.wikimedia.org/wiki/File:Byzantine_imperial_flag%2C_14th_century.svg) | cc-by-sa-3.0 |
+| Eastern Roman Empire | Q12544 | 395–632 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
 | Electorate of Baden | Q637238 | 1803–1805 | drapeau associé (non daté) | [Banner of Baden (3^2)](https://commons.wikimedia.org/wiki/File:Banner_of_Baden_%283%5E2%29.svg) | PD-self |
 | Electorate of Brandenburg / Margraviate of Brandenburg | Q148499 | 1260–1617 | drapeau associé (non daté) | [Pabellon de Brandeburgo (c. 1684)](https://commons.wikimedia.org/wiki/File:Pabellon_de_Brandeburgo_%28c._1684%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Electorate of Hanover | Q706018 | 1709–1802 | drapeau associé (non daté) | [Flag of Hanover (1692)](https://commons.wikimedia.org/wiki/File:Flag_of_Hanover_%281692%29.svg) | Cc-by-sa-2.5 |
@@ -464,6 +464,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Mexico | nom:Mexico | 1968–… | drapeau daté | [Flag of Mexico](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Micronesia | Q3359409 | 1979–… | drapeau daté | [Flag of the Federated States of Micronesia](https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Ming Dynasty | Q9903 | 1368–1643 | sceau (non daté) — source unique | [Seal of Ming dynasty](https://commons.wikimedia.org/wiki/File:Seal_of_Ming_dynasty.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Mongol Empire | Q12557 | 1206–1293 | reconstitution moderne | [Reconstitution Empire mongol](https://crwflags.com/FOTW/flags/mn-early.html) | CC0 (dessin du projet) |
 | Mongolia | Q711 | 1945–1992 | drapeau daté | [Flag of the Mongolian People's Republic (1945–1992)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Mongolian_People%27s_Republic_%281945%E2%80%931992%29.svg) | PD-self |
 | Mongolia | Q711 | 1992–2011 | drapeau daté | [Flag of Mongolia (1992–2011)](https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia_%281992%E2%80%932011%29.svg) | PD-self |
 | Mongolia | Q711 | 2011–… | drapeau daté | [Flag of Mongolia](https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
@@ -662,6 +663,8 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Rhodesia | Q217169 | 1964–1968 | drapeau daté | [Flag of Rhodesia (1964–1968)](https://commons.wikimedia.org/wiki/File:Flag_of_Rhodesia_%281964%E2%80%931968%29.svg) | PD-UK-Gov |
 | Rhodesia | Q217169 | 1968–1979 | drapeau daté | [Flag of Rhodesia (1968–1979)](https://commons.wikimedia.org/wiki/File:Flag_of_Rhodesia_%281968%E2%80%931979%29.svg) | PD-UK-Gov |
 | Riograndense Republic | Q162192 | 1836–1844 | drapeau associé (non daté) | [Flag of Piratini Republic](https://commons.wikimedia.org/wiki/File:Flag_of_Piratini_Republic.svg) | PD-user |
+| Roman Empire | nom:Roman Empire | -31–394 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
+| Roman Republic | nom:Roman Republic | -500–-32 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
 | Romania | nom:Romania | 1989–… | drapeau daté | [Flag of Romania](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | PD-simple |
 | Russian Empire | Q34266 | 1858–1896 | drapeau daté | [Flag of Russia (1858–1896)](https://commons.wikimedia.org/wiki/File:Flag_of_Russia_%281858%E2%80%931896%29.svg) | PD-RU-exempt |
 | Russian Empire | Q34266 | 1896–1917 | drapeau daté | [Flag of Russia](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | PD-shape |
@@ -790,6 +793,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Vanuatu | Q686 | 1980–… | drapeau associé (non daté) | [Flag of Vanuatu](https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg) | PD-ineligible |
 | Vermont Republic | Q1649602 | 1783–1790 | drapeau associé (non daté) | [Flag of the Vermont Republic](https://commons.wikimedia.org/wiki/File:Flag_of_the_Vermont_Republic.svg) | PD-user-en |
 | Vichy France | Q69808 | 1940–1943 | drapeau associé (non daté) | [Flag of France](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | PD-simple |
+| Western Roman Empire | Q42834 | 395–475 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
 | Yugoslav Partisans | Q155198 | 1943–1946 | drapeau daté | [Flag of Yugoslavia (1943–1946)](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_%281943%E2%80%931946%29.svg) | PD-ineligible |
 | Zaire | Q6500954 | 1971–1997 | drapeau daté | [Flag of Zaire (1971–1997)](https://commons.wikimedia.org/wiki/File:Flag_of_Zaire_%281971%E2%80%931997%29.svg) | PD-ineligible |
 | Zambia | Q953 | 1964–1996 | drapeau daté | [Flag of Zambia (1964–1996)](https://commons.wikimedia.org/wiki/File:Flag_of_Zambia_%281964%E2%80%931996%29.svg) | PD-Zambia |
@@ -798,7 +802,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Zimbabwe Rhodesia | Q890120 | 1979–1979 | drapeau daté | [Flag of Zimbabwe Rhodesia (1979)](https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe_Rhodesia_%281979%29.svg) | PD-UK-Gov |
 | Éire | Q5306909 | 1937–… | drapeau daté | [Flag of Ireland](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 
-## Liste établie à la main, avec ses sources (146 lignes)
+## Liste établie à la main, avec ses sources (151 lignes)
 
 Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dates d'adoption et Flags of the World (FOTW) ; quand les deux diffèrent, on garde la plus récente (les deux s'accordent alors sur l'usage). Fiabilité : tertiaire (Wikipédia) et spécialisée (FOTW, association de vexillologie).
 
@@ -950,8 +954,13 @@ Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dat
 | Joseon | 1883–1896 | drapeau | Flag of Korea (1882–1910).svg | [1](https://crwflags.com/FotW/FLAGS/kr_hist.html) · [2](https://en.wikipedia.org/wiki/Flag_of_South_Korea)  |
 | Teutonic Order | 1236–1524 | banniere | Flag of the State of the Teutonic Order.svg | [1](https://crwflags.com/fotw/flags/de_to.html)  |
 | Duchy of Brittany | 1316–1491 | blason | Arms of Jean III de Bretagne.svg | [1](https://crwflags.com/fotw/flags/fr-bz-du.html) · [2](https://en.wikipedia.org/wiki/File:Arms_of_Jean_III_de_Bretagne.svg) hermine plain, adoptée en 1316 par le duc Jean III |
+| Roman Republic | -500–-32 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
+| Roman Empire | -31–394 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
+| Western Roman Empire | 395–475 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
+| Eastern Roman Empire | 395–632 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
+| Mongol Empire | 1206–1293 | reconstitution | Reconstitution_Empire_mongol.svg | [1](https://crwflags.com/FOTW/flags/mn-early.html) Dessin du projet d'après le modèle envoyé par Martin. FOTW : les chroniques décrivent des bannières blanches et noires à neuf queues ; le drapeau bleu est moderne. |
 
-## Énoncés écartés : 864
+## Énoncés écartés : 865
 
 | Raison | Nombre |
 |---|---|
@@ -983,6 +992,7 @@ Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dat
 | période 1972–1977 hors de l'existence de l'État sur la carte | 1 |
 | période 1977–2011 hors de l'existence de l'État sur la carte | 1 |
 | période 1961–1961 hors de l'existence de l'État sur la carte | 1 |
+| refusé à la relecture : drapeau du XIVe siècle affiché pour les années 395 à 632 | 1 |
 | période 1936–1938 hors de l'existence de l'État sur la carte | 1 |
 | période 1977–1981 hors de l'existence de l'État sur la carte | 1 |
 | période 1896–1950 hors de l'existence de l'État sur la carte | 1 |

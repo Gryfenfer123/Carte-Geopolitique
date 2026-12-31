@@ -55,7 +55,8 @@ for (const [q, liste] of Object.entries(dr.parQid)) {
       verifier(statSync(f).size <= 60_000, `${nom} : ${fichier} trop lourd`);
     }
     verifier(LICENCE_LIBRE.test(licence), `${nom} : licence non libre « ${licence} »`);
-    verifier(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(page) && titre.length > 3, `${nom} : page Commons ou titre manquant`);
+    // Dessin du projet (« Reconstitution … ») : la page est la source documentaire, pas une page Commons.
+    verifier((/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(page) || (/^Reconstitution_.*\.svg$/.test(fichier) && /^https:\/\/crwflags\.com\//.test(page))) && titre.length > 3, `${nom} : page de source ou titre manquant`);
     if (i > 0) {
       const prec = tri[i - 1];
       const finPrec = prec[1] ?? Infinity;
