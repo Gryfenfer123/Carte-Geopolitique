@@ -110,14 +110,14 @@ export function creerScene(hote: HTMLElement, choisir: (cle: string | null) => v
   };
 
   const observateur = new ResizeObserver(() => {
-    const { clientWidth: l, clientHeight: h } = hote;
+    const { clientWidth: l, clientHeight: h } = toile; // la toile rétrécit quand le lecteur d'animation est ouvert
     if (!l || !h) return;
     rendu.setSize(l, h, false);
     camera.aspect = l / h;
     camera.updateProjectionMatrix();
     dessiner();
   });
-  observateur.observe(hote);
+  observateur.observe(toile);
 
   const detruire = (): void => {
     observateur.disconnect();

@@ -1,0 +1,50 @@
+[
+{"cle":"circulation","titre":"La circulation du sang","couches":["coeur","artere","veine"],"etapes":[
+{"titre":"Retour au cœur","texte":"Le sang pauvre en oxygène revient de tout le corps par les deux veines caves, supérieure et inférieure.","pieces":["veine-cave-superieure","veine-cave-inferieure"]},
+{"titre":"Oreillette droite","texte":"Il entre dans l'oreillette droite, qui se contracte pour compléter le remplissage du ventricule droit à travers la valve tricuspide.","pieces":["oreillette-parois","oreillettes","valve-tricuspide"]},
+{"titre":"Vers les poumons","texte":"Le ventricule droit éjecte le sang dans le tronc pulmonaire. Ces artères transportent du sang pauvre en oxygène : elles sont donc dessinées en bleu.","pieces":["ventricule-parois","valve-pulmonaire","tronc-pulmonaire","arteres-segmentaires-poumon"]},
+{"titre":"Échanges dans les poumons","texte":"Autour des alvéoles, le sang se charge en oxygène et rejette le gaz carbonique.","pieces":["arteres-segmentaires-poumon"],"schema":"alveole"},
+{"titre":"Retour par les veines pulmonaires","texte":"Quatre veines pulmonaires ramènent le sang riche en oxygène (en rouge) à l'oreillette gauche.","pieces":["veines-pulmonaires"]},
+{"titre":"Ventricule gauche","texte":"Le sang passe la valve mitrale et remplit le ventricule gauche, à la paroi la plus épaisse.","pieces":["valve-mitrale","ventricule-parois","ventricules-cavites"]},
+{"titre":"Vers tout le corps","texte":"Le ventricule gauche l'éjecte par la valve aortique dans l'aorte, qui le distribue aux organes. Dans les capillaires, il cède son oxygène, puis revient par les veines.","pieces":["valve-aortique","aorte-ascendante","arc-aorte","aorte-thoracique","aorte-abdominale"]}
+]},
+{"cle":"respiration","titre":"La respiration","couches":["respiratoire","muscle-profond","digestif"],"etapes":[
+{"titre":"Inspiration","texte":"Le diaphragme se contracte et descend, les intercostaux externes soulèvent les côtes : le thorax s'agrandit, la pression dans les poumons baisse et l'air entre.","pieces":["diaphragme","intercostaux-externes"]},
+{"titre":"Entrée de l'air","texte":"L'air passe par le nez, où il est réchauffé, humidifié et filtré, puis par le pharynx et le larynx.","pieces":["cartilages-nez","pharynx","epiglotte","cartilage-thyroide","cartilage-cricoide"]},
+{"titre":"Trachée et bronches","texte":"La trachée se divise en deux bronches, qui se ramifient de plus en plus jusqu'aux bronchioles.","pieces":["trachee","bronches-principales","bronches-segmentaires"]},
+{"titre":"Échanges gazeux","texte":"Dans les alvéoles, l'oxygène passe vers le sang et le gaz carbonique passe vers l'air, par simple diffusion.","pieces":["bronches-segmentaires"],"schema":"alveole"},
+{"titre":"Expiration","texte":"Au repos, elle est passive : le diaphragme se relâche, les poumons élastiques se rétractent et l'air sort. En forçant, les muscles abdominaux et intercostaux internes aident.","pieces":["diaphragme","intercostaux-internes","oblique-externe","trachee"]}
+]},
+{"cle":"digestion","titre":"La digestion","couches":["digestif"],"etapes":[
+{"titre":"Bouche","texte":"Les dents broient les aliments. La salive les humecte et son amylase commence à digérer l'amidon.","pieces":["bouche","incisives","canines","premolaires","molaires","langue","glande-submandibulaire","glande-sublinguale"]},
+{"titre":"Déglutition","texte":"Le bol alimentaire traverse le pharynx puis descend l'œsophage, poussé par des contractions en vague.","pieces":["pharynx","oesophage"]},
+{"titre":"Estomac","texte":"L'acide et la pepsine commencent à digérer les protéines ; le brassage forme le chyme, qui passe peu à peu dans l'intestin en 2 à 4 heures.","pieces":["estomac"]},
+{"titre":"Bile et suc pancréatique","texte":"Dans le duodénum arrivent la bile (fabriquée par le foie, stockée dans la vésicule), qui facilite la digestion des graisses, et les enzymes du pancréas.","pieces":["foie","vesicule-biliaire","voies-biliaires","pancreas","duodenum"]},
+{"titre":"Absorption","texte":"Jéjunum et iléon terminent la digestion et absorbent l'essentiel des nutriments. Sucres et acides aminés gagnent le foie par la veine porte ; la plupart des graisses passent par la lymphe.","pieces":["jejunum","ileon"]},
+{"titre":"Gros intestin","texte":"Le côlon absorbe l'eau et les sels ; ses bactéries fabriquent des vitamines ; les selles se forment.","pieces":["caecum","appendice","colon-ascendant","colon-transverse","colon-descendant"]},
+{"titre":"Élimination","texte":"Les selles sont stockées dans le rectum puis évacuées par le canal anal, contrôlé par deux sphincters.","pieces":["rectum"]}
+]},
+{"cle":"nerveux","titre":"Le message nerveux et le réflexe","couches":["nerf"],"etapes":[
+{"titre":"Au repos","texte":"La membrane d'un neurone au repos porte une tension d'environ −70 millivolts, entretenue par des pompes à ions.","pieces":["moelle"],"schema":"potentiel"},
+{"titre":"Potentiel d'action","texte":"Si le seuil (environ −55 mV) est atteint, des canaux à sodium s'ouvrent : la tension monte vers +30 mV, puis des canaux à potassium la ramènent. Le signal est « tout ou rien » et dure environ 2 millisecondes.","pieces":["moelle"],"schema":"potentiel"},
+{"titre":"Propagation","texte":"Le signal se propage le long de l'axone. Quand il est entouré de myéline, il saute d'un nœud au suivant, beaucoup plus vite.","pieces":["moelle"]},
+{"titre":"Réflexe","texte":"Dans un réflexe simple, le neurone sensitif entre par l'arrière de la moelle et agit directement sur un neurone moteur de la corne ventrale, sans attendre le cerveau.","pieces":["moelle"]},
+{"titre":"Sensation consciente","texte":"D'autres messages montent par le thalamus jusqu'au gyrus postcentral, où la sensation devient consciente.","pieces":["moelle","bulbe","thalamus","gyrus-postcentral"]},
+{"titre":"Mouvement volontaire","texte":"L'ordre part du gyrus précentral et descend vers la moelle ; le cervelet compare et corrige.","pieces":["gyrus-precentral","cervelet","pont","bulbe","moelle"]}
+]},
+{"cle":"rein","titre":"Le rein et le néphron","couches":["urinaire","artere","veine"],"etapes":[
+{"titre":"Arrivée du sang","texte":"Les artères rénales apportent aux reins environ un quart du sang pompé par le cœur au repos.","pieces":["artere-renale","rein"]},
+{"titre":"Filtration","texte":"Dans le glomérule, la pression pousse l'eau et les petites molécules à travers un filtre : environ 180 litres de filtrat par jour chez l'homme. Les cellules du sang et la plupart des protéines restent dans le sang.","pieces":["rein"],"schema":"nephron-filtration"},
+{"titre":"Réabsorption","texte":"Le long du tubule, l'organisme reprend environ 99 % du filtrat : eau, sodium, glucose. Le tube proximal, à bordure en brosse, fait une grande part du travail.","pieces":["rein"],"schema":"nephron-reabsorption"},
+{"titre":"Sécrétion et ajustement","texte":"Des substances sont aussi rejetées du sang vers le tubule. Dans le tube collecteur, l'hormone antidiurétique règle la quantité d'eau reprise.","pieces":["rein"],"schema":"nephron-secretion"},
+{"titre":"Retour du sang","texte":"Le sang épuré repart par les veines rénales vers la veine cave inférieure.","pieces":["veine-renale","veine-cave-inferieure"]},
+{"titre":"Évacuation de l'urine","texte":"Un à deux litres d'urine par jour descendent par les uretères jusqu'à la vessie, puis sortent par l'urètre.","pieces":["uretere","vessie","uretre"]}
+]},
+{"cle":"hormones","titre":"La régulation par les hormones","couches":["endocrinien","urinaire","digestif","nerf"],"etapes":[
+{"titre":"Le chef d'orchestre","texte":"L'hypothalamus surveille l'état du corps et commande l'hypophyse.","pieces":["hypothalamus","hypophyse"]},
+{"titre":"L'axe du stress","texte":"L'hypophyse libère l'ACTH, qui pousse le cortex des surrénales à sécréter le cortisol.","pieces":["hypophyse","surrenale"]},
+{"titre":"Rétrocontrôle","texte":"Quand le résultat est atteint, le signal de départ est freiné : c'est le rétrocontrôle négatif, qui maintient l'équilibre.","pieces":["hypothalamus","hypophyse","surrenale"]},
+{"titre":"Eau du corps","texte":"Si le sang devient trop concentré, l'hormone antidiurétique libérée par la posthypophyse fait retenir de l'eau par les reins.","pieces":["hypothalamus","hypophyse","rein"]},
+{"titre":"Sucre du sang","texte":"Après un repas, le pancréas libère l'insuline ; quand le sucre baisse, le glucagon prend le relais.","pieces":["pancreas"]}
+]}
+]

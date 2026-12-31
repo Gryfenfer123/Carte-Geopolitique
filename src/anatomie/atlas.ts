@@ -6,6 +6,7 @@ import { decoder, lirePiece, type Catalogue, type Structure } from "./modele";
 import { CORPS, COUCHES, COULEURS_PROPRES, ETAPES, REGIONS, VUES, nomCouche, nomRegion, type Region } from "./reperes";
 import { chercher } from "./recherche";
 import { creerScene } from "./scene3d";
+import { creerLecteur, type Etape, type Parcours } from "./lecteur";
 
 const RACINE = `${import.meta.env.BASE_URL}data/anatomie/`;
 
@@ -35,6 +36,7 @@ export async function ouvrirAtlas(): Promise<void> {
   const reponse = await fetch(`${RACINE}modele/catalogue.json`);
   if (!reponse.ok) throw new Error("Catalogue anatomique introuvable.");
   const catalogue = (await reponse.json()) as Catalogue;
+  const animations = await fetch(`${RACINE}parcours.json`).then((r) => (r.ok ? (r.json() as Promise<Parcours[]>) : []));
   await ouvrirOutil({
     nom: "Anatomie et fonctionnement du corps humain",
     retour: "Retour à la Santé",
@@ -45,7 +47,7 @@ export async function ouvrirAtlas(): Promise<void> {
     aide: "Outil pédagogique, pas un outil de diagnostic. L'anatomie varie d'une personne à l'autre.",
     legende: () => el("div"),
     autour: (cle) => ({ avant: identification(catalogue, cle) }),
-    apres: (contexte) => monter(catalogue, contexte),
+    apres: (contexte) => monter(catalogue, animations, contexte),
   });
 }
 
@@ -67,7 +69,7 @@ function identification(catalogue: Catalogue, cle: string): Node[] {
   return [bloc];
 }
 
-function monter(catalogue: Catalogue, contexte: Contexte): void {
+function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte): void {
   const parCle = new Map(catalogue.structures.map((s) => [s.c, s]));
   const fichierDe = new Map<string, string>();
   for (const [f, { pieces }] of Object.entries(catalogue.fichiers)) for (const p of pieces) fichierDe.set(p[0], f);
@@ -78,6 +80,8 @@ function monter(catalogue: Catalogue, contexte: Contexte): void {
   let isolee: string[] | null = null;
   let choisies: string[] = [];
   let opacitePeau = 1;
+  /** Structures mises en avant par l'animation en cours : le reste devient translucide. */
+  let animees: Set<string> | null = null;
 
   const bloc = el("div", "an-atlas");
   const panneau = el("div", "an-panneau");
@@ -142,16 +146,17 @@ function monter(catalogue: Catalogue, contexte: Contexte): void {
   const appliquer = (): void => {
     for (const [cle, m] of scene.pieces) {
       const s = parCle.get(lirePiece(cle).structure);
-      m.visible = isolee ? isolee.includes(cle) : !!s && !masquees.has(cle) && s.s.some((c) => allumees.has(c));
+      const enAvant = !!s && !!animees?.has(s.c);
+      m.visible = isolee ? isolee.includes(cle) : enAvant || (!!s && !masquees.has(cle) && s.s.some((c) => allumees.has(c)));
       const peau = s?.c === "peau" && !isolee;
-      const opacite = peau ? opacitePeau : 1;
+      const opacite = animees && !enAvant ? 0.12 : peau ? opacitePeau : 1;
       if (m.material.opacity !== opacite) {
         m.material.opacity = opacite;
         m.material.transparent = opacite < 1;
         m.material.depthWrite = opacite >= 1;
         m.material.needsUpdate = true;
       }
-      m.material.emissive.setHex(choisies.includes(cle) ? 0xb06a00 : 0x000000);
+      m.material.emissive.setHex(choisies.includes(cle) ? 0xb06a00 : enAvant ? 0x6a4a00 : 0x000000);
     }
     scene.dessiner();
   };
@@ -219,6 +224,38 @@ function monter(catalogue: Catalogue, contexte: Contexte): void {
     if (b) scene.cadrer({ min: [b.min[0] - 40, b.min[1] - 40, b.min[2] - 40], max: [b.max[0] + 40, b.max[1] + 40, b.max[2] + 40] });
     vue.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
+
+  // ---- Animations -----------------------------------------------------------
+  async function montrerEtape(e: Etape): Promise<void> {
+    animees = new Set(e.pieces);
+    const fichiers = [...fichierDe].filter(([piece]) => animees?.has(lirePiece(piece).structure)).map(([, f]) => f);
+    try {
+      await Promise.all([...new Set(fichiers)].map(charger));
+    } catch {
+      etat.textContent = "Une partie du modèle n'a pas pu être chargée (connexion ?).";
+    }
+    appliquer();
+    const cles = [...scene.pieces.keys()].filter((c) => e.pieces.includes(lirePiece(c).structure));
+    const b = scene.boiteDe(cles);
+    if (b) scene.cadrer({ min: [b.min[0] - 60, b.min[1] - 60, b.min[2] - 60], max: [b.max[0] + 60, b.max[1] + 60, b.max[2] + 60] }, [0, 0, 1]);
+  }
+  const lecteur = creerLecteur(
+    (e) => void montrerEtape(e),
+    () => {
+      animees = null;
+      appliquer();
+    },
+  );
+  const lancerParcours = (p: Parcours): void => {
+    selectionner([]);
+    isolee = null;
+    masquees.clear();
+    allumees.clear();
+    for (const c of p.couches) allumees.add(c);
+    cocher();
+    void actualiser().then(() => lecteur.ouvrir(p));
+    vue.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
 
   // ---- Panneau --------------------------------------------------------------
   const section = (titre: string, ouverte: boolean): HTMLElement => {
@@ -337,6 +374,16 @@ function monter(catalogue: Catalogue, contexte: Contexte): void {
   choixRegions.append(...REGIONS.map((r) => bouton(r.nom, "btn-small", () => allerRegion(r))));
   regions.append(choixRegions, listeRegion);
 
+  // Animations et notions
+  const anims = section("Animations", large);
+  const listeAnims = el("div", "an-rangee");
+  listeAnims.append(...animations.map((p) => bouton(p.titre, "btn-small", () => lancerParcours(p))));
+  anims.append(listeAnims);
+  const notions = section("Comprendre le corps humain", false);
+  const listeNotions = el("div", "an-liste");
+  for (const [cle, f] of Object.entries(contexte.fiches)) if (cle.startsWith("theme-")) listeNotions.append(bouton(f.titre, "an-resultat", () => contexte.ouvrir(cle, null)));
+  notions.append(listeNotions);
+
   // Commandes sous la main
   const barre = el("div", "an-commandes");
   barre.append(
@@ -351,7 +398,7 @@ function monter(catalogue: Catalogue, contexte: Contexte): void {
   );
 
   const zone = el("div", "an-zone");
-  vue.append(etat, bulle, carte);
+  vue.append(etat, bulle, carte, lecteur.boite);
   zone.append(barre, vue, el("p", "an-note", "Glisser : tourner · Molette ou pincement : zoomer · Clic droit ou deux doigts : déplacer"));
   bloc.append(panneau, zone);
   contexte.scene.append(bloc);

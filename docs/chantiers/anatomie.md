@@ -4,19 +4,18 @@ Demande de Martin (2026-12-31) : atlas interactif « Anatomie et fonctionnement 
 
 Modèle 3D retenu : BodyParts3D 4.0 (DBCLS, CC BY 4.0), corps masculin adulte. **Absents du modèle** : muscles de la mimique et de la mastication, droit de l'abdomen, grand dorsal, surface des poumons, côlon sigmoïde, carotide externe, jugulaire externe, nerfs des membres, plexus, système lymphatique, thyroïde et parathyroïdes, oreille moyenne et interne, appareil féminin. Ne jamais présenter ces systèmes comme complets tant qu'ils manquent. Attention : la liste « Structures sans pièce » du script confirme grand dorsal, carotide externe, jugulaire externe, côlon sigmoïde.
 
-## État au 2026-12-31 (branche `claude/anatomie`, pas encore sur `main`)
+## État au 2026-12-31 (version 1)
 
-Fait et vu fonctionner en local (ordinateur de Martin) : dossier « Santé » (`anatomie_v1` **exécutée** et contrôlée), carte d'accès, atlas 3D (couches, étapes, recherche, sélection, fiche centrale). `npm run build` passe.
+Fait et vu en local : dossier « Santé » (`anatomie_v1` exécutée et contrôlée), atlas 3D (couches, étapes, vues, régions, recherche, sélection, isoler), 195 fiches rédigées, 10 pages « Comprendre », 6 animations (`parcours.json`, lecteur `lecteur.ts`, schémas `schemas.ts`), largeur téléphone, thème Nuit.
 
-Non vérifié : boutons de vues et de régions, isoler/masquer, mode modification, téléphone/tablette, thème Nuit, site en ligne.
+Non vérifié : modification des fiches en mode édition (demande une connexion), tablette, vrai téléphone.
 
 ## Suite
 
-1. Rédiger les fiches (`scripts/anatomie/fiches/*.txt`, une seule rédigée sur 190) à partir d'OpenStax Anatomy and Physiology 2e (reformuler), puis `node scripts/anatomie/construire-fiches.mjs`. Sources dans `docs/sources/anatomie.md`.
-2. Animations avec lecteur (circulation, respiration, digestion, nerfs/réflexe, néphron, hormones) ; voir `src/cellule/lecteur.ts`.
-3. « Comprendre le corps humain » ; vues détaillées pour ce qui manque au modèle (peau, alvéoles, néphron, œil, oreille, appareil féminin).
-4. Vérifier : « Hors région » signalé par `construire-modele.mjs` (la plupart sont des seuils larges ; à revoir : veines métacarpiennes dorsales FJ2186/FJ2199 placées très bas par le modèle).
-5. `docs/ARCHITECTURE.md`, `docs/BASE_DE_DONNEES.md`, tests finaux, fusion dans `main`, contrôle du déploiement.
+1. Fiches « à compléter » (5) et pages Sommeil / Vieillissement à étoffer avec une source.
+2. Vues détaillées pour ce qui manque au modèle : peau, œil, oreille, coupe du cœur, appareil féminin ; systèmes absents (voir plus haut), avec une autre source de modèle (demander avant tout téléchargement).
+3. Noms français et latins à relire contre une source de nomenclature.
+4. Veines métacarpiennes dorsales FJ2186/FJ2199 placées très bas par le modèle : à revoir.
 
 ## Régénérer le modèle
 
