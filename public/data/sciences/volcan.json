@@ -1,0 +1,2482 @@
+{
+ "sources": [
+  {
+   "titre": "USGS, Volcanoes (Tilling), texte intégral",
+   "url": "https://pubs.usgs.gov/gip/volc/text.html"
+  },
+  {
+   "titre": "USGS, Principal Types of Volcanoes",
+   "url": "https://pubs.usgs.gov/gip/volc/types.html"
+  },
+  {
+   "titre": "USGS, Types of Volcanic Eruptions",
+   "url": "https://pubs.usgs.gov/gip/volc/eruptions.html"
+  },
+  {
+   "titre": "USGS, The Nature of Volcanoes",
+   "url": "https://pubs.usgs.gov/gip/volc/nature.html"
+  },
+  {
+   "titre": "USGS, Volcano Hazards Program Glossary",
+   "url": "https://www.usgs.gov/glossary/volcano-hazards-program-glossary"
+  },
+  {
+   "titre": "USGS, About Volcanoes",
+   "url": "https://www.usgs.gov/programs/VHP/about-volcanoes"
+  },
+  {
+   "titre": "USGS, What Are Volcano Hazards? (Fact Sheet 002-97)",
+   "url": "https://pubs.usgs.gov/fs/fs002-97/old%20html%20files/"
+  },
+  {
+   "titre": "USGS, Lava flows",
+   "url": "https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"
+  },
+  {
+   "titre": "USGS, Ashfall",
+   "url": "https://www.usgs.gov/programs/VHP/ashfall-most-widespread-and-frequent-volcanic-hazard"
+  },
+  {
+   "titre": "USGS, Pyroclastic flows",
+   "url": "https://www.usgs.gov/natural-hazards/volcano-hazards/pyroclastic-flows-move-fast-and-destroy-everything-their-path"
+  },
+  {
+   "titre": "USGS, Lahars",
+   "url": "https://www.usgs.gov/programs/VHP/lahars-move-rapidly-down-valleys-rivers-concrete"
+  },
+  {
+   "titre": "USGS, Volcanic gases",
+   "url": "https://www.usgs.gov/programs/VHP/volcanic-gases-can-be-harmful-health-vegetation-and-infrastructure"
+  },
+  {
+   "titre": "USGS, Landslides on volcanic cones",
+   "url": "https://www.usgs.gov/natural-hazards/volcano-hazards/landslides-are-common-tall-steep-and-weak-volcanic-cones"
+  },
+  {
+   "titre": "USGS, Comprehensive monitoring",
+   "url": "https://www.usgs.gov/programs/VHP/comprehensive-monitoring-provides-timely-warnings-volcano-reawakening"
+  },
+  {
+   "titre": "USGS, How can we tell when a volcano will erupt?",
+   "url": "https://www.usgs.gov/faqs/how-can-we-tell-when-a-volcano-will-erupt"
+  },
+  {
+   "titre": "USGS, Volcanism in a Plate Tectonics Perspective",
+   "url": "https://pubs.usgs.gov/gip/19/downloads/Appendixes/I_Volcanism%20in%20a%20Plate%20Tectonics%20Perspective.pdf"
+  },
+  {
+   "titre": "USGS, This Dynamic Earth : Hotspots",
+   "url": "https://pubs.usgs.gov/gip/dynamic/hotspots.html"
+  },
+  {
+   "titre": "USGS, Laki and Eldgjá (Volcano Watch)",
+   "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-laki-and-eldgj-two-good-reasons-live-hawaii"
+  },
+  {
+   "titre": "USGS, Armero destroyed by lahars, 1985",
+   "url": "https://www.usgs.gov/media/images/armero-destroyed-lahars-nevado-del-ruiz-volcano-colombia"
+  },
+  {
+   "titre": "USGS, Kīlauea 2018 summit collapse and lower East Rift Zone eruption",
+   "url": "https://www.usgs.gov/volcanoes/kilauea/kilauea-2018-summit-collapse-and-lower-east-rift-zone-eruption"
+  },
+  {
+   "titre": "Smithsonian, Global Volcanism Program : volcans actifs",
+   "url": "https://volcano.si.edu/faq/index.cfm?question=activevolcanoes"
+  },
+  {
+   "titre": "Smithsonian GVP, Stromboli",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=211040"
+  },
+  {
+   "titre": "Smithsonian GVP, Etna",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=211060"
+  },
+  {
+   "titre": "Smithsonian GVP, Montagne Pelée",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=360120"
+  },
+  {
+   "titre": "Smithsonian GVP, Soufrière de Guadeloupe",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=360060"
+  },
+  {
+   "titre": "Smithsonian GVP, Piton de la Fournaise",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=233020"
+  },
+  {
+   "titre": "Smithsonian GVP, Mauna Loa",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=332020"
+  },
+  {
+   "titre": "Smithsonian GVP, Fujisan",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=283030"
+  },
+  {
+   "titre": "Smithsonian GVP, Pinatubo",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=273083"
+  },
+  {
+   "titre": "National Park Service, Eruption Classifications",
+   "url": "https://www.nps.gov/subjects/volcanoes/eruption-classifications.htm"
+  },
+  {
+   "titre": "National Park Service, Hawaiian Eruptions",
+   "url": "https://www.nps.gov/articles/000/hawaiian-style-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Strombolian Eruptions",
+   "url": "https://www.nps.gov/articles/000/strombolian-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Vulcanian Eruptions",
+   "url": "https://www.nps.gov/articles/000/vulcanian-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Plinian Eruptions",
+   "url": "https://www.nps.gov/articles/000/plinian-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Phreatic Eruptions",
+   "url": "https://www.nps.gov/articles/000/phreatic-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Phreatomagmatic Eruptions",
+   "url": "https://www.nps.gov/articles/000/phreatomagmatic-eruptions.htm"
+  },
+  {
+   "titre": "National Park Service, Volcanic Craters",
+   "url": "https://www.nps.gov/articles/000/volcanic-craters.htm"
+  },
+  {
+   "titre": "National Park Service, Calderas",
+   "url": "https://www.nps.gov/articles/000/calderas.htm"
+  },
+  {
+   "titre": "National Park Service, Anatomy of a Volcano",
+   "url": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+   "titre": "National Park Service, Shield Volcanoes",
+   "url": "https://www.nps.gov/articles/000/shield-volcanoes.htm"
+  },
+  {
+   "titre": "National Park Service, Composite Volcanoes",
+   "url": "https://www.nps.gov/articles/000/composite-volcanoes.htm"
+  },
+  {
+   "titre": "National Park Service, Cinder Cones",
+   "url": "https://www.nps.gov/articles/000/cinder-cones.htm"
+  },
+  {
+   "titre": "National Park Service, Volcanic Domes",
+   "url": "https://www.nps.gov/articles/000/domes.htm"
+  },
+  {
+   "titre": "National Park Service, Fissure Volcanoes",
+   "url": "https://www.nps.gov/articles/000/fissure-volcanoes.htm"
+  },
+  {
+   "titre": "British Geological Survey, Eruption styles",
+   "url": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/eruption-styles/"
+  },
+  {
+   "titre": "NOAA, Tsunami Generation: Volcanoes",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-volcanoes"
+  },
+  {
+   "titre": "NOAA (dépôt), Hard Lessons of the 2018 Indonesian Tsunamis",
+   "url": "https://repository.library.noaa.gov/view/noaa/45446/noaa_45446_DS1.pdf"
+  },
+  {
+   "titre": "NOAA Ocean Exploration, volcans sous-marins",
+   "url": "https://oceanexplorer.noaa.gov/ocean-fact/volcanoes/"
+  },
+  {
+   "titre": "Géorisques (ministère de la Transition écologique, BRGM), dossier volcanisme",
+   "url": "https://www.georisques.gouv.fr/consulter-les-dossiers-thematiques/volcanisme"
+  },
+  {
+   "titre": "BRGM, kit pédagogique La Réunion, fiches risques",
+   "url": "https://www.brgm.fr/sites/default/files/documents/2025-12/kit-pedagogique-reunion-fiches-risques.pdf"
+  },
+  {
+   "titre": "IPGP, Observatoire volcanologique du Piton de la Fournaise",
+   "url": "https://www.ipgp.fr/en/observation/ovs/ovpf/"
+  },
+  {
+   "titre": "Edmonds et al. (2019), Architecture and dynamics of magma reservoirs, Phil. Trans. R. Soc. A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6335485"
+  },
+  {
+   "titre": "INGV, Observatoire du Vésuve",
+   "url": "https://www.ingv.it/en/stampa-urp/ufficio-stampa/note-stampa/osservatorio-vesuviano-il-museo-del-primo-osservatorio-vulcanologico-del-mondo"
+  },
+  {
+   "titre": "Universalis, Volcanisme et volcanologie : prévention et surveillance",
+   "url": "https://www.universalis.fr/encyclopedie/volcanisme-et-volcanologie/6-prevention-et-surveillance/"
+  },
+  {
+   "titre": "ENS de Lyon (Planet-Terre), Le volcanisme, un acteur majeur de l'histoire de la Terre",
+   "url": "https://planet-terre.ens-lyon.fr/ressource/volcanisme-histoire-Terre.xml"
+  },
+  {
+   "titre": "Larousse, Volcanique (relief)",
+   "url": "https://www.larousse.fr/encyclopedie/divers/volcanique/102154"
+  },
+  {
+   "titre": "Larousse, Structure d'un volcan",
+   "url": "https://www.larousse.fr/encyclopedie/images/Structure_dun_volcan/1010260"
+  },
+  {
+   "titre": "Larousse, Cheminée volcanique",
+   "url": "https://www.larousse.fr/dictionnaires/francais/chemin%C3%A9e/15078"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "Lire le schéma du volcan",
+   "sections": [
+    {
+     "titre": "Ce que montre le dessin",
+     "lignes": [
+      {
+       "l": "Une coupe de principe",
+       "t": "Le volcan est coupé en deux pour montrer l'intérieur. Les tailles, les profondeurs et les couleurs sont choisies pour être lisibles : rien n'est à l'échelle."
+      },
+      {
+       "l": "Un volcan imaginaire",
+       "t": "Le dessin réunit sur un seul édifice des éléments que l'on trouve rarement tous ensemble : cratère, dôme, fissure, cône secondaire, coulée, panache."
+      },
+      {
+       "l": "En profondeur",
+       "t": "La chambre magmatique est dessinée comme une poche. En réalité, l'alimentation d'un volcan peut comporter plusieurs réservoirs superposés, faits surtout de cristaux avec un peu de liquide entre eux."
+      }
+     ]
+    },
+    {
+     "titre": "Les couleurs",
+     "lignes": [
+      {
+       "l": "Orange et rouge",
+       "t": "Magma en profondeur, lave en surface."
+      },
+      {
+       "l": "Bruns et beiges",
+       "t": "Roches du sous-sol et couches de l'édifice : brun sombre pour les laves refroidies, beige pour les cendres."
+      },
+      {
+       "l": "Gris",
+       "t": "Cendres, panache et dépôts d'éruption."
+      }
+     ]
+    },
+    {
+     "titre": "Degré de certitude",
+     "lignes": [
+      {
+       "l": "Ce qui est observé",
+       "t": "Le relief, les coulées, les dépôts et les gaz s'observent et se mesurent directement."
+      },
+      {
+       "l": "Ce qui est déduit",
+       "t": "L'intérieur est reconstitué à partir des séismes, des déformations du sol, des gaz et des roches rejetées. Ses contours restent des modèles."
+      }
+     ]
+    }
+   ]
+  },
+  "edifice": {
+   "titre": "L'édifice volcanique",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "C'est l'ensemble du relief construit autour des ouvertures par où sortent la lave, les fragments de roche et les gaz : le cône principal, ses cônes secondaires, ses dômes, ses coulées et ses dépôts."
+      },
+      {
+       "l": "Ce qui est commun à tous",
+       "t": "Tout volcan possède au moins une ouverture en surface et un conduit qui la relie au réservoir de magma. La forme du relief, elle, change beaucoup d'un volcan à l'autre."
+      }
+     ]
+    },
+    {
+     "titre": "Une ou plusieurs éruptions",
+     "lignes": [
+      {
+       "l": "Édifices construits en une fois",
+       "t": "Certains naissent d'une seule éruption, comme ceux de la chaîne des Puys, en Auvergne. On les dit monogéniques."
+      },
+      {
+       "l": "Édifices construits dans la durée",
+       "t": "Les stratovolcans, comme la montagne Pelée ou la Soufrière de Guadeloupe, résultent de nombreuses éruptions séparées par des périodes de repos. Un volcan composite peut rester actif des dizaines à des centaines de milliers d'années."
+      }
+     ]
+    },
+    {
+     "titre": "Un relief instable",
+     "lignes": [
+      {
+       "l": "Construction et destruction",
+       "t": "Un volcan grandit par accumulation, mais il peut aussi perdre une partie de son sommet ou de ses flancs par explosion, effondrement ou glissement."
+      }
+     ]
+    }
+   ]
+  },
+  "cone": {
+   "titre": "Le cône volcanique",
+   "sections": [
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "Accumulation",
+       "t": "À chaque éruption, la lave et les fragments retombent ou s'écoulent autour de l'ouverture. Leur empilement finit par former un relief plus ou moins conique."
+      },
+      {
+       "l": "Ce qui règle la pente",
+       "t": "Une lave fluide s'étale loin et donne des pentes très douces. Des fragments solides s'entassent près de l'ouverture : leur pente est celle d'un tas de matériaux meubles, environ 25 à 32° pour un cône de scories."
+      },
+      {
+       "l": "Consolidation",
+       "t": "Dans un volcan composite, la lave qui durcit dans les fissures forme des lames de roche, les dykes, qui renforcent le cône."
+      }
+     ]
+    },
+    {
+     "titre": "Différents types d'édifices",
+     "lignes": [
+      {
+       "l": "Cône de scories",
+       "t": "Petit cône raide fait de fragments de lave, souvent 100 à 150 m de haut."
+      },
+      {
+       "l": "Stratovolcan",
+       "t": "Grand cône aux pentes raides vers le sommet, fait de laves, de cendres et de blocs en alternance."
+      },
+      {
+       "l": "Volcan bouclier",
+       "t": "Très large et peu pentu, fait presque uniquement de coulées fluides."
+      },
+      {
+       "l": "Dôme de lave",
+       "t": "Masse épaisse et raide, sans vrai cône, posée sur l'ouverture."
+      }
+     ]
+    },
+    {
+     "titre": "À ne pas confondre",
+     "lignes": [
+      {
+       "l": "Forme et éruption",
+       "t": "La forme d'un volcan résume son histoire. Elle ne suffit pas à prévoir le style de sa prochaine éruption."
+      }
+     ]
+    }
+   ]
+  },
+  "cratere": {
+   "titre": "Le cratère",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Creux en forme de bol ou d'entonnoir, situé le plus souvent au sommet, juste au-dessus de l'ouverture qui rejette les matériaux volcaniques."
+      }
+     ]
+    },
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "Origine",
+       "t": "Il se forme pendant les éruptions, surtout sous l'effet des explosions."
+      },
+      {
+       "l": "Évolution",
+       "t": "Les éruptions suivantes peuvent l'agrandir, l'ébrécher, le combler ou y faire pousser un dôme. L'érosion finit par l'effacer."
+      }
+     ]
+    },
+    {
+     "titre": "Différents types de cratères",
+     "lignes": [
+      {
+       "l": "Cratère de cône de scories",
+       "t": "Creux circulaire simple au sommet, maintenu ouvert par les explosions."
+      },
+      {
+       "l": "Cratère sommital de volcan composite",
+       "t": "Souvent complexe : il peut contenir un lac, des fumerolles, un dôme de lave ou un glacier."
+      },
+      {
+       "l": "Maar",
+       "t": "Large cratère creusé dans le terrain d'origine, et non au sommet d'un cône, par des explosions liées à la rencontre du magma et de l'eau."
+      },
+      {
+       "l": "Cratère d'effondrement",
+       "t": "Petit creux aux parois raides, dû à l'affaissement du sol au-dessus d'un vide. Il n'est pas créé par une explosion."
+      }
+     ]
+    },
+    {
+     "titre": "Cratère ou caldera ?",
+     "lignes": [
+      {
+       "l": "Caldera",
+       "t": "Vaste dépression de plus d'un kilomètre de large environ, née de l'effondrement du sol quand une grosse éruption vide en partie le réservoir. Elle est bien plus large que les ouvertures qu'elle contient."
+      }
+     ]
+    }
+   ]
+  },
+  "conduit": {
+   "titre": "Le conduit volcanique principal",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Passage qui relie le réservoir de magma à l'ouverture en surface, appelée évent ou bouche éruptive."
+      }
+     ]
+    },
+    {
+     "titre": "Rôle dans la circulation du magma",
+     "lignes": [
+      {
+       "l": "Pourquoi le magma monte",
+       "t": "Le magma est moins dense que les roches solides qui l'entourent. Cette différence et la pression des gaz le poussent vers le haut, à travers les zones faibles de la croûte."
+      },
+      {
+       "l": "Ce qui se passe pendant la montée",
+       "t": "La pression baisse, et les gaz dissous forment des bulles. Si elles s'échappent facilement, la lave s'écoule. Si elles restent piégées dans un magma visqueux, elles peuvent le briser en fragments : l'éruption devient explosive."
+      },
+      {
+       "l": "La vitesse compte",
+       "t": "Un magma qui monte très lentement peut perdre ses gaz avant d'arriver en surface, et sortir sans explosion."
+      }
+     ]
+    },
+    {
+     "titre": "Relations avec les évents et les cratères",
+     "lignes": [
+      {
+       "l": "Évent",
+       "t": "C'est l'ouverture d'où sortent le magma ou les gaz. Un volcan peut en avoir plusieurs."
+      },
+      {
+       "l": "Cratère",
+       "t": "C'est le creux qui se forme autour et au-dessus de l'évent. Il appartient au relief, alors que le conduit est un passage souterrain."
+      },
+      {
+       "l": "Conduit bouché",
+       "t": "De la lave durcie peut former un bouchon. La pression des gaz augmente alors dessous : c'est une des causes des explosions vulcaniennes."
+      }
+     ]
+    },
+    {
+     "titre": "Limite du schéma",
+     "lignes": [
+      {
+       "l": "Une forme simplifiée",
+       "t": "Le conduit est dessiné comme un tube régulier. Le magma emprunte en réalité des fractures et des passages de formes variées."
+      }
+     ]
+    }
+   ]
+  },
+  "cheminee": {
+   "titre": "La cheminée volcanique",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Passage utilisé par les produits volcaniques pour atteindre la surface."
+      },
+      {
+       "l": "Cheminée ou conduit ?",
+       "t": "Les deux mots sont souvent employés l'un pour l'autre. Sur ce schéma, « cheminée » désigne la partie haute du passage, à l'intérieur du cône, et « conduit » la partie qui vient du réservoir."
+      }
+     ]
+    },
+    {
+     "titre": "Rôle et évolution",
+     "lignes": [
+      {
+       "l": "Pendant l'éruption",
+       "t": "Elle guide la lave, les gaz et les fragments jusqu'au cratère. Les produits rejetés s'accumulent autour de sa sortie."
+      },
+      {
+       "l": "Après l'éruption",
+       "t": "La lave restée dans la cheminée durcit. Plus résistante que le cône, elle peut être dégagée par l'érosion et former un relief isolé, appelé culot ou neck."
+      }
+     ]
+    }
+   ]
+  },
+  "conduits2": {
+   "titre": "Les conduits secondaires",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Passages qui se séparent du conduit principal, ou partent du réservoir, et mènent le magma vers les flancs."
+      },
+      {
+       "l": "Lien avec les fissures",
+       "t": "Ils suivent souvent des fractures. Quand la lave y durcit, elle forme un dyke : une lame de roche bien plus longue que large."
+      }
+     ]
+    },
+    {
+     "titre": "Conséquences",
+     "lignes": [
+      {
+       "l": "Éruptions de flanc",
+       "t": "Le magma peut sortir loin du sommet. Au Mauna Loa, à Hawaï, l'éruption de 2022 a commencé au sommet puis s'est déplacée vers des fissures de la zone de rift nord-est."
+      },
+      {
+       "l": "Un volcan plus solide",
+       "t": "Les dykes durcis renforcent la structure du cône."
+      }
+     ]
+    }
+   ]
+  },
+  "cheminee2": {
+   "titre": "La cheminée secondaire et son cône",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Sortie située sur le flanc ou au pied du volcan. Les matériaux qui s'y accumulent peuvent construire un petit cône, dit cône adventif."
+      },
+      {
+       "l": "Pourquoi une autre sortie ?",
+       "t": "Les éruptions ne passent pas toujours par le cratère principal : le magma peut trouver un passage plus facile sur le côté."
+      }
+     ]
+    },
+    {
+     "titre": "Caractéristiques",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Il s'agit souvent d'un cône de scories. On en trouve sur les flancs de volcans bien plus grands."
+      },
+      {
+       "l": "Coulées",
+       "t": "La lave d'un cône de scories sort souvent par une bouche située près de sa base, et non par le sommet."
+      }
+     ]
+    }
+   ]
+  },
+  "chambre": {
+   "titre": "La chambre magmatique",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Zone située sous un volcan où du magma est stocké avant une éruption."
+      },
+      {
+       "l": "Attention au dessin",
+       "t": "La poche unique et remplie de liquide est une simplification. Les systèmes réels peuvent être complexes et formés de plusieurs réservoirs."
+      }
+     ]
+    },
+    {
+     "titre": "Rôle dans le système volcanique",
+     "lignes": [
+      {
+       "l": "Stocker",
+       "t": "Le magma venu de plus bas s'y accumule, y refroidit lentement et change de composition quand des cristaux se forment."
+      },
+      {
+       "l": "Alimenter",
+       "t": "Quand la pression y augmente, le magma peut s'ouvrir un chemin vers la surface."
+      },
+      {
+       "l": "Et si elle se vide ?",
+       "t": "Lors d'une très grosse éruption, le réservoir peut se vider en partie. Le sol au-dessus s'effondre alors et forme une caldera."
+      }
+     ]
+    },
+    {
+     "titre": "Magma et gaz",
+     "lignes": [
+      {
+       "l": "Un mélange",
+       "t": "Le magma contient un liquide, des cristaux et des gaz, d'abord dissous. Les gaz ne représentent que quelques pour cent de sa masse, mais ils influencent fortement sa façon de couler et de monter."
+      },
+      {
+       "l": "Bulles",
+       "t": "Quand le liquide ne peut plus garder tout le gaz, des bulles se forment. Elles peuvent s'accumuler dans le haut du réservoir."
+      }
+     ]
+    },
+    {
+     "titre": "Réservoir ou zone de stockage ?",
+     "lignes": [
+      {
+       "l": "Vocabulaire courant",
+       "t": "L'institut géologique des États-Unis (USGS) emploie « chambre », « réservoir » et « zone de stockage » comme des synonymes."
+      },
+      {
+       "l": "Vocabulaire de la recherche récente",
+       "t": "« Réservoir » désigne toute la région qui contient du magma, même si les cristaux y dominent. « Chambre » évoque plutôt une poche surtout liquide. On parle de « bouillie cristalline » quand les cristaux forment une charpente presque rigide."
+      },
+      {
+       "l": "Zones de stockage",
+       "t": "Ce sont les différents niveaux où le magma peut s'arrêter. Ils peuvent être empilés et reliés de façon intermittente."
+      },
+      {
+       "l": "Exemple estimé",
+       "t": "Sous le mont Saint Helens, le haut du réservoir est estimé entre 4 et 6 km de profondeur. Cette valeur ne vaut que pour ce volcan."
+      }
+     ]
+    }
+   ]
+  },
+  "reservoirs": {
+   "titre": "Les zones de stockage profondes",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Autres niveaux où du magma s'arrête, plus bas ou à côté de la chambre principale."
+      },
+      {
+       "l": "Ce qu'on y trouve",
+       "t": "Surtout des cristaux, avec du liquide dispersé entre eux et des lentilles de liquide plus pures."
+      }
+     ]
+    },
+    {
+     "titre": "Ce que dit la recherche",
+     "lignes": [
+      {
+       "l": "Des systèmes étagés",
+       "t": "Selon les volcans, il peut s'agir de nappes empilées séparées par de la roche solide, comme en Islande, ou d'un ensemble très étendu en hauteur, comme sous les volcans des zones de subduction."
+      },
+      {
+       "l": "Des éruptions à plusieurs sources",
+       "t": "Une grande éruption peut puiser dans plusieurs poches de liquide plutôt que dans une seule grande chambre."
+      },
+      {
+       "l": "Une longue durée",
+       "t": "Le stockage peut durer de l'ordre de mille à un million d'années, alors que la remise en mouvement avant l'éruption est rapide à cette échelle."
+      }
+     ]
+    },
+    {
+     "titre": "Degré de certitude",
+     "lignes": [
+      {
+       "l": "Modèle",
+       "t": "Personne n'a vu ces zones directement. Leur forme est déduite des ondes sismiques, des déformations du sol et de l'étude des cristaux."
+      }
+     ]
+    }
+   ]
+  },
+  "fissures": {
+   "titre": "Les fissures",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Fracture allongée de la surface, par laquelle de la lave peut sortir."
+      },
+      {
+       "l": "Sous la surface",
+       "t": "Une fissure est alimentée par un dyke, une lame de magma qui monte dans une fracture. Si le dyke n'atteint pas la surface, le magma durcit en profondeur."
+      }
+     ]
+    },
+    {
+     "titre": "Caractéristiques",
+     "lignes": [
+      {
+       "l": "Pendant l'éruption",
+       "t": "La lave jaillit parfois sur toute la longueur : on parle de rideau de feu. De petits remparts de lave soudée peuvent se former sur les bords."
+      },
+      {
+       "l": "Où ?",
+       "t": "Dans les régions où la croûte s'étire, et sur les flancs des volcans boucliers."
+      },
+      {
+       "l": "Exemple",
+       "t": "En Islande, l'éruption du Laki (1783-1784) s'est produite le long d'un ensemble de fissures de 27 km."
+      }
+     ]
+    }
+   ]
+  },
+  "couches": {
+   "titre": "Les couches successives",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Empilement de coulées de lave refroidies, de cendres, de scories et de blocs, déposés éruption après éruption."
+      }
+     ]
+    },
+    {
+     "titre": "Lire les couches",
+     "lignes": [
+      {
+       "l": "Couches sombres",
+       "t": "Sur le schéma, elles représentent les laves refroidies."
+      },
+      {
+       "l": "Couches claires",
+       "t": "Elles représentent les cendres et les autres fragments. Une fois durcis, ces dépôts forment une roche appelée tuf."
+      },
+      {
+       "l": "Une archive",
+       "t": "En étudiant et en datant ces dépôts, les géologues reconstituent les éruptions passées. C'est l'une des bases pour estimer ce qu'un volcan peut faire à l'avenir."
+      }
+     ]
+    },
+    {
+     "titre": "Pas chez tous les volcans",
+     "lignes": [
+      {
+       "l": "Volcan composite",
+       "t": "L'alternance est typique de ce type d'édifice."
+      },
+      {
+       "l": "Volcan bouclier",
+       "t": "Il est fait presque seulement de coulées minces et étendues."
+      },
+      {
+       "l": "Limite du schéma",
+       "t": "Les vraies couches sont irrégulières, interrompues et recoupées par des dykes."
+      }
+     ]
+    }
+   ]
+  },
+  "roches": {
+   "titre": "Les roches autour du volcan",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Roches déjà en place avant le volcan. Le magma les traverse par leurs zones faibles."
+      }
+     ]
+    },
+    {
+     "titre": "Rôle",
+     "lignes": [
+      {
+       "l": "Un guide pour le magma",
+       "t": "Les fractures et les zones faibles de la croûte orientent sa montée."
+      },
+      {
+       "l": "Une source d'eau",
+       "t": "L'eau contenue dans le sous-sol peut être chauffée par le magma. Elle alimente des fumerolles et des sources chaudes, et peut provoquer des explosions de vapeur."
+      },
+      {
+       "l": "Des roches affaiblies",
+       "t": "L'eau chaude et acide transforme peu à peu les minéraux en argile. Les flancs perdent alors de leur solidité."
+      }
+     ]
+    }
+   ]
+  },
+  "coulee": {
+   "titre": "La coulée de lave",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Nappe ou langue de roche fondue qui s'écoule d'une ouverture sans explosion importante. La lave est émise entre 700 et 1 200 °C environ."
+      }
+     ]
+    },
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "D'où vient-elle ?",
+       "t": "Elle apparaît quand le magma arrive en surface après avoir perdu une bonne part de ses gaz, ou quand il est assez fluide pour les laisser partir."
+      },
+      {
+       "l": "Ce qui règle son avancée",
+       "t": "La viscosité, la pente, le débit à la sortie, et le fait que la lave s'étale en nappe ou suive un chenal ou un tunnel."
+      }
+     ]
+    },
+    {
+     "titre": "Comportement général",
+     "lignes": [
+      {
+       "l": "Refroidissement",
+       "t": "La surface durcit en premier. Dessous, la lave peut continuer à couler, parfois dans des tunnels qui la gardent chaude."
+      },
+      {
+       "l": "Vitesse des laves fluides",
+       "t": "Un front de basalte avance en général à moins de 1 km/h sur une pente douce et peut atteindre 10 km/h sur une pente forte. Dans un chenal ou un tunnel raide, la lave peut dépasser 30 km/h."
+      },
+      {
+       "l": "Portée",
+       "t": "Les coulées de basalte fluide peuvent s'étendre à des dizaines de kilomètres."
+      }
+     ]
+    },
+    {
+     "titre": "Composition et viscosité",
+     "lignes": [
+      {
+       "l": "Basalte",
+       "t": "Pauvre en silice (jusqu'à 52 % environ), chaud et fluide."
+      },
+      {
+       "l": "Andésite",
+       "t": "De 52 à 62 % de silice environ. Plus visqueuse, elle avance de quelques km/h au plus et dépasse rarement 8 km de long."
+      },
+      {
+       "l": "Dacite et rhyolite",
+       "t": "Plus de 62 % de silice. Très visqueuses, elles avancent de moins de quelques mètres par heure et construisent souvent des dômes."
+      }
+     ]
+    },
+    {
+     "titre": "Aspects de surface",
+     "lignes": [
+      {
+       "l": "Pahoehoe",
+       "t": "Surface lisse, ondulée ou plissée comme des cordes."
+      },
+      {
+       "l": "Aa",
+       "t": "Surface rugueuse, faite de débris anguleux."
+      },
+      {
+       "l": "Même lave, deux aspects",
+       "t": "Ces deux noms hawaïens décrivent des coulées de basalte. Ils parlent de la surface, pas de deux roches différentes."
+      }
+     ]
+    }
+   ]
+  },
+  "dome": {
+   "titre": "Le dôme de lave",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Masse de lave très visqueuse qui s'accumule sur l'ouverture au lieu de couler au loin."
+      }
+     ]
+    },
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "Croissance",
+       "t": "Il gonfle surtout de l'intérieur, poussé par la lave qui arrive. Sa surface froide se casse en blocs."
+      },
+      {
+       "l": "Durée",
+       "t": "Souvent quelques jours à quelques mois, en une seule phase d'activité."
+      },
+      {
+       "l": "Emplacement",
+       "t": "Dans un cratère, sur un flanc, dans une caldera, ou en groupe."
+      }
+     ]
+    },
+    {
+     "titre": "Un relief calme en apparence",
+     "lignes": [
+      {
+       "l": "Risque",
+       "t": "Un dôme peut s'effondrer ou exploser si les gaz s'accumulent ou si ses pentes deviennent trop raides. Cela peut déclencher des coulées pyroclastiques, de façon peu prévisible."
+      },
+      {
+       "l": "Exemples",
+       "t": "Mont Saint Helens (dôme construit entre 1980 et 1986), montagne Pelée (dômes de 1902 et de 1929-1932)."
+      }
+     ]
+    }
+   ]
+  },
+  "cendres": {
+   "titre": "Les dépôts de cendres",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Couches de fines particules de roche et de verre volcanique, de moins de 2 mm. Ce ne sont pas des cendres de combustion."
+      },
+      {
+       "l": "Origine",
+       "t": "Le magma, ou les roches du conduit, est brisé en fragments par les explosions."
+      }
+     ]
+    },
+    {
+     "titre": "Comment ils se forment",
+     "lignes": [
+      {
+       "l": "Tri naturel",
+       "t": "Les gros morceaux retombent près du cratère. Les plus fins voyagent avec le vent, puis se déposent en nappe."
+      },
+      {
+       "l": "Répartition",
+       "t": "L'épaisseur diminue en général en s'éloignant du volcan. La nappe s'allonge dans le sens du vent."
+      }
+     ]
+    },
+    {
+     "titre": "Ce qu'ils deviennent",
+     "lignes": [
+      {
+       "l": "Roche",
+       "t": "Avec le temps, les cendres se tassent et durcissent en tuf."
+      },
+      {
+       "l": "Boue",
+       "t": "La pluie peut les remettre en mouvement et former des lahars."
+      }
+     ]
+    }
+   ]
+  },
+  "depots": {
+   "titre": "Les dépôts volcaniques",
+   "sections": [
+    {
+     "titre": "Classés par taille",
+     "lignes": [
+      {
+       "l": "Cendres",
+       "t": "Moins de 2 mm. Elles peuvent parcourir des centaines, voire des milliers de kilomètres."
+      },
+      {
+       "l": "Lapilli",
+       "t": "De 2 à 64 mm. Ils peuvent être emportés par le panache puis retomber sous le vent."
+      },
+      {
+       "l": "Bombes volcaniques",
+       "t": "Plus de 64 mm. Morceaux de lave encore pâteuse à l'éjection : ils peuvent prendre une forme arrondie ou étirée en vol."
+      },
+      {
+       "l": "Blocs",
+       "t": "Plus de 64 mm aussi, mais déjà solides à l'éjection : ils gardent des angles vifs."
+      }
+     ]
+    },
+    {
+     "titre": "Dépôts pyroclastiques",
+     "lignes": [
+      {
+       "l": "Le mot",
+       "t": "« Pyroclastique » qualifie les fragments produits par une activité explosive. « Téphra » désigne ceux qui ont voyagé dans l'air."
+      },
+      {
+       "l": "Dépôts de retombée",
+       "t": "Les fragments tombent du panache et recouvrent le relief comme une couverture."
+      },
+      {
+       "l": "Dépôts d'écoulement",
+       "t": "Laissés par les courants de densité pyroclastiques. Ils remplissent surtout les vallées, sur moins de 1 m à plus de 200 m d'épaisseur."
+      }
+     ]
+    },
+    {
+     "titre": "Scories et ponces",
+     "lignes": [
+      {
+       "l": "Scorie",
+       "t": "Fragment sombre rempli de bulles, comme une écume de lave refroidie."
+      },
+      {
+       "l": "Ponce",
+       "t": "Fragment souvent clair et très riche en bulles, au point de pouvoir flotter sur l'eau."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Limite entre cendres et lapilli",
+       "t": "La limite usuelle est de 2 mm. Certaines pages de l'USGS indiquent 6 mm pour les lapilli : les classements varient un peu."
+      }
+     ]
+    }
+   ]
+  },
+  "panache": {
+   "titre": "Le panache volcanique",
+   "sections": [
+    {
+     "titre": "Composition",
+     "lignes": [
+      {
+       "l": "Un mélange",
+       "t": "Gaz chauds, cendres et fragments de roche, qui montent ensemble au-dessus de l'ouverture."
+      },
+      {
+       "l": "Deux parties",
+       "t": "La colonne éruptive monte au-dessus de l'ouverture. Plus haut, elle s'étale et dérive avec le vent."
+      }
+     ]
+    },
+    {
+     "titre": "Cendres",
+     "lignes": [
+      {
+       "l": "Taille",
+       "t": "Moins de 2 mm. Les plus fines restent le plus longtemps en l'air."
+      },
+      {
+       "l": "Pour les avions",
+       "t": "Elles sont abrasives et dangereuses pour les moteurs : les nuages de cendres sont suivis de près par les services aériens."
+      }
+     ]
+    },
+    {
+     "titre": "Gaz",
+     "lignes": [
+      {
+       "l": "Vapeur d'eau",
+       "t": "Le gaz le plus abondant, jusqu'à 95 % environ."
+      },
+      {
+       "l": "Autres gaz",
+       "t": "Dioxyde de carbone, dioxyde de soufre, sulfure d'hydrogène et gaz acides, en proportions variables."
+      }
+     ]
+    },
+    {
+     "titre": "Fragments volcaniques",
+     "lignes": [
+      {
+       "l": "Près du volcan",
+       "t": "Bombes et blocs suivent une trajectoire en cloche et retombent près de l'ouverture."
+      },
+      {
+       "l": "Plus loin",
+       "t": "Lapilli et cendres sont portés par la colonne avant de retomber."
+      }
+     ]
+    },
+    {
+     "titre": "Dispersion atmosphérique",
+     "lignes": [
+      {
+       "l": "Hauteur",
+       "t": "Très variable. Les panaches des plus fortes éruptions peuvent dépasser 40 km d'altitude."
+      },
+      {
+       "l": "Vent",
+       "t": "Il commande la direction du nuage et des retombées."
+      },
+      {
+       "l": "Effet sur le climat",
+       "t": "Le dioxyde de soufre qui atteint la stratosphère forme de fines gouttelettes qui renvoient une partie de la lumière du Soleil. Après l'éruption du Pinatubo, en 1991, la température a baissé de quelques fractions de degré pendant un temps limité."
+      }
+     ]
+    }
+   ]
+  },
+  "projections": {
+   "titre": "Les projections",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "L'essentiel",
+       "t": "Morceaux de lave ou de roche lancés en l'air par les explosions, qui retombent en suivant une courbe."
+      },
+      {
+       "l": "Taille",
+       "t": "Les plus gros, bombes et blocs, dépassent 64 mm. Certains atteignent plusieurs mètres cubes."
+      }
+     ]
+    },
+    {
+     "titre": "Comportement",
+     "lignes": [
+      {
+       "l": "Portée",
+       "t": "Les bombes retombent en général à moins de 3 km environ de l'ouverture (2 miles selon l'USGS)."
+      },
+      {
+       "l": "Construction",
+       "t": "En s'accumulant, elles bâtissent les cônes de scories et les remparts des fissures."
+      }
+     ]
+    }
+   ]
+  },
+  "gaz": {
+   "titre": "Les gaz et les fumerolles",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "Fumerolle",
+       "t": "Ouverture d'où sortent de la vapeur et des gaz volcaniques, sans lave."
+      },
+      {
+       "l": "Origine",
+       "t": "Les gaz viennent du magma, mais aussi de l'eau du sous-sol chauffée par lui."
+      }
+     ]
+    },
+    {
+     "titre": "Composition",
+     "lignes": [
+      {
+       "l": "Principaux gaz",
+       "t": "Vapeur d'eau surtout, puis dioxyde de carbone, dioxyde de soufre et sulfure d'hydrogène."
+      },
+      {
+       "l": "Ce qu'ils révèlent",
+       "t": "Un changement de quantité ou de composition peut signaler l'arrivée de magma. Les observatoires les mesurent donc régulièrement."
+      }
+     ]
+    },
+    {
+     "titre": "Même hors éruption",
+     "lignes": [
+      {
+       "l": "Dégazage au repos",
+       "t": "Un volcan peut émettre des gaz pendant des années sans entrer en éruption."
+      }
+     ]
+    }
+   ]
+  },
+  "type-bouclier": {
+   "titre": "Volcan bouclier",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Très large et peu élevé par rapport à sa largeur, avec des pentes douces de quelques pour cent. Il évoque un bouclier posé à plat."
+      },
+      {
+       "l": "Composition des produits",
+       "t": "Surtout des coulées de basalte, minces et étendues. Parfois des laves andésitiques."
+      },
+      {
+       "l": "Viscosité des laves",
+       "t": "Faible : la lave fluide parcourt de longues distances, souvent dans des chenaux ou des tunnels."
+      },
+      {
+       "l": "Dynamisme général",
+       "t": "Le plus souvent effusif, avec coulées et fontaines de lave. Plus rarement explosif, quand le magma rencontre de l'eau."
+      },
+      {
+       "l": "Environnements géologiques",
+       "t": "Points chauds océaniques comme Hawaï, dorsales, rifts continentaux, et parfois régions proches des zones de subduction."
+      }
+     ]
+    },
+    {
+     "titre": "Pour aller plus loin",
+     "lignes": [
+      {
+       "l": "Exemples",
+       "t": "Mauna Loa et Kīlauea (Hawaï), Piton de la Fournaise (La Réunion)."
+      },
+      {
+       "l": "À ne pas confondre",
+       "t": "« Bouclier » décrit une forme. Le Kīlauea, volcan bouclier, a aussi connu des explosions, par exemple en mai 1924."
+      }
+     ]
+    }
+   ]
+  },
+  "type-strato": {
+   "titre": "Stratovolcan (volcan composite)",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Grand cône, plus raide vers le sommet. Il peut s'élever jusqu'à environ 2 400 m au-dessus de sa base."
+      },
+      {
+       "l": "Composition des produits",
+       "t": "Alternance de coulées, de cendres, de scories, de blocs et parfois de dômes. Les magmas andésitiques et dacitiques sont les plus courants, mais tous sont possibles, du basalte à la rhyolite."
+      },
+      {
+       "l": "Viscosité des laves",
+       "t": "Souvent moyenne à élevée, variable d'une éruption à l'autre."
+      },
+      {
+       "l": "Dynamisme général",
+       "t": "Varié : coulées, dômes, explosions vulcaniennes ou pliniennes, explosions de vapeur."
+      },
+      {
+       "l": "Environnements géologiques",
+       "t": "Le plus souvent au-dessus des zones de subduction, comme autour de l'océan Pacifique."
+      }
+     ]
+    },
+    {
+     "titre": "Pour aller plus loin",
+     "lignes": [
+      {
+       "l": "Exemples",
+       "t": "Mont Fuji (Japon), mont Saint Helens (États-Unis), montagne Pelée (Martinique), Etna et Stromboli (Italie)."
+      },
+      {
+       "l": "À ne pas confondre",
+       "t": "Un stratovolcan n'est pas toujours explosif : l'Etna émet très souvent des coulées de lave."
+      }
+     ]
+    }
+   ]
+  },
+  "type-scories": {
+   "titre": "Cône de scories",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Petit cône raide, avec un cratère marqué. Souvent 100 à 150 m de haut, rarement plus de 300 m. Pentes d'environ 25 à 32°."
+      },
+      {
+       "l": "Composition des produits",
+       "t": "Fragments de lave pleins de bulles (scories), cendres et bombes. Composition surtout basaltique à andésitique basaltique."
+      },
+      {
+       "l": "Viscosité des laves",
+       "t": "Plutôt faible."
+      },
+      {
+       "l": "Dynamisme général",
+       "t": "Légèrement à moyennement explosif, souvent strombolien. Des coulées peuvent sortir à la base."
+      },
+      {
+       "l": "Environnements géologiques",
+       "t": "Champs volcaniques comptant parfois des centaines de cônes, flancs de grands volcans, fond de calderas."
+      }
+     ]
+    },
+    {
+     "titre": "Pour aller plus loin",
+     "lignes": [
+      {
+       "l": "Exemples",
+       "t": "Parícutin (Mexique, né en 1943), Sunset Crater (États-Unis), plusieurs volcans de la chaîne des Puys (France)."
+      },
+      {
+       "l": "À ne pas confondre",
+       "t": "Ils sont en général construits en une seule éruption : la moitié des éruptions historiques de ce type ont duré moins de 30 jours. Un petit cône peut aussi n'être qu'une partie d'un volcan plus grand."
+      }
+     ]
+    }
+   ]
+  },
+  "type-dome": {
+   "titre": "Dôme de lave",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Masse arrondie ou hérissée, aux flancs raides et à la surface couverte de blocs. Souvent sans cratère."
+      },
+      {
+       "l": "Composition des produits",
+       "t": "Laves riches en silice : dacite, rhyodacite ou rhyolite."
+      },
+      {
+       "l": "Viscosité des laves",
+       "t": "Très élevée : la lave s'entasse sur l'ouverture."
+      },
+      {
+       "l": "Dynamisme général",
+       "t": "Croissance lente et souvent calme, mais effondrements et explosions possibles."
+      },
+      {
+       "l": "Environnements géologiques",
+       "t": "Régions à magmas riches en silice, notamment les zones de subduction. Souvent dans le cratère d'un volcan composite ou dans une caldera."
+      }
+     ]
+    },
+    {
+     "titre": "Pour aller plus loin",
+     "lignes": [
+      {
+       "l": "Exemples",
+       "t": "Lassen Peak et Novarupta (États-Unis), dômes de la montagne Pelée (Martinique)."
+      },
+      {
+       "l": "À ne pas confondre",
+       "t": "C'est autant un produit d'éruption qu'un type de volcan : beaucoup de dômes font partie d'un stratovolcan."
+      }
+     ]
+    }
+   ]
+  },
+  "type-fissural": {
+   "titre": "Volcanisme fissural",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Forme",
+       "t": "Ouverture allongée, sans véritable cône. Petits remparts ou petits cônes alignés le long de la fracture. Les coulées répétées peuvent former de vastes plateaux."
+      },
+      {
+       "l": "Composition des produits",
+       "t": "Surtout du basalte ou de l'andésite basaltique."
+      },
+      {
+       "l": "Viscosité des laves",
+       "t": "Faible : la lave peut s'étendre très loin."
+      },
+      {
+       "l": "Dynamisme général",
+       "t": "Surtout effusif, avec parfois des rideaux de fontaines de lave."
+      },
+      {
+       "l": "Environnements géologiques",
+       "t": "Régions où la croûte s'étire, dorsales, zones de rift des volcans boucliers."
+      }
+     ]
+    },
+    {
+     "titre": "Pour aller plus loin",
+     "lignes": [
+      {
+       "l": "Exemples",
+       "t": "Laki (Islande, 1783-1784), Holuhraun (Islande, 2014-2015), zone de rift est du Kīlauea (Hawaï, 2018)."
+      },
+      {
+       "l": "À ne pas confondre",
+       "t": "Peu explosif ne veut pas dire sans danger : au Laki, les gaz ont contaminé les pâturages, et la famine qui a suivi a tué environ un cinquième de la population islandaise."
+      }
+     ]
+    }
+   ]
+  },
+  "er-effusive": {
+   "titre": "Éruption effusive",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "La lave s'écoule plus qu'elle n'explose. Les gaz s'échappent sans briser tout le magma."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Coulées, fontaines et parfois lacs de lave. Le style hawaïen en est la forme la plus connue. Croissance de dômes quand la lave est visqueuse."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Coulées, dômes, lambeaux de lave soudés, fins filaments de verre appelés « cheveux de Pélé »."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Magma fluide, ou magma visqueux qui a eu le temps de perdre ses gaz en montant lentement."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Holuhraun (Islande, 2014-2015) : environ 1,4 km³ de lave en six mois. Mauna Loa (Hawaï, 2022). Piton de la Fournaise (La Réunion), l'un des volcans les plus actifs du monde."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "« Effusif » et « explosif » sont deux grandes familles. Beaucoup d'éruptions mêlent les deux."
+      }
+     ]
+    }
+   ]
+  },
+  "er-explosive": {
+   "titre": "Éruption explosive",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Le magma ou les roches sont brisés en fragments et projetés. L'intensité va de petites explosions à d'immenses colonnes de cendres."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Détonations, projections, colonne de cendres, parfois courants de densité pyroclastiques."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Cendres, lapilli, ponces, bombes et blocs."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Magma riche en gaz et assez visqueux pour les retenir, ou contact entre l'eau et la chaleur du magma."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Montagne Pelée (Martinique, 1902) : la ville de Saint-Pierre est détruite, environ 28 000 morts. Mont Saint Helens (États-Unis, 18 mai 1980)."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "Les styles strombolien, vulcanien et plinien sont des degrés de cette famille. L'indice d'explosivité volcanique (VEI) sert à comparer la taille des éruptions explosives."
+      }
+     ]
+    }
+   ]
+  },
+  "er-strombolienne": {
+   "titre": "Éruption strombolienne",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Explosions brèves et répétées, sans colonne de cendres durable. De grosses bulles de gaz éclatent en haut du conduit."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Gerbes de lave incandescente, visibles surtout la nuit, jusqu'à quelques dizaines ou centaines de mètres."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Bombes, lapilli, scories et un peu de cendres. Elles construisent souvent des cônes de scories."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Magma basaltique à andésitique basaltique, avec une quantité moyenne de gaz."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Stromboli (Italie), dont l'activité actuelle dure depuis 1934 selon le Smithsonian. Irazú (Costa Rica, 1965)."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "Le nom vient du Stromboli, mais l'Etna et bien d'autres volcans ont aussi des phases stromboliennes. Le Stromboli connaît parfois des explosions plus fortes."
+      }
+     ]
+    }
+   ]
+  },
+  "er-vulcanienne": {
+   "titre": "Éruption vulcanienne",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Explosions violentes, courtes et espacées. La pression des gaz s'accumule sous un bouchon de lave durcie, puis le fait sauter."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Nuage dense et sombre au-dessus du cratère. Projection de blocs, parfois coulées pyroclastiques. Une partie de l'édifice peut être détruite."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Cendres très fines, blocs, bombes à croûte craquelée dites « en croûte de pain »."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Magma souvent intermédiaire et visqueux, en petite quantité. L'eau du sous-sol peut jouer un rôle."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Soufrière Hills (Montserrat, 1997), Redoubt (Alaska, mars 2009), Parícutin (Mexique, 1947)."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "La limite est floue avec le style strombolien, moins explosif, et avec le style subplinien, plus puissant."
+      }
+     ]
+    }
+   ]
+  },
+  "er-plinienne": {
+   "titre": "Éruption plinienne",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Extrêmement explosive. Une puissante colonne de gaz et de cendres atteint la stratosphère."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Colonne très haute qui s'étale en parasol. Retombées sur de vastes surfaces. Si la colonne s'effondre, elle produit des courants pyroclastiques."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Grandes quantités de ponces et de cendres."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Magma en général riche en silice, visqueux et chargé en gaz. Le sommet peut s'effondrer en caldera."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Vésuve (Italie, 79), Novarupta (Alaska, 1912), mont Saint Helens (États-Unis, 1980), Pinatubo (Philippines, 1991)."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "Le nom rappelle Pline l'Ancien, témoin de l'éruption du Vésuve en 79. Une même éruption peut passer par des phases pliniennes et d'autres plus calmes."
+      }
+     ]
+    }
+   ]
+  },
+  "er-phreatique": {
+   "titre": "Éruption phréatique",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Explosion de vapeur. L'eau du sous-sol, chauffée par le magma, se transforme brusquement en vapeur. Aucun magma frais n'est rejeté."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Panaches de vapeur et de cendres, jets de blocs, ouverture de fissures."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Débris de roches anciennes, cendres issues de ces roches, vapeur."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Présence d'eau souterraine et d'une source de chaleur."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Soufrière de Guadeloupe (1976-1977) : environ 72 000 personnes évacuées. Fourpeaked (Alaska, 2006)."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "Elle peut précéder une éruption magmatique, ou rester sans suite. Elle peut survenir avec très peu de signes avant-coureurs."
+      }
+     ]
+    }
+   ]
+  },
+  "er-phreatomagmatique": {
+   "titre": "Éruption phréatomagmatique",
+   "sections": [
+    {
+     "titre": "Carte d'identité",
+     "lignes": [
+      {
+       "l": "Caractéristiques",
+       "t": "Explosion née du contact direct entre le magma et de l'eau : mer, lac, glace ou nappe souterraine. Du magma frais est rejeté, contrairement à l'éruption phréatique."
+      },
+      {
+       "l": "Phénomènes observables",
+       "t": "Explosions violentes, vapeur abondante, panaches chargés de cendres."
+      },
+      {
+       "l": "Produits émis",
+       "t": "Cendres et fragments de magma frais mêlés à des roches anciennes."
+      },
+      {
+       "l": "Conditions générales",
+       "t": "Eau peu profonde ou eau souterraine. L'interaction rend toute éruption plus explosive. Elle creuse souvent un maar ou bâtit un anneau de cendres."
+      },
+      {
+       "l": "Exemples documentés",
+       "t": "Surtsey (Islande), où une île nouvelle est née de l'éruption. Eyjafjallajökull (Islande, 2010), pour une phase sous la glace."
+      }
+     ]
+    },
+    {
+     "titre": "À garder en tête",
+     "lignes": [
+      {
+       "l": "Limites de la catégorie",
+       "t": "Le style dépend de l'eau disponible : la même éruption peut devenir strombolienne ou effusive quand l'eau n'atteint plus le magma."
+      }
+     ]
+    }
+   ]
+  },
+  "d-coulees": {
+   "titre": "Coulées de lave",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "La lave sort d'un cratère, d'une fissure ou d'une bouche de flanc, puis suit la pente."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Émise entre 700 et 1 200 °C environ. Le plus souvent assez lente pour qu'on puisse s'en éloigner, mais plus rapide dans les chenaux raides."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Surtout les volcans à lave fluide : boucliers, fissures, et certains stratovolcans."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Tout ce qui se trouve sur le passage est brûlé, renversé ou enseveli. Les décès directs sont rares ; les accidents viennent surtout d'explosions, de gaz ou d'effondrements associés."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Suivi de la sismicité et des déformations, cartographie des coulées, cartes des zones exposées, évacuation préventive et fermeture des accès."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Kīlauea, 2018",
+       "t": "L'éruption s'est produite dans la zone de rift est, à distance du sommet, qui s'est affaissé pendant la même période."
+      }
+     ]
+    }
+   ]
+  },
+  "d-cendres": {
+   "titre": "Retombées de cendres",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Les particules du panache retombent sous le vent."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Le phénomène volcanique qui touche les plus grandes surfaces. Les plus fines voyagent sur des centaines, voire des milliers de kilomètres."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Toute éruption explosive, même loin du volcan."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Toits effondrés sous le poids, eau et cultures touchées, pannes électriques, gêne respiratoire, trafic aérien perturbé. Quelques millimètres suffisent à désorganiser une région."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Suivi des nuages par satellite, prévisions de vent, alertes pour l'aviation, information des habitants sur la protection de l'eau, des bâtiments et des voies respiratoires."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Mont Saint Helens, 1980",
+       "t": "Les cendres sont retombées sur environ 57 000 km²."
+      }
+     ]
+    }
+   ]
+  },
+  "d-pyro": {
+   "titre": "Nuées ardentes et courants de densité pyroclastiques",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Une colonne de cendres qui s'effondre, un dôme qui s'écroule ou une explosion dirigée crée un mélange de gaz, de cendres et de blocs, plus lourd que l'air, qui dévale les pentes."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Très chauds et très rapides : environ 250 à 800 °C et de 20 à 700 km/h, sur 1 à près de 50 km selon Géorisques. « Nuée ardente » est le nom historique français, « courant de densité pyroclastique » le terme général."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Volcans explosifs et volcans à dômes, surtout les stratovolcans et les calderas."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Destruction presque totale sur le passage. Géorisques le décrit comme l'aléa volcanique le plus meurtrier des XXe et XXIe siècles."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Aucune protection sur place n'est sûre : la seule mesure efficace est l'évacuation avant l'éruption. Elle repose sur la surveillance et sur les cartes d'aléas."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Montagne Pelée, 8 mai 1902",
+       "t": "Environ 28 000 morts à Saint-Pierre et aux alentours. Cette catastrophe a lancé l'étude moderne de ces phénomènes."
+      }
+     ]
+    }
+   ]
+  },
+  "d-lahars": {
+   "titre": "Lahars",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "De l'eau se mêle aux débris volcaniques : neige ou glace fondue, lac de cratère, fortes pluies sur des cendres fraîches."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Coulée de boue et de blocs, chaude ou froide, qui suit les vallées et grossit en chemin. Souvent de 20 à 100 km/h ; elle peut dépasser 200 km/h sur des pentes fortes."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Surtout les stratovolcans, en particulier enneigés, ou situés dans des régions très pluvieuses."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Ponts et bâtiments emportés, vallées ensevelies à des dizaines de kilomètres. Le danger peut durer des années après l'éruption."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Capteurs dans les vallées, alertes automatiques, cartes des zones inondables, itinéraires d'évacuation vers les hauteurs."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Nevado del Ruiz (Colombie), 13 novembre 1985",
+       "t": "La ville d'Armero a été détruite par des lahars."
+      }
+     ]
+    }
+   ]
+  },
+  "d-gaz": {
+   "titre": "Émissions de gaz volcaniques",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Les gaz dissous dans le magma se libèrent quand la pression baisse, pendant une éruption ou au repos."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Vapeur d'eau surtout. Le dioxyde de carbone, plus lourd que l'air, peut s'accumuler dans les creux. Le dioxyde de soufre et les gaz acides irritent les yeux et les poumons."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Cratères, fumerolles, fissures, sols de volcans actifs, et régions sous le vent."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Asphyxie dans les zones basses, troubles respiratoires, pluies acides, dégâts aux cultures et au bétail."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Mesures au sol et par satellite, accès interdit aux zones à risque, information sur la qualité de l'air."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Laki (Islande), 1783-1784",
+       "t": "Environ 122 millions de tonnes de dioxyde de soufre en huit mois. La moitié du bétail islandais est morte."
+      }
+     ]
+    }
+   ]
+  },
+  "d-glissements": {
+   "titre": "Glissements de terrain et effondrements",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Un flanc raide et fragilisé cède : poussée du magma, explosion, séisme ou fortes pluies. L'eau chaude et acide transforme aussi des roches en argile."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "On parle d'avalanche de débris pour les grands effondrements de flanc. Ils peuvent se produire sans éruption."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Volcans hauts et raides, îles volcaniques, dômes en croissance."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Vallées comblées, lacs de barrage, cratère ouvert en fer à cheval. La décompression brutale peut déclencher une explosion, et l'arrivée dans l'eau un tsunami."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Mesure des déformations par GPS, inclinomètres et radar satellite, repérage des zones altérées, cartes d'aléas."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Mont Saint Helens, 18 mai 1980",
+       "t": "Environ 2,5 km³ de roche se sont effondrés. Le sommet a perdu environ 400 m."
+      }
+     ]
+    }
+   ]
+  },
+  "d-tsunamis": {
+   "titre": "Tsunamis d'origine volcanique",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Une grande masse d'eau est déplacée par un effondrement de flanc, une explosion sous-marine peu profonde, une coulée pyroclastique entrant dans la mer ou la formation d'une caldera."
+      },
+      {
+       "l": "Caractéristiques",
+       "t": "Phénomène peu fréquent. L'énergie se disperse en général vite, mais les côtes proches peuvent être atteintes en quelques dizaines de minutes ou moins."
+      },
+      {
+       "l": "Environnements concernés",
+       "t": "Seulement les volcans situés près d'une côte, sur une île ou sous une faible profondeur d'eau. Un volcan à l'intérieur des terres n'en produit pas en mer."
+      },
+      {
+       "l": "Conséquences possibles",
+       "t": "Inondation brutale des côtes proches, parfois sans séisme ressenti pour avertir."
+      },
+      {
+       "l": "Surveillance et prévention",
+       "t": "Suivi de la stabilité des flancs, marégraphes et bouées, éducation des habitants des côtes. Les systèmes conçus pour les séismes peuvent ne pas réagir."
+      }
+     ]
+    },
+    {
+     "titre": "Repère",
+     "lignes": [
+      {
+       "l": "Krakatau (Indonésie)",
+       "t": "Le 27 août 1883, des vagues ont atteint 41 m et tué plus de 34 000 personnes. En décembre 2018, un effondrement de l'Anak Krakatau a provoqué un tsunami sans alerte préalable, avec environ 430 morts."
+      }
+     ]
+    }
+   ]
+  },
+  "e-magma": {
+   "titre": "Qu'est-ce que le magma ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Roche fondue située sous la surface de la Terre. C'est un mélange de liquide, de cristaux et de gaz dissous."
+      }
+     ]
+    },
+    {
+     "titre": "Comment il se forme",
+     "lignes": [
+      {
+       "l": "Une fusion partielle",
+       "t": "Le manteau est solide. Il ne fond qu'en partie, dans certaines conditions."
+      },
+      {
+       "l": "Quand la pression baisse",
+       "t": "Une roche très chaude qui remonte fond un peu : c'est le cas sous les dorsales et les points chauds."
+      },
+      {
+       "l": "Quand de l'eau arrive",
+       "t": "Dans une zone de subduction, la plaque qui plonge libère de l'eau. Cette eau abaisse la température à laquelle fond le manteau chaud situé au-dessus."
+      }
+     ]
+    },
+    {
+     "titre": "Sa composition",
+     "lignes": [
+      {
+       "l": "La silice",
+       "t": "Plus un magma contient de silice, plus il est visqueux en général. Il retient alors davantage ses gaz."
+      }
+     ]
+    }
+   ]
+  },
+  "e-lave": {
+   "titre": "Quelle est la différence entre magma et lave ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Une question de lieu",
+       "t": "On dit « magma » sous la surface, « lave » une fois la roche fondue sortie."
+      },
+      {
+       "l": "Une différence de gaz",
+       "t": "En arrivant en surface, le magma perd une grande partie de ses gaz."
+      }
+     ]
+    },
+    {
+     "titre": "Et après refroidissement ?",
+     "lignes": [
+      {
+       "l": "En surface",
+       "t": "La lave refroidit vite et donne une roche à grains fins ou vitreuse, comme le basalte."
+      },
+      {
+       "l": "En profondeur",
+       "t": "Le magma qui n'atteint pas la surface refroidit lentement et donne une roche à gros grains, comme le granite."
+      }
+     ]
+    }
+   ]
+  },
+  "e-pourquoi": {
+   "titre": "Pourquoi les volcans entrent-ils en éruption ?",
+   "sections": [
+    {
+     "titre": "Trois moteurs",
+     "lignes": [
+      {
+       "l": "La légèreté du magma",
+       "t": "Le magma est moins dense que les roches solides qui l'entourent : il a tendance à monter."
+      },
+      {
+       "l": "La pression",
+       "t": "L'arrivée de nouveau magma ou l'accumulation de gaz augmente la pression dans le réservoir."
+      },
+      {
+       "l": "Les gaz",
+       "t": "Près de la surface, ils forment des bulles et prennent beaucoup de place, comme dans une boisson gazeuse que l'on ouvre."
+      }
+     ]
+    },
+    {
+     "titre": "Calme ou violent ?",
+     "lignes": [
+      {
+       "l": "Lave fluide",
+       "t": "Les gaz s'échappent facilement : l'éruption est plutôt effusive."
+      },
+      {
+       "l": "Lave visqueuse",
+       "t": "Les gaz restent piégés : la pression monte et l'éruption peut être explosive."
+      },
+      {
+       "l": "Contact avec l'eau",
+       "t": "Il peut rendre explosive une éruption qui ne l'aurait pas été."
+      }
+     ]
+    },
+    {
+     "titre": "À nuancer",
+     "lignes": [
+      {
+       "l": "Pas toujours d'éruption",
+       "t": "Le magma peut s'arrêter en chemin et durcir en profondeur."
+      }
+     ]
+    }
+   ]
+  },
+  "e-formation": {
+   "titre": "Comment se forment les volcans ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Le principe",
+       "t": "Du magma atteint la surface par une ouverture. La lave et les fragments s'accumulent autour et construisent un relief."
+      },
+      {
+       "l": "Plusieurs histoires possibles",
+       "t": "Il n'existe pas une seule suite d'étapes. Certains volcans naissent en une éruption, d'autres se construisent sur des centaines de milliers d'années."
+      }
+     ]
+    },
+    {
+     "titre": "Un exemple observé",
+     "lignes": [
+      {
+       "l": "Parícutin",
+       "t": "Ce cône du Mexique est apparu en 1943 et a atteint environ 370 m de haut."
+      }
+     ]
+    },
+    {
+     "titre": "Des reliefs qui changent",
+     "lignes": [
+      {
+       "l": "Construire et détruire",
+       "t": "Explosions, effondrements et érosion remodèlent le volcan, parfois davantage que les coulées."
+      }
+     ]
+    }
+   ]
+  },
+  "e-plaques": {
+   "titre": "Quel est le rôle des plaques tectoniques ?",
+   "sections": [
+    {
+     "titre": "Trois grands contextes",
+     "lignes": [
+      {
+       "l": "Plaques qui s'écartent",
+       "t": "Là où deux plaques s'éloignent, le manteau remonte, la pression baisse et il fond en partie. C'est le principal lieu de production de magma sur Terre, surtout le long des dorsales océaniques."
+      },
+      {
+       "l": "Plaque qui plonge",
+       "t": "La plaque océanique qui s'enfonce libère de l'eau, ce qui fait fondre le manteau au-dessus. Beaucoup de volcans du tour du Pacifique ont cette origine."
+      },
+      {
+       "l": "Au milieu d'une plaque",
+       "t": "Quelques volcans se trouvent loin des limites, souvent au-dessus d'un point chaud."
+      }
+     ]
+    },
+    {
+     "titre": "Lien avec les séismes",
+     "lignes": [
+      {
+       "l": "Mêmes ceintures",
+       "t": "Une grande partie des volcans et des grands séismes sont répartis le long des mêmes limites de plaques."
+      }
+     ]
+    }
+   ]
+  },
+  "e-sousmarins": {
+   "titre": "Pourquoi existe-t-il des volcans sous-marins ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Où sont-ils ?",
+       "t": "La plupart des volcans de la Terre se trouvent sous les océans, le long des dorsales, là où les plaques s'écartent."
+      },
+      {
+       "l": "Une activité majeure",
+       "t": "Environ les trois quarts de l'activité volcanique mondiale ont lieu sous l'eau, selon l'agence océanique américaine (NOAA). C'est une estimation."
+      }
+     ]
+    },
+    {
+     "titre": "Ce que l'eau change",
+     "lignes": [
+      {
+       "l": "En profondeur",
+       "t": "La plupart des centres d'expansion se trouvent à plus de 2 000 m de profondeur, d'où des éruptions rarement observées."
+      },
+      {
+       "l": "Près de la surface",
+       "t": "L'eau peut se transformer en vapeur et provoquer des explosions."
+      },
+      {
+       "l": "Naissance d'îles",
+       "t": "Surtsey, en Islande, est née d'une éruption sous-marine."
+      }
+     ]
+    },
+    {
+     "titre": "En France",
+     "lignes": [
+      {
+       "l": "Fani Maoré",
+       "t": "Volcan sous-marin découvert en 2019 à environ 50 km de Mayotte, haut d'environ 800 m."
+      }
+     ]
+    }
+   ]
+  },
+  "e-pointchaud": {
+   "titre": "Qu'est-ce qu'un point chaud ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Zone où du magma est produit durablement sous une plaque, souvent loin de ses bords."
+      },
+      {
+       "l": "Explication classique",
+       "t": "Une remontée de roche chaude venue du manteau fond en partie en arrivant près de la surface."
+      }
+     ]
+    },
+    {
+     "titre": "Des chaînes de volcans",
+     "lignes": [
+      {
+       "l": "Hawaï",
+       "t": "La plaque Pacifique se déplace au-dessus du point chaud. Les volcans s'éloignent, s'éteignent, et de nouveaux naissent. À Kauai, au nord-ouest, les roches ont environ 5,5 millions d'années ; à l'île d'Hawaï, moins de 0,7 million."
+      },
+      {
+       "l": "La Réunion",
+       "t": "Le Piton de la Fournaise est aussi un volcan de point chaud."
+      }
+     ]
+    },
+    {
+     "titre": "Ce qui est discuté",
+     "lignes": [
+      {
+       "l": "La profondeur et la fixité",
+       "t": "Les scientifiques débattent encore de l'origine profonde de certains points chauds. On sait qu'ils ne sont pas parfaitement fixes."
+      }
+     ]
+    }
+   ]
+  },
+  "e-surveillance": {
+   "titre": "Comment surveille-t-on l'activité volcanique ?",
+   "sections": [
+    {
+     "titre": "Les grandes méthodes",
+     "lignes": [
+      {
+       "l": "Séismes",
+       "t": "La montée du magma provoque souvent de petits séismes, enregistrés par des sismomètres."
+      },
+      {
+       "l": "Déformations",
+       "t": "GPS, inclinomètres, extensomètres et radar satellite mesurent le gonflement ou l'affaissement du sol."
+      },
+      {
+       "l": "Gaz et eaux",
+       "t": "On suit la composition des fumerolles, des sols et des sources."
+      },
+      {
+       "l": "Images et température",
+       "t": "Caméras et satellites repèrent les changements de chaleur et de relief."
+      }
+     ]
+    },
+    {
+     "titre": "Peut-on prévoir une éruption ?",
+     "lignes": [
+      {
+       "l": "Souvent des signes",
+       "t": "La plupart des volcans donnent des signes avant une éruption, pendant des jours, des semaines, des mois ou plus."
+      },
+      {
+       "l": "Des limites",
+       "t": "Ces signes peuvent s'arrêter sans éruption. Ils n'indiquent pas à eux seuls le style ou la taille de l'éruption. Les explosions de vapeur peuvent survenir presque sans prévenir."
+      }
+     ]
+    },
+    {
+     "titre": "En France",
+     "lignes": [
+      {
+       "l": "Les observatoires de l'IPGP",
+       "t": "Ils surveillent le Piton de la Fournaise, la Soufrière de Guadeloupe et la montagne Pelée. À La Réunion, une centaine d'instruments fonctionnent en continu."
+      },
+      {
+       "l": "Mayotte",
+       "t": "Le volcan sous-marin est suivi par un réseau spécialisé, le REVOSIMA."
+      }
+     ]
+    }
+   ]
+  },
+  "e-volcanologie": {
+   "titre": "Comment fonctionne la volcanologie ?",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Science qui étudie les volcans, leurs produits et leurs éruptions."
+      },
+      {
+       "l": "Plusieurs métiers",
+       "t": "Elle réunit géologues, sismologues, géochimistes, physiciens et spécialistes de l'imagerie satellite."
+      }
+     ]
+    },
+    {
+     "titre": "Une démarche en trois temps",
+     "lignes": [
+      {
+       "l": "Lire le passé",
+       "t": "Cartographier et dater les dépôts permet de reconstituer les éruptions anciennes."
+      },
+      {
+       "l": "Mesurer le présent",
+       "t": "Les observatoires suivent les volcans actifs en continu."
+      },
+      {
+       "l": "Préparer l'avenir",
+       "t": "Les résultats servent à dresser des cartes d'aléas et à conseiller les autorités, qui décident des évacuations."
+      }
+     ]
+    },
+    {
+     "titre": "Un peu d'histoire",
+     "lignes": [
+      {
+       "l": "Premier observatoire",
+       "t": "L'Observatoire du Vésuve, en Italie, a été fondé en 1841. C'est le plus ancien observatoire volcanologique du monde."
+      }
+     ]
+    }
+   ]
+  },
+  "e-principaux": {
+   "titre": "Quels sont les principaux volcans de la planète ?",
+   "sections": [
+    {
+     "titre": "Combien ?",
+     "lignes": [
+      {
+       "l": "Ordre de grandeur",
+       "t": "L'USGS compte environ 1 350 volcans potentiellement actifs, sans les volcans sous-marins des dorsales. À tout moment, une vingtaine sont probablement en éruption, selon le Smithsonian."
+      }
+     ]
+    },
+    {
+     "titre": "Quelques volcans à connaître",
+     "lignes": [
+      {
+       "l": "Mauna Loa (Hawaï, États-Unis)",
+       "t": "Volcan bouclier, 4 170 m. Il s'élève de près de 9 km depuis le fond de l'océan. Dernière éruption : 2022."
+      },
+      {
+       "l": "Etna (Italie)",
+       "t": "Stratovolcan, 3 357 m, très actif. En éruption en 2026."
+      },
+      {
+       "l": "Stromboli (Italie)",
+       "t": "Stratovolcan, 924 m. Il a donné son nom aux éruptions stromboliennes."
+      },
+      {
+       "l": "Mont Fuji (Japon)",
+       "t": "Stratovolcan, 3 776 m. Dernière éruption : 1707-1708."
+      },
+      {
+       "l": "Pinatubo (Philippines)",
+       "t": "Stratovolcan, 1 486 m. En 1991, l'une des plus grandes éruptions du XXe siècle."
+      },
+      {
+       "l": "Mont Saint Helens (États-Unis)",
+       "t": "Stratovolcan, connu pour l'effondrement et l'éruption du 18 mai 1980."
+      },
+      {
+       "l": "Krakatau (Indonésie)",
+       "t": "Connu pour l'éruption et les tsunamis de 1883."
+      }
+     ]
+    },
+    {
+     "titre": "En France",
+     "lignes": [
+      {
+       "l": "Piton de la Fournaise (La Réunion)",
+       "t": "Volcan bouclier, 2 632 m. En éruption en 2026."
+      },
+      {
+       "l": "Montagne Pelée (Martinique)",
+       "t": "Stratovolcan. Dernière éruption : 1929-1932."
+      },
+      {
+       "l": "La Soufrière (Guadeloupe)",
+       "t": "Stratovolcan à dômes. Dernière éruption, phréatique : 1976-1977."
+      },
+      {
+       "l": "Fani Maoré (Mayotte)",
+       "t": "Volcan sous-marin découvert en 2019."
+      }
+     ]
+    },
+    {
+     "titre": "À noter",
+     "lignes": [
+      {
+       "l": "Sélection",
+       "t": "Cette liste est un choix pédagogique, pas un classement. Altitudes et dates : Smithsonian, consulté en décembre 2026."
+      }
+     ]
+    }
+   ]
+  },
+  "anim-composite": {
+   "titre": "Animation : un volcan composite",
+   "sections": [
+    {
+     "titre": "Les étapes",
+     "lignes": [
+      {
+       "l": "Le magma se stocke",
+       "t": "Du magma s'accumule en profondeur. Des bulles de gaz peuvent s'y former."
+      },
+      {
+       "l": "Le magma monte",
+       "t": "Il s'ouvre un passage par des zones faibles de la croûte. De petits séismes et un gonflement du sol peuvent l'annoncer."
+      },
+      {
+       "l": "Un premier cône apparaît",
+       "t": "Les fragments projetés retombent autour de l'ouverture et forment un premier relief."
+      },
+      {
+       "l": "Lave et gaz",
+       "t": "Des coulées recouvrent les flancs. Les gaz s'échappent par le cratère."
+      },
+      {
+       "l": "Les dépôts s'empilent",
+       "t": "D'autres éruptions, parfois plus explosives, ajoutent des couches de cendres, puis de lave. De longs repos les séparent."
+      },
+      {
+       "l": "Le relief se transforme",
+       "t": "Une explosion ou un effondrement peut emporter le sommet. L'érosion creuse les flancs, et l'activité peut reprendre."
+      }
+     ]
+    },
+    {
+     "titre": "À retenir",
+     "lignes": [
+      {
+       "l": "Un exemple parmi d'autres",
+       "t": "Les volcans ne suivent pas tous ces étapes, ni dans cet ordre. Les durées ne sont pas à l'échelle : la construction peut prendre des centaines de milliers d'années."
+      }
+     ]
+    }
+   ]
+  },
+  "anim-bouclier": {
+   "titre": "Animation : un volcan bouclier",
+   "sections": [
+    {
+     "titre": "Les étapes",
+     "lignes": [
+      {
+       "l": "Le magma se stocke",
+       "t": "Un magma basaltique, fluide, s'accumule sous le volcan."
+      },
+      {
+       "l": "Le magma monte",
+       "t": "Il suit des fractures jusqu'à la surface."
+      },
+      {
+       "l": "Les premières coulées",
+       "t": "La lave s'étale loin de l'ouverture : le relief reste très bas."
+      },
+      {
+       "l": "Lave et gaz",
+       "t": "Les gaz s'échappent facilement. Des fontaines de lave peuvent jaillir."
+      },
+      {
+       "l": "Les coulées s'empilent",
+       "t": "Des milliers de coulées minces élargissent l'édifice. Il y a peu de cendres."
+      },
+      {
+       "l": "Le relief se transforme",
+       "t": "Quand le réservoir se vide en partie, le sommet peut s'affaisser et former une caldera, que de nouvelles coulées combleront peut-être."
+      }
+     ]
+    },
+    {
+     "titre": "À retenir",
+     "lignes": [
+      {
+       "l": "Un exemple parmi d'autres",
+       "t": "Ce scénario convient à des volcans comme ceux d'Hawaï. Des explosions restent possibles, par exemple au contact de l'eau."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
