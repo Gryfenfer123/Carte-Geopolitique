@@ -77,10 +77,11 @@ function morceau(anneaux: Point[][]): Morceau {
   return { forme, trait: cousu ? { type: "MultiLineString", coordinates: lignes } : null, sphere, x, y, z, rayon: Math.acos(Math.max(-1, min)) };
 }
 
-export function morceaux(g: GeoJSON.Geometry): Morceau[] {
+/** tolerance 0 : tracé déjà allégé, à garder tel quel (la banquise passe le 180e méridien). */
+export function morceaux(g: GeoJSON.Geometry, tolerance = TOLERANCE): Morceau[] {
   const polygones = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
   return polygones
-    .map((po) => po.map((a) => alleger(a as Point[])).filter((a) => a.length > 3))
+    .map((po) => po.map((a) => alleger(a as Point[], tolerance)).filter((a) => a.length > 3))
     .filter((po) => po.length)
     .map(morceau);
 }

@@ -37,7 +37,7 @@ frises, légende venue de la base), et les ombres noires (`rgba(var(--d-sh), …
 suit donc le thème sans être réécrit ; en retouchant un écran, préférer les jetons `--d-*`.
 
 ## Navigation : une seule porte d'entrée par fonction
-- **Accueil** (`src/accueil/`) : première visite seulement ; retour par l'entrée « Accueil » du menu ou la marque en haut à gauche.
+- **Accueil** (`src/accueil/`) : à chaque arrivée sur le site ; retour par l'entrée « Accueil » du menu ou la marque en haut à gauche.
 - **Menu de gauche** (`src/design/shell.ts`) : Accueil, Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris ;
   puis les outils Exporter et Sources. Les boutons existants sont **déplacés** (mêmes identifiants, mêmes écouteurs).
 - **Bas gauche** : zoom, pastille « Légende » (calques seulement ; les couleurs sont dans « Paramètres » → « Apparence de la carte »), Jour/Nuit.

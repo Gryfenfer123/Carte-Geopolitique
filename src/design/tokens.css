@@ -82,6 +82,7 @@
   --d-band: #a9d3f5;                       /* bandeau de tête des dossiers (assez foncé en Nuit pour porter l'encre crème) */
   --d-canvas: #1a3a68;                     /* plan de travail des arbres (reste sombre : les traits de légende sont faits pour ça) */
   --d-sil-land: #fffbf2;                   /* couleur du pays dans les silhouettes en strates */
+  --d-glace: #e3f3fb;                       /* banquise et glaciers du globe de l'accueil */
   --map-hover-stroke: rgba(255, 255, 255, 0.92);
   --map-poi: #ffe29a;
   --map-poi-edge: #1b2447;
@@ -152,6 +153,7 @@
   --d-band: #2c3a41;         /* bandeau de tête des dossiers */
   --d-canvas: #1b1f21;       /* plan de travail des arbres */
   --d-sil-land: #f0eee8;
+  --d-glace: #d3e3ec;                       /* banquise et glaciers du globe de l'accueil */
 }
 
 /* ---------- Élévation « papier » : une seule lumière, en haut à gauche ----------

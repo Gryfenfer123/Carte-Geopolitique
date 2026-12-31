@@ -284,7 +284,9 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 
 ## 2026-12-31 — Page d'accueil avant la carte (Martin)
 - Version « E allégée » choisie parmi plusieurs maquettes : globe cliquable dans un timbre rond, recherche, puis trois timbres : Encyclopédie (deuxième grand point après la carte), Forum (« Bientôt », sans lien tant qu'il n'existe pas), Mon compte. Le reste s'ajoutera quand il y aura du contenu.
-- Choix de Claude, à confirmer par l'usage : l'accueil s'affiche à la première visite, ensuite le site ouvre directement la carte. Un lien direct (mentions légales, lien reçu par mail) n'affiche jamais l'accueil.
+- Décision de Martin : l'accueil s'affiche à chaque arrivée sur le site. Un lien direct (mentions légales, lien reçu par mail) n'affiche jamais l'accueil.
+- Décision de Martin : le globe est fidèle à la Terre, même dessiné. Banquise et glaciers visibles, pas de point ni de nom aux pôles.
+- Choix de Claude : banquise au minimum annuel (septembre au nord, février au sud), médiane 1981-2010, seuil de 15 %, convention du NSIDC.
 
 - **2026-12-31, anatomie** : `three` (licence MIT) est ajouté, seulement pour l'atlas 3D du corps humain ; il est chargé à l'ouverture de l'atlas et pas avant. Modèle : BodyParts3D 4.0 (CC BY 4.0).
 

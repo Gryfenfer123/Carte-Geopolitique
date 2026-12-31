@@ -7,8 +7,9 @@ export type PaysDuGlobe = { nom: string; continent: string; geometrie: GeoJSON.G
 export type Ordre =
   | { type: "terres"; pays: PaysDuGlobe[] }
   | { type: "lacs"; lacs: GeoJSON.Geometry[] }
+  | { type: "glaces"; banquise: GeoJSON.Geometry; glaces: GeoJSON.Geometry }
   | { type: "apparence"; couleurs: Record<string, string>; calme: boolean }
-  | { type: "taille"; cote: number; etiquettes: ImageBitmap[] }
+  | { type: "taille"; cote: number }
   | { type: "souris"; position: [number, number] | null }
   | { type: "saisir" }
   | { type: "tourner"; dx: number; dy: number; largeur: number }
@@ -19,7 +20,7 @@ export type Ordre =
 const RAD = Math.PI / 180;
 const TEINTES: Record<string, string> = {
   Europe: "--d-lilac", Asia: "--d-butter", Africa: "--d-coral", "North America": "--d-sage",
-  "South America": "--d-pink", Oceania: "--d-sil-land", Antarctica: "--d-sil-land",
+  "South America": "--d-pink", Oceania: "--d-sage", Antarctica: "--d-glace",
 };
 type Terre = { nom: string; teinte: string; morceaux: Morceau[] };
 
@@ -32,8 +33,9 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
   const projection = geoOrthographic().clipAngle(90).precision(0.4);
   let terres: Terre[] = [];
   let lacs: Morceau[] = [];
+  let banquise: Morceau[] = [];
+  let glaces: Morceau[] = [];
   let couleurs: Record<string, string> = {};
-  let etiquettes: ImageBitmap[] = [];
   let calme = false; // « réduire les animations » : le globe ne tourne pas tout seul
   let rotation: [number, number, number] = [-14, -26, 0];
   let cote = 0; // largeur du canevas, en pixels réels
@@ -102,9 +104,16 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
       for (const p of traits) ctx.stroke(p);
     };
     ligne(GRILLE, papier, 0.7, 0.55);
+    const remplir = (liste: Morceau[]) => {
+      const p = new Path2D();
+      for (const m of liste) ajouter(p, m);
+      ctx.fillStyle = couleurs["--d-glace"]; ctx.fill(p, "evenodd");
+    };
     cotes(`color-mix(in srgb, ${papier} 30%, ${mer})`, 9); // liseré clair autour des côtes, comme sur les cartes de papier découpé
     cotes(`color-mix(in srgb, ${papier} 68.5%, ${mer})`, 4.6);
+    remplir(banquise); // sur la mer, sous les terres
     for (const [teinte, chemin] of fonds) { ctx.fillStyle = couleurs[teinte]; ctx.fill(chemin, "evenodd"); }
+    remplir(glaces); // glaciers, calottes et plateformes, sur les terres
     cotes(encre, 0.55);
     const eaux = new Path2D();
     for (const m of lacs) ajouter(eaux, m);
@@ -115,15 +124,6 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
       ctx.fillStyle = encre; ctx.fill(p, "evenodd"); tracer(p, papier, 1.4);
     }
     ligne(CERCLES_POLAIRES, encre, 1.1, 0.6, [5, 5]);
-    etiquettes.forEach((image, i) => { // point et nom de chaque pôle, quand il est du côté visible
-      const signe = i ? -1 : 1, hauteur = signe * sf;
-      if (hauteur <= 0.06) return;
-      const y = H - R * cf * signe;
-      const yNom = y + (hauteur < 0.3 ? signe * 20 * k : 0); // près du bord, le nom rentre vers le centre
-      ctx.beginPath(); ctx.arc(H, y, 4 * k, 0, 7);
-      ctx.fillStyle = encre; ctx.fill(); ctx.lineWidth = 1.6 * k; ctx.strokeStyle = papier; ctx.stroke();
-      ctx.drawImage(image, H + 6 * k, yNom - image.height / 2);
-    });
     const ombre = ctx.createRadialGradient(cote * 0.38, cote * 0.32, cote * 0.2, cote * 0.45, cote * 0.42, cote * 0.62);
     ombre.addColorStop(0.5, "transparent"); ombre.addColorStop(1, encre);
     ctx.globalAlpha = 0.3; ctx.fillStyle = ombre; ctx.fillRect(0, 0, cote, cote);
@@ -176,9 +176,9 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
         terres = terres.concat(o.pays.map((p) => ({ nom: p.nom, teinte: TEINTES[p.continent] ?? "--d-sil-land", morceaux: morceaux(p.geometrie) })));
         break;
       case "lacs": lacs = o.lacs.flatMap(morceaux); break;
+      case "glaces": banquise = morceaux(o.banquise, 0); glaces = morceaux(o.glaces, 0); break;
       case "apparence": couleurs = o.couleurs; calme = o.calme; break;
       case "taille":
-        etiquettes = o.etiquettes;
         if (o.cote !== cote) cote = toile.width = toile.height = o.cote;
         break;
       case "souris": souris = o.position; return;

@@ -1,11 +1,11 @@
 // Règles de la page d'accueil — logique pure, sans DOM (test : npm run test:accueil).
 
 /**
- * L'accueil s'affiche à la première visite ; ensuite le site s'ouvre directement sur la carte.
+ * L'accueil s'affiche à chaque arrivée sur le site (demande de Martin, 2026-12-31).
  * Une adresse qui porte un « # » vise déjà quelque chose de précis (page légale, lien d'un mail de compte) : on n'y met pas d'écran devant.
  */
-export function doitAfficher(etat: { dejaEntre: boolean; hash: string }): boolean {
-  return !etat.dejaEntre && etat.hash.replace(/^#/, "") === "";
+export function doitAfficher(hash: string): boolean {
+  return hash.replace(/^#/, "") === "";
 }
 
 /** Contour dentelé d'un timbre rond (repère 1000 × 1000) : `n` dents de rayon `b` creusées dans un cercle de rayon `r`. */
