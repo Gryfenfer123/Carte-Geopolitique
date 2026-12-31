@@ -4,6 +4,7 @@
 //  - pour les modifications/suppressions d'UNE ligne, on demande à la base combien de lignes ont
 //    été touchées : une règle de sécurité (RLS) qui refuse sans erreur donne « 0 ligne » → on prévient.
 import { describeFailure, type DbOutcome } from "./dbGuardModel";
+import { messageContributeur } from "./comptes/moderationModele";
 
 const COOLDOWN_MS = 4000; // même message pas plus d'une fois toutes les 4 s (évite l'avalanche)
 let lastMsg = "";
@@ -18,11 +19,15 @@ function ensureStyle() {
   s.textContent =
     "#db-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100000;max-width:min(560px,calc(100vw - 32px));" +
     "background:#3a1410;color:#ffd9cf;border:1px solid #e8734a;border-radius:10px;padding:12px 16px;font:14px/1.4 'IBM Plex Sans',sans-serif;" +
-    "box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;cursor:pointer}#db-toast.open{display:block}";
+    "box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;cursor:pointer}#db-toast.open{display:block}#db-toast.info{background:var(--d-ink,#222);color:var(--d-paper,#fff);border-color:var(--d-line,#888)}";
   document.head.appendChild(s);
 }
 
-export function showDbError(message: string) {
+let contributeur = false;
+/** Rôle du compte connecté : ce qu'écrit un contributeur est mis en attente par la base (docs/specs/moderation.md). */
+export const noterRole = (role: string): void => { contributeur = role === "contributor"; };
+
+export function showDbError(message: string, info = false) {
   const now = Date.now();
   if (message === lastMsg && now - lastAt < COOLDOWN_MS) return;
   lastMsg = message;
@@ -37,6 +42,8 @@ export function showDbError(message: string) {
     document.body.appendChild(toastEl);
   }
   toastEl.textContent = message;
+  toastEl.classList.toggle("info", info);
+  toastEl.setAttribute("role", info ? "status" : "alert");
   toastEl.classList.add("open");
   window.clearTimeout(hideTimer);
   hideTimer = window.setTimeout(() => toastEl?.classList.remove("open"), 9000);
@@ -73,9 +80,12 @@ export const guardedFetch: typeof fetch = async (input, init) => {
   const range = res.headers.get("Content-Range"); // « */3 » ou « 0-2/3 »
   const total = range?.split("/")[1];
   const affectedRows = total && total !== "*" ? Number(total) : null;
-  // Signal « effacement réussi » (confirmerSuppression.ts affiche alors un retour visuel).
-  if (res.ok && affectedRows !== 0 && (method === "DELETE" || /\/rpc\/supprimer_/.test(url))) window.dispatchEvent(new Event("atlas:supprime"));
-  if (res.ok) {
+  const attente = contributeur && res.ok && rest ? messageContributeur(method, url, typeof init?.body === "string" ? init.body : null) : null;
+  // Signal « effacement réussi » (confirmerSuppression.ts affiche alors un retour visuel) ; une suppression en attente n'en est pas un.
+  if (res.ok && !attente && affectedRows !== 0 && (method === "DELETE" || /\/rpc\/supprimer_/.test(url))) window.dispatchEvent(new Event("atlas:supprime"));
+  if (attente) {
+    showDbError(attente, true);
+  } else if (res.ok) {
     report({ method, url, status: res.status, affectedRows });
   } else {
     let code: string | undefined;
