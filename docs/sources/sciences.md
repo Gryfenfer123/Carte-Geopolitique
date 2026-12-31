@@ -20,3 +20,11 @@ Notes : les moyennes de la lithosphère diffèrent selon les sources (USGS : au 
 | [Met Office](https://weather.metoffice.gov.uk/climate/climate-explained/earths-atmosphere) | couche d'ozone (15 à 35 km) | référence |
 
 Notes : sommet de la mésosphère (80 ou 85 km) et de la thermosphère (600 ou 700 km) différents selon les organismes, les fiches donnent les deux. La courbe de température est schématique.
+
+## Centrale nucléaire (réacteur à eau sous pression)
+| Source | Ce qu'elle soutient | Fiabilité |
+|---|---|---|
+| [IRSN (ASNR), chapitre 2](https://recherche-expertise.asnr.fr/sites/default/files/documents/larecherche/publications-documentation/collection-ouvrages-irsn/6_LAG_chap02.pdf) | équipements, pressions, températures, enrichissement, enceinte, barrières | référence (expert public de sûreté) ; droits réservés, faits repris |
+| [EDF, fonctionnement d'une centrale](https://www.edf.fr/groupe-edf/comprendre/production/nucleaire/fonctionnement-centrale-nucleaire) | trois circuits, turbine, alternateur, transformateur, tours | référence (exploitant) ; droits réservés |
+
+Valeurs propres aux réacteurs français ; schéma de principe, pas à l'échelle. Lues sur des extraits fournis par l'outil de lecture.

@@ -65,6 +65,31 @@ const listeSimple: NonNullable<Reglage["legende"]> = (fiches, choisir) => {
   return liste;
 };
 
+/** Liste rangée par groupes sous le schéma ; une fiche non rangée va dans « Autres » (aucune ne disparaît). */
+export function legendeGroupee(
+  titre: string,
+  groupes: [string, string[]][],
+  fiches: Record<string, Fiche>,
+  choisir: (cle: string, bouton: HTMLButtonElement) => void,
+): HTMLElement {
+  const bloc = el("section", "bio-legende");
+  bloc.append(el("h2", "", titre));
+  const rangees = new Set(groupes.flatMap(([, cles]) => cles));
+  const autres = Object.keys(fiches).filter((c) => c !== "reperes" && !rangees.has(c));
+  for (const [nom, cles] of autres.length ? [...groupes, ["Autres", autres] as [string, string[]]] : groupes) {
+    const liste = el("div", "");
+    for (const cle of cles) {
+      if (!fiches[cle]) continue;
+      const b = bouton(fiches[cle].titre, "", () => choisir(cle, b));
+      b.dataset.entree = cle;
+      b.setAttribute("aria-pressed", "false");
+      liste.append(b);
+    }
+    bloc.append(el("h3", "", nom), liste);
+  }
+  return bloc;
+}
+
 export async function ouvrirOutil(reglage: Reglage): Promise<void> {
   if (document.getElementById("bio-outil")) return;
   const reponse = await fetch(`${import.meta.env.BASE_URL}data/${reglage.donnees}.json`);

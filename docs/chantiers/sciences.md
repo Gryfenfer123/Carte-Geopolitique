@@ -6,4 +6,6 @@ Mécanique commune : `src/outilScientifique.ts` (plein écran, fiches au centre,
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2026-12-31 (2)** : centrale nucléaire dans Chimie (`sceneCentrale.ts`, trois circuits mis en avant à la demande, 20 fiches). Aucune migration. Vérifié : ouverture depuis Chimie, fiche, choix du circuit, écran d'ordinateur. Non vérifié : modification avec un compte modérateur, vrai téléphone.
+
 - **2026-12-31** : dossier « Sciences de la Terre » (`sciences_v1`, exécutée), coupe de la Terre (deux découpages) et de l'atmosphère (comparateur). Vérifié : construction, ouverture, fiches, écran d'ordinateur sans session. Non vérifié : enregistrement avec un compte modérateur, envoi d'image, vrai téléphone.

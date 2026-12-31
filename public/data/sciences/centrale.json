@@ -1,0 +1,392 @@
+{
+ "sources": [
+  {
+   "titre": "IRSN (aujourd'hui ASNR), chapitre 2 : conception et fonctionnement d'un réacteur à eau sous pression",
+   "url": "https://recherche-expertise.asnr.fr/sites/default/files/documents/larecherche/publications-documentation/collection-ouvrages-irsn/6_LAG_chap02.pdf"
+  },
+  {
+   "titre": "EDF, Le fonctionnement d'une centrale nucléaire",
+   "url": "https://www.edf.fr/groupe-edf/comprendre/production/nucleaire/fonctionnement-centrale-nucleaire"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "Le principe en bref",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Idée",
+       "t": "La fission de l'uranium produit de la chaleur ; cette chaleur fabrique de la vapeur ; la vapeur fait tourner une turbine reliée à un alternateur."
+      },
+      {
+       "l": "Type de réacteur",
+       "t": "Réacteur à eau sous pression (REP), le type utilisé par les centrales françaises. D'autres pays utilisent aussi d'autres types."
+      },
+      {
+       "l": "Trois circuits",
+       "t": "Primaire, secondaire et refroidissement sont étanches les uns aux autres : la chaleur passe, pas l'eau."
+      },
+      {
+       "l": "Lire le schéma",
+       "t": "C'est un schéma de principe, pas à l'échelle. Une seule boucle est dessinée : les réacteurs français en ont trois ou quatre."
+      }
+     ]
+    }
+   ]
+  },
+  "fission": {
+   "titre": "La fission nucléaire",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Phénomène",
+       "t": "Un noyau lourd, surtout l'uranium 235, se casse après avoir absorbé un neutron. Cela libère de la chaleur et d'autres neutrons."
+      },
+      {
+       "l": "Réaction en chaîne",
+       "t": "Ces neutrons provoquent d'autres fissions. La réaction doit être maîtrisée en permanence."
+      },
+      {
+       "l": "Combustible",
+       "t": "Oxyde d'uranium, enrichi en uranium 235 à environ 3 à 4,5 %, ou MOX (uranium et plutonium)."
+      }
+     ]
+    }
+   ]
+  },
+  "primaire": {
+   "titre": "Le circuit primaire",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "De l'eau emporte la chaleur du cœur vers le générateur de vapeur."
+      },
+      {
+       "l": "Pression",
+       "t": "Environ 155 bar : l'eau reste liquide malgré la température."
+      },
+      {
+       "l": "Températures (ordres de grandeur)",
+       "t": "Elle entre dans la cuve vers 286 à 296 °C et en sort vers 323 à 330 °C."
+      },
+      {
+       "l": "Boucles",
+       "t": "Trois pour les réacteurs de 900 MWe, quatre pour ceux de 1 300 et 1 450 MWe et l'EPR."
+      }
+     ]
+    }
+   ]
+  },
+  "cuve": {
+   "titre": "La cuve et le cœur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Cuve",
+       "t": "Grande enveloppe d'acier d'environ 12 à 14 m de haut qui contient le cœur."
+      },
+      {
+       "l": "Cœur",
+       "t": "157 à 241 assemblages selon le modèle, chacun de 264 crayons de combustible à gaine en alliage de zirconium."
+      }
+     ]
+    }
+   ]
+  },
+  "barres": {
+   "titre": "Les barres de commande",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elles absorbent les neutrons : en les enfonçant, on ralentit la réaction."
+      },
+      {
+       "l": "Composition",
+       "t": "Grappes de 24 crayons (alliage argent, indium, cadmium ; parfois carbure de bore)."
+      },
+      {
+       "l": "Arrêt d'urgence",
+       "t": "Elles tombent par gravité en deux à trois secondes."
+      },
+      {
+       "l": "Autre moyen",
+       "t": "Du bore dissous dans l'eau primaire absorbe aussi des neutrons."
+      }
+     ]
+    }
+   ]
+  },
+  "pressuriseur": {
+   "titre": "Le pressuriseur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Il maintient la pression du circuit primaire à environ 155 bar et empêche l'eau de bouillir."
+      }
+     ]
+    }
+   ]
+  },
+  "generateur": {
+   "titre": "Le générateur de vapeur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Échangeur de chaleur : l'eau primaire circule dans des tubes en U renversé et chauffe l'eau secondaire, qui devient vapeur."
+      },
+      {
+       "l": "Séparation",
+       "t": "L'eau des deux circuits ne se mélange pas."
+      }
+     ]
+    }
+   ]
+  },
+  "pompe-primaire": {
+   "titre": "La pompe primaire",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle fait circuler l'eau entre la cuve et le générateur de vapeur. Il y en a une par boucle."
+      }
+     ]
+    }
+   ]
+  },
+  "secondaire": {
+   "titre": "Le circuit secondaire",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "La vapeur va à la turbine, redevient de l'eau au condenseur, puis retourne au générateur de vapeur."
+      },
+      {
+       "l": "Vapeur (ordres de grandeur)",
+       "t": "Environ 58 à 77 bar et 273 à 293 °C à la sortie des générateurs, selon le modèle."
+      }
+     ]
+    }
+   ]
+  },
+  "turbine": {
+   "titre": "La turbine",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "La vapeur s'y détend et la fait tourner. Elle entraîne l'alternateur."
+      }
+     ]
+    }
+   ]
+  },
+  "alternateur": {
+   "titre": "L'alternateur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Entraîné par la turbine, il transforme le mouvement en courant électrique alternatif."
+      }
+     ]
+    }
+   ]
+  },
+  "transformateur": {
+   "titre": "Le transformateur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Il élève la tension du courant avant son envoi sur les lignes à très haute tension."
+      }
+     ]
+    }
+   ]
+  },
+  "reseau": {
+   "titre": "Le réseau électrique",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Les lignes à très haute tension transportent l'électricité vers les consommateurs."
+      }
+     ]
+    }
+   ]
+  },
+  "condenseur": {
+   "titre": "Le condenseur",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "La vapeur sortie de la turbine y redevient liquide au contact de tubes refroidis par le circuit de refroidissement."
+      }
+     ]
+    }
+   ]
+  },
+  "pompe-secondaire": {
+   "titre": "La pompe du circuit secondaire",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle renvoie l'eau condensée vers le générateur de vapeur."
+      }
+     ]
+    }
+   ]
+  },
+  "tertiaire": {
+   "titre": "Le circuit de refroidissement",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Il évacue la chaleur restante du condenseur, avec de l'eau prise dans un fleuve ou la mer."
+      },
+      {
+       "l": "Selon les sites",
+       "t": "Certaines centrales rejettent l'eau tiédie à la mer ou au fleuve ; d'autres la refroidissent dans des tours."
+      }
+     ]
+    }
+   ]
+  },
+  "tour": {
+   "titre": "La tour de refroidissement (aéroréfrigérant)",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "L'eau tiède y est pulvérisée et refroidie par l'air, puis réutilisée."
+      },
+      {
+       "l": "Le panache",
+       "t": "C'est de la vapeur d'eau du circuit de refroidissement, pas de la fumée."
+      },
+      {
+       "l": "Présence",
+       "t": "Toutes les centrales n'en ont pas."
+      }
+     ]
+    }
+   ]
+  },
+  "pompe-tertiaire": {
+   "titre": "La pompe de refroidissement",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Elle fait circuler l'eau froide jusqu'au condenseur."
+      }
+     ]
+    }
+   ]
+  },
+  "source-froide": {
+   "titre": "La source froide",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Fleuve ou mer fournissant l'eau de refroidissement."
+      }
+     ]
+    }
+   ]
+  },
+  "enceinte": {
+   "titre": "L'enceinte de confinement",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Rôle",
+       "t": "Bâtiment en béton qui abrite le circuit primaire et une partie du circuit secondaire."
+      },
+      {
+       "l": "Construction",
+       "t": "Une paroi en béton précontraint avec une peau d'acier sur les réacteurs de 900 MWe ; double paroi sur les 1 300 et 1 450 MWe."
+      },
+      {
+       "l": "Résistance prévue",
+       "t": "4 à 5 bar en cas d'accident (environ 6,5 bar pour l'EPR)."
+      }
+     ]
+    }
+   ]
+  },
+  "barrieres": {
+   "titre": "Les trois barrières de sûreté",
+   "sections": [
+    {
+     "titre": "Repères",
+     "lignes": [
+      {
+       "l": "Première",
+       "t": "La gaine des crayons de combustible."
+      },
+      {
+       "l": "Deuxième",
+       "t": "L'enveloppe du circuit primaire."
+      },
+      {
+       "l": "Troisième",
+       "t": "L'enceinte de confinement."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

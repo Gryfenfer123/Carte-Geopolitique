@@ -15,6 +15,8 @@ const IMAGE =
   [0, 1, 2, 3, 4, 5, 6].map((l) => colonnes(l).map((g) => caseSvg(16 + (g - 1) * 15, 8 + l * 12.5, teinte(g))).join("")).join("") +
   [0, 1].map((l) => Array.from({ length: 14 }, (_, i) => caseSvg(61 + i * 15, 97 + l * 12, l ? "#b8bde0" : "#d9c7a1")).join("")).join("");
 
+const IMAGE_CENTRALE = `<rect width="300" height="120" rx="8" fill="#eef4fb"/><path d="M20 110V55c0-48 100-48 100 0v55z" fill="#e9e3d6" stroke="#8b8272" stroke-width="4"/><path d="M45 90h45V55H70v35z" fill="none" stroke="#d9402b" stroke-width="6"/><path d="M80 55V32h85v55H95" fill="none" stroke="#7b5cc4" stroke-width="6"/><path d="M165 75h55v25h-55z" fill="none" stroke="#1f9d77" stroke-width="6"/><path d="M222 110q20-35 8-75h45q-12 40 8 75z" fill="#d9dde3" stroke="#33415c" stroke-width="2"/>`;
+
 let fermerVue: (() => void) | null = null;
 
 async function ouvrirTableau(): Promise<void> {
@@ -59,6 +61,13 @@ export function decorerChimie(sectionId: string | null | undefined): void {
       image: IMAGE,
       action: "Ouvrir",
       ouvrir: ouvrirTableau,
+    },
+    {
+      titre: "Fonctionnement d'une centrale nucléaire",
+      texte: "Schéma animé d'un réacteur à eau sous pression : les trois circuits, les équipements et la production d'électricité.",
+      image: IMAGE_CENTRALE,
+      action: "Ouvrir le schéma",
+      ouvrir: () => import("./sciences/outilCentrale").then((m) => m.ouvrirCentrale()),
     },
   ]);
 }
