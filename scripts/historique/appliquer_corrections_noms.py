@@ -36,7 +36,8 @@ def main():
     if serialiser(donnees) != texte:
         sys.exit("noms_fr.json n'a pas le format attendu (JSON compact) : on ne le réécrit pas pour ne rien abîmer.")
     with open(CORRECTIONS, encoding="utf8") as f:
-        corrections = json.load(f)["corrections"]
+        fichier = json.load(f)
+    corrections = fichier["corrections"]
     fr, traduits = donnees["fr"], set(donnees["traduits"])
 
     changees = deja = 0
@@ -58,6 +59,7 @@ def main():
 
     donnees["fr"] = dict(sorted(fr.items()))
     donnees["traduits"] = sorted(traduits)
+    donnees["periodes"] = {nom: p["libelles"] for nom, p in sorted(fichier["periodes"].items())}
     nouveau = serialiser(donnees)
     if nouveau != texte:
         with open(NOMS_FR, "w", encoding="utf8") as f:

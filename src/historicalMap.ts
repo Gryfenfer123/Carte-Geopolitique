@@ -188,11 +188,11 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   function creerVisible(idx: HistoriqueIndex, ligne: Ligne, brut: number[][][]): Visible {
     const decode = decoder(ligne[3], brut);
     const nomSource = nomDeLigne(idx, ligne);
-    const nom = nomAffiche(nomsFr, nomSource);
+    const nom = nomAffiche(nomsFr, nomSource, annee);
     const groupe0 = groupeDeLigne(idx, ligne);
     const ensemble = ensembleDeLigne(idx, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
     const groupe = cleUnite(couleursFam, nomSource, groupe0, ensemble); // unité de couleur : sert de clé de surbrillance
-    const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource);
+    const groupeAffiche = nomAffiche(nomsFr, ligne[4] >= 0 ? idx.noms[ligne[4]] : nomSource, annee);
     // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond (qui ferme la fiche)
     const couleur = couleurEntite(couleursFam, nomSource, groupe0, ensemble);
     const calque = L.polygon(decode.latlngs, { ...styleDe(couleur, groupe, false), bubblingMouseEvents: false });
@@ -209,6 +209,10 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   function dessiner(idx: HistoriqueIndex, lignes: Ligne[], avecEtiquettes = true) {
     assurerCarte();
     const pretes = lignes.filter((l) => traceChargee(idx, l[3]));
+    // Un territoire gardé d'une année à l'autre est refait si son nom a changé entre-temps (ex. Royaume-Uni à partir de 1801).
+    const perimes = visibles.filter((v) => v.nom !== nomAffiche(nomsFr, nomDeLigne(idx, v.ligne), annee));
+    for (const v of perimes) couchePolygones!.removeLayer(v.calque);
+    visibles = visibles.filter((v) => !perimes.includes(v));
     const dejaLa = new Map(visibles.map((v) => [v.ligne, v]));
     const plan = planMiseAJour(visibles.map((v) => v.ligne), pretes);
     for (const l of plan.retirer) couchePolygones!.removeLayer(dejaLa.get(l)!.calque);
@@ -261,7 +265,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     const fiche = $("historical-info");
     fiche.replaceChildren();
     const titre = document.createElement("h3");
-    titre.textContent = nomAffiche(nomsFr, nomDeLigne(idx, ligne));
+    titre.textContent = nomAffiche(nomsFr, nomDeLigne(idx, ligne), annee);
     const bouton = boutonFiche({ meta: ligne[0], annee }, actionsDeLaFiche());
     bouton.className = "btn-primary historique-fiche-bouton";
     bouton.textContent = "Fiche d'État";

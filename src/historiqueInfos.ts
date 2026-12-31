@@ -37,15 +37,15 @@ export type DescriptionLigne = {
   lienWikidata: string | null;
 };
 
-export function decrireLigne(index: HistoriqueIndex, nomsFr: NomsFr | null, couleurs: CouleursFamilles | null, ligne: Ligne): DescriptionLigne {
+export function decrireLigne(index: HistoriqueIndex, nomsFr: NomsFr | null, couleurs: CouleursFamilles | null, ligne: Ligne, annee = ligne[1]): DescriptionLigne {
   const meta = index.meta[ligne[0]];
   const nomSource = nomDeLigne(index, ligne);
-  const nom = nomAffiche(nomsFr, nomSource);
+  const nom = nomAffiche(nomsFr, nomSource, annee);
   const ensemble = ensembleDeLigne(index, ligne);
   const existence = periodeEntite(index, ligne);
   return {
     nom,
-    groupeAffiche: nomAffiche(nomsFr, ligne[4] >= 0 ? index.noms[ligne[4]] : nomSource),
+    groupeAffiche: nomAffiche(nomsFr, ligne[4] >= 0 ? index.noms[ligne[4]] : nomSource, annee),
     famille: familleDe(couleurs, nomSource, ensemble),
     unite: cleUnite(couleurs, nomSource, groupeDeLigne(index, ligne), ensemble),
     nomSource,

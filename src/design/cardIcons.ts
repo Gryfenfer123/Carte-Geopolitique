@@ -45,4 +45,8 @@ export const NOM_COURT_CATEGORIE: Record<string, string> = {
   sante: "Santé",
   education: "Éducation",
   numerique: "Numérique",
+  refugies: "Réfugiés",
+  ressources: "Ressources",
+  conflits: "Conflits",
+  aide: "Aide",
 };

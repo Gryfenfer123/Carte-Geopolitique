@@ -264,7 +264,7 @@ export function construireEtat(index: HistoriqueIndex, nomsFr: NomsFr | null, co
   return {
     meta,
     nomSource,
-    nom: nomAffiche(nomsFr, nomSource),
+    nom: nomAffiche(nomsFr, nomSource, anneeReference),
     traduction: estTraduction(nomsFr, nomSource),
     existence,
     segments,

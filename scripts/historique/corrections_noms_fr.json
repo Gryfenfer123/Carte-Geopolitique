@@ -3,7 +3,8 @@
     "Corrections de noms français de la carte historique (décidées le 2026-12-26, chantier historique) : libellés Wikidata venus d'un identifiant qui désignait un AUTRE État.",
     "« apres » rempli = traduction littérale du nom d'origine, classée « proposée, à confirmer » ; « apres » null = on retire le libellé et le nom d'origine s'affiche.",
     "Application : python3 scripts/historique/appliquer_corrections_noms.py (idempotent). Contrôle : node scripts/historique/tester-noms-liens.mjs.",
-    "« partages_revus » : libellés français portés par plusieurs États, examinés un par un le 2026-12-26 et jugés voulus (phases successives d'un même État, régimes successifs d'un même pays, ou usage français courant). Les dates affichées dans la fiche les distinguent. Un NOUVEAU libellé partagé fait échouer le test : il faut l'examiner avant de l'ajouter."
+    "« partages_revus » : libellés français portés par plusieurs États, examinés un par un le 2026-12-26 et jugés voulus (phases successives d'un même État, régimes successifs d'un même pays, ou usage français courant). Les dates affichées dans la fiche les distinguent. Un NOUVEAU libellé partagé fait échouer le test : il faut l'examiner avant de l'ajouter.",
+    "« periodes » : libellé différent selon l'année affichée [début, fin, libellé] (État renommé alors que la donnée source garde l'ancien nom)."
   ],
   "corrections": [
     {
@@ -47,6 +48,12 @@
       "avant": "Éire",
       "apres": "Irlande",
       "raison": "Décision de Martin (2026-12-28) : l'État s'affiche « Irlande », pas « Éire » (nom d'origine Cliopatria, gardé comme repère interne)."
+    },
+    {
+      "nom": "Estado Novo",
+      "avant": "Estado Novo",
+      "apres": "Portugal",
+      "raison": "Ancien audit §1.2 : « Estado Novo » est un régime (1933-1974), pas le nom de l'État ; les tracés 1926-1974 sont ceux du Portugal et de ses colonies."
     }
   ],
   "partages_revus": {
@@ -227,6 +234,10 @@
     "égypte": [
       "Arab Republic of Egypt",
       "Republic of Egypt"
+    ],
+    "portugal": [
+      "Estado Novo",
+      "Portugal"
     ]
   },
   "notes_partages": {
@@ -234,6 +245,44 @@
     "royaume de naples": "Deux royaumes distincts (royaume angevin puis aragonais, et royaume napoléonien) ; le libellé Wikidata est le même, les dates les distinguent.",
     "malaya": "Le territoire (« Malaya », 1294–1351) et la Fédération de Malaya (1958–1962) portent le même nom français ; les dates les distinguent.",
     "serbie": "« Serbia » (1918) et « Republic of Serbia » (depuis 2006) : même pays à deux époques.",
-    "haïti": "Haïti à deux époques (1792–1802 ; 1936–2024) : même pays."
+    "haïti": "Haïti à deux époques (1792–1802 ; 1936–2024) : même pays.",
+    "portugal": "Même pays : « Estado Novo » est le nom donné par la source aux tracés du Portugal de 1926 à 1974."
+  },
+  "periodes": {
+    "Estado Novo": {
+      "libelles": [
+        [
+          1933,
+          1974,
+          "Portugal (Estado Novo)"
+        ],
+        [
+          1975,
+          9999,
+          "Cabinda"
+        ]
+      ],
+      "raison": "Régime 1933-1974 (parlement portugais). La seule ligne postérieure (2024) a un tracé situé à Cabinda : on affiche le nom du territoire."
+    },
+    "Kingdom of Great Britain": {
+      "libelles": [
+        [
+          1801,
+          9999,
+          "Royaume-Uni"
+        ]
+      ],
+      "raison": "Acte d'Union en vigueur le 1er janvier 1801 (royal.uk) ; la donnée source garde « Grande-Bretagne » jusqu'en 2024."
+    },
+    "Netherlands Antilles": {
+      "libelles": [
+        [
+          2010,
+          9999,
+          "Îles néerlandaises des Caraïbes"
+        ]
+      ],
+      "raison": "Antilles néerlandaises dissoutes le 10 octobre 2010 ; le tracé de 2024 couvre les îles néerlandaises des Caraïbes."
+    }
   }
 }

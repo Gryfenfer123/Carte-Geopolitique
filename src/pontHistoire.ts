@@ -73,7 +73,7 @@ async function etatsDuPays(iso: string, annee: number) {
   const [{ index, nomsFr, couleurs }, principaux] = await Promise.all([chargerDonnees(), principauxDesLignees()]);
   if (!couleurs) return [];
   const lignes = index.lignes.map((l) => ({ meta: l[0], nomSource: nomDeLigne(index, l), debut: l[1], fin: l[2], aire: l[5] }));
-  return etatsAutourDe(lignes, couleurs.unite_de, unites, annee, principaux).map((e) => ({ ...e, nom: nomAffiche(nomsFr, e.etat.nomSource) }));
+  return etatsAutourDe(lignes, couleurs.unite_de, unites, annee, principaux).map((e) => ({ ...e, nom: nomAffiche(nomsFr, e.etat.nomSource, e.annee) }));
 }
 
 /** L'État sur lequel centrer la carte pour un pays à une date (aucun si inconnu ou si la lecture échoue). */
