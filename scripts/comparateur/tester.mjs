@@ -15,3 +15,15 @@ for (const [iso, p] of Object.entries(d.pays)) {
 }
 assert.deepEqual(repartir(10, [1, -1, null]), [10, 0, null]);
 console.log("comparateur : calculs et données conformes");
+{
+  const { classement, postes } = await import("../../src/comparaisonSalaireModel.ts");
+  const assert = (await import("node:assert")).default;
+  const d = JSON.parse((await import("node:fs")).readFileSync(new URL("../../public/data/comparateur/salaire.json", import.meta.url)));
+  for (const i of [0, 8]) {
+    const liste = classement(d.pays, i, "cent");
+    assert(liste.length > 30 && liste.every((x, k) => !k || liste[k - 1].v >= x.v), "classement trié");
+  }
+  const somme = postes(d.pays.FRA.depenses, "cent").reduce((s, v) => s + v, 0);
+  assert(Math.abs(somme - 100) < 1e-6, "les postes sur 100 font 100");
+  console.log("budgets des États conformes");
+}

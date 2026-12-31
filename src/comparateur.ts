@@ -42,15 +42,7 @@ export function initCompareSystem(deps: {
   const fermer = el("button", "close-x", "×");
   fermer.type = "button";
   fermer.setAttribute("aria-label", "Fermer");
-  // Deux vues sur les mêmes pays : les indicateurs, et l'onglet d'essai « Salaire et dépenses ».
-  const onglets = el("div", "cmpt-onglets");
-  const [ongletChiffres, ongletSalaire] = ["Indicateurs", "Salaire et dépenses (essai)"].map((t) => {
-    const b = el("button", "", t);
-    b.type = "button";
-    onglets.appendChild(b);
-    return b;
-  });
-  tete.append(titre, aide, onglets, fermer);
+  tete.append(titre, aide, fermer);
 
   const choix = el("div", "cmpt-choix");
   const corps = el("div", "cmpt-corps");
@@ -58,12 +50,9 @@ export function initCompareSystem(deps: {
   sommaire.setAttribute("aria-label", "Catégories");
   const contenu = el("div", "cmpt-contenu");
   corps.append(sommaire, contenu);
-  let salaire: ReturnType<typeof import("./comparaisonSalaire").creerComparaisonSalaire> | null = null;
-  let vueSalaire = false;
   ecran.append(tete, choix, corps);
   document.body.appendChild(ecran);
 
-  const remplir: ((c: CompareCountry | null) => void)[] = [];
   LETTRES.forEach((lettre, i) => {
     const case_ = el("div", `cmpt-pays cmpt-c${i}`);
     const drapeau = el("span", "cmpt-drapeau");
@@ -92,7 +81,6 @@ export function initCompareSystem(deps: {
       resultats.classList.remove("open");
       afficher();
     };
-    remplir[i] = choisir;
     const proposer = () => {
       const q = normalizeSearch(champ.value.trim());
       resultats.replaceChildren();
@@ -205,39 +193,7 @@ export function initCompareSystem(deps: {
 
   let sections: { section: HTMLElement; bouton: HTMLElement }[] = [];
 
-  const paysChoisis = () => choisis.flatMap((c, place) => (c ? [{ iso: c.isoA3, nom: frenchCountryName(c.name), place }] : []));
-
-  async function montrerVue(versSalaire: boolean) {
-    vueSalaire = versSalaire;
-    ongletChiffres.classList.toggle("actif", !versSalaire);
-    ongletSalaire.classList.toggle("actif", versSalaire);
-    corps.hidden = versSalaire;
-    if (salaire) salaire.element.hidden = !versSalaire;
-    if (!versSalaire) return;
-    if (!salaire) {
-      // Chargé à la demande : rien à télécharger tant que l'onglet n'est pas ouvert.
-      const module = await import("./comparaisonSalaire");
-      if (!salaire) {
-        salaire = module.creerComparaisonSalaire();
-        ecran.appendChild(salaire.element);
-      }
-      salaire.element.hidden = !vueSalaire;
-    }
-    // Sans pays choisi, on part de l'exemple demandé : France et États-Unis.
-    if (!paysChoisis().length) {
-      for (const [i, iso] of ["FRA", "USA"].entries()) {
-        const c = deps.getAllCountries().find((x) => x.isoA3 === iso);
-        if (c) remplir[i](c);
-      }
-    }
-    salaire.afficher(paysChoisis());
-  }
-  ongletChiffres.addEventListener("click", () => void montrerVue(false));
-  ongletSalaire.addEventListener("click", () => void montrerVue(true));
-  ongletChiffres.classList.add("actif");
-
   function afficher() {
-    salaire?.afficher(paysChoisis());
     const position = contenu.scrollTop;
     contenu.replaceChildren();
     sommaire.replaceChildren();

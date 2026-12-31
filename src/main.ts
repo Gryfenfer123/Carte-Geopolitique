@@ -717,7 +717,7 @@ ficheDeps.onFicheClose = () => {
 // emplacement à l'écran (haut-droite) : un seul ouvert à la fois, comme
 // closeOtherSidePanels() dans l'artifact (~8308).
 function closeOtherSidePanels(exceptId: string) {
-  ["groups-panel", "indicators-panel", "settings-panel", "infra-panel", "fiche-panel", "compare-panel", "group-fiche-panel"].forEach((id) => {
+  ["groups-panel", "indicators-panel", "settings-panel", "infra-panel", "fiche-panel", "compare-panel", "niveau-panel", "group-fiche-panel"].forEach((id) => {
     if (id !== exceptId) document.getElementById(id)?.classList.remove("open");
   });
 }
@@ -2196,6 +2196,17 @@ const compareSystem = initCompareSystem({
 document.getElementById("compare-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("compare-panel");
   compareSystem.openPanel();
+});
+
+// Outil « Niveau de vie » (src/niveauVie.ts) : salaire et budgets des États, chargé à la première ouverture.
+let niveauVie: Promise<{ ouvrir(): void }> | null = null;
+document.getElementById("niveau-vie-btn")!.addEventListener("click", () => {
+  closeOtherSidePanels("niveau-panel");
+  niveauVie ??= import("./niveauVie").then((m) => m.creerNiveauVie(getAllCountryRefs));
+  niveauVie.then((o) => o.ouvrir()).catch(() => {
+    niveauVie = null;
+    signalerEchecChargement();
+  });
 });
 
 function showTransientBanner(text: string) {
