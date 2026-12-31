@@ -57,6 +57,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `style.css` | Tout l'habillage visuel | 2 573 |
 | `design/` | **Identité visuelle** (chantier design) : jetons Jour/Nuit, polices, menu de gauche, surbrillance des pays, carte du pays complète et son choix des chiffres, bouton Retour du navigateur. Importé en dernier par `main.ts` ; règles dans `docs/DESIGN.md` | — |
 | `devisesCarte.ts` / `devises.ts` / `devisesModel.ts` / `design/devises.css` | Comparaison de monnaies : bouton dans la carte du pays ; fenêtre (graphique SVG, convertisseur), chargée au premier clic ; calculs purs (`npm run test:devises`). Données : tables `devises`, `taux_devises`, `devises_etat`, remplies chaque jour par la base | — |
+| `accueil/` | **Page d'accueil** avant la carte (chantier accueil). `accueil.ts` : branchement (quand elle s'ouvre, comment on en sort et on y revient) ; `page.ts` : contenu, chargé à la demande ; `globe.ts` : dessin du globe (canvas) ; `accueilModel.ts` et `globeModel.ts` : logique pure (`npm run test:accueil`) ; `dessins.ts` : dessins des timbres. Le globe réutilise les pays déjà chargés par la carte (`main.ts`), plus `ANTARCTIQUE.json` et `LAKES.json` | — |
 | `geobridge.ts` | Pont D3 ⇄ Leaflet (projection des coordonnées) | 36 |
 | `supabase.ts` | Création du client Supabase à partir des variables `VITE_…` | 20 |
 | `dossier.ts` | **Cœur** : fiche pays, dossiers (catégories → sous-catégories → entrées texte / photo / lien / hémicycle / généalogie / frise), recadrage d'images, permissions (`isAdmin`) | 4 487 |

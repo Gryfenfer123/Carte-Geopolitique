@@ -281,3 +281,7 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - **Algérie : 69 wilayas** (droit en vigueur depuis la loi n° 26-06 du 4 avril 2026), et non les 58 écrites dans la demande. Réponse de Martin à la question posée.
 - **Maroc** : les 12 régions sont dessinées, y compris Laâyoune-Sakia El Hamra et Dakhla-Oued Ed-Dahab, qui recouvrent le Sahara occidental ; leur statut le dit et l'encadré précise que le tracé ne vaut pas reconnaissance. Différent du traitement de la Crimée (retirée de la Russie) ; **à confirmer par Martin**.
 - Pas de fiche complète pour une subdivision : l'encadré est la fiche (décision antérieure, reprise telle quelle).
+
+## 2026-12-31 — Page d'accueil avant la carte (Martin)
+- Version « E allégée » choisie parmi plusieurs maquettes : globe cliquable dans un timbre rond, recherche, puis trois timbres : Encyclopédie (deuxième grand point après la carte), Forum (« Bientôt », sans lien tant qu'il n'existe pas), Mon compte. Le reste s'ajoutera quand il y aura du contenu.
+- Choix de Claude, à confirmer par l'usage : l'accueil s'affiche à la première visite, ensuite le site ouvre directement la carte. Un lien direct (mentions légales, lien reçu par mail) n'affiche jamais l'accueil.

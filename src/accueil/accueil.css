@@ -1,0 +1,96 @@
+/* Page d'accueil (chantier accueil). Couleurs : jetons de design/tokens.css uniquement. */
+#accueil {
+  --ac-fond: var(--d-butter); --ac-planche: var(--d-trait); --ac-planche-texte: var(--d-sil-land);
+  --ac-marge: clamp(18px, 3.4vw, 64px);
+  position: fixed; inset: 0; z-index: 9000; overflow: hidden auto;
+  background: var(--ac-planche); color: var(--d-ink); font: 500 18px/1.45 var(--font-ui);
+  transition: opacity 0.24s ease-out;
+}
+:root[data-theme="nuit"] #accueil { --ac-fond: var(--d-paper-2); --ac-planche: var(--d-well); }
+#accueil[hidden] { display: none; }
+#accueil.sort { opacity: 0; pointer-events: none; }
+#accueil.plonge { transition: opacity 0.42s ease-in 0.44s; }
+/* Derrière l'accueil, rien de la carte n'est visible ni atteignable au clavier ; la fenêtre du compte, elle, s'ouvre par-dessus. */
+body.accueil-ouvert #stage > :not(#auth-panel) { visibility: hidden; }
+
+.ac-haut { position: relative; background: var(--ac-fond); overflow: hidden; }
+.ac-barre { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; padding: 0 var(--ac-marge); }
+.ac-barre nav { display: flex; gap: 8px; margin-left: -12px; }
+.ac-barre button { appearance: none; border: 0; border-radius: var(--d-r-m); padding: 11px 12px; background: none; color: var(--d-ink); font: 600 17px/1.2 var(--font-ui); cursor: pointer; }
+.ac-barre nav button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ac-barre .ac-compte { background: var(--d-btn-bg); color: var(--d-btn-fg); padding: 12px 20px; }
+
+.ac-scene {
+  --ac-rond: clamp(440px, min(100dvh - 158px, 51vw), 900px);
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--ac-rond) minmax(0, 1fr); align-items: center; gap: 28px;
+  padding: 0 var(--ac-marge) 40px;
+}
+.ac-accroche { margin: 0; max-width: 5.3em; font: 700 clamp(36px, 3.7vw, 84px)/1.05 var(--font-display); }
+.ac-rond { position: relative; width: var(--ac-rond); aspect-ratio: 1; transition: transform 0.86s cubic-bezier(0.6, 0, 0.3, 1); }
+#accueil.plonge .ac-rond { z-index: 2; transform: scale(3.4); }
+.ac-rond > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1px rgba(var(--d-sh), 0.35)) drop-shadow(7px 12px 14px rgba(var(--d-sh), 0.28)); }
+.ac-papier { fill: var(--d-paper); }
+.ac-filet { fill: none; stroke: var(--d-ink); stroke-width: 2.5; }
+.ac-nom { fill: var(--d-ink); font-family: var(--font-display); font-weight: 700; }
+.ac-survol { fill: var(--d-ink); font-family: var(--font-ui); font-weight: 600; }
+.ac-globe { position: absolute; inset: 14.3%; padding: 0; border: 0; border-radius: 50%; background: var(--d-sky); cursor: pointer; touch-action: pan-y; }
+.ac-globe canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.ac-globe:focus-visible { outline: 4px solid var(--d-focus); outline-offset: 4px; }
+.ac-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.ac-chercher { justify-self: end; box-sizing: border-box; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+.ac-chercher p { margin: 0 0 6px; font-size: 20px; line-height: 1.45; }
+.ac-place-recherche { height: 50px; }
+.ac-chercher #search { width: 100%; height: 50px; box-shadow: inset 0 0 0 1.5px var(--d-ink); }
+.ac-chercher #search-input { width: 100%; height: 50px; font-size: 16px; }
+/* La liste des résultats s'ouvre sous « Explorer », sinon elle le recouvrirait. */
+.ac-chercher #search-results { top: calc(100% + 74px); }
+.ac-chercher > button { appearance: none; border: 0; border-radius: var(--d-r-m); height: 52px; background: var(--d-tampon); color: var(--d-sur-tampon); font: 600 18px/1 var(--font-ui); cursor: pointer; }
+.ac-chercher > button:hover { filter: brightness(1.08); }
+
+.ac-rubriques { position: relative; padding: 70px var(--ac-marge) 34px; background: var(--ac-planche); color: var(--ac-planche-texte); }
+.ac-rubriques::before { /* bord dentelé entre les deux parties */
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 11px;
+  background: radial-gradient(circle at 50% 0, var(--ac-fond) 8px, transparent 8.6px) 50% 0 / 26px 11px repeat-x;
+}
+.ac-rubriques h2 { margin: 0 0 28px; font: 700 clamp(34px, 3.2vw, 54px)/1.05 var(--font-display); color: inherit; }
+.ac-planche { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; grid-auto-rows: clamp(330px, 46dvh, 470px); }
+.ac-timbre {
+  appearance: none; display: block; min-width: 0; padding: 0; border: 0; background: none; color: var(--d-ink); text-align: left; font: inherit;
+  filter: drop-shadow(0 1px 1px rgba(var(--d-sh), 0.35)) drop-shadow(7px 12px 14px rgba(var(--d-sh), 0.28)); transition: translate 0.25s;
+}
+button.ac-timbre { cursor: pointer; }
+button.ac-timbre:hover { translate: 0 -7px; }
+.ac-timbre:focus-visible { outline: 3px solid var(--ac-planche-texte); outline-offset: 5px; }
+.ac-timbre .d-perfo { --r: 3.2px; --s: 13px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 16px; background: var(--d-paper); }
+.ac-image { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--d-sky); }
+.ac-ency .ac-image { background: var(--d-lilac); }
+.ac-moi .ac-image { background: var(--d-sage); }
+.ac-image > svg { position: absolute; inset: 7%; width: 86%; height: 86%; overflow: visible; filter: drop-shadow(3px 6px 5px rgba(var(--d-sh), 0.28)); }
+.ac-titre { padding-top: 11px; font: 700 28px/1.1 var(--font-display); }
+.ac-ency .ac-titre { font-size: 42px; }
+.ac-sous { padding-top: 4px; font-size: 17px; line-height: 1.35; color: var(--d-ink-2); }
+.ac-bientot { position: absolute; right: 10px; top: 10px; padding: 4px 9px; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-s); background: var(--d-paper); font: 600 15px/1.2 var(--font-ui); }
+.ac-rubriques footer { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 44px; font-size: 15px; }
+.ac-rubriques footer a { color: inherit; }
+
+#shell-brand[role="button"] { cursor: pointer; }
+/* Menu de gauche : avec l'entrée « Accueil », les entrées se resserrent pour que tout reste visible sans défiler
+   (la règle du même genre de shell.css est annulée par celle qui la suit). */
+@media (max-height: 960px) { #rail .rail-item { min-height: 42px; padding: 4px 2px 3px; gap: 2px; } #rail .rail-item .icon-svg { width: 20px; height: 20px; } }
+
+@media (max-width: 1000px) {
+  .ac-scene { --ac-rond: min(100%, 620px); grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; }
+  .ac-rond { width: min(100%, 620px); }
+  .ac-accroche { max-width: none; text-align: center; }
+  .ac-chercher { justify-self: center; max-width: 460px; }
+  .ac-planche { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 300px; }
+  .ac-ency { grid-column: 1 / 3; }
+  .ac-timbre .d-perfo { padding: 12px; }
+}
+@media (max-width: 560px) {
+  .ac-barre button { font-size: 15px; padding: 10px 8px; }
+  .ac-planche { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 270px; }
+  .ac-ency { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #accueil, .ac-rond, .ac-timbre { transition: none; } }

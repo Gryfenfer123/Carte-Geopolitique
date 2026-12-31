@@ -37,7 +37,8 @@ frises, légende venue de la base), et les ombres noires (`rgba(var(--d-sh), …
 suit donc le thème sans être réécrit ; en retouchant un écran, préférer les jetons `--d-*`.
 
 ## Navigation : une seule porte d'entrée par fonction
-- **Menu de gauche** (`src/design/shell.ts`) : Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris ;
+- **Accueil** (`src/accueil/`) : première visite seulement ; retour par l'entrée « Accueil » du menu ou la marque en haut à gauche.
+- **Menu de gauche** (`src/design/shell.ts`) : Accueil, Carte, Indicateurs, Groupes, Comparer, Historique, Encyclopédie, Favoris ;
   puis les outils Exporter et Sources. Les boutons existants sont **déplacés** (mêmes identifiants, mêmes écouteurs).
 - **Bas gauche** : zoom, pastille « Légende » (calques seulement ; les couleurs sont dans « Paramètres » → « Apparence de la carte »), Jour/Nuit.
 - **Haut** : marque + recherche à gauche ; Mode lecture + compte à droite.
@@ -99,7 +100,7 @@ porte **le même timbre** : bord dentelé, même épaisseur de dents, même larg
 - Pas encore branchés (panneaux d'outils, pas des fiches géographiques) : indicateurs, groupes (liste), arbres, éditeur de liens. Un appel suffit pour les adopter.
 
 ## Bouton Retour du navigateur
-- **Retour = fermer la couche du dessus** (carte du pays, dossier, page de catégorie, vue de lecture, arbre, frise, mode historique, comparaison de deux cartes, fiche d'un État historique (au-dessus de la comparaison), panneau, fenêtre de connexion). Un dernier Retour quitte le site.
+- **Retour = fermer la couche du dessus** (carte du pays, dossier, page de catégorie, vue de lecture, arbre, frise, mode historique, comparaison de deux cartes, fiche d'un État historique (au-dessus de la comparaison), panneau, fenêtre de connexion). Un dernier Retour quitte le site, ou ramène à l'accueil si on est entré par lui.
 - La hauteur de l'historique du navigateur est égale au nombre de couches ouvertes (une entrée par couche). Fermer par un bouton du site redescend l'historique d'autant. « Avancer » est ignoré. Passer d'un panneau à un autre n'ajoute pas d'étape.
 - Garde-fou : si un texte est en cours de rédaction, Retour est refusé avec un message (rien n'est perdu).
 - Le module lit l'état de la page (identifiants des écrans) et clique sur leurs propres boutons de fermeture : **si un écran change l'identifiant de son bouton de fermeture, mettre à jour `navHistory.ts`**. Logique pure testable : `navStack.ts`.
