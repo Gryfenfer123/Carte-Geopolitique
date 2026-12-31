@@ -264,7 +264,7 @@ Niveaux de preuve : A = source de référence faisant autorité pour cette donn�
 - **Dates** : l'année affichée est celle de l'**entrée en vigueur** (OMS 1948, FMI 1945), pour rester cohérent avec les autres organisations ; la date d'adoption (1946, 1944) et, pour le FMI, le début des opérations (1947) sont dans la note « Création ».
 - **États-Unis et Argentine** à l'OMS : affichés comme membres (l'OMS les liste), avec le statut « retrait notifié… » visible dans la légende.
 - **Familles** : OMS dans « Institutions politiques », FMI dans « Organisations économiques et commerciales ».
-- Îles Cook et Niue (membres de l'OMS) et Porto Rico / Tokelau (membres associés) ne sont pas dans la table des pays de la carte : ils sont cités dans le texte, sans surlignage.
+- Îles Cook et Niue : ajoutées à la table des pays le 31/12/2026 (`groupes_v15`, voir plus bas). Porto Rico / Tokelau (membres associés) restent cités dans le texte, sans surlignage.
 
 **À mettre à jour** : OMS — décision de l'Assemblée sur le retrait des États-Unis, texte final de la résolution sur l'Argentine, élection du successeur de M. Tedros (mai 2027), entrée en vigueur de l'Accord sur les pandémies ; FMI — tout nouvel adhérent (liste officielle).
 
@@ -356,3 +356,17 @@ Licence : faits repris et reformulés, aucune reproduction de texte.
 - Banque mondiale — Histoire (IFC 1956, IDA 1960, MIGA 1988) — https://www.worldbank.org/en/about/history — fiable
 - Bibliothèque de l’ONU — Groupe de la Banque mondiale, statut des cinq institutions — https://research.un.org/en/docs/unsystem/worldbank — fiable
 - Banque mondiale — premier prêt à la France en 1947 — https://www.worldbank.org/en/news/speech/2019/07/16/remarks-world-bank-group-president-david-malpass-bretton-woods-anniversary — fiable
+
+## Îles Cook et Niue (groupes_v15, consultées le 31/12/2026)
+
+Source de référence : l'organisation elle-même (1 source suffit). Faits repris, aucun texte copié.
+
+| Organisation | Membres ajoutés | Total officiel | Source |
+|---|---|---|---|
+| OMS | Cook, Niue | 194 | https://www.who.int/countries (lue le 28/12/2026) |
+| UNESCO | Cook (1989), Niue (1993) | 194 | https://www.unesco.org/sites/default/files/medias/fichiers/2026/02/Basic%20Texts%202026%20Section%20Q%20EN.pdf |
+| FAO | Cook (1985), Niue (1999) | 193 | https://www.fao.org/legal/home/Membership-of-FAO/en (au 4 février 2026) |
+| OIT | Cook | 187 | https://www.ilo.org/about-ilo/ilo-member-states |
+| OIM | Cook | 175 sur le site, 174 chez nous | https://www.iom.int/member-states |
+
+**Point non tranché (OIM).** La page officielle liste encore le Nicaragua. La FAO a enregistré son départ (effet au 4 février 2026, https://faolex.fao.org/treaty/docs/CSL000328.pdf) ; pour l'OIM, le retrait a été notifié le 28 février 2025 mais sa date d'effet n'a pas été lue sur un document officiel. Rien n'a été modifié.
