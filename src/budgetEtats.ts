@@ -2,6 +2,8 @@
 // pays côte à côte, puis classement de tous les pays pour un poste. Données dans public/data/comparateur/.
 import { FONCTIONS, classement, postes, totalDepenses, type DonneesSalaire, type Unite } from "./comparaisonSalaireModel";
 import { charger, type PaysCompare } from "./comparaisonSalaire";
+import { SOUS_POSTES, codeSousPoste, sousValeur, type DonneesDetail } from "./niveauVieModel";
+import { chargerDetail } from "./niveauVieDonnees";
 
 const LETTRES = ["A", "B", "C", "D"];
 
@@ -49,7 +51,32 @@ export function creerBudgetEtats(nomPays: (iso: string) => string) {
     return ligne;
   }
 
-  function comparer(d: DonneesSalaire) {
+  // Les postes dépliés le restent quand on change de pays ou d'unité.
+  const ouverts = new Set<number>();
+
+  function detail(i: number, connus: PaysCompare[], valeurs: (number | null)[][], plus: DonneesDetail) {
+    const boite = el("details", "bud-detail");
+    boite.open = ouverts.has(i);
+    boite.addEventListener("toggle", () => (boite.open ? ouverts.add(i) : ouverts.delete(i)));
+    boite.appendChild(el("summary", "", "Voir le détail"));
+    const lignes = SOUS_POSTES[i].map((nom, k) => ({
+      nom,
+      v: connus.map((p, j) => sousValeur(valeurs[j][i], plus.budgets[p.iso]?.[codeSousPoste(i, k)])),
+    }));
+    // On retire les lignes à zéro partout (recherche, « autres »…) pour ne pas noyer l'essentiel.
+    const utiles = lignes.filter((l) => l.v.some((v) => v !== null && Math.abs(v) >= 0.05));
+    const max = Math.max(1e-9, ...utiles.flatMap((l) => l.v.map((v) => v ?? 0)));
+    utiles.sort((a, b) => (b.v[0] ?? -1) - (a.v[0] ?? -1));
+    for (const l of utiles) {
+      boite.appendChild(el("h5", "", l.nom));
+      connus.forEach((p, j) => boite.appendChild(barre(`cmpt-c${p.place}`, p.nom, l.v[j], max)));
+    }
+    const sans = connus.filter((p) => !plus.budgets[p.iso]).map((p) => p.nom);
+    if (sans.length) boite.appendChild(el("p", "cmps-note", `Détail non publié dans cette source pour : ${sans.join(", ")}.`));
+    return boite;
+  }
+
+  function comparer(d: DonneesSalaire, plus: DonneesDetail | null) {
     const connus = pays.filter((p) => d.pays[p.iso]?.depenses);
     const inconnus = pays.filter((p) => !d.pays[p.iso]?.depenses);
     const s = el("section");
@@ -72,6 +99,7 @@ export function creerBudgetEtats(nomPays: (iso: string) => string) {
       const bloc = el("article", "bud-poste");
       bloc.appendChild(el("h4", "", FONCTIONS[i]));
       connus.forEach((p, j) => bloc.appendChild(barre(`cmpt-c${p.place}`, p.nom, valeurs[j][i], max)));
+      if (plus) bloc.appendChild(detail(i, connus, valeurs, plus));
       grille.appendChild(bloc);
     }
     s.append(totaux, grille);
@@ -95,16 +123,16 @@ export function creerBudgetEtats(nomPays: (iso: string) => string) {
   let tour = 0;
   async function dessiner() {
     const moi = ++tour;
-    const d = await charger();
+    const [d, plus] = await Promise.all([charger(), chargerDetail()]);
     if (moi !== tour) return;
     if (!d) {
       comparaison.replaceChildren(el("p", "cmpt-vide", "Les chiffres n'ont pas pu être chargés. Rouvrez l'outil pour réessayer."));
       return;
     }
-    comparaison.replaceChildren(comparer(d));
+    comparaison.replaceChildren(comparer(d, plus));
     rangs.replaceChildren(
       ranger(d),
-      el("p", "cmps-source", `Toutes les administrations publiques (État, régions, communes, sécurité sociale), ${d.annees.depenses}, classées selon la nomenclature internationale des dépenses publiques. Source : OCDE, Government at a Glance 2025, relevé le ${new Date(d.releve).toLocaleDateString("fr-FR")}.`)
+      el("p", "cmps-source", `Toutes les administrations publiques (État, régions, communes, sécurité sociale), ${d.annees.depenses}, classées selon la nomenclature internationale des dépenses publiques. Détail de chaque poste : comptes nationaux de l'OCDE, 2023. Source : OCDE (Government at a Glance 2025 et comptes nationaux), relevé le ${new Date(d.releve).toLocaleDateString("fr-FR")}.`)
     );
   }
 
