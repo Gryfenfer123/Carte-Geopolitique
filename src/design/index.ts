@@ -27,6 +27,7 @@ import "./fiche-actions.css";
 import "./actionsEdition.css";
 import "./devises.css";
 import "../accueil/accueil.css";
+import "./modeEdition.css";
 import "./nuit.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";

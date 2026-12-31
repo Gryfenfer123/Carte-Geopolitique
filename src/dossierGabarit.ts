@@ -39,7 +39,7 @@ export const GABARIT_DOSSIER = `
           <h2 id="dossier-theme-heading"></h2>
           <button type="button" id="dossier-genealogy-link-banner" class="genealogy-link-banner" style="display:none;"></button>
 
-          <div class="dossier-add-bar edit-control">
+          <div class="dossier-add-bar edit-control edit-contenu">
             <select id="dossier-entry-category" class="dossier-cat-select" title="Catégorie pour les nouvelles entrées"></select>
             <select id="dossier-entry-section" class="dossier-cat-select" title="Sous-section (optionnel)"></select>
             <button id="dossier-add-text-btn" class="btn-small">&#43; Texte</button>

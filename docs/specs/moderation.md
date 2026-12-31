@@ -54,7 +54,7 @@ Un outil pour voir **toutes** les modifications, **en attente** comme **effectiv
 - Un ajout refusé n'est plus visible sur le site, même de son auteur ; il reste dans le journal. Les simples liaisons refusées sont retirées de leur table, leur contenu reste au journal.
 - L'auteur peut retirer sa proposition. Si l'élément publié a changé depuis la proposition, le modérateur est averti et doit confirmer.
 - Écrans faits : « À valider », « Journal » (filtres état, action, auteur, période ; export tableur), « Mes propositions », messages au contributeur. Le compteur est une pastille sur le bouton Paramètres.
-- Reste à faire : boutons de modification ouverts aux contributeurs, pastille « en attente » sur les éléments.
+- Boutons de modification ouverts aux contributeurs (fiches, arbres, points de frise) et pastille « En attente » sur leurs ajouts : faits (`src/modeEdition.ts`).
 
 ## Interface (à faire dans le même chantier)
 - Contributeur : message clair après chaque action (« enregistré, en attente de validation par un modérateur »), pastille « en attente » sur ses ajouts,

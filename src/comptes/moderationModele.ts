@@ -148,6 +148,7 @@ export function messageContributeur(methode: string, url: string, corps: string 
       if (Object.keys(JSON.parse(corps) as object).every((c) => page.includes(c))) return null;
     } catch { /* corps illisible : on prévient quand même */ }
   }
+  if (methode === "PATCH") return "Modification enregistrée, en attente de validation par un modérateur. Elle est dans « Mon compte », « Mes propositions ».";
   return methode === "DELETE"
     ? "Demande de suppression enregistrée : elle sera effective après validation par un modérateur."
     : "Enregistré, en attente de validation par un modérateur. Pour l'instant, toi seul le vois.";

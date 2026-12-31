@@ -43,7 +43,7 @@
 // ---------------------------------------------------------------------------
 
 import { poserFavori } from "./favoris";
-import { peutEditer } from "./design/access";
+import { peutAgir, pastilleEnAttente } from "./modeEdition";
 import { GABARIT_ARBRE } from "./genealogyGabarit";
 import { guessFemale, yearToY } from "./genealogyLayout";
 import { boundsOf, initialView, topRowCenterX } from "./genealogyView";
@@ -120,6 +120,7 @@ type MemberRow = {
   pos_x: number;
   pos_y: number;
   created_by: string | null;
+  validation?: string; // "pending" : ajout d'un contributeur, pas encore validé
   // Point demandé par Martin, 2026-10-03 : "mettre la possibilité
   // d'entourer un membre, l'objectif est de mettre tout ceux qui ont
   // dirigés le pays en surbrillance" — case à cocher sur la fiche membre
@@ -303,9 +304,10 @@ export function initGenealogySystem(deps: {
   // généalogique (voir supabase/schema_v13.sql pour le pendant RLS). Pas de
   // fonction isAdmin() préexistante ici — même principe que
   // src/dossier.ts/src/groups.ts.
-  function isAdmin(): boolean {
-    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
-  }
+  // Trois niveaux (src/modeEdition.ts, 2026-12-31) : légende = isAdmin ; disposition = estModerateur ; membres et liens = peutContribuer.
+  const isAdmin = () => peutAgir(deps.getProfile()?.role, "structure");
+  const estModerateur = () => peutAgir(deps.getProfile()?.role, "moderation");
+  const peutContribuer = () => peutAgir(deps.getProfile()?.role, "contenu");
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
   // --- DOM : construit une seule fois -------------------------------------
@@ -428,7 +430,7 @@ export function initGenealogySystem(deps: {
       deps.openAuthPanel();
       return;
     }
-    if (!isAdmin()) {
+    if (!peutContribuer()) {
       deps.showBanner?.("Tu n'as pas les droits d'édition sur cet atlas.");
       return;
     }
@@ -514,7 +516,7 @@ export function initGenealogySystem(deps: {
       const { data: memberRows, error: memberErr } = await supabase
         .from("genealogy_members")
         .select(
-          "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id"
+          "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id, validation"
         )
         .eq("owner_type", owner.type)
         .eq("owner_id", owner.id);
@@ -590,7 +592,7 @@ export function initGenealogySystem(deps: {
             supabase
               .from("genealogy_members")
               .select(
-                "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id"
+                "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id, validation"
               )
               .in("id", Array.from(foreignIds)),
             supabase
@@ -720,7 +722,7 @@ export function initGenealogySystem(deps: {
   }
   // Le calcul tourne dans un « worker » (thread séparé) ; à défaut, directement.
   async function autoLayoutTree() {
-    if (!currentOwner || !isAdmin()) return;
+    if (!currentOwner || !estModerateur()) return;
     if (!members.length) return;
     if (
       !(await customConfirm(
@@ -762,7 +764,7 @@ export function initGenealogySystem(deps: {
   $("genealogy-auto-layout").addEventListener("click", () => requireAuthOr(() => void autoLayoutTree()));
   $("genealogy-auto-layout-undo").addEventListener("click", () => {
     const u = layoutUndo;
-    if (!u) return;
+    if (!u || !estModerateur()) return;
     layoutUndo = null;
     $("genealogy-auto-layout-undo").style.display = "none";
     requireAuthOr(() => void applyPositions(u.local, u.foreign));
@@ -906,7 +908,7 @@ export function initGenealogySystem(deps: {
     const chipsEl = $("gen-m-statuses-chips");
     const addSelect = $("gen-m-status-add") as HTMLSelectElement;
     const memberId = currentStatusMemberId();
-    const canEdit = isAdmin() && !!memberId;
+    const canEdit = peutContribuer() && !!memberId;
     chipsEl.innerHTML = "";
     const current = memberId ? memberStatuses.get(memberId) || [] : [];
     current.forEach((st) => {
@@ -944,7 +946,7 @@ export function initGenealogySystem(deps: {
   }
   async function addMemberStatus(legendId: string) {
     const memberId = currentStatusMemberId();
-    if (!currentOwner || !memberId || !isAdmin() || !legendId) return;
+    if (!currentOwner || !memberId || !peutContribuer() || !legendId) return;
     const current = memberStatuses.get(memberId) || [];
     const nextPosition = current.reduce((max, s) => Math.max(max, s.position), -1) + 1;
     const { data, error } = await supabase
@@ -966,9 +968,10 @@ export function initGenealogySystem(deps: {
   }
   async function removeMemberStatus(statusRowId: string) {
     const memberId = currentStatusMemberId();
-    if (!memberId || !isAdmin()) return;
+    if (!memberId || !peutContribuer()) return;
     if (!(await confirmerSuppression({ titre: "Retirer ce statut du membre ?", retrait: true }))) return;
     await supabase.from("genealogy_member_statuses").delete().eq("id", statusRowId);
+    if (await relireSiContributeur()) return;
     memberStatuses.set(memberId, (memberStatuses.get(memberId) || []).filter((s) => s.id !== statusRowId));
     renderMemberStatusChips();
     renderAll();
@@ -1115,6 +1118,7 @@ export function initGenealogySystem(deps: {
         '<div class="gen-card-name">' + escapeHtml(m.name) + "</div>" +
         (m.title ? '<div class="gen-card-title-field">' + escapeHtml(m.title) + "</div>" : "") +
         '<div class="gen-card-dates">' + escapeHtml(yearsLabel(m.birth_year, m.death_year)) + "</div>";
+      if (m.validation === "pending") card.appendChild(pastilleEnAttente());
       nodesLayer.appendChild(card);
       attachCardInteractions(card, m, isForeign);
     });
@@ -1373,8 +1377,11 @@ export function initGenealogySystem(deps: {
         );
       }
     }
+    // Mise en page d'un arbre publié : modérateurs. Un contributeur ne déplace que son propre ajout en attente
+    // (la base ignorerait le reste, la carte semblerait déplacée jusqu'au prochain chargement).
+    const deplacable = () => estModerateur() || (peutContribuer() && !isForeign && member.validation === "pending");
     card.addEventListener("mousedown", (e) => {
-      if (!isAdmin()) return;
+      if (!deplacable()) return;
       moved = false;
       startScreenX = e.clientX;
       startScreenY = e.clientY;
@@ -1385,7 +1392,7 @@ export function initGenealogySystem(deps: {
       document.addEventListener("mouseup", onEnd);
     });
     card.addEventListener("touchstart", (e) => {
-      if (!isAdmin()) return;
+      if (!deplacable()) return;
       moved = false;
       const t = e.touches[0];
       startScreenX = t.clientX;
@@ -1701,7 +1708,7 @@ export function initGenealogySystem(deps: {
       deps.openAuthPanel();
       return;
     }
-    if (!isAdmin()) {
+    if (!peutContribuer()) {
       deps.showBanner?.("Tu n'as pas les droits d'édition sur cet atlas.");
       return;
     }
@@ -1790,12 +1797,21 @@ export function initGenealogySystem(deps: {
     return displayPos.get(anchor.id)!.y + dy;
   }
 
+  // Un contributeur propose : la base garde l'ancien contenu tant qu'un modérateur n'a pas validé. On relit donc
+  // l'arbre au lieu d'afficher le changement comme s'il était fait. true = arbre relu.
+  async function relireSiContributeur(): Promise<boolean> {
+    if (estModerateur() || !currentOwner) return false;
+    await loadData(currentOwner);
+    return true;
+  }
   async function deleteRelation(id: string) {
-    if (!isAdmin()) return;
+    if (!peutContribuer()) return;
     if (!(await confirmerSuppression({ titre: "Supprimer ce lien de l'arbre ?", details: "Les deux personnes restent." }))) return;
     await supabase.from("genealogy_relations").delete().eq("id", id);
-    relations = relations.filter((r) => r.id !== id);
-    renderLinks();
+    if (!(await relireSiContributeur())) {
+      relations = relations.filter((r) => r.id !== id);
+      renderLinks();
+    }
     if (editingMemberId) renderRelationsList(editingMemberId);
   }
 
@@ -1817,7 +1833,7 @@ export function initGenealogySystem(deps: {
   }
   function refreshPhotoRecropVisibility() {
     const hasPhoto = !!$("gen-m-photo-preview").querySelector("img");
-    ($("gen-m-photo-recrop-btn") as HTMLButtonElement).style.display = hasPhoto && !foreignPanelMemberId && isAdmin() ? "" : "none";
+    ($("gen-m-photo-recrop-btn") as HTMLButtonElement).style.display = hasPhoto && !foreignPanelMemberId && peutContribuer() ? "" : "none";
   }
   // Rattachement bidirectionnel membre ↔ fiche/sous-catégorie du même nom
   // (demande de Martin, 2026-10-03 : "je souhaite que une personne dans un
@@ -1840,6 +1856,7 @@ export function initGenealogySystem(deps: {
   function openMemberPanel(id: string | null) {
     foreignPanelMemberId = null;
     editingMemberId = id;
+    dejaPropose = {};
     photoPendingFile = null;
     $("gen-m-photo-status").textContent = "";
     $("gen-m-foreign-banner").style.display = "none";
@@ -1861,7 +1878,7 @@ export function initGenealogySystem(deps: {
     refreshPhotoRecropVisibility();
     renderMemberStatusChips();
     $("gen-m-save-status").textContent = "";
-    ($("gen-m-delete") as HTMLButtonElement).style.display = m && isAdmin() ? "" : "none";
+    ($("gen-m-delete") as HTMLButtonElement).style.display = m && peutContribuer() ? "" : "none";
     ($("gen-m-remove-from-tree") as HTMLButtonElement).style.display = "none";
     $("gen-m-relations").style.display = m ? "" : "none";
     $("gen-m-link-foreign").style.display = "";
@@ -1890,7 +1907,7 @@ export function initGenealogySystem(deps: {
     // de Martin : indépendant par arbre) — valeur lue depuis
     // foreignStates (cet arbre), pas m.is_leader (l'arbre d'origine).
     ($("gen-m-leader") as HTMLInputElement).checked = foreignStates.get(m.id)?.is_leader || false;
-    ($("gen-m-leader") as HTMLInputElement).disabled = !isAdmin();
+    ($("gen-m-leader") as HTMLInputElement).disabled = !peutContribuer();
     ($("gen-m-bio") as HTMLTextAreaElement).value = m.bio || "";
     $("gen-m-photo-preview").innerHTML = m.photo_url ? photoPreviewHtml(m.photo_url) : "";
     ($("gen-m-photo-btn") as HTMLButtonElement).style.display = "none";
@@ -1912,7 +1929,7 @@ export function initGenealogySystem(deps: {
     // Retrait "local" (demande de Martin, 2026-10-06) — voir
     // removeForeignMemberFromThisTree : ne touche jamais au membre ni à
     // ses liens dans SON arbre d'origine, seulement à cet arbre-ci.
-    ($("gen-m-remove-from-tree") as HTMLButtonElement).style.display = isAdmin() ? "" : "none";
+    ($("gen-m-remove-from-tree") as HTMLButtonElement).style.display = peutContribuer() ? "" : "none";
     $("gen-m-relations").style.display = "none";
     // Demande de Martin, 2026-10-06 : "la possibilité de lier 2 membres
     // tous deux issus d'un autre arbre / de faire librement des liens à
@@ -1926,10 +1943,13 @@ export function initGenealogySystem(deps: {
     // isAdmin() ici non plus (même convention que openMemberPanel
     // ci-dessus : le droit est vérifié au clic, via requireAuthOr).
     $("gen-m-link-foreign").style.display = "";
-    $("gen-m-show-relatives-row").style.display = isAdmin() ? "flex" : "none";
+    $("gen-m-show-relatives-row").style.display = peutContribuer() ? "flex" : "none";
     $("gen-member-panel").classList.add("open");
   }
   function closeMemberPanel() {
+    // Le champ en cours s'enregistre AVANT d'oublier le membre : sinon sa sortie, après coup, crée un doublon.
+    const champ = document.activeElement;
+    if (champ instanceof HTMLElement && $("gen-member-panel").contains(champ)) champ.blur();
     $("gen-member-panel").classList.remove("open");
     editingMemberId = null;
     foreignPanelMemberId = null;
@@ -1971,10 +1991,10 @@ export function initGenealogySystem(deps: {
       const legendForRow = r.relation_type === "custom" ? legendItemById(r.legend_item_id) : null;
       const swatch = legendForRow ? '<span class="gen-legend-dot" style="background:' + escapeHtml(legendForRow.color) + ';margin-right:5px;"></span>' : "";
       row.innerHTML = '<span>' + swatch + escapeHtml(label) + "</span>";
-      if (isAdmin()) {
+      if (peutContribuer()) {
         const del = document.createElement("button");
         del.type = "button";
-        del.className = "entry-del edit-control";
+        del.className = "entry-del edit-control edit-contenu";
         del.style.cssText = "position:static;opacity:1;";
         del.innerHTML = TRASH_ICON_SVG;
         del.title = "Supprimer ce lien";
@@ -1990,7 +2010,7 @@ export function initGenealogySystem(deps: {
       deps.openAuthPanel();
       return;
     }
-    if (!isAdmin()) {
+    if (!peutContribuer()) {
       deps.showBanner?.("Tu n'as pas les droits d'édition sur cet atlas.");
       return;
     }
@@ -2023,7 +2043,7 @@ export function initGenealogySystem(deps: {
   const photoDropZone = $("gen-m-photo-preview");
   photoDropZone.addEventListener("dragover", (e) => {
     e.preventDefault();
-    if (deps.getSession() && isAdmin()) photoDropZone.classList.add("gen-photo-drop-active");
+    if (deps.getSession() && peutContribuer()) photoDropZone.classList.add("gen-photo-drop-active");
   });
   photoDropZone.addEventListener("dragleave", () => {
     photoDropZone.classList.remove("gen-photo-drop-active");
@@ -2193,7 +2213,7 @@ export function initGenealogySystem(deps: {
   // membre déjà créé — remplace l'ancien flux qui attendait un clic sur
   // "Enregistrer".
   async function autosavePhotoNow(file: File) {
-    if (!editingMemberId || !isAdmin()) return;
+    if (!editingMemberId || !peutContribuer()) return;
     const id = editingMemberId;
     $("gen-m-photo-status").textContent = "Envoi de la photo…";
     const url = await uploadMemberPhoto(file, id);
@@ -2201,10 +2221,18 @@ export function initGenealogySystem(deps: {
       $("gen-m-photo-status").textContent = "Échec de l'envoi de la photo.";
       return;
     }
-    await supabase.from("genealogy_members").update({ photo_url: url }).eq("id", id);
-    const m = members.find((x) => x.id === id);
-    if (m) m.photo_url = url;
+    const { error } = await supabase.from("genealogy_members").update({ photo_url: url }).eq("id", id);
+    if (error) {
+      $("gen-m-photo-status").textContent = "Échec de l'enregistrement de la photo.";
+      return;
+    }
     photoPendingFile = null;
+    const m = members.find((x) => x.id === id);
+    if (m && enProposition(m)) {
+      $("gen-m-photo-status").textContent = "Photo proposée, en attente de validation.";
+      return;
+    }
+    if (m) m.photo_url = url;
     $("gen-m-photo-status").textContent = "";
     renderAll();
   }
@@ -2224,7 +2252,7 @@ export function initGenealogySystem(deps: {
       deps.openAuthPanel();
       return null;
     }
-    if (!isAdmin()) {
+    if (!peutContribuer()) {
       deps.showBanner?.("Tu n'as pas les droits d'édition sur cet atlas.");
       return null;
     }
@@ -2265,7 +2293,7 @@ export function initGenealogySystem(deps: {
           created_by: session.user.id,
         })
         .select(
-          "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id"
+          "id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id, validation"
         )
         .single();
       if (error || !data) {
@@ -2287,7 +2315,7 @@ export function initGenealogySystem(deps: {
       displayPos.set(row.id, { x: row.pos_x, y: row.pos_y });
       editingMemberId = row.id;
       $("gen-member-heading").textContent = "Modifier le membre";
-      ($("gen-m-delete") as HTMLButtonElement).style.display = isAdmin() ? "" : "none";
+      ($("gen-m-delete") as HTMLButtonElement).style.display = peutContribuer() ? "" : "none";
       $("gen-m-relations").style.display = "";
       renderRelationsList(row.id);
       // Les statuts (anneaux cumulés) dépendent d'un memberId réel — le
@@ -2314,18 +2342,22 @@ export function initGenealogySystem(deps: {
   // Sauvegarde d'un champ modifié sur un membre déjà créé — ré-envoie
   // l'ensemble des champs du panneau (plus simple et sûr qu'un diff
   // champ-par-champ, le coût est négligeable pour un usage personnel).
+  // Contributeur sur un membre publié : la fiche ne change pas, seule une proposition part. On n'envoie que les
+  // champs changés depuis la dernière, sinon chaque sortie de champ en créerait une nouvelle.
+  const enProposition = (m: MemberRow) => !estModerateur() && m.validation !== "pending";
+  let dejaPropose: Record<string, unknown> = {}; // vidé à l'ouverture du panneau
   async function handleFieldAutosave() {
     if (foreignPanelMemberId) return; // panneau en lecture seule
     if (!editingMemberId) {
       await createMemberNow();
       return;
     }
-    if (!isAdmin()) return;
+    if (!peutContribuer()) return;
     const birthStr = ($("gen-m-birth") as HTMLInputElement).value.trim();
     const deathStr = ($("gen-m-death") as HTMLInputElement).value.trim();
     const birth = birthStr ? parseInt(birthStr, 10) : null;
     const death = deathStr ? parseInt(deathStr, 10) : null;
-    const patch: Record<string, unknown> = {
+    let patch: Record<string, unknown> = {
       name: ($("gen-m-name") as HTMLInputElement).value.trim(),
       birth_year: Number.isFinite(birth) ? birth : null,
       death_year: Number.isFinite(death) ? death : null,
@@ -2334,10 +2366,23 @@ export function initGenealogySystem(deps: {
       is_leader: ($("gen-m-leader") as HTMLInputElement).checked,
       bio: ($("gen-m-bio") as HTMLTextAreaElement).value.trim() || null,
     };
+    const id = editingMemberId;
+    const m = members.find((x) => x.id === id);
+    const proposition = !!m && enProposition(m);
+    if (proposition) {
+      const connu: Record<string, unknown> = { ...m, ...dejaPropose };
+      patch = Object.fromEntries(Object.entries(patch).filter(([champ, valeur]) => valeur !== connu[champ]));
+      if (!Object.keys(patch).length) return;
+      dejaPropose = { ...dejaPropose, ...patch }; // avant l'envoi : deux sorties de champ rapprochées ne le doublent pas
+    }
     $("gen-m-save-status").textContent = "Enregistrement…";
     try {
-      await supabase.from("genealogy_members").update(patch).eq("id", editingMemberId);
-      const m = members.find((x) => x.id === editingMemberId);
+      const { error } = await supabase.from("genealogy_members").update(patch).eq("id", id);
+      if (error) throw error;
+      if (proposition) {
+        $("gen-m-save-status").textContent = "Proposé, en attente de validation";
+        return;
+      }
       if (m) Object.assign(m, patch);
       $("gen-m-save-status").textContent = "Enregistré ✓";
       renderAll();
@@ -2345,6 +2390,7 @@ export function initGenealogySystem(deps: {
       // correspondre) à une fiche/sous-catégorie, la bannière doit suivre.
       renderFicheLinkBanner((patch.name as string) || null);
     } catch {
+      if (proposition) for (const champ of Object.keys(patch)) delete dejaPropose[champ];
       $("gen-m-save-status").textContent = "Erreur d'enregistrement.";
     }
   }
@@ -2357,7 +2403,7 @@ export function initGenealogySystem(deps: {
   // genealogy_members, la ligne de l'arbre d'ORIGINE), mais via
   // genealogy_foreign_states, propre à l'arbre actuellement ouvert.
   async function saveForeignLeaderFlag(memberId: string, checked: boolean) {
-    if (!currentOwner || !isAdmin()) return;
+    if (!currentOwner || !peutContribuer()) return;
     const st = foreignStates.get(memberId) || { member_id: memberId, pos_x: null, pos_y: null, is_leader: false, legend_item_id: null };
     st.is_leader = checked;
     foreignStates.set(memberId, st);
@@ -2373,7 +2419,7 @@ export function initGenealogySystem(deps: {
       },
       { onConflict: "member_id,owner_type,owner_id" }
     );
-    renderAll();
+    if (!(await relireSiContributeur())) renderAll();
   }
   $("gen-m-leader").addEventListener("change", () => {
     if (foreignPanelMemberId) {
@@ -2397,7 +2443,7 @@ export function initGenealogySystem(deps: {
   // seulement le membre dans CET arbre. Plus AUCUN lien n'est supprimé
   // (correctif 2026-10-22).
   async function removeForeignMemberFromThisTree(memberId: string) {
-    if (!currentOwner || !isAdmin()) return;
+    if (!currentOwner || !peutContribuer()) return;
     if (!(await confirmerSuppression({ titre: "Retirer ce membre de cet arbre ?", details: "Il reste inchangé dans son arbre d'origine.", retrait: true }))) return;
     // BUG signalé par Martin, 2026-10-06 : "si je supprime un membre d'un
     // arbre, dans un arbre qui n'est pas le sien, il ne doit y avoir aucun
@@ -2436,6 +2482,7 @@ export function initGenealogySystem(deps: {
       return;
     }
     relations = relations.filter((r) => r.member_a_id !== memberId && r.member_b_id !== memberId);
+    if (await relireSiContributeur()) return closeMemberPanel();
     foreignMembers.delete(memberId);
     foreignStates.delete(memberId);
     displayPos.delete(memberId);
@@ -2451,7 +2498,7 @@ export function initGenealogySystem(deps: {
   // d'un membre étranger : parents + conjoint(s), ou enfants — sans créer
   // aucun lien (demande de Martin, 2026-10-22).
   async function showRelativesHere(memberId: string, kind: "parents" | "children") {
-    if (!currentOwner || !isAdmin()) return;
+    if (!currentOwner || !peutContribuer()) return;
     const localIds = new Set(members.map((m) => m.id));
     const { data, error } = await supabase
       .from("genealogy_relations")
@@ -2488,12 +2535,14 @@ export function initGenealogySystem(deps: {
   });
 
   $("gen-m-delete").addEventListener("click", async () => {
-    if (!editingMemberId || !isAdmin()) return;
+    if (!editingMemberId || !peutContribuer()) return;
     const id = editingMemberId;
     const nb = relations.filter((r) => r.member_a_id === id || r.member_b_id === id).length;
     if (!(await confirmerSuppression({ titre: "Supprimer « " + (members.find((m) => m.id === id)?.name ?? "ce membre") + " » ?", details: "Ses liens (" + nb + " affiché(s) ici) et ses statuts sont supprimés avec lui, y compris dans les autres arbres où il apparaît." }))) return;
-    await supabase.from("genealogy_relations").delete().or("member_a_id.eq." + id + ",member_b_id.eq." + id);
+    // Contributeur : une seule demande, pour le membre. Ses liens partiront avec lui (cascade en base) si elle est validée.
+    if (estModerateur()) await supabase.from("genealogy_relations").delete().or("member_a_id.eq." + id + ",member_b_id.eq." + id);
     await supabase.from("genealogy_members").delete().eq("id", id);
+    if (await relireSiContributeur()) return closeMemberPanel();
     members = members.filter((m) => m.id !== id);
     relations = relations.filter((r) => r.member_a_id !== id && r.member_b_id !== id);
     displayPos.delete(id);
@@ -2531,7 +2580,7 @@ export function initGenealogySystem(deps: {
       }
       const { data } = await supabase
         .from("genealogy_members")
-        .select("id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id")
+        .select("id, owner_type, owner_id, name, photo_url, birth_year, death_year, title, dynasty, bio, pos_x, pos_y, created_by, is_leader, legend_item_id, validation")
         .ilike("name", "%" + q + "%")
         .neq("id", fromId)
         .limit(15);

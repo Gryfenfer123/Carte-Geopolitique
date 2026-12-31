@@ -170,7 +170,7 @@ export function initFriseReigns(deps: FriseReignsDeps) {
   });
 
   function openDialog(friseId: string, editing?: Reign) {
-    if (!deps.isAdmin()) return deps.showBanner?.("Réservé aux administrateurs.");
+    if (!deps.isAdmin()) return deps.showBanner?.("Réservé aux modérateurs.");
     box.innerHTML = "";
     box.appendChild(el("h3", "", editing ? "Modifier le règne" : "Ajouter un règne"));
     box.appendChild(
