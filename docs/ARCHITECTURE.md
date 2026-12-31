@@ -107,7 +107,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `flux.ts` / `flux.css` | Flux de réfugiés pays à pays sur la carte (catégorie Migrations) ; dessine sur le calque des indicateurs, après eux ; données `public/data/raw/flux_refugies.json` | 160 / 15 |
 | `comparateur.ts`, `comparateurModel.ts`, `design/comparateur.css` | Comparateur plein écran de 2 à 4 pays : couleur fixe par pays, sommaire des catégories, une carte par indicateur (barres, rang, année), lien vers l'évolution | 260 |
 | `classement.ts` / `classementModel.ts` / `evolution.ts` / `classement.css` | Écran « Classement et évolution » (bouton du panneau Indicateurs, ou clic sur un indicateur dans Comparer ; événement `classement:ouvrir`) / logique pure / courbes d3 + tableau ; séries lues à la demande dans `public/data/raw/series/<id>.json` | 210 / 45 / 110 / 70 |
-| `mapExport.ts` (+ `.css`), `mapLegendModel.ts`, `mapData.ts`, `mapStyle.ts`, `mapCards.ts`, `mapInsets.ts`, `mapScene.ts`, `mapEditor.ts`, `mapRegions.ts` | Éditeur d'export et PNG (monde ou région) avec légende ; contenu et sources des légendes | 450 |
+| `mapExport.ts`, `mapData.ts`, `mapLegendModel.ts`, `mapRegions.ts`, `export/` (`editeur.ts` + `.css`, `panneau.ts`, `rendu.ts`, `geometrie.ts`, `cartouches.ts`, `modele.ts`, `ui.ts`) | Éditeur d'export de la carte et PNG. Les contours sont projetés une fois par zone (`Path2D`) puis réutilisés : ne pas reprojeter à chaque dessin | 1000 |
 | `countryNames.ts` | Noms français des pays et drapeaux | 74 |
 | `imageCrop.ts` | Outil de recadrage d'image | 195 |
 
