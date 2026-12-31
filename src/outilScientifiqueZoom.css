@@ -1,0 +1,10 @@
+/* Zoom, déplacement et annotations des schémas scientifiques (séisme, volcan). */
+.oz-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 16px 10px; }
+.oz-barre button { height: 36px; margin: 0; padding: 0 14px; }
+.oz-barre .oz-signe { min-width: 42px; padding: 0; font-size: 18px; }
+.oz-barre output { min-width: 48px; text-align: center; font-size: 13px; }
+.bio-scene svg.oz-svg { min-width: 0; height: auto; aspect-ratio: var(--oz-forme); max-height: max(420px, calc(100vh - 190px)); }
+.oz-agrandi svg.oz-svg { cursor: grab; touch-action: none; }
+.oz-sans-noms .oz-nom, .oz-sans-noms .bio-etiquette { display: none; }
+/* Téléphone : un cadre plus haut que large, dans lequel on se déplace. */
+@media (max-width: 699px) { .bio-scene svg.oz-svg { aspect-ratio: auto; height: 58vh; max-height: none; } }
