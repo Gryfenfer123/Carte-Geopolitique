@@ -2,7 +2,10 @@
 import type { SectionEd } from "../ficheEditionModel";
 
 export type CatAstre = "etoile" | "planete" | "naine" | "satellite" | "asteroide" | "comete" | "autre" | "structure";
-export type ImageAstre = { url: string; legende?: string; auteur?: string; licence?: string };
+export type ImageAstre = { url: string; legende?: string; auteur?: string; licence?: string; page?: string };
+/** Les photos fournies avec le site sont rangées dans public/data/astronomie/images/ ; les autres sont des adresses https. */
+const DU_SITE = /^data\/astronomie\/images\/[a-z-]+\.webp$/;
+export const adresseImage = (url: string): string => (DU_SITE.test(url) ? import.meta.env.BASE_URL + url : url);
 export type Astre = {
   id: string; nom: string; cat: CatAstre; type: string; presentation: string; couleur: string;
   sections: SectionEd[]; liens: string[];
@@ -46,7 +49,7 @@ export function appliquer(origine: Astre, r: unknown): Astre {
     liens: Array.isArray(m.liens) ? m.liens.filter((x): x is string => typeof x === "string") : origine.liens,
   };
   if (m.image === null) delete out.image;
-  else if (m.image && typeof m.image.url === "string" && /^https:\/\//.test(m.image.url)) out.image = m.image;
+  else if (m.image && typeof m.image.url === "string" && (/^https:\/\//.test(m.image.url) || DU_SITE.test(m.image.url))) out.image = m.image;
   return out;
 }
 
