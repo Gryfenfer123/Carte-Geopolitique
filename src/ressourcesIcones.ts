@@ -1,9 +1,25 @@
-// Les 17 pictogrammes des ressources. Neuf choisis par Martin dans des jeux libres (gaz : Pictogrammes MDI ; pétrole : OpenMoji ; uranium et diamant : Fluent Emoji Flat ; or, argent, cuivre, fer : lingots Streamline Ultimate Color, CC BY 4.0, recolorés) ; cobalt, chrome, nickel, zinc, lithium, graphite : roche Noto Emoji (Google, Apache 2.0) recolorée ; bauxite, manganèse, charbon : dessinés pour ce projet. Crédits : docs/sources/carte.md.
+// Les pictogrammes des ressources. Neuf choisis par Martin dans des jeux libres (gaz : Pictogrammes MDI ; pétrole : OpenMoji ; uranium et diamant : Fluent Emoji Flat ; or, argent, cuivre, fer : lingots Streamline Ultimate Color, CC BY 4.0, recolorés) ; cobalt, chrome, nickel, zinc, lithium, graphite : roche Noto Emoji (Google, Apache 2.0) recolorée ; bauxite, manganèse, charbon : dessinés pour ce projet. Crédits : docs/sources/carte.md.
 // Lingots : or, argent, cuivre ; roche rouge-brun à billes (pisolithes) : bauxite ; trois barres : fer ; roches : charbon, manganèse, cobalt, nickel ;
 // cristaux : lithium, chrome, zinc ; plaques : graphite ; gemme : diamant ; flamme : gaz ; baril : pétrole ; trèfle : uranium.
 import type { RessourceId } from "./ressourcesModel";
 
 export const COULEUR_RESSOURCE: Record<RessourceId, string> = {
+  platine: "#8fa3b0",
+  terresrares: "#b5518f",
+  titane: "#5f7f9e",
+  etain: "#9a9a8a",
+  vanadium: "#4f8a5b",
+  niobium: "#6d5a9c",
+  zirconium: "#c77f3a",
+  antimoine: "#7b6f66",
+  gallium: "#3a8f94",
+  germanium: "#8a6d3b",
+  indium: "#4a5aa8",
+  rhenium: "#a34a4a",
+  tellure: "#6f8c2f",
+  beryllium: "#2f7d6d",
+  fluorine: "#8a4fb0",
+  barytine: "#a67c6b",
   charbon: "#3a3a42",
   gaz: "#2f86e8",
   petrole: "#7a8794",
@@ -23,7 +39,28 @@ export const COULEUR_RESSOURCE: Record<RessourceId, string> = {
   zinc: "#7fc4de",
 };
 
+/** Roche marquée du symbole chimique, pour les minerais sans pictogramme propre (dessinée pour ce projet). */
+const roche = (couleur: string, symbole: string): string =>
+  `<polygon points="6,45 10,26 24,11 43,9 58,25 60,45 46,57 19,57" fill="${couleur}" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/>` +
+  `<text x="33" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#fff" stroke="#1b1b1b" stroke-width="3" paint-order="stroke">${symbole}</text>`;
+
 const DESSIN: Record<RessourceId, string> = {
+  platine: roche("#8fa3b0", "Pt"),
+  terresrares: roche("#b5518f", "TR"),
+  titane: roche("#5f7f9e", "Ti"),
+  etain: roche("#9a9a8a", "Sn"),
+  vanadium: roche("#4f8a5b", "V"),
+  niobium: roche("#6d5a9c", "Nb"),
+  zirconium: roche("#c77f3a", "Zr"),
+  antimoine: roche("#7b6f66", "Sb"),
+  gallium: roche("#3a8f94", "Ga"),
+  germanium: roche("#8a6d3b", "Ge"),
+  indium: roche("#4a5aa8", "In"),
+  rhenium: roche("#a34a4a", "Re"),
+  tellure: roche("#6f8c2f", "Te"),
+  beryllium: roche("#2f7d6d", "Be"),
+  fluorine: roche("#8a4fb0", "F"),
+  barytine: roche("#a67c6b", "Ba"),
   charbon: '<polygon points="8,44 12,28 25,15 42,13 55,26 57,44 45,53 20,53" fill="#3a3a42" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><polygon points="12,28 25,15 42,13 33,30" fill="#6b6b76" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-width="0"/><polygon points="33,30 55,26 57,44 45,53" fill="#1f1f25" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-width="0"/><polygon points="8,44 12,28 25,15 42,13 55,26 57,44 45,53 20,53" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 30L20 53" fill="none" stroke="#1b1b1b" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M33 30L42 13" fill="none" stroke="#1b1b1b" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>',
   gaz: '<svg viewBox="0 0 24 24" x="3" y="3" width="58" height="58"><path fill="#2f86e8" d="M17.66 11.2c-.23-.3-.51-.56-.77-.82c-.67-.6-1.43-1.03-2.07-1.66C13.33 7.26 13 4.85 13.95 3c-.95.23-1.78.75-2.49 1.32c-2.59 2.08-3.61 5.75-2.39 8.9c.04.1.08.2.08.33c0 .22-.15.42-.35.5c-.23.1-.47.04-.66-.12a.6.6 0 0 1-.14-.17c-1.13-1.43-1.31-3.48-.55-5.12C5.78 10 4.87 12.3 5 14.47c.06.5.12 1 .29 1.5c.14.6.41 1.2.71 1.73c1.08 1.73 2.95 2.97 4.96 3.22c2.14.27 4.43-.12 6.07-1.6c1.83-1.66 2.47-4.32 1.53-6.6l-.13-.26c-.21-.46-.77-1.26-.77-1.26m-3.16 6.3c-.28.24-.74.5-1.1.6c-1.12.4-2.24-.16-2.9-.82c1.19-.28 1.9-1.16 2.11-2.05c.17-.8-.15-1.46-.28-2.23c-.12-.74-.1-1.37.17-2.06c.19.38.39.76.63 1.06c.77 1 1.98 1.44 2.24 2.8c.04.14.06.28.06.43c.03.82-.33 1.72-.93 2.27"/></svg>',
   petrole: '<svg viewBox="0 0 72 72" x="3" y="3" width="58" height="58"><path fill="#d0cfce" d="M25 17h24v39H25z"/><path fill="none" stroke="#3f3f3f" stroke-miterlimit="10" d="M42.39 16.67c-1.405 1.343-1.76 3.696-1.76 6.376c0 2.937.125 5.482 1.76 6.734m0 0c-1.405 1.343-1.76 3.696-1.76 6.376c0 2.937.125 5.482 1.76 6.734m0 0c-1.405 1.343-1.76 3.696-1.76 6.376c0 2.937.125 5.482 1.76 6.734"/><path fill="#3f3f3f" d="M41.002 17h8.118v39h-8.118z"/><path fill="none" stroke="#000" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M50 16.67H23.78m0 13.11H50M23.78 42.89H50M23.78 56H50M38.445 15.485h4.37M23.78 16.67c1.406 1.343 1.76 3.696 1.76 6.376c0 2.937-.124 5.482-1.76 6.734m0 0c1.406 1.343 1.76 3.696 1.76 6.376c0 2.937-.124 5.482-1.76 6.734m0 0c1.406 1.343 1.76 3.696 1.76 6.376c0 2.937-.124 5.482-1.76 6.734M50 16.67c-1.406 1.343-1.76 3.696-1.76 6.376c0 2.937.124 5.482 1.76 6.734m0 0c-1.406 1.343-1.76 3.696-1.76 6.376c0 2.937.124 5.482 1.76 6.734m0 0c-1.406 1.343-1.76 3.696-1.76 6.376c0 2.937.124 5.482 1.76 6.734"/></svg>',
