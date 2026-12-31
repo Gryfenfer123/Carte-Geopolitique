@@ -2,6 +2,7 @@
 
 Demande de Martin (2026-12-30) : Encyclopédie › Sciences › Biologie, trois outils indépendants (cycle de l'eau, cycle du carbone, carte des plaques), fiches au centre et modifiables, sources dans « Sources », aucun raccourci ailleurs.
 
+- 2026-12-31 — Cycle du carbone : légende identique en fonctionnement à celle du cycle de l'eau (échanges et réservoirs, pictogrammes aux couleurs du schéma, clic = fiche + mise en évidence) ; filtres conservés. Vérifié : les 30 entrées en navigateur (ordinateur et téléphone). Suite : retours de Martin.
 - **2026-12-30** : dossier + cycle de l'eau livrés (`src/biologie/`, `biologie_v1`). Prochaine étape : cycle du carbone, puis plaques tectoniques.
 
 Reste sur le cycle de l'eau : illustrations dans les fiches, chiffres à relire sur page entière et temps de séjour à recouper, essai sur vrai téléphone. Images des fiches : l'éditeur commun ne gère que du texte.
