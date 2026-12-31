@@ -4,6 +4,7 @@
 // POURQUOI sans toucher à indicators.ts : on pilote le même état par la même interface (getSelected / selectIndicator /
 // onSelectionChange). Les deux listes d'origine restent dans la page, simplement masquées : la légende, « Classement et
 // évolution » et « Retirer de la carte » continuent de fonctionner comme avant.
+import { blocDefinition } from "./definitionIndicateur";
 import { ICONE_CATEGORIE, ICONE_CATEGORIE_DEFAUT } from "./cardIcons";
 import type { IndicateursApi } from "./cardIndicators";
 import { owidCategories } from "./owid";
@@ -43,6 +44,8 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
     const n = document.getElementById(id);
     if (n) actif.appendChild(n);
   }
+  const definition = blocDefinition();
+  actif.querySelector("#indicator-legend")?.after(definition.element); // « actif » n'est pas encore dans la page
   menu.append(actif, recherche, liste);
   selCat.before(menu);
 
@@ -53,6 +56,7 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
     const cherche = recherche.value.trim() !== "";
     const trouvees = filtrer(cats!, recherche.value);
     actif.hidden = !s.ind; // rien sur la carte : ni légende ni boutons
+    definition.montrer(s.ind);
     liste.replaceChildren();
     if (!trouvees.length) liste.append(el("p", "pi-vide", "Aucun indicateur ne correspond."));
     for (const cat of trouvees) {

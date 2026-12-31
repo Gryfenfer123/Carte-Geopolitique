@@ -164,3 +164,46 @@ Tableaux recopiés à la main dans `scripts/indicateurs/minerais_2026.py` (PDF n
 | `part_argent` | USGS, Mineral Commodity Summaries 2026, Silver | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf | domaine public | 2025 estimé |
 | `part_chrome` | USGS, MCS 2026, Chromium (chromite, poids brut) | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf | domaine public | 2025 estimé |
 | `part_diamant` (carats, 2024) | Processus de Kimberley, Annual Global Summary 2024 (total 107 903 014 ct) | https://kimberleyprocessstatistics.org/static/pdfs/public_statistics/2024/2024GlobalSummary.pdf | publication officielle, à vérifier avant ouverture au public | tous diamants bruts naturels, en volume (pas en valeur) |
+
+## Définitions des indicateurs (31/12/2026)
+
+Fichier : `public/data/definitions_indicateurs.json`. Textes reformulés en français simple d'après la source de référence de chaque notion (une source suffit), consultée le 31/12/2026. Banque mondiale : CC BY 4.0 ; autres : reformulation avec renvoi à la page.
+
+| Indicateur | Source | Lien | Fiabilité |
+|---|---|---|---|
+| pib | Banque mondiale | https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD | référence |
+| pib_par_habitant | Banque mondiale | https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD | référence |
+| idh | PNUD, notes techniques du Rapport sur le développement humain 2025 | https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Technical_Notes.pdf | référence |
+| gini | Banque mondiale | https://data.worldbank.org/indicator/SI.POV.GINI | référence |
+| pauvrete_extreme | Banque mondiale | https://data.worldbank.org/indicator/SI.POV.DDAY | référence |
+| chomage | Banque mondiale | https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS | référence |
+| inflation | Banque mondiale | https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG | référence |
+| dette_publique_pct_pib | FMI, Perspectives de l'économie mondiale, questions fréquentes | https://data.imf.org/en/Datasets/WEO/Frequently-Asked-Questions | référence |
+| balance_commerciale_pct_pib | Banque mondiale | https://data.worldbank.org/indicator/NE.RSB.GNFS.ZS | référence |
+| reserves_change_pct_pib | Banque mondiale | https://data.worldbank.org/indicator/FI.RES.TOTL.CD | référence |
+| ide_entrant_pct_pib | Banque mondiale | https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS | référence |
+| rentes_ressources_pct_pib | Banque mondiale | https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS | référence |
+| fecondite | Banque mondiale | https://data.worldbank.org/indicator/SP.DYN.TFRT.IN | référence |
+| esperance_vie | Banque mondiale | https://data.worldbank.org/indicator/SP.DYN.LE00.IN | référence |
+| urbanisation | Banque mondiale | https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS | référence |
+| solde_migratoire | Banque mondiale | https://data.worldbank.org/indicator/SM.POP.NETM | référence |
+| migrants_pct_population | Banque mondiale | https://data.worldbank.org/indicator/SM.POP.TOTL.ZS | référence |
+| transferts_recus | Banque mondiale | https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT | référence |
+| transferts_recus_pct_pib | Banque mondiale | https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT | référence |
+| ges_par_habitant | Banque mondiale | https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5 | référence |
+| sous_alimentation | Banque mondiale | https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS | référence |
+| acces_eau_potable | Banque mondiale | https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS | référence |
+| stress_hydrique | Banque mondiale | https://data.worldbank.org/indicator/ER.H2O.FWST.ZS | référence |
+| dependance_energie | Banque mondiale | https://data.worldbank.org/indicator/EG.IMP.CONS.ZS | référence |
+| refugies_accueillis | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| refugies_origine | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| refugies_pour_1000_hab | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| demandeurs_asile | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| deplaces_internes_conflits | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| apatrides | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| refugies_retournes | HCR (Agence de l'ONU pour les réfugiés) | https://www.unhcr.org/about-unhcr/who-we-protect | référence |
+| armes_export_5ans | SIPRI | https://www.sipri.org/databases/armstransfers/sources-and-methods | référence |
+| armes_import_5ans | SIPRI | https://www.sipri.org/databases/armstransfers/sources-and-methods | référence |
+| democratie_electorale | Our World in Data (V-Dem) | https://ourworldindata.org/grapher/electoral-democracy-index | référence |
+| democratie_liberale | Our World in Data (V-Dem) | https://ourworldindata.org/grapher/liberal-democracy-index | référence |
+| corruption_ipc | Transparency International | https://www.transparency.org/en/news/how-cpi-scores-are-calculated | référence |
