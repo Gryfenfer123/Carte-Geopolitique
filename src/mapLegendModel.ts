@@ -15,8 +15,8 @@ function round2(v: number): number {
   return v === 0 ? 0 : Number(v.toPrecision(2));
 }
 
-/** « quantiles » : même nombre de pays par palier. « egaux » : paliers de même largeur. */
-export type Method = "quantiles" | "egaux";
+/** « quantiles » : même nombre de pays par palier. « egaux » : même largeur. « progressif » : chaque borne multiplie la précédente (grands écarts). */
+export type Method = "quantiles" | "egaux" | "progressif";
 
 function quantile(sorted: number[], t: number): number {
   const pos = t * (sorted.length - 1);
@@ -31,8 +31,11 @@ export function classBreaks(values: number[], count = 6, method: Method = "quant
   const min = s[0];
   const max = s[s.length - 1];
   const breaks: number[] = [];
+  // Le départ de la progression ignore les plus petites valeurs, sinon les premiers paliers restent presque vides.
+  const low = Math.max(quantile(s, 0.1), max / 1e5);
+  const progressive = method === "progressif" && min >= 0 && low > 0;
   for (let i = 1; i < count; i++) {
-    const b = round2(method === "egaux" ? min + ((max - min) * i) / count : quantile(s, i / count));
+    const b = round2(progressive ? low * (max / low) ** ((i - 0.5) / count) : method === "egaux" ? min + ((max - min) * i) / count : quantile(s, i / count));
     if (b > min && b <= max && b !== breaks[breaks.length - 1]) breaks.push(b);
   }
   return breaks;

@@ -25,12 +25,22 @@ Unités : masses des lunes et de Vesta/Pallas = GM (JPL) ÷ G (6,6743 × 10⁻¹
 Désaccords notés dans les fiches : lunes de Saturne (293 JPL / 274 NASA mars 2025) et d'Uranus (29 / 28) ; période de Hale-Bopp.
 Hauméa : 1 430 km (JPL) contre 1 740 km (NASA, plus grand axe non précisé) : la valeur JPL est affichée.
 
-## Images (Wikimedia Commons, fichier « File:… »)
+## Photos des huit planètes (copiées dans le site le 2026-12-31, réduites en WebP)
+Fiabilité : images de missions NASA/ESA. Les réserves de traitement sont écrites dans la légende de chaque fiche.
+
+| Planète | Fichier sur Commons (page = source) | Auteur | Licence | Nature de l'image |
+|---|---|---|---|---|
+| Mercure | https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg | NASA / Johns Hopkins APL / Arizona State University / Carnegie Institution | Domaine public | MESSENGER, couleurs naturelles |
+| Vénus | https://commons.wikimedia.org/wiki/File:Venus_from_Mariner_10.jpg | NASA / JPL-Caltech | Domaine public | Mariner 10 ; composition en fausses couleurs (filtres orange et ultraviolet), https://science.nasa.gov/photojournal/venus-from-mariner-10/ |
+| Terre | https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg | NASA / équipage d'Apollo 17 | Domaine public | Photographie |
+| Mars | https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg | ESA & MPS for OSIRIS Team | CC BY-SA 3.0 IGO | Rosetta, couleurs naturelles |
+| Jupiter | https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg | NASA, ESA, A. Simon | Domaine public | Hubble |
+| Saturne | https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg | NASA / JPL / Space Science Institute | Domaine public | Cassini, couleurs naturelles (assemblage) |
+| Uranus | https://commons.wikimedia.org/wiki/File:Uranus2.jpg | NASA / JPL-Caltech | Domaine public | Voyager 2 |
+| Neptune | https://commons.wikimedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png | NASA / Voyager 2 / PDS, traitement Ardenau4 | CC0 | Voyager 2, couleurs recalibrées d'après Irwin et al. 2024, MNRAS 527, 11521 (voir https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0) |
+
+## Autres images (Wikimedia Commons, affichées depuis Commons)
 | Fichier | Auteur | Licence |
 |---|---|---|
-| https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg | NASA / Johns Hopkins APL / Carnegie Institution | Domaine public |
-| https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg | ESA & MPS for OSIRIS Team | CC BY-SA 3.0 IGO |
-| https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg | NASA, ESA, A. Simon | Domaine public |
-| https://commons.wikimedia.org/wiki/File:Uranus2.jpg | NASA | Domaine public |
 | https://commons.wikimedia.org/wiki/File:Nh-pluto-in-true-color_2x_JPEG-edit.jpg | NASA | Domaine public |
 | https://commons.wikimedia.org/wiki/File:Comet_67P_True_color.jpg | ESA/Rosetta/MPS for OSIRIS Team | CC BY-SA 4.0 |

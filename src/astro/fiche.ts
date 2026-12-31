@@ -4,7 +4,7 @@ import { editeurFiche } from "../ficheEditionUi";
 import { nettoyer } from "../ficheEditionModel";
 import { refusFichier } from "../imagesTexte/dialogue";
 import { dessinerAstre } from "./dessin";
-import { associes, type Astre, type Retouche } from "./modele";
+import { adresseImage, associes, type Astre, type Retouche } from "./modele";
 import { enregistrer, envoyerImage, retablir } from "./stockage";
 
 type Options = {
@@ -77,7 +77,7 @@ export function ouvrirFiche(o: Options): void {
     };
     if (astre.image) {
       const img = el("img");
-      img.src = astre.image.url;
+      img.src = adresseImage(astre.image.url);
       img.alt = astre.image.legende || astre.nom;
       img.addEventListener("error", representation);
       figure.append(img);
@@ -163,8 +163,8 @@ export function ouvrirFiche(o: Options): void {
       },
       enregistrer: async (sections) => {
         const url = adresse.value.trim();
-        if (url && !url.startsWith("https://")) throw new Error("L'adresse de l'image doit commencer par https://.");
         const meme = url === astre.image?.url;
+        if (url && !meme && !url.startsWith("https://")) throw new Error("L'adresse de l'image doit commencer par https://.");
         const donnees: Retouche = {
           nom: titre.value, type: type.value, presentation: presentation.value, sections: nettoyer(sections),
           liens: [...grille.querySelectorAll<HTMLInputElement>("input:checked")].map((k) => k.value),
