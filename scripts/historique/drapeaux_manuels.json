@@ -1537,5 +1537,391 @@
    "https://crwflags.com/FOTW/flags/mn-early.html"
   ],
   "note": "Dessin du projet d'après le modèle envoyé par Martin. FOTW : les chroniques décrivent des bannières blanches et noires à neuf queues ; le drapeau bleu est moderne."
+ },
+ {
+  "cle": "Q389688",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Standard of Cyrus the Great.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Standard_of_Cyrus_the_Great.svg",
+   "https://iranicaonline.org/articles/derafs"
+  ],
+  "note": "Aigle d'or décrit par Xénophon (Cyropédie VII, 1) ; dessin moderne."
+ },
+ {
+  "cle": "nom:Sasanian Empire",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Derafsh Kaviani flag of the late Sassanid Empire.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Derafsh_Kaviani_flag_of_the_late_Sassanid_Empire.svg",
+   "https://www.iranicaonline.org/articles/derafs-e-kavian"
+  ],
+  "note": "Étendard de Kāva, connu par les textes ; dessin moderne, lien avec les Sassanides admis par une partie des spécialistes."
+ },
+ {
+  "cle": "Q15180",
+  "debut": 1955,
+  "fin": null,
+  "fichier": "Flag of the Soviet Union.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg"
+  ],
+  "unique": true
+ },
+ {
+  "cle": "Q34266",
+  "debut": 1721,
+  "fin": 1857,
+  "fichier": "Coat of arms of the Russian Empire.svg",
+  "nature": "blason",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Russian_Empire.svg"
+  ],
+  "unique": true,
+  "note": "Aigle bicéphale (version du grand blason de 1882)."
+ },
+ {
+  "cle": "Q8733",
+  "debut": 1644,
+  "fin": 1862,
+  "fichier": "Flag of China (1889–1912).svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1889–1912).svg"
+  ],
+  "unique": true,
+  "note": "Drapeau au dragon, officiel seulement à la fin de la dynastie."
+ },
+ {
+  "cle": "Q12560",
+  "debut": 1793,
+  "fin": 1844,
+  "fichier": "Flag of the Ottoman Empire (1844–1922).svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844–1922).svg",
+   "https://crwflags.com/FOTW/flags/tr-ottom.html"
+  ],
+  "note": "Croissant et étoile attestés vers 1793 (Znamierowski), officiels en 1844."
+ },
+ {
+  "cle": "Q12560",
+  "debut": -700,
+  "fin": 1793,
+  "fichier": "Flag of the Ottoman Empire (1844–1922).svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844–1922).svg"
+  ],
+  "unique": true,
+  "note": "Drapeau le plus connu de l'Empire ; officiel à partir de 1844 seulement."
+ },
+ {
+  "cle": "Q34",
+  "debut": -700,
+  "fin": 1594,
+  "fichier": "Shield of arms of Sweden.svg",
+  "nature": "blason",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Shield_of_arms_of_Sweden.svg",
+   "https://crwflags.com/fotw/flags/se-3kron.html"
+  ],
+  "note": "Les trois couronnes, attestées au XIVe siècle."
+ },
+ {
+  "cle": "Q34",
+  "debut": 1594,
+  "fin": 1906,
+  "fichier": "Flag of Sweden.svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg",
+   "https://crwflags.com/fotw/flags/se-3kron.html"
+  ],
+  "note": "Drapeau à croix, emblème de l'État sous Gustave II Adolphe ; forme actuelle fixée en 1906."
+ },
+ {
+  "cle": "Q39",
+  "debut": -700,
+  "fin": 1889,
+  "fichier": "Flag of Switzerland.svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg",
+   "https://www.bar.admin.ch/en/white-on-red-the-swiss-cross"
+  ],
+  "note": "Croix blanche, signe des Confédérés depuis le XIVe siècle ; drapeau fixé en 1889."
+ },
+ {
+  "cle": "Q200464",
+  "debut": -700,
+  "fin": 1521,
+  "fichier": "Flag of Portugal (1495).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1495).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1521,
+  "fin": 1578,
+  "fichier": "Flag of Portugal (1521).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1521).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1578,
+  "fin": 1640,
+  "fichier": "Flag of Portugal (1578).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1578).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1640,
+  "fin": 1667,
+  "fichier": "Flag of Portugal (1640).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1640).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1667,
+  "fin": 1707,
+  "fichier": "Flag of Portugal (1667).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1667).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1707,
+  "fin": 1830,
+  "fichier": "Flag of Portugal (1707).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1707).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q200464",
+  "debut": 1830,
+  "fin": null,
+  "fichier": "Flag of Portugal (1830–1910).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1830–1910).svg",
+   "https://crwflags.com/FOTW/flags/pt-hist.html"
+  ]
+ },
+ {
+  "cle": "Q8680",
+  "debut": -700,
+  "fin": 1801,
+  "fichier": "Flag of Great Britain (1707–1800).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Great_Britain_(1707–1800).svg"
+  ],
+  "unique": true
+ },
+ {
+  "cle": "Q8680",
+  "debut": 1801,
+  "fin": null,
+  "fichier": "Flag of the United Kingdom (3-5).svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+   "https://www.royal.uk/union-jack"
+  ]
+ },
+ {
+  "cle": "Q129286",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Flag of the United Kingdom (3-5).svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+   "https://www.royal.uk/union-jack"
+  ],
+  "note": "Drapeau de la puissance coloniale."
+ },
+ {
+  "cle": "Q179848",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Flag of the United Kingdom (3-5).svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+   "https://www.royal.uk/union-jack"
+  ],
+  "note": "Drapeau de la puissance coloniale."
+ },
+ {
+  "cle": "Q19951607",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Flag of France.svg",
+  "nature": "associe",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+   "https://www.elysee.fr/la-presidence/le-drapeau-francais"
+  ],
+  "note": "Drapeau de la puissance coloniale."
+ },
+ {
+  "cle": "Q8575586",
+  "debut": -700,
+  "fin": null,
+  "fichier": "White flag 3 to 2.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:White_flag_3_to_2.svg",
+   "https://crwflags.com/fotw/flags/rel-ishi.html",
+   "https://en.wikipedia.org/wiki/Black_Standard"
+  ],
+  "note": "Bannière blanche : couleur traditionnellement attribuée aux Omeyyades, sans témoin d'époque."
+ },
+ {
+  "cle": "Q180114",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Flag of Ayyubid Dynasty.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Ayyubid_Dynasty.svg"
+  ],
+  "note": "Jaune uni : la page Commons cite Jane Hathaway, A Tale of Two Factions, p. 97 (le jaune reste la couleur du souverain chez les Ayyoubides) ; page du livre non relue.",
+  "unique": true
+ },
+ {
+  "cle": "Q161205",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Safavid Flag.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg",
+   "https://iranicaonline.org/articles/flags-i"
+  ],
+  "note": "Lion et soleil, emblème reconnu vers 1600 ; pas au début de la dynastie."
+ },
+ {
+  "cle": "Q484195",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Timurid.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Timurid.svg",
+   "https://iranicaonline.org/articles/flags-i"
+  ],
+  "note": "Les trois anneaux, emblème de Tamerlan."
+ },
+ {
+  "cle": "Q112039853",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Byzantine Palaiologos Eagle.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Byzantine_Palaiologos_Eagle.svg",
+   "https://www.medievalists.net/2021/04/double-headed-eagle-byzantine/",
+   "https://crwflags.com/fotw/flags/gr_byz.html"
+  ],
+  "note": "Aigle à deux têtes des Paléologues (XIIIe-XVe siècle), image la plus connue de Byzance."
+ },
+ {
+  "cle": "Q832554",
+  "debut": -700,
+  "fin": null,
+  "fichier": "Flag of the Argentine Confederation.svg",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_Argentine_Confederation.svg"
+  ],
+  "unique": true
+ },
+ {
+  "cle": "Q4948",
+  "debut": -700,
+  "fin": 1659,
+  "fichier": "Flag of Most Serene Republic of Venice.svg",
+  "nature": "banniere",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Most_Serene_Republic_of_Venice.svg"
+  ],
+  "unique": true,
+  "note": "Lion de saint Marc."
+ },
+ {
+  "cle": "Q170174",
+  "debut": -700,
+  "fin": 1803,
+  "fichier": "Emblem of the Holy See usual.svg",
+  "nature": "embleme",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Holy_See_usual.svg"
+  ],
+  "unique": true,
+  "note": "Clés et tiare du Saint-Siège (dessin actuel)."
+ },
+ {
+  "cle": "Q148540",
+  "debut": -700,
+  "fin": 1737,
+  "fichier": "Flag of Florence.svg",
+  "nature": "banniere",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_Florence.svg"
+  ],
+  "unique": true,
+  "note": "Lys de Florence."
+ },
+ {
+  "cle": "Q154667",
+  "debut": -700,
+  "fin": 1802,
+  "fichier": "Flag of the Kingdom of Georgia.svg",
+  "nature": "reconstitution",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Georgia.svg"
+  ],
+  "unique": true
+ },
+ {
+  "cle": "Q71747",
+  "debut": -700,
+  "fin": 1316,
+  "fichier": "Armoiries Bretagne - Arms of Brittany.svg",
+  "nature": "blason",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Armoiries_Bretagne_-_Arms_of_Brittany.svg"
+  ],
+  "unique": true,
+  "note": "Hermine, portée par les ducs à partir de 1316 ; image la plus connue."
+ },
+ {
+  "cle": "Q171150",
+  "debut": -700,
+  "fin": 1000,
+  "fichier": "Armoiries Hongrie ancien.svg",
+  "nature": "blason",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Armoiries_Hongrie_ancien.svg"
+  ],
+  "unique": true
  }
 ]
