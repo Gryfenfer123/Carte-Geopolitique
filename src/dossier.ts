@@ -526,6 +526,8 @@ export function initFicheDossierSystem(deps: {
   // en centrant le point (src/frise.ts).
   friseLinkForFiche?: (entryId: string) => Promise<boolean>;
   onShowFicheOnFrise?: (entryId: string) => void;
+  // Lien fiche -> carte historique (src/pontHistoire.ts) : pose son bouton à côté de « Voir sur la frise ».
+  carteDeFiche?: (entryId: string, voisin: HTMLElement) => void;
   // Fiche créée à la main dans une période de frise : placement automatique (src/friseAutoPlace.ts).
   // onNewTextFormChange : le formulaire « + Texte » s'ouvre (true) / se ferme (false) ;
   // checkNewFiche : contrôle avant création, false = ne pas enregistrer ; afterFicheCreated : après création.
@@ -2205,6 +2207,7 @@ export function initFicheDossierSystem(deps: {
   function refreshFriseButton(entryId: string) {
     const btn = $("dossier-read-frise");
     btn.style.display = "none";
+    deps.carteDeFiche?.(entryId, btn);
     if (!deps.friseLinkForFiche) return;
     void deps.friseLinkForFiche(entryId).then((linked) => {
       if (linked && readingEntryId === entryId) btn.style.display = "";
