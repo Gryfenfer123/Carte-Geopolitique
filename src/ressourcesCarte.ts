@@ -1,5 +1,5 @@
 // Couche « Ressources naturelles » (demande de Martin, 2026-12-28) : case de la légende, encadré de choix à droite
-// (17 ressources, « Tout afficher » / « Tout masquer »), pictogrammes sur la carte, regroupement quand on dézoome,
+// (33 ressources, « Tout afficher » / « Tout masquer »), pictogrammes sur la carte, regroupement quand on dézoome,
 // aperçu puis fiche. Données : public/data/raw/RESSOURCES.json (scripts/ressources/generer.py), chargées à la première activation.
 import L from "leaflet";
 import "./design/ressources.css";
@@ -244,7 +244,7 @@ export function brancherRessourcesCarte(map: L.Map, hote: Element, o: OptionsRes
     const note = document.createElement("p");
     note.className = "res-note";
     note.textContent =
-      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017) pour cobalt, graphite, lithium et manganèse ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite ; USGS (2024) pour le diamant, en couverture PARTIELLE ; uranium : mines en activité selon le Livre rouge AEN/AIEA 2026 (6 sans point faute de position sourcée : Zhalpak, Novokonstantinovska, Erenhot, Ordos, Bhatin, Mohuldih). Symbole pâle = site pas (ou plus) en activité. Gazoducs et oléoducs : Global Energy Monitor (2026), tracés allégés ; trait plein = en service, tirets = en construction, pointillés = projet, pâle = à l'arrêt. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
+      "Sources : Global Energy Monitor (2026) pour charbon, pétrole, gaz et fer ; USGS (2017, gisements choisis, pas forcément exploités) pour cobalt, graphite, lithium, manganèse et tout le groupe « Métaux rares et minéraux industriels » ; ICMM (novembre 2026, grandes mines) pour or, argent, cuivre, zinc, nickel, chrome et bauxite ; USGS (2024) pour le diamant, en couverture PARTIELLE ; uranium : mines en activité selon le Livre rouge AEN/AIEA 2026 (6 sans point faute de position sourcée : Zhalpak, Novokonstantinovska, Erenhot, Ordos, Bhatin, Mohuldih). Symbole pâle = site pas (ou plus) en activité. Gazoducs et oléoducs : Global Energy Monitor (2026), tracés allégés ; trait plein = en service, tirets = en construction, pointillés = projet, pâle = à l'arrêt. Pictogramme + nombre = plusieurs sites regroupés : clique pour zoomer. « Bientôt » : source en cours de recherche, aucun point n'est inventé. Pictogrammes : MDI (Apache 2.0), OpenMoji (CC BY-SA 4.0), Fluent Emoji (MIT), Streamline (CC BY 4.0, recoloré) ; roche Noto (Apache 2.0) recolorée pour cobalt, chrome, nickel, zinc, lithium, graphite ; le reste dessiné pour ce projet.";
     panneau.append(note);
   }
 

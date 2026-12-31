@@ -1,14 +1,15 @@
-// Couche « Ressources naturelles » (demande de Martin, 2026-12-28) : la liste des 17 ressources et le regroupement des
+// Couche « Ressources naturelles » (demande de Martin, 2026-12-28) : la liste des 33 ressources et le regroupement des
 // symboles quand ils sont trop proches. Logique pure, sans écran.
 
 export type RessourceId =
   | "charbon" | "gaz" | "petrole" | "uranium"
-  | "bauxite" | "cuivre" | "or" | "fer" | "argent" | "manganese" | "diamant" | "chrome" | "cobalt" | "nickel" | "lithium" | "graphite" | "zinc";
+  | "bauxite" | "cuivre" | "or" | "fer" | "argent" | "manganese" | "diamant" | "chrome" | "cobalt" | "nickel" | "lithium" | "graphite" | "zinc"
+  | "platine" | "terresrares" | "titane" | "etain" | "vanadium" | "niobium" | "zirconium" | "antimoine" | "gallium" | "germanium" | "indium" | "rhenium" | "tellure" | "beryllium" | "fluorine" | "barytine";
 
-export type GroupeRessource = "energie" | "metaux";
+export type GroupeRessource = "energie" | "metaux" | "rares";
 export type Ressource = { id: RessourceId; nom: string; groupe: GroupeRessource };
 
-/** Les 17 ressources, dans l'ordre voulu par Martin. */
+/** Les 33 ressources : d'abord les 17 dans l'ordre voulu par Martin, puis les autres minerais de la base USGS. */
 export const RESSOURCES: Ressource[] = [
   { id: "charbon", nom: "Charbon", groupe: "energie" },
   { id: "gaz", nom: "Gaz naturel", groupe: "energie" },
@@ -27,11 +28,28 @@ export const RESSOURCES: Ressource[] = [
   { id: "lithium", nom: "Lithium", groupe: "metaux" },
   { id: "graphite", nom: "Graphite", groupe: "metaux" },
   { id: "zinc", nom: "Zinc", groupe: "metaux" },
+  { id: "platine", nom: "Platine et métaux voisins", groupe: "rares" },
+  { id: "terresrares", nom: "Terres rares", groupe: "rares" },
+  { id: "titane", nom: "Titane", groupe: "rares" },
+  { id: "etain", nom: "Étain", groupe: "rares" },
+  { id: "vanadium", nom: "Vanadium", groupe: "rares" },
+  { id: "niobium", nom: "Niobium et tantale", groupe: "rares" },
+  { id: "zirconium", nom: "Zirconium et hafnium", groupe: "rares" },
+  { id: "antimoine", nom: "Antimoine", groupe: "rares" },
+  { id: "gallium", nom: "Gallium", groupe: "rares" },
+  { id: "germanium", nom: "Germanium", groupe: "rares" },
+  { id: "indium", nom: "Indium", groupe: "rares" },
+  { id: "rhenium", nom: "Rhénium", groupe: "rares" },
+  { id: "tellure", nom: "Tellure", groupe: "rares" },
+  { id: "beryllium", nom: "Béryllium", groupe: "rares" },
+  { id: "fluorine", nom: "Fluorine", groupe: "rares" },
+  { id: "barytine", nom: "Barytine", groupe: "rares" },
 ];
 
 export const GROUPES: [GroupeRessource, string][] = [
   ["energie", "Énergies fossiles et ressources énergétiques"],
   ["metaux", "Métaux et minerais"],
+  ["rares", "Métaux rares et minéraux industriels"],
 ];
 
 /** Affichage de départ : rien de coché (demande de Martin) ; on choisit ce qu'on veut voir. */
