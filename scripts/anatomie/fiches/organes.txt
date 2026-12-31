@@ -1,0 +1,217 @@
+== nez | Le nez et les fosses nasales
+# Anatomie
+Cloison :: Cartilage en avant, os (ethmoïde et vomer) en arrière.
+Cornets :: Trois reliefs sur chaque paroi latérale, qui augmentent la surface.
+# Fonctionnement
+Rôle :: L'air y est réchauffé, humidifié et filtré ; la partie haute abrite l'odorat.
+
+== pharynx | Le pharynx
+# Anatomie
+Trois étages :: Nasopharynx (derrière le nez), oropharynx (derrière la bouche), laryngopharynx (derrière le larynx).
+# Fonctionnement
+Carrefour :: L'air y passe, et les aliments aussi dans les deux étages inférieurs. À la déglutition, le voile du palais ferme le passage vers le nez.
+
+== epiglotte | L'épiglotte
+# Anatomie
+Situation :: Lame de cartilage élastique au-dessus de l'entrée du larynx.
+# Fonctionnement
+Rôle :: Pendant la déglutition, le larynx monte et l'épiglotte se rabat : les aliments ne passent pas dans les voies aériennes.
+
+== larynx | Le larynx
+# Anatomie
+Cartilages :: Thyroïde (la « pomme d'Adam »), cricoïde (anneau inférieur), épiglotte, aryténoïdes, corniculés et cunéiformes.
+Glotte :: Elle comprend les cordes vocales.
+# Fonctionnement
+Rôle :: Relier le pharynx à la trachée, protéger les voies aériennes et produire la voix.
+
+== trachee | La trachée
+# Anatomie
+Structure :: Seize à vingt anneaux de cartilage en C, fermés en arrière par du muscle ; l'œsophage passe juste derrière.
+# Fonctionnement
+Nettoyage :: Sa muqueuse à cils et à mucus capture et remonte les poussières.
+# Relations anatomiques
+Division :: Elle se divise en deux bronches principales au niveau de la carène, très sensible et déclenchant la toux.
+
+== bronches | L'arbre bronchique
+# Anatomie
+Ramifications :: Bronches principales, lobaires, segmentaires, puis bronchioles d'environ 1 mm, jusqu'aux alvéoles (environ 0,2 mm).
+# Fonctionnement
+Échanges :: L'oxygène et le gaz carbonique traversent une membrane d'environ 0,5 micromètre entre alvéole et sang.
+# Culture scientifique
+Modèle 3D :: La surface des poumons n'est pas modélisée : on voit leurs bronches et leurs vaisseaux.
+
+== bouche | La bouche
+# Anatomie
+Limites :: Lèvres, joues, palais (dur en avant, mou en arrière, avec la luette) et plancher portant la langue.
+# Fonctionnement
+Rôle :: Saisir, broyer et humecter les aliments, et commencer leur digestion.
+
+== dents | Les dents et les gencives
+# Anatomie
+Nombre :: Vingt dents de lait, remplacées par trente-deux dents définitives.
+Définitives :: Huit incisives (couper), quatre canines (déchirer), huit prémolaires (écraser), douze molaires (broyer), dont les dents de sagesse.
+Structure :: Couronne (couverte d'émail), racine (dans l'os, maintenue par un ligament), dentine et pulpe avec nerfs et vaisseaux.
+
+== langue | La langue
+# Anatomie
+Structure :: Organe musculaire couvert de papilles, dont certaines portent les bourgeons du goût.
+# Fonctionnement
+Rôle :: Goût, mastication, déglutition et parole.
+Innervation du goût :: Deux tiers avant par le nerf facial, tiers arrière surtout par le nerf glosso-pharyngien.
+
+== glandes-salivaires | Les glandes salivaires
+# Anatomie
+Principales :: Parotides, submandibulaires et sublinguales (les parotides ne sont pas dans le modèle).
+# Fonctionnement
+Salive :: Environ 1 à 1,5 L par jour ; elle humidifie, commence la digestion de l'amidon et défend contre les microbes.
+
+== oesophage | L'œsophage
+# Anatomie
+Dimensions :: Tube musculaire d'environ 25 cm, derrière la trachée, qui traverse le diaphragme.
+# Fonctionnement
+Transport :: Des contractions en vague (péristaltisme) poussent les aliments ; un sphincter limite le reflux de l'estomac.
+
+== estomac | L'estomac
+# Anatomie
+Parties :: Cardia, fundus, corps et pylore ; petite et grande courbures.
+Capacité :: Jusqu'à environ 4 L.
+# Fonctionnement
+Digestion :: L'acide chlorhydrique et la pepsine commencent à digérer les protéines ; le muscle brasse le tout en une bouillie, le chyme.
+Vidange :: En 2 à 4 heures, plus lentement pour un repas gras.
+Vitamine B12 :: Il sécrète le facteur intrinsèque, indispensable à son absorption.
+
+== duodenum | Le duodénum
+# Anatomie
+Forme :: Premier segment de l'intestin grêle, environ 25 cm, en C autour de la tête du pancréas.
+# Fonctionnement
+Arrivées :: La bile et le suc pancréatique s'y déversent par l'ampoule hépato-pancréatique.
+
+== jejunum-ileon | Le jéjunum et l'iléon
+# Anatomie
+Longueurs :: Environ 0,9 m pour le jéjunum et 1,8 m pour l'iléon chez le vivant, suspendus par le mésentère.
+Surface :: Replis, villosités et microvillosités portent la surface d'absorption à environ 200 m².
+# Fonctionnement
+Rôle :: L'essentiel de la digestion et de l'absorption des nutriments a lieu dans l'intestin grêle.
+
+== peritoine | Le mésentère et le péritoine
+# Anatomie
+Péritoine :: Membrane qui tapisse l'abdomen et enveloppe de nombreux organes.
+Mésentère et mésocôlons :: Replis qui suspendent l'intestin et lui apportent vaisseaux et nerfs.
+Rétropéritonéaux :: Reins, uretères, pancréas et une partie du côlon sont en arrière du péritoine.
+
+== caecum | Le cæcum
+# Anatomie
+Situation :: Cul-de-sac d'environ 6 cm au début du gros intestin, sous la valvule iléo-cæcale.
+# Fonctionnement
+Rôle :: Il reçoit le contenu de l'iléon et absorbe eau et sels.
+
+== appendice | L'appendice
+# Anatomie
+Situation :: Petit tube d'environ 7,6 cm attaché au cæcum, riche en tissu lymphoïde.
+# Culture scientifique
+Utilité :: Longtemps jugé inutile ; il pourrait servir de réservoir de bactéries intestinales.
+
+== colon | Le côlon
+# Anatomie
+Segments :: Ascendant, transverse, descendant et sigmoïde (ce dernier manque dans le modèle).
+Repères :: Des bandelettes musculaires (ténias) et des bosselures (haustrations).
+# Fonctionnement
+Rôle :: Terminer l'absorption de l'eau, héberger des bactéries qui fabriquent des vitamines, former les selles.
+
+== rectum | Le rectum et le canal anal
+# Anatomie
+Dimensions :: Rectum d'environ 20 cm, devant le sacrum ; canal anal de 4 à 5 cm.
+# Fonctionnement
+Continence :: Un sphincter interne involontaire et un sphincter externe volontaire.
+
+== foie | Le foie
+# Anatomie
+Situation :: En haut à droite de l'abdomen, sous le diaphragme ; c'est la plus grosse glande (environ 1,4 kg).
+Double apport :: L'artère hépatique (sang riche en oxygène) et la veine porte (sang chargé de nutriments).
+# Fonctionnement
+Bile :: Environ 1 L par jour, pour aider à digérer les graisses.
+Filtre :: Il traite ce qui arrive de l'intestin ; des cellules de défense y détruisent des microbes.
+
+== vesicule-biliaire | La vésicule biliaire
+# Anatomie
+Situation :: Poche de 8 à 10 cm sous le lobe droit du foie.
+# Fonctionnement
+Rôle :: Stocker et concentrer la bile, puis la libérer pendant la digestion.
+
+== voies-biliaires | Les voies biliaires
+# Anatomie
+Trajet :: Les conduits hépatiques forment le conduit hépatique commun, qui rejoint le conduit cystique pour former le conduit cholédoque, jusqu'au duodénum.
+
+== pancreas | Le pancréas
+# Anatomie
+Situation :: Derrière l'estomac ; sa tête est dans le C du duodénum, sa queue touche la rate.
+# Fonctionnement
+Digestion :: Plus d'un litre de suc par jour, avec des enzymes et du bicarbonate.
+Hormones :: Les îlots de Langerhans sécrètent insuline, glucagon et somatostatine, qui règlent le sucre du sang.
+
+== rein | Le rein
+# Anatomie
+Situation :: De part et d'autre de la colonne, en arrière du péritoine ; le droit est un peu plus bas.
+Dimensions :: Environ 11 à 14 cm de long, pour 115 à 175 g.
+Intérieur :: Un cortex, une médulla en pyramides, des calices et le bassinet.
+# Fonctionnement
+Néphrons :: Environ 1,3 million par rein filtrent le sang et fabriquent l'urine.
+Rôles :: Éliminer les déchets et régler l'eau et les sels du corps.
+
+== ureteres | Les uretères
+# Anatomie
+Dimensions :: Environ 30 cm, du rein à la vessie.
+# Fonctionnement
+Transport :: L'urine avance par péristaltisme ; l'entrée en biais dans la vessie empêche le reflux.
+
+== vessie | La vessie
+# Anatomie
+Situation :: Derrière le pubis ; chez l'homme, la prostate est en dessous.
+# Fonctionnement
+Capacité :: Jusqu'à 500 à 600 mL ; l'envie apparaît vers 150 mL.
+Vidange :: Le muscle de la vessie se contracte et deux sphincters s'ouvrent, l'un involontaire, l'autre volontaire.
+
+== uretre | L'urètre
+# Anatomie
+Homme :: Environ 20 cm ; il traverse la prostate puis le pénis et conduit aussi le sperme.
+Femme :: Environ 4 cm, ce qui explique des infections urinaires plus fréquentes (non représenté dans le modèle).
+
+== thymus | Le thymus
+# Anatomie
+Situation :: Deux lobes derrière le sternum, devant les gros vaisseaux.
+# Fonctionnement
+Rôle :: Les lymphocytes T y deviennent compétents.
+Âge :: Il se réduit progressivement après la puberté.
+
+== rate | La rate
+# Anatomie
+Situation :: À gauche, à côté de l'estomac ; environ 12 cm, très fragile.
+# Fonctionnement
+Filtre du sang :: La pulpe rouge élimine les vieux globules rouges, la pulpe blanche organise des réponses immunitaires.
+
+== testicules | Les testicules
+# Anatomie
+Situation :: Dans le scrotum, où la température est de 2 à 4 °C plus basse que dans le corps.
+Dimensions :: Environ 4 à 5 cm.
+# Fonctionnement
+Spermatozoïdes :: Produits dans les tubes séminifères.
+Hormone :: Les cellules de Leydig sécrètent la testostérone.
+
+== voies-spermatiques | Les voies spermatiques et vésicules séminales
+# Anatomie
+Épididyme :: Tube très enroulé contre le testicule, où les spermatozoïdes mûrissent.
+Conduit déférent :: Monte par le canal inguinal jusque derrière la vessie.
+Vésicules séminales :: Fournissent environ 60 % du volume du sperme, riche en fructose.
+
+== prostate | La prostate
+# Anatomie
+Situation :: Sous la vessie, autour de l'urètre, devant le rectum ; de la taille d'une noix.
+# Fonctionnement
+Rôle :: Sécréter un liquide alcalin du sperme.
+Âge :: Elle grossit à la puberté.
+
+== penis | Le pénis
+# Anatomie
+Structure :: Deux corps caverneux et un corps spongieux, qui entoure l'urètre et se termine par le gland.
+# Fonctionnement
+Rôle :: Organe de l'urination et de la reproduction ; l'érection résulte de l'afflux de sang dans les corps érectiles.

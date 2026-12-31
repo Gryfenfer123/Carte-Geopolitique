@@ -47,7 +47,7 @@ for (const [cle, f] of Object.entries(ecrites)) fiches[cle] ??= f;
 
 const sources = [
   { titre: "BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (modèle 3D)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" },
-  { titre: "OpenStax, Anatomy and Physiology 2e, CC BY 4.0 (textes, reformulés en français)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e" },
+  { titre: "OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0 (faits repris et reformulés en français)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e" },
 ];
 writeFileSync(join(donnees, "fiches.json"), JSON.stringify({ sources, fiches }));
 const n = Object.keys(fiches).length;

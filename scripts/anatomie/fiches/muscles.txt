@@ -1,0 +1,299 @@
+== muscles-oeil | Les muscles de l'œil et de la paupière
+# Anatomie
+Organisation :: Quatre muscles droits (supérieur, inférieur, médial, latéral) partent d'un anneau tendineux au fond de l'orbite ; deux muscles obliques complètent l'ensemble.
+# Fonctionnement
+Mouvements :: Ensemble, ils orientent le globe dans toutes les directions. Le droit médial le tourne vers le nez, le droit latéral vers l'extérieur.
+Paupière :: Le muscle élévateur de la paupière supérieure ouvre l'œil.
+
+== muscles-langue | Les muscles de la langue
+# Anatomie
+Extrinsèques :: Le génioglosse (depuis la mandibule) et l'hyoglosse (depuis l'os hyoïde), avec le styloglosse et le palatoglosse, attachent la langue à son entourage.
+# Fonctionnement
+Génioglosse :: Il abaisse la langue et la tire vers l'avant.
+Hyoglosse :: Il l'abaisse et l'aplatit.
+Muscles intrinsèques :: D'autres fibres, à l'intérieur de la langue, changent sa forme.
+
+== muscles-supra-hyoidiens | Les muscles au-dessus de l'os hyoïde
+# Anatomie
+Muscles :: Digastrique, stylo-hyoïdien, mylo-hyoïdien et génio-hyoïdien.
+# Fonctionnement
+Rôle :: Ils élèvent l'os hyoïde et le larynx pendant la déglutition ; certains aident aussi à abaisser la mâchoire.
+
+== muscles-infra-hyoidiens | Les muscles au-dessous de l'os hyoïde
+# Anatomie
+Muscles :: Sterno-hyoïdien, omo-hyoïdien, thyro-hyoïdien et sterno-thyroïdien.
+# Fonctionnement
+Rôle :: Ils abaissent l'os hyoïde et le larynx ; le thyro-hyoïdien rapproche le cartilage thyroïde de l'os hyoïde.
+
+== sterno-cleido-mastoidien | Le muscle sterno-cléido-mastoïdien
+# Anatomie
+Trajet :: Du sternum et de la clavicule au processus mastoïde, derrière l'oreille. On le voit sur le côté du cou.
+# Fonctionnement
+Un seul côté :: Il incline la tête de son côté et la tourne du côté opposé.
+Les deux :: Ils fléchissent la tête vers l'avant.
+
+== scalenes | Les muscles scalènes
+# Anatomie
+Situation :: Trois muscles (antérieur, moyen, postérieur) sur les côtés profonds du cou.
+# Fonctionnement
+Rôle :: Ils fléchissent et tournent la tête, et aident à l'inspiration profonde.
+
+== splenius | Les muscles splénius
+# Anatomie
+Trajet :: Des processus épineux du cou et du haut du dos vers le crâne et les vertèbres cervicales.
+# Fonctionnement
+Rôle :: Ils étendent la tête et le cou, les inclinent et les tournent.
+
+== erecteurs-rachis | Les muscles érecteurs du rachis
+# Anatomie
+Trois colonnes :: Ilio-costal (la plus latérale), longissimus et épineux, le long de la colonne vertébrale.
+# Fonctionnement
+Rôle :: Ce sont les principaux extenseurs de la colonne : ils la redressent, l'inclinent, la tournent et maintiennent la courbure lombaire.
+
+== transversaires-epineux | Les muscles profonds de la colonne
+# Anatomie
+Situation :: Petits faisceaux tendus des processus transverses aux processus épineux (semi-épineux), ou entre vertèbres voisines (interépineux, intertransversaires, rotateurs).
+# Fonctionnement
+Rôle :: Ils étendent et stabilisent la colonne, et rapprochent les vertèbres voisines.
+
+== trapeze | Le muscle trapèze
+# Anatomie
+Trajet :: Vaste muscle superficiel, du crâne et de la colonne vertébrale à la clavicule et à la scapula.
+# Fonctionnement
+Rôle :: Il élève les épaules, rapproche les omoplates, les fait pivoter et participe à l'extension du cou.
+
+== rhomboides | Les muscles rhomboïdes
+# Anatomie
+Trajet :: Des vertèbres C7 à T5 au bord interne de la scapula, sous le trapèze.
+# Fonctionnement
+Rôle :: Ils rapprochent l'omoplate de la colonne et la font pivoter.
+
+== grand-pectoral | Le muscle grand pectoral
+# Anatomie
+Trajet :: De la clavicule, du sternum et des cartilages costaux vers le haut de l'humérus.
+# Fonctionnement
+Rôle :: Il rapproche le bras du tronc et le porte vers l'avant et vers le haut.
+
+== petit-pectoral | Le muscle petit pectoral
+# Anatomie
+Trajet :: Des côtes (environ 3 à 5) au processus coracoïde de la scapula, sous le grand pectoral.
+# Fonctionnement
+Rôle :: Il abaisse et bascule la scapula ; il aide à l'inspiration.
+
+== subclavier | Le muscle subclavier
+# Anatomie
+Trajet :: De la première côte à la face inférieure de la clavicule.
+# Fonctionnement
+Rôle :: Il abaisse la clavicule.
+
+== dentele-anterieur | Le muscle dentelé antérieur
+# Anatomie
+Trajet :: Des huit ou neuf premières côtes au bord interne de la scapula, en passant sur le côté du thorax.
+# Fonctionnement
+Rôle :: Il tire la scapula vers l'avant et aide à l'inspiration.
+
+== oblique-externe | Le muscle oblique externe
+# Anatomie
+Trajet :: Des côtes 5 à 12 et de l'os iliaque vers la ligne blanche ; c'est la couche la plus superficielle des muscles latéraux de l'abdomen.
+# Fonctionnement
+Rôle :: Il fait tourner et incliner le tronc.
+# Culture scientifique
+Modèle 3D :: L'oblique interne, le transverse et le droit de l'abdomen ne sont pas représentés dans ce modèle.
+
+== diaphragme | Le diaphragme
+# Anatomie
+Forme :: Grande coupole musculaire qui sépare le thorax de l'abdomen, attachée au processus xiphoïde, aux six dernières côtes et aux vertèbres lombaires, et convergeant vers un centre tendineux.
+# Fonctionnement
+Respiration :: En se contractant il agrandit le thorax : l'air entre. En se relâchant, l'air sort.
+Autre rôle :: Il aide à augmenter la pression dans l'abdomen (effort, poussée).
+
+== muscles-intercostaux | Les muscles de la paroi thoracique
+# Anatomie
+Organisation :: Entre les côtes, trois couches : intercostaux externes, internes et intimes. D'autres petits muscles (transverse du thorax, dentelés postérieurs) complètent la paroi.
+# Fonctionnement
+Inspiration :: Les intercostaux externes soulèvent les côtes.
+Expiration forcée :: Les internes les rapprochent.
+
+== ilio-psoas | Les muscles psoas et iliaque
+# Anatomie
+Trajet :: Le grand psoas part des vertèbres T12 à L5, l'iliaque de la fosse iliaque ; tous deux descendent vers le fémur.
+# Fonctionnement
+Rôle :: Ils fléchissent la hanche (lever le genou) et participent à la posture.
+
+== plancher-pelvien | Les muscles du plancher pelvien
+# Anatomie
+Composition :: Le muscle élévateur de l'anus (pubo-coccygien, ilio-coccygien, pubo-rectal) et le muscle coccygien.
+# Fonctionnement
+Rôle :: Ils soutiennent les organes du bassin, résistent à la pression de l'abdomen et participent au contrôle des sphincters.
+
+== muscles-perinee | Les muscles du périnée
+# Anatomie
+Situation :: Région en losange entre la symphyse pubienne, le coccyx et les tubérosités ischiatiques.
+# Fonctionnement
+Sphincter externe de l'anus :: Muscle volontaire qui ferme l'anus.
+
+== deltoide | Le muscle deltoïde
+# Anatomie
+Trajet :: De la clavicule, de l'acromion et de l'épine de la scapula à l'humérus ; il donne à l'épaule son arrondi.
+# Fonctionnement
+Rôle :: Il écarte le bras du corps ; ses différents faisceaux aident aussi à le porter en avant, en arrière et à le tourner.
+
+== coiffe-rotateurs | La coiffe des rotateurs
+# Anatomie
+Quatre muscles :: Supra-épineux, infra-épineux, petit rond et subscapulaire, qui partent de la scapula et entourent la tête de l'humérus par leurs tendons.
+# Fonctionnement
+Rôle :: Ils stabilisent l'épaule. Le supra-épineux écarte le bras, l'infra-épineux et le petit rond le tournent vers l'extérieur, le subscapulaire vers l'intérieur.
+
+== grand-rond | Le muscle grand rond
+# Anatomie
+Trajet :: De l'arrière de la scapula à l'humérus.
+# Fonctionnement
+Rôle :: Il ramène le bras vers l'arrière et vers le corps et le tourne vers l'intérieur.
+
+== coraco-brachial | Le muscle coraco-brachial
+# Anatomie
+Trajet :: Du processus coracoïde de la scapula à l'humérus.
+# Fonctionnement
+Rôle :: Il fléchit le bras et le ramène vers le corps.
+
+== biceps-brachial | Le muscle biceps brachial
+# Anatomie
+Deux chefs :: L'un part du processus coracoïde, l'autre du dessus de la cavité glénoïdale.
+# Fonctionnement
+Rôle :: Il plie le coude, tourne la paume vers le haut et aide à lever le bras.
+
+== brachial | Le muscle brachial
+# Anatomie
+Trajet :: De la face avant du bas de l'humérus vers l'avant-bras, sous le biceps.
+# Fonctionnement
+Rôle :: Il plie le coude.
+
+== triceps-brachial | Le triceps brachial et l'anconé
+# Anatomie
+Trois chefs :: Le long chef part de la scapula, les deux autres de l'arrière de l'humérus.
+# Fonctionnement
+Rôle :: Il tend le coude, aidé par le petit muscle anconé.
+
+== brachio-radial | Le muscle brachio-radial
+# Anatomie
+Trajet :: Du bas de l'humérus, côté latéral, vers le radius.
+# Fonctionnement
+Rôle :: Il aide à plier le coude.
+
+== pronateurs-supinateur | Les muscles qui tournent l'avant-bras
+# Anatomie
+Muscles :: Rond pronateur, carré pronateur et supinateur.
+# Fonctionnement
+Pronation :: Les pronateurs tournent la paume vers le bas.
+Supination :: Le supinateur la ramène vers le haut.
+
+== flechisseurs-avant-bras | Les fléchisseurs de l'avant-bras
+# Anatomie
+Situation :: Loge antérieure de l'avant-bras ; beaucoup partent de l'épicondyle médial de l'humérus.
+# Fonctionnement
+Rôle :: Ils plient le poignet et les doigts (et permettent de fermer le poing) ; le long fléchisseur du pouce plie le bout du pouce.
+
+== extenseurs-avant-bras | Les extenseurs de l'avant-bras
+# Anatomie
+Situation :: Loge postérieure ; beaucoup partent de l'épicondyle latéral de l'humérus.
+# Fonctionnement
+Rôle :: Ils redressent le poignet et les doigts ; trois d'entre eux sont dédiés au pouce, un à l'index, un à l'auriculaire.
+
+== muscles-main | Les muscles de la main
+# Anatomie
+Éminence thénar :: À la base du pouce : court abducteur, court fléchisseur, opposant, avec l'adducteur du pouce.
+Éminence hypothénar :: À la base de l'auriculaire : abducteur, court fléchisseur, opposant.
+Lombricaux et interosseux :: Petits muscles entre les métacarpiens et les tendons.
+# Fonctionnement
+Rôle :: Opposition du pouce, écartement et rapprochement des doigts, gestes de précision.
+
+== grand-gluteal | Le muscle grand glutéal (grand fessier)
+# Anatomie
+Trajet :: De l'ilion, du sacrum et du coccyx vers le haut du fémur.
+# Fonctionnement
+Rôle :: Il étend la hanche : se relever, monter un escalier.
+
+== moyen-gluteal | Les muscles moyen et petit glutéaux
+# Anatomie
+Situation :: Sur la face externe de l'ilion, sous et devant le grand glutéal.
+# Fonctionnement
+Rôle :: Le moyen glutéal écarte la cuisse ; les deux stabilisent la hanche.
+
+== tractus-ilio-tibial | Le tenseur du fascia lata et le tractus ilio-tibial
+# Anatomie
+Situation :: Le muscle part de la crête iliaque antérieure et se prolonge par une bande fibreuse le long du côté externe de la cuisse.
+# Fonctionnement
+Rôle :: Il fléchit et écarte la cuisse et tend cette bande fibreuse.
+
+== rotateurs-hanche | Les rotateurs profonds de la hanche
+# Anatomie
+Muscles :: Piriforme, obturateurs interne et externe, jumeaux, carré fémoral, sous le grand glutéal.
+# Fonctionnement
+Rôle :: Ils tournent la cuisse vers l'extérieur et stabilisent la hanche.
+
+== adducteurs | Les muscles adducteurs
+# Anatomie
+Situation :: Face interne de la cuisse, à partir du pubis et de l'ischion : long, court et grand adducteurs, pectiné, gracile.
+# Fonctionnement
+Rôle :: Ils ramènent la cuisse vers l'autre ; le gracile aide aussi à plier le genou.
+
+== sartorius | Le muscle sartorius
+# Anatomie
+Trajet :: De l'épine iliaque antéro-supérieure à la face interne du haut du tibia, en traversant la cuisse en diagonale.
+# Fonctionnement
+Rôle :: Il fléchit la hanche et le genou, écarte la cuisse et la tourne vers l'extérieur.
+
+== quadriceps | Le quadriceps fémoral
+# Anatomie
+Quatre chefs :: Droit fémoral, vaste latéral, vaste médial et vaste intermédiaire. Ils se réunissent en un tendon qui contient la patella et se fixe sur le tibia.
+# Fonctionnement
+Rôle :: Il tend le genou ; le droit fémoral aide aussi à fléchir la hanche.
+
+== ischio-jambiers | Les muscles ischio-jambiers
+# Anatomie
+Muscles :: Biceps fémoral, semi-tendineux et semi-membraneux, à l'arrière de la cuisse, depuis la tubérosité ischiatique.
+# Fonctionnement
+Rôle :: Ils plient le genou et étendent la hanche.
+
+== muscles-jambe-anterieurs | Les muscles de l'avant de la jambe
+# Anatomie
+Muscles :: Tibial antérieur, long extenseur des orteils, long extenseur de l'hallux, troisième fibulaire (absent chez certaines personnes).
+# Fonctionnement
+Rôle :: Ils relèvent le pied et les orteils.
+
+== muscles-fibulaires | Les muscles fibulaires
+# Anatomie
+Situation :: Sur le côté externe de la jambe, à partir de la fibula.
+# Fonctionnement
+Rôle :: Ils tournent la plante du pied vers l'extérieur et aident à l'abaisser.
+
+== gastrocnemien | Les muscles gastrocnémien et plantaire
+# Anatomie
+Trajet :: Des condyles du fémur au calcanéus, par le tendon calcanéen.
+# Fonctionnement
+Rôle :: Ils abaissent la pointe du pied (marcher, sauter) et aident à plier le genou.
+
+== soleaire | Le muscle soléaire
+# Anatomie
+Trajet :: Du haut du tibia et de la fibula au tendon calcanéen, sous le gastrocnémien.
+# Fonctionnement
+Rôle :: Il abaisse la pointe du pied et participe à la posture debout.
+
+== tendon-calcaneen | Le tendon calcanéen (tendon d'Achille)
+# Anatomie
+Trajet :: Tendon commun du gastrocnémien et du soléaire, fixé sur le calcanéus.
+# Fonctionnement
+Rôle :: Il transmet la force du mollet au pied pour marcher, courir et sauter.
+
+== muscles-jambe-profonds | Les muscles profonds de la jambe
+# Anatomie
+Muscles :: Poplité (derrière le genou), tibial postérieur, long fléchisseur des orteils, long fléchisseur de l'hallux.
+# Fonctionnement
+Rôle :: Ils abaissent le pied et plient les orteils ; le poplité aide à plier et faire tourner le genou.
+
+== muscles-pied | Les muscles du pied
+# Anatomie
+Dos du pied :: Courts extenseurs des orteils.
+Plante :: Plusieurs couches : abducteurs, courts fléchisseurs, carré plantaire, lombricaux, adducteur de l'hallux, interosseux.
+# Fonctionnement
+Rôle :: Ils mobilisent les orteils et participent à la stabilité du pied.

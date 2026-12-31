@@ -112,5 +112,5 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "Kang et al., Current Progress in Tonoplast Proteomics (PMC3584717)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3584717/", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
   { titre: "A physical perspective on cytoplasmic streaming (PMC4590424)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590424/", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
   { titre: "BodyParts3D 4.0 — BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (modèle 3D allégé pour le site)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (modèle 3D)" },
-  { titre: "OpenStax — Anatomy and Physiology 2e (CC BY 4.0)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "OpenStax — Anatomy and Physiology 2e (CC BY-NC-SA 4.0)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
 ];
