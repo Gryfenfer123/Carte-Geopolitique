@@ -1,0 +1,1564 @@
+{
+ "sources": [
+  {
+   "titre": "OpenStax, Biology 2e, 4.3 Eukaryotic Cells",
+   "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 4 (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/4-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, 4.4 The Endomembrane System and Proteins",
+   "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 5 Membranes (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/5-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 7 Respiration (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/7-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 8 Photosynthèse (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/8-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 15 Gènes et protéines (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/15-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 10 Reproduction de la cellule (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/10-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 9 Communication cellulaire (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/9-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 14 ADN (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/14-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, ch. 6 Métabolisme (résumé)",
+   "url": "https://openstax.org/books/biology-2e/pages/6-chapter-summary"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, 4.1 Studying Cells",
+   "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+  },
+  {
+   "titre": "OpenStax, Microbiology, 3.2 Foundations of Modern Cell Theory",
+   "url": "https://openstax.org/books/microbiology/pages/3-2-foundations-of-modern-cell-theory"
+  },
+  {
+   "titre": "OpenStax, Biology 2e, 3.4 Proteins (résumé ch. 3)",
+   "url": "https://openstax.org/books/biology-2e/pages/3-chapter-summary"
+  },
+  {
+   "titre": "Kang et al., Current Progress in Tonoplast Proteomics (PMC3584717)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3584717/"
+  },
+  {
+   "titre": "A physical perspective on cytoplasmic streaming (PMC4590424)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590424/"
+  }
+ ],
+ "fiches": {
+  "membrane": {
+   "titre": "Membrane plasmique",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "La fine enveloppe qui sépare l'intérieur de la cellule de son milieu.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une double couche de phospholipides, avec des protéines enchâssées (certaines la traversent), du cholestérol et des sucres fixés sur la face extérieure. On la décrit comme une « mosaïque fluide ».",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Contrôler ce qui entre et ce qui sort.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Certaines molécules diffusent du plus concentré vers le moins concentré ; d'autres passent par des canaux ou des transporteurs. Des pompes déplacent des substances contre cette pente en dépensant de l'ATP. La membrane peut aussi englober des particules (endocytose) ou rejeter le contenu d'une vésicule à l'extérieur (exocytose).",
+       "s": [
+        3
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Elle fait partie du système de membranes internes : les vésicules venues de l'appareil de Golgi fusionnent avec elle.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Elle délimite la cellule ; les sucres de sa surface servent à la reconnaissance entre cellules. Dans les cellules qui absorbent, elle forme des replis (microvillosités) qui augmentent sa surface.",
+       "s": [
+        0,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cytoplasme": {
+   "titre": "Cytoplasme",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Toute la région comprise entre la membrane plasmique et l'enveloppe du noyau.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Les organites, le cytosquelette et le cytosol qui les baigne. Il contient 70 à 80 % d'eau et a une consistance semi-fluide due surtout aux protéines.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Lieu où se trouvent les organites et où se déroulent de nombreuses réactions.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Des sucres, des acides aminés, des acides nucléiques, des acides gras et des ions y circulent ; la synthèse des protéines s'y déroule.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il entoure tous les organites ; les vésicules s'y déplacent le long du cytosquelette.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Beaucoup de réactions indispensables à la vie de la cellule s'y produisent.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cytosol": {
+   "titre": "Cytosol",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "La partie gélatineuse du cytoplasme, dans laquelle les structures sont en suspension.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "De l'eau contenant de nombreuses molécules dissoutes et des ions (sodium, potassium, calcium).",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Servir de milieu aux réactions et aux échanges entre organites.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "La première étape de la dégradation du glucose (glycolyse) se déroule dans le cytoplasme, hors des mitochondries.",
+       "s": [
+        4
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Les organites y sont en suspension et des ribosomes y sont libres.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Il apporte les matières premières nécessaires aux organites.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "noyau": {
+   "titre": "Noyau",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "L'organite qui renferme l'ADN ; c'est souvent le plus visible de la cellule.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une enveloppe à double membrane percée de pores, de la chromatine dans un liquide (nucléoplasme) et un ou des nucléoles.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Conserver l'information génétique et commander la fabrication des protéines et des ribosomes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les gènes y sont copiés en ARN messager ; l'ARN messager achevé sort par les pores pour être traduit par les ribosomes.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Son enveloppe externe est en continuité avec le réticulum endoplasmique.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Avant une division, l'ADN qu'il contient est recopié pour être réparti entre les deux cellules filles.",
+       "s": [
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "enveloppe": {
+   "titre": "Enveloppe nucléaire",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "La limite du noyau.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Deux membranes, chacune faite d'une double couche de phospholipides.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Séparer le contenu du noyau du cytoplasme.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les échanges se font par les pores qui la traversent.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Sa membrane externe se prolonge dans le réticulum endoplasmique ; des ribosomes peuvent s'y fixer.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Elle met l'ADN à part, ce qui caractérise les cellules eucaryotes.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pores": {
+   "titre": "Pores nucléaires",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Des passages à travers l'enveloppe nucléaire.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Des ouvertures réparties sur toute l'enveloppe.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Contrôler les entrées et les sorties du noyau.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Ils laissent passer des ions, des molécules et des ARN entre le noyau et le cytoplasme.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Les sous-unités des ribosomes, assemblées dans le nucléole, sortent par eux.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Sans eux, les consignes du noyau n'atteindraient pas les ribosomes.",
+       "s": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "nucleole": {
+   "titre": "Nucléole",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Une région sombre à l'intérieur du noyau.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "De la chromatine condensée portant les gènes de l'ARN ribosomique, associée à des protéines. Il n'est pas entouré d'une membrane propre.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Assembler les sous-unités des ribosomes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "L'ARN ribosomique y est associé à des protéines, puis les sous-unités quittent le noyau par les pores.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il prépare les ribosomes qui travailleront dans le cytoplasme et sur le réticulum.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "La fabrication de toutes les protéines dépend des ribosomes qu'il prépare.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "chromatine": {
+   "titre": "Chromatine et ADN",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "L'ADN associé à des protéines.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Déroulée et enchevêtrée en temps normal ; elle se compacte en chromosomes bien visibles quand la cellule se prépare à se diviser. L'ADN est une double hélice de deux brins complémentaires (A avec T, G avec C).",
+       "s": [
+        0,
+        9
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Porter l'information génétique.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les gènes sont copiés en ARN messager (transcription).",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Elle se trouve dans le noyau ; les mitochondries et les chloroplastes ont en plus leur propre ADN.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Une cellule humaine ordinaire compte 46 chromosomes.",
+       "s": [
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ribosomes": {
+   "titre": "Ribosomes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "De très petites structures qui fabriquent les protéines.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Deux sous-unités, une grande et une petite, faites d'ARN et de protéines. Ils n'ont pas de membrane.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Synthétiser les protéines.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Ils lisent l'ARN messager par groupes de trois lettres et enchaînent les acides aminés apportés par les ARN de transfert, jusqu'au signal de fin.",
+       "s": [
+        6
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Libres dans le cytoplasme, ils sont isolés ou en chapelets ; fixés au réticulum rugueux, ils y font entrer les protéines qu'ils fabriquent.",
+       "s": [
+        0,
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Ils existent dans presque toutes les cellules et sont très nombreux dans celles qui produisent beaucoup de protéines.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "rer": {
+   "titre": "Réticulum endoplasmique rugueux",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Un réseau de membranes couvert de ribosomes.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Des membranes en continuité avec l'enveloppe nucléaire, délimitant un espace intérieur (la lumière) ; les ribosomes lui donnent son aspect granuleux.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Modifier les protéines et fabriquer des phospholipides.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les protéines entrent dans sa lumière, s'y replient et peuvent recevoir des sucres ; elles repartent dans des vésicules.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Ses vésicules rejoignent l'appareil de Golgi.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Il est très développé dans les cellules qui sécrètent beaucoup de protéines, comme celles du foie.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "rel": {
+   "titre": "Réticulum endoplasmique lisse",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "La partie du réticulum qui porte peu ou pas de ribosomes.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Des membranes en continuité avec le réticulum rugueux.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Fabriquer des lipides, des glucides et des hormones stéroïdes.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Il neutralise aussi des médicaments et des poisons et met en réserve des ions calcium.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "À la différence du rugueux, il ne sert pas à la synthèse des protéines ; les deux se prolongent l'un dans l'autre.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Dans les muscles, une forme spécialisée stocke le calcium nécessaire à la contraction.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "golgi": {
+   "titre": "Appareil de Golgi",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Un empilement de sacs membraneux aplatis.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une face tournée vers le réticulum (face cis) et une face opposée (face trans).",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Modifier, trier, étiqueter et expédier les protéines et les lipides.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les vésicules du réticulum fusionnent avec la face cis ; le contenu reçoit notamment de courtes chaînes de sucres, puis repart en vésicules par la face trans.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il reçoit du réticulum et envoie vers d'autres organites ou vers la membrane plasmique ; avec le réticulum, il participe à la formation des lysosomes.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Il est abondant dans les cellules qui sécrètent beaucoup. Chez les plantes, il fabrique aussi des sucres complexes destinés à la paroi.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "mitochondrie": {
+   "titre": "Mitochondries",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Les organites qui produisent l'essentiel de l'ATP, la molécule qui transporte l'énergie.",
+       "s": [
+        1,
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Ovales, avec une membrane externe et une membrane interne repliée en crêtes ; l'espace intérieur est la matrice. Elles ont leur propre ADN et leurs ribosomes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Réaliser la respiration cellulaire.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "La glycolyse commence dans le cytoplasme ; la suite a lieu dans la mitochondrie. Les complexes de la membrane interne utilisent l'oxygène et créent une accumulation d'ions hydrogène qui sert à fabriquer l'ATP. Du dioxyde de carbone est rejeté.",
+       "s": [
+        4,
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Elles utilisent les produits de la dégradation du sucre et fournissent l'ATP dépensé ailleurs, par exemple par les pompes de la membrane.",
+       "s": [
+        4,
+        3
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Les cellules très actives, comme les cellules musculaires, en contiennent beaucoup.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lysosome": {
+   "titre": "Lysosomes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Des vésicules de digestion, présentes dans les cellules animales.",
+       "s": [
+        0,
+        2
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une membrane renfermant des enzymes capables de découper les grosses molécules.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Digérer et recycler.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Ils fusionnent avec une vésicule contenant par exemple un microbe, que leurs enzymes détruisent ; ils recyclent aussi les organites usés.",
+       "s": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Ils naissent par bourgeonnement de membranes du réticulum et du Golgi.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Ils débarrassent la cellule des déchets et des intrus. Chez les plantes, la digestion se fait dans la vacuole.",
+       "s": [
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "peroxysome": {
+   "titre": "Peroxysomes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "De petits organites ronds.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une seule membrane entourant des enzymes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Dégrader des acides gras et des acides aminés et neutraliser des toxiques.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Leurs réactions peuvent produire de l'eau oxygénée, que des enzymes transforment en eau et en oxygène.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Leurs tâches complètent celles des autres organites de dégradation.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Ceux du foie neutralisent l'alcool.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "vesicules": {
+   "titre": "Vésicules",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "De petits sacs entourés d'une membrane.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une membrane et son contenu ; elles sont en général plus petites que les vacuoles.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Stocker et transporter.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Elles se détachent d'une membrane, se déplacent, puis fusionnent avec une autre.",
+       "s": [
+        0,
+        2
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Elles relient réticulum, Golgi, lysosomes et membrane plasmique.",
+       "s": [
+        2
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Elles acheminent protéines et lipides à la bonne destination.",
+       "s": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "centrosome": {
+   "titre": "Centrosome",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Un centre d'organisation des microtubules, près du noyau des cellules animales.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une paire de centrioles placés à angle droit, chacun formé de neuf triplets de microtubules.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Organiser les microtubules.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Il se duplique avant la division ; les centrioles pourraient aider à séparer les chromosomes, mais leur rôle exact reste discuté.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il fait partie de l'organisation du cytosquelette.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "La plupart des cellules végétales n'en ont pas et se divisent pourtant.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cytosquelette": {
+   "titre": "Cytosquelette",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Un réseau de fibres de protéines dans le cytoplasme.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Trois familles, de la plus fine à la plus épaisse : microfilaments (actine), filaments intermédiaires, microtubules.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Donner sa forme à la cellule et permettre les mouvements.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Les microtubules servent de rails aux protéines motrices qui tirent les vésicules et séparent les chromosomes à la division ; les filaments intermédiaires résistent à la traction.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il maintient le noyau et des organites en place et guide les vésicules.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Il forme aussi les cils et les flagelles de certaines cellules.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "paroi": {
+   "titre": "Paroi cellulaire",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Une couche rigide située à l'extérieur de la membrane plasmique des cellules végétales.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Surtout de la cellulose, un long enchaînement de glucose. Les champignons et les bactéries ont aussi des parois, de composition différente.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Protéger, soutenir et donner sa forme à la cellule.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "La vacuole gorgée d'eau pousse contre elle ; quand l'eau manque, le soutien diminue et la plante se fane.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Le Golgi fournit une partie de ses sucres ; des plasmodesmes la traversent.",
+       "s": [
+        2,
+        1
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Elle est absente des cellules animales.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "chloroplaste": {
+   "titre": "Chloroplastes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Les organites de la photosynthèse, chez les plantes et les algues.",
+       "s": [
+        0,
+        5
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Deux membranes d'enveloppe ; à l'intérieur, des sacs (thylakoïdes), empilés en grana, baignant dans le stroma. Ils ont leur propre ADN et leurs ribosomes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Fabriquer des sucres à partir de dioxyde de carbone, d'eau et de lumière, en libérant de l'oxygène.",
+       "s": [
+        0,
+        5
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Sur les thylakoïdes, la chlorophylle (un pigment vert) capte la lumière et sert à produire de l'ATP et du NADPH ; dans le stroma, le cycle de Calvin les utilise pour fixer le CO₂.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Les sucres produits sont ensuite utilisés par la respiration dans les mitochondries : les plantes ont les deux.",
+       "s": [
+        5
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Ils permettent à la plante de produire sa propre matière organique.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "vacuole": {
+   "titre": "Vacuole centrale",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Un grand sac rempli de liquide dans la cellule végétale.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une membrane (le tonoplaste) entourant un liquide ; elle peut occuper l'essentiel du volume de la cellule.",
+       "s": [
+        0,
+        14
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Stocker et réguler l'eau.",
+       "s": [
+        0,
+        14
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "En se remplissant d'eau, elle pousse contre la paroi (turgescence) et permet à la cellule de grandir sans fabriquer beaucoup de cytoplasme.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Ses enzymes dégradent des molécules, un rôle proche de celui des lysosomes.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Elle soutient la plante : en perdant son eau, celle-ci se fane.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tonoplaste": {
+   "titre": "Tonoplaste",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "La membrane de la vacuole.",
+       "s": [
+        14,
+        15
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Une membrane portant de nombreuses protéines de transport.",
+       "s": [
+        14
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Séparer le contenu de la vacuole du cytoplasme.",
+       "s": [
+        15
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Ses transporteurs règlent les passages de substances entre vacuole et cytoplasme.",
+       "s": [
+        14
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Il est au contact du cytosol, avec lequel il échange.",
+       "s": [
+        15
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Il contribue à la turgescence et au stockage.",
+       "s": [
+        14
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "plasmodesmes": {
+   "titre": "Plasmodesmes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Définition",
+       "t": "Des canaux reliant des cellules végétales voisines.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Structure",
+       "t": "Des passages à travers les parois.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Fonction principale",
+       "t": "Relier et faire communiquer les cellules.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "Ils établissent une continuité directe d'une cellule à sa voisine.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Relations avec les autres organites",
+       "t": "Chez les animaux, les jonctions communicantes jouent un rôle comparable, avec une structure différente.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Importance pour la cellule",
+       "t": "Ils permettent aux cellules d'un tissu de fonctionner ensemble.",
+       "s": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "reperes": {
+   "titre": "L'essentiel sur la cellule",
+   "sections": [
+    {
+     "titre": "La cellule",
+     "lignes": [
+      {
+       "l": "Qu'est-ce qu'une cellule ?",
+       "t": "La plus petite unité du vivant. Un être vivant est fait d'une cellule (les bactéries) ou de beaucoup (un humain).",
+       "s": [
+        11
+       ]
+      },
+      {
+       "l": "D'où vient la théorie cellulaire ?",
+       "t": "Robert Hooke emploie le mot « cellule » en 1665 en observant du liège ; van Leeuwenhoek observe des microbes dans les années 1670. Au XIXe siècle, Schleiden, Schwann, Remak et Virchow contribuent à établir la théorie : les êtres vivants sont faits de cellules et toute cellule vient d'une autre cellule.",
+       "s": [
+        11,
+        12,
+        1
+       ]
+      },
+      {
+       "l": "Quelle est la taille des cellules ?",
+       "t": "Les cellules bactériennes mesurent environ 0,1 à 5 micromètres ; les cellules eucaryotes, environ 10 à 100 micromètres. Un globule rouge humain mesure près de 8 micromètres. Un micromètre est un millième de millimètre.",
+       "s": [
+        1,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Vie de la cellule",
+     "lignes": [
+      {
+       "l": "Comment les cellules communiquent-elles ?",
+       "t": "Elles émettent des molécules signal que des récepteurs reconnaissent : tout près (paracrine), à distance par le sang (hormones), sur elles-mêmes (autocrine), ou directement par des jonctions entre voisines.",
+       "s": [
+        8
+       ]
+      },
+      {
+       "l": "Comment obtiennent-elles de l'énergie ?",
+       "t": "En dégradant du glucose pour fabriquer de l'ATP : glycolyse dans le cytoplasme puis, avec de l'oxygène, respiration dans les mitochondries. Sans oxygène, la fermentation permet à la glycolyse de continuer. Les plantes captent aussi la lumière par la photosynthèse.",
+       "s": [
+        4,
+        5
+       ]
+      },
+      {
+       "l": "Comment se reproduisent-elles ?",
+       "t": "Une cellule eucaryote traverse une longue phase de préparation (interphase) où elle copie son ADN, puis la mitose répartit les chromosomes, et le cytoplasme se partage : par un anneau qui se resserre (animaux) ou par une nouvelle cloison (plantes). Les bactéries se divisent sans mitose.",
+       "s": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Molécules",
+     "lignes": [
+      {
+       "l": "Qu'est-ce que l'ADN ?",
+       "t": "La molécule qui porte l'information génétique : une double hélice de deux brins complémentaires, où A s'apparie avec T et G avec C.",
+       "s": [
+        9,
+        0
+       ]
+      },
+      {
+       "l": "Qu'est-ce qu'une protéine ?",
+       "t": "Une ou des chaînes d'acides aminés (20 sont courants) repliées. Elles peuvent être enzymes, transporteurs, hormones ou éléments de structure.",
+       "s": [
+        13
+       ]
+      },
+      {
+       "l": "Qu'est-ce que le métabolisme ?",
+       "t": "L'ensemble des réactions chimiques d'une cellule : celles qui dégradent des molécules et libèrent de l'énergie (catabolisme) et celles qui en construisent en en dépensant (anabolisme).",
+       "s": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Comparer",
+     "lignes": [
+      {
+       "l": "Eucaryotes et procaryotes",
+       "t": "La cellule eucaryote a un noyau et des organites entourés de membranes ; la cellule procaryote n'en a pas. Voir la fiche « Cellule bactérienne ».",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Cellule animale et cellule végétale",
+       "t": "La végétale a en plus une paroi, des chloroplastes et une grande vacuole ; l'animale a des centrioles et des lysosomes.",
+       "s": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "procaryote": {
+   "titre": "Cellule bactérienne (procaryote)",
+   "sections": [
+    {
+     "titre": "Organisation générale",
+     "lignes": [
+      {
+       "l": "Qui sont les procaryotes ?",
+       "t": "Des êtres unicellulaires : les bactéries et les archées.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Ce qu'elle possède",
+       "t": "Une membrane plasmique, un cytoplasme, des ribosomes et de l'ADN non entouré d'une membrane.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Enveloppes",
+       "t": "La plupart ont une paroi (de peptidoglycane chez les bactéries) et beaucoup une capsule.",
+       "s": [
+        1
+       ]
+      },
+      {
+       "l": "Différences avec la cellule eucaryote",
+       "t": "Pas de noyau ni d'organites à membrane ; une taille bien plus petite (0,1 à 5 micromètres) ; chez les bactéries, un chromosome circulaire unique.",
+       "s": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "comparaison": {
+   "titre": "Animale et végétale : les différences",
+   "sections": [
+    {
+     "titre": "En bref",
+     "lignes": [
+      {
+       "l": "Points communs",
+       "t": "Membrane plasmique, cytoplasme, noyau, réticulum, appareil de Golgi, mitochondries, ribosomes, peroxysomes, cytosquelette.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Forme",
+       "t": "La paroi rigide donne à la cellule végétale sa forme et son soutien ; la cellule animale n'en a pas.",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Organisation",
+       "t": "La cellule végétale a une grande vacuole centrale qui peut occuper l'essentiel du volume, et des chloroplastes ; la plupart des cellules animales ont un centrosome à centrioles et des lysosomes.",
+       "s": [
+        0,
+        1
+       ]
+      },
+      {
+       "l": "Fonctionnement",
+       "t": "La plante fabrique ses sucres par photosynthèse ; l'animal doit les trouver dans sa nourriture. La digestion cellulaire se fait dans les lysosomes (animal) ou dans la vacuole (plante).",
+       "s": [
+        0
+       ]
+      },
+      {
+       "l": "Division et liaisons",
+       "t": "Partage du cytoplasme par un anneau (animal) ou par une cloison (plante) ; communication par des jonctions (animal) ou des plasmodesmes (plante).",
+       "s": [
+        7,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "animations": [
+  {
+   "cle": "membrane",
+   "titre": "Échanges à travers la membrane",
+   "temps": [
+    "Certaines molécules diffusent seules, du plus concentré vers le moins concentré.",
+    "D'autres passent par un canal ou un transporteur.",
+    "Une pompe déplace des ions contre la pente, en dépensant de l'ATP."
+   ],
+   "s": [
+    3
+   ]
+  },
+  {
+   "cle": "transport",
+   "titre": "Entrer et sortir en vésicule",
+   "temps": [
+    "La membrane s'enfonce autour d'une particule.",
+    "Une vésicule se détache à l'intérieur (endocytose).",
+    "À l'inverse, une vésicule fusionne avec la membrane et vide son contenu dehors (exocytose)."
+   ],
+   "s": [
+    3,
+    2
+   ]
+  },
+  {
+   "cle": "proteine",
+   "titre": "Fabriquer une protéine",
+   "temps": [
+    "Dans le noyau, un gène est copié en ARN messager.",
+    "L'ARN messager sort par un pore nucléaire.",
+    "Un ribosome le lit par groupes de trois lettres et enchaîne les acides aminés.",
+    "La chaîne se replie : la protéine est formée."
+   ],
+   "s": [
+    6,
+    0
+   ]
+  },
+  {
+   "cle": "atp",
+   "titre": "Produire de l'ATP",
+   "temps": [
+    "Dans le cytoplasme, la glycolyse coupe le glucose en deux.",
+    "Dans la mitochondrie, la dégradation continue et rejette du CO₂.",
+    "La membrane interne utilise l'oxygène et accumule des ions hydrogène.",
+    "Le retour de ces ions sert à fabriquer l'ATP."
+   ],
+   "s": [
+    4,
+    0
+   ]
+  },
+  {
+   "cle": "vesicules",
+   "titre": "Du réticulum à l'appareil de Golgi",
+   "temps": [
+    "Une protéine est modifiée dans le réticulum rugueux.",
+    "Une vésicule bourgeonne et rejoint la face cis du Golgi.",
+    "La protéine est modifiée et étiquetée en traversant les sacs.",
+    "Une vésicule part de la face trans vers sa destination."
+   ],
+   "s": [
+    2
+   ]
+  },
+  {
+   "cle": "photosynthese",
+   "titre": "La photosynthèse",
+   "vegetale": true,
+   "temps": [
+    "La lumière est captée par la chlorophylle des thylakoïdes.",
+    "L'eau est utilisée et de l'oxygène est libéré ; de l'ATP et du NADPH sont produits.",
+    "Dans le stroma, le cycle de Calvin fixe le CO₂.",
+    "Il en sort des molécules qui servent à fabriquer des sucres."
+   ],
+   "s": [
+    5
+   ]
+  }
+ ]
+}

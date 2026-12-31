@@ -1,0 +1,66 @@
+/* Outil « cellule » (chantier cellule). La fenêtre centrale reprend celle de la biologie (biologie.css). */
+.cel-onglets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.cel-onglet { padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
+.cel-onglet[aria-selected="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+.cel-cadre { margin: 0 16px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: #eef5fb; overflow: hidden; }
+.cel-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--d-paper); border-bottom: 1px solid var(--d-line-2); }
+.cel-z { min-width: 40px; font-size: 18px; }
+.cel-niveau { min-width: 46px; text-align: center; font-size: 13px; }
+.cel-scene { overflow: auto; max-height: 68vh; }
+.cel-scene svg { display: block; max-width: none; margin: 0 auto; }
+.cel-zone { cursor: pointer; outline: none; }
+.cel-zone:hover, .cel-zone:focus-visible { filter: brightness(1.1) drop-shadow(0 0 3px #10243d); }
+.cel-prise { fill: none; stroke: transparent; stroke-width: 24; }
+.cel-choisi { filter: drop-shadow(0 0 6px #ff9d00) drop-shadow(0 0 3px #ff9d00); }
+/* Le fond (cytoplasme, paroi) couvre toute la cellule : le survoler ne doit pas tout éclairer. */
+.cel-zone[data-fiche="cytoplasme"]:hover, .cel-zone[data-fiche="paroi"]:hover { filter: brightness(1.04); }
+.cel-nom { cursor: pointer; }
+.cel-nom text { font: 700 16px var(--font-ui); fill: #10243d; paint-order: stroke; stroke: #eef5fb; stroke-width: 4px; stroke-linejoin: round; }
+.cel-nom path { fill: none; stroke: #54607a; stroke-width: 1.3; }
+.cel-nom circle { fill: #54607a; }
+.cel-nom.cel-choisi { filter: none; }
+.cel-nom.cel-choisi text { stroke: #ffd45c; stroke-width: 8px; }
+.cel-nom.cel-choisi path { stroke: #e08600; stroke-width: 3; }
+.cel-sans-noms .cel-noms { display: none; }
+.cel-flotte { animation: cel-flotte 4s ease-in-out infinite alternate; }
+@keyframes cel-flotte { to { transform: translate(10px, -9px); } }
+.cel-note { margin: 8px 16px 14px; font-size: 13px; color: var(--d-ink-2); }
+.cel-bloc { margin: 0 16px 20px; padding: 14px 18px 18px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: var(--d-paper); }
+.cel-bloc h2 { margin: 0 0 6px; font: 700 20px/1.2 var(--font-display); }
+.cel-bloc h3 { margin: 14px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--d-ink-2); }
+.cel-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 8px; }
+.cel-entree { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; text-align: left; font: 600 13px/1.25 var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: pointer; }
+.cel-entree:hover { border-color: var(--d-ink); }
+.cel-entree[aria-pressed="true"] { border-color: #e08600; box-shadow: inset 0 0 0 1.5px #e08600; }
+.cel-puce { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.35); }
+.cel-vignette { margin: 12px 0 4px; border-radius: var(--d-r-m); background: #eef5fb; overflow: hidden; }
+.cel-vignette svg { display: block; width: 100%; max-height: 260px; }
+.cel-vignette text, .cel-anim text { font: 600 12px var(--font-ui); fill: #10243d; }
+.cel-vignette .cel-zone { cursor: default; }
+.cel-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
+.cel-lien { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; font: 600 12px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
+.cel-lien .cel-puce { width: 10px; height: 10px; }
+.cel-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--d-line-2); }
+.cel-anim { margin-top: 12px; border-radius: var(--d-r-m); background: #eef5fb; }
+.cel-anim svg { display: block; width: 100%; }
+.cel-anim [hidden] { display: none; } /* « hidden » seul ne masque pas un élément de dessin */
+.cel-va { animation: cel-va 3s ease-in-out infinite; }
+@keyframes cel-va { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.cel-pulse { animation: cel-pulse 2.4s ease-in-out infinite alternate; }
+@keyframes cel-pulse { from { opacity: 0.45; } to { opacity: 1; } }
+/* En pause, chaque objet se fige à mi-parcours, donc visible. */
+.cel-anim.bio-pause .cel-va { opacity: 1; }
+.cel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.cel-temps { margin: 0; padding-left: 22px; }
+.cel-temps button { display: block; width: 100%; padding: 6px 8px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--d-r-m); cursor: pointer; }
+.cel-temps .cel-actif button { background: var(--d-paper-2); font-weight: 700; }
+.cel-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; padding: 0 16px 12px; }
+.cel-comparee { margin: 0; border: 3px solid; border-radius: var(--d-r-l); background: #eef5fb; overflow: hidden; }
+.cel-comparee svg { display: block; width: 100%; }
+.cel-comparee figcaption { padding: 8px 12px; font: 700 14px var(--font-ui); color: #10243d; background: #fff; }
+.cel-comparee.cel-animale, .cel-bloc.cel-animale { border-color: #d9534f; }
+.cel-comparee.cel-vegetale, .cel-bloc.cel-vegetale { border-color: #2f9b45; }
+.cel-estompe { opacity: 0.28; }
+.cel-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 12px; padding: 0 16px 8px; }
+.cel-colonnes .cel-bloc { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.cel-detail { margin: 0 16px 16px; }
