@@ -1,5 +1,10 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2026-12-31 — Rome et les Mongols : l'image la plus connue (demande de Martin)
+- Vexillum SPQR (Commons, CC BY 3.0) pour la République romaine, l'Empire romain et les empires d'Occident et d'Orient (le drapeau byzantin du XIVe siècle affiché pour 395–632 est retiré).
+- Empire mongol : dessin du projet (flamme, soleil, lune sur fond bleu) d'après le modèle de Martin.
+- Nouvelle nature « reconstitution » : la fiche dit « Reconstitution moderne… pas un drapeau d'époque ».
+
 ## Dernières nouvelles (la plus récente en haut)
 
 - **2026-12-29** (demande de Martin) : export PDF de la carte historique (`historiqueExport.ts`, `historiqueExportModel.ts`, `historiqueExportLien.ts`), test `npm run test:historique-pdf`. Rendu vectoriel A4, page d'index pour les petits territoires. Non vérifié : impression papier, vrai téléphone.
@@ -342,3 +347,13 @@ clavier, bornes (999999 → 2024, -99999 → -3400, champ vide ignoré), lecture
 - **LIMITE** : Wikimedia Commons a bloqué (429) la lecture des licences pendant plus d'une heure ; 84 images « infobox seule » (dont celles de l'Empire mongol) attendent leur vérification de licence et ne sont donc **pas encore affichées**. Pour les ajouter : relancer `python3 -u scripts/historique/preparer_drapeaux.py --hors-ligne` quand Commons répond (les licences déjà lues sont en mémoire), puis `generer_doc_drapeaux.py`, `npm run test:historique`, build, commit. 88 candidats sont écartés par le garde-fou d'existence (États longs/modernes : le drapeau actuel serait anachronique).
 - Lecture des articles : seulement ~580 articles anglais et ~260 français sur ~1 200 (Wikipédia limite le débit) ; les États les plus durables ont été traités d'abord. Relancer `python3 -u scripts/historique/preparer_emblemes.py` pour continuer (reprise automatique).
 - Vérifié : tests historique, check:repo, build. Non vérifié : fiches réelles avec les nouvelles images dans le navigateur.
+
+## 2026-12-31 — Drapeaux : États d'aujourd'hui, grandes puissances, relecture des images
+- **Demande de Martin** : « il n'y a toujours pas l'affichage des drapeaux ; à défaut blason, sceau ou autre ; il faut ça pour tout le monde ».
+- **Liste à la main** (`scripts/historique/drapeaux_manuels.json`, 146 lignes, chacune avec ses sources) : drapeaux des États récents ou actuels (année d'adoption recoupée Wikipédia + Flags of the World, la plus récente en cas d'écart), et drapeaux ou blasons datés de puissances passées (royaume de France, Russie, Italie, Prusse, Espagne, Joseon, ordre Teutonique, duché de Bretagne). Un drapeau automatique daté garde la priorité.
+- **Relecture** : 65 images retirées (`drapeaux_refuses.json`, raison écrite) : drapeaux régionaux ou communaux actuels, reconstitutions sans lien attesté, photos de monnaies, mauvais pays.
+- **Clé « nom:… »** pour les États sans identifiant Wikidata (France royale, Japon actuel, Danemark…) : `cleDrapeau()`.
+- **Licence** : quand Commons limite la lecture des pages, on vérifie que le fichier y est hébergé (Commons n'accepte que du libre) ; le registre l'indique.
+- **Résultat** : 463 → 584 États avec une image, 785 périodes. En 2024 : 184 États sur 192 (53 avant).
+- **Vérifié** : `test:historique`, `check:repo`, `build`. **Non vérifié** : fiches ouvertes dans un navigateur ; chaque image vue à l'œil.
+- **Reste** : environ 840 États sans image, surtout des entités anciennes sans drapeau ni blason attesté ; Autriche-Hongrie (pas de drapeau commun) ; empires romain et mongol (seulement des reconstitutions trouvées). Wikipédia et Wikidata ne sont plus accessibles depuis le serveur de travail (réglage réseau) : `preparer_emblemes.py` ne peut plus être relancé ici.

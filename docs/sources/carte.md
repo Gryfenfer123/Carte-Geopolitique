@@ -327,3 +327,22 @@ Consultés le 2026-12-30. Fiabilité : moyenne (collections de drapeaux, pas les
 | Transnistrie | https://commons.wikimedia.org/wiki/File:Flag_of_Transnistria_(state).svg (licence non relevée) |
 | Crimée | https://commons.wikimedia.org/wiki/File:Flag_of_Crimea.svg (licence non relevée) |
 | Sabah | https://commons.wikimedia.org/wiki/File:Flag_of_Sabah.svg (licence non relevée) ; adopté en 1988 : https://en.wikipedia.org/wiki/Flag_of_Sabah (piste) |
+
+## Export refait (2026-12-31)
+
+Aucune donnée nouvelle : mêmes contours (Natural Earth), mêmes indicateurs, mêmes sources. Palettes ajoutées au choix
+(Reds, Blues, Greys) : ColorBrewer via d3 (voir plus haut). La méthode « adaptée aux grands écarts » (bornes en progression
+géométrique) est un réglage d'affichage, pas une donnée.
+## Uranium : 14 mines ajoutées (2026-12-31)
+
+Script `scripts/ressources/uranium_2026.py` (à relancer après `usgs_diamant_uranium.py`). Total uranium : 35, toujours partiel. Consulté le 2026-12-31.
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Positions de 12 gisements du Kazakhstan | WISE Uranium Project, « Uranium Mine Ownership - Kazakhstan » (liens cartographiques) | https://www.wise-uranium.org/uokz.html | non précisée (coordonnées reprises comme faits) | organisme spécialisé ; contrôlé sur Inkai contre Cameco (écart d'environ 15 km) ; Akdala, Boudenovskoïé, Kharasan, Zaretchnoïé concordent avec les pages Wikipédia (piste, pas preuve) ; position **indicative** |
+| Existence, exploitant, district de ces gisements | SRK Consulting, Competent Person's Report Kazatomprom 2024 | https://www.kazatomprom.kz/storage/55/uk31126_kap_2024_cpr_letter.pdf | tous droits réservés (faits repris) | rapport d'expert publié par l'exploitant ; ne donne pas de coordonnées |
+| Position d'Inkai (45°20′ N, 67°30′ E) | Cameco, rapport technique NI 43-101 Inkai 2024 | https://www.cameco.com/sites/default/files/documents/Cameco-2024-Inkai-Technical%20Report.pdf | faits repris | exploitant, fait autorité |
+| Cigar Lake (UTM 13N 527220 / 6436470, converti) | Gouvernement de la Saskatchewan, SMDI n° 1856 | https://mineraldeposits.saskatchewan.ca/Home/Viewdetails/1856 | publication officielle | fait autorité |
+| Honeymoon : position / situation | WISE https://www.wise-uranium.org/uoaus.html ; gouvernement d'Australie-Méridionale https://www.energymining.sa.gov.au/industry/minerals-and-mining/mining/major-projects-and-mining-activities/major-operating-and-approved-mines/honeymoon-uranium-mine (75 km au nord-ouest de Broken Hill) | | publication officielle / non précisée | 2 sources concordantes |
+
+**Toujours sans point, faute de coordonnées sûres :** Russie, Ouzbékistan, Ukraine, Inde, États-Unis, et au Kazakhstan Mynkoudouk (centre, ouest), Moinkum, Tortkuduk, Zhalpak, Semizbai. Diamant, chrome, argent : pas de nouveaux points (voir `indicateurs.md` pour les chiffres par pays).

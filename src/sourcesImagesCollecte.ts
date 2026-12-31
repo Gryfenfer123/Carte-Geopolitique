@@ -55,7 +55,7 @@ export async function collecter(client: SupabaseClient, echecs: string[]): Promi
         src: commons(m.photo!.f), contenu: `Merveille : ${m.n}`, auteur: m.photo!.a, licence: m.photo!.l,
       })),
     "système solaire": async () => {
-      type Img = { url: string; legende?: string; auteur?: string; licence?: string };
+      type Img = { url: string; legende?: string; auteur?: string; licence?: string; page?: string };
       const base = await fichier<{ id: string; nom: string; image?: Img }[]>("data/astronomie/astres.json");
       const { data, error } = await client.from("astro_fiches").select("slug, donnees");
       if (error) throw error;
@@ -63,7 +63,9 @@ export async function collecter(client: SupabaseClient, echecs: string[]): Promi
       return base.flatMap((a) => {
         const r = retouches.get(a.id);
         const img = r && "image" in r ? r.image : a.image;
-        return img ? [{ src: img.url, contenu: `Système solaire : ${a.nom}`, titre: img.legende, auteur: img.auteur, licence: img.licence }] : [];
+        // Photo fournie avec le site : adresse complète, sinon « Voir l'image » ne mènerait nulle part (liens web seulement).
+        const src = img && /^data\//.test(img.url) ? new URL(import.meta.env.BASE_URL + img.url, location.origin).href : img?.url ?? "";
+        return img ? [{ src, contenu: `Système solaire : ${a.nom}`, titre: img.legende, auteur: img.auteur, licence: img.licence, page: img.page }] : [];
       });
     },
     "bases de lancement": async () =>

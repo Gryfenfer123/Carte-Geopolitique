@@ -64,7 +64,7 @@ import { initDevisesCarte } from "./devisesCarte";
 import { initFlux } from "./flux";
 import { initCouchesActives } from "./couchesActives";
 import { initMapExport } from "./mapExport";
-import "./mapEditor.css"; // idem pour l'éditeur d'export
+import "./export/editeur.css"; // idem pour l'éditeur d'export
 import "./stylesDifferes";
 import { demarrerPrechargement, surMemoirePrete } from "./memoireDonnees";
 import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossiers";

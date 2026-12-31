@@ -48,13 +48,13 @@ export type Reglage = {
   autour?: (cle: string, contexte: Contexte) => { avant?: Node[]; apres?: Node[]; fin?: () => void };
 };
 
-function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
+export function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
   const e = document.createElement(balise);
   e.className = classe;
   if (texte) e.textContent = texte;
   return e;
 }
-function bouton(texte: string, classe: string, clic: () => void): HTMLButtonElement {
+export function bouton(texte: string, classe: string, clic: () => void): HTMLButtonElement {
   const b = el("button", classe, texte);
   b.type = "button";
   b.addEventListener("click", clic);
@@ -155,7 +155,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
   };
 
   const marquer = (): void => {
-    for (const z of scene.querySelectorAll<SVGElement>("[data-fiche]")) z.classList.toggle("bio-choisi", z.getAttribute("data-fiche") === choisie);
+    for (const z of outil.querySelectorAll<SVGElement>("[data-fiche]")) z.classList.toggle("bio-choisi", z.getAttribute("data-fiche") === choisie);
     for (const b of outil.querySelectorAll<HTMLElement>("[data-entree]")) b.setAttribute("aria-pressed", String(b.dataset.entree === choisie));
   };
 

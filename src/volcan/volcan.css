@@ -1,0 +1,87 @@
+/* Schéma du volcan (chantier volcan). Fenêtre, légende et tableau viennent de biologie.css et sciences.css. */
+.volc-onglets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.volc-onglet { padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
+.volc-onglet[aria-pressed="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+#bio-outil[data-vue]:not([data-vue="schema"]) :is(.bio-scene, .bio-aide, .bio-legende, .oz-barre, .po-actions) { display: none; }
+.volc-vue { padding: 0 16px 24px; }
+.volc-vue[hidden] { display: none; }
+/* --- Grande coupe --- */
+.volc-exterieur { display: none; }
+.volc-dehors .volc-exterieur { display: inline; }
+.volc-dehors .volc-nom:is([data-fiche="couches"], [data-fiche="cheminee"]) { display: none; }
+.volc-nom path { fill: none; stroke: #10243d; stroke-width: 1.6; }
+.volc-nom circle { fill: #10243d; stroke: #fff; stroke-width: 1.5; }
+.volc-nom .bio-etiquette { font-size: 17px; }
+.volc-nom.bio-choisi { filter: none; }
+.volc-nom.bio-choisi path { stroke: #e08600; stroke-width: 3.5; }
+.volc-paroi { fill: none; stroke: #6d1d10; }
+.volc-magma { fill: none; stroke: #ff7a1a; }
+.volc-flux { fill: none; stroke: #ffe08a; stroke-linecap: round; stroke-dasharray: 8 22; animation: bio-avance 1.6s linear infinite; pointer-events: none; }
+.volc-lave { fill: none; stroke: #ff5a1f; stroke-linecap: round; animation: volc-rougeoie 2.4s ease-in-out infinite alternate; }
+.volc-lien { fill: none; stroke: #b8432e; stroke-width: 9; stroke-dasharray: 14 9; }
+.volc-rideau path { fill: none; stroke: #ff8a1f; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 14 7; animation: bio-avance 1.4s linear infinite; }
+.volc-manteau { fill: none; stroke: #9a9691; stroke-width: 11; stroke-linecap: round; }
+.volc-grains { stroke: #5b5650; stroke-width: 4; stroke-dasharray: 1 9; }
+.volc-contour { fill: none; stroke: transparent; stroke-width: 7; pointer-events: none; }
+.volc-edifice:is(:hover, :focus-visible, .bio-choisi) .volc-contour { stroke: #ff9d00; }
+.volc-gaz path { fill: none; stroke: #f4f8f9; stroke-width: 7; stroke-linecap: round; stroke-opacity: 0.85; animation: volc-monte 3s ease-out infinite; }
+.volc-arcs path { fill: none; stroke: #ff7a1a; stroke-width: 3; stroke-dasharray: 9 8; animation: bio-avance 1s linear infinite; }
+.volc-bouffee { animation: volc-gonfle 6s ease-in-out infinite; }
+.volc-cendre { fill: #6a666e; animation: volc-tombe 5s linear infinite; }
+.volc-bulle { animation: volc-monte 3s ease-out infinite; }
+.volc-coeur, .volc-lac { animation: volc-rougeoie 3s ease-in-out infinite alternate; }
+/* Le terrain et les couches couvrent beaucoup de place : on ne les éclaire que légèrement. */
+.volc-roches.bio-zone:hover { filter: brightness(1.04); }
+.volc-roches.bio-choisi .volc-terrain { stroke: #ff9d00; stroke-width: 2; }
+.volc-roches.bio-choisi { filter: brightness(1.08); }
+@keyframes volc-gonfle { 50% { transform: translate(5px, -9px); } }
+@keyframes volc-monte { from { transform: translateY(0); opacity: 0.95; } to { transform: translateY(-16px); opacity: 0; } }
+@keyframes volc-tombe { from { transform: translate(-14px, -30px); opacity: 0; } 25% { opacity: 1; } to { transform: translate(24px, 90px); opacity: 0; } }
+@keyframes volc-rougeoie { from { filter: brightness(1); } to { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .volc-svg * { animation: none !important; } }
+/* --- Légende --- */
+.bio-legende .volc-cle { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; font-size: 13px; color: var(--d-ink-2); }
+.volc-cle span { display: inline-flex; align-items: center; gap: 6px; }
+.volc-legende svg { stroke: none; }
+/* --- Cartes et tableau --- */
+.volc-intro { max-width: 78ch; margin: 4px 0 14px; line-height: 1.5; }
+.volc-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; margin-bottom: 20px; }
+.volc-carte { display: flex; flex-direction: column; gap: 6px; padding: 0 0 14px; overflow: hidden; text-align: left; font: 500 14px/1.45 var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); box-shadow: var(--d-elev-1); cursor: pointer; }
+.volc-carte:hover, .volc-carte:focus-visible { border-color: var(--d-ink); }
+.volc-carte[aria-pressed="true"] { border-color: #e08600; }
+.volc-carte svg, .volc-mini svg, .volc-vignette svg { display: block; width: 100%; }
+.volc-carte strong { padding: 6px 14px 0; font: 700 17px/1.2 var(--font-display); }
+.volc-carte span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0 14px; color: var(--d-ink-2); }
+.volc-vue .sci-comparateur { margin: 0; }
+.volc-vue .sci-table table { min-width: 520px; table-layout: fixed; }
+.volc-vue .sci-table :is(th, td):first-child { width: 22%; }
+.volc-mini { max-width: 240px; margin-bottom: 6px; border-radius: var(--d-r-m); overflow: hidden; }
+:is(.volc-carte, .volc-mini, .volc-vignette) text { font: 700 12px var(--font-ui); fill: #10243d; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+/* --- Autour du texte des fiches --- */
+.volc-vignette { margin: 12px 0 4px; border-radius: var(--d-r-m); overflow: hidden; }
+.volc-vignette svg { min-width: 0; max-height: 300px; }
+.volc-vignette .bio-zone { pointer-events: none; }
+.volc-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; }
+.volc-lien { padding: 6px 11px; font: 600 12px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
+.volc-lien:hover { border-color: var(--d-ink); }
+.volc-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 14px 0 10px; padding-top: 12px; border-top: 1px solid var(--d-line-2); }
+/* --- Animation --- */
+.volc-animation .bio-filtres { padding: 0 0 10px; }
+.volc-ecran { max-width: 1000px; margin: 0 auto; overflow: hidden; border-radius: var(--d-r-l); }
+.volc-ecran svg { display: block; width: 100%; max-height: calc(100vh - 260px); background: #6f6a70; }
+.va-magma { fill: none; stroke: #ff7a1a; stroke-width: 12; stroke-linecap: round; }
+.va-lave { fill: none; stroke: #ff5a1f; stroke-width: 9; stroke-linecap: round; }
+.va-fontaine path { fill: none; stroke: #ffb02e; stroke-width: 4; stroke-linecap: round; }
+.volc-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 1000px; margin: 12px auto; }
+.volc-commandes button { height: 40px; margin: 0; padding: 0 16px; font-size: 13px; }
+.volc-curseur { flex: 1 1 200px; accent-color: #e0561f; }
+.volc-etapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 10px; max-width: 1000px; margin: 0 auto 12px; padding: 0; list-style: none; }
+.volc-etapes button { display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; padding: 10px 14px; text-align: left; font: 500 13px/1.45 var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: pointer; }
+.volc-etapes .volc-active button { border-color: #e0561f; box-shadow: inset 0 0 0 1.5px #e0561f; }
+.volc-note { max-width: 1000px; margin: 0 auto 10px; font-size: 14px; color: var(--d-ink-2); }
+.volc-animation > .btn-small { display: block; max-width: 1000px; margin: 0 auto; }
+@media (max-width: 560px) {
+  .volc-onglets { flex-wrap: nowrap; overflow-x: auto; }
+  .volc-onglet { flex: none; }
+  .volc-cartes { grid-template-columns: 1fr; }
+}

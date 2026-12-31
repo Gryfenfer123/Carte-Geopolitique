@@ -39,19 +39,22 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
     return bloc;
   }
   const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
-  const associe = p[6] !== undefined; // image non datée : drapeau associé, ou autre emblème (blason, bannière…)
+  const associe = p[6] != null; // image non datée : drapeau associé, ou autre emblème (blason, bannière…)
   const nat = NATURES[p[6] ?? "drapeau"];
   const nomNature = nat.nom;
+  const reconstitution = p[6] === "reconstitution"; // image moderne la plus connue : jamais présentée comme d'époque
   const legende = el(
     "figcaption",
     "fe-drapeau-legende",
-    !associe
+    reconstitution
+      ? "Reconstitution moderne : l'image la plus connue, pas un drapeau d'époque"
+      : !associe
       ? `Drapeau en vigueur en ${formatAnnee(annee)} (${periode})`
       : p[6] === "associe"
         ? "Drapeau associé à cet État (usage traditionnel ou reconstitué, non daté)"
         : `${nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`} à cet État (représentait l'État, non daté ; pas un drapeau au sens moderne)`,
   );
-  if (p[7] === "unique") legende.append(" · source unique : l'encadré d'un article Wikipédia");
+  if (p[7] === "unique") legende.append(" · source unique");
   const img = el("img", "fe-drapeau-img");
   // Image copiée sur le site, sinon chargée par le navigateur depuis Wikimedia Commons (miniature de la page du fichier)
   img.src = p[2] ? BASE + "drapeaux/" + p[2] : p[4].replace("/wiki/File:", "/wiki/Special:FilePath/") + "?width=320";
@@ -63,7 +66,7 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   img.addEventListener("error", () => {
     img.remove();
     bloc.classList.add("fe-drapeau-absent");
-    legende.textContent = `${associe ? (nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`) : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
+    legende.textContent = `${reconstitution ? "Reconstitution moderne" : associe ? (nat.genre === "f" ? "Bannière associée" : `${nomNature[0].toUpperCase()}${nomNature.slice(1)} associé`) : "Drapeau référencé"} pour ${formatAnnee(annee)} (${periode}), image momentanément indisponible`;
   });
   bloc.append(img, legende);
   return bloc;

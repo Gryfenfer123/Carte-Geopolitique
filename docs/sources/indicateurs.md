@@ -152,3 +152,15 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |
 | `internet_pct_population` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.NET.USER.ZS) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/share-of-individuals-using-the-internet) (recopie) | — | 204 | 2016–2025 | 204 / 0 / 0 | 3 |
 | `abonnements_mobiles_pour_100` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.CEL.SETS.P2) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people) (recopie) | — | 207 | 2021–2025 | 207 / 0 / 0 | 3 |
+
+## Uranium, argent, chrome, diamant (2026-12-31)
+
+Tableaux recopiés à la main dans `scripts/indicateurs/minerais_2026.py` (PDF non téléchargeables par script) ; totaux recalculés et concordants. Une seule source faisant autorité par donnée. Consulté le 2026-12-31.
+
+| Indicateur | Source | Lien | Licence | Remarque |
+|---|---|---|---|---|
+| `ressources_uranium` (tonnes, au 1/1/2025, < 130 $/kgU) | AEN (OCDE) et AIEA, « Uranium 2026 », tableau 1.2a | https://nucleus.iaea.org/sites/connect/UPCpublic/Documents/Uranium%202026_%20Resources,%20Production%20and%20Demand.pdf | © OCDE, chiffres repris avec citation ; à vérifier avant ouverture au public | arrondis à 100 t par la source ; les zéros ne sont pas affichés |
+| `part_uranium` (2023 et 2024 réunis) | idem, synthèse | idem | idem | 7 pays cités seulement ; production mondiale 2024 : 61 924 t |
+| `part_argent` | USGS, Mineral Commodity Summaries 2026, Silver | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf | domaine public | 2025 estimé |
+| `part_chrome` | USGS, MCS 2026, Chromium (chromite, poids brut) | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf | domaine public | 2025 estimé |
+| `part_diamant` (carats, 2024) | Processus de Kimberley, Annual Global Summary 2024 (total 107 903 014 ct) | https://kimberleyprocessstatistics.org/static/pdfs/public_statistics/2024/2024GlobalSummary.pdf | publication officielle, à vérifier avant ouverture au public | tous diamants bruts naturels, en volume (pas en valeur) |

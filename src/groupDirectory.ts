@@ -193,9 +193,10 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
         return;
       }
       const searching = query.trim().length > 0;
-      groupByFamily(shown, api.familyName, api.familyOrder).forEach((fam, i) => {
+      groupByFamily(shown, api.familyName, api.familyOrder).forEach((fam) => {
         const det = el("details", "gd-family");
-        det.open = searching || (familyOpen.has(fam.name) ? familyOpen.get(fam.name)! : i === 0);
+        // Toutes repliées à l'ouverture (demande de Martin, 2026-12-31) ; la recherche les déplie.
+        det.open = searching || familyOpen.get(fam.name) === true;
         if (!searching) det.addEventListener("toggle", () => familyOpen.set(fam.name, det.open));
         const sum = el("summary", "gd-family-title");
         sum.appendChild(el("span", "gd-family-name", fam.name));

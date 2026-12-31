@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 533">
+<!-- Reconstitution moderne (dessin du projet) : flamme, soleil et lune sur fond bleu. Pas un drapeau d'époque. -->
+<path fill="#004bad" d="M0 0h800v533H0z"/>
+<g fill="#fff">
+<path d="M401 91c2 10-2 16 4 25 4 7 9 11 8 20-1-5-3-8-6-9 2 7 0 13-4 15 1-9-4-12-3-22-6 7-9 13-7 21-5-2-7-8-5-16-5 4-8 9-8 16a23.5 23.5 0 0 0 47 0c0-13-9-18-16-27-5-7-10-13-10-23z"/>
+<circle cx="403" cy="269" r="76"/>
+<path d="M270 316a133.5 133.5 0 0 0 267 0 150 150 0 0 1-267 0z"/>
+</g>
+</svg>

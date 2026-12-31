@@ -1,3 +1,4 @@
 # Journal — chantier comparateur
 
+- 2026-12-31 — Onglet d'essai « Salaire et dépenses » (demande de Martin) : montant et niveau de salaire au choix, fiche de paie, répartition selon les dépenses publiques, qui paie la santé, dépenses en % du PIB ; 41 pays (OCDE), sans migration. Prochaine étape : avis de Martin sur les extensions (famille avec enfants, coût de la vie, éducation privée).
 - 2026-12-27 — Présentation refaite à la demande de Martin : plein écran, couleur fixe par pays (A bleu, B rouge, C vert, D jaune) reprise dans les courbes, sommaire et grands titres des 13 catégories, une carte par indicateur avec barres, rang mondial et alerte « Années différentes ». Aucune donnée nouvelle, aucune migration. Prochaine étape : avis de Martin (export en diapo, choix des catégories affichées).

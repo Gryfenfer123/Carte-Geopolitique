@@ -27,9 +27,15 @@ const SOURCES = [
   { titre: "ICMM, Global Mining Dataset, Version 2 (novembre 2026, CC BY 4.0) : mines de grande taille ; données filtrées et traduites par nos soins", url: "https://www.icmm.com/en-gb/research/data/2025/global-mining-dataset", consulte: CONSULTE },
   { titre: "USGS, 2024 Minerals Yearbook, volume III, Area Reports — International : tableau des installations minières (CC0) : liste des mines, exploitant, statut 2024, capacité (sans coordonnées)", url: "https://doi.org/10.5066/P1KEQASH", consulte: CONSULTE },
   { titre: "USGS, Compilation of Geospatial Data (GIS) for the Mineral Industries … of Africa (2021), of the People's Republic of China (2023), of Select Countries in Southwest Asia (2022) (CC0) : positions des mines, rapprochées par le nom", url: "https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf", consulte: CONSULTE },
+  { titre: "WISE Uranium Project, propriété des mines d'uranium au Kazakhstan : positions des gisements", url: "https://www.wise-uranium.org/uokz.html", consulte: "2026-12-31" },
+  { titre: "SRK Consulting, Competent Person's Report Kazatomprom (2024) : gisements, exploitants, districts", url: "https://www.kazatomprom.kz/storage/55/uk31126_kap_2024_cpr_letter.pdf", consulte: "2026-12-31" },
+  { titre: "Cameco, rapport technique NI 43-101 de la mine d'Inkai (2024) : position", url: "https://www.cameco.com/sites/default/files/documents/Cameco-2024-Inkai-Technical%20Report.pdf", consulte: "2026-12-31" },
+  { titre: "Gouvernement de la Saskatchewan, Mineral Deposits Index n° 1856 (Cigar Lake) : position et exploitant", url: "https://mineraldeposits.saskatchewan.ca/Home/Viewdetails/1856", consulte: "2026-12-31" },
+  { titre: "WISE Uranium Project, mines d'uranium en Australie : position", url: "https://www.wise-uranium.org/uoaus.html", consulte: "2026-12-31" },
+  { titre: "Gouvernement d'Australie-Méridionale, Honeymoon uranium mine : situation et exploitant", url: "https://www.energymining.sa.gov.au/industry/minerals-and-mining/mining/major-projects-and-mining-activities/major-operating-and-approved-mines/honeymoon-uranium-mine", consulte: "2026-12-31" },
 ];
-const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4], icmm2026: [5], usgs2024: [6, 7], "usgs2024-icmm": [6, 5] };
-const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", icmm2026: "ICMM, novembre 2026", usgs2024: "USGS, liste 2024 + positions USGS", "usgs2024-icmm": "USGS, liste 2024 + positions ICMM", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
+const SOURCES_PAR_BASE: Record<string, number[]> = { usgs2017: [0, 1], "gem-charbon": [2], "gem-fer": [3], "gem-goget": [4], icmm2026: [5], usgs2024: [6, 7], "usgs2024-icmm": [6, 5], "wise-kap": [8, 9], "wise-kap-cameco": [8, 9, 10], smdi: [11], "wise-sa": [12, 13] };
+const ORIGINE: Record<string, string> = { usgs2017: "USGS, état 2017", icmm2026: "ICMM, novembre 2026", usgs2024: "USGS, liste 2024 + positions USGS", "usgs2024-icmm": "USGS, liste 2024 + positions ICMM", "wise-kap": "WISE Uranium et rapport Kazatomprom", "wise-kap-cameco": "WISE Uranium, Kazatomprom et Cameco", smdi: "gouvernement de la Saskatchewan", "wise-sa": "WISE Uranium et gouvernement d'Australie-Méridionale", "gem-charbon": "Global Energy Monitor, août 2026", "gem-fer": "Global Energy Monitor, septembre 2026", "gem-goget": "Global Energy Monitor, mars 2026" };
 
 const sites = new Map<RessourceId, Site[]>();
 const enCours = new Map<RessourceId, Promise<Site[]>>();
@@ -79,7 +85,7 @@ function contenu(s: Site): ContenuFiche {
   const usgs = s.src === "usgs2017";
   ajoute("localisation", `${coords(s)} (position ${usgs ? "approximative donnée par l'USGS" : s.prec ?? "non précisée"})`);
   ajoute("type", s.type ? (usgs ? `${s.type} (intitulé de l'USGS, en anglais)` : s.type) : "");
-  ajoute("etat", s.st ?? (s.src === "icmm2026" ? "Non précisé : l'ICMM recense des mines de grande taille (sites sans activité ni trace visible exclus), sans indiquer leur statut exact." : "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017) sans indiquer s'ils sont en activité."));
+  ajoute("etat", s.st ?? (s.src === "icmm2026" ? "Non précisé : l'ICMM recense des mines de grande taille (sites sans activité ni trace visible exclus), sans indiquer leur statut exact." : usgs ? "Non précisé : la base de l'USGS recense des mines, gisements et districts (état 2017) sans indiquer s'ils sont en activité." : "Non précisé par les sources de cette fiche."));
   ajoute("exploitants", s.ex ?? "");
   ajoute("donnees", (s.don ?? []).join(" ; "));
   const refs = SOURCES_PAR_BASE[s.src] ?? [];
@@ -87,6 +93,8 @@ function contenu(s: Site): ContenuFiche {
   return {
     avertissement: usgs
       ? "Données de l'USGS arrêtées en 2017 : un site peut avoir fermé ou changé depuis. Aucune donnée de production ou de réserves n'est affichée tant qu'elle n'est pas sourcée."
+      : s.src.startsWith("wise") || s.src === "smdi"
+        ? "Mine ajoutée une par une à partir des sources citées. La position est indiquée avec sa précision ; aucune donnée de production ni état d'exploitation n'est affirmé."
       : s.src.startsWith("usgs2024")
         ? "Liste, statut et exploitant : USGS (Minerals Yearbook 2024). Position : base de positions de l'USGS ou ICMM (selon la mention « Source »), rapprochée par le nom de la mine ; approximative (« exacte » seulement si l'USGS l'indique). Couverture partielle : seules les mines nommées dont la position est sourcée sont affichées (pas les sites artisanaux ni génériques)."
         : s.src === "icmm2026"

@@ -3,7 +3,7 @@
 Demande de Martin (2026-12-31) : une page avant la carte, la carte restant le point principal. Décisions : `docs/DECISIONS.md`.
 
 ## État (2026-12-31) : première version
-- **Globe** (`src/accueil/globe.ts`) : pays aux couleurs des continents, Antarctique, lacs, deux pôles ; il tourne, se fait pivoter à la souris, nomme le pays survolé ; un clic ouvre la carte. Les tracés sont allégés (0,035°) pour rester fluides.
+- **Globe** (`src/accueil/globe.ts`, dessin dans `globeDessin.ts` exécuté par `globe.worker.ts`) : pays aux couleurs des continents, Antarctique, lacs, deux pôles ; il tourne, se fait pivoter à la souris, nomme le pays survolé ; un clic ouvre la carte. Les tracés sont allégés (0,035°) pour rester fluides.
 - **Recherche** : c'est la barre de la carte, déplacée dans l'accueil puis remise en place. « Explorer » ouvre le premier résultat.
 - **Timbres** : Encyclopédie, Forum (« Bientôt »), Mon compte.
 - **Retour** : entrée « Accueil » du menu, marque du site, bouton Retour du navigateur.

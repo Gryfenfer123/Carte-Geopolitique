@@ -26,6 +26,13 @@
 .cmpt-aide { margin: 0; font-size: 14px; color: var(--d-ink-2); }
 #compare-panel .close-x { position: absolute; top: 12px; right: 16px; }
 
+.cmpt-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+#compare-panel .cmpt-onglets button {
+  border: 1px solid var(--d-line); border-radius: var(--d-r-pill); background: none; color: var(--d-ink); font-size: 13px; font-weight: 600; padding: 6px 12px;
+}
+#compare-panel .cmpt-onglets button.actif { background: var(--d-ink); border-color: var(--d-ink); color: var(--d-paper); }
+.cmpt-corps[hidden], #compare-panel .cmps[hidden] { display: none; }
+
 /* ---------- Les pays : sélecteurs et légende à la fois ---------- */
 .cmpt-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 6px 24px 16px; border-bottom: 1px solid var(--d-line); }
 .cmpt-pays {

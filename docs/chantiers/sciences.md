@@ -6,6 +6,8 @@ Mécanique commune : `src/outilScientifique.ts` (plein écran, fiches au centre,
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2026-12-31 (5)** : **module « séisme »** (Encyclopédie › Sciences › Sciences de la Terre) : grand schéma en coupe et ses fiches, déroulement en 7 étapes, ondes P, S, Love et Rayleigh animées, failles, sismogramme avec exercice, magnitude et intensité, carte des zones sismiques, conséquences et prévention. Code : `src/seisme/`, textes `public/data/sciences/seisme*.json` (produits par `scripts/seisme/`), sources `docs/sources/seisme.md`. Aucune migration (catégorie `sciences-seisme` de `carte_fiches`). Vérifié : essais dans un navigateur avec une base simulée (ordinateur, largeurs tablette et téléphone, mode Nuit, modification d'un titre et relecture). Non vérifié : enregistrement avec un vrai compte modérateur, envoi d'image, vrai téléphone. À faire : relier la carte au module « tectonique des plaques » quand il existera.
+
 - **2026-12-31 (4)** : mécanique commune complétée pour le séisme et le volcan : `autour(cle)` dans `outilScientifique.ts` (illustration et liens autour du texte d'une fiche) et `outilScientifiqueZoom.ts` (zoom, recentrage, déplacement, annotations). Rien ne change encore à l'écran.
 
 - 2026-12-31 (3) : **Arbre de l'évolution du vivant** (Encyclopédie › Sciences › Biologie) : arbre dépliable, zoom, recherche, fiches, frise des temps géologiques, cinq extinctions, comparateur de parenté. Code : `src/sciences/arbre*.ts`, `outilArbre.ts` ; textes `public/data/sciences/vivant.json`. Vérifié : construction et essais sans connexion (ordinateur, largeurs téléphone et tablette). Non vérifié : enregistrement avec un compte modérateur, envoi d'image, vrai téléphone.

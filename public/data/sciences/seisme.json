@@ -1,0 +1,1933 @@
+{
+ "sources": [
+  {
+   "titre": "USGS, The Science of Earthquakes",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+   "titre": "USGS, Determining the Depth of an Earthquake",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake"
+  },
+  {
+   "titre": "USGS, What is a fault and what are the different types?",
+   "url": "https://www.usgs.gov/faqs/what-a-fault-and-what-are-different-types"
+  },
+  {
+   "titre": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+  },
+  {
+   "titre": "USGS, Where do earthquakes occur?",
+   "url": "https://www.usgs.gov/faqs/where-do-earthquakes-occur"
+  },
+  {
+   "titre": "USGS, Earthquakes : Where Earthquakes Occur",
+   "url": "https://pubs.usgs.gov/gip/earthq1/where.html"
+  },
+  {
+   "titre": "USGS, Earthquakes : How Earthquakes Happen",
+   "url": "https://pubs.usgs.gov/gip/earthq1/how.html"
+  },
+  {
+   "titre": "USGS, This Dynamic Earth : Understanding plate motions",
+   "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+  },
+  {
+   "titre": "USGS, 1906 Marked the Dawn of the Scientific Revolution (rebond élastique de Reid)",
+   "url": "https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/revolution.php"
+  },
+  {
+   "titre": "USGS, Foreshocks, aftershocks : what's the difference?",
+   "url": "https://www.usgs.gov/faqs/foreshocks-aftershocks-whats-difference"
+  },
+  {
+   "titre": "USGS, What is liquefaction?",
+   "url": "https://www.usgs.gov/faqs/what-liquefaction"
+  },
+  {
+   "titre": "USGS, What are the Effects of Earthquakes?",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/what-are-effects-earthquakes"
+  },
+  {
+   "titre": "USGS, What is it about an earthquake that causes a tsunami?",
+   "url": "https://www.usgs.gov/faqs/what-it-about-earthquake-causes-a-tsunami"
+  },
+  {
+   "titre": "NOAA JetStream, Tsunami Generation : Earthquakes",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"
+  },
+  {
+   "titre": "USGS, Can you predict earthquakes?",
+   "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes"
+  },
+  {
+   "titre": "USGS, Early warning, forecasts, probabilities and prediction",
+   "url": "https://www.usgs.gov/faqs/what-difference-between-earthquake-early-warning-earthquake-forecasts-earthquake-probabilities"
+  },
+  {
+   "titre": "USGS, Myths and Misconceptions About Induced Earthquakes",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/myths-and-misconceptions-about-induced-earthquakes"
+  },
+  {
+   "titre": "USGS, Monitoring Volcano Seismicity",
+   "url": "https://www.usgs.gov/programs/VHP/monitoring-volcano-seismicity-provides-insight-volcanic-structure"
+  },
+  {
+   "titre": "USGS, Seismographs : Keeping Track of Earthquakes",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/seismographs-keeping-track-earthquakes"
+  },
+  {
+   "titre": "USGS, P-wave and S-wave paths through the earth",
+   "url": "https://www.usgs.gov/media/images/p-wave-and-s-wave-paths-through-earth"
+  },
+  {
+   "titre": "J. R. Kayal, Seismic Waves and Earthquake Location (document hébergé par l'USGS)",
+   "url": "https://escweb.wr.usgs.gov/share/mooney/SriL.II2.pdf"
+  },
+  {
+   "titre": "USGS, Seismicity of the Earth 1900-2013 : East African Rift",
+   "url": "https://www.usgs.gov/publications/seismicity-earth-1900-2013-east-african-rift"
+  },
+  {
+   "titre": "EOST (université de Strasbourg, CNRS), Les séismes",
+   "url": "https://eost.unistra.fr/websites/eost/eost/Documents/Grand_public/SEISMES.pdf"
+  },
+  {
+   "titre": "EOST, Observatoire sismologique (RéNaSS et BCSF)",
+   "url": "https://eost.unistra.fr/en/observatory/seismology"
+  },
+  {
+   "titre": "BCSF-RéNaSS, missions et surveillance",
+   "url": "https://data.eost.unistra.fr/BCSF-Renass/"
+  },
+  {
+   "titre": "ISTerre (Grenoble), Les ondes sismiques",
+   "url": "https://www.isterre.fr/IMG/pdf/Fiche7-2.pdf"
+  },
+  {
+   "titre": "ISTerre (Grenoble), Séismes en France, magnitude et intensité",
+   "url": "https://www.isterre.fr/IMG/pdf/Fiche1-2.pdf"
+  },
+  {
+   "titre": "ISTerre (Grenoble), Les effets de site",
+   "url": "https://www.isterre.fr/IMG/pdf/Fiche6-2.pdf"
+  },
+  {
+   "titre": "EarthScope (IRIS), Seismic waves",
+   "url": "https://clean.iris.edu/hq/inclass/downloads/optional/271"
+  },
+  {
+   "titre": "EarthScope (IRIS), What is a seismogram, and what can it record?",
+   "url": "https://www.iris.edu/hq/inclass/downloads/optional/906"
+  },
+  {
+   "titre": "Université de Californie, Berkeley, Lord Rayleigh and the Love Waves",
+   "url": "https://earthquakes.berkeley.edu/blog/2009/07/27/lord-rayleigh-and-the-love-waves.html"
+  },
+  {
+   "titre": "Université de Californie, San Diego, Seismic waves",
+   "url": "https://geowiki.ucsd.edu/sio15/supps/seismic-waves.pdf"
+  },
+  {
+   "titre": "Grünthal (dir.), Échelle macrosismique européenne EMS-98, forme abrégée (GFZ Potsdam)",
+   "url": "https://gfzpublic.gfz-potsdam.de/pubman/item/item_61332_6/component/file_61330/EMS-98_short_form_French.pdf"
+  },
+  {
+   "titre": "BRGM, Quand la Terre tremble : 9 questions sur les séismes (2021)",
+   "url": "https://www.brgm.fr/en/news/video-content/earth-shakes-9-questions-about-earthquakes"
+  },
+  {
+   "titre": "BRGM, Plan Séisme : glossaire",
+   "url": "http://planseisme.brgm.fr/spip.php?page=glossaire"
+  },
+  {
+   "titre": "BRGM et DEAL Mayotte, Petit guide des maisons qui résistent aux séismes",
+   "url": "https://www.brgm.fr/sites/default/files/documents/2020-11/region-mayotte-guide-constructions-seismes.pdf"
+  },
+  {
+   "titre": "Géorisques, Dossier expert sur les séismes",
+   "url": "https://www.georisques.gouv.fr/consulter-les-dossiers-thematiques/s%C3%A9ismes"
+  },
+  {
+   "titre": "Ministère de la Transition écologique, Construction et risques sismiques",
+   "url": "https://www.ecologie.gouv.fr/politiques-publiques/construction-risques-sismiques"
+  },
+  {
+   "titre": "Gouvernement français, Les bons réflexes en cas de séisme",
+   "url": "https://www.puy-de-dome.gouv.fr/contenu/telechargement/24344/202908/file/2_BonsReflexesSeisme_A4HD.pdf"
+  },
+  {
+   "titre": "FEMA, Earthquake-Resistant Design Concepts",
+   "url": "https://www.fema.gov/sites/default/files/2020-10/earthquake-resistant-design-concepts_nehrp-seismic-provisions.pdf"
+  },
+  {
+   "titre": "Université de Liège, Bâtiments sur appuis parasismiques",
+   "url": "https://orbi.uliege.be/bitstream/2268/61649/25/Chapitre%2015-Isola-bat.pdf"
+  },
+  {
+   "titre": "EMSC (Centre sismologique euro-méditerranéen), LastQuake",
+   "url": "https://www.emsc-csem.org/lastquake/information_channels/"
+  },
+  {
+   "titre": "NASA Earth Observatory, Powerful Earthquake Exposes New Land Near Kaikoura (2016)",
+   "url": "https://science.nasa.gov/earth/earth-observatory/powerful-earthquake-exposes-new-land-near-kaikoura-89206"
+  },
+  {
+   "titre": "Barrages de glissement du séisme de Kaikōura (article, NSF Public Access Repository)",
+   "url": "https://par.nsf.gov/servlets/purl/10149620"
+  },
+  {
+   "titre": "P. Bird, An updated digital model of plate boundaries (PB2002, 2003), version GeoJSON de H. Ahlenius (licence ODC-By)",
+   "url": "https://github.com/fraxen/tectonicplates"
+  }
+ ],
+ "fiches": {
+  "reperes": {
+   "titre": "L'essentiel sur les séismes",
+   "sections": [
+    {
+     "titre": "Comprendre",
+     "lignes": [
+      {
+       "l": "Pourquoi la Terre tremble-t-elle ?",
+       "t": "Le mouvement lent des plaques déforme les roches de part et d'autre des failles. Quand la déformation dépasse ce que la roche peut supporter, la faille glisse d'un coup. L'énergie emmagasinée est libérée, en partie sous forme d'ondes qui secouent le sol."
+      },
+      {
+       "l": "Quel lien avec la tectonique des plaques ?",
+       "t": "La surface de la Terre est découpée en une douzaine de grandes plaques rigides qui se déplacent de quelques centimètres par an. Leurs bords accrochent, puis cèdent : la plupart des séismes ont lieu aux limites de plaques."
+      },
+      {
+       "l": "Pourquoi certains séismes sont-ils plus profonds ?",
+       "t": "Aux dorsales et aux failles transformantes, les séismes restent superficiels. Dans les zones de subduction, une plaque s'enfonce dans le manteau et des séismes s'y produisent jusqu'à environ 700 km. On parle de séismes superficiels (0 à 70 km), intermédiaires (70 à 300 km) et profonds (300 à 700 km)."
+      },
+      {
+       "l": "Pourquoi sont-ils fréquents dans certaines régions ?",
+       "t": "Parce que ces régions bordent des plaques qui se rapprochent, s'écartent ou coulissent : les contraintes s'y reconstituent sans cesse. Moins de 10 % des séismes ont lieu à l'intérieur des plaques."
+      },
+      {
+       "l": "Séisme tectonique, volcanique ou induit ?",
+       "t": "Tectonique : glissement d'une faille sous l'effet du mouvement des plaques. Volcanique : lié à la remontée du magma et des gaz sous un volcan, le plus souvent trop faible pour être ressenti et à moins de 10 km de profondeur. Induit : provoqué par une activité humaine, par exemple l'injection d'eaux usées en profondeur, qui augmente la pression jusque sur des failles existantes."
+      }
+     ]
+    },
+    {
+     "titre": "Prévoir et surveiller",
+     "lignes": [
+      {
+       "l": "Peut-on prévoir précisément un séisme ?",
+       "t": "Non. Prédire un séisme voudrait dire annoncer à la fois la date et l'heure, le lieu et la magnitude : personne ne sait le faire aujourd'hui. Les scientifiques calculent seulement des probabilités, pour une région et sur plusieurs années."
+      },
+      {
+       "l": "Et les systèmes d'alerte précoce ?",
+       "t": "Ils ne prédisent rien : ils détectent un séisme déjà commencé et préviennent quelques secondes à quelques dizaines de secondes avant l'arrivée des fortes secousses."
+      },
+      {
+       "l": "Comment surveille-t-on les séismes ?",
+       "t": "Des réseaux de stations enregistrent en continu les mouvements du sol. En comparant l'heure d'arrivée des ondes dans plusieurs stations, on calcule le lieu, la profondeur et la magnitude. En France, cette surveillance est assurée par le BCSF-RéNaSS, à Strasbourg."
+      }
+     ]
+    },
+    {
+     "titre": "Se protéger",
+     "lignes": [
+      {
+       "l": "Comment les bâtiments résistent-ils mieux ?",
+       "t": "Une forme simple et régulière, des éléments bien reliés entre eux jusqu'aux fondations, une structure capable de se déformer sans rompre et une bonne connaissance du sol. L'objectif premier est que le bâtiment ne s'effondre pas sur ses occupants, même s'il est abîmé."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Ce que montre ce module",
+       "t": "Des schémas pédagogiques : les tailles, les profondeurs et les déplacements ne sont pas à l'échelle, et les mouvements sont très exagérés."
+      }
+     ]
+    }
+   ]
+  },
+  "foyer": {
+   "titre": "Le foyer (ou hypocentre)",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Le point, en profondeur, où la rupture de la faille commence et d'où partent les premières ondes."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Localisation en profondeur",
+       "t": "Souvent quelques kilomètres sous la surface, dans la croûte. Dans les zones de subduction, il peut se trouver à plusieurs centaines de kilomètres : les séismes les plus profonds connus atteignent environ 700 km."
+      },
+      {
+       "l": "Rôle dans le déclenchement",
+       "t": "La roche y cède en premier. La rupture se propage ensuite le long de la faille : c'est donc toute une surface qui glisse, et pas seulement un point."
+      },
+      {
+       "l": "Pourquoi la profondeur compte",
+       "t": "À magnitude égale, un séisme superficiel secoue en général plus fort la surface. En 1994, un séisme de magnitude 8,3 à 636 km sous la Bolivie a fait peu de dégâts à cause de sa profondeur."
+      }
+     ]
+    },
+    {
+     "titre": "À ne pas confondre",
+     "lignes": [
+      {
+       "l": "Foyer et épicentre",
+       "t": "Le foyer est en profondeur, sur la faille. L'épicentre est le point de la surface situé juste au-dessus."
+      }
+     ]
+    }
+   ]
+  },
+  "epicentre": {
+   "titre": "L'épicentre",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Le point de la surface situé à la verticale du foyer."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Position par rapport au foyer",
+       "t": "Exactement au-dessus. Sur le schéma, il n'est pas à l'endroit où la faille perce la surface : la faille est inclinée, alors que l'épicentre se place à la verticale."
+      },
+      {
+       "l": "Comment on le trouve",
+       "t": "L'écart entre l'arrivée des ondes P et celle des ondes S donne la distance entre la station et le séisme. Avec au moins trois stations, les cercles tracés autour d'elles se croisent à l'épicentre."
+      },
+      {
+       "l": "Et les dégâts ?",
+       "t": "Les secousses sont généralement les plus fortes près de l'épicentre, mais pas toujours : la direction de la rupture, la profondeur et la nature du sol peuvent déplacer la zone la plus touchée."
+      }
+     ]
+    }
+   ]
+  },
+  "rupture": {
+   "titre": "La zone de rupture",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "La partie de la faille qui glisse réellement pendant le séisme."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Du point à la surface",
+       "t": "La rupture part du foyer et s'étend le long du plan de faille."
+      },
+      {
+       "l": "Lien avec la magnitude",
+       "t": "La magnitude de moment se calcule à partir de trois grandeurs : la rigidité de la roche, la surface de faille qui a glissé et la distance de glissement. Plus elles sont grandes, plus la magnitude est élevée."
+      },
+      {
+       "l": "Après le séisme",
+       "t": "Des répliques se produisent surtout autour de cette zone, le temps que la faille se réajuste."
+      }
+     ]
+    }
+   ]
+  },
+  "faille": {
+   "titre": "La faille",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Une fracture, ou une zone de fractures, entre deux blocs de roche qui peuvent se déplacer l'un par rapport à l'autre."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Formation",
+       "t": "Sous l'effet des contraintes, la roche se déforme puis casse. La cassure reste une zone de faiblesse : les séismes ont tendance à se répéter le long des mêmes failles."
+      },
+      {
+       "l": "Taille",
+       "t": "De quelques millimètres à plusieurs milliers de kilomètres de long."
+      },
+      {
+       "l": "Déplacement des blocs",
+       "t": "Il peut être brutal, et c'est un séisme, ou très lent et presque sans secousse : on parle de glissement lent, ou « creep »."
+      },
+      {
+       "l": "Types de failles",
+       "t": "On les classe selon l'inclinaison du plan de faille et le sens du mouvement : normale (étirement), inverse ou chevauchement (compression), décrochante (coulissage). Certaines combinent deux mouvements."
+      }
+     ]
+    },
+    {
+     "titre": "Sur le schéma",
+     "lignes": [
+      {
+       "l": "Le type représenté",
+       "t": "Une faille normale : les deux blocs s'écartent et celui du dessus descend. Les autres types sont dans la partie « Les failles »."
+      }
+     ]
+    }
+   ]
+  },
+  "toit": {
+   "titre": "Le bloc situé au-dessus de la faille",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Quand une faille est inclinée, un des deux blocs repose sur l'autre. Celui du dessus est appelé « toit »."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Son mouvement",
+       "t": "Il permet de reconnaître la faille : s'il descend, la faille est normale ; s'il monte, elle est inverse."
+      },
+      {
+       "l": "Sur le schéma",
+       "t": "Il s'agit du bloc de droite, qui est descendu. C'est aussi là que se trouvent l'épicentre et le foyer."
+      }
+     ]
+    }
+   ]
+  },
+  "mur": {
+   "titre": "Le bloc situé sous la faille",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Le bloc sur lequel repose l'autre, de l'autre côté du plan de faille. On l'appelle « mur »."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Son mouvement",
+       "t": "Les déplacements sont relatifs : on décrit toujours le mouvement d'un bloc par rapport à l'autre."
+      },
+      {
+       "l": "Sur le schéma",
+       "t": "Il s'agit du bloc de gauche, qui se retrouve plus haut après les séismes successifs."
+      }
+     ]
+    }
+   ]
+  },
+  "sediments": {
+   "titre": "Les sédiments meubles",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Des dépôts récents et peu tassés (sables, limons, argiles, remblais), près de la surface."
+      }
+     ]
+    },
+    {
+     "titre": "Pourquoi ils comptent",
+     "lignes": [
+      {
+       "l": "Amplification",
+       "t": "Une couche molle posée sur une roche plus dure piège les ondes et résonne : les secousses y sont souvent plus fortes et plus longues."
+      },
+      {
+       "l": "Liquéfaction",
+       "t": "Gorgés d'eau et fortement secoués, ces sols peuvent perdre leur résistance pendant quelques instants."
+      }
+     ]
+    }
+   ]
+  },
+  "couches": {
+   "titre": "Les couches de roches sédimentaires",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Des roches formées par l'accumulation de dépôts, qui recouvrent par endroits le socle de la croûte."
+      }
+     ]
+    },
+    {
+     "titre": "Ce qu'elles montrent",
+     "lignes": [
+      {
+       "l": "Un repère du mouvement",
+       "t": "Une même couche se retrouve à deux hauteurs différentes de part et d'autre de la faille : ce décalage est la trace de tous les glissements passés."
+      },
+      {
+       "l": "Effet sur les ondes",
+       "t": "Les ondes changent de vitesse et de direction quand elles passent d'un matériau à un autre."
+      }
+     ]
+    }
+   ]
+  },
+  "socle": {
+   "titre": "Le socle rocheux",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Les roches dures de la croûte. Sous les continents, la croûte est surtout granitique et mesure environ 30 km d'épaisseur en moyenne."
+      }
+     ]
+    },
+    {
+     "titre": "Rôle dans le séisme",
+     "lignes": [
+      {
+       "l": "Accumuler l'énergie",
+       "t": "Cette roche se déforme un peu, comme un ressort, avant de céder."
+      },
+      {
+       "l": "Transmettre les ondes",
+       "t": "Les ondes y voyagent vite : dans la croûte peu profonde, environ 5,5 km/s pour les ondes P et 3,2 km/s pour les ondes S (valeurs moyennes, variables selon les roches)."
+      }
+     ]
+    }
+   ]
+  },
+  "deplacement": {
+   "titre": "Le déplacement des blocs",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Le glissement des deux blocs l'un par rapport à l'autre, le long de la faille."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Le rebond élastique",
+       "t": "Entre deux séismes, les plaques avancent mais la faille reste bloquée : la roche se courbe lentement. Quand elle cède, chaque côté reprend d'un coup sa forme, décalé. Ce mécanisme a été décrit par H. F. Reid après le séisme de San Francisco de 1906."
+      },
+      {
+       "l": "Comment on l'a compris",
+       "t": "Des mesures du terrain refaites après 1906 ont montré que le déplacement était le plus grand au bord de la faille et diminuait en s'éloignant."
+      },
+      {
+       "l": "Ampleur",
+       "t": "Aux États-Unis, les décalages observés en surface vont d'une fraction de centimètre à plus de 6 m."
+      }
+     ]
+    }
+   ]
+  },
+  "escarpement": {
+   "titre": "Les déformations permanentes du terrain",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Quand la rupture atteint la surface, elle laisse une marche, une fissure ou un décalage qui reste après le séisme."
+      }
+     ]
+    },
+    {
+     "titre": "Conditions",
+     "lignes": [
+      {
+       "l": "Quand cela arrive",
+       "t": "Il faut que le glissement soit assez important et assez proche de la surface. Beaucoup de séismes ne laissent aucune trace visible."
+      },
+      {
+       "l": "Formes possibles",
+       "t": "Marche dans le terrain, routes et clôtures décalées, zones soulevées ou affaissées."
+      }
+     ]
+    },
+    {
+     "titre": "Exemple",
+     "lignes": [
+      {
+       "l": "Kaikōura (Nouvelle-Zélande), 2016",
+       "t": "Un séisme de magnitude 7,8 a soulevé le fond marin de 0,5 à 2 m sur environ 20 km de côte, et jusqu'à 5,5 m à un endroit."
+      }
+     ]
+    },
+    {
+     "titre": "Conséquences",
+     "lignes": [
+      {
+       "l": "Sur les constructions",
+       "t": "Les bâtiments, routes et canalisations qui traversent la faille peuvent être gravement endommagés."
+      }
+     ]
+    }
+   ]
+  },
+  "surface": {
+   "titre": "La surface terrestre",
+   "sections": [
+    {
+     "titre": "Ce que l'on observe",
+     "lignes": [
+      {
+       "l": "Secousses",
+       "t": "Le sol vibre dans plusieurs directions à la fois, plus ou moins fort et plus ou moins longtemps selon le séisme et la nature du terrain."
+      },
+      {
+       "l": "Déformations",
+       "t": "Marches, fissures, soulèvements ou affaissements, si la rupture arrive jusqu'en haut."
+      },
+      {
+       "l": "Autres manifestations",
+       "t": "Glissements de terrain, liquéfaction des sols, et parfois tsunami si le fond de la mer est déplacé."
+      }
+     ]
+    },
+    {
+     "titre": "Près et loin",
+     "lignes": [
+      {
+       "l": "Effets locaux",
+       "t": "Près de la faille, les secousses sont les plus fortes. Elles dépendent aussi du sol : deux quartiers voisins peuvent être touchés très différemment."
+      },
+      {
+       "l": "Effets à distance",
+       "t": "Les secousses faiblissent en s'éloignant. Les ondes de surface s'atténuent moins vite que les ondes P et S : ce sont souvent elles que l'on ressent loin du séisme. Les sismomètres, eux, détectent des séismes à des milliers de kilomètres."
+      }
+     ]
+    }
+   ]
+  },
+  "station": {
+   "titre": "La station sismologique",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Un lieu équipé de sismomètres, qui enregistre en permanence les mouvements du sol."
+      }
+     ]
+    },
+    {
+     "titre": "Son rôle",
+     "lignes": [
+      {
+       "l": "Localiser",
+       "t": "Une station donne une distance. Il en faut au moins trois pour situer l'épicentre."
+      },
+      {
+       "l": "Mesurer",
+       "t": "Les enregistrements servent à calculer la magnitude."
+      },
+      {
+       "l": "Partager",
+       "t": "En France, les données sont réunies par le BCSF-RéNaSS. À l'échelle européenne et méditerranéenne, l'EMSC diffuse les informations en temps réel et recueille les témoignages."
+      }
+     ]
+    }
+   ]
+  },
+  "batiments": {
+   "titre": "Les bâtiments et les effets de site",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Un « effet de site » est une modification des secousses due au sol ou au relief de l'endroit."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Le sol",
+       "t": "Une couche molle sur une roche dure se comporte comme une caisse de résonance : elle amplifie certaines vibrations et les fait durer."
+      },
+      {
+       "l": "Le relief",
+       "t": "Le sommet d'une colline peut aussi être plus secoué que sa base."
+      },
+      {
+       "l": "La hauteur du bâtiment",
+       "t": "Des sédiments épais et mous amplifient surtout les vibrations lentes, qui touchent davantage les immeubles hauts. Des sédiments minces touchent plutôt les bâtiments bas."
+      }
+     ]
+    },
+    {
+     "titre": "Exemple",
+     "lignes": [
+      {
+       "l": "Mexico, 1985",
+       "t": "La résonance du sol a surtout détruit des immeubles d'une dizaine à une vingtaine d'étages, alors que d'autres bâtiments voisins ont tenu."
+      }
+     ]
+    },
+    {
+     "titre": "À nuancer",
+     "lignes": [
+      {
+       "l": "Et sur le rocher ?",
+       "t": "Un bâtiment construit sur le rocher n'est pas automatiquement à l'abri : sa propre résistance compte tout autant."
+      }
+     ]
+    }
+   ]
+  },
+  "ondes": {
+   "titre": "Les ondes sismiques",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Des vibrations qui partent de la zone de rupture dans toutes les directions et transportent une partie de l'énergie libérée."
+      }
+     ]
+    },
+    {
+     "titre": "Propagation",
+     "lignes": [
+      {
+       "l": "Ce qui se déplace",
+       "t": "L'onde avance, mais la roche ne voyage pas avec elle : chaque point du sol oscille autour de sa place."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Plusieurs kilomètres par seconde. Elle dépend du matériau : les ondes accélèrent, ralentissent ou changent de direction d'une couche à l'autre."
+      }
+     ]
+    },
+    {
+     "titre": "Les grandes catégories",
+     "lignes": [
+      {
+       "l": "Ondes de volume",
+       "t": "Les ondes P et S traversent l'intérieur de la Terre. Les P arrivent en premier, les S ensuite."
+      },
+      {
+       "l": "Ondes de surface",
+       "t": "Les ondes de Love et de Rayleigh restent près de la surface. Elles sont plus lentes, mais souvent plus amples."
+      }
+     ]
+    }
+   ]
+  },
+  "onde-p": {
+   "titre": "Les ondes P (primaires)",
+   "sections": [
+    {
+     "titre": "Nature",
+     "lignes": [
+      {
+       "l": "Onde longitudinale",
+       "t": "Le sol est comprimé puis dilaté dans le sens où l'onde avance, comme un ressort que l'on pousse ou comme le son dans l'air."
+      }
+     ]
+    },
+    {
+     "titre": "Propagation",
+     "lignes": [
+      {
+       "l": "Milieux traversés",
+       "t": "Les solides et les fluides (liquides et gaz)."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Les plus rapides : elles arrivent toujours les premières. Environ 5,5 km/s dans la croûte peu profonde et 8 km/s dans le haut du manteau (valeurs moyennes)."
+      },
+      {
+       "l": "Ce que l'on perçoit",
+       "t": "Une première secousse, parfois accompagnée d'un grondement sourd."
+      }
+     ]
+    },
+    {
+     "titre": "Voir l'intérieur de la Terre",
+     "lignes": [
+      {
+       "l": "Leur apport",
+       "t": "En entrant dans le noyau externe, liquide, elles ralentissent brusquement et changent de direction. Il existe donc une « zone d'ombre », entre environ 105° et 143° de distance du séisme, où elles n'arrivent presque pas. C'est en étudiant ces arrivées que Beno Gutenberg a repéré la limite du noyau, en 1912."
+      }
+     ]
+    }
+   ]
+  },
+  "onde-s": {
+   "titre": "Les ondes S (secondaires)",
+   "sections": [
+    {
+     "titre": "Nature",
+     "lignes": [
+      {
+       "l": "Onde transversale",
+       "t": "Le sol se déplace perpendiculairement au sens où l'onde avance, comme une corde que l'on secoue. Le milieu est cisaillé."
+      }
+     ]
+    },
+    {
+     "titre": "Propagation",
+     "lignes": [
+      {
+       "l": "Milieux traversés",
+       "t": "Les solides seulement. Un fluide ne résiste pas au cisaillement : l'onde S ne peut pas s'y propager."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Environ 1,7 fois plus lente que l'onde P : environ 3,2 km/s dans la croûte peu profonde et 4,6 km/s dans le haut du manteau (valeurs moyennes)."
+      },
+      {
+       "l": "Ce que l'on perçoit",
+       "t": "Une secousse généralement plus ample que l'onde P. Son mouvement horizontal est difficile à supporter pour les bâtiments."
+      }
+     ]
+    },
+    {
+     "titre": "Voir l'intérieur de la Terre",
+     "lignes": [
+      {
+       "l": "Leur apport",
+       "t": "Elles ne traversent pas le noyau externe : c'est la preuve qu'il est liquide."
+      }
+     ]
+    }
+   ]
+  },
+  "onde-surface": {
+   "titre": "Les ondes de surface",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Des ondes guidées par la surface de la Terre, un peu comme des vagues à la surface d'un lac. On distingue les ondes de Love et les ondes de Rayleigh."
+      }
+     ]
+    },
+    {
+     "titre": "Caractéristiques",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "Le mouvement est maximal en surface et diminue rapidement avec la profondeur."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Elles arrivent après les ondes P et S."
+      },
+      {
+       "l": "Distance",
+       "t": "Elles s'affaiblissent moins vite que les ondes de volume."
+      }
+     ]
+    },
+    {
+     "titre": "Effets ressentis",
+     "lignes": [
+      {
+       "l": "Leur rôle",
+       "t": "Souvent les plus amples et les plus longues sur un enregistrement, elles jouent un grand rôle dans les secousses ressenties et les dégâts. Leur part varie selon le séisme."
+      }
+     ]
+    }
+   ]
+  },
+  "onde-love": {
+   "titre": "Les ondes de Love",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "De gauche à droite",
+       "t": "Le sol se déplace horizontalement, perpendiculairement au sens où l'onde avance, sans aucun mouvement vertical."
+      }
+     ]
+    },
+    {
+     "titre": "Propagation",
+     "lignes": [
+      {
+       "l": "Où",
+       "t": "Près de la surface seulement ; l'amplitude diminue avec la profondeur."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Un peu plus rapides que les ondes de Rayleigh, plus lentes que les ondes P et S qui voyagent en profondeur."
+      }
+     ]
+    },
+    {
+     "titre": "Effets",
+     "lignes": [
+      {
+       "l": "Sur les constructions",
+       "t": "Ce cisaillement horizontal est particulièrement dur pour les fondations."
+      }
+     ]
+    }
+   ]
+  },
+  "onde-rayleigh": {
+   "titre": "Les ondes de Rayleigh",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "En ellipse",
+       "t": "Chaque point du sol décrit une petite ellipse verticale : il monte, recule, descend, avance. En surface, il tourne dans le sens contraire d'une vague en mer : on dit que le mouvement est rétrograde."
+      }
+     ]
+    },
+    {
+     "titre": "Propagation",
+     "lignes": [
+      {
+       "l": "Où",
+       "t": "Près de la surface ; l'amplitude diminue avec la profondeur."
+      },
+      {
+       "l": "Vitesse",
+       "t": "Les plus lentes des quatre : elles arrivent en dernier."
+      }
+     ]
+    },
+    {
+     "titre": "Effets",
+     "lignes": [
+      {
+       "l": "Ce que l'on ressent",
+       "t": "Une impression de houle, à la fois verticale et horizontale. Ce sont souvent les plus grandes oscillations d'un enregistrement."
+      }
+     ]
+    }
+   ]
+  },
+  "deroulement": {
+   "titre": "Le déroulement d'un séisme",
+   "sections": [
+    {
+     "titre": "Les sept étapes",
+     "lignes": [
+      {
+       "l": "Des contraintes dans les roches",
+       "t": "Les plaques poussent ou tirent lentement sur les roches, de part et d'autre d'une faille bloquée par le frottement."
+      },
+      {
+       "l": "La déformation s'accumule",
+       "t": "Les blocs continuent d'avancer, mais la faille ne glisse pas. Pendant tout ce temps, la roche se courbe et emmagasine de l'énergie, comme un ressort."
+      },
+      {
+       "l": "La faille cède",
+       "t": "La contrainte dépasse la résistance de la faille. La rupture part du foyer et court le long du plan de faille."
+      },
+      {
+       "l": "L'énergie est libérée",
+       "t": "Les deux blocs reprennent leur forme d'un coup, mais décalés. Une partie de l'énergie libérée part sous forme d'ondes."
+      },
+      {
+       "l": "Les ondes se propagent",
+       "t": "Les ondes P s'éloignent en premier, les ondes S suivent, plus lentes. Tout se passe encore sous nos pieds."
+      },
+      {
+       "l": "Les ondes arrivent en surface",
+       "t": "Elles touchent d'abord l'épicentre, puis des lieux de plus en plus éloignés. L'écart entre P et S grandit avec la distance."
+      },
+      {
+       "l": "Le sol bouge",
+       "t": "Les ondes S et les ondes de surface secouent le sol et les bâtiments. Une marche peut rester visible là où la faille perce la surface."
+      }
+     ]
+    },
+    {
+     "titre": "Deux phénomènes à distinguer",
+     "lignes": [
+      {
+       "l": "En profondeur",
+       "t": "La cause : le glissement d'une faille. C'est lui que mesure la magnitude."
+      },
+      {
+       "l": "En surface",
+       "t": "Les effets : les secousses et leurs conséquences. Ce sont eux que décrit l'intensité."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Une représentation simplifiée",
+       "t": "Tous les séismes ne se ressemblent pas. L'animation montre une faille normale ; les durées et les déplacements ne sont pas à l'échelle."
+      }
+     ]
+    }
+   ]
+  },
+  "f-normale": {
+   "titre": "La faille normale",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "Ce qui bouge",
+       "t": "Le bloc situé au-dessus de la faille descend par rapport à l'autre."
+      }
+     ]
+    },
+    {
+     "titre": "Contexte",
+     "lignes": [
+      {
+       "l": "Extension",
+       "t": "La croûte s'étire. Ces failles sont fréquentes le long des dorsales océaniques et dans les rifts continentaux, comme le fossé rhénan entre les Vosges et la Forêt-Noire."
+      }
+     ]
+    },
+    {
+     "titre": "Exemple",
+     "lignes": [
+      {
+       "l": "L'Aquila (Italie), 2009",
+       "t": "Un séisme sur une faille normale."
+      }
+     ]
+    }
+   ]
+  },
+  "f-inverse": {
+   "titre": "La faille inverse",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "Ce qui bouge",
+       "t": "Le bloc situé au-dessus de la faille monte par rapport à l'autre."
+      }
+     ]
+    },
+    {
+     "titre": "Contexte",
+     "lignes": [
+      {
+       "l": "Compression",
+       "t": "La croûte se raccourcit : deux blocs se rapprochent. Ces failles dominent dans les zones de subduction."
+      }
+     ]
+    },
+    {
+     "titre": "Exemple",
+     "lignes": [
+      {
+       "l": "Japon, 11 mars 2011",
+       "t": "Un séisme de magnitude 9 dans une zone de subduction, suivi d'un tsunami."
+      }
+     ]
+    }
+   ]
+  },
+  "f-chevauchement": {
+   "titre": "Le chevauchement",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "Ce qui bouge",
+       "t": "Comme pour une faille inverse, le bloc du dessus monte, mais la faille est peu inclinée : il glisse surtout par-dessus l'autre et le recouvre."
+      }
+     ]
+    },
+    {
+     "titre": "Contexte",
+     "lignes": [
+      {
+       "l": "Compression",
+       "t": "Zones de subduction et chaînes de montagnes nées d'une collision, là où une masse de roches passe par-dessus une autre."
+      }
+     ]
+    },
+    {
+     "titre": "Lien avec les tsunamis",
+     "lignes": [
+      {
+       "l": "Pourquoi",
+       "t": "Sous la mer, ce type de mouvement soulève le fond : c'est lui qui provoque la plupart des tsunamis, et les plus grands."
+      }
+     ]
+    }
+   ]
+  },
+  "f-decrochante": {
+   "titre": "La faille décrochante",
+   "sections": [
+    {
+     "titre": "Mouvement",
+     "lignes": [
+      {
+       "l": "Ce qui bouge",
+       "t": "Les deux blocs coulissent horizontalement, l'un le long de l'autre. Elle est dextre si le bloc d'en face part vers la droite, sénestre s'il part vers la gauche ; le résultat est le même depuis les deux côtés."
+      }
+     ]
+    },
+    {
+     "titre": "Contexte",
+     "lignes": [
+      {
+       "l": "Coulissage",
+       "t": "Deux plaques glissent côte à côte, sans se rapprocher ni s'écarter. Quand la faille sert de limite entre deux plaques, on parle de faille transformante."
+      }
+     ]
+    },
+    {
+     "titre": "Exemple",
+     "lignes": [
+      {
+       "l": "Faille de San Andreas (Californie)",
+       "t": "Une faille dextre : la plaque Pacifique y coulisse le long de la plaque nord-américaine, d'environ 5 cm par an."
+      }
+     ]
+    }
+   ]
+  },
+  "magnitude": {
+   "titre": "La magnitude",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Un nombre qui décrit la taille du séisme à sa source. Il est lié à l'énergie libérée. Un séisme n'a qu'une seule magnitude, où que l'on se trouve."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "Magnitude de moment (Mw)",
+       "t": "L'échelle de référence aujourd'hui. Elle est calculée à partir du « moment sismique » : rigidité de la roche × surface de faille qui a glissé × distance de glissement."
+      },
+      {
+       "l": "Et l'échelle de Richter ?",
+       "t": "Créée en 1935, elle repose sur l'amplitude des ondes enregistrées. Elle convient aux petits séismes proches, mais sous-estime les très grands."
+      },
+      {
+       "l": "Pourquoi une échelle logarithmique ?",
+       "t": "Entre le plus petit séisme mesuré et le plus grand, l'écart est immense. Sur une échelle logarithmique, un degré de plus correspond à une amplitude 10 fois plus grande sur l'enregistrement et à une énergie environ 32 fois plus grande."
+      },
+      {
+       "l": "Des valeurs légèrement différentes",
+       "t": "Selon les stations, la méthode et l'échelle utilisées, les instituts publient souvent des magnitudes un peu différentes. Ce sont des estimations."
+      },
+      {
+       "l": "Les plus grands séismes",
+       "t": "Les plus forts jamais enregistrés ont une magnitude d'environ 9 à 9,5."
+      }
+     ]
+    },
+    {
+     "titre": "À ne pas confondre",
+     "lignes": [
+      {
+       "l": "Magnitude et dégâts",
+       "t": "La magnitude ne dit pas l'ampleur des dégâts : un séisme moyen mais peu profond, sous une ville fragile, peut être plus destructeur qu'un très grand séisme lointain ou profond."
+      }
+     ]
+    }
+   ]
+  },
+  "intensite": {
+   "titre": "L'intensité",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Une description des effets du séisme en un lieu donné : sur les personnes, les objets et les bâtiments. Un même séisme a donc autant d'intensités que de lieux."
+      }
+     ]
+    },
+    {
+     "titre": "Explication scientifique",
+     "lignes": [
+      {
+       "l": "L'échelle EMS-98",
+       "t": "L'échelle macrosismique européenne, adoptée en 1998, compte douze degrés, notés de I à XII. Elle tient compte de la fragilité des bâtiments, classée de A (maçonnerie fragile) à F (constructions parasismiques)."
+      },
+      {
+       "l": "Comment on l'établit",
+       "t": "Par l'observation : témoignages, questionnaires et enquêtes sur place. En France, c'est le travail du BCSF."
+      },
+      {
+       "l": "Ce qui la fait varier",
+       "t": "La distance à la faille, la profondeur, la direction de la rupture, la nature du sol et la qualité des constructions."
+      },
+      {
+       "l": "Une aide pour l'histoire",
+       "t": "Elle permet d'étudier des séismes anciens, sans aucun enregistrement, à partir des textes et des traces."
+      }
+     ]
+    }
+   ]
+  },
+  "ems98": {
+   "titre": "Les douze degrés de l'échelle EMS-98",
+   "sections": [
+    {
+     "titre": "Les degrés (forme abrégée)",
+     "lignes": [
+      {
+       "l": "I. Non ressenti",
+       "t": "Secousse imperceptible."
+      },
+      {
+       "l": "II. Rarement ressenti",
+       "t": "Ressentie par quelques personnes au repos, dans les habitations."
+      },
+      {
+       "l": "III. Faible",
+       "t": "Ressentie à l'intérieur par quelques personnes, comme une vibration ou un léger tremblement."
+      },
+      {
+       "l": "IV. Largement observé",
+       "t": "Ressentie à l'intérieur par beaucoup de personnes, à l'extérieur par très peu. Fenêtres, portes et vaisselle vibrent."
+      },
+      {
+       "l": "V. Fort",
+       "t": "Beaucoup de dormeurs se réveillent. Les bâtiments tremblent dans leur ensemble, de petits objets se déplacent."
+      },
+      {
+       "l": "VI. Dégâts légers",
+       "t": "Beaucoup de personnes sortent, effrayées. Fines fissures et petites chutes de plâtre dans de nombreuses maisons."
+      },
+      {
+       "l": "VII. Dégâts",
+       "t": "Des meubles bougent. Dégâts modérés aux bâtiments ordinaires bien construits, larges fissures dans les plus anciens."
+      },
+      {
+       "l": "VIII. Dégâts importants",
+       "t": "Il est difficile de rester debout. De nombreuses maisons ont de larges fissures ; des constructions anciennes et fragiles peuvent s'effondrer."
+      },
+      {
+       "l": "IX. Destructions",
+       "t": "Panique générale. De nombreuses constructions fragiles s'effondrent ; même des bâtiments bien construits subissent de très gros dégâts."
+      },
+      {
+       "l": "X. Destructions importantes",
+       "t": "De nombreux bâtiments bien construits s'effondrent."
+      },
+      {
+       "l": "XI. Catastrophe",
+       "t": "La plupart des bâtiments bien construits s'effondrent, y compris certains conçus pour résister aux séismes."
+      },
+      {
+       "l": "XII. Catastrophe généralisée",
+       "t": "Pratiquement tous les bâtiments sont détruits."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Une version simplifiée",
+       "t": "Cette forme abrégée sert à comprendre l'échelle. Pour estimer une vraie intensité, les spécialistes utilisent la version complète."
+      }
+     ]
+    }
+   ]
+  },
+  "sismometre": {
+   "titre": "Le sismomètre",
+   "sections": [
+    {
+     "titre": "Définition",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Le sismomètre détecte les mouvements du sol. Relié à un système d'enregistrement, il forme un sismographe. La courbe obtenue est un sismogramme."
+      }
+     ]
+    },
+    {
+     "titre": "Fonctionnement",
+     "lignes": [
+      {
+       "l": "L'inertie d'une masse",
+       "t": "Une masse suspendue à un ressort tend à rester immobile alors que le bâti, fixé au sol, bouge avec lui. L'appareil enregistre l'écart entre les deux."
+      },
+      {
+       "l": "Trois directions",
+       "t": "Un seul appareil ne mesure qu'une direction. Une station en utilise trois : nord-sud, est-ouest et vertical."
+      },
+      {
+       "l": "De la plume au numérique",
+       "t": "Autrefois, une plume traçait la courbe sur un rouleau de papier. Aujourd'hui, le signal est numérique."
+      },
+      {
+       "l": "Sensibilité",
+       "t": "Il peut détecter un séisme à des milliers de kilomètres, mais aussi le bruit d'un camion ou d'une tempête."
+      }
+     ]
+    }
+   ]
+  },
+  "sismogramme": {
+   "titre": "Lire un sismogramme",
+   "sections": [
+    {
+     "titre": "Méthode",
+     "lignes": [
+      {
+       "l": "Le sens de lecture",
+       "t": "Le temps avance de gauche à droite. La hauteur de la courbe montre l'ampleur du mouvement du sol."
+      },
+      {
+       "l": "Le bruit de fond",
+       "t": "De petites oscillations permanentes, avant l'arrivée du séisme."
+      },
+      {
+       "l": "L'arrivée des ondes P",
+       "t": "La première secousse qui dépasse nettement le bruit. Elle est surtout visible sur la composante verticale."
+      },
+      {
+       "l": "L'arrivée des ondes S",
+       "t": "Un second paquet, généralement plus ample, surtout visible sur les composantes horizontales."
+      },
+      {
+       "l": "Les ondes de surface",
+       "t": "De grandes oscillations plus lentes et plus longues, qui arrivent après les ondes S."
+      }
+     ]
+    },
+    {
+     "titre": "Ce que l'on en tire",
+     "lignes": [
+      {
+       "l": "La distance",
+       "t": "Plus l'écart entre P et S est long, plus le séisme est loin."
+      },
+      {
+       "l": "Les limites",
+       "t": "Tout près du séisme, les différentes ondes se superposent et sont difficiles à séparer."
+      }
+     ]
+    }
+   ]
+  },
+  "z-pacifique": {
+   "titre": "La ceinture de feu du Pacifique",
+   "sections": [
+    {
+     "titre": "Contexte géologique",
+     "lignes": [
+      {
+       "l": "Des subductions",
+       "t": "Presque tout autour de l'océan Pacifique, une plaque océanique plonge sous une autre plaque. De grandes failles se bloquent entre les deux, puis cèdent."
+      },
+      {
+       "l": "Paysages associés",
+       "t": "Fosses océaniques, chaînes de volcans et arcs d'îles."
+      }
+     ]
+    },
+    {
+     "titre": "Activité sismique",
+     "lignes": [
+      {
+       "l": "Part mondiale",
+       "t": "Environ 81 % des plus grands séismes de la planète, selon l'USGS."
+      },
+      {
+       "l": "Profondeur",
+       "t": "De superficiels à très profonds, le long de la plaque qui s'enfonce."
+      },
+      {
+       "l": "Exemples",
+       "t": "Valdivia (Chili) en 1960, Alaska en 1964, Japon en 2011."
+      }
+     ]
+    }
+   ]
+  },
+  "z-alpine": {
+   "titre": "La ceinture alpine-himalayenne",
+   "sections": [
+    {
+     "titre": "Contexte géologique",
+     "lignes": [
+      {
+       "l": "Où",
+       "t": "De Java et Sumatra jusqu'à l'Atlantique, en passant par l'Himalaya et la Méditerranée."
+      },
+      {
+       "l": "Des collisions et des subductions",
+       "t": "L'Inde est entrée en collision avec l'Asie il y a environ 50 millions d'années. La croûte continentale, trop légère pour plonger, s'est plissée et a formé l'Himalaya. À Sumatra et Java, une plaque océanique plonge encore."
+      }
+     ]
+    },
+    {
+     "titre": "Activité sismique",
+     "lignes": [
+      {
+       "l": "Part mondiale",
+       "t": "Environ 17 % des plus grands séismes de la planète, selon l'USGS."
+      }
+     ]
+    }
+   ]
+  },
+  "z-dorsales": {
+   "titre": "Les dorsales océaniques",
+   "sections": [
+    {
+     "titre": "Contexte géologique",
+     "lignes": [
+      {
+       "l": "Des plaques qui s'écartent",
+       "t": "Le magma remonte du manteau et forme une nouvelle croûte au fond de l'océan. La dorsale médio-atlantique s'ouvre d'environ 2,5 cm par an."
+      },
+      {
+       "l": "À terre",
+       "t": "L'Islande est posée sur cette dorsale."
+      }
+     ]
+    },
+    {
+     "titre": "Activité sismique",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "Superficielle, en général à moins de 30 km."
+      },
+      {
+       "l": "Conséquences",
+       "t": "La plupart de ces séismes ont lieu en pleine mer, loin des habitants. L'Islande a cependant connu des séismes d'au moins 6,9."
+      }
+     ]
+    }
+   ]
+  },
+  "z-transformantes": {
+   "titre": "Les grandes failles transformantes",
+   "sections": [
+    {
+     "titre": "Contexte géologique",
+     "lignes": [
+      {
+       "l": "Des plaques qui coulissent",
+       "t": "Elles glissent côte à côte, sans créer ni détruire de croûte."
+      },
+      {
+       "l": "Où",
+       "t": "La plupart sont au fond des océans, où elles décalent les dorsales. Quelques-unes sont à terre, comme la faille de San Andreas en Californie."
+      }
+     ]
+    },
+    {
+     "titre": "Activité sismique",
+     "lignes": [
+      {
+       "l": "Profondeur",
+       "t": "Des séismes superficiels, alignés le long de la faille."
+      }
+     ]
+    }
+   ]
+  },
+  "z-rifts": {
+   "titre": "Les rifts continentaux",
+   "sections": [
+    {
+     "titre": "Contexte géologique",
+     "lignes": [
+      {
+       "l": "Un continent qui s'étire",
+       "t": "La croûte s'amincit et s'effondre entre des failles normales, en formant un long fossé."
+      },
+      {
+       "l": "Le Rift est-africain",
+       "t": "Environ 3 000 km, de l'Afar au Mozambique. C'est le seul système de rift actif à l'échelle d'un continent entier. Il montre comment un continent peut commencer à se séparer."
+      },
+      {
+       "l": "En Europe",
+       "t": "Le fossé rhénan, entre les Vosges et la Forêt-Noire, est aussi un rift."
+      }
+     ]
+    },
+    {
+     "titre": "Activité sismique",
+     "lignes": [
+      {
+       "l": "Origine",
+       "t": "Les séismes viennent de l'étirement de la croûte et, par endroits, du mouvement du magma."
+      }
+     ]
+    }
+   ]
+  },
+  "repliques": {
+   "titre": "Les répliques",
+   "sections": [
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Des séismes plus petits qui suivent le choc principal, dans la même zone. La partie de la faille qui a glissé se réajuste."
+      }
+     ]
+    },
+    {
+     "titre": "Conditions",
+     "lignes": [
+      {
+       "l": "Où",
+       "t": "À une distance d'une à deux fois la longueur de la faille rompue."
+      },
+      {
+       "l": "Combien de temps",
+       "t": "De quelques jours à plusieurs années, de moins en moins souvent."
+      },
+      {
+       "l": "Quand il y en a peu",
+       "t": "Les séismes profonds, à plus de 30 km, en produisent beaucoup moins."
+      }
+     ]
+    },
+    {
+     "titre": "Conséquences",
+     "lignes": [
+      {
+       "l": "Un danger réel",
+       "t": "Des bâtiments déjà fragilisés peuvent s'effondrer lors d'une réplique."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Et les séismes précurseurs ?",
+       "t": "Un petit séisme n'est reconnu comme « précurseur » qu'après coup, si un plus grand a suivi. Rien ne le distingue sur le moment."
+      }
+     ]
+    }
+   ]
+  },
+  "liquefaction": {
+   "titre": "La liquéfaction des sols",
+   "sections": [
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Un sol sableux ou limoneux, peu tassé et gorgé d'eau, perd sa résistance pendant de fortes secousses et se comporte un moment comme un liquide."
+      }
+     ]
+    },
+    {
+     "titre": "Conditions",
+     "lignes": [
+      {
+       "l": "Il faut réunir",
+       "t": "Des sédiments meubles, une nappe d'eau proche de la surface et des secousses fortes. Un sol rocheux ou sec ne se liquéfie pas."
+      }
+     ]
+    },
+    {
+     "titre": "Conséquences",
+     "lignes": [
+      {
+       "l": "Sur les bâtiments",
+       "t": "Ils s'enfoncent, penchent ou basculent. Ce fut le cas à Niigata (Japon) en 1964."
+      },
+      {
+       "l": "Sur le terrain",
+       "t": "Jets d'eau et de sable, affaissements, glissements latéraux près des cours d'eau."
+      }
+     ]
+    }
+   ]
+  },
+  "glissement": {
+   "titre": "Les glissements de terrain",
+   "sections": [
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Les secousses déstabilisent une pente : roches, terre ou débris se détachent et descendent."
+      }
+     ]
+    },
+    {
+     "titre": "Conditions",
+     "lignes": [
+      {
+       "l": "Où",
+       "t": "Surtout sur les pentes raides, où les roches sont déjà fracturées. Les chutes de blocs sont les plus fréquentes ; les grandes avalanches rocheuses sont plus rares, mais très destructrices."
+      }
+     ]
+    },
+    {
+     "titre": "Conséquences",
+     "lignes": [
+      {
+       "l": "Exemple",
+       "t": "Le séisme de Kaikōura (Nouvelle-Zélande, 2016) a provoqué des dizaines de milliers de glissements. Plus de 200 ont barré des vallées."
+      }
+     ]
+    }
+   ]
+  },
+  "tsunami": {
+   "titre": "Les tsunamis",
+   "sections": [
+    {
+     "titre": "À retenir",
+     "lignes": [
+      {
+       "l": "Tous les séismes n'en provoquent pas",
+       "t": "La plupart des séismes ne déclenchent aucun tsunami, même sous la mer."
+      }
+     ]
+    },
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "Le mécanisme",
+       "t": "Le fond de la mer se soulève ou s'abaisse brusquement et déplace toute la colonne d'eau au-dessus. L'onde traverse l'océan, puis grandit en arrivant près des côtes."
+      }
+     ]
+    },
+    {
+     "titre": "Conditions nécessaires",
+     "lignes": [
+      {
+       "l": "Le lieu",
+       "t": "Sous l'océan, ou tout près."
+      },
+      {
+       "l": "La profondeur",
+       "t": "Un séisme peu profond. Au-delà d'environ 100 km, il a peu de chances de déplacer assez le fond."
+      },
+      {
+       "l": "Le mouvement",
+       "t": "Un déplacement vertical. Les chevauchements des zones de subduction en sont la cause principale ; les failles décrochantes, qui coulissent, en produisent rarement."
+      },
+      {
+       "l": "La taille",
+       "t": "Sous une magnitude de 6,5, un tsunami est très improbable. La plupart viennent de séismes de plus de 7. Un tsunami dangereux à grande distance demande en général plus de 8."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "D'autres causes",
+       "t": "Un glissement de terrain, parfois déclenché par le séisme lui-même, peut aussi créer un tsunami."
+      }
+     ]
+    }
+   ]
+  },
+  "paysage": {
+   "titre": "Les changements du paysage",
+   "sections": [
+    {
+     "titre": "Formation",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "Un grand séisme peut modifier durablement un lieu : côte soulevée, vallée barrée, terrain affaissé."
+      }
+     ]
+    },
+    {
+     "titre": "Exemples documentés",
+     "lignes": [
+      {
+       "l": "Une côte soulevée",
+       "t": "À Kaikōura, en 2016, une bande de fond marin s'est retrouvée à l'air libre."
+      },
+      {
+       "l": "Des rivières barrées",
+       "t": "Au même endroit, des glissements ont formé des barrages naturels. Plusieurs ont cédé dans les mois suivants, lors de fortes pluies."
+      },
+      {
+       "l": "Un quartier affaissé",
+       "t": "À San Francisco, en 1989, le quartier de la Marina, bâti sur une ancienne lagune remblayée, s'est affaissé et fissuré."
+      }
+     ]
+    },
+    {
+     "titre": "À plus long terme",
+     "lignes": [
+      {
+       "l": "Le relief",
+       "t": "Séisme après séisme, les décalages d'une même faille s'additionnent : les couches de roche se retrouvent à des hauteurs de plus en plus différentes."
+      }
+     ]
+    }
+   ]
+  },
+  "prevention": {
+   "titre": "La prévention",
+   "sections": [
+    {
+     "titre": "Principe",
+     "lignes": [
+      {
+       "l": "En bref",
+       "t": "On ne peut ni empêcher ni prédire un séisme. On peut réduire ses conséquences. Ce sont surtout les constructions fragiles qui font des victimes."
+      }
+     ]
+    },
+    {
+     "titre": "Les moyens",
+     "lignes": [
+      {
+       "l": "Connaître le risque",
+       "t": "Le risque combine l'aléa (la probabilité de secousses) et la vulnérabilité (la fragilité des personnes et des biens)."
+      },
+      {
+       "l": "Aménager",
+       "t": "Des plans de prévention encadrent la construction dans les zones exposées."
+      },
+      {
+       "l": "Construire et renforcer",
+       "t": "Appliquer les règles parasismiques aux bâtiments neufs et renforcer les plus fragiles."
+      },
+      {
+       "l": "Informer",
+       "t": "Expliquer les bons gestes et préparer les secours."
+      }
+     ]
+    },
+    {
+     "titre": "En France",
+     "lignes": [
+      {
+       "l": "Cinq zones",
+       "t": "Le territoire est classé en cinq zones, de très faible à forte. Le risque le plus élevé concerne l'outre-mer, surtout les Antilles."
+      },
+      {
+       "l": "Un risque réel",
+       "t": "Le séisme de Lambesc, en Provence, a fait une quarantaine de morts en 1909."
+      }
+     ]
+    }
+   ]
+  },
+  "surveillance": {
+   "titre": "La surveillance sismique",
+   "sections": [
+    {
+     "titre": "Les réseaux",
+     "lignes": [
+      {
+       "l": "En France",
+       "t": "Le BCSF-RéNaSS, géré par l'EOST à Strasbourg, surveille la sismicité de la France métropolitaine et de ses frontières. Il distingue les séismes naturels de ceux liés aux activités humaines."
+      },
+      {
+       "l": "En Europe et en Méditerranée",
+       "t": "L'EMSC diffuse les informations en temps réel et recueille les témoignages, notamment avec l'application LastQuake."
+      },
+      {
+       "l": "Dans le monde",
+       "t": "Des réseaux comme GEOSCOPE, auquel participe l'EOST, ou celui de l'USGS partagent leurs enregistrements."
+      }
+     ]
+    },
+    {
+     "titre": "À quoi elle sert",
+     "lignes": [
+      {
+       "l": "Pendant et juste après",
+       "t": "Localiser le séisme, estimer les secousses, orienter les secours et, dans certains pays, alerter quelques secondes avant les fortes secousses."
+      },
+      {
+       "l": "À long terme",
+       "t": "Cartographier les failles actives et calculer des probabilités. Ce n'est pas une prédiction."
+      }
+     ]
+    }
+   ]
+  },
+  "construction": {
+   "titre": "La construction parasismique",
+   "sections": [
+    {
+     "titre": "Objectif",
+     "lignes": [
+      {
+       "l": "Protéger les vies",
+       "t": "La règle première est que le bâtiment ne s'effondre pas sur ses occupants, même s'il devient irréparable."
+      }
+     ]
+    },
+    {
+     "titre": "Les grands principes",
+     "lignes": [
+      {
+       "l": "Un sol étudié",
+       "t": "Éviter les sables gorgés d'eau et les remblais mal tassés. S'éloigner des fortes pentes."
+      },
+      {
+       "l": "Une forme simple",
+       "t": "Un volume compact et régulier se déforme de façon homogène. Un bâtiment irrégulier concentre les dégâts à certains endroits."
+      },
+      {
+       "l": "Tout relier",
+       "t": "Fondations, murs, planchers et toit forment un ensemble continu. Les chaînages tiennent les murs aux angles et autour des ouvertures."
+      },
+      {
+       "l": "Se déformer sans rompre",
+       "t": "C'est la ductilité : la structure absorbe de l'énergie en pliant plutôt qu'en cassant."
+      },
+      {
+       "l": "Éviter l'étage fragile",
+       "t": "Un rez-de-chaussée trop ouvert ou monté sur des poteaux trop faibles peut céder en premier."
+      }
+     ]
+    },
+    {
+     "titre": "Isoler et amortir",
+     "lignes": [
+      {
+       "l": "Appuis parasismiques",
+       "t": "Placés entre le bâtiment et ses fondations, souples à l'horizontale, ils laissent le sol bouger dessous. Les oscillations deviennent plus lentes et les efforts diminuent."
+      },
+      {
+       "l": "Amortisseurs",
+       "t": "Ils dissipent une partie de l'énergie."
+      }
+     ]
+    },
+    {
+     "titre": "Règles",
+     "lignes": [
+      {
+       "l": "En France",
+       "t": "Les règles s'appuient sur l'Eurocode 8. Les exigences dépendent de la zone et de l'importance du bâtiment."
+      }
+     ]
+    }
+   ]
+  },
+  "preparation": {
+   "titre": "Se préparer et réagir",
+   "sections": [
+    {
+     "titre": "Avant",
+     "lignes": [
+      {
+       "l": "À la maison",
+       "t": "Repérer un endroit où s'abriter, loin des fenêtres. Fixer les meubles et les appareils lourds. Préparer un kit d'urgence pour 72 heures."
+      }
+     ]
+    },
+    {
+     "titre": "Pendant les secousses",
+     "lignes": [
+      {
+       "l": "À l'intérieur",
+       "t": "S'abriter près d'un mur porteur, d'une structure solide ou sous un meuble solide, loin des fenêtres."
+      },
+      {
+       "l": "À l'extérieur",
+       "t": "S'éloigner des bâtiments, des lignes électriques et de ce qui peut tomber."
+      },
+      {
+       "l": "En voiture",
+       "t": "S'arrêter à distance des bâtiments et rester à l'intérieur."
+      }
+     ]
+    },
+    {
+     "titre": "Après",
+     "lignes": [
+      {
+       "l": "Sortir",
+       "t": "Par les escaliers, jamais par l'ascenseur. S'attendre à des répliques."
+      },
+      {
+       "l": "Sur le littoral",
+       "t": "S'éloigner de la côte et gagner les hauteurs : un tsunami peut suivre."
+      },
+      {
+       "l": "Communiquer",
+       "t": "Éviter de téléphoner pour laisser les réseaux aux secours et suivre les consignes des autorités."
+      }
+     ]
+    },
+    {
+     "titre": "À savoir",
+     "lignes": [
+      {
+       "l": "Consignes officielles",
+       "t": "Ces conseils reprennent ceux du gouvernement français. Dans un autre pays, suivre les consignes locales."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
