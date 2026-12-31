@@ -2156,6 +2156,7 @@ const searchSystem = initSearchSystem({
   revealEntry: (entryId, categoryId) => ficheDossier.revealEntry(entryId, categoryId),
   revealSection: (sectionId, categoryId) => ficheDossier.revealSection(sectionId, categoryId),
   openGenealogyMember: (ownerType, ownerId, memberId) => ficheDeps.openGenealogyMember?.(ownerType, ownerId, memberId),
+  ouvrirEtatHistorique: (meta, annee) => void vueHistorique.ouvrirA(annee, null, meta).catch(signalerEchecChargement),
 });
 // Bouton « ★ Favoris » : ouvre le tableau blanc personnel (src/tableau.ts), chargé au premier clic.
 const ouvrirTableau = tableauDiffere(

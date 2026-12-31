@@ -1,5 +1,12 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2026-12-31 — Repérage dans le temps, style du site, recherche d'un État (demande de Martin)
+- Nouveau repérage : grande année, périodes cliquables (476, 1492, 1789), règle graduée à 3 zooms (`historiqueRepere*.ts`).
+- Mention « carte en construction » et explication des vides ; emblème visible dès le clic sur un État.
+- Recherche d'un État : champ dans la vue historique et résultats « Carte historique » dans la recherche générale (`rechercheHistorique.ts`, `historiqueRechercheModel.ts`) ; « Kin » mène aux Jin.
+- Cliopatria : projet de l'équipe Seshat, évolutif (versions publiées, signalements relus par des historiens), pas un wiki ouvert.
+- Reste : emblèmes manquants, liens frise/fiches/carte, noms traduits et défauts de l'ancien audit.
+
 ## 2026-12-31 — Rome et les Mongols : l'image la plus connue (demande de Martin)
 - Vexillum SPQR (Commons, CC BY 3.0) pour la République romaine, l'Empire romain et les empires d'Occident et d'Orient (le drapeau byzantin du XIVe siècle affiché pour 395–632 est retiré).
 - Empire mongol : dessin du projet (flamme, soleil, lune sur fond bleu) d'après le modèle de Martin.

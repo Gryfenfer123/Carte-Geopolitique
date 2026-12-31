@@ -3,7 +3,7 @@
 // Le choix du drapeau (logique pure) est dans historiqueDrapeauModel.ts ; les données, dans drapeaux.json.
 // ---------------------------------------------------------------------------
 
-import { NATURES, drapeauPourAnnee } from "./historiqueDrapeauModel";
+import { NATURES, cleDrapeau, drapeauPourAnnee } from "./historiqueDrapeauModel";
 import type { Drapeaux } from "./historiqueDrapeauModel";
 import { formatAnnee, formatPeriode } from "./historiqueModel";
 
@@ -34,8 +34,8 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   const p = qid ? drapeauPourAnnee(drapeaux, qid, annee) : null;
   const bloc = el("figure", p ? "fe-drapeau" : "fe-drapeau fe-drapeau-absent");
   if (!p) {
-    bloc.append(el("figcaption", "fe-drapeau-legende", `Aucun drapeau référencé en ${formatAnnee(annee)}`));
-    bloc.title = "Aucun drapeau (daté, ou associé à cet État) n'est référencé pour cette année.";
+    bloc.append(el("figcaption", "fe-drapeau-legende", `Aucun emblème référencé en ${formatAnnee(annee)}`));
+    bloc.title = "Aucun drapeau, blason ou autre emblème n'est encore référencé pour cet État à cette année.";
     return bloc;
   }
   const periode = p[1] === null ? `depuis ${formatAnnee(p[0])}` : formatPeriode(p[0], p[1]);
@@ -70,4 +70,12 @@ export function blocDrapeau(drapeaux: Drapeaux | null, qid: string, annee: numbe
   });
   bloc.append(img, legende);
   return bloc;
+}
+
+/** Remplit (ou rafraîchit) l'emplacement d'emblème de l'encadré posé sur la carte. Une réponse en retard est ignorée. */
+export async function poserEmbleme(place: HTMLElement, qid: string, nomSource: string, annee: number, nomEtat: string): Promise<void> {
+  const demande = `${cleDrapeau(qid, nomSource)}@${annee}`;
+  place.dataset.demande = demande;
+  const drapeaux = await chargerDrapeaux();
+  if (place.dataset.demande === demande) place.replaceChildren(blocDrapeau(drapeaux, cleDrapeau(qid, nomSource), annee, nomEtat));
 }

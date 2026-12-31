@@ -84,13 +84,13 @@ export function installerHistorique(echec: () => void) {
   bouton.addEventListener("click", premiereOuverture);
   return {
     /** Ouvre la vue historique à une année (et sur une zone, si on la connaît) depuis un autre écran. */
-    async ouvrirA(annee: number, boite: import("./historiqueComparaisonModel").Boite | null) {
+    async ouvrirA(annee: number, boite: import("./historiqueComparaisonModel").Boite | null, meta?: number) {
       if (!systeme) {
         const module = await charger();
         bouton.removeEventListener("click", premiereOuverture);
         systeme ??= module.initHistoricalMapSystem(place);
       }
-      systeme.openAt(annee, boite);
+      systeme.openAt(annee, boite, meta);
     },
   };
 }

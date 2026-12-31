@@ -35,6 +35,9 @@ import { zoomPourBoite } from "./historiqueComparaisonModel";
 import type { ActionsFiche } from "./historiqueFiche";
 import L from "leaflet";
 import "./historique.css";
+import { creerRepere } from "./historiqueRepere";
+import { champRechercheEtat } from "./rechercheHistorique";
+import { poserEmbleme } from "./historiqueDrapeau";
 import { cleUnite, couleurEntite, ensembleDeLigne, } from "./historiqueCouleurs";
 import type { CouleursFamilles } from "./historiqueCouleurs";
 import { ANNEE_DE_DEPART, assurerTracesParEtapes, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
@@ -45,7 +48,6 @@ import {
   ANNEE_MIN,
   bornerAnnee,
   decoderTrace,
-  formatAnnee,
   groupeDeLigne,
   lignesALAnnee,
   nomAffiche,
@@ -87,17 +89,16 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     </div>
     <div id="historical-view">
       <div id="historical-topbar">
-        <h2 id="historical-title">Vue historique</h2>
+        <div class="historique-tete">
+          <h2 id="historical-title">Vue historique</h2>
+          <span class="historique-chantier" title="Les frontières viennent de Cliopatria (Seshat), une base collective encore en évolution">Carte en construction</span>
+        </div>
         <div id="historical-toolbar">
-          <div class="historique-rangee">
-            <input type="range" id="historical-slider" min="${ANNEE_MIN}" max="${ANNEE_MAX}" value="${ANNEE_DE_DEPART}" step="1" aria-label="Année">
-            <span id="historical-slider-year"></span>
-          </div>
           <div class="historique-rangee historique-commandes">
             <span class="historique-groupe">
-              ${[-100, -10, -1].map((p) => `<button type="button" data-pas="${p}" title="Reculer de ${-p} an${-p > 1 ? "s" : ""}">−${-p}</button>`).join("")}
+              ${[-10, -1].map((p) => `<button type="button" data-pas="${p}" title="Reculer de ${-p} an${-p > 1 ? "s" : ""}">−${-p}</button>`).join("")}
               <label class="historique-annee">Année <input type="number" id="historical-year-input" min="${ANNEE_MIN}" max="${ANNEE_MAX}" step="1" title="Négatif = avant J.-C. (ex. −500)"></label>
-              ${[1, 10, 100].map((p) => `<button type="button" data-pas="${p}" title="Avancer de ${p} an${p > 1 ? "s" : ""}">+${p}</button>`).join("")}
+              ${[1, 10].map((p) => `<button type="button" data-pas="${p}" title="Avancer de ${p} an${p > 1 ? "s" : ""}">+${p}</button>`).join("")}
             </span>
             <span class="historique-groupe">
               <button type="button" id="historical-play" title="Faire défiler les années">▶ Lecture</button>
@@ -111,7 +112,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       <div id="historical-map-container">
         <div id="historical-info" hidden></div>
       </div>
-      <p id="historical-slider-hint" class="muted">Les frontières, noms et dates du passé sont débattus par les historiens : ces cartes montrent une version possible.</p>
+      <p id="historical-slider-hint" class="muted">Carte en construction et en évolution : un territoire vide ne veut pas dire qu'il n'y avait personne, seulement qu'il n'est pas encore renseigné. Les frontières, noms et dates du passé sont débattus par les historiens : ces cartes montrent une version possible.</p>
     </div>
   `;
   // Le bouton existe déjà (créé au démarrage par main.ts) : on ne le recrée pas.
@@ -128,14 +129,17 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   let coucheEtiquettes: L.LayerGroup | null = null;
   let visibles: Visible[] = [];
   let groupeSelectionne: string | null = null;
+  let majEmbleme: (() => void) | null = null; // l'emblème de l'encadré suit l'année
+  let aChoisir: number | null = null; // État à montrer après le prochain dessin (recherche)
   let jeton = 0; // une réponse réseau en retard ne doit pas écraser un affichage plus récent
   let enChargement = false;
   let minuterie: number | undefined;
   let lecture: number | undefined;
   const decodes = new Map<number, TraceDecodee>();
 
-  const etiquetteAnnee = $("historical-slider-year");
-  const curseur = $<HTMLInputElement>("historical-slider");
+  const repere = creerRepere(ANNEE_MIN, ANNEE_MAX, (an, immediat) => definirAnnee(an, immediat));
+  $("historical-toolbar").prepend(repere.element);
+  racine.querySelector(".historique-commandes")!.prepend(champRechercheEtat((meta, an) => openAt(an, null, meta)));
   const champAnnee = $<HTMLInputElement>("historical-year-input");
 
   function decoder(idTrace: number, brut: number[][][]): TraceDecodee {
@@ -229,10 +233,11 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     const posees: { x0: number; y0: number; x1: number; y1: number }[] = [];
     for (const v of visibles) {
       const largeurTexte = v.nom.length * 6.3 + 10;
+      // Un nom peut déborder un peu d'un petit territoire : les chevauchements sont de toute façon écartés (plus bas).
       const [[sud, ouest], [nord, est]] = v.decode.boite;
       const a = carte.latLngToContainerPoint([nord, ouest]);
       const b = carte.latLngToContainerPoint([sud, est]);
-      if (Math.abs(b.x - a.x) < largeurTexte || Math.abs(b.y - a.y) < 18) continue;
+      if (Math.abs(b.x - a.x) < Math.min(largeurTexte * 0.55, 60) || Math.abs(b.y - a.y) < 13) continue;
       const c = carte.latLngToContainerPoint(v.decode.centre);
       const boite = { x0: c.x - largeurTexte / 2, x1: c.x + largeurTexte / 2, y0: c.y - 9, y1: c.y + 9 };
       if (posees.some((p) => boite.x0 < p.x1 && boite.x1 > p.x0 && boite.y0 < p.y1 && boite.y1 > p.y0)) continue;
@@ -260,7 +265,12 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     const bouton = boutonFiche({ meta: ligne[0], annee }, actionsDeLaFiche());
     bouton.className = "btn-primary historique-fiche-bouton";
     bouton.textContent = "Fiche d'État";
-    fiche.append(titre, bouton);
+    const embleme = document.createElement("div");
+    embleme.className = "historique-embleme";
+    const meta = idx.meta[ligne[0]];
+    majEmbleme = () => void poserEmbleme(embleme, meta[2], idx.noms[meta[0]], annee, titre.textContent!);
+    majEmbleme();
+    fiche.append(titre, embleme, bouton);
     const fermer = document.createElement("button");
     fermer.type = "button";
     fermer.className = "close-x";
@@ -276,21 +286,38 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     return {
       voirSurLaCarte: ({ annee: an, boite }) => {
         definirAnnee(an, true);
-        if (!boite || !carte) return;
-        // Cette carte n'a que des zooms entiers et Leaflet arrondit vers le bas : un zoom d'ajustement de 5,98 donnerait 5 (État deux fois trop
-        // petit). On tolère un petit dépassement (0,15 niveau, que la marge de 12 % de la zone absorbe) plutôt que de reculer d'un niveau entier.
-        const taille = carte.getSize();
-        const zoom = Math.max(1, Math.min(7, Math.floor(zoomPourBoite(boite, taille.x, taille.y, 48) + 0.15)));
-        const centre = carte.unproject(carte.project(L.latLng(boite[0]), zoom).add(carte.project(L.latLng(boite[1]), zoom)).divideBy(2), zoom);
-        carte.setView(centre, zoom);
+        if (boite) cadrer(boite);
       },
       comparer: ({ unite, anneeA, anneeB }) => void ouvrirComparaisonDifferee({ annee: anneeA, anneeB, bornes: null, unite: unite ?? undefined }),
     };
   }
 
+  /** Depuis une recherche : cadre l'État demandé et ouvre son encadré, une fois la carte de l'année dessinée. */
+  function montrerEtat(idx: HistoriqueIndex, meta: number) {
+    const v = visibles.find((x) => x.ligne[0] === meta);
+    aChoisir = null;
+    if (!v) return;
+    // Après le cadrage par région que fait activer() à la première ouverture.
+    window.setTimeout(() => {
+      cadrer(v.decode.boite);
+      selectionner(idx, v.ligne, v.groupe);
+    }, 120);
+  }
+
+  function cadrer(boite: Boite) {
+    if (!carte) return;
+    // Cette carte n'a que des zooms entiers et Leaflet arrondit vers le bas : un zoom d'ajustement de 5,98 donnerait 5 (État deux fois trop
+    // petit). On tolère un petit dépassement (0,15 niveau, que la marge de 12 % de la zone absorbe) plutôt que de reculer d'un niveau entier.
+    const taille = carte.getSize();
+    const zoom = Math.max(1, Math.min(7, Math.floor(zoomPourBoite(boite, taille.x, taille.y, 48) + 0.15)));
+    const centre = carte.unproject(carte.project(L.latLng(boite[0]), zoom).add(carte.project(L.latLng(boite[1]), zoom)).divideBy(2), zoom);
+    carte.setView(centre, zoom);
+  }
+
   function fermerFiche() {
     const ancien = groupeSelectionne;
     groupeSelectionne = null;
+    majEmbleme = null;
     if (ancien) surligner(ancien, false);
     $("historical-info").hidden = true;
   }
@@ -308,7 +335,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
   async function afficher(an: number) {
     const mon = ++jeton;
     enChargement = true;
-    etiquetteAnnee.classList.add("loading");
+    repere.chargement(true);
     try {
       // Les trois petits fichiers se téléchargent en même temps (et sont souvent déjà là : voir historiqueAnticipation.ts).
       [index, nomsFr, couleursFam] = await Promise.all([chargerIndex(), chargerNomsFr(), chargerCouleurs()]);
@@ -332,6 +359,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
       if (mon !== jeton) return; // une sélection plus récente a pris le dessus
       dessiner(idx, lignes);
       montrerErreur(false);
+      if (aChoisir !== null) montrerEtat(idx, aChoisir);
       void precharger(idx, an, mon);
     } catch (err) {
       if (mon !== jeton) return;
@@ -340,7 +368,7 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
     } finally {
       if (mon === jeton) {
         enChargement = false;
-        etiquetteAnnee.classList.remove("loading");
+        repere.chargement(false);
       }
     }
   }
@@ -356,9 +384,9 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   function definirAnnee(valeur: number, immediat = false) {
     annee = bornerAnnee(valeur);
-    curseur.value = String(annee);
     champAnnee.value = String(annee);
-    etiquetteAnnee.textContent = formatAnnee(annee);
+    repere.afficher(annee);
+    majEmbleme?.();
     if (!actif) return;
     window.clearTimeout(minuterie);
     if (immediat) void afficher(annee);
@@ -408,7 +436,6 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   $("historical-toggle-btn").addEventListener("click", () => (actif ? desactiver() : activer()));
   $("historical-view-close").addEventListener("click", desactiver);
-  curseur.addEventListener("input", () => definirAnnee(parseInt(curseur.value, 10)));
   champAnnee.addEventListener("change", () => {
     const n = parseInt(champAnnee.value, 10);
     definirAnnee(Number.isNaN(n) ? annee : n, true);
@@ -451,7 +478,8 @@ export function initHistoricalMapSystem(ancre?: ChildNode) {
 
   // Point d'extension pour le lien date ↔ vue historique (demande de Martin du 2026-10-06 : cliquer
   // une date dans une fiche ou une frise ouvre la carte à cette époque) — câblage prévu plus tard.
-  function openAt(an: number, boite: Boite | null = null) {
+  function openAt(an: number, boite: Boite | null = null, meta?: number) {
+    aChoisir = meta ?? null;
     definirAnnee(an, true); // si la vue est déjà ouverte, ceci l'affiche ; sinon activer() s'en charge
     activer();
     // Après le cadrage par région que fait activer() à la première ouverture.
