@@ -19,6 +19,7 @@ import sources as s  # noqa: E402
 import tiers as t  # noqa: E402
 import refugies as r  # noqa: E402
 import crises as k  # noqa: E402
+import minerais_2026 as mi
 import ressources as n  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -184,6 +185,7 @@ PLAN = {
     "part_cuivre": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("copper")), None, AUCUN, 0, 0, {}),
     "part_nickel": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("nickel")), None, AUCUN, 0, 0, {}),
     "part_graphite": (S("US Geological Survey, Mineral Commodity Summaries 2026", n.USGS_PAGE, n.part_mondiale("graphite (natural)")), None, AUCUN, 0, 0, {}),
+    **{f[0]: (S(f[4], f[5], f[6]), None, AUCUN, 0, 0, {}) for f in mi.FICHES},
     "rentes_ressources_pct_pib": (S("Banque mondiale", "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS", lambda: s.wb("NY.GDP.TOTL.RT.ZS")), None, AUCUN, 0, 0, {}),
     "exports_combustibles_pct": (S("Banque mondiale", "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN", lambda: s.wb("TX.VAL.FUEL.ZS.UN")), None, AUCUN, 0, 0, {}),
     "exports_minerais_pct": (S("Banque mondiale", "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN", lambda: s.wb("TX.VAL.MMTL.ZS.UN")), None, AUCUN, 0, 0, {}),
