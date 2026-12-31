@@ -18,12 +18,11 @@ export type DirectoryApi = {
   country(iso3: string): CountryInfo | null;
   isHighlighted(id: string): boolean;
   setHighlighted(id: string, on: boolean): void;
+  /** Montrée en ouvrant sa page : remplacée par la suivante tant qu'on n'a rien choisi. */
+  previewOnMap(id: string): void;
   focusOrg(id: string): void;
   clearHighlights(): void;
   highlightedCount(): number;
-  /** « Superposer » : plusieurs organisations à la fois sur la carte (sinon une seule, la dernière choisie). */
-  isSuperposing(): boolean;
-  setSuperposing(on: boolean): void;
   openDossier(id: string): void;
   canEdit(): boolean;
   editingId(): string | null;
@@ -141,19 +140,6 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     return box;
   }
 
-  function superposeButton(): HTMLElement {
-    const b = el("button", "gd-appearance-btn", "Superposer");
-    b.type = "button";
-    const on = api.isSuperposing();
-    b.setAttribute("aria-pressed", String(on));
-    b.title = on ? "Plusieurs organisations à la fois sur la carte. Cliquer pour n'en garder qu'une." : "Afficher plusieurs organisations à la fois sur la carte";
-    b.addEventListener("click", () => {
-      api.setSuperposing(!api.isSuperposing());
-      render();
-    });
-    return b;
-  }
-
   function styleRow(): HTMLElement {
     const wrap = el("div", "gd-styles");
     wrap.appendChild(el("div", "gd-styles-title", "Aspect sur la carte"));
@@ -203,7 +189,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     axes.setAttribute("role", "group");
     axes.setAttribute("aria-label", "Classement des organisations");
     const tools = el("div", "gd-tools");
-    tools.append(superposeButton(), appearance());
+    tools.append(appearance());
     host.append(axes, tools);
 
     const clear = el("button", "gd-clear");
@@ -216,7 +202,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     paintClear = () => {
       const n = api.highlightedCount();
       clear.hidden = n === 0;
-      clear.textContent = "Effacer le surlignage de la carte (" + n + ")";
+      clear.textContent = n > 1 ? "Tout retirer de la carte (" + n + " organisations)" : "Retirer de la carte";
     };
     paintClear();
 
@@ -286,13 +272,13 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     eye.innerHTML = EYE_SVG;
     const on = api.isHighlighted(o.id);
     eye.setAttribute("aria-pressed", String(on));
-    eye.title = on ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
+    eye.title = on ? "Retirer de la carte" : "Ajouter à la carte";
     eye.setAttribute("aria-label", eye.title);
     if (o.members.size === 0) eye.style.visibility = "hidden";
     eye.dataset.org = o.id;
     eye.addEventListener("click", () => {
       api.setHighlighted(o.id, !api.isHighlighted(o.id));
-      // On ne redessine pas la liste : on met à jour tous les yeux sur place (un seul groupe à la fois : l'ancien s'éteint).
+      // On ne redessine pas la liste : on met à jour les yeux sur place.
       paintEyes();
       paintClear();
     });
@@ -305,7 +291,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     host.querySelectorAll<HTMLButtonElement>(".gd-eye").forEach((eye) => {
       const on = api.isHighlighted(eye.dataset.org || "");
       eye.setAttribute("aria-pressed", String(on));
-      eye.title = on ? "Ne plus surligner sur la carte" : "Surligner sur la carte";
+      eye.title = on ? "Retirer de la carte" : "Ajouter à la carte";
       eye.setAttribute("aria-label", eye.title);
     });
   }
@@ -354,7 +340,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     host.appendChild(actions);
     if (aDesMembres) {
       const tools = el("div", "gd-tools");
-      tools.append(superposeButton(), appearance());
+      tools.append(appearance());
       host.appendChild(tools);
     }
 
@@ -391,7 +377,7 @@ export function createGroupDirectory(host: HTMLElement, api: DirectoryApi) {
     const backToList = id === null;
     selectedId = id;
     if (id) {
-      api.setHighlighted(id, true);
+      api.previewOnMap(id);
       api.focusOrg(id);
     }
     render();

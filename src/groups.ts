@@ -163,10 +163,17 @@ export function initGroupsSystem(deps: {
   legendHost.setAttribute("aria-label", "Légende des organisations surlignées");
   root.appendChild(legendHost);
   while (root.firstChild) document.body.appendChild(root.firstChild);
-  const legend = createGroupLegend(legendHost, (id) => {
-    setHighlighted(id, false);
-    if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
-  });
+  const legend = createGroupLegend(
+    legendHost,
+    (id) => {
+      setHighlighted(id, false);
+      if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
+    },
+    () => {
+      clearHighlights();
+      if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
+    },
+  );
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const banner = document.getElementById("link-banner");
   function showBanner(text: string) {
@@ -615,27 +622,32 @@ export function initGroupsSystem(deps: {
     const c = deps.getAllCountries().find((x) => x.isoA3 === iso3);
     return c ? { name: frenchCountryName(c.name), slug: c.slug, iso2: c.iso2 } : null;
   }
-  // Une seule organisation à la fois sur la carte, sauf si « Superposer » est enclenché (Martin, 2026-12-31).
-  let superposing = false;
-  function showOnMap(id: string) {
-    if (!superposing) visibleGroups.clear();
-    visibleGroups.add(id);
-  }
-  function setSuperposing(on: boolean) {
-    superposing = on;
-    if (on || visibleGroups.size < 2) return;
-    const last = Array.from(visibleGroups).pop()!;
-    visibleGroups.clear();
-    visibleGroups.add(last);
+  // Les organisations s'ajoutent les unes aux autres sur la carte (Martin, 2026-12-31). Seule exception : celle
+  // montrée en ouvrant simplement sa page cède la place à la suivante, pour ne pas les empiler sans le vouloir.
+  let previewId: string | null = null;
+  function redrawMap() {
     renderGroupHighlights();
     deps.onVisibleGroupsChanged?.();
   }
+  // Choix explicite (œil, « Voir sur la carte », ×) : tout ce qui est affiché est désormais gardé.
   function setHighlighted(id: string, on: boolean) {
+    previewId = null;
     // Rien à colorier pour un organisme sans États membres (ex. UNICEF) : pas d'entrée en légende.
-    if (on && groupDocs.get(id)?.members.size !== 0) showOnMap(id);
+    if (on && groupDocs.get(id)?.members.size !== 0) visibleGroups.add(id);
     else visibleGroups.delete(id);
-    renderGroupHighlights();
-    deps.onVisibleGroupsChanged?.();
+    redrawMap();
+  }
+  function previewOnMap(id: string) {
+    if (visibleGroups.has(id) || !groupDocs.get(id)?.members.size) return;
+    if (previewId) visibleGroups.delete(previewId);
+    previewId = id;
+    visibleGroups.add(id);
+    redrawMap();
+  }
+  function clearHighlights() {
+    previewId = null;
+    visibleGroups.clear();
+    redrawMap();
   }
   function toggleEditor(id: string) {
     if (expandedGroupId === id) {
@@ -663,15 +675,10 @@ export function initGroupsSystem(deps: {
     country: countryInfo,
     isHighlighted: (id) => visibleGroups.has(id),
     setHighlighted,
+    previewOnMap,
     focusOrg,
-    clearHighlights: () => {
-      visibleGroups.clear();
-      renderGroupHighlights();
-      deps.onVisibleGroupsChanged?.();
-    },
+    clearHighlights,
     highlightedCount: () => visibleGroups.size,
-    isSuperposing: () => superposing,
-    setSuperposing,
     openDossier: (id) => {
       const gr = groupDocs.get(id);
       if (!gr) return;
@@ -824,7 +831,7 @@ export function initGroupsSystem(deps: {
     const categoryId = catSelect.value || null;
     const id = newGroupId();
     groupDocs.set(id, { id, name, color, category_id: categoryId, created_by: session.user.id, members: new Set(), status: new Map() });
-    showOnMap(id);
+    visibleGroups.add(id);
     nameInput.value = "";
     renderGroupsPanel();
     status.textContent = "Enregistrement…";
@@ -862,7 +869,7 @@ export function initGroupsSystem(deps: {
     });
     items.forEach((it) => (it.slots = perCountry.get(it.iso3) ?? 1));
     setGroupsActive(items.length > 0);
-    legend.render(visibleOrgs);
+    legend.render(visibleOrgs, items.some((it) => it.slot > 0));
     // Aspect « Drapeaux » : chaque pays est rempli par son drapeau, cadré sur son plus grand morceau (src/groupFlags.ts).
     // Le contour (dessiné ensuite) a la couleur de l'organisation ; un pays dans plusieurs organisations a un contour par organisation.
     const outlines = deps.gGroupsLayer.node();
@@ -1055,10 +1062,8 @@ export function initGroupsSystem(deps: {
     // Liste « Affiché sur la carte » (src/couchesActives.ts) : compter et tout retirer.
     highlightedCount: () => visibleGroups.size,
     clearHighlights: () => {
-      visibleGroups.clear();
-      renderGroupHighlights();
+      clearHighlights();
       if ($("groups-panel").classList.contains("open")) renderGroupsPanel();
-      deps.onVisibleGroupsChanged?.();
     },
     renderFicheGroups: renderFicheGroupsWidget,
     // Pour la recherche unifiée (src/search.ts) — porté de
