@@ -22,8 +22,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const erreurs = [];
 
 const fichiers = execFileSync("git", ["ls-files", "-z"], { cwd: racine, encoding: "utf8" })
@@ -96,7 +97,7 @@ for (const f of fichiers) {
 // 5. Numéros de migration uniques ---------------------------------------------
 // Anciennes migrations (v1 à v60) : supabase/schema_vN.sql, un seul compteur.
 // Nouvelles : supabase/<chantier>/<chantier>_vN.sql, un compteur PAR chantier.
-const chantiers = new Set(["arbres", "frises", "carte", "historique", "acces", "groupes", "dossiers", "indicateurs", "listes", "design", "comparateur", "optimisation", "hemicycles", "favoris", "devises", "unesco", "onu", "images", "merveilles", "chimie", "langues", "plans", "securite", "biologie", "sciences", "astronomie", "actualites", "cellule", "accueil"]);
+const chantiers = new Set(["arbres", "frises", "carte", "historique", "acces", "groupes", "dossiers", "indicateurs", "listes", "design", "comparateur", "optimisation", "hemicycles", "favoris", "devises", "unesco", "onu", "images", "merveilles", "chimie", "langues", "plans", "securite", "biologie", "sciences", "astronomie", "actualites", "cellule", "accueil", "anatomie"]);
 const parNumero = new Map();
 for (const f of fichiers) {
   let cle = null;
