@@ -18,11 +18,9 @@ résultat reste solide, relisable par un développeur, et que chaque session rep
 
 ## 1. Avant de commencer une session
 
-1. Lire `CLAUDE.md`, puis `docs/ARCHITECTURE.md` et `docs/DECISIONS.md`, puis `docs/CHANTIERS.md` et le journal
-   de son chantier (`docs/chantiers/`). Une conversation = un chantier ; `git pull --rebase` avant chaque push.
-2. Pour les frises : `docs/specs/frises-chronologiques.md` (document de référence).
-3. Pour la base : `docs/BASE_DE_DONNEES.md`.
-4. Vérifier l'état réel : `git log --oneline -10`, `git status`. **Ne pas se fier à un résumé de
+1. Suivre « Quoi lire » de `CLAUDE.md` (rien de plus que ce que la tâche demande). Une conversation = un chantier ;
+   `git pull --rebase` avant chaque push.
+2. Vérifier l'état réel : `git log --oneline -10`, `git status`. **Ne pas se fier à un résumé de
    session** : ils vieillissent (l'ancien `PORT_STATUS` citait des fonctions déjà retirées).
 
 ## 2. Git : jamais d'envoi manuel de fichiers

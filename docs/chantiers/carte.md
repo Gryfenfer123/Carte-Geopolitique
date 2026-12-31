@@ -127,3 +127,4 @@ Demande de Martin : le bouton était ovale (style du petit bouton rond « crayon
 - (jour) Énergie : couche « Passages maritimes (volumes) » (EIA, 8 passages, pétrole et GNL par année).
 
 - 2026-12-30 (Global 4, demande n° 18) — « Les symboles ne grandissent pas » : le grossissement (1,12 à 1,7) était trop faible. Désormais 1 en vue monde, 2,5 au zoom 8 (`tailleSymbolesModel.ts`) ; les casques de l’ONU suivent aussi.
+- 2026-12-31 Ressources : 14 mines d'uranium ajoutées (Kazakhstan 12, Cigar Lake, Honeymoon), total 35, toujours partiel. Prochaine étape : Russie, Ouzbékistan, diamants de Russie (coordonnées à sourcer).
