@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ajoute à public/data/raw/ressources/ : or, argent, cuivre, zinc, nickel, chrome, bauxite.
+"""Ajoute à public/data/raw/ressources/ : or, argent, cuivre, zinc, nickel, chrome, bauxite, plomb, molybdène, tungstène.
 
 Source : ICMM, « Global Mining Dataset Version 2 » (novembre 2026), © ICMM, licence CC BY 4.0
 https://www.icmm.com/website/data/2026/global-mining-dataset-2.xlsx (7 270 sites : mines, usines, fonderies, raffineries).
@@ -12,7 +12,8 @@ import json, subprocess, pathlib, sys, collections, os, tempfile
 
 URL = "https://www.icmm.com/website/data/2026/global-mining-dataset-2.xlsx"
 RAC = pathlib.Path(__file__).resolve().parents[2]
-RESSOURCE = {"gold": "or", "silver": "argent", "copper": "cuivre", "zinc": "zinc", "nickel": "nickel", "chromite": "chrome", "bauxite": "bauxite"}
+RESSOURCE = {"gold": "or", "silver": "argent", "copper": "cuivre", "zinc": "zinc", "nickel": "nickel", "chromite": "chrome", "bauxite": "bauxite",
+             "lead": "plomb", "molybdenum": "molybdene", "tungsten": "tungstene"}
 AUTRES = dict(RESSOURCE, iron="fer", manganese="manganese", cobalt="cobalt", lithium="lithium", graphite="graphite", uranium="uranium", diamond="diamant")
 CONF = {"High": "élevé (plusieurs sources, ou source fiable unique)", "Moderate": "moyen (une seule source fiable)"}
 TYPE = {"Mine": "mine", "Plant": "usine de traitement", "Smelter": "fonderie", "Refinery": "raffinerie", "Steel Plant": "aciérie"}
@@ -38,7 +39,7 @@ def main():
     for x in d:
         if "Mine" not in x["Asset Type"]:
             continue
-        cles = [c for c in (x["Primary Commodity"], x["Secondary Commodity"]) if ok(c)]
+        cles = [c.strip() for c in (x["Primary Commodity"], x["Secondary Commodity"]) if ok(c)]
         cible = [RESSOURCE[c] for c in cles if c in RESSOURCE]
         if not cible:
             continue
@@ -62,7 +63,6 @@ def main():
         assert len({e["k"] for e in l}) == len(l)
         (dossier / f"{rid}.json").write_text(json.dumps(l, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index[rid] = len(l)
-    index.pop("diamant", None)  # l'ICMM n'a que 8 mines de diamant : incomplet, donc rien d'affiché
     (dossier / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     print({r: index[r] for r in RESSOURCE.values()}, "exclus :", dict(exclus))
 
