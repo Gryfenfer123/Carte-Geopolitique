@@ -108,3 +108,6 @@ Aucune donnée ajoutée : on a **retiré** 79 entrées de liens (123 champs de l
 | Écriture ajoutée | Nom dans la carte | Source | Fiabilité |
 |---|---|---|---|
 | Kin | Grands Jin (dynastie jurchen, 1115-1234) | Encyclopædia Universalis, entrée « JIN ou KIN, dynastie de la Chine du Nord (1115-1234) » : https://www.universalis.fr/index/jin-kin/ | Encyclopédie de référence ; sert seulement à retrouver l'État, aucun texte repris |
+
+## Emblèmes, lot 2 (2026-12-31)
+Lignes et liens : `historique_drapeaux.md`. Fiabilité : « source unique » = seule la page du fichier sur Commons a été lue (attribution d'usage courant, non recoupée). Recoupées : royal.uk (Union Jack, 1801) et elysee.fr (tricolore), organismes officiels ; bar.admin.ch (croix suisse, 1814 et 1889), Archives fédérales ; iranicaonline.org, encyclopédie universitaire ; crwflags.com (FOTW), association de vexillologie ; medievalists.net, vulgarisation. FOTW signale pour le Portugal le retrait de la croix de l'Ordre du Christ sous Jean III (1521). Licences lues sur Commons : libres (Géorgie : GFDL / CC BY-SA ; Timourides : GFDL).

@@ -8,11 +8,12 @@ Fichier **généré** par `scripts/historique/generer_doc_drapeaux.py` (ne pas l
 
 Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (réponse Wikidata), `commons_drapeaux_brut.json` (réponse Commons), `drapeaux_ecartes.json` (énoncés écartés et raison). **Emblèmes** (bannière, étendard, blason, emblème, sceau) : un fichier n'est retenu que si Wikidata (P41, P94, P158) ET l'encadré (infobox) de l'article Wikipédia de l'État donnent le même fichier ; données brutes `wikidata_emblemes_brut.json`, `wikipedia_infobox_brut.json` ; résultat `emblemes_candidats.json`.
 
-## Drapeaux retenus : 789 périodes pour 588 États
+## Drapeaux retenus : 823 périodes pour 603 États
 
 | État (nom Cliopatria) | Identifiant Wikidata | Période | Nature | Fichier Commons | Licence |
 |---|---|---|---|---|---|
 | Abbasid Caliphate / Abbasid Caliphate/Buyid Dynasty | Q12536 | 750–1259 | drapeau associé (non daté) | [Black flag](https://commons.wikimedia.org/wiki/File:Black_flag.svg) | PD-shape |
+| Achaemenid Empire | Q389688 | -700–… | reconstitution moderne | [Standard of Cyrus the Great](https://commons.wikimedia.org/wiki/File:Standard_of_Cyrus_the_Great.svg) | PD-self |
 | Adal Sultanate / Sultanate of Harar | Q2365048 | 1415–1578 | drapeau associé (non daté) | [Flag of Adal Sultanate](https://commons.wikimedia.org/wiki/File:Flag_of_Adal_Sultanate.svg) | PD-shape |
 | Afghanistan | Q889 | 1978–1978 | drapeau daté | [Flag of Afghanistan (1978)](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%281978%29.svg) | PD-shape |
 | Afghanistan | Q889 | 1980–1987 | drapeau daté | [Flag of Afghanistan (1980–1987)](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%281980%E2%80%931987%29.svg) | PD-Afghanistan |
@@ -38,6 +39,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Arab Republic of Egypt / Republic of Egypt | Q79 | 1972–1984 | drapeau daté | [Flag of Egypt (1972–1984)](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_%281972%E2%80%931984%29.svg) | PD-self |
 | Arab Republic of Egypt / Republic of Egypt | Q79 | 1984–… | drapeau daté | [Flag of Egypt](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Arab Socialist Ba'ath Party | Q16243030 | 1967–1972 | drapeau associé (non daté) | [Flag of the Ba'ath Party](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ba%27ath_Party.svg) | PD-Syria |
+| Argentine Confederation | Q832554 | -700–… | drapeau daté — source unique | [Flag of the Argentine Confederation](https://commons.wikimedia.org/wiki/File:Flag_of_the_Argentine_Confederation.svg) | PD-old-100 |
 | Argentine Republic | Q414 | 1812–1985 | drapeau daté | [Flag of Argentina (civil)](https://commons.wikimedia.org/wiki/File:Flag_of_Argentina_%28civil%29.svg) | PD-Argentina |
 | Argentine Republic | Q414 | 1985–… | drapeau daté — source unique | [Flag of Argentina](https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Armenia / Republic of Armenia | Q399 | 1990–… | drapeau daté | [Flag of Armenia](https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
@@ -45,6 +47,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Ashikaga Shogunate | Q1154406 | 1336–1571 | blason (non daté) | [Ashikaga mon](https://commons.wikimedia.org/wiki/File:Ashikaga_mon.svg) | Cc-by-sa-3.0 |
 | Austrian Empire | Q131964 | 1804–1866 | drapeau associé (non daté) | [Flag of the Habsburg Monarchy](https://commons.wikimedia.org/wiki/File:Flag_of_the_Habsburg_Monarchy.svg) | PD-shape |
 | Ayutthaya Kingdom | Q841364 | 1350–1766 | drapeau associé (non daté) | [Flag of Thailand (Ayutthaya period)](https://commons.wikimedia.org/wiki/File:Flag_of_Thailand_%28Ayutthaya_period%29.svg) | PD-geometry |
+| Ayyubid Sultanate | Q180114 | -700–… | reconstitution moderne — source unique | [Flag of Ayyubid Dynasty](https://commons.wikimedia.org/wiki/File:Flag_of_Ayyubid_Dynasty.svg) | PD-ineligible |
 | Azerbaijan Democratic Republic / Republic of Azerbaijan | Q227 | 1991–2013 | drapeau daté | [Flag of Azerbaijan (1991–2013)](https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan_%281991%E2%80%932013%29.svg) | PD-shape |
 | Azerbaijan Democratic Republic / Republic of Azerbaijan | Q227 | 2013–… | drapeau daté | [Flag of Azerbaijan](https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Aztec Triple Alliance | Q2608489 | 1429–1520 | drapeau associé (non daté) | [Glyphs for the member States of the Aztec Triple Alliance](https://commons.wikimedia.org/wiki/File:Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg) | cc-by-sa-4.0 |
@@ -70,11 +73,16 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Brazilian Republic / Federated Republic of Brazil / Republic of Brazil / Unitary State of Brazil | Q155 | 1960–1968 | drapeau daté | [Flag of Brazil (1960–1968)](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_%281960%E2%80%931968%29.svg) | PD-BrazilGov |
 | Brazilian Republic / Federated Republic of Brazil / Republic of Brazil / Unitary State of Brazil | Q155 | 1968–1992 | drapeau daté | [Flag of Brazil (1968–1992)](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_%281968%E2%80%931992%29.svg) | PD-old |
 | Brazilian Republic / Federated Republic of Brazil / Republic of Brazil / Unitary State of Brazil | Q155 | 1992–… | drapeau daté | [Flag of Brazil](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| British Africa | Q179848 | -700–… | drapeau associé (non daté) | [Flag of the United Kingdom (3-5)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | PD-UKGov |
 | British Cape Colony | Q370736 | 1876–1910 | drapeau daté | [Flag of the Cape Colony (1876–1910)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cape_Colony_%281876%E2%80%931910%29.svg) | cc-by-sa-4.0 |
+| British Colonial Empire / British Empire | Q8680 | -700–1801 | drapeau daté — source unique | [Flag of Great Britain (1707–1800)](https://commons.wikimedia.org/wiki/File:Flag_of_Great_Britain_%281707%E2%80%931800%29.svg) | PD-UKGov |
+| British Colonial Empire / British Empire | Q8680 | 1801–… | drapeau daté | [Flag of the United Kingdom (3-5)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | PD-UKGov |
 | British East Africa | Q876185 | 1921–1963 | drapeau daté | [Flag of Kenya (1921–1963)](https://commons.wikimedia.org/wiki/File:Flag_of_Kenya_%281921%E2%80%931963%29.svg) | cc-by-sa-3.0 |
 | British Gold Coast | Q503623 | 1877–1957 | drapeau daté | [Flag of the Gold Coast (1877–1957)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Gold_Coast_%281877%E2%80%931957%29.svg) | PD-self |
+| British Raj | Q129286 | -700–… | drapeau associé (non daté) | [Flag of the United Kingdom (3-5)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | PD-UKGov |
 | Burkina Faso | Q965 | 1984–… | drapeau daté | [Flag of Burkina Faso](https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Burma / Union of Myanmar | Q836 | 2010–… | drapeau daté | [Flag of Myanmar](https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Byzantine Empire | Q112039853 | -700–… | reconstitution moderne | [Byzantine Palaiologos Eagle](https://commons.wikimedia.org/wiki/File:Byzantine_Palaiologos_Eagle.svg) | Cc-by-sa-4.0 |
 | California Republic | Q17557 | 1846–1847 | drapeau associé (non daté) | [First Bear Flag of California (1846)](https://commons.wikimedia.org/wiki/File:First_Bear_Flag_of_California_%281846%29.svg) | PD-US |
 | Cambodia / Kingdom of Cambodia | Q424 | 1970–1975 | drapeau daté | [Flag of the Khmer Republic](https://commons.wikimedia.org/wiki/File:Flag_of_the_Khmer_Republic.svg) | PD-self |
 | Cambodia / Kingdom of Cambodia | Q424 | 1979–1989 | drapeau daté | [Flag of the People's Republic of Kampuchea](https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_Kampuchea.svg) | PD-CambodiaGov |
@@ -163,7 +171,8 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Duchy of Bavaria | Q47261 | 1260–1805 | drapeau associé (non daté) | [Rautenflagge (24 Rauten)](https://commons.wikimedia.org/wiki/File:Rautenflagge_%2824_Rauten%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Duchy of Benevento | Q267816 | 577–1084 | blason (non daté) | [Lombard Calvary cross potent (transparent)](https://commons.wikimedia.org/wiki/File:Lombard_Calvary_cross_potent_%28transparent%29.png) | cc-by-sa-4.0 |
 | Duchy of Bohemia | Q2162698 | 896–1002 | blason (non daté) | [Přemyslovci erb](https://commons.wikimedia.org/wiki/File:P%C5%99emyslovci_erb.svg) | PD-old |
-| Duchy of Brittany | Q71747 | 1316–1491 | blason (non daté) | [Arms of Jean III de Bretagne](https://commons.wikimedia.org/wiki/File:Arms_of_Jean_III_de_Bretagne.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Duchy of Brittany | Q71747 | -700–1316 | blason (non daté) — source unique | [Armoiries Bretagne - Arms of Brittany](https://commons.wikimedia.org/wiki/File:Armoiries_Bretagne_-_Arms_of_Brittany.svg) | PD-self |
+| Duchy of Brittany | Q71747 | 1316–1491 | blason (non daté) | [Arms of Jean III de Bretagne](https://commons.wikimedia.org/wiki/File:Arms_of_Jean_III_de_Bretagne.svg) | cc-by-sa-4.0 |
 | Duchy of Brunswick | Q326029 | 1814–1870 | drapeau associé (non daté) | [Flagge Herzogtum Braunschweig](https://commons.wikimedia.org/wiki/File:Flagge_Herzogtum_Braunschweig.svg) | PD-self |
 | Duchy of Burgundy | Q4712 | 1003–1481 | drapeau associé (non daté) | [Ancient Flag of Burgundy](https://commons.wikimedia.org/wiki/File:Ancient_Flag_of_Burgundy.svg) | cc-by-sa-3.0 |
 | Duchy of Courland | Q156038 | 1734–1793 | drapeau associé (non daté) | [Flag of Courland (state)](https://commons.wikimedia.org/wiki/File:Flag_of_Courland_%28state%29.svg) | PD-self |
@@ -239,6 +248,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Free French | Q152582 | 1940–1944 | drapeau daté | [Flag of Free France (1940-1944)](https://commons.wikimedia.org/wiki/File:Flag_of_Free_France_%281940-1944%29.svg) | PD-self |
 | Free Orange State | Q218023 | 1854–1899 | drapeau associé (non daté) | [Flag of the Orange Free State](https://commons.wikimedia.org/wiki/File:Flag_of_the_Orange_Free_State.svg) | PD-self |
 | Freetown Colony | Q3780 | 1788–1796 | drapeau associé (non daté) | [Flag of Freetown, Sierra Leone](https://commons.wikimedia.org/wiki/File:Flag_of_Freetown%2C_Sierra_Leone.png) | cc-zero |
+| French Africa | Q19951607 | -700–… | drapeau associé (non daté) | [Flag of France](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | PD-simple |
 | French Algeria | Q218272 | 1830–1847 | drapeau associé (non daté) | [Flag of France](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | PD-simple |
 | French Colony of Guiana | Q3769 | 1791–1791 | blason (non daté) — source unique | [Coat of arms of French Guiana, according to the original displayed at the Museum Franconie, at Cayenne](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_French_Guiana%2C_according_to_the_original_displayed_at_the_Museum_Franconie%2C_at_Cayenne.svg) | cc-by-sa-4.0 |
 | French Fifth Republic | Q200686 | 1830–… | drapeau daté | [Flag of France](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | PD-simple |
@@ -294,7 +304,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Hotaki Dynasty | Q627449 | 1709–1737 | drapeau associé (non daté) | [Black flag](https://commons.wikimedia.org/wiki/File:Black_flag.svg) | PD-shape |
 | House of Ascania | Q168352 | 1260–1486 | blason (non daté) — source unique | [Arms of the house of Ascania (ancient)](https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Ascania_%28ancient%29.svg) | cc-by-sa-4.0 |
 | House of Bourbon | Q58389 | 1333–1594 | blason (non daté) | [Grand Royal Coat of Arms of France](https://commons.wikimedia.org/wiki/File:Grand_Royal_Coat_of_Arms_of_France.svg) | cc-by-sa-3.0 |
-| House of Habsburg | Q65968 | 1260–1515 | blason (non daté) — source unique | [Arms of Counts of Habsbourg](https://commons.wikimedia.org/wiki/File:Arms_of_Counts_of_Habsbourg.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| House of Habsburg | Q65968 | 1260–1515 | blason (non daté) — source unique | [Arms of Counts of Habsbourg](https://commons.wikimedia.org/wiki/File:Arms_of_Counts_of_Habsbourg.svg) | cc-by-sa-3.0 |
 | House of Hohenstaufen | Q130875 | 1260–1271 | blason (non daté) — source unique | [Or three leopards sable](https://commons.wikimedia.org/wiki/File:Or_three_leopards_sable.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | House of Jagiellon | Q194355 | 1450–1568 | blason (non daté) — source unique | [Jagajła, Bojča](https://commons.wikimedia.org/wiki/File:Jagaj%C5%82a%2C_Boj%C4%8Da.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | House of Luxembourg | Q122293 | 1260–1414 | blason (non daté) — source unique | [COA Luxembourg with crest](https://commons.wikimedia.org/wiki/File:COA_Luxembourg_with_crest.svg) | cc-by-sa-4.0 |
@@ -353,15 +363,17 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Kingdom of England | Q179876 | 927–1706 | drapeau associé (non daté) | [Flag of England](https://commons.wikimedia.org/wiki/File:Flag_of_England.svg) | PD-shape |
 | Kingdom of Etruria | Q223793 | 1801–1806 | blason (non daté) | [Great Royal Coat of Arms of Etruria](https://commons.wikimedia.org/wiki/File:Great_Royal_Coat_of_Arms_of_Etruria.svg) | cc-by-sa-3.0 |
 | Kingdom of Fiji | Q17515160 | 1871–1874 | drapeau daté | [Flag of the Kingdom of Fiji (1871-1874)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Fiji_%281871-1874%29.svg) | PD-ineligible |
-| Kingdom of France | nom:Kingdom of France | 1180–1375 | blason (non daté) | [Arms of the Kingdom of France (Ancien)](https://commons.wikimedia.org/wiki/File:Arms_of_the_Kingdom_of_France_%28Ancien%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
-| Kingdom of France | nom:Kingdom of France | 1376–1791 | blason (non daté) | [Arms of the Kingdom of France (Moderne)](https://commons.wikimedia.org/wiki/File:Arms_of_the_Kingdom_of_France_%28Moderne%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Kingdom of France | nom:Kingdom of France | 1180–1375 | blason (non daté) | [Arms of the Kingdom of France (Ancien)](https://commons.wikimedia.org/wiki/File:Arms_of_the_Kingdom_of_France_%28Ancien%29.svg) | cc-by-sa-3.0 |
+| Kingdom of France | nom:Kingdom of France | 1376–1791 | blason (non daté) | [Arms of the Kingdom of France (Moderne)](https://commons.wikimedia.org/wiki/File:Arms_of_the_Kingdom_of_France_%28Moderne%29.svg) | cc-by-sa-3.0 |
 | Kingdom of Galicia | Q303421 | 910–1125 | drapeau associé (non daté) — source unique | [Bandeira Histórica Galega do Escudo de Armas do Reino da Galiza](https://commons.wikimedia.org/wiki/File:Bandeira_Hist%C3%B3rica_Galega_do_Escudo_de_Armas_do_Reino_da_Galiza.svg) | PD-SpanishGov |
-| Kingdom of Great Britain | Q23666 | 1801–… | drapeau daté | [Flag of the United Kingdom (3-5)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Kingdom of Georgia | Q154667 | -700–1802 | reconstitution moderne — source unique | [Flag of the Kingdom of Georgia](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Georgia.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Kingdom of Great Britain | Q23666 | 1801–… | drapeau daté | [Flag of the United Kingdom (3-5)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | PD-UKGov |
 | Kingdom of Greece | Q209065 | 1945–1966 | drapeau associé (non daté) | [State Flag of Greece (1863-1924 and 1935-1973)](https://commons.wikimedia.org/wiki/File:State_Flag_of_Greece_%281863-1924_and_1935-1973%29.svg) | PD-self |
 | Kingdom of Gwynedd | Q816814 | 540–1284 | drapeau associé (non daté) | [Flag of Gwynedd](https://commons.wikimedia.org/wiki/File:Flag_of_Gwynedd.svg) | cc-by-sa-2.5 |
 | Kingdom of Hanover | Q164079 | 1803–1865 | drapeau associé (non daté) | [Flag of Hanover 1837-1866](https://commons.wikimedia.org/wiki/File:Flag_of_Hanover_1837-1866.svg) | Cc-by-sa-2.5 |
 | Kingdom of Hawaï'i | Q156418 | 1791–1893 | drapeau associé (non daté) — source unique | [Flag of Hawaii](https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Kingdom of Hejaz | Q956357 | 1916–1925 | drapeau associé (non daté) | [Flag of Hejaz (1917)](https://commons.wikimedia.org/wiki/File:Flag_of_Hejaz_%281917%29.svg) | PD-user-en |
+| Kingdom of Hungary | Q171150 | -700–1000 | blason (non daté) — source unique | [Armoiries Hongrie ancien](https://commons.wikimedia.org/wiki/File:Armoiries_Hongrie_ancien.svg) | Cc-by-sa-3.0 |
 | Kingdom of Hungary | Q171150 | 1000–1038 | drapeau daté | [Flag of Stephen I of Hungary](https://commons.wikimedia.org/wiki/File:Flag_of_Stephen_I_of_Hungary.svg) | cc-zero |
 | Kingdom of Hungary | Q171150 | 1301–1382 | drapeau daté | [Flag of Hungary (1301-1382)](https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_%281301-1382%29.svg) | PD-self |
 | Kingdom of Iceland | Q62567 | 1918–1944 | drapeau daté | [Flag of Iceland (1918–1944)](https://commons.wikimedia.org/wiki/File:Flag_of_Iceland_%281918%E2%80%931944%29.svg) | PD-shape |
@@ -417,7 +429,9 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Kingdom of Spain | Q29 | 1945–1977 | drapeau daté | [Flag of Spain (1945–1977)](https://commons.wikimedia.org/wiki/File:Flag_of_Spain_%281945%E2%80%931977%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Kingdom of Spain | Q29 | 1977–1981 | drapeau daté | [Flag of Spain (1977–1981)](https://commons.wikimedia.org/wiki/File:Flag_of_Spain_%281977%E2%80%931981%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Kingdom of Spain | Q29 | 1981–… | drapeau daté | [Flag of Spain](https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
-| Kingdom of Sweden | Q34 | 1906–… | drapeau daté | [Flag of Sweden](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Kingdom of Sweden | Q34 | -700–1594 | blason (non daté) | [Shield of arms of Sweden](https://commons.wikimedia.org/wiki/File:Shield_of_arms_of_Sweden.svg) | cc-by-sa-4.0 |
+| Kingdom of Sweden | Q34 | 1594–1906 | drapeau associé (non daté) | [Flag of Sweden](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | PD-shape |
+| Kingdom of Sweden | Q34 | 1906–… | drapeau daté | [Flag of Sweden](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | PD-shape |
 | Kingdom of Thailand | Q869 | 1917–… | drapeau daté | [Flag of Thailand](https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Kingdom of the Iberians | Q154816 | 814–999 | drapeau associé (non daté) | [Kartli - drosha jvari](https://commons.wikimedia.org/wiki/File:Kartli_-_drosha_jvari.svg) | cc-by-sa-3.0 |
 | Kingdom of the Two Sicilies | Q180393 | 1815–1860 | drapeau associé (non daté) | [Flag of the Kingdom of the Two Sicilies (1816) (Sodacan style)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_the_Two_Sicilies_%281816%29_%28Sodacan_style%29.svg) | cc-by-sa-4.0 |
@@ -493,9 +507,12 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | North German Confederation | Q150981 | 1867–1918 | drapeau daté | [Flag of Germany (1867–1918)](https://commons.wikimedia.org/wiki/File:Flag_of_Germany_%281867%E2%80%931918%29.svg) | PD-shape |
 | Odrysian Kingdom | Q870517 | -450–-338 | emblème (non daté) — source unique | [Labrys-symbol-transparent](https://commons.wikimedia.org/wiki/File:Labrys-symbol-transparent.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Oriental Republic of Uruguay | Q77 | 1830–… | drapeau daté | [Flag of Uruguay](https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Ottoman Empire | Q12560 | -700–1793 | drapeau associé (non daté) — source unique | [Flag of the Ottoman Empire (1844–1922)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg) | PD-Ottoman |
+| Ottoman Empire | Q12560 | 1793–1844 | drapeau associé (non daté) | [Flag of the Ottoman Empire (1844–1922)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg) | PD-Ottoman |
 | Ottoman Empire | Q12560 | 1844–1922 | drapeau daté | [Flag of the Ottoman Empire (1844–1922)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg) | PD-Ottoman |
 | Pahlavi Dynasty | Q207991 | 1964–1980 | drapeau daté | [State flag of Iran (1964–1980)](https://commons.wikimedia.org/wiki/File:State_flag_of_Iran_%281964%E2%80%931980%29.svg) | PD-Iran |
 | Palau | Q695 | 1994–… | drapeau associé (non daté) | [Flag of Palau](https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg) | PD-shape |
+| Papal States | Q170174 | -700–1803 | emblème (non daté) — source unique | [Emblem of the Holy See usual](https://commons.wikimedia.org/wiki/File:Emblem_of_the_Holy_See_usual.svg) | cc-zero |
 | Papal States | Q170174 | 1803–1825 | drapeau daté | [Flag of the Papal States (1803-1825)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Papal_States_%281803-1825%29.svg) | cc-by-sa-3.0 |
 | Papal States | Q170174 | 1825–1870 | drapeau daté | [Flag of the Papal States (1825-1870)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Papal_States_%281825-1870%29.svg) | cc-by-sa-3.0 |
 | Papua New Guinea | Q691 | 1975–… | drapeau daté | [Flag of Papua New Guinea](https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
@@ -520,6 +537,13 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Polish-Lithuanian Commonwealth | Q172107 | 1569–1793 | drapeau associé (non daté) — source unique | [Chorągiew królewska króla Zygmunta III Wazy](https://commons.wikimedia.org/wiki/File:Chor%C4%85giew_kr%C3%B3lewska_kr%C3%B3la_Zygmunta_III_Wazy.svg) | cc-by-sa-2.5 |
 | Pontianak Kadriyah Sultanate | Q3048747 | 1771–1827 | drapeau associé (non daté) | [Flag of Pontianak Sultanate](https://commons.wikimedia.org/wiki/File:Flag_of_Pontianak_Sultanate.svg) | PD-self |
 | Portugal | Q45 | 1911–… | drapeau daté | [Flag of Portugal (official)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%28official%29.svg) | PD-old |
+| Portuguese Colonies / Portuguese Empire | Q200464 | -700–1521 | drapeau daté | [Flag of Portugal (1495)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281495%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1521–1578 | drapeau daté | [Flag of Portugal (1521)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281521%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1578–1640 | drapeau daté | [Flag of Portugal (1578)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281578%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1640–1667 | drapeau daté | [Flag of Portugal (1640)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281640%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1667–1707 | drapeau daté | [Flag of Portugal (1667)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281667%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1707–1830 | drapeau daté | [Flag of Portugal (1707)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281707%29.svg) | PD-self |
+| Portuguese Colonies / Portuguese Empire | Q200464 | 1830–… | drapeau daté | [Flag of Portugal (1830–1910)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281830%E2%80%931910%29.svg) | PD-self |
 | Portuguese Republic | Q167360 | 1910–1925 | drapeau associé (non daté) | [Flag of Portugal (official)](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%28official%29.svg) | PD-old |
 | Principality of Abkhazia | Q1760473 | 1463–1829 | drapeau associé (non daté) | [Flag of Abkhazia (c. 1770-1864)](https://commons.wikimedia.org/wiki/File:Flag_of_Abkhazia_%28c._1770-1864%29.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Principality of Achaea | Q332005 | 1205–1431 | blason (non daté) — source unique | [Coat of arms of the Principality of Achaea](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Principality_of_Achaea.svg) | cc-by-sa-4.0 |
@@ -550,6 +574,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Ptolemaic Kingdom | Q2320005 | -331–-28 | blason (non daté) — source unique | [Ptolemaic eagle](https://commons.wikimedia.org/wiki/File:Ptolemaic_eagle.png) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Qajar Dynasty | Q189326 | 1907–1933 | drapeau daté | [State flag of Persia (1907–1933)](https://commons.wikimedia.org/wiki/File:State_flag_of_Persia_%281907%E2%80%931933%29.svg) | PD-Iran |
 | Qatar / Qatar Dynasty / State of Qatar | Q846 | 1971–… | drapeau daté | [Flag of Qatar](https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Qing Dynasty | Q8733 | 1644–1862 | drapeau associé (non daté) — source unique | [Flag of China (1889–1912)](https://commons.wikimedia.org/wiki/File:Flag_of_China_%281889%E2%80%931912%29.svg) | PD-ROC-official |
 | Qing Dynasty | Q8733 | 1862–1889 | drapeau daté | [Flag of China (1862–1889)](https://commons.wikimedia.org/wiki/File:Flag_of_China_%281862%E2%80%931889%29.svg) | PD-old-assumed-expired |
 | Qing Dynasty | Q8733 | 1889–1912 | drapeau daté | [Flag of China (1889–1912)](https://commons.wikimedia.org/wiki/File:Flag_of_China_%281889%E2%80%931912%29.svg) | PD-ROC-official |
 | Ramadanid Emirate | Q2261321 | 1385–1515 | blason (non daté) — source unique | [Yuregir](https://commons.wikimedia.org/wiki/File:Yuregir.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
@@ -597,6 +622,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Republic of El Salvador | Q792 | 1922–… | drapeau daté | [Flag of El Salvador](https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Republic of Fiji | Q712 | 1970–… | drapeau associé (non daté) | [Flag of Fiji](https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg) | PD-Fiji |
 | Republic of Finland | Q33 | 1918–… | drapeau daté | [Flag of Finland](https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Republic of Florence | Q148540 | -700–1737 | bannière (non datée) — source unique | [Flag of Florence](https://commons.wikimedia.org/wiki/File:Flag_of_Florence.svg) | PD-self |
 | Republic of Genoa | Q174306 | 1005–1794 | drapeau associé (non daté) | [Flag of Genoa](https://commons.wikimedia.org/wiki/File:Flag_of_Genoa.svg) | PD-self |
 | Republic of Guinea-Bissau | Q1007 | 1973–… | drapeau associé (non daté) | [Flag of Guinea-Bissau](https://commons.wikimedia.org/wiki/File:Flag_of_Guinea-Bissau.svg) | PD-shape |
 | Republic of Haiti | Q790 | 1964–1986 | drapeau daté | [Flag of Haiti (1964–1986)](https://commons.wikimedia.org/wiki/File:Flag_of_Haiti_%281964%E2%80%931986%29.svg) | PD-Haiti |
@@ -657,6 +683,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Republic of Uzbekistan | Q265 | 1991–… | drapeau associé (non daté) | [Flag of Uzbekistan](https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg) | PD-UZ-exempt |
 | Republic of Venezuela / Venezuela | Q717 | 1954–2006 | drapeau daté | [State flag of Venezuela (1954–2006)](https://commons.wikimedia.org/wiki/File:State_flag_of_Venezuela_%281954%E2%80%932006%29.svg) | PD-Venezuela |
 | Republic of Venezuela / Venezuela | Q717 | 2006–… | drapeau daté | [Flag of Venezuela](https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg) | PD-Venezuela |
+| Republic of Venice | Q4948 | -700–1659 | bannière (non datée) — source unique | [Flag of Most Serene Republic of Venice](https://commons.wikimedia.org/wiki/File:Flag_of_Most_Serene_Republic_of_Venice.svg) | PD-self |
 | Republic of Venice | Q4948 | 1659–1675 | drapeau daté | [Flag of Republic of Venice (1659-1675)](https://commons.wikimedia.org/wiki/File:Flag_of_Republic_of_Venice_%281659-1675%29.svg) | cc-by-sa-3.0 |
 | Republic of Yemen | nom:Republic of Yemen | 1990–… | drapeau daté | [Flag of Yemen](https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Republic of Zimbabwe | Q954 | 1980–… | drapeau associé (non daté) | [Flag of Zimbabwe](https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg) | PD-Zimbabwe |
@@ -666,6 +693,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Roman Empire | nom:Roman Empire | -31–394 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
 | Roman Republic | nom:Roman Republic | -500–-32 | reconstitution moderne | [Vexilloid of the Roman Empire](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) | CC BY 3.0 (Ssolbergj) |
 | Romania | nom:Romania | 1989–… | drapeau daté | [Flag of Romania](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | PD-simple |
+| Russian Empire | Q34266 | 1721–1857 | blason (non daté) — source unique | [Coat of arms of the Russian Empire](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Russian_Empire.svg) | PD-RU-exempt |
 | Russian Empire | Q34266 | 1858–1896 | drapeau daté | [Flag of Russia (1858–1896)](https://commons.wikimedia.org/wiki/File:Flag_of_Russia_%281858%E2%80%931896%29.svg) | PD-RU-exempt |
 | Russian Empire | Q34266 | 1896–1917 | drapeau daté | [Flag of Russia](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | PD-shape |
 | Russian Federation | Q159 | 1954–1991 | drapeau daté | [Flag of the Russian Soviet Federative Socialist Republic (1954–1991)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_%281954%E2%80%931991%29.svg) | PD-RU-exempt |
@@ -673,12 +701,14 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Russian Federation | Q159 | 1993–… | drapeau daté | [Flag of Russia](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | PD-shape |
 | Russian Republic | Q139319 | 1917–1919 | drapeau associé (non daté) | [Flag of Russia](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | PD-shape |
 | Ryukyu Kingdom | Q28025 | 1429–1520 | drapeau associé (non daté) | [Merchant flag of the Ryukyu Kingdom](https://commons.wikimedia.org/wiki/File:Merchant_flag_of_the_Ryukyu_Kingdom.svg) | cc-by-3.0 |
+| Safavid Dynasty | Q161205 | -700–… | reconstitution moderne | [Safavid Flag](https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg) | PD-user-w |
 | Saint Kitts | Q204989 | 1983–… | drapeau daté | [Flag of Saint Kitts and Nevis](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Saint Lucia | Q760 | 1967–1979 | drapeau daté | [Flag of Saint Lucia (1967–1979)](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia_%281967%E2%80%931979%29.svg) | PD-user-en |
 | Saint Lucia | Q760 | 1979–2002 | drapeau daté | [Flag of Saint Lucia (1979–2002)](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia_%281979%E2%80%932002%29.svg) | PD-shape |
 | Saint Lucia | Q760 | 2002–… | drapeau daté | [Flag of Saint Lucia](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Saint Vincent | Q757 | 1969–… | drapeau associé (non daté) | [Flag of Saint Vincent and the Grenadines](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg) | PD-shape |
 | Samtskhe-Saatabago | Q2029317 | 1468–1506 | drapeau associé (non daté) | [Flag of the Principality of Samtskhe](https://commons.wikimedia.org/wiki/File:Flag_of_the_Principality_of_Samtskhe.svg) | cc-by-sa-4.0 |
+| Sasanian Empire | nom:Sasanian Empire | -700–… | reconstitution moderne | [Derafsh Kaviani flag of the late Sassanid Empire](https://commons.wikimedia.org/wiki/File:Derafsh_Kaviani_flag_of_the_late_Sassanid_Empire.svg) | PD-trivial |
 | Saxe-Meiningen | Q157710 | 1826–1911 | drapeau daté | [Flagge Herzogtum Sachsen-Coburg-Gotha (1826-1911)](https://commons.wikimedia.org/wiki/File:Flagge_Herzogtum_Sachsen-Coburg-Gotha_%281826-1911%29.svg) | PD-Flag-Germany |
 | Second French Empire | Q71092 | 1852–1870 | drapeau associé (non daté) | [Flag of France](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | PD-simple |
 | Second Mexican Empire | Q371334 | 1864–1866 | drapeau associé (non daté) | [Flag of the Second Mexican Empire](https://commons.wikimedia.org/wiki/File:Flag_of_the_Second_Mexican_Empire.svg) | PD-Coa-Mexico |
@@ -736,7 +766,8 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Sultanate of Zanzibar | Q157904 | 1963–1963 | drapeau associé (non daté) | [Flag of the Sultanate of Zanzibar (1963)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Zanzibar_%281963%29.svg) | cc-by-sa-3.0 |
 | Surakarta Sunanate | Q2122499 | 1744–1829 | drapeau associé (non daté) | [Flag of Sunanate of Surakarta](https://commons.wikimedia.org/wiki/File:Flag_of_Sunanate_of_Surakarta.svg) | cc-by-sa-4.0 |
 | Swedish Empire | Q215443 | 1562–1650 | drapeau daté | [Flag of Sweden (1562–1650)](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden_%281562%E2%80%931650%29.svg) | PD-self |
-| Swiss Confederation | Q39 | 1889–… | drapeau daté | [Flag of Switzerland](https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
+| Swiss Confederation | Q39 | -700–1889 | drapeau associé (non daté) | [Flag of Switzerland](https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg) | PD-shape |
+| Swiss Confederation | Q39 | 1889–… | drapeau daté | [Flag of Switzerland](https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg) | PD-shape |
 | São Tomé and Príncipe | Q1039 | 1975–… | drapeau associé (non daté) | [Flag of São Tomé and Príncipe](https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg) | PD-shape |
 | Taliban | Q42418 | 1994–2005 | drapeau associé (non daté) | [Flag of the Taliban](https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg) | PD-ancient-script |
 | Tangier International Zone | Q3497642 | 1912–1957 | drapeau associé (non daté) | [Flag of the Tangier International Zone](https://commons.wikimedia.org/wiki/File:Flag_of_the_Tangier_International_Zone.svg) | cc-by-sa-4.0 |
@@ -745,6 +776,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Teutonic Order | Q48189 | 1236–1524 | bannière (non datée) — source unique | [Flag of the State of the Teutonic Order](https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_the_Teutonic_Order.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Third Hellenic Republic | Q17765809 | 1974–… | drapeau associé (non daté) | [Flag of Greece](https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg) | PD-ineligible |
 | Thonburi Kingdom | Q1115291 | 1767–1781 | drapeau associé (non daté) | [Flag of Thailand (Ayutthaya period)](https://commons.wikimedia.org/wiki/File:Flag_of_Thailand_%28Ayutthaya_period%29.svg) | PD-geometry |
+| Timurid Empire | Q484195 | -700–… | reconstitution moderne | [Timurid](https://commons.wikimedia.org/wiki/File:Timurid.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Togo | Q945 | 1960–… | drapeau daté | [Flag of Togo](https://commons.wikimedia.org/wiki/File:Flag_of_Togo.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Tokugawa Shogunate | Q205662 | 1600–1869 | emblème (non daté) — source unique | [Mitsubaaoi](https://commons.wikimedia.org/wiki/File:Mitsubaaoi.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Tsardom of Russia | Q186096 | 1668–1693 | drapeau daté | [Flag of Russia (1668–1693)](https://commons.wikimedia.org/wiki/File:Flag_of_Russia_%281668%E2%80%931693%29.svg) | PD-RU-exempt |
@@ -756,9 +788,11 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Tây Sơn dynasty | Q1034173 | 1775–1802 | blason (non daté) | [Triều đường chi ấn](https://commons.wikimedia.org/wiki/File:Tri%E1%BB%81u_%C4%91%C6%B0%E1%BB%9Dng_chi_%E1%BA%A5n.svg) | PD-Vietnam |
 | Ukraine | nom:Ukraine | 1992–… | drapeau daté | [Flag of Ukraine](https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 | Ukrainian People's Republic | Q1508143 | 1917–1921 | drapeau daté | [Flag of Ukraine (1917–1921)](https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine_%281917%E2%80%931921%29.svg) | PD-retouched-user |
+| Umayyad Caliphate | Q8575586 | -700–… | reconstitution moderne | [White flag 3 to 2](https://commons.wikimedia.org/wiki/File:White_flag_3_to_2.svg) | PD-ineligible |
 | Union of Soviet Socialist Republics | Q15180 | 1922–1923 | drapeau daté | [Flag of the Soviet Union (1922–1923)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_%281922%E2%80%931923%29.svg) | PD-RU-exempt |
 | Union of Soviet Socialist Republics | Q15180 | 1924–1936 | drapeau daté | [Flag of the Soviet Union (1924–1936)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_%281924%E2%80%931936%29.svg) | PD-RU-exempt |
 | Union of Soviet Socialist Republics | Q15180 | 1936–1955 | drapeau daté | [Flag of the Soviet Union (1936 – 1955)](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_%281936_%E2%80%93_1955%29.svg) | PD-Russia |
+| Union of Soviet Socialist Republics | Q15180 | 1955–… | drapeau daté — source unique | [Flag of the Soviet Union](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg) | PD-RU-exempt |
 | United Arab Emirates | Q878 | 1971–… | drapeau associé (non daté) | [Flag of the United Arab Emirates](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg) | PD-ineligible |
 | United Arab Republic | Q170468 | 1958–1971 | drapeau daté | [Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024)](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Republic_%281958%E2%80%931971%29%2C_Flag_of_Syria_%281980%E2%80%932024%29.svg) | PD-Egypt |
 | United Kingdoms of Sweden and Norway | Q62589 | 1844–1905 | drapeau daté | [Jack of Sweden and Norway (1844–1905)](https://commons.wikimedia.org/wiki/File:Jack_of_Sweden_and_Norway_%281844%E2%80%931905%29.svg) | PD-EdictGov |
@@ -802,7 +836,7 @@ Données brutes conservées : `scripts/historique/wikidata_drapeaux_brut.json` (
 | Zimbabwe Rhodesia | Q890120 | 1979–1979 | drapeau daté | [Flag of Zimbabwe Rhodesia (1979)](https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe_Rhodesia_%281979%29.svg) | PD-UK-Gov |
 | Éire | Q5306909 | 1937–… | drapeau daté | [Flag of Ireland](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier) |
 
-## Liste établie à la main, avec ses sources (151 lignes)
+## Liste établie à la main, avec ses sources (185 lignes)
 
 Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dates d'adoption et Flags of the World (FOTW) ; quand les deux diffèrent, on garde la plus récente (les deux s'accordent alors sur l'usage). Fiabilité : tertiaire (Wikipédia) et spécialisée (FOTW, association de vexillologie).
 
@@ -959,8 +993,42 @@ Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dat
 | Western Roman Empire | 395–475 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
 | Eastern Roman Empire | 395–632 | reconstitution | Vexilloid of the Roman Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg) · [2](https://crwflags.com/FOTW/flags/it_rmemp.html) Choix de Martin (2026-12-31) : l'image la plus connue. FOTW : SPQR n'a figuré sur aucun drapeau antique connu. |
 | Mongol Empire | 1206–1293 | reconstitution | Reconstitution_Empire_mongol.svg | [1](https://crwflags.com/FOTW/flags/mn-early.html) Dessin du projet d'après le modèle envoyé par Martin. FOTW : les chroniques décrivent des bannières blanches et noires à neuf queues ; le drapeau bleu est moderne. |
+| Achaemenid Empire | -700–… | reconstitution | Standard of Cyrus the Great.svg | [1](https://commons.wikimedia.org/wiki/File:Standard_of_Cyrus_the_Great.svg) · [2](https://iranicaonline.org/articles/derafs) Aigle d'or décrit par Xénophon (Cyropédie VII, 1) ; dessin moderne. |
+| Sasanian Empire | -700–… | reconstitution | Derafsh Kaviani flag of the late Sassanid Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Derafsh_Kaviani_flag_of_the_late_Sassanid_Empire.svg) · [2](https://www.iranicaonline.org/articles/derafs-e-kavian) Étendard de Kāva, connu par les textes ; dessin moderne, lien avec les Sassanides admis par une partie des spécialistes. |
+| Union of Soviet Socialist Republics | 1955–… | drapeau | Flag of the Soviet Union.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg)  |
+| Russian Empire | 1721–1857 | blason | Coat of arms of the Russian Empire.svg | [1](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Russian_Empire.svg) Aigle bicéphale (version du grand blason de 1882). |
+| Qing Dynasty | 1644–1862 | associe | Flag of China (1889–1912).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_China_(1889–1912).svg) Drapeau au dragon, officiel seulement à la fin de la dynastie. |
+| Ottoman Empire | 1793–1844 | associe | Flag of the Ottoman Empire (1844–1922).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844–1922).svg) · [2](https://crwflags.com/FOTW/flags/tr-ottom.html) Croissant et étoile attestés vers 1793 (Znamierowski), officiels en 1844. |
+| Ottoman Empire | -700–1793 | associe | Flag of the Ottoman Empire (1844–1922).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844–1922).svg) Drapeau le plus connu de l'Empire ; officiel à partir de 1844 seulement. |
+| Kingdom of Sweden | -700–1594 | blason | Shield of arms of Sweden.svg | [1](https://commons.wikimedia.org/wiki/File:Shield_of_arms_of_Sweden.svg) · [2](https://crwflags.com/fotw/flags/se-3kron.html) Les trois couronnes, attestées au XIVe siècle. |
+| Kingdom of Sweden | 1594–1906 | associe | Flag of Sweden.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) · [2](https://crwflags.com/fotw/flags/se-3kron.html) Drapeau à croix, emblème de l'État sous Gustave II Adolphe ; forme actuelle fixée en 1906. |
+| Swiss Confederation | -700–1889 | associe | Flag of Switzerland.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg) · [2](https://www.bar.admin.ch/en/white-on-red-the-swiss-cross) Croix blanche, signe des Confédérés depuis le XIVe siècle ; drapeau fixé en 1889. |
+| Portuguese Colonies / Portuguese Empire | -700–1521 | drapeau | Flag of Portugal (1495).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1495).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1521–1578 | drapeau | Flag of Portugal (1521).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1521).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1578–1640 | drapeau | Flag of Portugal (1578).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1578).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1640–1667 | drapeau | Flag of Portugal (1640).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1640).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1667–1707 | drapeau | Flag of Portugal (1667).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1667).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1707–1830 | drapeau | Flag of Portugal (1707).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1707).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| Portuguese Colonies / Portuguese Empire | 1830–… | drapeau | Flag of Portugal (1830–1910).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1830–1910).svg) · [2](https://crwflags.com/FOTW/flags/pt-hist.html)  |
+| British Colonial Empire / British Empire | -700–1801 | drapeau | Flag of Great Britain (1707–1800).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Great_Britain_(1707–1800).svg)  |
+| British Colonial Empire / British Empire | 1801–… | drapeau | Flag of the United Kingdom (3-5).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg) · [2](https://www.royal.uk/union-jack)  |
+| British Raj | -700–… | associe | Flag of the United Kingdom (3-5).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg) · [2](https://www.royal.uk/union-jack) Drapeau de la puissance coloniale. |
+| British Africa | -700–… | associe | Flag of the United Kingdom (3-5).svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg) · [2](https://www.royal.uk/union-jack) Drapeau de la puissance coloniale. |
+| French Africa | -700–… | associe | Flag of France.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) · [2](https://www.elysee.fr/la-presidence/le-drapeau-francais) Drapeau de la puissance coloniale. |
+| Umayyad Caliphate | -700–… | reconstitution | White flag 3 to 2.svg | [1](https://commons.wikimedia.org/wiki/File:White_flag_3_to_2.svg) · [2](https://crwflags.com/fotw/flags/rel-ishi.html) · [3](https://en.wikipedia.org/wiki/Black_Standard) Bannière blanche : couleur traditionnellement attribuée aux Omeyyades, sans témoin d'époque. |
+| Ayyubid Sultanate | -700–… | reconstitution | Flag of Ayyubid Dynasty.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Ayyubid_Dynasty.svg) Jaune uni : la page Commons cite Jane Hathaway, A Tale of Two Factions, p. 97 (le jaune reste la couleur du souverain chez les Ayyoubides) ; page du livre non relue. |
+| Safavid Dynasty | -700–… | reconstitution | Safavid Flag.svg | [1](https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg) · [2](https://iranicaonline.org/articles/flags-i) Lion et soleil, emblème reconnu vers 1600 ; pas au début de la dynastie. |
+| Timurid Empire | -700–… | reconstitution | Timurid.svg | [1](https://commons.wikimedia.org/wiki/File:Timurid.svg) · [2](https://iranicaonline.org/articles/flags-i) Les trois anneaux, emblème de Tamerlan. |
+| Byzantine Empire | -700–… | reconstitution | Byzantine Palaiologos Eagle.svg | [1](https://commons.wikimedia.org/wiki/File:Byzantine_Palaiologos_Eagle.svg) · [2](https://www.medievalists.net/2021/04/double-headed-eagle-byzantine/) · [3](https://crwflags.com/fotw/flags/gr_byz.html) Aigle à deux têtes des Paléologues (XIIIe-XVe siècle), image la plus connue de Byzance. |
+| Argentine Confederation | -700–… | drapeau | Flag of the Argentine Confederation.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_Argentine_Confederation.svg)  |
+| Republic of Venice | -700–1659 | banniere | Flag of Most Serene Republic of Venice.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Most_Serene_Republic_of_Venice.svg) Lion de saint Marc. |
+| Papal States | -700–1803 | embleme | Emblem of the Holy See usual.svg | [1](https://commons.wikimedia.org/wiki/File:Emblem_of_the_Holy_See_usual.svg) Clés et tiare du Saint-Siège (dessin actuel). |
+| Republic of Florence | -700–1737 | banniere | Flag of Florence.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_Florence.svg) Lys de Florence. |
+| Kingdom of Georgia | -700–1802 | reconstitution | Flag of the Kingdom of Georgia.svg | [1](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Georgia.svg)  |
+| Duchy of Brittany | -700–1316 | blason | Armoiries Bretagne - Arms of Brittany.svg | [1](https://commons.wikimedia.org/wiki/File:Armoiries_Bretagne_-_Arms_of_Brittany.svg) Hermine, portée par les ducs à partir de 1316 ; image la plus connue. |
+| Kingdom of Hungary | -700–1000 | blason | Armoiries Hongrie ancien.svg | [1](https://commons.wikimedia.org/wiki/File:Armoiries_Hongrie_ancien.svg)  |
 
-## Énoncés écartés : 865
+## Énoncés écartés : 864
 
 | Raison | Nombre |
 |---|---|
@@ -971,7 +1039,7 @@ Drapeaux actuels : année d'adoption recoupée entre la liste Wikipédia des dat
 | refusé à la relecture : drapeau régional, communal ou d'État actuel, très postérieur à cet État | 15 |
 | fin en désaccord | 13 |
 | refusé à la relecture : image d'un autre pays, d'un autre régime ou d'une autre époque | 12 |
-| fichier introuvable sur Commons, ou licence pas encore vérifiée | 10 |
+| fichier introuvable sur Commons, ou licence pas encore vérifiée | 9 |
 | refusé à la relecture : reconstitution ou symbole moderne, pas un emblème attesté de cet État | 9 |
 | refusé à la relecture : drapeau ou armoiries d'un État, d'une région ou d'un souverain actuels, postérieurs à cet État | 8 |
 | refusé à la relecture : photo d'une monnaie ou image non identifiable : ce n'est ni un drapeau ni un blason | 8 |
