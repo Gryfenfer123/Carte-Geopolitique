@@ -102,6 +102,12 @@ export function formatOwidNumber(v: number, decimals: number): string {
   return ecrire(v, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
+// Années réellement affichées : « année 2023 », ou « dernière année connue par pays, de 2020 à 2024 ».
+function periode(annees: number[]): string {
+  const [min, max] = [Math.min(...annees), Math.max(...annees)];
+  return min === max ? "année " + min : "dernière année connue par pays, de " + min + " à " + max;
+}
+
 function deriveGradientFromBaseColor(hexColor: string, steps = 7): string[] {
   let c: d3.HSLColor;
   try {
@@ -354,6 +360,7 @@ export function initIndicatorsSystem(deps: {
     }
     const features = deps.getSovFeatures();
     const values: number[] = [];
+    const annees: number[] = [];
     // Oui/non (OTAN, UE) : seuls les membres sont colorés, les non-membres restent gris.
     const colored = (f: SovFeatureLike) => {
       const e = owidEntry(countryIso3(f.properties), indId);
@@ -361,7 +368,10 @@ export function initIndicatorsSystem(deps: {
     };
     features.forEach((f) => {
       const e = colored(f);
-      if (e) values.push(e.v);
+      if (e) {
+        values.push(e.v);
+        annees.push(e.y);
+      }
     });
     if (!values.length) {
       deps.gIndicatorLayer.style("display", "none");
@@ -393,8 +403,8 @@ export function initIndicatorsSystem(deps: {
     $("indicator-legend-title").textContent = meta.label;
     const note = $("indicator-legend-note");
     note.textContent = yesNo
-      ? "Zones grisées = non membre. Source : "
-      : "Unité : " + meta.unit + " · dernière année disponible par pays · zones grisées = pas de donnée. Source : ";
+      ? "Gris = non membre. Source : "
+      : "Unité : " + meta.unit + " · " + periode(annees) + " · gris = pas de donnée. Source : ";
     const link = document.createElement("a");
     link.href = meta.url;
     link.target = "_blank";
@@ -402,6 +412,7 @@ export function initIndicatorsSystem(deps: {
     link.textContent = meta.source;
     note.append(link, " (" + meta.controle + ").");
     legend.style.display = "block";
+    document.dispatchEvent(new CustomEvent("indicateur:legende"));
   }
 
   const ficheValueBoxes = new Set<HTMLElement>();

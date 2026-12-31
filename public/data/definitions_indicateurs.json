@@ -1,0 +1,182 @@
+{
+ "pib": {
+  "texte": "Le PIB est le revenu total tiré de la production de biens et de services sur le territoire d'un pays pendant une année. PPA (parité de pouvoir d'achat) : les monnaies sont converties en tenant compte du niveau des prix de chaque pays, pour comparer ce que l'on peut réellement acheter. « Prix constants 2021 » : la hausse des prix est neutralisée.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+ },
+ "pib_par_habitant": {
+  "texte": "Le PIB (revenu tiré de la production d'un pays en un an) divisé par le nombre d'habitants. PPA (parité de pouvoir d'achat) : les monnaies sont converties en tenant compte du niveau des prix de chaque pays, pour comparer ce que l'on peut réellement acheter. « Prix constants 2021 » : la hausse des prix est neutralisée.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+ },
+ "idh": {
+  "texte": "L'IDH résume trois choses : vivre longtemps et en bonne santé (espérance de vie), le savoir (années d'école) et le niveau de vie (revenu par habitant en PPA). De 0 à 1 : très élevé à partir de 0,800 ; élevé de 0,700 à 0,799 ; moyen de 0,550 à 0,699 ; faible en dessous.",
+  "source": "PNUD, notes techniques du Rapport sur le développement humain 2025",
+  "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Technical_Notes.pdf"
+ },
+ "gini": {
+  "texte": "L'indice de Gini mesure à quel point les revenus (ou parfois les dépenses de consommation) sont inégalement répartis. 0 : tout le monde a la même chose ; 1 : inégalité totale. Plus il est haut, plus le pays est inégalitaire.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI"
+ },
+ "pauvrete_extreme": {
+  "texte": "Part de la population qui vit avec moins de 3 dollars par jour, à prix comparables entre pays (dollars en parité de pouvoir d'achat de 2021).",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY"
+ },
+ "chomage": {
+  "texte": "Part de la population active (ceux qui travaillent ou veulent travailler) qui n'a pas de travail, est disponible et en cherche.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+ },
+ "inflation": {
+  "texte": "Hausse sur un an du prix d'un panier de biens et de services achetés par un consommateur moyen.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+ },
+ "dette_publique_pct_pib": {
+  "texte": "Tout ce que les administrations publiques doivent rembourser, avec ou sans intérêts (dette brute : on ne retire pas ce qu'elles possèdent).",
+  "source": "FMI, Perspectives de l'économie mondiale, questions fréquentes",
+  "url": "https://data.imf.org/en/Datasets/WEO/Frequently-Asked-Questions"
+ },
+ "balance_commerciale_pct_pib": {
+  "texte": "Exportations moins importations de biens et de services. Positif : le pays vend plus qu'il n'achète ; négatif : l'inverse.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/NE.RSB.GNFS.ZS"
+ },
+ "reserves_change_pct_pib": {
+  "texte": "Avoirs étrangers, or compris, que les autorités monétaires peuvent utiliser rapidement, par exemple pour payer l'extérieur ou défendre la monnaie.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD"
+ },
+ "ide_entrant_pct_pib": {
+  "texte": "Argent investi par des étrangers pour prendre un intérêt durable dans une entreprise du pays (au moins 10 % des droits de vote), moins ce qu'ils retirent.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS"
+ },
+ "rentes_ressources_pct_pib": {
+  "texte": "La « rente » des ressources naturelles : la somme de celles du pétrole, du gaz, du charbon, des minerais et des forêts.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS"
+ },
+ "fecondite": {
+  "texte": "Nombre d'enfants qu'aurait une femme au cours de sa vie si les taux de naissance par âge de l'année restaient les mêmes.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN"
+ },
+ "esperance_vie": {
+  "texte": "Nombre d'années que vivrait un nouveau-né si les conditions de mortalité de sa naissance restaient les mêmes toute sa vie.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+ },
+ "urbanisation": {
+  "texte": "Part des habitants vivant en ville. Chaque pays a sa propre définition de la ville : les comparaisons sont approximatives.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+ },
+ "solde_migratoire": {
+  "texte": "Nombre de personnes arrivées dans le pays moins le nombre de personnes parties, nationaux compris. Négatif : plus de départs que d'arrivées.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM"
+ },
+ "migrants_pct_population": {
+  "texte": "Part des habitants nés dans un autre pays que celui où ils vivent, réfugiés compris.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS"
+ },
+ "transferts_recus": {
+  "texte": "Argent que des personnes à l'étranger envoient à des ménages du pays, plus les salaires des travailleurs frontaliers, saisonniers et de courte durée.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT"
+ },
+ "transferts_recus_pct_pib": {
+  "texte": "Argent que des personnes à l'étranger envoient à des ménages du pays, plus les salaires des travailleurs frontaliers, saisonniers et de courte durée.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT"
+ },
+ "ges_par_habitant": {
+  "texte": "Les six gaz à effet de serre du protocole de Kyoto, convertis en « équivalent CO2 » pour les additionner. Les sols et les forêts ne sont pas comptés.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5"
+ },
+ "sous_alimentation": {
+  "texte": "Part de la population qui mange habituellement trop peu pour mener une vie active et en bonne santé.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS"
+ },
+ "acces_eau_potable": {
+  "texte": "Part de la population dont l'eau vient d'une source aménagée, disponible à domicile quand il le faut et sans contamination fécale ni chimique prioritaire.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS"
+ },
+ "stress_hydrique": {
+  "texte": "Eau douce prélevée par rapport à l'eau douce renouvelable disponible, une fois réservée celle dont les milieux naturels ont besoin. Plus c'est haut, plus la pression est forte.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS"
+ },
+ "dependance_energie": {
+  "texte": "Importations moins exportations d'énergie, rapportées à ce que le pays utilise. Négatif : le pays exporte plus qu'il n'importe.",
+  "source": "Banque mondiale",
+  "url": "https://data.worldbank.org/indicator/EG.IMP.CONS.ZS"
+ },
+ "refugies_accueillis": {
+  "texte": "Un réfugié a fui un conflit, des persécutions ou des atteintes aux droits humains et a franchi une frontière.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "refugies_origine": {
+  "texte": "Un réfugié a fui un conflit, des persécutions ou des atteintes aux droits humains et a franchi une frontière.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "refugies_pour_1000_hab": {
+  "texte": "Un réfugié a fui un conflit, des persécutions ou des atteintes aux droits humains et a franchi une frontière.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "demandeurs_asile": {
+  "texte": "Un demandeur d'asile a fui son pays et demandé protection ailleurs, mais n'a pas encore de réponse.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "deplaces_internes_conflits": {
+  "texte": "Un déplacé interne a été forcé de fuir sa maison mais reste dans son pays, contrairement à un réfugié.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "apatrides": {
+  "texte": "Un apatride n'a aucune nationalité.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "refugies_retournes": {
+  "texte": "Réfugiés qui sont revenus dans leur pays.",
+  "source": "HCR (Agence de l'ONU pour les réfugiés)",
+  "url": "https://www.unhcr.org/about-unhcr/who-we-protect"
+ },
+ "armes_export_5ans": {
+  "texte": "TIV : unité du SIPRI pour mesurer le volume d'armes lourdes transférées, d'après leur coût de production. Ce n'est pas un prix de vente et cela ne se compare pas à des dollars.",
+  "source": "SIPRI",
+  "url": "https://www.sipri.org/databases/armstransfers/sources-and-methods"
+ },
+ "armes_import_5ans": {
+  "texte": "TIV : unité du SIPRI pour mesurer le volume d'armes lourdes transférées, d'après leur coût de production. Ce n'est pas un prix de vente et cela ne se compare pas à des dollars.",
+  "source": "SIPRI",
+  "url": "https://www.sipri.org/databases/armstransfers/sources-and-methods"
+ },
+ "democratie_electorale": {
+  "texte": "Note de 0 à 1 (V-Dem) : les dirigeants sont-ils élus au suffrage large, lors d'élections libres et justes, avec liberté d'association et d'expression ? Plus c'est haut, plus c'est démocratique.",
+  "source": "Our World in Data (V-Dem)",
+  "url": "https://ourworldindata.org/grapher/electoral-democracy-index"
+ },
+ "democratie_liberale": {
+  "texte": "Note de 0 à 1 (V-Dem) : la démocratie électorale, plus la protection des droits des individus et des minorités, l'égalité devant la loi et les limites au pouvoir exécutif.",
+  "source": "Our World in Data (V-Dem)",
+  "url": "https://ourworldindata.org/grapher/liberal-democracy-index"
+ },
+ "corruption_ipc": {
+  "texte": "Mesure la corruption du secteur public telle que la perçoivent des experts et des chefs d'entreprise. 0 : très corrompu ; 100 : très intègre.",
+  "source": "Transparency International",
+  "url": "https://www.transparency.org/en/news/how-cpi-scores-are-calculated"
+ }
+}

@@ -17,6 +17,10 @@ export const ICONE_FAIT: Record<GenreFait, string> = {
 /** Une icône par catégorie de chiffres (identifiants de OWID_CATEGORIES.json). */
 export const ICONE_CATEGORIE: Record<string, string> = {
   demographie: SVG('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.600 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.200c2.800.2 5 2.400 5 5.300"/>'),
+  refugies: SVG('<circle cx="9" cy="6" r="2.5"/><path d="M9 9.5v5l-2.5 6M9 14.5l3 6"/><path d="M13 11h8m-3-3 3 3-3 3"/>'),
+  ressources: SVG('<path d="M6 4h12l3.5 5.5L12 20 2.5 9.5Z"/><path d="M2.5 9.5h19M9 4 7.5 9.5 12 20l4.5-10.5L15 4"/>'),
+  conflits: SVG('<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>'),
+  aide: SVG('<path d="M12 20s-8-4.7-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.300 12 20 12 20Z"/>'),
   economie: SVG('<ellipse cx="12" cy="6.500" rx="7" ry="3"/><path d="M5 6.500v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/><path d="M5 11.500v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/>'),
   energie: SVG('<path d="M13 2.500 5 13.500h6.500L10.500 21.500l8-11H12Z"/>'),
   militaire: SVG('<path d="M12 3 4.500 6v6c0 4.400 3.200 7.700 7.500 9 4.300-1.300 7.500-4.600 7.500-9V6Z"/>'),
