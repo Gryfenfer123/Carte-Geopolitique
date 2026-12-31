@@ -1,0 +1,24 @@
+/* Boutons visibles selon le rôle, et pastille « En attente » (demande de Martin, 2026-12-31 :
+   ouvrir la modification aux contributeurs). Les classes du <body> sont posées par
+   src/modeEdition.ts. Cacher un bouton n'est pas une protection : c'est la base qui refuse. */
+
+/* Contributeur : seuls les boutons de contenu (.edit-contenu) restent. */
+body.mode-contribution .edit-control:not(.edit-contenu) { display: none !important; }
+body.mode-contribution :is(#timeline-add-reign, #genealogy-auto-layout, #genealogy-auto-layout-undo) { display: none !important; }
+
+/* Structure (catégories, sections, légendes) : administrateurs seulement. */
+body.sans-structure :is(#dossier-add-section-btn, #timeline-add-period, #timeline-manage-cats, #genealogy-manage-legend) { display: none !important; }
+
+.pastille-attente {
+  display: inline-block;
+  font: 600 10.5px/1 var(--font-ui);
+  color: var(--d-accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.carte-fiche .cf-kicker .pastille-attente { margin-left: auto; }
+.carte-fiche .cf-kicker .entry-draft-badge + .pastille-attente { margin-left: 6px; }
+#dossier-read-meta .pastille-attente { margin-left: 8px; }
+.gen-card .pastille-attente { font-size: 9px; padding: 2px 6px; margin-top: 3px; }

@@ -135,7 +135,7 @@ plusieurs panneaux oblige à modifier `main.ts` et les `init…` concernés.
 
 ### Droits côté navigateur
 
-Les droits sont écrits UNE fois, dans `src/design/access.ts` (`peutAjouter`, `peutEditer`, `peutAdministrer`) ; tous les modules (`dossier`, `frise`, `genealogy`, `groups`, `links`, `poi`, `search`, `indicators`, `main`) l'appellent au lieu de comparer `role === "admin"`.
+Les droits sont écrits UNE fois, dans `src/design/access.ts` (`peutAjouter`, `peutEditer`, `peutAdministrer`) ; tous les modules (`dossier`, `frise`, `genealogy`, `groups`, `links`, `poi`, `search`, `indicators`, `main`) l'appellent au lieu de comparer `role === "admin"`. Dossiers, arbres et frises passent par `src/modeEdition.ts` (`peutAgir` : contenu = contributeur, moderation = modérateur, structure = administrateur), avec le masquage dans `src/design/modeEdition.css` (2026-12-31).
 Le mode « éditeur » (boutons d'édition) = modérateur ou administrateur **et** mode lecture désactivé. L'onglet « Paramètres » (`src/design/parametres.ts`) n'existe que pour un administrateur ; `main.ts` n'y appelle que `majParametres()`.
 Cela masque les boutons ; la protection réelle est la RLS en base (voir `BASE_DE_DONNEES.md`).
 

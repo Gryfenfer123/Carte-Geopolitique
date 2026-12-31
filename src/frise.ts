@@ -23,7 +23,7 @@
 
 import { ecrireMentionPng, hauteurBandePng, tailleMentionPng } from "./pngProvenance";
 import { boutonFavori } from "./favoris";
-import { peutEditer } from "./design/access";
+import { pastilleEnAttente, peutAgir, type Niveau } from "./modeEdition";
 import { exportPdfAutorise, REFUS_EXPORT_PDF } from "./droitExport";
 import { GABARIT_FRISE } from "./friseGabarit";
 import type { SupabaseClient, Session } from "@supabase/supabase-js";
@@ -110,6 +110,7 @@ type Point = {
   stem: number | null; // hauteur de la tige en px, réglée à la main (null = automatique)
   fiches: PointFiche[];
   subFriseId: string | null; // frise ouverte en cliquant sur un événement avec durée
+  enAttente: boolean; // ajout d'un contributeur, pas encore validé
   friseCount: number; // nombre de frises où ce point apparaît (placements multiples)
   stemEl?: HTMLElement; // élément de tige affiché (rendu courant)
 };
@@ -166,15 +167,16 @@ export function initTimelineSystem(deps: {
 }, ancre?: ChildNode) {
   const { supabase } = deps;
 
-  function isAdmin(): boolean {
-    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
-  }
-  function requireAdminOr(action: () => void) {
+  // Trois niveaux (src/modeEdition.ts, 2026-12-31) : périodes, catégories et sous-frises = isAdmin ; règnes = estModerateur ; points = peutContribuer.
+  const isAdmin = () => peutAgir(deps.getProfile()?.role, "structure");
+  const estModerateur = () => peutAgir(deps.getProfile()?.role, "moderation");
+  const peutContribuer = () => peutAgir(deps.getProfile()?.role, "contenu");
+  function exiger(niveau: Niveau, action: () => void) {
     if (!deps.getSession()) {
       deps.openAuthPanel();
       return;
     }
-    if (!isAdmin()) {
+    if (!peutAgir(deps.getProfile()?.role, niveau)) {
       deps.showBanner?.("Tu n'as pas les droits d'édition sur cet atlas.");
       return;
     }
@@ -286,17 +288,18 @@ export function initTimelineSystem(deps: {
     date_end_day: number | null;
     date_end_circa: boolean | null;
     sub_frise_entry_id: string | null;
+    validation: string;
   };
   const EVENT_COLUMNS =
-    "id, title, date_year, date_month, date_day, date_circa, date_end_year, date_end_month, date_end_day, date_end_circa, sub_frise_entry_id";
+    "id, title, date_year, date_month, date_day, date_circa, date_end_year, date_end_month, date_end_day, date_end_circa, sub_frise_entry_id, validation";
 
   async function loadPoints(friseId: string): Promise<Point[]> {
     const { data: pl } = await supabase
       .from("timeline_placements")
-      .select("event_id, side, color, stem_length, category_id")
+      .select("event_id, side, color, stem_length, category_id, validation")
       .eq("frise_entry_id", friseId);
     const placements =
-      (pl as { event_id: string; side: string | null; color: string | null; stem_length: number | null; category_id: string | null }[] | null) ?? [];
+      (pl as { event_id: string; side: string | null; color: string | null; stem_length: number | null; category_id: string | null; validation: string }[] | null) ?? [];
     if (!placements.length) return [];
     const ids = placements.map((p) => p.event_id);
     const { data: ev } = await supabase.from("timeline_events").select(EVENT_COLUMNS).in("id", ids);
@@ -334,6 +337,7 @@ export function initTimelineSystem(deps: {
         stem: p?.stem_length ?? null,
         fiches: links.filter((l) => l.event_id === e.id).map((l) => entryInfo.get(l.entry_id)).filter((x): x is PointFiche => !!x),
         subFriseId: e.sub_frise_entry_id,
+        enAttente: e.validation === "pending" || p?.validation === "pending",
         friseCount: friseCounts.get(e.id) ?? 1,
       });
     }
@@ -525,7 +529,7 @@ export function initTimelineSystem(deps: {
         startText = prevP?.end ? formatFriseDate(prevP.end) : "";
         color = sectionRow?.period_color ?? null;
         cell.className = "tl-gap tl-cell";
-        onEdit = () => requireAdminOr(() => void openPeriodDialog(null, seg.afterPeriodId));
+        onEdit = () => exiger("structure", () => void openPeriodDialog(null, seg.afterPeriodId));
       } else {
         const p = seg.period;
         sectionRow = periodRows.find((r) => r.id === p.id);
@@ -533,7 +537,7 @@ export function initTimelineSystem(deps: {
         startText = formatFriseDate(p.start);
         color = p.color;
         cell.className = "tl-period tl-cell";
-        onEdit = () => requireAdminOr(() => void openPeriodDialog(p.id, null));
+        onEdit = () => exiger("structure", () => void openPeriodDialog(p.id, null));
       }
       const subFrise = sectionRow ? subFrises.get(sectionRow.id) : undefined;
       cell.title = subFrise
@@ -644,7 +648,7 @@ export function initTimelineSystem(deps: {
   function render() {
     if (!frise) return;
     const admin = isAdmin();
-    document.body.classList.toggle("tl-can-edit", admin);
+    document.body.classList.toggle("tl-can-edit", peutContribuer());
     hideHover();
 
     const bc = $("timeline-breadcrumb");
@@ -1623,7 +1627,11 @@ export function initTimelineSystem(deps: {
   function openPointDialog(point: Point | null) {
     if (!frise) return;
     if (!effectivePeriods().length) {
-      deps.showBanner?.("Crée d'abord au moins une période : les points se posent sur la bande.");
+      deps.showBanner?.(
+        isAdmin()
+          ? "Crée d'abord au moins une période : les points se posent sur la bande."
+          : "Cette frise n'a pas encore de période : un administrateur doit d'abord en créer une.",
+      );
       return;
     }
     editingPoint = point;
@@ -2020,6 +2028,7 @@ export function initTimelineSystem(deps: {
     d.className = "tl-card-date";
     d.textContent = dateRangeText(p) + " · " + categoryName(p.categoryId);
     content.append(h, d);
+    if (p.enAttente) content.appendChild(pastilleEnAttente());
     if (frise) content.appendChild(boutonFavori({ ref: `evenement:${frise.id}:${p.eventId}`, titre: p.title, type: "Événement", contexte: [dateRangeText(p), frise.title].filter(Boolean).join(" · ") }));
     const excerpt = document.createElement("p");
     excerpt.className = "tl-panel-text";
@@ -2048,7 +2057,7 @@ export function initTimelineSystem(deps: {
       sub.addEventListener("click", () => void openEventSubFrise(p));
       row.appendChild(sub);
     }
-    if (p.fiches.length > 1 || isAdmin()) {
+    if (p.fiches.length > 1 || peutContribuer()) {
       const more = document.createElement("button");
       more.type = "button";
       more.className = "btn-small";
@@ -2059,7 +2068,7 @@ export function initTimelineSystem(deps: {
       });
       row.appendChild(more);
     }
-    if (p.friseCount > 1 || isAdmin()) {
+    if (p.friseCount > 1 || peutContribuer()) {
       // Placements multiples et remontée sur la frise parente (src/friseMulti.ts).
       const frises = document.createElement("button");
       frises.type = "button";
@@ -2076,7 +2085,7 @@ export function initTimelineSystem(deps: {
       });
       row.appendChild(frises);
     }
-    if (isAdmin() && p.stem != null) {
+    if (estModerateur() && p.stem != null) {
       const auto = document.createElement("button");
       auto.type = "button";
       auto.className = "btn-small";
@@ -2089,7 +2098,7 @@ export function initTimelineSystem(deps: {
       });
       row.appendChild(auto);
     }
-    if (isAdmin()) {
+    if (peutContribuer()) {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "btn-small";
@@ -2127,7 +2136,7 @@ export function initTimelineSystem(deps: {
     fichesPoint = p;
     showFichesError("");
     $("tl-fiches-heading").textContent = "Fiches de « " + p.title + " »";
-    $("tl-fiches-admin").style.display = isAdmin() ? "" : "none";
+    $("tl-fiches-admin").style.display = peutContribuer() ? "" : "none";
     setField("tl-fiches-search", "");
     $("tl-fiches-results").innerHTML = "";
     const sel = $("tl-fiches-country") as HTMLSelectElement;
@@ -2163,7 +2172,7 @@ export function initTimelineSystem(deps: {
         void deps.openFicheEverywhere({ id: f.id, ownerType: f.ownerType, ownerId: f.ownerId, categoryId: f.categoryId });
       });
       row.append(name, open);
-      if (isAdmin() && p.fiches.length > 1) {
+      if (peutContribuer() && p.fiches.length > 1) {
         const un = document.createElement("button");
         un.type = "button";
         un.className = "btn-small";
@@ -2503,9 +2512,9 @@ export function initTimelineSystem(deps: {
     const parent = ancestors[ancestors.length - 1];
     if (parent) void openForEntry(parent.id);
   });
-  $("timeline-add-reign").addEventListener("click", () => requireAdminOr(() => frise && reignsUi.openDialog(frise.id)));
-  $("timeline-add-period").addEventListener("click", () => requireAdminOr(() => void openPeriodDialog(null, null)));
-  $("timeline-add-point").addEventListener("click", () => requireAdminOr(() => openPointDialog(null)));
+  $("timeline-add-reign").addEventListener("click", () => exiger("moderation", () => frise && reignsUi.openDialog(frise.id)));
+  $("timeline-add-period").addEventListener("click", () => exiger("structure", () => void openPeriodDialog(null, null)));
+  $("timeline-add-point").addEventListener("click", () => exiger("contenu", () => openPointDialog(null)));
   $("tl-period-cancel").addEventListener("click", closePeriodDialog);
   $("tl-end-open").addEventListener("change", () => setOpenEnd(checked("tl-end-open")));
   $("tl-period-save").addEventListener("click", () => void savePeriod());
@@ -2546,7 +2555,7 @@ export function initTimelineSystem(deps: {
   $("tl-fiches-overlay").addEventListener("click", (ev) => {
     if (ev.target === $("tl-fiches-overlay")) closeFichesDialog();
   });
-  $("timeline-manage-cats").addEventListener("click", () => requireAdminOr(openCatDialog));
+  $("timeline-manage-cats").addEventListener("click", () => exiger("structure", openCatDialog));
   $("tl-cat-add").addEventListener("click", () => {
     catDraft.push({ id: "new-" + ++catSeq, name: "", color: "#2980b9", isNew: true });
     renderCatList();
@@ -2616,7 +2625,7 @@ export function initTimelineSystem(deps: {
   const reignsUi = initFriseReigns({
     supabase,
     getSession: deps.getSession,
-    isAdmin,
+    isAdmin: estModerateur,
     showBanner: deps.showBanner,
     openGenealogyMember: deps.openGenealogyMember,
     onChanged: async () => {
@@ -2626,7 +2635,7 @@ export function initTimelineSystem(deps: {
   const multi = initFriseMulti({
     supabase,
     getSession: deps.getSession,
-    isAdmin,
+    isAdmin: peutContribuer,
     getOwnerLabel: deps.getOwnerLabel,
     showBanner: deps.showBanner,
     openFrise: showFriseAt,

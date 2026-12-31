@@ -39,7 +39,7 @@ import { presenterArticle, retirerArticle } from "./lectureArticle";
 import { boutonCarteConflit } from "./conflits";
 import { boutonFavori, poserFavori, type PageFavorite } from "./favoris";
 import type { Dirigeant } from "./design/dirigeants";
-import { peutEditer } from "./design/access";
+import { peutAgir, pastilleEnAttente } from "./modeEdition";
 import { GABARIT_DOSSIER } from "./dossierGabarit";
 import { adapterFormulaireHemicycle } from "./hemicycleOrganisation";
 import { buildHemicycleWidget, creerEditeurHemicycle, type HemicycleData, type HemicycleParty } from "./hemicycle";
@@ -184,6 +184,7 @@ type Entry = {
   sources: SourceRef[];
   favorite: boolean;
   status: "draft" | "published";
+  enAttente: boolean; // ajout d'un contributeur, pas encore validé (visible de lui et des modérateurs)
   history: HistoryVersion[];
   created_by: string | null;
   created_at: string;
@@ -572,25 +573,13 @@ export function initFicheDossierSystem(deps: {
   let editingTagsDraft: string[] = [];
   let readingEntryId: string | null = null;
 
-  // Retour de Martin (2026-10-03, point 4a) : seul un compte au rôle
-  // "admin" (profiles.role) peut éditer — la simple présence d'une session
-  // ne suffit plus (voir supabase/schema_v13.sql pour le pendant côté
-  // policies RLS, qui restaure l'admin-only sur toutes les tables
-  // concernées). canModify() délègue à isAdmin() : il n'y a plus de notion
-  // de "créateur seul" dans ce module (déjà le cas avant ce changement).
-  // Vérifie aussi le mode lecture global (point 4b, document.body.classList
-  // "read-only-mode", posé par main.ts) — même garde que les 5 autres
-  // modules (groups.ts/indicators.ts/links.ts/poi.ts/genealogy.ts) : sans
-  // elle, un admin qui active "Mode lecture" pour prévisualiser
-  // l'expérience d'un visiteur garderait quand même la possibilité
-  // d'éditer/glisser-déposer ICI (dossier.ts), incohérent avec tous les
-  // autres panneaux de l'app où le mode lecture désactive bien l'édition.
-  function isAdmin(): boolean {
-    return peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode");
-  }
-  function canModify(_row: { created_by: string | null }): boolean {
-    return isAdmin();
-  }
+  // Le rôle décide (profiles.role ; la base applique les mêmes règles, voir supabase/acces/). Le « mode lecture »
+  // coupe aussi l'édition ici, pour qu'un administrateur voie ce que voit un visiteur.
+  // Trois niveaux depuis la validation des contributions (2026-12-31, src/modeEdition.ts) :
+  // isAdmin = organisation du dossier, estModerateur = dirigeants, peutContribuer = contenu des fiches.
+  const isAdmin = () => peutAgir(deps.getProfile()?.role, "structure");
+  const estModerateur = () => peutAgir(deps.getProfile()?.role, "moderation");
+  const peutContribuer = () => peutAgir(deps.getProfile()?.role, "contenu");
   // -------------------------------------------------------------------------
   // Catégories
   // -------------------------------------------------------------------------
@@ -779,7 +768,7 @@ export function initFicheDossierSystem(deps: {
   }
   async function renameSection(id: string) {
     const sec = currentSections.find((s) => s.id === id);
-    if (!sec || !canModify(sec)) return;
+    if (!sec || !isAdmin()) return;
     const name = await customPrompt("Renommer la sous-section :", sec.name);
     if (name === null || !name.trim()) return;
     sec.name = name.trim();
@@ -792,7 +781,7 @@ export function initFicheDossierSystem(deps: {
   }
   async function deleteSection(id: string) {
     const sec = currentSections.find((s) => s.id === id);
-    if (!sec || !canModify(sec)) return;
+    if (!sec || !isAdmin()) return;
     if (!(await confirmerSuppression({ titre: "Supprimer la sous-catégorie « " + sec.name + " » ?", details: "Ses fiches et ses sous-catégories ne sont pas effacées : elles remontent d'un niveau." }))) return;
     if (!(await supprimerSousCategorie(supabase, id))) return;
     const parent = sec.parent_section_id || null;
@@ -828,7 +817,7 @@ export function initFicheDossierSystem(deps: {
   // son propre enfant).
   async function reparentSection(id: string, newParentId: string | null, newCategoryId: string) {
     const sec = currentSections.find((s) => s.id === id);
-    if (!sec || !canModify(sec)) return;
+    if (!sec || !isAdmin()) return;
     if (newParentId === id) return;
     if (newParentId && allDescendantSectionIds(id).includes(newParentId)) return;
     if ((sec.parent_section_id || null) === (newParentId || null) && sec.category_id === newCategoryId) return;
@@ -849,7 +838,7 @@ export function initFicheDossierSystem(deps: {
 
   async function moveSection(id: string, dir: 1 | -1) {
     const target = currentSections.find((s) => s.id === id);
-    if (!target || !canModify(target)) return;
+    if (!target || !isAdmin()) return;
     const siblings = currentSections
       .filter((s) => s.category_id === target.category_id && (s.parent_section_id || null) === (target.parent_section_id || null))
       .sort((a, b) => a.position - b.position);
@@ -890,6 +879,7 @@ export function initFicheDossierSystem(deps: {
       sources: (row.sources as SourceRef[]) || [],
       favorite: !!row.favorite,
       status: (row.status as "draft" | "published") || "published",
+      enAttente: row.validation === "pending",
       history: (row.history as HistoryVersion[]) || [],
       created_by: (row.created_by as string) ?? null,
       created_at: row.created_at as string,
@@ -921,7 +911,7 @@ export function initFicheDossierSystem(deps: {
     sources?: SourceRef[];
     status?: "draft" | "published";
   }): Promise<string | null> {
-    if (!currentOwner || !isAdmin()) return null;
+    if (!currentOwner || !peutContribuer()) return null;
     const session = deps.getSession();
     if (!session) return null;
     const payload: Record<string, unknown> = {
@@ -962,7 +952,7 @@ export function initFicheDossierSystem(deps: {
   async function updateEntry(id: string, data: Partial<Entry>): Promise<boolean | void> {
     if (!currentOwner) return;
     const prev = currentEntries.find((e) => e.id === id);
-    if (!prev || !canModify(prev)) return;
+    if (!prev || !peutContribuer()) return;
     const touchesContent = DOSSIER_HISTORY_FIELDS.some(
       (f) => (data as Record<string, unknown>)[f] !== undefined && (data as Record<string, unknown>)[f] !== (prev as Record<string, unknown>)[f]
     );
@@ -985,8 +975,9 @@ export function initFicheDossierSystem(deps: {
     if (data.link_url !== undefined) dbPatch.link_url = data.link_url;
     if (data.label !== undefined) dbPatch.link_label = data.label;
     if (data.hemicycle !== undefined) dbPatch.hemicycle_data = data.hemicycle;
-    if (data.category_id !== undefined) dbPatch.category_id = data.category_id;
-    if (data.section_id !== undefined) dbPatch.section_id = data.section_id;
+    // L'emplacement d'une fiche existante appartient aux administrateurs : la base refuserait tout l'enregistrement.
+    if (isAdmin() && data.category_id !== undefined) dbPatch.category_id = data.category_id;
+    if (isAdmin() && data.section_id !== undefined) dbPatch.section_id = data.section_id;
     if (data.tags !== undefined) dbPatch.tags = data.tags;
     if (data.sources !== undefined) dbPatch.sources = data.sources;
     if (data.status !== undefined) dbPatch.status = data.status;
@@ -1004,7 +995,7 @@ export function initFicheDossierSystem(deps: {
   async function deleteEntry(id: string) {
     if (!currentOwner) return;
     const entry = currentEntries.find((e) => e.id === id);
-    if (!entry || !canModify(entry)) return;
+    if (!entry || !peutContribuer()) return;
     const details = ({ frise: "La frise, les points placés dessus et les périodes qu'elle affiche sont concernés. Les fiches restent.", genealogy: "La carte d'ouverture de cet arbre est retirée du dossier.", hemicycle: "L'hémicycle et ses groupes sont supprimés.", photo: "La photo est retirée du dossier." } as Record<string, string>)[entry.type] ?? "Son contenu et son historique sont supprimés avec elle.";
     if (!(await confirmerSuppression({ titre: "Supprimer « " + (entry.title || "cette fiche") + " » ?", details }))) return;
     try {
@@ -1173,14 +1164,14 @@ export function initFicheDossierSystem(deps: {
     const div = document.createElement("div");
     div.className = "dossier-entry " + entry.type;
     div.dataset.entryId = entry.id;
-    // Glisser-déposer gardé par canModify, comme pour les sections
+    // Glisser-déposer gardé par isAdmin (structure), comme pour les sections
     // (row.draggable ci-dessous) : avant ce correctif, l'attribut restait
     // à true même en mode lecture (ou pour un non-admin), ce qui laissait
     // l'entrée "se soulever" visuellement au survol/ébauche de glisser
     // sans que rien ne puisse être enregistré ensuite (le serveur refusait
     // déjà le PATCH, mais l'affordance visuelle restait trompeuse —
     // contraire à la demande "tout doit disparaître" en mode lecture).
-    if (canModify(entry)) {
+    if (isAdmin()) {
       div.draggable = true;
       div.addEventListener("dragstart", (e) => {
         e.dataTransfer!.setData("text/dossier-entry-id", entry.id);
@@ -1214,7 +1205,7 @@ export function initFicheDossierSystem(deps: {
       startEditEntry(entry);
     });
 
-    const canEdit = canModify(entry);
+    const canEdit = peutContribuer();
     if (canEdit) {
       const del = document.createElement("button");
       del.className = "entry-del";
@@ -1303,6 +1294,7 @@ export function initFicheDossierSystem(deps: {
       draftBadge.textContent = "Brouillon";
       meta.appendChild(draftBadge);
     }
+    if (entry.enAttente) meta.appendChild(pastilleEnAttente());
     div.appendChild(meta);
 
     if (entry.type === "text") {
@@ -1567,7 +1559,7 @@ export function initFicheDossierSystem(deps: {
       });
       return b;
     };
-    if (canModify(sec)) {
+    if (isAdmin()) {
       const actions = document.createElement("div");
       actions.className = "dsc-banner-actions";
       actions.appendChild(mkIconBtn("dsc-menu-btn", "Renommer", "✎", () => renameSection(sec.id)));
@@ -1597,7 +1589,7 @@ export function initFicheDossierSystem(deps: {
     attachBannerDragReframe(
       banner,
       () => sec.cover_image_url,
-      () => canModify(sec),
+      () => isAdmin(),
       (pos) => saveSectionImagePosition(sec, pos)
     );
     card.appendChild(banner);
@@ -1612,7 +1604,7 @@ export function initFicheDossierSystem(deps: {
     // "supprimer le nombre d'entrées... juste titre/image, centrer le
     // titre") — `count` reste calculé (sert à ajouter/retirer la classe
     // "empty" plus haut) mais ne s'affiche plus nulle part sur la carte.
-    if (canModify(sec) && currentOwner?.type !== "encyclopedie") {
+    if (isAdmin() && currentOwner?.type !== "encyclopedie") {
       const moveWrap = document.createElement("div");
       moveWrap.className = "dsc-move-actions edit-control";
       const mkMoveBtn = (label: string, title: string, dir: 1 | -1) => {
@@ -1645,7 +1637,7 @@ export function initFicheDossierSystem(deps: {
     // (voir reparentSection). categoryId ici = la catégorie à utiliser si
     // UNE AUTRE section est déposée SUR celle-ci.
     registerSectionDropZone(card, sec.id, sec.category_id);
-    if (canModify(sec)) {
+    if (isAdmin()) {
       card.draggable = true;
       card.addEventListener("dragstart", (e) => {
         e.dataTransfer!.setData("text/dossier-section-id", sec.id);
@@ -2026,7 +2018,7 @@ export function initFicheDossierSystem(deps: {
     cats.forEach(([id, cat]) => {
       const inCat = currentEntries.filter((e) => (e.category_id || null) === id);
       // En lecture, une organisation n'affiche pas ses rubriques vides (elles restent là en modification).
-      if (!inCat.length && currentOwner?.type === "group" && !isAdmin()) return;
+      if (!inCat.length && currentOwner?.type === "group" && !peutContribuer()) return;
       themesEl.appendChild(buildSummaryCard(id, cat, inCat.length));
     });
     // Entrées sans thème : une carte à part, pour qu'elles restent accessibles.
@@ -2185,6 +2177,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-entry-read-view").style.display = "block";
     $("dossier-read-title").textContent = entry.title || entryPlainText(entry as DossierEntryLike).slice(0, 60) || "Sans titre";
     $("dossier-read-meta").textContent = dateDeCreation(entry);
+    if (entry.enAttente) $("dossier-read-meta").appendChild(pastilleEnAttente());
     renderGenealogyLinkBanner($("dossier-read-genealogy-link-banner"), entry.title || null);
     $("dossier-read-body").innerHTML = autoLinkEntryBody(sanitizeDossierHTML(entry.body || ""));
     // Nombre de mots / temps de lecture retirés du bas de la vue de lecture
@@ -2199,7 +2192,7 @@ export function initFicheDossierSystem(deps: {
     const surLaCarte = boutonCarteConflit(entry.id);
     if (surLaCarte) $("dossier-read-title").after(surLaCarte);
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
-    $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && isAdmin() ? "" : "none";
+    $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && peutContribuer() ? "" : "none";
     presenterArticle();
     rendreAgrandissables($("dossier-read-body"));
   }
@@ -2239,6 +2232,7 @@ export function initFicheDossierSystem(deps: {
     poserFavori($("dossier-read-favori"), pageEntree(entry));
     $("dossier-read-title").textContent = h.title || entry.title || "Hémicycle";
     $("dossier-read-meta").textContent = dateDeCreation(entry);
+    if (entry.enAttente) $("dossier-read-meta").appendChild(pastilleEnAttente());
     $("dossier-read-genealogy-link-banner").style.display = "none";
     $("dossier-read-frise").style.display = "none";
     $("dossier-read-place-frise").style.display = "none";
@@ -2296,7 +2290,7 @@ export function initFicheDossierSystem(deps: {
             : version.caption || version.label || version.url || ""
         ).slice(0, 200);
         row.appendChild(preview);
-        if (canModify(entry)) {
+        if (peutContribuer()) {
           const restoreBtn = document.createElement("button");
           restoreBtn.type = "button";
           restoreBtn.className = "btn-small";
@@ -3217,14 +3211,21 @@ export function initFicheDossierSystem(deps: {
     editingTagsDraft = [];
     renderTagsEditor();
     editingEntryId = null;
+    figerEmplacement(false);
+  }
+  // Fiche existante : seuls les administrateurs la changent de catégorie ou de sous-section.
+  function figerEmplacement(figer: boolean) {
+    for (const forme of ["text", "link", "hemicycle"])
+      for (const champ of ["category", "section"]) ($(`dossier-${forme}-${champ}`) as HTMLSelectElement).disabled = figer;
   }
   async function startEditEntry(entry: Entry) {
     closeDossierForms();
-    if (!canModify(entry)) {
+    if (!peutContribuer()) {
       if (entry.type === "text") openEntryReadView(entry);
       return;
     }
     editingEntryId = entry.id;
+    figerEmplacement(!isAdmin());
     if (entry.type === "text") {
       ($("dossier-text-title") as HTMLInputElement).value = entry.title || "";
       editor.innerHTML = sanitizeDossierHTML(entry.body || "");
@@ -3330,16 +3331,28 @@ export function initFicheDossierSystem(deps: {
     editeurUi.ouvrir(false);
     deps.onNewTextFormChange?.(true);
   });
-  $("dossier-text-cancel").addEventListener("click", closeDossierForms);
+  $("dossier-text-cancel").addEventListener("click", () => {
+    propositionTapee = false; // « Annuler » n'envoie pas de proposition
+    closeDossierForms();
+  });
   $("dossier-text-save").addEventListener("click", async () => {
+    propositionTapee = false;
     if ((await saveTextForm()) === false) return;
     ($("dossier-text-title") as HTMLInputElement).value = "";
     editor.innerHTML = "";
     closeDossierForms();
   });
   let textAutosaveTimer: number | null = null;
+  // Contributeur sur une fiche publiée : chaque envoi crée une proposition à relire. Pas d'enregistrement
+  // à chaque pause, donc : un seul envoi, sur « Enregistrer » ou en quittant la fiche (2026-12-31).
+  let propositionTapee = false;
+  const envoiParProposition = () => !estModerateur() && !currentEntries.find((e) => e.id === editingEntryId)?.enAttente;
   function scheduleTextAutosave() {
     if (!editingEntryId) return;
+    if (envoiParProposition()) {
+      propositionTapee = true;
+      return;
+    }
     if (textAutosaveTimer) window.clearTimeout(textAutosaveTimer);
     textAutosaveTimer = window.setTimeout(() => {
       saveTextForm();
@@ -3348,6 +3361,8 @@ export function initFicheDossierSystem(deps: {
   function flushTextAutosave() {
     if (!editingEntryId) return;
     if (textAutosaveTimer) window.clearTimeout(textAutosaveTimer);
+    if (envoiParProposition() && !propositionTapee) return;
+    propositionTapee = false;
     saveTextForm();
   }
   window.addEventListener("beforeunload", flushTextAutosave);
@@ -3474,7 +3489,7 @@ export function initFicheDossierSystem(deps: {
   // -------------------------------------------------------------------------
   let replacingPhotoId: string | null = null;
   async function uploadPhoto(file: File): Promise<string | null> {
-    if (!currentOwner || !isAdmin()) return null;
+    if (!currentOwner || !peutContribuer()) return null;
     const session = deps.getSession();
     if (!session) return null;
     const envoi = await allegerImage(file);
@@ -3489,14 +3504,14 @@ export function initFicheDossierSystem(deps: {
       $("dossier-photo-status").textContent = "Connectez-vous pour ajouter une photo.";
       return;
     }
-    if (!isAdmin()) {
+    if (!peutContribuer()) {
       $("dossier-photo-status").textContent = "Tu n'as pas les droits d'édition sur cet atlas.";
       return;
     }
     ($("dossier-photo-input") as HTMLInputElement).click();
   });
   function startReplacePhoto(id: string) {
-    if (!isAdmin()) return;
+    if (!peutContribuer()) return;
     replacingPhotoId = id;
     ($("dossier-photo-input") as HTMLInputElement).click();
   }
@@ -3792,7 +3807,7 @@ export function initFicheDossierSystem(deps: {
   function renderLeadersList() {
     const wrap = $("fiche-leaders-list");
     wrap.innerHTML = "";
-    if (!isAdmin()) {
+    if (!estModerateur()) {
       // Point 4a/4b (2026-10-03) : lecture seule pour un visiteur non-admin
       // (connecté ou pas) — pas de champs éditables ni de bouton de
       // suppression, juste le statut/nom en texte.
@@ -3885,7 +3900,7 @@ export function initFicheDossierSystem(deps: {
       $("fiche-save-status").textContent = "Connectez-vous pour ajouter un dirigeant.";
       return;
     }
-    if (!isAdmin()) {
+    if (!estModerateur()) {
       $("fiche-save-status").textContent = "Tu n'as pas les droits d'édition sur cet atlas.";
       return;
     }

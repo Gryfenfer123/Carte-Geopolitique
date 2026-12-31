@@ -112,8 +112,7 @@ export function habillerCarte(carte: HTMLElement, fiche: Fiche, sources: Sources
       const kicker = document.createElement("div");
       kicker.className = "cf-kicker";
       kicker.innerHTML = `<span class="cf-picto">${PICTOS[nature]}</span><span class="cf-nature">${LIBELLE_NATURE[nature]}</span>`;
-      const brouillon = carte.querySelector<HTMLElement>(".entry-draft-badge");
-      if (brouillon) kicker.appendChild(brouillon);
+      kicker.append(...carte.querySelectorAll(".entry-draft-badge, .pastille-attente"));
       texte.appendChild(kicker);
       titre.before(tete);
       texte.appendChild(titre);

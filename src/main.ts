@@ -74,7 +74,8 @@ import { initFriseAutoPlace } from "./friseAutoPlace";
 import { brancherPont, boutonCarteDeFiche } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
 import { habillerTimbre } from "./design/timbreLateral";
-import { peutEditer } from "./design/access";
+import { peutAjouter } from "./design/access";
+import { actualiserModeEdition } from "./modeEdition";
 import { actualiserDroitExport } from "./droitExport";
 import "./droitExport.css";
 import { majParametres } from "./design/parametres";
@@ -314,7 +315,7 @@ function onReadOnlyModeChanged(fn: () => void) {
 }
 const readonlyBtn = document.getElementById("readonly-toggle-btn") as HTMLButtonElement;
 function applyReadOnlyState() {
-  const isAdminUser = peutEditer(currentProfile?.role); // modérateur ou administrateur : peut éditer
+  const isAdminUser = peutAjouter(currentProfile?.role); // contributeur et plus : a un mode édition (ses droits exacts : src/modeEdition.ts)
   const active = !isAdminUser || globalReadOnlyPreview;
   document.body.classList.toggle("read-only-mode", active);
   if (!isAdminUser) {
@@ -336,10 +337,11 @@ function applyReadOnlyState() {
     readonlyBtn.classList.toggle("active", active);
   }
   actualiserDroitExport(() => currentProfile?.role); // boutons « Exporter en PDF »
+  actualiserModeEdition(currentProfile?.role); // boutons réservés aux modérateurs ou aux administrateurs
   readonlyChangeListeners.forEach((fn) => fn());
 }
 readonlyBtn.addEventListener("click", () => {
-  if (!peutEditer(currentProfile?.role)) return;
+  if (!peutAjouter(currentProfile?.role)) return;
   globalReadOnlyPreview = !globalReadOnlyPreview;
   applyReadOnlyState();
 });

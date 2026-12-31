@@ -1,5 +1,6 @@
 # Journal du chantier `securite`
 
+- 2026-12-31 — `securite_v6` puis `acces_v6` exécutées et contrôlées dans la base. Boutons de modification ouverts aux contributeurs, détail dans `chantiers/acces.md`. Prochaine étape : bouton « Signaler », licences des images.
 - 2026-12-31 — Validation des contributions : migration `acces_v6` et écrans prêts et testés en local, détail dans `chantiers/acces.md`. À exécuter : `securite_v6` d'abord, puis `acces_v6`. Prochaine étape ensuite : bouton « Signaler », licences des images.
 - 2026-12-31 — Contrôle avant mise en ligne. securite_v5 : droits inutiles retirés à nouveau (et par défaut pour les futures tables), liste des comptes réservée à l'administrateur. securite_v6 corrige v5 (changer un rôle échoue tant qu’elle n’est pas exécutée) : ÉCRITE, PAS ENCORE EXÉCUTÉE au moment de ce commit. Adresse de retour du mot de passe oublié comparée exactement, actions GitHub figées à une version précise, titre et description de la page, confidentialité et registre complétés (tentatives de connexion). Prochaine étape : validation des contributions (`supabase/acces/acces_v1.sql`, à relire et tester).
 - 2026-12-30 — Mentions légales : hébergeurs complétés, gratuit et sans publicité. Prochaine étape : e-mail de contact et directeur de la publication (Martin).

@@ -5,8 +5,8 @@ export const GABARIT_ARBRE = `
         <button id="genealogy-back" class="btn-small">&larr; Retour au dossier</button>
         <h2 id="genealogy-title"></h2>
         <div id="genealogy-toolbar">
-          <button id="genealogy-add-member" class="btn-small edit-control">&#43; Membre</button>
-          <button id="genealogy-link-mode" class="btn-small edit-control">&#128279; Lier deux membres</button>
+          <button id="genealogy-add-member" class="btn-small edit-control edit-contenu">&#43; Membre</button>
+          <button id="genealogy-link-mode" class="btn-small edit-control edit-contenu">&#128279; Lier deux membres</button>
           <!-- Légende de couleurs par arbre (demande de Martin, 2026-10-06 :
                "entourer un membre de la couleur que l'on souhaite avec la
                légende que l'on souhaite" + "créer de nouveaux liens, avec
@@ -55,8 +55,8 @@ export const GABARIT_ARBRE = `
       <label class="field-label">Photo</label>
       <div id="gen-m-photo-preview" class="gen-photo-preview"></div>
       <div class="dossier-form-actions">
-        <button id="gen-m-photo-btn" class="btn-small edit-control">Changer la photo</button>
-        <button id="gen-m-photo-recrop-btn" class="btn-small edit-control" style="display:none;">Recadrer</button>
+        <button id="gen-m-photo-btn" class="btn-small edit-control edit-contenu">Changer la photo</button>
+        <button id="gen-m-photo-recrop-btn" class="btn-small edit-control edit-contenu" style="display:none;">Recadrer</button>
       </div>
       <input type="file" id="gen-m-photo-input" accept="image/*" style="display:none;">
       <div id="gen-m-photo-status" class="muted"></div>
