@@ -4,6 +4,10 @@ Demande de Martin (2026-12-31) : atlas interactif « Anatomie et fonctionnement 
 
 Modèle 3D retenu : BodyParts3D 4.0 (DBCLS, CC BY 4.0), corps masculin adulte. **Absents du modèle** : muscles de la mimique et de la mastication, droit de l'abdomen, grand dorsal, surface des poumons, côlon sigmoïde, carotide externe, jugulaire externe, nerfs des membres, plexus, système lymphatique, thyroïde et parathyroïdes, oreille moyenne et interne, appareil féminin. Ne jamais présenter ces systèmes comme complets tant qu'ils manquent. Attention : la liste « Structures sans pièce » du script confirme grand dorsal, carotide externe, jugulaire externe, côlon sigmoïde.
 
+## Femme et graisse (2026-12-31)
+
+Choix Homme / Femme (`modele-femme/`, construit par `construire-femme.mjs` depuis le fichier Human Reference Atlas, non versionné, 375 Mo) et curseur « graisse » (`graisse.ts`, illustration). Chez la femme : squelette et muscles très partiels, pas de nerfs des membres. Demande de Martin : variable de graisse, femme non obèse de base.
+
 ## État au 2026-12-31 (version 1)
 
 Fait et vu en local : dossier « Santé » (`anatomie_v1` exécutée et contrôlée), atlas 3D (couches, étapes, vues, régions, recherche, sélection, isoler), 195 fiches rédigées, 10 pages « Comprendre », 6 animations (`parcours.json`, lecteur `lecteur.ts`, schémas `schemas.ts`), largeur téléphone, thème Nuit.

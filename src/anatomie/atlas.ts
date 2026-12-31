@@ -3,12 +3,16 @@
 import "./anatomie.css";
 import { ouvrirOutil, type Contexte } from "../outilScientifique";
 import { decoder, lirePiece, type Catalogue, type Structure } from "./modele";
-import { CORPS, COUCHES, COULEURS_PROPRES, ETAPES, REGIONS, VUES, nomCouche, nomRegion, type Region } from "./reperes";
+import { CORPS, COUCHES, COULEURS_PROPRES, ETAPES, REGIONS, VUES, NOTES_FEMME, nomCouche, nomRegion, type Region } from "./reperes";
 import { chercher } from "./recherche";
 import { creerScene } from "./scene3d";
 import { creerLecteur, type Etape, type Parcours } from "./lecteur";
+import { preparer, type Sexe } from "./graisse";
 
 const RACINE = `${import.meta.env.BASE_URL}data/anatomie/`;
+const DOSSIER: Record<Sexe, string> = { h: "modele", f: "modele-femme" };
+// La femme du modèle d'origine était obèse (Visible Human) : on amincit sa peau pour la silhouette de départ.
+const DEPART: Record<Sexe, number> = { h: 0, f: -0.5 };
 
 function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe = "", texte = ""): HTMLElementTagNameMap[K] {
   const e = document.createElement(balise);
@@ -23,8 +27,8 @@ function bouton(texte: string, classe: string, clic: () => void): HTMLButtonElem
   return b;
 }
 
-async function lireFichier(nom: string): Promise<ArrayBuffer> {
-  const r = await fetch(`${RACINE}modele/${nom}.bin`);
+async function lireFichier(sexe: Sexe, nom: string): Promise<ArrayBuffer> {
+  const r = await fetch(`${RACINE}${DOSSIER[sexe]}/${nom}.bin`);
   if (!r.ok) throw new Error("fichier introuvable");
   const tampon = await r.arrayBuffer();
   const debut = new Uint8Array(tampon, 0, 2);
@@ -32,8 +36,8 @@ async function lireFichier(nom: string): Promise<ArrayBuffer> {
   return new Response(new Blob([tampon]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }
 
-export async function ouvrirAtlas(): Promise<void> {
-  const reponse = await fetch(`${RACINE}modele/catalogue.json`);
+export async function ouvrirAtlas(sexe: Sexe = "h"): Promise<void> {
+  const reponse = await fetch(`${RACINE}${DOSSIER[sexe]}/catalogue.json`);
   if (!reponse.ok) throw new Error("Catalogue anatomique introuvable.");
   const catalogue = (await reponse.json()) as Catalogue;
   const animations = await fetch(`${RACINE}parcours.json`).then((r) => (r.ok ? (r.json() as Promise<Parcours[]>) : []));
@@ -47,7 +51,7 @@ export async function ouvrirAtlas(): Promise<void> {
     aide: "Outil pédagogique, pas un outil de diagnostic. L'anatomie varie d'une personne à l'autre.",
     legende: () => el("div"),
     autour: (cle) => ({ avant: identification(catalogue, cle) }),
-    apres: (contexte) => monter(catalogue, animations, contexte),
+    apres: (contexte) => monter(catalogue, animations, contexte, sexe),
   });
 }
 
@@ -69,7 +73,7 @@ function identification(catalogue: Catalogue, cle: string): Node[] {
   return [bloc];
 }
 
-function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte): void {
+function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte, sexe: Sexe): void {
   const parCle = new Map(catalogue.structures.map((s) => [s.c, s]));
   const fichierDe = new Map<string, string>();
   for (const [f, { pieces }] of Object.entries(catalogue.fichiers)) for (const p of pieces) fichierDe.set(p[0], f);
@@ -121,15 +125,42 @@ function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte
   });
   queueMicrotask(() => surveillant.observe(document.body, { childList: true }));
 
+  // ---- Graisse ---------------------------------------------------------------
+  let niveau = 0;
+  let deformer: ((n: number) => Float32Array) | null = null;
+  const regler = (): void => {
+    const peau = scene.pieces.get("peau");
+    if (peau) {
+      const attribut = peau.geometry.getAttribute("position");
+      deformer ??= preparer(new Float32Array(attribut.array as Float32Array), peau.geometry.getIndex()!.array, sexe);
+      (attribut.array as Float32Array).set(deformer(DEPART[sexe] + niveau));
+      attribut.needsUpdate = true;
+      peau.geometry.computeVertexNormals();
+      peau.geometry.computeBoundingSphere();
+      peau.geometry.computeBoundingBox();
+    }
+    // La graisse profonde (modèle féminin) grossit autour de son centre.
+    for (const [cle, m] of scene.pieces) {
+      if (!cle.startsWith("graisse-")) continue;
+      m.geometry.computeBoundingBox();
+      const b = m.geometry.boundingBox!;
+      const k = 1 + 0.25 * niveau;
+      m.scale.setScalar(k);
+      m.position.set(((b.min.x + b.max.x) / 2) * (1 - k), ((b.min.y + b.max.y) / 2) * (1 - k), ((b.min.z + b.max.z) / 2) * (1 - k));
+    }
+    scene.dessiner();
+  };
+
   const charger = (fichier: string): Promise<void> => {
     let c = chargements.get(fichier);
     if (!c) {
-      c = lireFichier(fichier).then((tampon) => {
+      c = lireFichier(sexe, fichier).then((tampon) => {
         for (const g of decoder(tampon, catalogue.fichiers[fichier].pieces, catalogue.echelle)) {
           const { structure } = lirePiece(g.cle);
           const couche = COUCHES.find((x) => x.cle === parCle.get(structure)?.s[0]);
           scene.ajouter(g, COULEURS_PROPRES[structure] ?? couche?.couleur ?? 0xcccccc);
         }
+        regler();
       });
       chargements.set(fichier, c);
       c.catch(() => chargements.delete(fichier));
@@ -267,6 +298,45 @@ function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte
   };
   const large = window.matchMedia("(min-width: 900px)").matches;
 
+  // Choix du corps et corpulence
+  const corps = section("Corps", true);
+  const choixCorps = el("div", "an-rangee");
+  for (const [v, nom] of [["h", "Homme"], ["f", "Femme"]] as [Sexe, string][]) {
+    const b = bouton(nom, v === sexe ? "btn-primary" : "btn-small", () => {
+      if (v === sexe) return;
+      [...contexte.outil.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Retour à la Santé")?.click();
+      window.setTimeout(() => void ouvrirAtlas(v), 100);
+    });
+    b.setAttribute("aria-pressed", String(v === sexe));
+    choixCorps.append(b);
+  }
+  const reglageGraisse = el("label", "an-curseur", "Graisse : silhouette de référence");
+  const texteGraisse = reglageGraisse.firstChild as Text;
+  const graisse = el("input");
+  graisse.type = "range";
+  graisse.min = "-30";
+  graisse.max = "150";
+  graisse.value = "0";
+  graisse.addEventListener("input", () => {
+    niveau = Number(graisse.value) / 100;
+    texteGraisse.data = niveau === 0 ? "Graisse : silhouette de référence" : niveau < 0 ? "Graisse : moins que la référence" : niveau < 0.7 ? "Graisse : un peu plus" : "Graisse : beaucoup plus";
+    allumees.add("peau");
+    cocher();
+    void actualiser().then(regler);
+  });
+  reglageGraisse.append(graisse);
+  corps.append(
+    choixCorps,
+    reglageGraisse,
+    el(
+      "p",
+      "an-note",
+      sexe === "h"
+        ? "Chez l'homme, la graisse s'accumule surtout autour de la taille et du haut du ventre (forme « pomme »). La graisse profonde, entre les organes, est la plus liée aux risques pour la santé. Illustration, pas une mesure."
+        : "Chez la femme, la graisse s'accumule surtout aux hanches, aux cuisses et à la poitrine (forme « poire »). Après la ménopause, elle se déplace davantage vers le ventre. Illustration, pas une mesure.",
+    ),
+  );
+
   // Recherche
   const recherche = section("Rechercher", true);
   const champ = el("input", "an-champ");
@@ -315,6 +385,7 @@ function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte
   couches.append(el("p", "an-note", "Exploration de la surface vers la profondeur :"), etapes);
   const cases = new Map<string, HTMLInputElement>();
   for (const c of COUCHES) {
+    if (!fichiersDe(c.cle).length) continue;
     const l = el("label", "an-couche");
     const i = el("input");
     i.type = "checkbox";
@@ -328,8 +399,9 @@ function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte
     cases.set(c.cle, i);
     const puce = el("span", "an-puce");
     puce.style.background = `#${c.couleur.toString(16).padStart(6, "0")}`;
-    const texte = el("span", "", c.nom);
-    if (c.note) texte.append(el("small", "", c.note));
+    const texte = el("span", "", c.cle === "reproducteur" && sexe === "f" ? "Reproducteur féminin" : c.nom);
+    const note = sexe === "f" ? NOTES_FEMME[c.cle] : c.note;
+    if (note) texte.append(el("small", "", note));
     l.append(i, puce, texte);
     couches.append(l);
   }

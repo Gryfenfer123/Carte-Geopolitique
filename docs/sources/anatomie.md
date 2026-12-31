@@ -60,3 +60,13 @@ Pages publiques d'instituts américains (NIH), source faisant autorité, faits r
 | NIGMS (NIH), Circadian Rhythms | http://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
 
 Non retenu : OpenStax Psychology 2e (la page interdit l'usage par une IA sans autorisation). La même mention figure peut-être sur Anatomy and Physiology 2e : à trancher avec Martin.
+
+## Modèle féminin et variable « graisse » (2026-12-31)
+
+| Source | Lien | Licence | Fiabilité | Utilisée pour |
+|---|---|---|---|---|
+| Human Reference Atlas (HuBMAP), 3D Reference Organ Set, United Female v1.10 (données Visible Human : femme de 59 ans, obèse) | https://purl.humanatlas.io/ref-organ/united-female/v1.10 | CC BY 4.0 | Référence de recherche (A) | Modèle 3D féminin allégé (`modele-femme/`), placenta exclu |
+| NCBI Bookshelf (NIH), Clinical Guidelines on Overweight and Obesity, glossaire | https://www.ncbi.nlm.nih.gov/books/NBK84544/ | Publication NIH | A | Répartition « pomme » (surtout hommes) et « poire » (surtout femmes) |
+| Determinants of body fat distribution in humans… (revue, PMC) | https://pmc.ncbi.nlm.nih.gov/articles/PMC6795075/ | article PMC | B (recoupement, vu en résultat de recherche) | Hanches et cuisses chez la femme, graisse viscérale et santé, ménopause |
+
+Le curseur « graisse » (`graisse.ts`) est une **illustration** : les zones suivent ces sources, les épaisseurs sont des choix de dessin, sans valeur de mesure. La silhouette féminine de départ est amincie par le même procédé. Les fiches propres à la femme (`fiches/femme.txt`) reprennent les sources NIH des vues détaillées.
