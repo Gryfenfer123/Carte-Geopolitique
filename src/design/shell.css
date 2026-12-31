@@ -157,15 +157,6 @@ header.app-header,
 
 /* ---------- Panneaux de droite : sous la rangée du haut ---------- */
 .panel.side-panel, #fiche-panel { top: 68px; z-index: 22; }
-#sources-panel {
-  top: 68px; right: 16px; bottom: 16px; max-height: none; width: min(440px, calc(100vw - 32px));
-  padding: 20px; border-radius: var(--d-r-m); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); z-index: 22;
-}
-#sources-panel h2 { font: 700 21px/1.15 var(--font-display); color: var(--d-ink); margin: 0 34px 10px 0; }
-.source-row-item { min-width: 0; border-bottom: 1px dashed var(--d-line); color: var(--d-ink-2); }
-/* `.source-row-item button` (style.css) imposait flex:none : le titre long ne se coupait pas et dépassait du panneau. */
-.source-row-item .source-row-entry-btn { flex: 1 1 0; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
-.source-row-item a, .source-row-item button:hover, .source-row-entry-btn:hover { color: var(--d-ink); }
 .auth-panel { top: 68px; right: 16px; }
 
 /* Petits écrans : le menu se range en haut, sous les bandeaux, et les panneaux prennent la largeur */
@@ -194,20 +185,10 @@ header.app-header,
   #rail .rail-item { min-height: 46px; font-size: 10.5px; }
   #bottom-panel { left: 16px; width: calc(100% - 32px); bottom: 68px; }
   /* Les panneaux et la carte du pays passent par-dessus le menu et prennent toute la largeur */
-  .panel.side-panel, #sources-panel, .auth-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
+  .panel.side-panel, .auth-panel { left: 16px; right: 16px; width: auto; z-index: 26; }
 }
 
 /* Un dossier ouvert couvre tout l'écran : le bouton « Mode lecture / Mode édition » (seul interrupteur du site) et le compte
    passent au-dessus pour rester utilisables sans quitter le dossier. Les écrans plus hauts (frise, arbre) restent au-dessus. */
 body:has(#dossier-view.open) #shell-top-right { z-index: 10001; }
 
-/* Recherche dans l'onglet « Sources » (src/rechercheSources.ts). */
-.src-barre { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 2px 10px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--d-paper); color: var(--d-ink); }
-.src-barre:focus-within { border-color: var(--d-ink); }
-.src-loupe { display: flex; }
-#sources-panel .src-barre input.src-champ { flex: 1; min-width: 0; border: 0; outline: 0; box-shadow: none; border-radius: 0; background: transparent; color: inherit; font-size: 14px; padding: 8px 0; margin: 0; }
-.src-croix { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 6px; }
-.src-compte { margin: 0 0 6px; }
-.src-compte:empty { display: none; }
-#sources-panel.src-active > :is(.field-label, #sources-manual-list, #sources-manual-add, #sources-entries-list, #sources-indicators-list, #sources-integrees-list, #sources-images-list) { display: none !important; }
-::highlight(sources) { background: #ffe08a; color: #14140f; }

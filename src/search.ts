@@ -21,7 +21,6 @@
 // visible ; voir PORT_STATUS.md).
 // ---------------------------------------------------------------------------
 
-import { SOURCES_INTEGREES } from "./sourcesIntegrees";
 import { LIENS_ENTRE_PAYS_VISIBLES } from "./fonctionsMasquees";
 import { peutEditer } from "./design/access";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -30,9 +29,7 @@ import { LINK_CATEGORY_META } from "./indicators";
 import { fetchAll } from "./fetchAll";
 import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndexLoaded } from "./linkIndex";
 import { tamponMemoire } from "./memoireDonnees";
-import { confirmerSuppression } from "./confirmerSuppression";
-import { installerRechercheSources } from "./rechercheSources";
-import { installerSourcesImages, chercherImages } from "./sourcesImages";
+import { afficherSources } from "./sources/page";
 
 export function normalizeSearch(s: string): string {
   return (s || "")
@@ -626,199 +623,27 @@ export function initSearchSystem(deps: {
     });
   }
 
-  // ===========================================================================
-  // Page Sources (#sources-panel, déjà présent dans le DOM — main.ts) :
-  // sources générales (public.site_sources, schema_v25.sql, éditables par un
-  // admin) + agrégation automatique des sources citées dans les dossiers
-  // (dossier_entries.sources, voir buildSourceCitations ci-dessus). Demande
-  // de Martin, 2026-10-14 : "Ajouter un page pour pouvoir mettre nos sources
-  // (a mettre avec les éléments en bas à droite)", confirmé "les deux".
-  // ===========================================================================
-  type SiteSource = { id: string; label: string; url: string | null; note: string | null; position: number };
-  let siteSources: SiteSource[] = [];
-  async function loadSiteSources() {
-    const { data } = await supabase.from("site_sources").select("id, label, url, note, position").order("position", { ascending: true });
-    siteSources = (data as SiteSource[] | null) || [];
-  }
-  async function addSiteSource(label: string, url: string | null) {
-    if (!isAdmin()) return;
-    const session = deps.getSession();
-    const position = siteSources.length ? Math.max(...siteSources.map((s) => s.position)) + 1 : 0;
-    const { data } = await supabase
-      .from("site_sources")
-      .insert({ label, url: url || null, position, created_by: session?.user.id || null })
-      .select("id, label, url, note, position")
-      .single();
-    if (data) siteSources.push(data as SiteSource);
-  }
-  async function deleteSiteSource(id: string) {
-    if (!isAdmin()) return;
-    siteSources = siteSources.filter((s) => s.id !== id);
-    await supabase.from("site_sources").delete().eq("id", id);
-  }
-
-  // Sources des indicateurs (Banque mondiale, ONU…) : plus affichées dans les classements, croisements et comparateurs,
-  // elles sont regroupées ici (demande de Martin, 2026-12-29). Même fichier que celui qui alimente les indicateurs.
-  type IndicSource = { source: string; url: string; controle: string; labels: string[] };
-  async function renderIndicatorSources() {
-    const box = document.getElementById("sources-indicators-list");
-    if (!box) return;
-    let groupes: IndicSource[] = [];
-    try {
-      const cats = (await (await fetch(import.meta.env.BASE_URL + "data/raw/OWID_CATEGORIES.json")).json()) as {
-        indicators: { label: string; source: string; url: string; controle: string }[];
-      }[];
-      const parCle = new Map<string, IndicSource>();
-      cats.forEach((c) =>
-        c.indicators.forEach((i) => {
-          const cle = i.source + "|" + i.url;
-          const g = parCle.get(cle) || { source: i.source, url: i.url, controle: i.controle, labels: [] };
-          g.labels.push(i.label);
-          parCle.set(cle, g);
-        })
-      );
-      groupes = [...parCle.values()];
-    } catch {
-      box.innerHTML = '<p class="muted">Sources des indicateurs indisponibles pour le moment.</p>';
-      return;
-    }
-    box.replaceChildren();
-    groupes.forEach((g) => {
-      const row = document.createElement("div");
-      row.className = "source-row-item";
-      const left = document.createElement("span");
-      if (/^https?:\/\//.test(g.url)) {
-        const a = document.createElement("a");
-        a.href = g.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = g.source;
-        left.appendChild(a);
-      } else left.textContent = g.source;
-      const sub = document.createElement("span");
-      sub.className = "source-row-sub";
-      sub.textContent = g.labels.join(" · ") + (g.controle ? " (" + g.controle + ")" : "");
-      left.appendChild(sub);
-      row.appendChild(left);
-      box.appendChild(row);
-    });
-    if (!groupes.length) box.innerHTML = '<p class="muted">Aucune source d\'indicateur.</p>';
-  }
-
+  // Page « Sources » (src/sources/) : on ne lui fournit ici que les citations écrites dans les dossiers et les frises.
   async function renderSourcesPanel() {
-    installerRechercheSources(chercherImages);
-    installerSourcesImages({ client: supabase, peutModifier: () => peutEditer(deps.getProfile()?.role) && !document.body.classList.contains("read-only-mode") });
-    const manualList = document.getElementById("sources-manual-list")!;
-    const entriesList = document.getElementById("sources-entries-list")!;
-    manualList.innerHTML = '<p class="muted">Chargement…</p>';
-    entriesList.innerHTML = "";
-    const [, , friseCitations] = await Promise.all([loadSiteSources(), ensureDossierIndexLoaded(true), loadFriseSourceCitations().catch(() => [] as SourceCitation[])]);
-    manualList.innerHTML = "";
-    siteSources.forEach((s) => {
-      const row = document.createElement("div");
-      row.className = "source-row-item";
-      const left = document.createElement("span");
-      if (s.url) {
-        const a = document.createElement("a");
-        a.href = s.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = s.label;
-        left.appendChild(a);
-      } else {
-        left.textContent = s.label;
-      }
-      if (s.note) {
-        const sub = document.createElement("span");
-        sub.className = "source-row-sub";
-        sub.textContent = s.note;
-        left.appendChild(sub);
-      }
-      row.appendChild(left);
-      if (isAdmin()) {
-        const del = document.createElement("button");
-        del.type = "button";
-        del.title = "Supprimer cette source";
-        del.textContent = "✕";
-        del.addEventListener("click", async () => {
-          if (!(await confirmerSuppression({ titre: "Supprimer cette source ?", details: s.label }))) return;
-          await deleteSiteSource(s.id);
-          void renderSourcesPanel();
-        });
-        row.appendChild(del);
-      }
-      manualList.appendChild(row);
+    await afficherSources({
+      client: supabase,
+      peutModifier: () => isAdmin(),
+      idUtilisateur: () => deps.getSession()?.user.id ?? null,
+      citations: async () => {
+        const [, frises] = await Promise.all([ensureDossierIndexLoaded(true), loadFriseSourceCitations().catch(() => [] as SourceCitation[])]);
+        const dossiers = buildSourceCitations();
+        return [...dossiers, ...frises].map(({ entry, source, contexte, mots }, rang) => ({
+          titre: source.label,
+          url: source.url || "",
+          dossier: entry.ownerLabel,
+          usage: "Cité dans « " + entry.label + " » · " + (contexte ? contexte + " · " : "") + entry.ownerLabel,
+          frise: rang >= dossiers.length,
+          mots: mots ?? "",
+          ouvrir: () => void selectResult(entry),
+        }));
+      },
     });
-    if (!siteSources.length) manualList.innerHTML = '<p class="muted">Aucune source générale pour le moment.</p>';
-
-    const citations = [...buildSourceCitations(), ...friseCitations];
-    citations.forEach(({ entry, source, contexte, mots }) => {
-      const row = document.createElement("div");
-      row.className = "source-row-item";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "source-row-entry-btn";
-      if (mots) row.dataset.mots = mots; // mots-clés de la fiche citante, pour la recherche du volet
-      const a = document.createElement("span");
-      a.textContent = source.label;
-      const sub = document.createElement("span");
-      sub.className = "source-row-sub";
-      sub.textContent = "Cité dans « " + entry.label + " » · " + (contexte ? contexte + " · " : "") + entry.ownerLabel;
-      btn.appendChild(a);
-      btn.appendChild(sub);
-      btn.addEventListener("click", () => {
-        document.getElementById("sources-panel")!.classList.remove("open");
-        void selectResult(entry);
-      });
-      row.appendChild(btn);
-      if (source.url) {
-        const link = document.createElement("a");
-        link.href = source.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "↗";
-        link.title = source.url;
-        row.appendChild(link);
-      }
-      entriesList.appendChild(row);
-    });
-    if (!citations.length) entriesList.innerHTML = '<p class="muted">Aucune source citée dans les dossiers pour le moment.</p>';
-
-    void renderIndicatorSources();
-    const integrees = document.getElementById("sources-integrees-list");
-    if (integrees) {
-      integrees.replaceChildren();
-      SOURCES_INTEGREES.forEach((si) => {
-        const row = document.createElement("div");
-        row.className = "source-row-item";
-        const left = document.createElement("span");
-        const a = document.createElement("a");
-        a.href = si.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = si.titre;
-        const sub = document.createElement("span");
-        sub.className = "source-row-sub";
-        sub.textContent = si.usage;
-        left.append(a, sub);
-        row.appendChild(left);
-        integrees.appendChild(row);
-      });
-    }
-
-    const addWrap = document.getElementById("sources-manual-add") as HTMLElement;
-    addWrap.style.display = isAdmin() ? "flex" : "none";
   }
-  document.getElementById("sources-manual-add-btn")?.addEventListener("click", async () => {
-    const labelInput = document.getElementById("sources-manual-label") as HTMLInputElement;
-    const urlInput = document.getElementById("sources-manual-url") as HTMLInputElement;
-    const label = labelInput.value.trim();
-    if (!label) return;
-    await addSiteSource(label, urlInput.value.trim() || null);
-    labelInput.value = "";
-    urlInput.value = "";
-    void renderSourcesPanel();
-  });
 
   /** Prépare la recherche pendant un moment calme, pour que la première frappe ne fige rien. */
   async function preparer() {
