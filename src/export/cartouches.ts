@@ -139,6 +139,23 @@ function circlesOp(b: Block, dx: number, dy: number, u: number, look: Look): Op 
   };
 }
 
+/** Barre du dégradé et ses trois repères (début, milieu, fin). */
+function barOp(b: Block, dx: number, dy: number, w: number, u: number, look: Look): Op {
+  return (ctx, x, y) => {
+    const g = ctx.createLinearGradient(x + dx, 0, x + dx + w, 0);
+    b.bar!.stops.forEach((c, i, all) => g.addColorStop(i / (all.length - 1), c));
+    ctx.fillStyle = g;
+    ctx.fillRect(x + dx, y + dy, w, u);
+    ctx.font = `${u * 0.85}px ${FONT}`;
+    ctx.fillStyle = look.ink;
+    ctx.textBaseline = "top";
+    b.bar!.ticks.forEach((t, i) => {
+      ctx.textAlign = (["left", "center", "right"] as const)[i];
+      ctx.fillText(t, x + dx + (w * i) / 2, y + dy + u * 1.25);
+    });
+  };
+}
+
 function layoutColumn(probe: CanvasRenderingContext2D, blocks: Block[], u: number, look: Look): Made {
   const w = Math.round(u * 16);
   const pad = u * 1.2;
@@ -159,6 +176,10 @@ function layoutColumn(probe: CanvasRenderingContext2D, blocks: Block[], u: numbe
     if (b.circles?.length) {
       ops.push(circlesOp(b, pad, y, u, look));
       y += b.circles[0].r * 2 + u * 1.2;
+    }
+    if (b.bar) {
+      ops.push(barOp(b, pad, y, w - pad * 2, u, look));
+      y += u * 2.8;
     }
     for (const r of b.rows) {
       const at = y;
@@ -193,6 +214,11 @@ function layoutFlat(probe: CanvasRenderingContext2D, blocks: Block[], u: number,
     if (b.circles?.length) {
       ops.push(circlesOp(b, pad, y, u, look));
       y += b.circles[0].r * 2 + u * 1.2;
+    }
+    if (b.bar) {
+      ops.push(barOp(b, pad, y, u * 18, u, look));
+      w = Math.max(w, u * 18 + pad * 2);
+      y += u * 2.8;
     }
     if (b.rows.length) {
       probe.font = `${u * 0.85}px ${FONT}`;

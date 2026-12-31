@@ -1,5 +1,6 @@
 # Journal — chantier indicateurs
 
+- 2026-12-31 — Choix d'échelle sur la carte d'un indicateur (dégradé continu, logarithmique, classes), à la demande de Martin ; le choix est retenu par indicateur dans le navigateur et l'export de carte le reprend. Modules `src/echelleModel.ts` (calcul) et `src/echelleIndicateur.ts` (écran), test `npm run test:echelle`. Prochaine étape : audit détaillé de l'onglet Indicateurs et propositions, avant tout changement.
 - 2026-12-28 — Fiche pays : « Classement et évolution » remis en valeur (fond coloré, bordure, icône, sous-titre), au même endroit, entre « Chiffres » et « Liens » (demande de Martin). Prochaine étape : son avis à l’écran.
 - 2026-12-28 — Retour de Martin : le bouton « Classement et évolution » de la fiche pays devient discret, placé entre « Chiffres » et « Liens ».
 - 2026-12-28 — Bouton « Classement et évolution » bien visible sur la fiche pays ; vue « Croiser des indicateurs » (`croisement.ts`, 5 courbes, bulle au survol) ; dette publique (FMI). Prochaine étape : la fin de la demande de Martin, message coupé (« une valeur pour… »).
