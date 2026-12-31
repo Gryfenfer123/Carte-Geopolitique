@@ -1,5 +1,10 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2026-12-31 — Liens frise et fiches vers la carte (demande de Martin)
+- Point de frise : « Voir la carte à cette date » sur toutes les frises ; sur une frise de pays, la carte se centre sur l'État principal du moment (`pontHistoire.ts`).
+- Fiche reliée à un point de frise : bouton « Voir la carte en <année> » à la lecture (`boutonCarteDeFiche`).
+- Non vérifié à l'écran : ces boutons demandent la base, inaccessible depuis le serveur.
+
 ## 2026-12-31 — Repérage dans le temps, style du site, recherche d'un État (demande de Martin)
 - Nouveau repérage : grande année, périodes cliquables (476, 1492, 1789), règle graduée à 3 zooms (`historiqueRepere*.ts`).
 - Mention « carte en construction » et explication des vides ; emblème visible dès le clic sur un État.

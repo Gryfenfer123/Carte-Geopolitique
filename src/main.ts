@@ -71,7 +71,7 @@ import { demarrerPrechargementBannieres, garderLesImages } from "./imagesDossier
 import { genealogieDifferee, friseDifferee, installerHistorique, prechargerEcransDifferes, tableauDiffere, classementDiffere } from "./ecransDifferes";
 import { friseOfFiche } from "./friseEvents";
 import { initFriseAutoPlace } from "./friseAutoPlace";
-import { brancherPont } from "./pontHistoire";
+import { brancherPont, boutonCarteDeFiche } from "./pontHistoire";
 import { initTheme, initShell } from "./design";
 import { habillerTimbre } from "./design/timbreLateral";
 import { peutEditer } from "./design/access";
@@ -2123,8 +2123,9 @@ brancherPont({
   nomPays: (iso) => getOwnerLabel("country", iso),
   ouvrirFrise: (friseId, eventId) => friseSystem.showFriseAt(friseId, eventId),
   fermerFrise: () => void friseSystem.closeView(),
-  ouvrirVue: (annee, boite) => vueHistorique.ouvrirA(annee, boite),
+  ouvrirVue: (annee, boite, meta) => vueHistorique.ouvrirA(annee, boite, meta),
 });
+ficheDeps.carteDeFiche = (id, voisin) => void boutonCarteDeFiche(id, voisin).catch((e) => console.warn("Pont fiche → carte", e));
 ficheDeps.friseLinkForFiche = async (id) => (await friseOfFiche(supabase, id)) !== null;
 ficheDeps.onShowFicheOnFrise = (id) => void friseSystem.openForFiche(id);
 ficheDeps.placeFicheOnFrise = (id, title) => void friseSystem.placeFiche(id, title);

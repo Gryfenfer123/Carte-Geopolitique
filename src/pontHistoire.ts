@@ -3,7 +3,8 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { chargerDonnees } from "./historiqueVue";
-import { nomAffiche, nomDeLigne, formatAnnee, formatPeriode } from "./historiqueModel";
+import { nomAffiche, nomDeLigne, formatAnnee, formatPeriode, ANNEE_MIN, ANNEE_MAX } from "./historiqueModel";
+import { friseOfFiche } from "./friseEvents";
 import { ouvrirFicheDifferee } from "./historiqueFicheLien";
 import { etatsAutourDe, paysDeLUnite, UNITES_PAR_PAYS } from "./pontHistoireModel";
 import type { Boite } from "./historiqueComparaisonModel";
@@ -13,7 +14,7 @@ type Liens = {
   nomPays: (iso: string) => string | null;
   ouvrirFrise: (friseId: string, eventId: string) => Promise<void>;
   fermerFrise: () => void;
-  ouvrirVue: (annee: number, boite: Boite | null) => Promise<void>;
+  ouvrirVue: (annee: number, boite: Boite | null, meta?: number) => Promise<void>;
 };
 
 let liens: Liens | null = null;
@@ -49,9 +50,9 @@ function boutonRetour(friseId: string, eventId: string): void {
   document.getElementById("historical-view-close")?.addEventListener("click", () => b.remove(), { once: true });
 }
 
-async function voirCarte(annee: number, boite: Boite | null, friseId: string, eventId: string): Promise<void> {
+async function voirCarte(annee: number, boite: Boite | null, friseId: string, eventId: string, meta?: number): Promise<void> {
   liens?.fermerFrise();
-  await liens?.ouvrirVue(annee, boite);
+  await liens?.ouvrirVue(annee, boite, meta);
   boutonRetour(friseId, eventId);
 }
 
@@ -63,23 +64,42 @@ function principauxDesLignees(): Promise<Set<string>> {
     .catch(() => new Set<string>());
 }
 
-/** Dans la carte d'un événement d'une frise de pays : « Vue historique » (fiche des États de l'année, ou la carte). */
+const surLaCarte = (annee: number) => annee >= ANNEE_MIN && annee <= ANNEE_MAX;
+
+/** Les États d'un pays à une date, le principal en premier. Vide si le pays n'est pas relié à la carte. */
+async function etatsDuPays(iso: string, annee: number) {
+  const unites = UNITES_PAR_PAYS[iso];
+  if (!unites) return [];
+  const [{ index, nomsFr, couleurs }, principaux] = await Promise.all([chargerDonnees(), principauxDesLignees()]);
+  if (!couleurs) return [];
+  const lignes = index.lignes.map((l) => ({ meta: l[0], nomSource: nomDeLigne(index, l), debut: l[1], fin: l[2], aire: l[5] }));
+  return etatsAutourDe(lignes, couleurs.unite_de, unites, annee, principaux).map((e) => ({ ...e, nom: nomAffiche(nomsFr, e.etat.nomSource) }));
+}
+
+/** L'État sur lequel centrer la carte pour un pays à une date (aucun si inconnu ou si la lecture échoue). */
+function etatACentrer(ownerType: string, ownerId: string, annee: number): Promise<number | undefined> {
+  if (ownerType !== "country") return Promise.resolve(undefined);
+  return etatsDuPays(ownerId, annee)
+    .then((l) => l.find((e) => e.annee === annee)?.etat.meta)
+    .catch(() => undefined);
+}
+
+/** Dans la carte d'un événement d'une frise : « Vue historique » (la carte à la date, et pour un pays la fiche de ses États). */
 export function blocVueHistorique(ownerType: string, ownerId: string, annee: number, friseId: string, eventId: string): HTMLElement {
   const bloc = creer("div", "pont-bloc");
-  if (ownerType !== "country" || !liens) return bloc;
+  if (!liens || !surLaCarte(annee)) return bloc;
   bloc.append(creer("p", "pont-titre", `Vue historique · ${formatAnnee(annee)}`));
   const rang = creer("div", "tl-card-actions");
-  rang.append(bouton("Voir la carte à cette date", "btn-small", () => void voirCarte(annee, null, friseId, eventId)));
+  rang.append(bouton("Voir la carte à cette date", "btn-small", () => {
+    void etatACentrer(ownerType, ownerId, annee).then((meta) => voirCarte(annee, null, friseId, eventId, meta));
+  }));
   bloc.append(rang);
-  const unites = UNITES_PAR_PAYS[ownerId];
-  if (!unites) return bloc;
-  void Promise.all([chargerDonnees(), principauxDesLignees()])
-    .then(([{ index, nomsFr, couleurs }, principaux]) => {
-      if (!couleurs) return;
-      const lignes = index.lignes.map((l) => ({ meta: l[0], nomSource: nomDeLigne(index, l), debut: l[1], fin: l[2], aire: l[5] }));
-      for (const { etat, annee: an, debut, fin } of etatsAutourDe(lignes, couleurs.unite_de, unites, annee, principaux)) {
+  if (ownerType !== "country") return bloc;
+  void etatsDuPays(ownerId, annee)
+    .then((etats) => {
+      for (const { etat, annee: an, debut, fin, nom } of etats) {
         rang.append(
-          bouton(`Fiche : ${nomAffiche(nomsFr, etat.nomSource)} (${formatPeriode(debut, fin)}) →`, "btn-small tl-primary", () => {
+          bouton(`Fiche : ${nom} (${formatPeriode(debut, fin)}) →`, "btn-small tl-primary", () => {
             void ouvrirFicheDifferee(
               { meta: etat.meta, annee: an },
               { voirSurLaCarte: (v) => void voirCarte(v.annee, v.boite, friseId, eventId), retour: { libelle: "← Retour à la frise" } },
@@ -90,6 +110,32 @@ export function blocVueHistorique(ownerType: string, ownerId: string, annee: num
     })
     .catch((e) => console.warn("Pont frise → vue historique", e));
   return bloc;
+}
+
+let demandeFiche = 0;
+
+/**
+ * Lecture d'une fiche reliée à un événement daté : « Voir sur la carte historique », posé après `voisin`.
+ * La vue historique s'ouvre par-dessus le dossier : la fermer ramène à la fiche.
+ */
+export async function boutonCarteDeFiche(entryId: string, voisin: HTMLElement): Promise<void> {
+  const demande = ++demandeFiche;
+  document.getElementById("dossier-read-carte")?.remove();
+  if (!liens) return;
+  const cible = await friseOfFiche(liens.supabase, entryId);
+  if (!cible) return;
+  const [evenement, frise] = await Promise.all([
+    liens.supabase.from("timeline_events").select("date_year").eq("id", cible.eventId).maybeSingle(),
+    liens.supabase.from("dossier_entries").select("owner_type, owner_id").eq("id", cible.friseId).maybeSingle(),
+  ]);
+  const annee = (evenement.data as { date_year: number | null } | null)?.date_year;
+  if (demande !== demandeFiche || annee === null || annee === undefined || !surLaCarte(annee)) return;
+  const proprio = frise.data as { owner_type: string; owner_id: string } | null;
+  const b = bouton(`Voir la carte en ${formatAnnee(annee)}`, "btn-small", () => {
+    void etatACentrer(proprio?.owner_type ?? "", proprio?.owner_id ?? "", annee).then((meta) => liens?.ouvrirVue(annee, null, meta));
+  });
+  b.id = "dossier-read-carte";
+  voisin.after(b);
 }
 
 type Evenement = { id: string; titre: string; annee: number; friseId: string; iso: string };
