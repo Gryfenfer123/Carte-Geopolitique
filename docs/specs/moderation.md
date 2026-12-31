@@ -49,6 +49,13 @@ Un outil pour voir **toutes** les modifications, **en attente** comme **effectiv
   et lien vers la fiche concernée ; bouton Valider / Refuser sur les lignes en attente ; export CSV.
 - Historique des lignes existantes : pas de reconstitution du passé (non sourcé) ; le journal commence à la date de la migration. L'historique des fiches (`history`) reste consultable.
 
+## Ce qui a été construit (2026-12-31) — prime sur les sections plus bas et plus haut en cas d'écart
+- Migration `acces_v6` (et non `acces_v1`) ; **10 tables de contenu** (fiches, arbres, frises), pas 25. Les tables de structure sont réservées aux administrateurs ; les autres tables éditables, aux modérateurs.
+- Un ajout refusé n'est plus visible sur le site, même de son auteur ; il reste dans le journal. Les simples liaisons refusées sont retirées de leur table, leur contenu reste au journal.
+- L'auteur peut retirer sa proposition. Si l'élément publié a changé depuis la proposition, le modérateur est averti et doit confirmer.
+- Écrans faits : « À valider », « Journal » (filtres état, action, auteur, période ; export tableur), « Mes propositions », messages au contributeur. Le compteur est une pastille sur le bouton Paramètres.
+- Reste à faire : boutons de modification ouverts aux contributeurs, pastille « en attente » sur les éléments.
+
 ## Interface (à faire dans le même chantier)
 - Contributeur : message clair après chaque action (« enregistré, en attente de validation par un modérateur »), pastille « en attente » sur ses ajouts,
   liste « Mes propositions ».
@@ -56,7 +63,7 @@ Un outil pour voir **toutes** les modifications, **en attente** comme **effectiv
 - Le garde-fou `dbGuard` ne doit plus afficher « refusé / 0 ligne » pour une proposition enregistrée.
 
 ## Étapes et vérifications prévues
-1. Migration `acces_v1` : table `journal_modifications` (unifie propositions et journal), colonnes `validation`/`proposed_by` sur les tables que les contributeurs peuvent alimenter (≈ 25), 
+1. Migration `acces_v6` : table `journal_modifications` (unifie propositions et journal), colonnes `validation`/`proposed_by` sur les tables que les contributeurs peuvent alimenter (≈ 25), 
    déclencheurs, nouvelles règles de lecture. Idempotente, **aucune donnée supprimée** (toutes les lignes actuelles = `validated`).
 2. Test en base dans une transaction annulée, avec de faux comptes lecteur / contributeur / modérateur : ce que chacun voit et peut faire.
 3. Écrans (contributeur + panneau modérateur), puis test navigateur sur les trois tailles d'écran.
