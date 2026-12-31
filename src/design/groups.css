@@ -194,6 +194,9 @@ body[data-group-style="drapeaux"] path.group-highlight-near2 { stroke-dasharray:
   padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 12px;
 }
 .group-legend[hidden] { display: none; }
+.gl-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1.5px solid var(--d-line); }
+.gl-head button { padding: 3px 9px; font: inherit; background: transparent; color: var(--d-ink); border: 1px solid var(--d-line); border-radius: 7px; cursor: pointer; }
+.gl-head button:hover { background: var(--d-paper-2); }
 .gl-org + .gl-org { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line); }
 .gl-title { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
 .gl-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--d-paper), 0 0 0 3px var(--d-line); }
@@ -230,7 +233,7 @@ body.groups-focus #legend,
 body.groups-focus #theme-toggle,
 body.groups-focus #readonly-toggle-btn { display: none !important; }
 
-/* Panneau : classement, « Superposer » et « Apparence de la carte » (demande de Martin, 2026-12-31) */
+/* Panneau : classement et « Apparence de la carte » (demande de Martin, 2026-12-31) */
 .gd-axis { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--d-line); border-radius: 8px; overflow: hidden; }
 .gd-axis-btn { flex: 1; padding: 6px 8px; font: inherit; font-size: 12.5px; background: transparent; color: var(--d-ink-2); border: 0; cursor: pointer; }
 .gd-axis-btn[aria-pressed="true"] { background: var(--d-paper-2); color: var(--d-ink); font-weight: 600; }

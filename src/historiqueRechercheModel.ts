@@ -23,7 +23,6 @@ export function indexerEtats(index: HistoriqueIndex, noms: NomsFr | null): EtatT
   const sortie: EtatTrouvable[] = [];
   for (const [meta, lignes] of indexerLignes(index).parMeta) {
     const source = index.noms[index.meta[meta][0]];
-    const nom = nomAffiche(noms, source);
     const { debut, fin } = periodeDeLignes(lignes);
     let apogee = lignes[0];
     let poids = 0;
@@ -31,12 +30,13 @@ export function indexerEtats(index: HistoriqueIndex, noms: NomsFr | null): EtatT
       if (l[5] > apogee[5]) apogee = l;
       poids += l[5] * (l[2] - l[1] + 1);
     }
+    const nom = nomAffiche(noms, source, apogee[1]);
     sortie.push({
       meta,
       nom,
       periode: formatPeriode(debut, fin),
       annee: apogee[1],
-      texte: sansAccents([nom, source, AUTRES_ECRITURES[source] ?? ""].join(" ")),
+      texte: sansAccents([nom, nomAffiche(noms, source), source, AUTRES_ECRITURES[source] ?? ""].join(" ")),
       poids,
     });
   }

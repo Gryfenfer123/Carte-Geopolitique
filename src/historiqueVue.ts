@@ -144,19 +144,19 @@ export function creerVue(conteneur: HTMLElement, options: OptionsVue): VueHistor
       const decode = decoderLigne(d.index, ligne);
       if (!decode) continue;
       const nomSource = nomDeLigne(d.index, ligne);
-      const nom = nomAffiche(d.nomsFr, nomSource);
+      const nom = nomAffiche(d.nomsFr, nomSource, annee);
       const groupe0 = groupeDeLigne(d.index, ligne);
       const ensemble = ensembleDeLigne(d.index, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
       const unite = cleUnite(d.couleurs, nomSource, groupe0, ensemble);
       const couleur = couleurEntite(d.couleurs, nomSource, groupe0, ensemble);
       // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond
       const calque = L.polygon(decode.latlngs, { ...style(couleur, unite, false), bubblingMouseEvents: false });
-      const groupeAffiche = nomAffiche(d.nomsFr, ligne[4] >= 0 ? d.index.noms[ligne[4]] : nomSource);
+      const groupeAffiche = nomAffiche(d.nomsFr, ligne[4] >= 0 ? d.index.noms[ligne[4]] : nomSource, annee);
       calque.bindTooltip(titreSurvol({ nom, groupeAffiche }), { sticky: true, className: "historical-tooltip" });
       calque.on("mouseover", () => surligner(unite, true));
       calque.on("mouseout", () => surligner(unite, false));
       // La description complète (période d'existence : parcours de toutes les lignes) n'est calculée qu'au clic.
-      calque.on("click", () => options.surClic?.(ligne, decrireLigne(d.index, d.nomsFr, d.couleurs, ligne)));
+      calque.on("click", () => options.surClic?.(ligne, decrireLigne(d.index, d.nomsFr, d.couleurs, ligne, annee)));
       couchePolygones.addLayer(calque);
       visibles.push({ ligne, nom, groupe: unite, decode, calque, couleur });
     }
