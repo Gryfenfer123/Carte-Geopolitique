@@ -7,7 +7,7 @@
 // ---------------------------------------------------------------------------
 
 /** [début, fin (null = jusqu'à la fin de l'État), fichier image, licence, page Commons, titre du fichier] */
-export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string, nature?: NatureEmbleme, confiance?: "unique"];
+export type PeriodeDrapeau = [debut: number, fin: number | null, fichier: string, licence: string, page: string, titre: string, nature?: NatureEmbleme | null, confiance?: "unique"];
 /** Nature de l'image quand elle n'est pas un drapeau daté : « associe » = drapeau associé à l'État ; sinon la nature exacte de l'emblème. */
 export type NatureEmbleme = "associe" | "banniere" | "etendard" | "blason" | "embleme" | "sceau";
 /** Mots affichés : nom (« Blason »), et article + nom (« le blason »). */
@@ -20,6 +20,11 @@ export const NATURES: Record<NatureEmbleme | "drapeau", { nom: string; genre: "m
   embleme: { nom: "emblème", genre: "m" },
   sceau: { nom: "sceau", genre: "m" },
 };
+/** Clé d'un État dans drapeaux.json : son identifiant Wikidata, ou « nom:… » quand la carte n'en donne pas. */
+export function cleDrapeau(qid: string | null | undefined, nomSource: string): string {
+  return qid || "nom:" + nomSource;
+}
+
 // nature « associe » : drapeau associé à l'État sans date établie (usage traditionnel ou reconstitué) ; absent = drapeau daté et confirmé.
 export type Drapeaux = { version: string; parQid: Record<string, PeriodeDrapeau[]> };
 

@@ -23,7 +23,7 @@ DONNEES = os.path.join(ICI, "..", "..", "public", "data", "historique")
 BRUT = os.path.join(ICI, "wikidata_drapeaux_brut.json")
 DOSSIER_IMG = os.path.join(DONNEES, "drapeaux")
 UA = "CarteGeopolitique/1.0 (etudiant)"
-LICENCES_OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[- ]by(-sa)?\b|cc[- ]zero)", re.I)
+LICENCES_OK = re.compile(r"^(public domain|attribution|pd\b|pd-|cc0|cc[- ]by(-sa)?\b|cc[- ]zero)", re.I)
 TAILLE_SVG_MAX = 60_000
 LICENCE_COMMONS = "libre (hébergé sur Wikimedia Commons ; licence non relue fichier par fichier)"
 
@@ -104,6 +104,8 @@ def retenir(fichier, s, e, rang):
     return (a, fin), None
 
 
+MANUELS = os.path.join(ICI, "drapeaux_manuels.json")
+REFUSES = os.path.join(ICI, "drapeaux_refuses.json")
 CACHE_COMMONS = os.path.join(ICI, "commons_drapeaux_brut.json")
 
 
@@ -194,6 +196,37 @@ def annees_description(fichiers):
     return cache
 
 
+CACHE_PRESENCE = os.path.join(ICI, "commons_presence.json")
+
+
+def url_image(titre):
+    import hashlib
+    nom = titre.replace(" ", "_")
+    h = hashlib.md5(nom.encode("utf8")).hexdigest()
+    return f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(nom)}"
+
+
+def sur_commons(titre):
+    """Vrai si la page du fichier existe sur Wikimedia Commons (lecture brute, HTTP 200, ni redirection ni page d'erreur). Commons n'accepte que
+    des contenus libres ; sert quand la licence n'a pas pu être reconnue fichier par fichier. Les réponses certaines sont gardées en mémoire."""
+    memo = json.load(open(CACHE_PRESENCE, encoding="utf8")) if os.path.exists(CACHE_PRESENCE) else {}
+    if titre not in memo:
+        url = "https://commons.wikimedia.org/w/index.php?action=raw&title=File:" + urllib.parse.quote(titre.replace(" ", "_"))
+        for essai in range(3):
+            r = curl(["-w", "\n%{http_code}", url], 40).decode("utf8", "replace")
+            texte, _, code = r.rpartition("\n")
+            if code == "404" or (code == "200" and re.match(r"\s*#REDIRECT", texte, re.I)):
+                memo[titre] = "404"
+            elif code == "200" and len(texte) > 20 and "Wikimedia Error" not in texte[:600]:
+                memo[titre] = "200"
+            if titre in memo:
+                json.dump(memo, open(CACHE_PRESENCE, "w", encoding="utf8"), ensure_ascii=False, indent=0, sort_keys=True)
+                break
+            time.sleep(15 * (essai + 1))
+        time.sleep(3)
+    return memo.get(titre) == "200"
+
+
 def nom_local(titre, extension):
     base = re.sub(r"[^A-Za-z0-9._-]+", "_", urllib.parse.unquote(titre).rsplit(".", 1)[0]).strip("_")
     return base[:90] + extension
@@ -210,12 +243,12 @@ def main():
     existence = collections.defaultdict(lambda: [10**9, -10**9])
     noms = collections.defaultdict(set)
     meta_de = collections.defaultdict(set)
+    cle = lambda m: m[2] or "nom:" + index["noms"][m[0]]  # certains États de la carte n'ont pas d'identifiant Wikidata
     for mi, m in enumerate(index["meta"]):
-        if m[2]:
-            noms[m[2]].add(index["noms"][m[0]])
-            meta_de[m[2]].add(mi)
+        noms[cle(m)].add(index["noms"][m[0]])
+        meta_de[cle(m)].add(mi)
     for l in index["lignes"]:
-        q = index["meta"][l[0]][2]
+        q = cle(index["meta"][l[0]])
         if q:
             existence[q][0] = min(existence[q][0], l[1])
             existence[q][1] = max(existence[q][1], l[2])
@@ -300,7 +333,7 @@ def main():
     chemin_emb = os.path.join(ICI, "emblemes_candidats.json")
     if os.path.exists(chemin_emb):
         for c_ in json.load(open(chemin_emb, encoding="utf8")):
-            q_, f_ = c_["qid"], c_["fichier"]
+            q_, f_ = c_["qid"], c_["fichier"].removeprefix("File:")
             if q_ in retenus or q_ not in existence:
                 continue
             d_, e_ = existence[q_]
@@ -310,27 +343,64 @@ def main():
             natures_emb[q_] = (f_, codes[c_["nature"]], c_.get("confiance") == "source unique")
             if any(x.startswith("wikidata:") for x in c_.get("sources", [])):
                 fichiers_wd.add(f_)
+    # Liste établie à la main (drapeaux_manuels.json) : chaque ligne cite ses sources. Elle passe AVANT le palier automatique :
+    # toute période automatique du même État qui la chevauche de plus d'un an est retirée.
+    # Refus motivés (drapeaux_refuses.json) : images relues et reconnues anachroniques ou étrangères à l'État. Jamais affichées.
+    refuses = json.load(open(REFUSES, encoding="utf8")) if os.path.exists(REFUSES) else []
+    for r_ in refuses:
+        q_ = r_["cle"]
+        for x in [x for x in retenus.get(q_, []) if re.sub(r"\.[a-zA-Z]+$", "", x[2]).replace("_", " ").removeprefix("File:") == r_["titre"]]:
+            retenus[q_].remove(x)
+            ecartes.append([q_, sorted(noms[q_])[0], x[2], "refusé à la relecture : " + r_["raison"]])
+    manuels, ajoutes = {}, set()
+    if os.path.exists(MANUELS):
+        for c_ in json.load(open(MANUELS, encoding="utf8")):
+            q_, a_, b_, f_ = c_["cle"], c_["debut"], c_["fin"], c_["fichier"]
+            if q_ not in existence:
+                raise SystemExit(f"drapeaux_manuels.json : clé inconnue {q_}")
+            debut_e, fin_e = existence[q_]
+            if a_ > fin_e or (b_ is not None and b_ < debut_e):
+                ecartes.append([q_, sorted(noms[q_])[0], f_, f"période {a_}–{b_ or '…'} hors de l'existence de l'État sur la carte ({debut_e}–{fin_e})"])
+                continue
+            # Un drapeau automatique DATÉ (deux indications concordantes, période précise) l'emporte : la ligne manuelle ne commence qu'après lui.
+            # Les images non datées (drapeau associé, emblème) qui la chevauchent, elles, sont remplacées.
+            def chevauche(x):
+                return (x[1] is None or x[1] > a_ + 1) and (b_ is None or x[0] < b_ - 1)
+            non_datees = {x for x in retenus[q_] if associes.get(q_) == x or natures_emb.get(q_, (None,))[0] == x[2]}
+            dates = [x for x in retenus[q_] if x not in non_datees and (q_, x) not in ajoutes and chevauche(x)]
+            if dates:
+                if any(x[1] is None for x in dates):
+                    continue
+                a_ = max(x[1] for x in dates)
+                if (b_ is not None and a_ >= b_) or a_ > fin_e:
+                    continue
+            retenus[q_] = [x for x in retenus[q_] if not (x in non_datees and chevauche(x))]
+            manuels[(q_, a_, f_)] = c_
+            retenus[q_].append((a_, b_, f_))
+            ajoutes.add((q_, (a_, b_, f_)))
     fichiers = sorted({f for v in retenus.values() for (_, _, f) in v})
     infos = commons(fichiers)
     os.makedirs(DOSSIER_IMG, exist_ok=True)
     table = {}
     for f in fichiers:
         i = infos.get(f)
-        if not i and f in fichiers_wd:
-            # Licence pas encore lue fichier par fichier (Commons limite le débit), mais le fichier est cité par Wikidata, donc hébergé sur Commons (contenus libres uniquement)
-            table[f] = {"image": "", "licence": LICENCE_COMMONS, "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(f.replace(" ", "_"))}
-            continue
+        if not i and (f in fichiers_wd or sur_commons(f)):
+            # Licence pas encore lue fichier par fichier (Commons limite le débit), mais le fichier est hébergé sur Commons (contenus libres uniquement)
+            i = {"url": url_image(f), "licence": LICENCE_COMMONS, "restrictions": "", "titre_commons": f.replace("_", " "),
+                 "mime": "image/svg+xml" if f.lower().endswith(".svg") else "image/autre"}
         if not i:
             table[f] = {"ecart": "fichier introuvable sur Commons, ou licence pas encore vérifiée (limite de débit)"}
             continue
-        if not LICENCES_OK.search(i["licence"]) or i["restrictions"].strip():
+        if not i["licence"] and not i["restrictions"] and sur_commons(f):
+            i["licence"] = LICENCE_COMMONS  # modèle de licence non reconnu automatiquement, fichier hébergé sur Commons
+        if not (i["licence"] == LICENCE_COMMONS or LICENCES_OK.search(i["licence"])) or i["restrictions"].strip():
             table[f] = {"ecart": f"licence non retenue : « {i['licence']} » {i['restrictions']}".strip()}
             continue
         if i["mime"].startswith("text"):
             i["mime"] = "image/svg+xml" if f.lower().endswith(".svg") else "image/autre"  # ancienne mesure refusée : la taille est vérifiée au téléchargement
         page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(i["titre_commons"].replace(" ", "_"))
         if i["mime"] != "image/svg+xml":
-            if any(f == v[0] for v in natures_emb.values()):  # emblème en PNG/JPEG : pas de copie locale, le navigateur le charge depuis Commons
+            if any(f == v[0] for v in natures_emb.values()) or any(k[2] == f for k in manuels):  # emblème en PNG/JPEG : pas de copie locale, le navigateur le charge depuis Commons
                 table[f] = {"image": "", "licence": i["licence"], "page": page}
             else:
                 table[f] = {"ecart": f"image non vectorielle ({i['mime']})"}
@@ -365,8 +435,14 @@ def main():
             if "ecart" in t:
                 ecartes.append([q, sorted(noms[q])[0], f, t["ecart"]])
                 continue
-            lignes.append([a, b, t["image"], t["licence"], t["page"], re.sub(r"\.[a-z]+$", "", f).replace("_", " ")])
-            if q in associes and associes[q][2] == f:
+            lignes.append([a, b, t["image"], t["licence"], t["page"], re.sub(r"\.[a-zA-Z]+$", "", f).replace("_", " ")])
+            if (q, a, f) in manuels:
+                m_ = manuels[(q, a, f)]
+                if m_.get("nature") or m_.get("unique"):
+                    lignes[-1].append(m_.get("nature"))
+                if m_.get("unique"):
+                    lignes[-1].append("unique")
+            elif q in associes and associes[q][2] == f:
                 lignes[-1].append("associe")
             elif q in natures_emb and natures_emb[q][0] == f:
                 lignes[-1].append(natures_emb[q][1])
