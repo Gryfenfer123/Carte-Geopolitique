@@ -1,113 +1,136 @@
 /* ===========================================================================
-   Comparateur de pays (src/comparateur.ts). Couleurs et polices : jetons de tokens.css (Jour et Nuit).
+   Comparateur de pays (src/comparateur*.ts). Papier découpé et timbres ; une encre par pays (--d-encre-*).
+   Couleurs et polices : jetons de tokens.css (Jour et Nuit).
    =========================================================================== */
 
 #compare-panel {
   display: none; position: fixed; inset: 12px; z-index: 8000; flex-direction: column; overflow: hidden;
-  background: var(--d-paper); color: var(--d-ink); font-family: var(--font-ui);
+  background: var(--d-paper-2); color: var(--d-ink); font-family: var(--font-ui); font-variant-numeric: tabular-nums;
   border-radius: var(--d-r-l); box-shadow: var(--d-elev-3);
 }
 #compare-panel.open { display: flex; }
-#compare-panel button { cursor: pointer; font-family: var(--font-ui); }
+#compare-panel button { cursor: pointer; font-family: var(--font-ui); border: 0; background: none; color: inherit; }
+#compare-panel button:disabled { opacity: .45; cursor: default; }
 
-.cmpt-c0 { --pays: var(--d-pays-1); }
-.cmpt-c1 { --pays: var(--d-pays-2); }
-.cmpt-c2 { --pays: var(--d-pays-3); }
-.cmpt-c3 { --pays: var(--d-pays-4); }
-.cmpt-cat1 { --cat: var(--d-cat-1); }
-.cmpt-cat2 { --cat: var(--d-cat-2); }
-.cmpt-cat3 { --cat: var(--d-cat-3); }
-.cmpt-cat4 { --cat: var(--d-cat-4); }
-.cmpt-cat5 { --cat: var(--d-cat-5); }
-.cmpt-cat6 { --cat: var(--d-cat-6); }
+.cmpt-tete { display: flex; align-items: center; gap: 10px; padding: 12px 60px 12px 28px; border-bottom: 1px solid var(--d-line-2); }
+.cmpt-tete h2 { margin: 0 auto 0 0; font: 600 22px/1.2 var(--font-display); }
+#compare-panel .close-x { position: absolute; top: 14px; right: 16px; }
+#compare-panel .cmpt-pilule { border: 1px solid var(--d-line); border-radius: var(--d-r-pill); padding: 6px 14px; font-size: 13px; font-weight: 600; }
+#compare-panel .cmpt-pilule:hover:not(:disabled) { background: var(--d-hover); }
+#compare-panel .cmpt-pilule.plein { background: var(--d-ink); border-color: var(--d-ink); color: var(--d-paper); }
 
-.cmpt-tete { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; padding: 16px 64px 8px 24px; }
-.cmpt-tete h2 { margin: 0; font: 700 26px/1.2 var(--font-display); }
-.cmpt-aide { margin: 0; font-size: 14px; color: var(--d-ink-2); }
-#compare-panel .close-x { position: absolute; top: 12px; right: 16px; }
+.cmpt-defile { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 28px 48px; }
+.cmpt-defile > * { max-width: 1240px; margin-inline: auto; }
 
-/* ---------- Les pays : sélecteurs et légende à la fois ---------- */
-.cmpt-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 6px 24px 16px; border-bottom: 1px solid var(--d-line); }
-.cmpt-pays {
-  position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px;
-  border: 1px dashed var(--d-line); border-top: 5px solid var(--pays); border-radius: var(--d-r-m); background: var(--d-paper);
+/* ---------- Les pays ---------- */
+.cmpt-timbres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; }
+.cmpt-timbres[data-pays="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cmpt-timbres[data-pays="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cmpt-pays { display: flex; align-items: center; gap: 16px; min-width: 0; --pays: var(--d-ink-2); }
+.cmpt-timbres[data-pays="2"] .cmpt-pays:nth-child(2) { flex-direction: row-reverse; text-align: right; }
+.cmpt-timbres[data-pays="2"] .cmpt-pays:nth-child(2) .cmpt-nuancier { justify-content: flex-end; }
+.cmpt-timbre { flex: 0 0 auto; filter: drop-shadow(0 2px 4px rgba(var(--d-sh), .22)); }
+.cmpt-timbre .d-perfo { width: 94px; height: 108px; background: var(--d-paper); padding: 9px; box-sizing: border-box; }
+.cmpt-silhouette {
+  width: 76px; height: 90px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: color-mix(in srgb, var(--pays) 9%, var(--d-paper)); --sil-land: var(--pays); --tile: var(--d-paper);
+  color: var(--d-ink-2); font: 400 30px var(--font-ui);
 }
-.cmpt-pays.rempli { border-style: solid; border-color: var(--pays); }
-#compare-panel .cmpt-pays input {
-  flex: 1; width: 100%; min-width: 0; border: 0; background: none; color: var(--d-ink); font: 600 16px var(--font-ui); padding: 4px 0; outline: 0;
+.cmpt-silhouette svg { display: block; }
+.cmpt-fiche { flex: 1; min-width: 0; }
+.cmpt-fiche p { margin: 2px 0 0; }
+.cmpt-champ { position: relative; }
+#compare-panel .cmpt-champ input {
+  width: 100%; min-width: 0; border: 0; border-bottom: 1px solid transparent; background: none; padding: 0;
+  color: var(--pays); font: 600 34px/1.25 var(--font-display); text-align: inherit; outline: 0; text-overflow: ellipsis;
 }
-.cmpt-pays:focus-within { box-shadow: 0 0 0 2px var(--d-focus); }
-.cmpt-drapeau .flag-ico { display: block; width: 26px; height: 19px; }
-.cmpt-drapeau:empty { display: none; }
-#compare-panel .cmpt-retirer { border: 0; background: none; color: var(--d-ink-2); font-size: 20px; line-height: 1; padding: 0 2px; }
-.cmpt-lettre {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
-  border-radius: 50%; background: var(--pays); color: var(--d-paper); font: 700 12px/1 var(--font-ui);
-}
+#compare-panel .cmpt-timbres:not([data-pays="2"]) .cmpt-champ input { font-size: 23px; }
+#compare-panel .cmpt-champ input:hover, #compare-panel .cmpt-champ input:focus { border-bottom-color: var(--d-line); }
+#compare-panel .cmpt-pays.libre input { font: 400 18px var(--font-ui); }
 .cmpt-resultats {
-  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; max-height: 300px; overflow-y: auto;
-  background: var(--d-paper); border: 1px solid var(--d-line); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2);
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; max-height: 300px; overflow-y: auto; min-width: 200px;
+  background: var(--d-paper); border: 1px solid var(--d-line); border-radius: var(--d-r-m); box-shadow: var(--d-elev-2); text-align: left;
 }
 .cmpt-resultats.open { display: block; }
-#compare-panel .cmpt-resultats button {
-  display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; color: var(--d-ink); text-align: left; padding: 9px 12px; font-size: 14px;
-}
+#compare-panel .cmpt-resultats button { display: block; width: 100%; text-align: left; padding: 8px 12px; font-size: 14px; }
 #compare-panel .cmpt-resultats button:hover { background: var(--d-hover); }
-.cmpt-resultats .flag-ico { flex: 0 0 auto; width: 20px; height: 15px; }
+.cmpt-nuancier { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; }
+#compare-panel .cmpt-nuancier button:not(.cmpt-retirer) { width: 15px; height: 15px; padding: 0; border-radius: 50%; }
+#compare-panel .cmpt-nuancier button.actif { box-shadow: 0 0 0 2px var(--d-paper), 0 0 0 4px var(--pays); }
+#compare-panel .cmpt-retirer { font-size: 12px; color: var(--d-ink-2); text-decoration: underline; padding: 0 2px; }
 
-/* ---------- Sommaire et contenu ---------- */
-.cmpt-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
-.cmpt-corps.vide { grid-template-columns: minmax(0, 1fr); }
-.cmpt-corps.vide .cmpt-sommaire { display: none; }
-.cmpt-sommaire { overflow-y: auto; padding: 14px 12px; border-right: 1px solid var(--d-line-2); display: flex; flex-direction: column; gap: 2px; }
-#compare-panel .cmpt-sommaire button {
-  display: flex; align-items: center; gap: 10px; flex: 0 0 auto; border: 0; border-radius: var(--d-r-m); background: none;
-  color: var(--d-ink); text-align: left; font-size: 13.5px; line-height: 1.25; padding: 7px 8px;
-}
-#compare-panel .cmpt-sommaire button:hover { background: var(--d-hover); }
-#compare-panel .cmpt-sommaire button.actif { background: var(--d-paper-2); font-weight: 700; }
-.cmpt-numero {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px;
-  border-radius: var(--d-r-s); background: var(--cat); color: var(--d-on-cat); font: 700 12px/1 var(--font-ui);
-}
-.cmpt-contenu { position: relative; overflow-y: auto; padding: 0 24px 60px; }
+/* ---------- Thèmes et feuille ---------- */
+.cmpt-onglets { display: flex; flex-wrap: wrap; gap: 4px; padding: 20px 0 14px; }
+#compare-panel .cmpt-onglets button { border-radius: var(--d-r-pill); padding: 5px 13px; font-size: 13.5px; }
+#compare-panel .cmpt-onglets button:hover { background: var(--d-hover); }
+#compare-panel .cmpt-onglets button.actif { background: var(--d-ink); color: var(--d-paper); font-weight: 600; }
 .cmpt-vide { text-align: center; color: var(--d-ink-2); font-size: 16px; margin: 80px 20px; }
+.cmpt-feuille { background: var(--d-paper); border-radius: var(--d-r-l); box-shadow: var(--d-elev-1); padding: 8px 30px 22px; }
+.cmpt-petit { display: block; font-size: 12.5px; color: var(--d-ink-2); }
 
-.cmpt-section { padding-top: 28px; margin-bottom: 24px; }
-.cmpt-section h3 {
-  display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding-bottom: 10px;
-  font: 700 28px/1.2 var(--font-display); border-bottom: 4px solid var(--cat);
-}
-.cmpt-section h3 .cmpt-numero { min-width: 36px; height: 36px; font-size: 16px; }
-.cmpt-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+.cmpt-avant { padding-top: 16px; }
+.cmpt-avant header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
+.cmpt-feuille h3 { margin: 0; font: 600 21px/1.3 var(--font-display); }
+.cmpt-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cmpt-cartes article { background: var(--d-paper-2); border-radius: var(--d-r-m); padding: 12px 16px; }
+.cmpt-cartes .cmpt-nom { font-weight: 600; margin-bottom: 4px; }
+.cmpt-cartes .cmpt-nom .cmpt-petit { font-weight: 400; }
+.cmpt-mini { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 5px; font-size: 13.5px; }
+.cmpt-mini > span { color: var(--pays); font-weight: 600; }
+.cmpt-mini .cmpt-valeur { text-align: right; }
+.cmpt-mini .cmpt-valeur strong { font-size: 19px; }
 
-.cmpt-carte { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 12px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-m); }
-.cmpt-carte h4 { margin: 0; font: 700 16px/1.3 var(--font-ui); }
-.cmpt-unite { margin: 3px 0 0; font-size: 13px; color: var(--d-ink-2); }
-.cmpt-lignes { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-.cmpt-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
-.cmpt-nom { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
-.cmpt-valeur { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
-.cmpt-ligne.vide .cmpt-valeur { font-size: 13px; font-weight: 400; color: var(--d-ink-2); }
-.cmpt-piste { position: relative; grid-column: 1 / -1; height: 10px; background: var(--d-paper-2); border-radius: 4px; }
-.cmpt-barre { position: absolute; top: 0; bottom: 0; min-width: 3px; background: var(--pays); border-radius: 0 4px 4px 0; }
-.cmpt-barre.negative { border-radius: 4px 0 0 4px; }
-.cmpt-zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--d-ink-2); }
-.cmpt-meta { grid-column: 1 / -1; justify-self: end; font-size: 12px; color: var(--d-ink-2); }
-.cmpt-carte footer { display: flex; justify-content: flex-end; align-items: center; gap: 10px; border-top: 1px solid var(--d-line-2); padding-top: 8px; }
-.cmpt-alerte { margin-right: auto; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--d-r-pill); background: var(--d-cat-3); color: var(--d-on-cat); }
-#compare-panel .cmpt-lien { border: 0; background: none; color: var(--d-ink); font-size: 13px; font-weight: 600; padding: 4px 0; }
+.cmpt-valeur strong { display: block; color: var(--pays); font: 600 23px/1.2 var(--font-display); }
+.cmpt-valeur strong.absent { font: 400 13px/1.6 var(--font-ui); color: var(--d-ink-2); }
+#compare-panel .cmpt-lien { padding: 0; font-size: 14px; font-weight: 600; text-align: inherit; }
 #compare-panel .cmpt-lien:hover { text-decoration: underline; }
-.cmpt-sans { margin: 14px 0 0; font-size: 13px; color: var(--d-ink-2); }
 
-@media (max-width: 860px) {
-  #compare-panel { inset: 0; border-radius: 0; overflow-y: auto; }
-  .cmpt-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-inline: 12px; }
-  .cmpt-pays { gap: 6px; padding-inline: 8px; }
-  #compare-panel .cmpt-pays input { font-size: 14px; }
-  .cmpt-corps { display: block; flex: none; }
-  .cmpt-sommaire { display: none; }
-  .cmpt-contenu { overflow: visible; padding-inline: 12px; }
+.cmpt-groupe { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 22px 0 8px; border-bottom: 1.5px solid var(--d-ink); }
+
+/* Face à face : valeur | barre | nom | barre | valeur */
+.cmpt-face {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 260px) minmax(0, 1fr) 170px; gap: 16px; align-items: center;
+  padding: 11px 0; border-top: 1px dashed var(--d-line-2);
 }
-/* En Nuit, le papier est trop clair pour se lire sur la pastille rouge : lettre en bleu le plus sombre. */
-:root[data-theme="nuit"] .cmpt-lettre { color: var(--d-well); }
+.cmpt-avant + section > .cmpt-face:first-child { margin-top: 18px; }
+.cmpt-face > .cmpt-valeur:first-child { text-align: right; }
+.cmpt-face > .cmpt-nom { text-align: center; }
+.cmpt-piste { display: flex; height: 9px; }
+.cmpt-piste.cote-0 { justify-content: flex-end; }
+.cmpt-piste i { display: block; min-width: 3px; background: var(--pays); border-radius: 4px 0 0 4px; }
+.cmpt-piste.cote-1 i { border-radius: 0 4px 4px 0; }
+/* Valeur négative : barre creuse, pour ne pas la confondre avec une valeur positive de même taille. */
+.cmpt-piste i.negative { background: none; border: 1.5px solid var(--pays); box-sizing: border-box; }
+
+/* Tableau : nom | un pays par colonne */
+.cmpt-rangee {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--colonnes), minmax(0, 190px)); gap: 16px; align-items: center;
+  padding: 10px 0; border-bottom: 1px dashed var(--d-line-2);
+}
+.cmpt-rangee .cmpt-valeur { text-align: right; }
+.cmpt-entetes { position: sticky; top: -22px; z-index: 2; background: var(--d-paper); border-bottom: 1px solid var(--d-line); }
+.cmpt-colonne { color: var(--pays); font: 600 19px/1.2 var(--font-display); text-align: right; }
+
+/* ---------- Choisir les données ---------- */
+.cmpt-donnees { position: absolute; inset: 0; z-index: 6; display: flex; padding: 24px; background: rgba(var(--d-sh), .45); }
+.cmpt-donnees[hidden] { display: none; }
+.cmpt-boite { display: flex; flex-direction: column; width: min(1100px, 100%); margin: auto; max-height: 100%; background: var(--d-paper); border-radius: var(--d-r-l); box-shadow: var(--d-elev-3); }
+.cmpt-boite header { display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-bottom: 1px solid var(--d-line-2); }
+.cmpt-boite h3 { margin: 0 auto 0 0; font: 600 21px var(--font-display); }
+.cmpt-themes { overflow-y: auto; padding: 16px 22px; columns: 3 280px; column-gap: 24px; }
+.cmpt-themes fieldset { break-inside: avoid; border: 0; margin: 0 0 14px; padding: 0; }
+.cmpt-themes legend { font-weight: 700; font-size: 14px; padding: 0 0 4px; }
+.cmpt-themes label { display: flex; gap: 8px; align-items: flex-start; padding: 2px 0; font-size: 13.5px; cursor: pointer; }
+.cmpt-themes input { accent-color: var(--d-ink); margin-top: 2px; }
+
+/* Fenêtre étroite (téléphone mis de côté, Martin 2026-12-31) : on empile sans chercher mieux. */
+@media (max-width: 860px) {
+  #compare-panel { inset: 0; border-radius: 0; }
+  .cmpt-tete { flex-wrap: wrap; padding-inline: 12px; }
+  .cmpt-defile { padding-inline: 10px; }
+  .cmpt-timbres, .cmpt-timbres[data-pays] { grid-template-columns: minmax(0, 1fr); }
+  .cmpt-feuille { padding-inline: 12px; overflow-x: auto; }
+  .cmpt-cartes { grid-template-columns: minmax(0, 1fr); }
+  .cmpt-face { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .cmpt-face .cmpt-piste { display: none; }
+}
