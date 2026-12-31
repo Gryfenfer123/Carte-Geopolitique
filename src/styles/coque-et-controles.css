@@ -189,14 +189,6 @@
 }
 #historical-title { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin: 0; flex: 0 0 auto; }
 #historical-toolbar { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 220px; }
-#historical-slider { flex: 1 1 auto; }
-#historical-slider-year { font-family: var(--font-display); font-size: 14px; color: var(--accent); min-width: 72px; text-align: right; }
-/* Chargement du GeoJSON de l'année sélectionnée (voir historicalMap.ts::
-   renderYear/showLoading) — petit indicateur textuel discret plutôt qu'un
-   spinner séparé, le temps du fetch (~1 Mo par année, voir le commentaire
-   d'en-tête du fichier). */
-#historical-slider-year.loading { opacity: 0.55; }
-#historical-slider-year.loading::after { content: " ⋯"; }
 #historical-map-container { flex: 1; position: relative; }
 #historical-slider-hint { font-size: 10.5px; padding: 6px 20px; border-top: 1px solid var(--surface-border); margin: 0; }
 #historical-slider-hint a { color: var(--accent); }
