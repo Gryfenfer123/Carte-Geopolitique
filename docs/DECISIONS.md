@@ -306,6 +306,6 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 
 - Classement en six domaines (Sécurité ; Système des Nations unies ; Unions et organisations régionales ; Clubs de puissances ; Commerce, économie et énergie ; Langue, histoire et religion), avec un choix « Par région ». Tout est replié à l'ouverture, pas de courte sélection.
 - Les membres se comptent à part des candidats, observateurs, associés et partenaires ; le statut reste visible.
-- Carte (revu le même jour par Martin, qui ne voulait pas d'un bouton « Superposer ») : les groupes choisis à l'œil s'ajoutent ; la légende annonce la superposition et permet de tout retirer. Ouvrir une page sans rien choisir ne les empile pas. Un seul bouton « Apparence de la carte » dans le panneau.
+- Carte (revu le même jour par Martin, qui ne voulait pas d'un bouton « Superposer ») : les groupes choisis à l'œil s'ajoutent ; la légende annonce la superposition. Ouvrir une page sans rien choisir ne les empile pas. Un seul bouton « Apparence de la carte » dans le panneau.
 - Téléphone : pas traité pour l'instant.
 
