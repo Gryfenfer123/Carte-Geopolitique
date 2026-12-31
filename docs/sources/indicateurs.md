@@ -1,6 +1,6 @@
 # Sources — chantier indicateurs
 
-Consultées le 2026-12-26. Fichier **généré** par `scripts/indicateurs/importer.py` (ne pas l'éditer à la main).
+Consultées le 2026-12-31. Fichier **généré** par `scripts/indicateurs/importer.py` (ne pas l'éditer à la main).
 
 **Règle (Martin, 2026-12-26)** : une source de référence qui fait autorité suffit ; on la contrôle avec d'autres
 quand il en existe ; si l'écart est trop important, le chiffre n'est pas affiché tant qu'il n'est pas revérifié. La liste des chiffres
@@ -32,6 +32,9 @@ les écarts revérifiés et acceptés aussi (tableau `VERIFIES`).
   non commercial avec mention de la source : à revérifier avant ouverture au public. OIM : CC BY-IGO.
 - **Sous-alimentation** (FAO) : la valeur 2,5 signifie « 2,5 % ou moins ».
 - **Effectifs OTAN** : définition OTAN, différente de l'IISS (indicateur « Effectifs de l'armée ») : ne pas mélanger.
+- **Années plus récentes** (2026-12-31) : pour les médecins (OCDE, même statut) et les parts du PIB et du commerce
+  (comptes nationaux de l'ONU), une année plus récente est reprise si les deux sources concordent (2 %, ou 0,05 médecin /
+  0,5 point) à la dernière année de la source principale. Ces chiffres comptent comme « 1 source ».
 - **Médecins** : quand l'OMS et la Banque mondiale divergent, l'OCDE arbitre (collecte en partie commune avec l'OMS).
 - Droits : HCR CC BY 4.0, IDMC CC BY-IGO (tel qu'indiqué par les éditeurs ou HDX) ; à revérifier avant ouverture au public.
 
@@ -89,11 +92,11 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `pauvrete_extreme` | [Banque mondiale](https://data.worldbank.org/indicator/SI.POV.DDAY) | [Our World in Data (reprise Banque mondiale)](https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty) (recopie) | — | 146 | 2016–2025 | 146 / 0 / 0 | 1 |
 | `inflation` | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/PCPIPCH) | [Banque mondiale](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG) (indépendant) | — | 190 | 2019–2025 | 16 / 174 / 0 | 6 |
 | `dette_publique_pct_pib` | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/external/datamapper/GGXWDG_NGDP) | aucune | — | 193 | 2019–2025 | 193 / 0 / 0 | 0 |
-| `balance_commerciale_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NE.RSB.GNFS.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 163 | 2020–2025 | 6 / 157 / 0 | 24 |
+| `balance_commerciale_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NE.RSB.GNFS.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 163 | 2020–2025 | 10 / 153 / 0 | 24 |
 | `reserves_change_pct_pib` | [Banque mondiale (réserves / PIB)](https://data.worldbank.org/indicator/FI.RES.TOTL.CD) | aucune | — | 175 | 2017–2025 | 175 / 0 / 0 | 0 |
-| `part_agriculture_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 195 | 2019–2025 | 3 / 192 / 0 | 4 |
-| `part_industrie_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.IND.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 199 | 2019–2025 | 3 / 196 / 0 | 3 |
-| `part_services_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 194 | 2019–2025 | 3 / 191 / 0 | 8 |
+| `part_agriculture_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 196 | 2020–2025 | 11 / 185 / 0 | 4 |
+| `part_industrie_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.IND.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 200 | 2019–2025 | 11 / 189 / 0 | 3 |
+| `part_services_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 194 | 2019–2025 | 10 / 184 / 0 | 8 |
 | `co2_total` | [Global Carbon Project, traité par Our World in Data](https://github.com/owid/co2-data) | [Banque mondiale (base EDGAR, Commission européenne)](https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5) (indépendant) | — | 204 | 2025–2025 | 22 / 182 / 0 | 14 |
 | `co2_par_habitant` | [Global Carbon Project, traité par Our World in Data](https://github.com/owid/co2-data) | [Banque mondiale (base EDGAR)](https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5) (indépendant) | — | 186 | 2025–2025 | 22 / 164 / 0 | 32 |
 | `ges_par_habitant` | [Banque mondiale (base EDGAR, hors sols et forêts)](https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5) | aucune | [Climate Watch (World Resources Institute)](https://www.climatewatchdata.org/ghg-emissions)<br>[Institut de Potsdam (PRIMAP), via Climate Watch](https://www.climatewatchdata.org/ghg-emissions) | 128 | 2024–2024 | 12 / 1 / 115 | 75 |
@@ -113,6 +116,11 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `part_cuivre` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 14 | 2025–2025 | 14 / 0 / 0 | 0 |
 | `part_nickel` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 9 | 2025–2025 | 9 / 0 / 0 | 0 |
 | `part_graphite` | [US Geological Survey, Mineral Commodity Summaries 2026](https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8) | aucune | — | 18 | 2025–2025 | 18 / 0 / 0 | 0 |
+| `ressources_uranium` | [AEN (OCDE) et AIEA, « Uranium 2026 » (Livre rouge)](https://nucleus.iaea.org/sites/connect/UPCpublic/Documents/Uranium%202026_%20Resources,%20Production%20and%20Demand.pdf) | aucune | — | 38 | 2025–2025 | 38 / 0 / 0 | 0 |
+| `part_uranium` | [AEN (OCDE) et AIEA, « Uranium 2026 » (Livre rouge)](https://nucleus.iaea.org/sites/connect/UPCpublic/Documents/Uranium%202026_%20Resources,%20Production%20and%20Demand.pdf) | aucune | — | 7 | 2024–2024 | 7 / 0 / 0 | 0 |
+| `part_argent` | [US Geological Survey, Mineral Commodity Summaries 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf) | aucune | — | 14 | 2025–2025 | 14 / 0 / 0 | 0 |
+| `part_chrome` | [US Geological Survey, Mineral Commodity Summaries 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf) | aucune | — | 7 | 2025–2025 | 7 / 0 / 0 | 0 |
+| `part_diamant` | [Processus de Kimberley, statistiques 2024](https://kimberleyprocessstatistics.org/static/pdfs/public_statistics/2024/2024GlobalSummary.pdf) | aucune | — | 21 | 2024–2024 | 21 / 0 / 0 | 0 |
 | `rentes_ressources_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS) | aucune | — | 209 | 2018–2021 | 209 / 0 / 0 | 0 |
 | `exports_combustibles_pct` | [Banque mondiale](https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN) | aucune | — | 183 | 2016–2025 | 183 / 0 / 0 | 0 |
 | `exports_minerais_pct` | [Banque mondiale](https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN) | aucune | — | 183 | 2016–2025 | 183 / 0 / 0 | 0 |
@@ -135,7 +143,7 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `democratie_liberale` | [Our World in Data (V-Dem)](https://ourworldindata.org/grapher/liberal-democracy-index) | aucune | — | 174 | 2025–2025 | 174 / 0 / 0 | 0 |
 | `corruption_ipc` | [Transparency International, IPC 2025](https://www.transparency.org/en/cpi/2025) | [Our World in Data (reprise Transparency)](https://ourworldindata.org/grapher/ti-corruption-perception-index) (recopie) | — | 182 | 2025–2025 | 182 / 0 / 0 | 0 |
 | `liberte_presse` | [Reporters sans frontières](https://rsf.org/fr/classement) | aucune | — | 178 | 2026–2026 | 178 / 0 / 0 | 0 |
-| `commerce_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 170 | 2018–2025 | 6 / 164 / 0 | 17 |
+| `commerce_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS) | [ONU, comptes nationaux (UNSD)](https://unstats.un.org/unsd/snaama/Downloads) (indépendant) | — | 171 | 2018–2025 | 12 / 159 / 0 | 17 |
 | `ide_entrant_pct_pib` | [Banque mondiale](https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS) | aucune | [ONU Commerce et développement (CNUCED)](https://unctadstat.unctad.org/datacentre/) | 169 | 2018–2025 | 3 / 166 / 0 | 30 |
 | `membre_otan` | [OTAN](https://www.nato.int/cps/en/natohq/topics_52044.htm) | aucune | [l'université Laval](https://axl.cefan.ulaval.ca/europe/OTAN-membres.htm) | 237 | 2026–2026 | 0 / 237 / 0 | 0 |
 | `membre_ue` | [Union européenne](https://european-union.europa.eu/principles-countries-history/eu-countries_fr) | aucune | [l'administration autrichienne](https://www.oesterreich.gv.at/themen/eu_und_international/recht_in_der_eu/die-eu/Seite.2393003.html) | 237 | 2026–2026 | 0 / 237 / 0 | 0 |
@@ -145,13 +153,15 @@ Les noms des territoires sans tracé sur la carte viennent du navigateur (Unicod
 | `aide_recue_pct_rnb` | [OCDE, via la Banque mondiale](https://data.worldbank.org/indicator/DT.ODA.ODAT.GN.ZS) | aucune | — | 137 | 2017–2023 | 137 / 0 / 0 | 0 |
 | `mortalite_infantile` | [Groupe interinstitutions de l'ONU (IGME), via l'OMS](https://www.who.int/data/gho) | [ONU, World Population Prospects 2024](https://population.un.org/wpp/downloads) (indépendant) | — | 194 | 2024–2024 | 0 / 194 / 0 | 6 |
 | `depenses_sante_pct_pib` | [OMS, Global Health Expenditure Database](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS) (recopie) | — | 166 | 2021–2024 | 166 / 0 / 0 | 29 |
-| `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | [OCDE, statistiques de santé](https://data-explorer.oecd.org/) | 186 | 2017–2024 | 137 / 49 / 0 | 7 |
+| `medecins_pour_1000` | [OMS, comptes nationaux des personnels de santé](https://www.who.int/data/gho) | [Banque mondiale (reprise OMS)](https://data.worldbank.org/indicator/SH.MED.PHYS.ZS) (recopie) | [OCDE, statistiques de santé](https://data-explorer.oecd.org/) | 186 | 2017–2025 | 169 / 17 / 0 | 7 |
 | `acces_eau_potable` | [OMS/UNICEF, programme de suivi (JMP)](https://www.who.int/data/gho) | [Banque mondiale (reprise JMP)](https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS) (recopie) | — | 158 | 2017–2024 | 158 / 0 / 0 | 0 |
 | `sous_alimentation` | [FAO, via la Banque mondiale](https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS) | aucune | — | 168 | 2018–2024 | 168 / 0 / 0 | 0 |
 | `taux_alphabetisation` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.ADT.LITR.ZS) (recopie) | — | 131 | 2016–2025 | 131 / 0 / 0 | 0 |
 | `depenses_education_pct_pib` | [Institut de statistique de l'UNESCO](https://databrowser.uis.unesco.org/) | [Banque mondiale (reprise UNESCO)](https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS) (recopie) | — | 189 | 2016–2025 | 189 / 0 / 0 | 1 |
 | `internet_pct_population` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.NET.USER.ZS) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/share-of-individuals-using-the-internet) (recopie) | — | 204 | 2016–2025 | 204 / 0 / 0 | 3 |
 | `abonnements_mobiles_pour_100` | [Banque mondiale (données UIT)](https://data.worldbank.org/indicator/IT.CEL.SETS.P2) | [Our World in Data (reprise UIT)](https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people) (recopie) | — | 207 | 2021–2025 | 207 / 0 / 0 | 3 |
+
+<!-- Notes écrites à la main : tout ce qui suit est conservé par le programme. -->
 
 ## Uranium, argent, chrome, diamant (2026-12-31)
 

@@ -142,8 +142,8 @@ def otan_effectifs():
     return otan_tableau("Table 7", 1000)  # militaires, publiés en milliers
 
 
-def ocde_medecins():
-    """OCDE : médecins pour 1 000 habitants. « En exercice » d'abord, sinon « actifs », sinon « autorisés à exercer »."""
+def ocde_medecins_statuts():
+    """OCDE : médecins pour 1 000 habitants, une série par statut : « en exercice », « actifs », « autorisés à exercer »."""
     path = s.fetch("oecd_phys.csv", "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_PHYS,/all"
                    f"?startPeriod={s.DEBUT}&endPeriod=2025&format=csvfile")
     par_statut = {}
@@ -151,9 +151,14 @@ def ocde_medecins():
         for r in csv.DictReader(f):
             if r["UNIT_MEASURE"] == "10P3HB" and r["REF_AREA"] in s.pays() and r["OBS_VALUE"]:
                 s.add(par_statut.setdefault(r["HEALTH_PROF_ACTIVITY_STATUS"], {}), r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"])
+    return [par_statut.get(statut, {}) for statut in ("P", "PA", "LP")]
+
+
+def ocde_medecins():
+    """Une seule série par pays : « en exercice » d'abord, sinon « actifs », sinon « autorisés à exercer »."""
     out = {}
-    for statut in ("LP", "PA", "P"):  # le dernier écrit l'emporte
-        for iso, d in par_statut.get(statut, {}).items():
+    for serie in reversed(ocde_medecins_statuts()):  # le dernier écrit l'emporte
+        for iso, d in serie.items():
             out.setdefault(iso, {}).update(d)
     return out
 
