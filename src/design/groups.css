@@ -195,8 +195,6 @@ body[data-group-style="drapeaux"] path.group-highlight-near2 { stroke-dasharray:
 }
 .group-legend[hidden] { display: none; }
 .gl-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1.5px solid var(--d-line); }
-.gl-head button { padding: 3px 9px; font: inherit; background: transparent; color: var(--d-ink); border: 1px solid var(--d-line); border-radius: 7px; cursor: pointer; }
-.gl-head button:hover { background: var(--d-paper-2); }
 .gl-org + .gl-org { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line); }
 .gl-title { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
 .gl-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--d-paper), 0 0 0 3px var(--d-line); }
