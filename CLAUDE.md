@@ -4,15 +4,22 @@ Atlas interactif du monde (carte à tuiles + dossiers par pays, groupes, indicat
 généalogie, frises) pour les études de relations internationales de Martin.
 Martin **ne programme pas** : il décrit en français, tu fais, tu expliques simplement.
 
-## À lire d'abord (dans cet ordre)
+## Quoi lire (le strict utile : économiser les jetons, demande de Martin, 2026-12-31)
 
-1. `docs/ARCHITECTURE.md` — comment c'est construit, **points faibles connus**
-2. `docs/DECISIONS.md` — ce qui est décidé (on n'y revient pas sans Martin)
-3. `docs/CONVENTIONS.md` — **les règles de travail détaillées (obligatoires)**
-4. `docs/BASE_DE_DONNEES.md` — Supabase, migrations, droits d'accès
-5. `docs/CHANTIERS.md` — **quel chantier est le tien** (une conversation = un chantier) + son journal
-   dans `docs/chantiers/` ; outils d'arbres : `scripts/arbres/README.md`
-6. `docs/specs/frises-chronologiques.md` — si la tâche touche aux frises
+Au début d'une tâche, lire **seulement** : ce fichier, les dernières entrées (en haut) du journal de son chantier
+dans `docs/chantiers/`, et `git log --oneline -10`. Puis, **seulement si la tâche le demande**, en cherchant d'abord
+(`grep`) et en ne lisant que le passage utile, jamais le fichier entier :
+
+| Avant de… | Lire |
+|---|---|
+| modifier du code | `docs/CONVENTIONS.md` (**règles obligatoires**) et la partie utile de `docs/ARCHITECTURE.md` (dont **points faibles connus**) |
+| revenir sur un choix, ou en prendre un | `docs/DECISIONS.md` (décidé = on n'y revient pas sans Martin) |
+| toucher à la base | `docs/BASE_DE_DONNEES.md` |
+| créer une migration ou un chantier | `docs/CHANTIERS.md` ; arbres : `scripts/arbres/README.md` |
+| toucher aux frises | `docs/specs/frises-chronologiques.md` |
+
+Pendant le travail : ne pas relire un fichier déjà lu ; couper les sorties de commandes ; pas de capture d'écran
+ni de vérification répétée sans besoin ; pas de sous-agent sans demande.
 
 ## Les règles qui comptent le plus
 

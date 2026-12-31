@@ -99,7 +99,7 @@ export function installerHistorique(echec: () => void) {
 export function prechargerEcransDifferes() {
   window.addEventListener("load", () => {
     setTimeout(() => {
-      for (const precharger of [() => import("./genealogy"), () => import("./frise"), () => import("./historicalMap"), () => import("./classement"), () => import("./mapEditor")]) void precharger().catch(() => {});
+      for (const precharger of [() => import("./genealogy"), () => import("./frise"), () => import("./historicalMap"), () => import("./classement"), () => import("./export/editeur")]) void precharger().catch(() => {});
     }, 3000);
   });
 }

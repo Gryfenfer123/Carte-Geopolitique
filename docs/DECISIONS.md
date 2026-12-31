@@ -285,3 +285,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 ## 2026-12-31 — Page d'accueil avant la carte (Martin)
 - Version « E allégée » choisie parmi plusieurs maquettes : globe cliquable dans un timbre rond, recherche, puis trois timbres : Encyclopédie (deuxième grand point après la carte), Forum (« Bientôt », sans lien tant qu'il n'existe pas), Mon compte. Le reste s'ajoutera quand il y aura du contenu.
 - Choix de Claude, à confirmer par l'usage : l'accueil s'affiche à la première visite, ensuite le site ouvre directement la carte. Un lien direct (mentions légales, lien reçu par mail) n'affiche jamais l'accueil.
+
+## 2026-12-31 — Lire seulement l'utile (consommation de jetons)
+
+Demande de Martin : `CLAUDE.md` n'impose plus de lire toute la documentation au début de chaque tâche ;
+chaque document est lu quand la tâche le demande, par passages. Aucune règle de travail n'est retirée.

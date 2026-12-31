@@ -58,7 +58,7 @@ Nouveau chantier : ajouter une ligne ici ET le nom dans `scripts/check-repo.mjs`
 
 ## Règles de départ pour chaque conversation
 
-1. `git pull` ; lire `CLAUDE.md`, ce fichier, puis le **journal de son chantier**.
+1. `git pull` ; lire `CLAUDE.md`, puis les dernières entrées du **journal de son chantier** (de ce fichier-ci, seulement sa ligne).
 2. Dire en une phrase quel chantier on prend. Ne pas toucher aux fichiers d'un autre chantier.
 3. Pour une migration : prendre le **numéro suivant dans son propre chantier**, le pousser tout de
    suite (même vide, avec l'en-tête) pour le réserver.
