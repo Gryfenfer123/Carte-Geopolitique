@@ -23,6 +23,8 @@ export type Contexte = {
   ouvrir: (cle: string, origine?: HTMLElement | null) => void;
   /** Appelé après chaque enregistrement ou retour à l'origine (pour redessiner ce qui reprend les titres). */
   apresModification: (suite: () => void) => void;
+  /** Remet la mise en évidence de l'élément choisi (après un changement de dessin). */
+  marquer: () => void;
   /** Ajoute un bouton dans la barre du haut. */
   action: (texte: string, classe: string, clic: () => void) => HTMLButtonElement;
 };
@@ -42,6 +44,8 @@ export type Reglage = {
   /** Pas de dessin animé : pas de bouton de pause. */
   sansAnimation?: boolean;
   apres?: (contexte: Contexte) => void;
+  /** À chaque ouverture d'une fiche en lecture : ce qui entoure son texte (illustration, liens). `fin` : la fiche est quittée. */
+  autour?: (cle: string, contexte: Contexte) => { avant?: Node[]; apres?: Node[]; fin?: () => void };
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(balise: K, classe: string, texte = ""): HTMLElementTagNameMap[K] {
@@ -128,6 +132,11 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
   let nonEnregistre = false;
   let origine: HTMLElement | null = null;
   let choisie = "";
+  let quitterFiche: (() => void) | undefined;
+  const finir = (): void => {
+    quitterFiche?.();
+    quitterFiche = undefined;
+  };
 
   const peutQuitter = async (): Promise<boolean> =>
     !nonEnregistre || (await confirmerSuppression({ titre: "Abandonner vos modifications ?", details: "Le texte saisi n'est pas enregistré." }));
@@ -136,6 +145,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
     if (!(await peutQuitter())) return false;
     nonEnregistre = false;
     tour++;
+    finir();
     voile.hidden = true;
     voile.replaceChildren();
     origine?.focus({ preventScroll: true });
@@ -222,6 +232,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
     const fiche = fiches[cle];
     if (!fiche) return;
     tour++;
+    finir();
     nonEnregistre = false;
     const fenetre = el("div", "bio-fenetre");
     const tete = el("div", "bio-tete");
@@ -235,6 +246,9 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
     if (edition && !echec) corps.append(editeur(cle));
     else {
       if (echec) corps.append(el("p", "bio-alerte", "Les versions modifiées n'ont pas pu être chargées (connexion ?). Texte d'origine affiché."));
+      const autour = reglage.autour?.(cle, contexte);
+      quitterFiche = autour?.fin;
+      if (autour?.avant) corps.append(...autour.avant);
       if (fiche.image && imageSure(fiche.image)) {
         const figure = el("figure", "bio-figure");
         const img = el("img", "");
@@ -251,6 +265,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
         for (const lg of s.lignes) bloc.append(el("h4", "", lg.l), el("p", "", lg.t));
         corps.append(bloc);
       }
+      if (autour?.apres) corps.append(...autour.apres);
       if (!echec) corps.append(bouton("Modifier", "btn-small edit-control", () => montrer(cle, true)));
     }
     clore.focus({ preventScroll: true });
@@ -326,6 +341,7 @@ export async function ouvrirOutil(reglage: Reglage): Promise<void> {
   document.addEventListener("keydown", clavier);
 
   outil.append(scene, aide, liste, voile);
-  reglage.apres?.({ outil, scene, fiches, ouvrir, action, apresModification: (s) => void suites.push(s) });
+  const contexte: Contexte = { outil, scene, fiches, ouvrir, marquer, action, apresModification: (s) => void suites.push(s) };
+  reglage.apres?.(contexte);
   document.body.append(outil);
 }
