@@ -44,3 +44,19 @@ Physiologie (animations et « Comprendre ») :
 Nerfs, sens, glandes, peau, vaisseaux, organes (même base, sections) : 5-1, 5-2, 13-2, 13-3, 13-4, 14-1, 14-2, 17-3, 17-6, 17-7, 19-1, 20-5, 21-1, 22-1, 23-3, 23-4, 23-5, 23-6, 25-2, 25-3, 27-1.
 
 Pas de source pour : muscles sous-occipitaux, élévateur de la scapula, muscles du pharynx, platysma, ligne blanche (fiches laissées « à compléter »). Les fiches « Sommeil » et « Vieillissement » sont volontairement partielles. Les schémas (alvéole, néphron, tension d'un neurone) sont dessinés pour le site, sans échelle.
+
+## Vues détaillées (2026-12-31)
+
+Pages publiques d'instituts américains (NIH), source faisant autorité, faits reformulés ; schémas dessinés pour le site, sans échelle. La vue « peau » reprend la fiche « peau » (OpenStax, ci-dessus).
+
+| Source | Lien | Licence | Fiabilité |
+|---|---|---|---|
+| NHLBI (NIH), How the Heart Works | https://www.nhlbi.nih.gov/health/heart | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| National Eye Institute (NIH), How the Eyes Work | https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| NIDCD (NIH), How Do We Hear? | https://www.nidcd.nih.gov/health/how-do-we-hear | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| NCI SEER Training Modules, Reproductive System | https://training.seer.cancer.gov/anatomy/reproductive/ | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| NCI SEER Training Modules, Thyroid Gland | https://training.seer.cancer.gov/anatomy/endocrine/glands/thyroid.html | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| NCI SEER Training Modules, Lymphatic System | https://training.seer.cancer.gov/anatomy/lymphatic/ | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+| NIGMS (NIH), Circadian Rhythms | http://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms | Publication du gouvernement des États-Unis, sans mention de droits tiers | A |
+
+Non retenu : OpenStax Psychology 2e (la page interdit l'usage par une IA sans autorisation). La même mention figure peut-être sur Anatomy and Physiology 2e : à trancher avec Martin.

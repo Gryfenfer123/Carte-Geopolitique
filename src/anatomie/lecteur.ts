@@ -3,7 +3,7 @@
 import { SCHEMAS } from "./schemas";
 
 export type Etape = { titre: string; texte: string; pieces: string[]; schema?: string };
-export type Parcours = { cle: string; titre: string; couches: string[]; etapes: Etape[] };
+export type Parcours = { cle: string; titre: string; couches: string[]; etapes: Etape[]; detail?: boolean };
 
 const DUREE = 9000;
 
@@ -68,7 +68,7 @@ export function creerLecteur(montrer: (etape: Etape) => void, fermer: () => void
     texte.textContent = e.texte;
     rang.textContent = `Étape ${position + 1} / ${parcours.etapes.length}`;
     // Dessin constant du code (schemas.ts), jamais une saisie.
-    schema.innerHTML = e.schema && SCHEMAS[e.schema] ? `<svg viewBox="0 0 270 156" role="img" aria-label="Schéma : ${e.titre}">${SCHEMAS[e.schema]}</svg>` : "";
+    schema.innerHTML = e.schema && SCHEMAS[e.schema] ? `<svg viewBox="0 0 310 156" role="img" aria-label="Schéma : ${e.titre}">${SCHEMAS[e.schema]}</svg>` : "";
     precedent.disabled = position === 0;
     suivant.disabled = position === parcours.etapes.length - 1;
     montrer(e);
@@ -105,6 +105,7 @@ export function creerLecteur(montrer: (etape: Etape) => void, fermer: () => void
       quitter();
       parcours = p;
       titre.textContent = p.titre;
+      boite.classList.toggle("an-detail", !!p.detail);
       boite.hidden = false;
       aller(0);
     },

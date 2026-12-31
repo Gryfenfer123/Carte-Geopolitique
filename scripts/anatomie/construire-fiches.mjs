@@ -46,6 +46,13 @@ for (const s of structures) {
 for (const [cle, f] of Object.entries(ecrites)) fiches[cle] ??= f;
 
 const sources = [
+  { titre: "NHLBI (NIH), How the Heart Works", url: "https://www.nhlbi.nih.gov/health/heart" },
+  { titre: "National Eye Institute (NIH), How the Eyes Work", url: "https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work" },
+  { titre: "NIDCD (NIH), How Do We Hear?", url: "https://www.nidcd.nih.gov/health/how-do-we-hear" },
+  { titre: "NCI SEER Training Modules, Reproductive System", url: "https://training.seer.cancer.gov/anatomy/reproductive/" },
+  { titre: "NCI SEER Training Modules, Thyroid Gland", url: "https://training.seer.cancer.gov/anatomy/endocrine/glands/thyroid.html" },
+  { titre: "NCI SEER Training Modules, Lymphatic System", url: "https://training.seer.cancer.gov/anatomy/lymphatic/" },
+  { titre: "NIGMS (NIH), Circadian Rhythms", url: "http://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms" },
   { titre: "BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (modèle 3D)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" },
   { titre: "OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0 (faits repris et reformulés en français)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e" },
 ];

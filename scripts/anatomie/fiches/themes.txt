@@ -60,6 +60,7 @@ Toucher :: Récepteurs de la peau : pression, vibration, température, douleur.
 # Horloge interne
 Lumière :: Certaines cellules de la rétine renseignent une petite zone de l'hypothalamus qui règle le rythme sur 24 heures.
 Mélatonine :: La glande pinéale en sécrète dans l'obscurité ; la lumière la freine.
+Horloge principale :: Le noyau suprachiasmatique synchronise les horloges des autres organes ; il est perturbé par le décalage horaire, le travail de nuit et la lumière des écrans le soir.
 # Limite
 Fiche partielle :: Les phases du sommeil ne sont pas encore traitées.
 

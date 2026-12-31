@@ -47,3 +47,6 @@
 @media (max-width: 899px) { .an-lecteur { position: static; width: 100%; max-height: none; } .an-vue:has(.an-lecteur:not([hidden])) { height: auto; display: flex; flex-direction: column; } .an-vue:has(.an-lecteur:not([hidden])) canvas { position: static; height: 46vh; } }
 .bio-scene .an-schema svg { min-width: 0; max-width: 100%; max-height: 190px; }
 @media (min-width: 900px) { .an-vue:has(.an-lecteur:not([hidden])) canvas { width: calc(100% - 340px); } }
+.an-petit { font-size: 9px; }
+@media (min-width: 900px) { .an-lecteur.an-detail { left: 10px; top: 10px; width: auto; } }
+.bio-scene .an-detail .an-schema svg { max-height: 340px; }

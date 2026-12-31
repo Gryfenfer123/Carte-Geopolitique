@@ -377,8 +377,11 @@ function monter(catalogue: Catalogue, animations: Parcours[], contexte: Contexte
   // Animations et notions
   const anims = section("Animations", large);
   const listeAnims = el("div", "an-rangee");
-  listeAnims.append(...animations.map((p) => bouton(p.titre, "btn-small", () => lancerParcours(p))));
+  const details = section("Vues détaillées", large);
+  const listeDetails = el("div", "an-rangee");
+  for (const p of animations) (p.detail ? listeDetails : listeAnims).append(bouton(p.titre, "btn-small", () => lancerParcours(p)));
   anims.append(listeAnims);
+  details.append(listeDetails);
   const notions = section("Comprendre le corps humain", false);
   const listeNotions = el("div", "an-liste");
   for (const [cle, f] of Object.entries(contexte.fiches)) if (cle.startsWith("theme-")) listeNotions.append(bouton(f.titre, "an-resultat", () => contexte.ouvrir(cle, null)));

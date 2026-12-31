@@ -10,6 +10,8 @@ Fait et vu en local : dossier « Santé » (`anatomie_v1` exécutée et contrôl
 
 Non vérifié : modification des fiches en mode édition (demande une connexion), tablette, vrai téléphone.
 
+Ajout du 2026-12-31 : 7 vues détaillées (`vuesDetaillees.ts`) : cœur, œil, oreille, appareil féminin, thyroïde, lymphatique, peau.
+
 ## Suite
 
 1. Fiches « à compléter » (5) et pages Sommeil / Vieillissement à étoffer avec une source.

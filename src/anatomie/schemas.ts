@@ -1,5 +1,7 @@
-// Atlas d'anatomie : petits schémas pour ce que le modèle 3D ne montre pas (alvéole, néphron, tension d'un neurone).
+// Atlas d'anatomie : schémas pour ce que le modèle 3D ne montre pas (alvéole, néphron, tension d'un neurone, vues détaillées).
 // Dessins constants du code, sans valeur à l'échelle.
+
+import { DETAILS } from "./vuesDetaillees";
 
 const fleche = (d: string, couleur: string): string => `<path d="${d}" fill="none" stroke="${couleur}" stroke-width="3" class="an-flux"/>`;
 const nom = (x: number, y: number, t: string): string => `<text x="${x}" y="${y}" class="an-legende">${t}</text>`;
@@ -28,6 +30,7 @@ const POTENTIEL =
   nom(24, 113, "−70 mV (repos)") + nom(150, 84, "seuil −55 mV") + nom(130, 24, "+30 mV") + nom(190, 148, "temps");
 
 export const SCHEMAS: Record<string, string> = {
+  ...DETAILS,
   alveole: ALVEOLE,
   "nephron-filtration": nephron("filtration"),
   "nephron-reabsorption": nephron("reabsorption"),

@@ -113,6 +113,13 @@ export const SOURCES_INTEGREES: SourceIntegree[] = [
   { titre: "A physical perspective on cytoplasmic streaming (PMC4590424)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590424/", usage: "Encyclopédie › Sciences › Biologie : structure d'une cellule" },
   { titre: "BodyParts3D 4.0 — BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (modèle 3D allégé pour le site)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (modèle 3D)" },
   { titre: "OpenStax — Anatomy and Physiology 2e (CC BY-NC-SA 4.0)", url: "https://openstax.org/details/books/anatomy-and-physiology-2e", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NHLBI (NIH), How the Heart Works", url: "https://www.nhlbi.nih.gov/health/heart", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "National Eye Institute (NIH), How the Eyes Work", url: "https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NIDCD (NIH), How Do We Hear?", url: "https://www.nidcd.nih.gov/health/how-do-we-hear", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NCI SEER Training Modules, Reproductive System", url: "https://training.seer.cancer.gov/anatomy/reproductive/", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NCI SEER Training Modules, Thyroid Gland", url: "https://training.seer.cancer.gov/anatomy/endocrine/glands/thyroid.html", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NCI SEER Training Modules, Lymphatic System", url: "https://training.seer.cancer.gov/anatomy/lymphatic/", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
+  { titre: "NIGMS (NIH), Circadian Rhythms", url: "http://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms", usage: "Encyclopédie › Sciences › Santé : atlas d'anatomie (textes des fiches)" },
 
   { titre: "USGS, Volcanoes (Tilling), texte intégral, lu le 2026-12-31", url: "https://pubs.usgs.gov/gip/volc/text.html", usage: "Encyclopédie › Sciences › Sciences de la Terre : volcan" },
   { titre: "USGS, Principal Types of Volcanoes, lu le 2026-12-31", url: "https://pubs.usgs.gov/gip/volc/types.html", usage: "Encyclopédie › Sciences › Sciences de la Terre : volcan" },
