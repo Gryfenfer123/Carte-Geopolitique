@@ -1,10 +1,11 @@
-// Couche « Ressources naturelles » (demande de Martin, 2026-12-28) : la liste des 33 ressources et le regroupement des
+// Couche « Ressources naturelles » (demande de Martin, 2026-12-28) : la liste des 38 ressources et le regroupement des
 // symboles quand ils sont trop proches. Logique pure, sans écran.
 
 export type RessourceId =
   | "charbon" | "gaz" | "petrole" | "uranium"
   | "bauxite" | "cuivre" | "or" | "fer" | "argent" | "manganese" | "diamant" | "chrome" | "cobalt" | "nickel" | "lithium" | "graphite" | "zinc"
-  | "platine" | "terresrares" | "titane" | "etain" | "vanadium" | "niobium" | "zirconium" | "antimoine" | "gallium" | "germanium" | "indium" | "rhenium" | "tellure" | "beryllium" | "fluorine" | "barytine";
+  | "platine" | "terresrares" | "titane" | "etain" | "vanadium" | "niobium" | "zirconium" | "antimoine" | "gallium" | "germanium" | "indium" | "rhenium" | "tellure" | "beryllium" | "fluorine" | "barytine"
+  | "plomb" | "molybdene" | "tungstene" | "phosphate" | "potasse";
 
 export type GroupeRessource = "energie" | "metaux" | "rares";
 export type Ressource = { id: RessourceId; nom: string; groupe: GroupeRessource };
@@ -28,6 +29,8 @@ export const RESSOURCES: Ressource[] = [
   { id: "lithium", nom: "Lithium", groupe: "metaux" },
   { id: "graphite", nom: "Graphite", groupe: "metaux" },
   { id: "zinc", nom: "Zinc", groupe: "metaux" },
+  { id: "plomb", nom: "Plomb", groupe: "metaux" },
+  { id: "molybdene", nom: "Molybdène", groupe: "metaux" },
   { id: "platine", nom: "Platine et métaux voisins", groupe: "rares" },
   { id: "terresrares", nom: "Terres rares", groupe: "rares" },
   { id: "titane", nom: "Titane", groupe: "rares" },
@@ -44,6 +47,9 @@ export const RESSOURCES: Ressource[] = [
   { id: "beryllium", nom: "Béryllium", groupe: "rares" },
   { id: "fluorine", nom: "Fluorine", groupe: "rares" },
   { id: "barytine", nom: "Barytine", groupe: "rares" },
+  { id: "tungstene", nom: "Tungstène", groupe: "rares" },
+  { id: "phosphate", nom: "Phosphate", groupe: "rares" },
+  { id: "potasse", nom: "Potasse", groupe: "rares" },
 ];
 
 export const GROUPES: [GroupeRessource, string][] = [
@@ -56,7 +62,7 @@ export const GROUPES: [GroupeRessource, string][] = [
 export const PAR_DEFAUT: RessourceId[] = [];
 
 /** Ressources dont la couverture est connue pour être incomplète : le panneau l'indique (« partiel »). */
-export const PARTIELLES: ReadonlySet<string> = new Set(["diamant", "uranium", "chrome", "argent"]);
+export const PARTIELLES: ReadonlySet<string> = new Set(["diamant", "uranium", "chrome", "argent", "tungstene", "phosphate", "potasse"]);
 
 export const nomRessource = (id: string): string => RESSOURCES.find((r) => r.id === id)?.nom ?? id;
 

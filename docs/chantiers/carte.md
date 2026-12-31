@@ -4,6 +4,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- 2026-12-31 — **Ressources : encore 5 ajoutées** (38 au total) : plomb, molybdène, tungstène (ICMM 2026), potasse (USGS, vers 2012) et phosphate (USGS 2002, activité non revérifiée). Tungstène, potasse et phosphate marqués « partiels ». Reste : diamant (Russie, Canada) ; pas de base trouvée ou utilisée pour d'autres minéraux (sel, soufre…).
 - 2026-12-31 — **Ressources : 16 minerais ajoutés** (demande de Martin : « toutes les sortes ») : nouveau groupe « Métaux rares et minéraux industriels » (platinoïdes, terres rares, titane, étain, vanadium, niobium, zirconium, antimoine, gallium, germanium, indium, rhénium, tellure, béryllium, fluorine, barytine), d'après la géobase officielle USGS (2017) ; cobalt, lithium, manganèse complétés depuis la même base (au lieu de la copie NETL). Vérifié : check:repo, build, affichage dans un navigateur d'essai. Reste : plomb, molybdène, phosphate, potasse… (ICMM), diamant Russie/Canada, chrome, argent.
 - 2026-12-31 — **Uranium : les mines en activité** (demande de Martin) : 60 points d'après le Livre rouge AEN/AIEA 2026, 10 mines absentes de ces listes retirées, positions sourcées (précision affichée). 6 restent sans point (voir docs/sources/carte.md). Vérifié : `check:repo`, `build`. Non vérifié : affichage à l'écran. Autres ressources non revues.
 
