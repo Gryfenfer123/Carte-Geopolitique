@@ -8,49 +8,31 @@ export type { PaysDuGlobe };
 export type Globe = {
   ajouterTerres(pays: PaysDuGlobe[]): void;
   ajouterLacs(lacs: GeoJSON.Geometry[]): void;
+  ajouterGlaces(banquise: GeoJSON.Geometry, glaces: GeoJSON.Geometry): void;
   /** Vrai si le dernier appui a fait pivoter le globe (ce n'était donc pas un clic). */
   aPivote(): boolean;
   demarrer(): void;
   arreter(): void;
 };
 
-export function creerGlobe(toile: HTMLCanvasElement, options: { survol: (nom: string) => void; nomsDesPoles: () => [nord: string, sud: string] }): Globe {
+export function creerGlobe(toile: HTMLCanvasElement, options: { survol: (nom: string) => void }): Globe {
   const envoyer = brancher(toile, options.survol);
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   let appui: { x: number; y: number } | null = null;
   let pivote = false;
   let cote = 0; // largeur du canevas, en pixels réels
-  let couleurs: Record<string, string> = {};
 
   function lireApparence(): void {
     const s = getComputedStyle(toile);
-    couleurs = {};
-    for (const v of ["--d-lilac", "--d-butter", "--d-coral", "--d-sage", "--d-pink", "--d-sil-land", "--d-sky", "--d-trait"]) couleurs[v] = s.getPropertyValue(v).trim();
-    couleurs.police = s.getPropertyValue("--font-ui");
+    const couleurs: Record<string, string> = {};
+    for (const v of ["--d-lilac", "--d-butter", "--d-coral", "--d-sage", "--d-pink", "--d-sil-land", "--d-glace", "--d-sky", "--d-trait"]) couleurs[v] = s.getPropertyValue(v).trim();
     envoyer({ type: "apparence", couleurs, calme: calme.matches });
-    if (cote) void envoyerTaille();
-  }
-
-  /** Les noms des pôles sont écrits ici : le fil de dessin n'a pas les polices du site. */
-  async function envoyerTaille(): Promise<void> {
-    const k = cote / 620, police = `600 ${15 * k}px ${couleurs.police}`;
-    await document.fonts.load(police).catch(() => undefined);
-    const etiquettes = await Promise.all(options.nomsDesPoles().map((nom) => {
-      const c = document.createElement("canvas"), x = c.getContext("2d")!;
-      x.font = police;
-      c.width = Math.ceil(x.measureText(nom).width + 8 * k) || 1;
-      c.height = Math.ceil(24 * k) || 1;
-      x.font = police; x.textBaseline = "middle"; x.lineJoin = "round";
-      x.lineWidth = 4 * k; x.strokeStyle = couleurs["--d-sil-land"]; x.fillStyle = couleurs["--d-trait"];
-      x.strokeText(nom, 4 * k, c.height / 2); x.fillText(nom, 4 * k, c.height / 2);
-      return createImageBitmap(c);
-    }));
-    envoyer({ type: "taille", cote, etiquettes });
+    if (cote) envoyer({ type: "taille", cote });
   }
 
   new ResizeObserver(() => {
     const n = Math.round(toile.clientWidth * Math.min(2, Math.max(1, devicePixelRatio || 1)));
-    if (n && n !== cote) { cote = n; void envoyerTaille(); }
+    if (n && n !== cote) { cote = n; envoyer({ type: "taille", cote }); }
   }).observe(toile);
 
   toile.addEventListener("pointerdown", (e) => {
@@ -77,6 +59,7 @@ export function creerGlobe(toile: HTMLCanvasElement, options: { survol: (nom: st
   return {
     ajouterTerres: (pays) => envoyer({ type: "terres", pays }),
     ajouterLacs: (lacs) => envoyer({ type: "lacs", lacs }),
+    ajouterGlaces: (banquise, glaces) => envoyer({ type: "glaces", banquise, glaces }),
     aPivote: () => pivote,
     demarrer() { lireApparence(); envoyer({ type: "demarrer" }); },
     arreter: () => envoyer({ type: "arreter" }),

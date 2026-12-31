@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { doitAfficher, contourTimbreRond } from "../../src/accueil/accueilModel.ts";
 import { alleger, morceaux } from "../../src/accueil/globeModel.ts";
 
-assert.equal(doitAfficher({ dejaEntre: false, hash: "" }), true, "première visite : accueil");
-assert.equal(doitAfficher({ dejaEntre: true, hash: "" }), false, "visites suivantes : carte");
-assert.equal(doitAfficher({ dejaEntre: false, hash: "#legal-mentions" }), false, "lien direct : jamais d'écran devant");
-assert.equal(doitAfficher({ dejaEntre: false, hash: "#error=access_denied" }), false, "lien d'un mail de compte");
+assert.equal(doitAfficher(""), true, "chaque arrivée : accueil");
+assert.equal(doitAfficher("#"), true, "« # » seul : accueil");
+assert.equal(doitAfficher("#legal-mentions"), false, "lien direct : jamais d'écran devant");
+assert.equal(doitAfficher("#error=access_denied"), false, "lien d'un mail de compte");
 
 const contour = contourTimbreRond(490, 84, 9.5);
 assert.equal(contour.match(/A/g).length, 168, "84 dents et 84 bords");

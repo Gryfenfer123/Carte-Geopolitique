@@ -4,11 +4,8 @@ import { doitAfficher } from "./accueilModel";
 import type { construirePage } from "./page";
 import type { PaysDuGlobe } from "./globe";
 
-const CLE = "atlas-accueil-vu";
 const ICONE = '<svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg>';
 
-const dejaEntre = (): boolean => { try { return localStorage.getItem(CLE) === "1"; } catch { return false; } };
-const memoriser = (): void => { try { localStorage.setItem(CLE, "1"); } catch { /* navigation privée : l'accueil reviendra à la prochaine visite */ } };
 const cliquer = (selecteur: string): void => document.querySelector<HTMLElement>(selecteur)?.click();
 
 export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; echec: () => void }): void {
@@ -28,7 +25,6 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; echec: (
 
   function sortir(depuisLeGlobe = false): void {
     if (racine.hidden || racine.classList.contains("sort")) return;
-    memoriser();
     maison.appendChild(recherche);
     document.body.classList.remove("accueil-ouvert"); // la carte réapparaît derrière, avant la fin de l'effet
     void page?.then((p) => p.globe.arreter());
@@ -92,5 +88,5 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; echec: (
   racine.addEventListener("accueil:ouvrir", ouvrir); // bouton « Retour » du navigateur (design/navHistory.ts)
 
   document.body.appendChild(racine);
-  if (doitAfficher({ dejaEntre: dejaEntre(), hash: location.hash })) ouvrir();
+  if (doitAfficher(location.hash)) ouvrir();
 }
