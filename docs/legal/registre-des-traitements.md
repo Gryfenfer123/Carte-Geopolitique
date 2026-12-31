@@ -29,3 +29,7 @@ Points ouverts : durée de vie des codes (réglage Supabase), politique d'inacti
 
 - **Tentatives de connexion** (`tentatives_connexion`) : empreintes (md5) de l'identifiant saisi et de l'adresse IP, heure. Une empreinte d'adresse IP reste une donnée personnelle. Personnes : toute personne qui essaie de se connecter ou demande un nouveau mot de passe. Base : intérêt légitime (6-1-f, sécurité). Durée : une heure, effacement à la tentative suivante. Accès : fonction serveur seulement.
 - **Profils** : la liste des comptes n'est plus lisible publiquement ; chacun lit le sien, les administrateurs les lisent tous.
+
+## Ajout 2026-12-31 — signalements
+
+- **Signalements** (`signalements`) : type, endroit, message, nom et e-mail facultatifs, décision, administrateur qui a décidé. Le compte de la personne n'est pas enregistré. Personnes : tout visiteur. Base : intérêt légitime (6-1-f) et obligation légale pour les contenus illicites (6-1-c, règlement (UE) 2022/2065, art. 16). Durée : nom et e-mail effacés automatiquement un an après la décision (durée choisie par nous, aucun texte ne la fixe) ; le reste est gardé comme preuve du traitement. Accès : administrateurs. Contre les envois en masse : empreinte de l'adresse IP dans `tentatives_connexion`, une heure.
