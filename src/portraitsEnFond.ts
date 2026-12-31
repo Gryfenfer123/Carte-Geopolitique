@@ -13,6 +13,13 @@ const PAUSE = 250;
 const PLACE_LIBRE_MINIMALE = 800e6; // octets : en dessous, on ne remplit pas le disque
 
 const attendre = (ms: number) => new Promise((fini) => setTimeout(fini, ms));
+// Tant que la personne clique, tape ou fait défiler, on ne télécharge rien : la connexion est pour elle.
+const CALME = 3_000;
+let dernierGeste = 0;
+const noterGeste = () => { dernierGeste = Date.now(); };
+const attendreLeCalme = async () => {
+  while (Date.now() - dernierGeste < CALME) await attendre(CALME - (Date.now() - dernierGeste));
+};
 const gardable = (u: URL) =>
   u.hostname === "upload.wikimedia.org" || u.hostname === "thumb.wikimedia.org" ||
   (u.hostname.endsWith(".supabase.co") && u.pathname.startsWith("/storage/v1/object/public/"));
@@ -39,10 +46,12 @@ export async function preparerTousLesPortraits(client: SupabaseClient) {
     }
   }
 
+  for (const geste of ["pointerdown", "keydown", "wheel"]) addEventListener(geste, noterGeste, { capture: true, passive: true });
   const restant = [...file];
   let refusDeSuite = 0;
   const ouvrier = async () => {
     for (let url = restant.pop(); url && refusDeSuite < 6; url = restant.pop()) {
+      await attendreLeCalme();
       try {
         const reponse = await fetch(url, { mode: "cors", credentials: "omit", priority: "low" });
         if (reponse.status === 429) {

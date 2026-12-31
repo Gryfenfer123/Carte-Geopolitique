@@ -116,7 +116,7 @@ def demarrer_profil(cdp):
 
 def scenarios(pg):
     """(nom, code JavaScript). Le code renvoie false s'il n'a pas trouvé son bouton."""
-    carte = "document.querySelector('.rail-item').click()"
+    carte = "const e=[...document.querySelectorAll('.rail-item')].find(x=>x.textContent.trim().startsWith('Carte')); if(e)e.click(); return !!e"
     yield "recherche", "__cherche('France'); await new Promise(r=>setTimeout(r,400))"
     yield "choisir la France", "return __b('FrancePays')"
     yield "ouvrir le dossier", "return __b('Ouvrir le dossier')"
@@ -165,6 +165,7 @@ with sync_playwright() as p:
     cdp = pg.context.new_cdp_session(pg)
     if args.lent > 1: cdp.send("Emulation.setCPUThrottlingRate", {"rate": args.lent})
     pg.add_init_script(OUTILS)
+    pg.add_init_script("localStorage.setItem('atlas-accueil-vu','1')")  # les gestes se mesurent sur la carte, pas sur l'accueil
     if args.profil == "démarrage": demarrer_profil(cdp)
     pg.goto(args.url, wait_until="load")
     pg.wait_for_selector("#land-layer path", state="attached", timeout=60000)
