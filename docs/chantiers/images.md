@@ -1,4 +1,10 @@
 
+## 2027-01-01 — Couvertures Histoire et Droit remplacées (conversation « Préparer le site à la mise en ligne »)
+- Martin : « remplace les pour le moments, je ferrai un choix ensuite ». `supabase/images/images_v5.sql` exécutée et contrôlée :
+  retour aux deux images libres déjà sourcées (`docs/sources/images.md`), celles de Martin copiées dans `images_remplacees`.
+- Non fait : Gastronomie (Wikimedia limite les demandes) ; choix définitif de Martin. Non vérifié : couvertures pas revues à l'écran.
+- Prochaine étape : Gastronomie, puis les 19 portraits restants.
+
 ## 2027-01-01 — Portraits d'origine inconnue remplacés (conversation « Préparer le site à la mise en ligne »)
 - `supabase/images/images_v4.sql` exécutée et contrôlée : 282 portraits remplacés par des images libres de Wikimedia Commons, 3 photos d'enfants
   retirées, anciennes adresses copiées dans `images_remplacees`. Détail et licences : `docs/sources/images.md`.
