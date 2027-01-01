@@ -6,9 +6,10 @@ Demande de Martin (2026-11-01) : **toutes les images du site doivent être libre
 ## Bilan
 | Origine | Nombre | État |
 |---|---|---|
-| Wikimedia Commons (liens directs) | 306 membres / 302 fichiers | **Vérifié** : aucun fichier non libre (voir ci-dessous) |
+| Wikimedia Commons (liens directs, compte du 2026-11-01) | 306 membres / 302 fichiers | **Vérifié** : aucun fichier non libre (voir ci-dessous) |
 | Wikipédia anglaise (fichier local) | 1 (`Honore_V_Monaco.gif`) | Catégorisé « All free media / auteur mort depuis > 100 ans, domaine public » : libre |
 | Fichiers téléversés par les utilisateurs (portraits de membres) | 834 | **Origine inconnue** (noms « photo.jpg » ; téléversés par 3 comptes du 03 au 22/10) |
+| ↳ état au 2027-01-01 | **18 restants** | Remplacés par des images libres (images_v2 et v4), voir « Portraits de personnages (images_v4) » |
 | Fichiers téléversés (couvertures de catégories, sections, entrées) | 40 | **Non libres pour la plupart** : noms montrant Adobe Stock, Getty Images, Etsy, presse, mème… |
 
 ## 1. Images Wikimedia Commons (302 fichiers) — vérifié
@@ -165,6 +166,25 @@ l'auteur à l'écran (page « Crédits des images » à faire).
 Méthode : image principale (propriété P18) de la fiche Wikidata correspondant au personnage ; tri à l'œil
 (monnaies, sceaux, médailles, statues, bustes, scènes, images illisibles et mineur vivant écartés).
 **Limite** : la ressemblance ou l'identité représentée n'est pas vérifiée une par une par une seconde source.
+
+## Portraits de personnages (images_v4, 2027-01-01)
+
+282 portraits d'origine inconnue remplacés, 3 photos d'enfants retirées (George, Charlotte et Louis de Galles : mineurs, aucune photo affichée).
+Liste complète (fiche, fichier, licence, auteur, Wikidata, vu ou non vu) : `scripts/photos/portraits-images-v4.txt`. Page du fichier :
+`https://commons.wikimedia.org/wiki/File:<nom>`. Anciennes adresses gardées dans la table `images_remplacees` ; les anciens fichiers restent dans le stockage.
+Licences relevées sur Commons : Public domain (226), CC BY-SA 3.0 (19), CC BY-SA 4.0 (18), CC BY 3.0 (6), CC0 (4), CC BY-SA 2.5 (2), CC BY-SA 2.0 (2),
+Attribution (2), GODL-India (1), CC BY 4.0 (1), CC BY 2.0 (1).
+- Méthode : image principale (P18) de la fiche Wikidata du personnage, sinon autre fichier Commons à son nom ; licence et auteur lus par l'interface de Commons.
+- « Attribution » (William : © European Union ; Leonor : Pool Moncloa/Borja Puig de la Bellacasa) : usage libre en citant l'auteur, ce que fait l'onglet « Sources ».
+  Le refus noté dans `DECISIONS.md` concerne les drapeaux copiés dans le dépôt.
+- **Limites** : 81 images regardées ; **201 choisies d'après leur titre, leur licence et leurs dimensions, sans être vues** (Wikimedia a limité nos
+  téléchargements) : cadrage et ressemblance à contrôler. Quelques photos d'œuvres anciennes ont une licence mais « auteur inconnu » sur Commons.
+- **18 fiches gardent leur ancienne image d'origine inconnue** (pas d'image libre fiable trouvée) : Ingonde `eaa94549`, Arégonde `fdb6c0c9`,
+  Thierry II `b14d5f16`, Sichilde `7810f811`, Clovis III `f4e743f5`, Clotaire IV `30419e08`, Ansgarde `0e9dd07e`, Béatrice de Vermandois `2f296663`,
+  Werner II `be017a45`, Frédéric II de Sicile `d2a6f685`, Jean II de Bavière-Munich `6f923d08`, Guillaume IV de Bavière `a36b545d`, Faileube `2bd6185b`,
+  Himetataraisuzu-hime `49d3de79`, Isuzuyori-hime `c4bee1af`, Yamatohime `aad2666e`, Raimond-Bérenger V `c9ad5920`, Étienne II `cdef06dd`.
+  À remplacer ou à retirer avant l'ouverture.
+- Trois couvertures téléversées fin décembre 2026 n'ont pas d'origine notée : Histoire, Droit (fiches pays), Gastronomie (Encyclopédie). Question posée à Martin.
 
 ## Références affichées dans le site (2026-12-30)
 Demande de Martin : **aucun crédit, source ou provenance d'image ailleurs que dans l'onglet « Sources »**

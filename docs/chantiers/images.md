@@ -1,4 +1,12 @@
 
+## 2027-01-01 — Portraits d'origine inconnue remplacés (conversation « Préparer le site à la mise en ligne »)
+- `supabase/images/images_v4.sql` exécutée et contrôlée : 282 portraits remplacés par des images libres de Wikimedia Commons, 3 photos d'enfants
+  retirées, anciennes adresses copiées dans `images_remplacees`. Détail et licences : `docs/sources/images.md`.
+- Non fait : 18 portraits sans image libre fiable ; origine de 3 couvertures (Histoire, Droit, Gastronomie) à demander à Martin ;
+  anciens fichiers du stockage à exporter puis effacer avant l'ouverture.
+- Non vérifié : 201 images posées sans avoir été vues (cadrage, ressemblance).
+- Prochaine étape : textes alternatifs des images, puis les 18 restants.
+
 ## 2026-12-30 — Sources des images centralisées (conversation « Global 5 »)
 - Nouvelle catégorie dans « Sources », avec recherche, filtre « à compléter » et saisie par les modérateurs.
 - Crédits retirés : dirigeants, fêtes du Royaume-Uni, merveilles, bases de lancement, plans de ville, drapeaux historiques,
