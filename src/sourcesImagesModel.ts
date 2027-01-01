@@ -15,7 +15,7 @@ const sansCodage = (s: string): string => {
 /** Nom du fichier sur Wikimedia Commons, quelle que soit la forme de l'adresse ; null si ce n'est pas un fichier Commons. */
 export function fichierCommons(adresse: string): string | null {
   const m =
-    /upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(adresse) ??
+    /(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(adresse) ??
     /(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:[0-9a-f]\/[0-9a-f]{2}\/)?([^/?#]+)/.exec(adresse) ??
     /commons\.wikimedia\.org\/wiki\/(?:Special:FilePath\/|File:)([^?#]+)/.exec(adresse);
   return m ? sansCodage(m[1]).replace(/_/g, " ") : null;

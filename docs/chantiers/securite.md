@@ -1,5 +1,6 @@
 # Journal du chantier `securite`
 
+- 2027-01-01 — Droits des images : 282 portraits d'origine inconnue remplacés par des images libres, 3 photos d'enfants retirées (images_v4, détail dans `chantiers/images.md`). Restent 18 portraits. Prochaine étape : textes alternatifs, contrôle de l'inscription directe.
 - 2026-12-31 — Bouton « Signaler » pour tous les visiteurs (`src/signalement/`) et liste dans Paramètres › Demandes ; mentions légales, confidentialité et registre complétés. securite_v7 testée en local (13 contrôles, `scripts/acces/test_signalements.sql`); exécutée le 2027-01-01 (18:12 UTC) et contrôlée dans la base (12 contrôles annulés ; l'effacement après un an n'a été essayé qu'en local). Pas d'accusé de réception par e-mail tant que le site n'envoie pas d'e-mails. Prochaine étape : licences des images.
 - 2026-12-31 — `securite_v6` puis `acces_v6` exécutées et contrôlées dans la base. Boutons de modification ouverts aux contributeurs, détail dans `chantiers/acces.md`. Prochaine étape : bouton « Signaler », licences des images.
 - 2026-12-31 — Validation des contributions : migration `acces_v6` et écrans prêts et testés en local, détail dans `chantiers/acces.md`. À exécuter : `securite_v6` d'abord, puis `acces_v6`. Prochaine étape ensuite : bouton « Signaler », licences des images.
