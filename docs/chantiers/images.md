@@ -2,6 +2,8 @@
 ## 2027-01-01 — Portraits d'origine inconnue remplacés (conversation « Préparer le site à la mise en ligne »)
 - `supabase/images/images_v4.sql` exécutée et contrôlée : 282 portraits remplacés par des images libres de Wikimedia Commons, 3 photos d'enfants
   retirées, anciennes adresses copiées dans `images_remplacees`. Détail et licences : `docs/sources/images.md`.
+- Onglet « Sources » corrigé : les adresses `thumb.wikimedia.org` y perdaient le nom du fichier (toutes réunies sous « thumb »),
+  donc l'auteur et la licence. `src/sourcesImagesModel.ts`, essayé sur les six formes d'adresses utilisées.
 - Non fait : 18 portraits sans image libre fiable ; origine de 3 couvertures (Histoire, Droit, Gastronomie) à demander à Martin ;
   anciens fichiers du stockage à exporter puis effacer avant l'ouverture.
 - Non vérifié : 201 images posées sans avoir été vues (cadrage, ressemblance).
