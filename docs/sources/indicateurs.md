@@ -218,3 +218,9 @@ Fichier : `public/data/definitions_indicateurs.json`. Textes reformulés en fran
 | democratie_electorale | Our World in Data (V-Dem) | https://ourworldindata.org/grapher/electoral-democracy-index | référence |
 | democratie_liberale | Our World in Data (V-Dem) | https://ourworldindata.org/grapher/liberal-democracy-index | référence |
 | corruption_ipc | Transparency International | https://www.transparency.org/en/news/how-cpi-scores-are-calculated | référence |
+
+### ONU Comtrade (ajout du 2027-01-01)
+
+- Titre : UN Comtrade Database, ONU (Division de statistique). Lien : https://comtradeapi.un.org/public/v1/preview/C/A/S4 (accès public sans clé). Consulté le 2027-01-01.
+- Conditions d'utilisation : https://comtradeplus.un.org/ (réutilisation encadrée par l'ONU, citation de la source).
+- Fiabilité : déclarations officielles des douanes de chaque pays ; source de référence pour le commerce de marchandises. Années reprises seulement quand elles concordent avec la Banque mondiale à sa dernière année (écart de 0,5 point ou 2 %).
