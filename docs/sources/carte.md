@@ -370,12 +370,15 @@ listes en activité (Cooke, Beverley, Benxi, Chongyi, Fuzhou, Lantian, Qinglong,
 | Four Mile, Olympic Dam | ICMM Global Mining Dataset v2 (CC BY 4.0) | https://www.icmm.com/en-gb/research/data/2025/global-mining-dataset |
 | Yining, Shaoguan, Saghand | USGS, données géographiques des industries minérales (CC0) | https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf |
 | Jaduguda, Narwapahar (approximatives) | WISE Uranium, vues aériennes liées (consulté le 2027-01-01) | https://www.wise-uranium.org/uoin.html |
+| Zhalpak (approximative : gisement de 146 km²) | Kazakhstan, ecoportal.kz, évaluation environnementale officielle | https://ecoportal.kz/Rubric/RubService/LoadFile/22724 |
+| Ordos (approximative) : centre « Guoyou n° 1 » sur le gisement de Nalinggou, qui est sous la mine de charbon de Tarangaole | MEE (Chine) ; ifeng (presse) pour la superposition ; position Global Energy Monitor | https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/202307/t20230720_1036753.html ; https://news.ifeng.com/c/8ueTaD2dR7r ; https://www.gem.wiki/Taran_Gaole_Coal_Mine |
+| Erenhot (indicative : bourg de Bayanwula) | MEE (Chine) ; position OpenStreetMap | https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/202510/t20251011_1129178.html |
+| Novokonstantinovska (précise : puits cartographié, village d'Oleksiivka) | OpenStreetMap ; village confirmé par le gouvernement ukrainien | https://www.openstreetmap.org/way/1351982392 ; https://www.kmu.gov.ua/news/stepan-kubiv-zavdyaki-realizaciyi-derzhavnogo-investproektu-novokostyantinivska-shahta-zmozhe-zabezpechiti-uranom-blizko-28-atomnoyi-energetiki-krayini |
+| Bhatin (indicative : hameau « Bhatim ») | OpenStreetMap ; PorterGeo (environ 4 km au nord-ouest de Jaduguda) | https://www.openstreetmap.org/node/9593005382 ; https://portergeo.com.au/database/mineinfo.php?mineid=mn1375 |
 | Turamdih, Banduhurang | Gouvernement de l'Inde, dossiers d'autorisation environnementale | https://environmentclearance.nic.in/writereaddata/Online/TOR/09_Oct_2017_193044543TEYA70Q8PFR_NarwapaharMine.pdf ; .../10_Oct_2017_183552393JL2M1H50PFR.pdf ; .../10_Oct_2017_151723453RIGPFHABPFR_Bandugurang.pdf |
 | Bagjata | UCIL, évaluation d'impact radiologique | https://uraniumcorp.in/public/uploads/feature_article/Radiologica%20impact%20assessment%20-%20Bagjata.pdf |
 | Alta Mesa | enCore Energy, rapport S-K 1300 (2025) | https://encoreuranium.com/wp-content/uploads/2025/03/Alta-Mesa-S-K-1300-Technical-Report-Summary_ROpt_2025.02.25.pdf |
 | Lost Creek, Sunday | USGS MRDS, reproduit par Western Mining History | https://westernmininghistory.com/mine-detail/10400355 ; https://westernmininghistory.com/mine-detail/10009384 |
 | Moab Khotsong (approximative) | Wikipédia + Mining Data Online (10 km à l'est d'Orkney) : deux sources secondaires | https://en.wikipedia.org/wiki/Moab_Khotsong_mine ; https://miningdataonline.com/property/1190/Moab_Khotsong-.aspx |
 
-**Manques :** sans point, faute de position sourcée : Zhalpak (Kazakhstan), Novokonstantinovska (Ukraine), Erenhot et Ordos
-(Chine), Bhatin et Mohuldih (Inde). En Ouzbékistan, le Livre rouge compte 22 gisements répartis en 3 unités : ils ne sont pas
-placés un par un. Les sources chinoise, russe et ouzbèke sont peu détaillées : une mine peut manquer sans qu'on le voie.
+**Manques (2027-01-01) :** sans point, faute de position sourcée : Mohuldih (Inde ; ouverte en 2012 dans le bloc de Rajnagar, à 7 km de l'usine de Turamdih d'après The Telegraph repris par WISE, sans coordonnées). La complétude n'est pas garantie pour l'Iran (8 mines déclarées en 2023, seule Saghand nommée), la Chine, le Pakistan et l'Ouzbékistan (22 mines regroupées en unités), qui ne publient pas la liste détaillée.
