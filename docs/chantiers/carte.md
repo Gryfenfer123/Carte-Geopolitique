@@ -4,6 +4,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2027-01-01, uranium, 65 mines** : ajout de Zhalpak, Ordos, Erenhot, Novokonstantinovska et Bhatin (précision affichée pour chacune). Reste sans point : Mohuldih. Sources dans docs/sources/carte.md.
 - **2027-01-01, uranium, positions** : Jaduguda et Narwapahar replacées sur les vues aériennes de WISE Uranium (Narwapahar était placée à environ 2 km). Les autres positions liées par WISE (Kazakhstan, Priargounsk, Tummalapalle) ont été comparées à la carte. Restent sans point : Zhalpak, Novokonstantinovska, Erenhot, Ordos, Bhatin, Mohuldih (les sites qui les situent sont à autoriser dans l'environnement).
 
 - 2026-12-31 — **Ressources : encore 5 ajoutées** (38 au total) : plomb, molybdène, tungstène (ICMM 2026), potasse (USGS, vers 2012) et phosphate (USGS 2002, activité non revérifiée). Tungstène, potasse et phosphate marqués « partiels ». Reste : diamant (Russie, Canada) ; pas de base trouvée ou utilisée pour d'autres minéraux (sel, soufre…).
