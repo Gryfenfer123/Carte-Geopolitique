@@ -271,6 +271,27 @@ Aucune base mondiale à la fois récente, libre de droits et avec coordonnées n
 Règles : les identifiants des deux bases USGS **ne correspondent pas** (le MYB 2024 a été renuméroté ; en Chine le même identifiant désigne des sites différents) → rapprochement **par le nom**, table relue à la main dans `scripts/ressources/usgs_diamant_uranium.py` (`MATCH`) ; **en cas de doute la mine est omise**. Jamais de position déduite d'une province. Exclus : sites génériques (« Mine in Lunda Norte », « Sites in various locations », mines artisanales), usines/enrichissement (Iran, Port Hope…), mines à plusieurs lignes ambiguës (Orange River, Namibie ; Marange, Chimanimani, Zimbabwe), « Kimberley Mine » en double (deux exploitants, même point). Total : **diamant 37, uranium 21**.
 **Manques connus au 2026-12-30** (uranium : remplacé par la section « Uranium : les mines en activité ») : uranium — Kazakhstan (31 sites dans le MYB, environ 40 % de la production mondiale), Ouzbékistan, Russie, Ukraine, Tchéquie, Inde, Cigar Lake et Honeymoon (aucune position sourcée trouvée) ; diamant — Russie (24 lignes), Angola/RDC/Congo génériques, Canada (Gahcho Kué, Renard), Australie (Ellendale), Inde. Pistes : positions de Wikipédia/Wikidata (CC0) vérifiées par OSM/rapports d'exploitants, mine par mine ; les pages Wikipédia n'ont pas pu être interrogées depuis l'environnement (limite de requêtes). Grib (Russie) : Wikipédia donne 65,5075 N 41,4228 E mais une seule source, non retenue.
 
+### Diamant : les mines en activité (2027-01-01)
+Script `scripts/ressources/diamant_2026.py` (34 mines). Base : USGS MYB 2024 (ci-dessus). Positions des mines ajoutées : OpenStreetMap (ODbL, api.openstreetmap.org, consulté le 2027-01-01). Sources consultées le 2027-01-01.
+
+Retirées (plus en activité) :
+- Merlin, Akwatia, Liqhobong, Elizabeth Bay, Koffiefontein, River Ranch : « Inactive » dans le MYB 2024.
+- Diavik (fin de production, mars 2026) : https://nationaljeweler.com/articles/15137-ekati-to-close-leaving-canada-with-one-diamond-mine ; https://canadianjeweller.com/canadian-diamond-mines-closing-2026/
+- Ekati (séquestre, 2026) : https://www.gov.nt.ca/en/newsroom/gnwt-assumes-responsibility-ekati-mine-company-enters-receivership
+- Finsch (production suspendue, juin 2026) : communiqué Petra, https://news.cision.com/petra-diamonds-limited/r/q4-and-fy-2026-operating---business-update,c4378100
+- Kimberley (Ekapa en liquidation) : https://www.miningweekly.com/article/ekapa-mine-placed-on-market-as-liquidators-seek-investor-to-preserve-operations-2026-05-11 ; https://businesstech.co.za/news/business/860130/end-of-an-era-for-158-year-old-diamond-mine-in-south-africa/
+- Koidu (arrêt, mai 2025) : https://www.mining.com/web/sierra-leones-largest-diamond-miner-shuts-down-laying-off-more-than-1000-workers/
+- Kao (maintenance) : https://www.thereporter.co.ls/2026/05/29/kao-mine-on-care-maintenance/
+- Damtshaa, Letlhakane (à l'arrêt) : https://www.idexonline.com/FullArticle?Id=50513
+
+Ajoutées : Russie, page des actifs d'ALROSA (https://www.alrosa.ru/en/business/resources-and-assets/) ; Komsomolskaïa et Nyourbinskaïa, Luele : MYB 2024 ; Grib : https://www1.ru/en/news/2026/02/21 (activité 2026) ; Arkhanguelskaïa : travaux suspendus à partir de juillet 2026, reprise non confirmée (https://ru.themoscowtimes.com/2026/06/26/update-1-alrosa-priostanavlivaet-gornye-raboty-severalmaza-s-1-iyul-a199342), indiqué sur le point.
+
+Manques connus : Zarnitsa (aucune position trouvée), placers d'Anabar et de Iakoutie (plusieurs suspendus : https://www.interfax.ru/business/1137885), zones de la Namibie (dont en mer), de RDC et de Marange (Zimbabwe).
+
+### Argent, chrome, tungstène, phosphate : compléments (2027-01-01)
+Script `scripts/ressources/argent_chrome_2026.py`. La liste des sites et l'exploitant viennent de l'USGS MYB 2024 (CC0, « Assumed active », mines seulement) ; la position est celle du même site dans une autre couche déjà sourcée (ICMM ou USGS 2017, correspondance par nom et pays relue) ou un tracé OpenStreetMap (ODbL, consulté le 2027-01-01). Ajouts : argent 71 (souvent produit secondaire de mines de cuivre, zinc ou plomb), chrome 6, tungstène 3, phosphate 1. Doublons à moins d'environ 2 km écartés.
+Manques connus : les sites du MYB sans position fiable (Chine, Turquie, Oman, Iran, Zimbabwe…) ; le phosphate repose encore surtout sur la base USGS de 2002.
+
 ### Pictogrammes des ressources (2026-12-30)
 - 4 pictogrammes **choisis par Martin** dans des jeux libres (récupérés via api.iconify.design) :
   - Gaz naturel : « natural-gas » des **Pictogrammes MDI** (Pictogrammers), licence **Apache 2.0**.
