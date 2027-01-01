@@ -184,7 +184,7 @@ Attribution (2), GODL-India (1), CC BY 4.0 (1), CC BY 2.0 (1).
   Werner II `be017a45`, Frédéric II de Sicile `d2a6f685`, Jean II de Bavière-Munich `6f923d08`, Guillaume IV de Bavière `a36b545d`, Faileube `2bd6185b`,
   Himetataraisuzu-hime `49d3de79`, Isuzuyori-hime `c4bee1af`, Yamatohime `aad2666e`, Raimond-Bérenger V `c9ad5920`, Étienne II `cdef06dd`.
   À remplacer ou à retirer avant l'ouverture.
-- Trois couvertures téléversées fin décembre 2026 n'ont pas d'origine notée : Histoire, Droit (fiches pays), Gastronomie (Encyclopédie). Question posée à Martin.
+- Trois couvertures téléversées fin décembre 2026 n'ont pas d'origine notée : Histoire, Droit (fiches pays), Gastronomie (Encyclopédie). Le 2027-01-01, à la demande de Martin et en attendant son choix, Histoire et Droit reprennent les images libres notées plus haut (*La Liberté guidant le peuple*, `Justitia-ffm001.jpg`) ; Gastronomie reste à remplacer.
 
 ## Références affichées dans le site (2026-12-30)
 Demande de Martin : **aucun crédit, source ou provenance d'image ailleurs que dans l'onglet « Sources »**

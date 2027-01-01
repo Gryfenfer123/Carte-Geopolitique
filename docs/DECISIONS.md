@@ -309,3 +309,7 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 - Carte (revu le même jour par Martin, qui ne voulait pas d'un bouton « Superposer ») : les groupes choisis à l'œil s'ajoutent ; la légende annonce la superposition. Ouvrir une page sans rien choisir ne les empile pas. Un seul bouton « Apparence de la carte » dans le panneau.
 - Téléphone : pas traité pour l'instant.
 
+
+## 2027-01-01 — Préparer sans ouvrir (Martin)
+
+- « je ne veux pas publier le site, juste préparer », puis « Le laisser discret » : le site reste en ligne à son adresse actuelle, sans publicité ni ouverture au public. Les moteurs de recherche sont priés de ne pas l'afficher (`noindex` dans `index.html`), à retirer le jour de l'ouverture.
