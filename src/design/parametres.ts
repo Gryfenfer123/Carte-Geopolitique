@@ -250,6 +250,7 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
         message.className = "set-user-msg set-error";
         message.textContent = error?.message?.includes("dernier administrateur")
           ? "Il faut garder au moins un administrateur."
+          : error?.message?.includes("accepter les conditions") ? error.message
           : "Le changement a été refusé par la base. Rien n'a été modifié.";
         ok.disabled = false;
         return;
