@@ -16,7 +16,8 @@ export function attributionMinimale(carte: L.Map): void {
     '<a href="#sources" class="attr-sources">Sources</a> · ' +
     '<a href="#legal-mentions">Mentions légales</a> · ' +
     '<a href="#legal-confidentialite">Confidentialité</a> · ' +
-    '<a href="#legal-conditions">Conditions</a>'
+    '<a href="#legal-conditions">Conditions</a> · ' +
+    '<a href="#signaler">Signaler</a>'
   );
   controle.getContainer()?.addEventListener("click", (e) => {
     if (!(e.target as HTMLElement).closest(".attr-sources")) return;

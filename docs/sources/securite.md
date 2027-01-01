@@ -22,3 +22,9 @@ Essai du 2026-12-29 (version construite, Chrome sans écran) : carte, fiche pays
 | Sujet | Source | Lien | Fiabilité |
 |---|---|---|---|
 | Version précise des actions utilisées pour publier le site | Étiquettes des dépôts officiels `actions/*` (relevées par `git ls-remote`) | https://github.com/actions/checkout/releases ; https://github.com/actions/setup-node/releases ; https://github.com/actions/upload-pages-artifact/releases ; https://github.com/actions/deploy-pages/releases | Officielle |
+
+## Bouton « Signaler » (2026-12-31)
+
+| Sujet | Source | Lien | Fiabilité |
+|---|---|---|---|
+| Signalement des contenus illicites : mécanisme électronique facile d'accès, contenu d'un signalement (raisons, emplacement, nom et e-mail, bonne foi), accusé de réception, décision | Règlement (UE) 2022/2065 (services numériques), article 16 | https://eur-lex.europa.eu/eli/reg/2022/2065/oj/fra ; lu dans la reproduction https://www.springlex.eu/fr/packages/dsa/dsa-regulation/article-16/ | Texte de loi, donc référence ; lu en résumé sur une reproduction, pas directement sur EUR-Lex : à relire avant l'ouverture |

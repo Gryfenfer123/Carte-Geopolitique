@@ -47,7 +47,7 @@ function gabarit(): string {
       ${timbre("Forum", "Questions et débats", DESSIN_FORUM + '<span class="ac-bientot">Bientôt</span>', "ac-forum", "", "div")}
       ${timbre("Mon compte", "Connexion et réglages", DESSIN_COMPTE, "ac-moi", 'type="button" data-ac="compte"')}
     </div>
-    <footer><a href="#legal-mentions">Mentions légales</a><a href="#legal-confidentialite">Confidentialité</a><a href="#legal-conditions">Conditions</a></footer>
+    <footer><a href="#legal-mentions">Mentions légales</a><a href="#legal-confidentialite">Confidentialité</a><a href="#legal-conditions">Conditions</a><a href="#signaler">Signaler</a></footer>
   </section>`;
 }
 

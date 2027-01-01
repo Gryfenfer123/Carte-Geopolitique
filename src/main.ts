@@ -1,5 +1,6 @@
 import { initComptes } from "./comptes/ecrans";
 import { initPagesLegales } from "./legal/pages";
+import { initSignalement } from "./signalement/bouton";
 import { suivreThemeDuCompte } from "./comptes/apparence";
 import "./style.css";
 import { placerInfobulle } from "./infobulleModel";
@@ -210,6 +211,7 @@ const authClose = document.getElementById("auth-close")! as HTMLButtonElement;
 
 // Écrans de compte (connexion, inscription, mot de passe oublié, mon compte) : voir src/comptes/ecrans.ts
 initPagesLegales();
+initSignalement(supabase);
 const comptes = initComptes({
   supabase,
   conteneur: authPanelBody,
