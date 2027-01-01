@@ -369,8 +369,8 @@ listes en activité (Cooke, Beverley, Benxi, Chongyi, Fuzhou, Lantian, Qinglong,
 | Kanjougan, Boudenovskoïé (Akbastau), Kharasan-Nord (Khorasan-U), Irkol, Karamouroun N et S, Ouvanas, Zaretchnoïé | WISE Uranium Project, propriété des mines au Kazakhstan | https://www.wise-uranium.org/uokz.html |
 | Four Mile, Olympic Dam | ICMM Global Mining Dataset v2 (CC BY 4.0) | https://www.icmm.com/en-gb/research/data/2025/global-mining-dataset |
 | Yining, Shaoguan, Saghand | USGS, données géographiques des industries minérales (CC0) | https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf |
-| Jaduguda | Mindat | https://www.mindat.org/locstrunz-54903.html |
-| Narwapahar (indicative), Turamdih, Banduhurang | Gouvernement de l'Inde, dossiers d'autorisation environnementale | https://environmentclearance.nic.in/writereaddata/Online/TOR/09_Oct_2017_193044543TEYA70Q8PFR_NarwapaharMine.pdf ; .../10_Oct_2017_183552393JL2M1H50PFR.pdf ; .../10_Oct_2017_151723453RIGPFHABPFR_Bandugurang.pdf |
+| Jaduguda, Narwapahar (approximatives) | WISE Uranium, vues aériennes liées (consulté le 2027-01-01) | https://www.wise-uranium.org/uoin.html |
+| Turamdih, Banduhurang | Gouvernement de l'Inde, dossiers d'autorisation environnementale | https://environmentclearance.nic.in/writereaddata/Online/TOR/09_Oct_2017_193044543TEYA70Q8PFR_NarwapaharMine.pdf ; .../10_Oct_2017_183552393JL2M1H50PFR.pdf ; .../10_Oct_2017_151723453RIGPFHABPFR_Bandugurang.pdf |
 | Bagjata | UCIL, évaluation d'impact radiologique | https://uraniumcorp.in/public/uploads/feature_article/Radiologica%20impact%20assessment%20-%20Bagjata.pdf |
 | Alta Mesa | enCore Energy, rapport S-K 1300 (2025) | https://encoreuranium.com/wp-content/uploads/2025/03/Alta-Mesa-S-K-1300-Technical-Report-Summary_ROpt_2025.02.25.pdf |
 | Lost Creek, Sunday | USGS MRDS, reproduit par Western Mining History | https://westernmininghistory.com/mine-detail/10400355 ; https://westernmininghistory.com/mine-detail/10009384 |
