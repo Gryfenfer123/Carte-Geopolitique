@@ -306,6 +306,8 @@ PROLONGE = {"medecins_pour_1000": ("OCDE", t.ocde_medecins_statuts, .05, .02),
             "aide_recue": ("OCDE, base du CAD", t.ocde_aide_recue, 1e6, .02)}
 for _ind in ("part_agriculture_pib", "part_industrie_pib", "part_services_pib", "commerce_pct_pib", "balance_commerciale_pct_pib"):
     PROLONGE[_ind] = (UNSD, None, .5, .02)  # None : les séries de la source de contrôle
+PROLONGE["exports_combustibles_pct"] = ("ONU Comtrade", lambda: [t.comtrade_exports()[0]], .5, .02)
+PROLONGE["exports_minerais_pct"] = ("ONU Comtrade", lambda: [t.comtrade_exports()[1]], .5, .02)
 PROLONGES = Counter()
 
 
