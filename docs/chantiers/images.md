@@ -6,6 +6,7 @@
   donc l'auteur et la licence. `src/sourcesImagesModel.ts`, essayé sur les six formes d'adresses utilisées.
 - Non fait : 18 portraits sans image libre fiable ; origine de 3 couvertures (Histoire, Droit, Gastronomie) à demander à Martin ;
   anciens fichiers du stockage à exporter puis effacer avant l'ouverture.
+- À remplacer aussi : Honoré V de Monaco (`dced5c23`), image hébergée sur Wikipédia en anglais et non sur Commons (licence non lue).
 - Non vérifié : 201 images posées sans avoir été vues (cadrage, ressemblance).
 - Prochaine étape : textes alternatifs des images, puis les 18 restants.
 
