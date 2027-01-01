@@ -180,6 +180,7 @@ export const GABARIT_DOSSIER = `
             <div id="dossier-read-meta"></div>
           </div>
         </div>
+        <button type="button" class="sig-lien sig-bas" data-signaler>Signaler une erreur ou un contenu</button>
       </div>
     </div>
 

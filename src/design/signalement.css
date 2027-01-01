@@ -1,0 +1,23 @@
+/* Fenêtre « Signaler » et liste des signalements (src/signalement/). */
+.sig-fenetre { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; box-sizing: border-box; padding: 22px 24px; border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); background: var(--d-paper); color: var(--d-ink); font: 400 14px/1.45 var(--font-ui); }
+.sig-fenetre::backdrop { background: rgb(0 0 0 / .5); }
+.sig-fenetre form { position: relative; display: grid; gap: 14px; }
+.sig-fenetre [hidden] { display: none; }
+.sig-fenetre h2 { margin: 0; font-size: 20px; color: inherit; }
+.sig-fenetre p { margin: 0; }
+.sig-fermer { position: absolute; top: -8px; right: -8px; background: none; border: 0; color: inherit; font-size: 24px; line-height: 1; padding: 6px 8px; cursor: pointer; }
+.sig-champ { display: grid; gap: 5px; font-weight: 600; }
+.sig-champ :is(input, select, textarea) { width: 100%; box-sizing: border-box; font: 400 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); padding: 9px 11px; }
+.sig-champ textarea { resize: vertical; }
+.sig-fenetre :is(input, select, textarea, button):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
+.sig-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.sig-foi { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.sig-foi input { margin: 3px 0 0; flex: none; }
+.sig-aide { font-size: 12.5px; color: var(--d-ink-2); }
+.sig-lien { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.sig-erreur { color: var(--d-danger); font-weight: 600; }
+.sig-envoyer { justify-self: start; font: 700 13px var(--font-ui); color: var(--d-paper); background: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-s); padding: 9px 16px; cursor: pointer; }
+.sig-envoyer:disabled { opacity: .55; cursor: default; }
+/* Bas d'un dossier : discret, mais toujours là. */
+.sig-bas { display: block; margin: 36px auto 0; font-size: 13px; color: var(--d-ink-2); }
+.sig-message { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }

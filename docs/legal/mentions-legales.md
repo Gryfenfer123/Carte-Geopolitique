@@ -22,7 +22,7 @@
 - Les **données et images venant de tiers** (fonds de cartes Esri, Natural Earth, GeoNames, Nations unies, Wikimedia Commons, etc.) sont sous leurs propres licences, indiquées dans la page **Sources** du site. Toute reprise de ces contenus doit respecter ces licences.
 
 ## Signaler un contenu
-Toute personne qui estime qu'un contenu est illicite (diffamation, atteinte à la vie privée ou au droit d'auteur, etc.) peut le signaler à l'adresse de contact ci-dessus en indiquant : le lien de la page, la description du contenu, les raisons du signalement et son identité. Le contenu manifestement illicite est retiré rapidement.
+Toute personne qui estime qu'un contenu est illicite (diffamation, atteinte à la vie privée ou au droit d'auteur, etc.) peut le signaler avec le bouton **« Signaler »** (sous la carte, sur la page d'accueil, en bas des dossiers, sur les arbres et les frises) ou à l'adresse de contact ci-dessus, en indiquant : l'endroit concerné, la description du contenu, les raisons du signalement et, si elle souhaite une réponse, son nom et son e-mail. Une référence est donnée à l'envoi. Chaque signalement est examiné par un administrateur. Le contenu manifestement illicite est retiré rapidement.
 
 ## Données personnelles
 Voir la **Politique de confidentialité**.
