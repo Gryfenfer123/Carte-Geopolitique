@@ -46,3 +46,15 @@ Choix de Martin (codes AA2, HH4 et FF4). Dessins faits pour le site (formes simp
 
 ## 2026-12-30 — Géographie dans les dossiers des pays
 Aucune donnée nouvelle : les éléments affichés sont ceux de la carte, avec les sources déjà notées (ci-dessus et dans les fichiers de la carte). Seule correspondance ajoutée : les anciens noms « Swaziland » et « Macedonia » de la liste des pays sont rapprochés d'« Eswatini » et « Macédoine du Nord » (noms officiels, ONU, https://www.un.org/fr/about-us/member-states).
+
+## Capitales des pays (2027-01-02)
+
+Les 199 fiches pays ont été comparées à deux listes : les capitales de la Banque mondiale et le fichier des villes de l'ONU utilisé par le site.
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Londres, Rome, Pretoria, Pristina | Banque mondiale, fiches pays (capitalCity) | https://api.worldbank.org/v2/country?format=json&per_page=400 | CC BY 4.0 | A |
+| Londres, Rome, Pretoria, Pristina | ONU, World Urbanization Prospects (fichier des villes du site) | https://population.un.org/wup/ | CC BY 3.0 IGO | A |
+| Cité du Vatican | Natural Earth, lieux habités | https://www.naturalearthdata.com/downloads/10m-cultural-vectors/ | Domaine public | B (cité-État) |
+| Ciudad de la Paz (Guinée équatoriale), inchangée | Africanews, 05/01/2026 | https://www.africanews.com/2026/01/05/equatorial-guinea-relocates-capital/ | Article de presse | B |
+
