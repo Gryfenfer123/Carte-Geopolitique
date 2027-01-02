@@ -1,175 +1,163 @@
-// L'envol : le globe de l'accueil grandit, se place face à nous, puis se déroule jusqu'à devenir la carte du site, au même
-// endroit et à la même taille qu'elle, et s'efface pour la laisser paraître (demande de Martin, 2027-01-02).
-// Dessiné sur un calque à part, au-dessus de tout, qui disparaît à la fin.
-import { range } from "d3";
-import { decouper, placer, LON_CENTRE, type Anneau, type Etat } from "./envolModel";
-import { TEINTES } from "./globeDessin";
-import { morceaux } from "./globeModel";
+// L'envol : en un seul mouvement, le globe de l'accueil grandit, tourne et s'ouvre jusqu'à devenir la carte du site, au
+// même endroit et à la même taille qu'elle, puis s'efface pour la laisser paraître (demande de Martin, 2027-01-02).
+// Dessiné par la carte graphique (WebGL) sur un calque à part : le monde est peint une fois pendant un temps mort
+// (envolTexture.ts), chaque image ne fait plus que le déformer.
+import { placer, rythme, LON_CENTRE, type Etat } from "./envolModel";
+import { COULEURS, dessinerMonde, type Sources } from "./envolTexture";
 import type { PaysDuGlobe } from "./globe";
 
-const DUREE = 2100, FONDU = 550;
+const DUREE = 850, FONDU = 220, DEBUT_FONDU = 0.8;
 const RAD = Math.PI / 180;
+const COLONNES = 128, LIGNES = 96;
 
 /** Où se trouve la carte : point 0° N, LON_CENTRE à l'écran, et niveau de zoom. */
 export type VueCarte = { x: number; y: number; zoom: number };
 
+const SOMMETS = `attribute vec3 point; attribute vec2 repere; uniform vec3 taille; uniform vec2 copie; uniform float ecart;
+varying vec2 uv; varying float relief;
+void main() {
+  uv = vec2(repere.x - ecart, repere.y);
+  relief = point.z;
+  gl_Position = vec4((point.x + copie.x) / taille.x * 2.0 - 1.0, 1.0 - point.y / taille.y * 2.0, copie.y - point.z * 0.4, 1.0);
+}`;
+const PIXELS = `precision mediump float; uniform sampler2D monde; uniform float aplat; varying vec2 uv; varying float relief;
+void main() {
+  float ombre = 1.0 - (1.0 - aplat) * 0.32 * (1.0 - clamp(relief, 0.0, 1.0));
+  gl_FragColor = vec4(texture2D(monde, uv).rgb * ombre, 1.0);
+}`;
+
+/** Prépare le calque et y charge la toile du monde. `null` si la machine n'a pas WebGL. */
+function monterCalque(monde: () => HTMLCanvasElement) {
+  const toile = document.createElement("canvas");
+  toile.className = "ac-envol";
+  const gl = toile.getContext("webgl", { alpha: true, antialias: true });
+  if (!gl) return null;
+  const programme = gl.createProgram()!;
+  for (const [type, code] of [[gl.VERTEX_SHADER, SOMMETS], [gl.FRAGMENT_SHADER, PIXELS]] as const) {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(programme, s);
+  }
+  gl.linkProgram(programme);
+  if (!gl.getProgramParameter(programme, gl.LINK_STATUS)) return null;
+  gl.useProgram(programme);
+
+  const repere = new Float32Array((COLONNES + 1) * (LIGNES + 1) * 2), points = new Float32Array((COLONNES + 1) * (LIGNES + 1) * 3);
+  const triangles = new Uint16Array(COLONNES * LIGNES * 6);
+  for (let j = 0, n = 0; j <= LIGNES; j++) for (let i = 0; i <= COLONNES; i++, n++) {
+    repere[2 * n] = i / COLONNES; repere[2 * n + 1] = j / LIGNES;
+    if (i < COLONNES && j < LIGNES) triangles.set([n, n + 1, n + COLONNES + 1, n + 1, n + COLONNES + 2, n + COLONNES + 1], 6 * (j * COLONNES + i));
+  }
+  const attribut = (nom: string, donnees: Float32Array, taille: number) => {
+    const tampon = gl.createBuffer()!, place = gl.getAttribLocation(programme, nom);
+    gl.bindBuffer(gl.ARRAY_BUFFER, tampon); gl.bufferData(gl.ARRAY_BUFFER, donnees, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, taille, gl.FLOAT, false, 0, 0);
+    return tampon;
+  };
+  attribut("repere", repere, 2);
+  const tamponPoints = attribut("point", points, 3);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, triangles, gl.STATIC_DRAW);
+
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, monde());
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+
+  const u = (nom: string) => gl.getUniformLocation(programme, nom);
+  const uTaille = u("taille"), uAplat = u("aplat"), uCopie = u("copie"), uEcart = u("ecart");
+  const p: [number, number, number] = [0, 0, 0];
+  return {
+    toile, gl,
+    /** Dessine une image : `k` est l'avancement (0 à 1), `ecart` la rotation restant à faire, en tours. */
+    dessiner(e: Etat, k: number, ecart: number, encre: number[], L: number, H: number): void {
+      for (let j = 0, n = 0; j <= LIGNES; j++) {
+        const phi = (0.5 - j / LIGNES) * Math.PI;
+        for (let i = 0; i <= COLONNES; i++, n += 3) { placer((i / COLONNES - 0.5) * 2 * Math.PI, phi, e, p); points.set(p, n); }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, tamponPoints); gl.bufferSubData(gl.ARRAY_BUFFER, 0, points);
+      gl.viewport(0, 0, toile.width, toile.height);
+      gl.clearColor(encre[0] * k, encre[1] * k, encre[2] * k, k); // la page s'éteint : on ne voit plus que le monde
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform3f(uTaille, L, H, 0);
+      gl.uniform1f(uAplat, k);
+      gl.uniform1f(uEcart, ecart);
+      // Sur un grand écran, la carte se répète à gauche et à droite : ces copies passent derrière le monde central.
+      const largeur = 2 * Math.PI * e.echelle;
+      const copies = e.u > 0.5 && largeur < Math.max(e.x, L - e.x) * 2 ? [0, -1, 1] : [0];
+      for (const c of copies) {
+        gl.uniform2f(uCopie, c * largeur * e.u, c ? 0.5 : 0);
+        gl.drawElements(gl.TRIANGLES, triangles.length, gl.UNSIGNED_SHORT, 0);
+      }
+    },
+  };
+}
+
 export function creerEnvol() {
-  const sources = { terres: [] as PaysDuGlobe[], lacs: [] as GeoJSON.Geometry[], banquise: null as GeoJSON.Geometry | null, glaces: null as GeoJSON.Geometry | null };
-  let pret: { terres: Map<string, Anneau[]>; lacs: Anneau[]; banquise: Anneau[]; glaces: Anneau[] } | null = null;
-  const anneauxDe = (g: GeoJSON.Geometry, tolerance?: number) => morceaux(g, tolerance).flatMap((m) => decouper(m.forme));
-  const parTeinte = (pays: PaysDuGlobe[]) => {
-    const groupes = new Map<string, Anneau[]>();
-    for (const p of pays) {
-      const teinte = TEINTES[p.continent] ?? "--d-sil-land";
-      let liste = groupes.get(teinte);
-      if (!liste) groupes.set(teinte, (liste = []));
-      liste.push(...anneauxDe(p.geometrie, 0.08)); // un demi-pixel sur la carte d'arrivée : invisible, et plus léger
+  const sources: Sources = { terres: [], lacs: [], banquise: null, glaces: null };
+  let calque: ReturnType<typeof monterCalque> = null, signature = "";
+
+  /** Peint le monde et le charge, sauf si c'est déjà fait avec ces couleurs. */
+  function preparer(style: CSSStyleDeclaration) {
+    const couleurs = COULEURS.map((c) => style.getPropertyValue(c)).join();
+    if (!calque || couleurs !== signature || calque.gl.isContextLost()) {
+      calque?.gl.getExtension("WEBGL_lose_context")?.loseContext();
+      signature = couleurs;
+      calque = monterCalque(() => dessinerMonde(sources, style, Math.max(innerWidth, innerHeight) > 1100 ? 4096 : 2048));
     }
-    return groupes;
-  };
-  const preparer = () => pret ??= {
-    terres: parTeinte(sources.terres),
-    lacs: sources.lacs.flatMap((l) => anneauxDe(l)),
-    banquise: sources.banquise ? anneauxDe(sources.banquise, 0) : [],
-    glaces: sources.glaces ? anneauxDe(sources.glaces, 0) : [],
-  };
-  const grille: Anneau[] = [
-    ...range(-180, 180, 20).map((lon) => Float32Array.from(range(-85, 85.1, 2.5).flatMap((lat) => [lon * RAD, lat * RAD]))),
-    ...range(-80, 81, 20).map((lat) => Float32Array.from(range(-180, 180.1, 2.5).flatMap((lon) => [lon * RAD, lat * RAD]))),
-  ];
-  // Contour du monde : un disque sur le globe, le rectangle de la carte une fois déroulé.
-  const monde = Float32Array.from([
-    ...range(-180, 181, 3).flatMap((lon) => [lon * RAD, 85 * RAD]),
-    ...range(85, -86, -2).flatMap((lat) => [180 * RAD, lat * RAD]),
-    ...range(180, -181, -3).flatMap((lon) => [lon * RAD, -85 * RAD]),
-    ...range(-85, 86, 2).flatMap((lat) => [-180 * RAD, lat * RAD]),
-  ]);
+    return calque;
+  }
+  const oublier = () => { signature = ""; };
 
   return {
-    terres(p: PaysDuGlobe[]) { sources.terres.push(...p); pret = null; },
-    lacs(l: GeoJSON.Geometry[]) { sources.lacs = l; pret = null; },
-    glaces(banquise: GeoJSON.Geometry, glaces: GeoJSON.Geometry) { sources.banquise = banquise; sources.glaces = glaces; pret = null; },
-    /** À appeler pendant un temps mort : le clic n'attend pas le découpage des tracés. */
-    preparer: () => void preparer(),
+    terres(p: PaysDuGlobe[]) { sources.terres.push(...p); oublier(); },
+    lacs(l: GeoJSON.Geometry[]) { sources.lacs = l; oublier(); },
+    glaces(banquise: GeoJSON.Geometry, glaces: GeoJSON.Geometry) { sources.banquise = banquise; sources.glaces = glaces; oublier(); },
+    /** À appeler pendant un temps mort : le clic n'attend pas la peinture du monde. */
+    preparer: (style: CSSStyleDeclaration) => void preparer(style),
     pret: () => sources.terres.length > 1,
 
-    /** Joue l'envol. `disque` : le globe à l'écran au départ ; `rotation` : son orientation (degrés, comme d3). */
-    jouer(depart: { disque: DOMRect; rotation: number[]; style: CSSStyleDeclaration }, arrivee: VueCarte, aLArrivee: () => void): () => void {
-      const donnees = preparer();
-      const v = (n: string) => depart.style.getPropertyValue(n).trim();
-      const mer = v("--d-sky"), papier = v("--d-sil-land"), encre = v("--d-trait"), glace = v("--d-glace");
+    /** Joue l'envol. `disque` : le globe à l'écran au départ ; `rotation` : son orientation (degrés, comme d3).
+     *  Renvoie de quoi l'annuler, ou `null` si la machine ne peut pas le jouer. */
+    jouer(depart: { disque: DOMRect; rotation: number[]; style: CSSStyleDeclaration }, arrivee: VueCarte, aLArrivee: () => void): (() => void) | null {
+      const c = preparer(depart.style);
+      if (!c) return null;
+      const { toile } = c;
       const L = innerWidth, H = innerHeight, densite = Math.min(1.5, devicePixelRatio || 1);
-      const toile = document.createElement("canvas");
-      toile.className = "ac-envol";
       toile.width = Math.round(L * densite); toile.height = Math.round(H * densite);
-      document.body.appendChild(toile);
-      const ctx = toile.getContext("2d")!;
+      toile.style.transition = ""; toile.style.opacity = "1";
+      const hexa = depart.style.getPropertyValue("--d-trait").trim();
+      const encre = [1, 3, 5].map((i) => parseInt(hexa.slice(i, i + 2), 16) / 255 || 0);
 
       const echelle = (256 * 2 ** arrivee.zoom) / (2 * Math.PI);
       const x0 = depart.disque.left + depart.disque.width / 2, y0 = depart.disque.top + depart.disque.height / 2;
-      const r0 = depart.disque.width / 2, r1 = Math.max(r0 * 1.12, Math.min(L, H) * 0.46, echelle * 1.1);
-      const ecart0 = ((((LON_CENTRE + depart.rotation[0]) % 360) + 540) % 360 - 180) * RAD, bascule0 = -depart.rotation[1] * RAD;
-      const doux = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+      const r0 = depart.disque.width / 2;
+      const ecart0 = ((((LON_CENTRE + depart.rotation[0]) % 360) + 540) % 360) - 180, bascule0 = -depart.rotation[1] * RAD;
       const entre = (a: number, b: number, k: number) => a + (b - a) * k;
-      const part = (t: number, de: number, a: number) => doux(Math.max(0, Math.min(1, (t - de) / (a - de))));
-      const p: [number, number] = [0, 0];
-
-      /** Place une ligne une seule fois par image : remplissage et, s'il est demandé, côtes sans les coupures du bord de la carte. */
-      function tracer(a: Anneau, e: Etat, plein: Path2D | null, cotes: Path2D | null, ferme = true): void {
-        let leve = true;
-        for (let i = 0; i < a.length; i += 2) {
-          placer(a[i], a[i + 1], e, p);
-          if (plein) { if (i) plein.lineTo(p[0], p[1]); else plein.moveTo(p[0], p[1]); }
-          if (!cotes) continue;
-          if (Math.abs(a[i]) > 3.138 && (leve || Math.abs(a[i - 2]) > 3.138)) { leve = true; continue; }
-          if (leve) cotes.moveTo(p[0], p[1]); else cotes.lineTo(p[0], p[1]);
-          leve = false;
-        }
-        if (ferme) plein?.closePath();
-      }
-      /** 1 : entièrement devant. Les formes entièrement sur la face cachée n'apparaissent qu'en se dépliant. */
-      function visibilite(a: Anneau, e: Etat): number {
-        const pas = 2 * Math.max(1, Math.floor(a.length / 24));
-        for (let i = 0; i < a.length; i += pas) if (!placer(a[i], a[i + 1], e, p)) return 1;
-        return Math.min(1, e.u * 2.5);
-      }
-
-      function dessiner(t: number): void {
-        const a = part(t, 0, 0.46), u = part(t, 0.36, 1);
-        const milieu = { x: L / 2, y: H / 2 };
+      const dessiner = (t: number) => {
+        const k = rythme(t);
         const e: Etat = {
-          u, ecart: ecart0 * (1 - a), bascule: bascule0 * (1 - a),
-          x: u ? entre(milieu.x, arrivee.x, u) : entre(x0, milieu.x, a),
-          y: u ? entre(milieu.y, arrivee.y, u) : entre(y0, milieu.y, a),
-          rayon: entre(r0, r1, a), echelle,
+          u: k ** 1.4, bascule: bascule0 * (1 - k), echelle,
+          x: entre(x0, arrivee.x, k), y: entre(y0, arrivee.y, k), rayon: entre(r0, echelle, k),
         };
-        ctx.setTransform(densite, 0, 0, densite, 0, 0);
-        ctx.clearRect(0, 0, L, H);
-        ctx.globalAlpha = a; ctx.fillStyle = encre; ctx.fillRect(0, 0, L, H); ctx.globalAlpha = 1; // la page s'éteint : on ne voit plus que le monde
-        // Les tracés sont calculés une fois par image, puis posés autant de fois que la carte se répète.
-        const ocean = new Path2D(), lignes = new Path2D(), cotes = new Path2D();
-        tracer(monde, { ...e, ecart: 0, bascule: 0 }, ocean, null);
-        for (const g of grille) if (visibilite(g, e) === 1) tracer(g, e, null, lignes, false);
-        const remplissages: [string, Path2D, Path2D][] = [];
-        const remplir = (anneaux: Anneau[], couleur: string, trait: Path2D | null = null) => {
-          const plein = new Path2D(), pale = new Path2D();
-          for (const an of anneaux) {
-            const o = visibilite(an, e);
-            if (o > 0) tracer(an, e, o === 1 ? plein : pale, trait);
-          }
-          remplissages.push([couleur, plein, pale]);
-        };
-        remplir(donnees.banquise, glace);
-        for (const [teinte, anneaux] of donnees.terres) remplir(anneaux, v(teinte), cotes);
-        remplir(donnees.glaces, glace);
-        const terres = remplissages.length;
-        remplir(donnees.lacs, mer);
-        const peindre = ([couleur, plein, pale]: [string, Path2D, Path2D]) => {
-          ctx.fillStyle = couleur; ctx.fill(plein, "evenodd");
-          if (u) { ctx.globalAlpha = Math.min(1, u * 2.5); ctx.fill(pale, "evenodd"); ctx.globalAlpha = 1; }
-        };
+        c.dessiner(e, k, (ecart0 * (1 - k)) / 360, encre, L, H);
+      };
 
-        // Sur un grand écran, la carte se répète à gauche et à droite : on la complète en fin de déroulé.
-        const largeur = 2 * Math.PI * echelle;
-        const tours = u > 0.6 && largeur < Math.max(arrivee.x, L - arrivee.x) * 2 ? [-1, 0, 1] : [0];
-        for (const n of tours) {
-          ctx.save();
-          ctx.translate(n * largeur * u, 0);
-          ctx.fillStyle = mer;
-          if (u === 0) { const disque = new Path2D(); disque.arc(e.x, e.y, e.rayon, 0, 7); ctx.fill(disque); ctx.clip(disque); }
-          else { ctx.fill(ocean); ctx.clip(ocean); }
-          ctx.lineJoin = "round";
-          ctx.strokeStyle = papier; ctx.globalAlpha = 0.5; ctx.lineWidth = 0.8; ctx.stroke(lignes); ctx.globalAlpha = 1;
-          remplissages.slice(0, terres).forEach(peindre);
-          ctx.strokeStyle = encre; ctx.lineWidth = 0.6; ctx.stroke(cotes);
-          peindre(remplissages[terres]); // les lacs par-dessus les côtes
-          ctx.restore();
-        }
-        if (u < 1) { // le volume du globe s'aplatit avec lui
-          const R = e.rayon * (1 + 2 * u);
-          const ombre = ctx.createRadialGradient(e.x - R * 0.24, e.y - R * 0.36, R * 0.4, e.x - R * 0.1, e.y - R * 0.16, R * 1.24);
-          ombre.addColorStop(0.5, "transparent"); ombre.addColorStop(1, encre);
-          ctx.save();
-          const forme = new Path2D();
-          if (u === 0) forme.arc(e.x, e.y, e.rayon, 0, 7); else forme.addPath(ocean);
-          ctx.clip(forme);
-          ctx.globalAlpha = 0.3 * (1 - u); ctx.fillStyle = ombre; ctx.fillRect(0, 0, L, H);
-          ctx.restore();
-        }
-      }
-
-      let image = 0, attente = 0, debut = 0;
+      let image = 0, attente = 0, debut = 0, arrive = false;
       const annuler = () => { cancelAnimationFrame(image); window.clearTimeout(attente); toile.remove(); };
       const avancer = (maintenant: number) => {
         debut ||= maintenant;
         const t = Math.min(1, (maintenant - debut) / DUREE);
         dessiner(t);
-        if (t < 1) { image = requestAnimationFrame(avancer); return; }
-        aLArrivee(); // la carte est prête dessous : le dessin s'efface par-dessus elle
-        toile.style.transition = `opacity ${FONDU}ms ease-in-out`;
-        toile.style.opacity = "0";
-        attente = window.setTimeout(annuler, FONDU + 40);
+        if (!arrive && t >= DEBUT_FONDU) { // la carte est prête dessous : le dessin s'efface pendant qu'il se pose
+          arrive = true;
+          aLArrivee();
+          toile.style.transition = `opacity ${FONDU}ms ease-in-out`;
+          toile.style.opacity = "0";
+          attente = window.setTimeout(annuler, FONDU + 40);
+        }
+        if (t < 1) image = requestAnimationFrame(avancer);
       };
+      document.body.appendChild(toile);
       dessiner(0);
       image = requestAnimationFrame(avancer);
       return annuler;
