@@ -38,5 +38,8 @@ jobs:
       - name: Tester la carte historique (liens, noms, couleurs, fiches, comparaison)
         run: npm run test:historique
 
+      - name: Tester le quiz des favoris (questions tirées des seules données du site)
+        run: npm run test:quiz
+
       - name: Construire le site (typage strict puis construction)
         run: npm run build

@@ -46,7 +46,8 @@ export function friseDifferee(deps: Parameters<typeof initTimelineSystem>[0], ec
 export function tableauDiffere(deps: DepsPages, echec: () => void) {
   const charger = uneSeuleFois(async () => {
     const [{ initTableau }, { listerPages, pageHorsCatalogue }, { chargerVisuels }] = await Promise.all([import("./tableau"), import("./tableauPages"), import("./tableauImages")]);
-    return initTableau({ pages: () => listerPages(deps), horsCatalogue: (c) => pageHorsCatalogue(deps, c), visuels: (refs) => chargerVisuels(deps.supabase, deps.isoPays, refs) });
+    return initTableau({ pages: () => listerPages(deps), horsCatalogue: (c) => pageHorsCatalogue(deps, c), visuels: (refs) => chargerVisuels(deps.supabase, deps.isoPays, refs),
+      quiz: (tableau, selection) => void import("./quiz").then((m) => m.ouvrirQuiz({ supabase: deps.supabase, isoA3: deps.isoA3Pays }, tableau, selection)).catch(echec) });
   }, echec);
   return () => void charger().then((t) => t.ouvrir()).catch(() => {});
 }

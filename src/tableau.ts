@@ -20,7 +20,9 @@ export type Page = { ref: string; titre: string; type: string; contexte: string;
 /** `horsCatalogue` : pages qui ne sont pas dans la recherche (fiches de la carte, États, événements). */
 export type DepsTableau = { pages: () => Promise<Page[]>; horsCatalogue: (c: Carte) => Page | null;
   /** Images déjà présentes sur le site pour ces références de cartes. */
-  visuels: (refs: string[]) => Promise<Map<string, Visuel | null>> };
+  visuels: (refs: string[]) => Promise<Map<string, Visuel | null>>;
+  /** Fenêtre de quiz sur ces favoris ; les cartes sélectionnées sont cochées d'avance. */
+  quiz: (tableau: Tableau, selection: Set<string>) => void };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -90,7 +92,8 @@ export function initTableau(deps: DepsTableau) {
     g.append(...boutons);
     return g;
   };
-  outils.append(groupe(bAjouter, bEspace, bTexte), groupe(bAnnuler, bPdf), groupe(bVoir, bMoins, niveau, bPlus), fermer);
+  const bQuiz = bouton("Quiz", "Réviser vos favoris avec un questionnaire", () => { quitterSaisie(); deps.quiz(t, new Set(selection)); });
+  outils.append(groupe(bAjouter, bEspace, bTexte), groupe(bQuiz), groupe(bAnnuler, bPdf), groupe(bVoir, bMoins, niveau, bPlus), fermer);
   const identite = el("div", "tb-identite");
   identite.append(titre, etat);
   barre.append(identite, outils);
@@ -797,7 +800,7 @@ export function initTableau(deps: DepsTableau) {
   document.addEventListener("keydown", (e) => {
     if (!racine.classList.contains("open")) return;
     // Une page ouverte par-dessus le tableau garde son clavier.
-    if (document.querySelector("#dossier-view.open, #genealogy-view.open, #timeline-view.open")) return;
+    if (document.querySelector("#quiz-panel, #dossier-view.open, #genealogy-view.open, #timeline-view.open")) return;
     const enChamp = (e.target as Element).matches("input, textarea, select, [contenteditable=true]");
     if (e.key === "Escape") {
       if (saisie) { quitterSaisie(); inspecter(); surface.focus({ preventScroll: true }); }
