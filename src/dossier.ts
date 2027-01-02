@@ -2193,6 +2193,7 @@ export function initFicheDossierSystem(deps: {
     if (surLaCarte) $("dossier-read-title").after(surLaCarte);
     // Administrateur seulement : placer cette fiche sur une frise sans la déplacer.
     $("dossier-read-place-frise").style.display = deps.placeFicheOnFrise && peutContribuer() ? "" : "none";
+    $("dossier-read-edit").style.display = peutContribuer() ? "" : "none";
     presenterArticle();
     rendreAgrandissables($("dossier-read-body"));
   }
@@ -2236,6 +2237,7 @@ export function initFicheDossierSystem(deps: {
     $("dossier-read-genealogy-link-banner").style.display = "none";
     $("dossier-read-frise").style.display = "none";
     $("dossier-read-place-frise").style.display = "none";
+    $("dossier-read-edit").style.display = peutContribuer() ? "" : "none";
     const body = $("dossier-read-body");
     body.innerHTML = "";
     body.appendChild(buildHemicycleWidget(h.parties || [], h.totalSeats, h));
@@ -3671,6 +3673,7 @@ export function initFicheDossierSystem(deps: {
   // -------------------------------------------------------------------------
   async function openDossierForOwner(owner: DossierOwnerRef) {
     currentOwner = owner;
+    $("dossier-view").classList.toggle("dossier-groupe", owner.type === "group");
     currentEntries = [];
     currentSections = [];
     activeCategory = "__all__";
