@@ -43,6 +43,7 @@ export async function listerPages(deps: DepsPages): Promise<Page[]> {
   const arbres = new Map((grandes.data ?? []).map((e) => [e.id as string, deps.nomDossier(e.owner_type as string, e.owner_id as string) ?? ((e.title as string) || "")]));
   for (const r of pages) {
     if (r.kind === "link") continue; // un lien entre pays est une relation, pas une page
+    if (r.kind === "dossier-entry" && (r.entryType === "genealogy" || r.entryType === "frise")) continue; // ajoutés plus bas (« grandes »)
     const base = { ref: r.kind + ":" + r.id, titre: r.label, contexte: "", extrait: "", ouvrir: () => deps.ouvrirResultat(r) };
     if (r.kind === "country") {
       const slug = r.id;
@@ -55,7 +56,7 @@ export async function listerPages(deps: DepsPages): Promise<Page[]> {
     } else if (r.kind === "section") {
       out.push({ ...base, type: "Sous-catégorie", contexte: r.sub.replace(/^Sous-catégorie · /, "") });
     } else if (r.kind === "genealogy-member") {
-      out.push({ ...base, type: "Personne", contexte: (r.ownerType === "entry" && arbres.get(r.ownerId)) || r.sub.replace(/^Personne · /, "") });
+      out.push({ ...base, type: "Personne", contexte: (r.ownerType === "entry" && arbres.get(r.ownerId)) || r.sub.replace(/^Personnage( · )?/, "") });
     } else {
       out.push({ ...base, type: LIEUX[r.kind] ?? "Lieu", contexte: "Sur la carte", surLaCarte: true });
     }

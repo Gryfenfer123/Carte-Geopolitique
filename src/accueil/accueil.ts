@@ -89,7 +89,7 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; vue: () 
 
   // Un résultat choisi depuis l'accueil s'ouvre sur la carte (après l'action du résultat lui-même).
   recherche.addEventListener("click", (e) => {
-    if (!racine.hidden && (e.target as Element).closest("#search-results button")) sortir();
+    if (!racine.hidden && (e.target as Element).closest("#search-results .rech-resultat")) sortir();
   });
 
   // Retour à l'accueil : la marque du site (en haut à gauche) et une entrée du menu. On range d'abord ce qui est ouvert sur la carte.
