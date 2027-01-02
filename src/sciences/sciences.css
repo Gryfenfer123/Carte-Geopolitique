@@ -39,7 +39,7 @@
 /* Le schéma tient dans l'écran ; sur téléphone il défile de côté pour rester lisible. */
 .bio-scene svg.sci-svg { min-width: 620px; max-height: max(460px, calc(100vh - 150px)); }
 /* Centrale nucléaire. */
-.sci-choix[aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
+.sci-choix[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); }
 .nuc-nom { font-size: 15px; }
 .nuc-tube { fill: none; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
 .nuc-c1 { stroke: #d9402b; }

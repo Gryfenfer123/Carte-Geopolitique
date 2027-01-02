@@ -1,8 +1,8 @@
 /* Liste « Affiché sur la carte » (src/couchesActives.ts), à droite du menu de gauche. */
 #couches-actives {
   box-sizing: border-box; /* place et taille : src/colonneInfos.css */
-  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
-  padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font: 12px var(--font-ui);
+  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: var(--d-r-l);
+  padding: 8px 12px; box-shadow: 0 6px 18px rgba(var(--d-sh), 0.18); font: 12px var(--font-ui);
 }
 #couches-actives[hidden], #couches-actives [hidden] { display: none; }
 .couches-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--d-ink); opacity: .85; font-size: 11px; }
@@ -11,7 +11,7 @@
 .couche small { grid-column: 1 / -1; font-weight: 400; opacity: .8; }
 .couche-retour { grid-column: 1 / -1; justify-self: start; margin-top: 4px; padding: 5px 10px; border: 1px solid var(--d-line); border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .couche-retour:hover { background: var(--d-well); }
-.couche-x { flex: none; margin-left: auto; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: inherit; font: 18px/1 var(--font-ui); cursor: pointer; }
+.couche-x { flex: none; margin-left: auto; width: 26px; height: 26px; border: 0; border-radius: var(--d-r-s); background: none; color: inherit; font: 18px/1 var(--font-ui); cursor: pointer; }
 .couche-x:hover, .couche-x:focus-visible { background: var(--d-well); }
 /* La légende des organisations, rangée dans la boîte : plus de cadre ni de position propres. */
 #couches-actives .group-legend { position: static; width: auto; max-height: none; overflow: visible; border: 0; border-top: 1px solid var(--d-line); border-radius: 0; box-shadow: none; padding: 6px 0 0; background: none; }

@@ -3,7 +3,7 @@
 #fiche-panel .bouton-classement.bouton-sub + .bouton-sub { margin-top: 6px; }
 /* En bas, au centre : la légende est à gauche, les crédits à droite. */
 .sub-masquer { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 1000; white-space: nowrap;
-  padding: 10px 18px; border-radius: 999px; border: 2px solid #e9c46a; background: #fffaf0; color: #1d2547; font: 600 14px var(--font-ui); cursor: pointer; }
+  padding: 10px 18px; border-radius: 999px; border: 2px solid #e9c46a; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-2); font: 600 14px var(--font-ui); cursor: pointer; }
 .sub-masquer[hidden] { display: none; }
 @media (max-width: 800px) { .sub-masquer { bottom: 84px; } }
 

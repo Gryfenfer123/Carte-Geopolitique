@@ -96,8 +96,15 @@ porte **le même timbre** : bord dentelé, même épaisseur de dents, même larg
 - Principe : le contenu du panneau est rangé dans une « feuille » (`.timbre-feuille.d-perfo`) ; c'est elle qui défile ; l'ombre est portée par le panneau (le masque dentelé la couperait).
 - **Règle : une nouvelle fiche latérale appelle `habillerTimbre(...)` ; on ne recopie jamais les bordures à la main.**
 - **Exception voulue (demande de Martin, 2026-12-28)** : la fiche COMPLÈTE d'un élément (`#fiche-element-view`, plein écran) n'a **pas** de timbre : fenêtre classique, sans bordure décorative. Le timbre reste sur l'aperçu (`#infra-panel`) et les autres fiches latérales.
-- Branché sur : `#fiche-panel` (pays), `#infra-panel` (ports, bases, détroits…), fiche de groupe (`groupFiche.ts`).
-- Pas encore branchés (panneaux d'outils, pas des fiches géographiques) : indicateurs, groupes (liste), arbres, éditeur de liens. Un appel suffit pour les adopter.
+- Branché sur : `#fiche-panel` (pays), `#infra-panel` (ports, bases, détroits…), fiche de groupe (`groupFiche.ts`), menu Organisations (`#groups-panel`), menu Indicateurs (`#indicators-panel`).
+- Pas encore branchés : fiche de membre des arbres, éditeur de liens (partie masquée). Un appel suffit pour les adopter.
+- Vignettes de thèmes des dossiers : mêmes dents, en CSS seul (`src/design/vignettes.css`).
+
+### Critères communs (à vérifier pour tout nouvel écran)
+- **Un seul état « choisi »** : onglet, menu ou option active = `--d-sel` / `--d-on-sel`. L'aplat foncé (`--d-btn-bg` / `--d-btn-fg`) est réservé aux boutons d'action.
+- **Aucune couleur en dur** pour le papier, l'encre, l'ombre (`rgba(var(--d-sh), a)`) ou le voile ; seules restent les couleurs qui portent une donnée ou un emblème.
+- **Arrondis** par jetons (`--d-r-*`), boutons en pilule, titres en `--font-display`, pas de petites capitales.
+- **Séparateurs** en pointillé (`1.5px dashed var(--d-line)`), champs de saisie en creux (`--d-well`).
 
 ## Bouton Retour du navigateur
 - **Retour = fermer la couche du dessus** (carte du pays, dossier, page de catégorie, vue de lecture, arbre, frise, mode historique, comparaison de deux cartes, fiche d'un État historique (au-dessus de la comparaison), panneau, fenêtre de connexion). Un dernier Retour quitte le site, ou ramène à l'accueil si on est entré par lui.

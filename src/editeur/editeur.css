@@ -51,7 +51,7 @@
 .ed-liste.a-droite { left: auto; right: 0; }
 .ed-menu.ouvert > .ed-liste { display: flex; flex-direction: column; gap: 1px; }
 #dossier-rt-toolbar .ed-item { text-align: left; font-weight: 500; padding: 8px 10px; }
-.ed-titre-menu { font: 600 11px var(--font-ui); text-transform: uppercase; letter-spacing: 0.05em; color: var(--d-ink-2); padding: 8px 10px 3px; }
+.ed-titre-menu { font: 600 12px var(--font-ui); color: var(--d-ink-2); padding: 8px 10px 3px; }
 #dossier-text-form .ed-taille { margin: 4px 0; font-size: 13px; }
 
 #dossier-text-form .dossier-rt-findbar { display: none; justify-content: center; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 8px; }

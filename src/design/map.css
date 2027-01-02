@@ -31,7 +31,7 @@
 .dot.metropole-dot { background: #ffd23f; border-color: #241a08; }
 
 /* Guerres et batailles : affichées à la demande depuis leur fiche (conflits.ts). */
-.symbole-conflit svg { display: block; fill: #ff6b3d; stroke: #3a1206; stroke-width: 1.2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); cursor: pointer; }
+.symbole-conflit svg { display: block; fill: #ff6b3d; stroke: #3a1206; stroke-width: 1.2; filter: drop-shadow(0 1px 3px rgba(var(--d-sh), 0.6)); cursor: pointer; }
 .symbole-conflit:hover svg { fill: #ffb347; }
 .leaflet-tooltip.etiquette-conflit { background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-s); font: 600 12.5px var(--font-ui); }
 .leaflet-tooltip.etiquette-conflit::before { display: none; }

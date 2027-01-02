@@ -45,6 +45,7 @@ import {
 } from "./groupStyles";
 import { HIDDEN_RANK, usedStatuses, type MemberStatus, type OrgView } from "./groupModel";
 import { confirmerSuppression } from "./confirmerSuppression";
+import { habillerTimbre } from "./design/timbreLateral";
 
 export type CountryLite = {
   isoA3: string;
@@ -156,6 +157,7 @@ export function initGroupsSystem(deps: {
       </details>
     </div>
   `;
+  habillerTimbre(root.querySelector<HTMLElement>("#groups-panel")!);
   const legendHost = document.createElement("div");
   legendHost.id = "group-legend";
   legendHost.className = "group-legend";

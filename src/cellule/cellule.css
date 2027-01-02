@@ -1,7 +1,7 @@
 /* Outil « cellule » (chantier cellule). La fenêtre centrale reprend celle de la biologie (biologie.css). */
 .cel-onglets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
 .cel-onglet { padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
-.cel-onglet[aria-selected="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+.cel-onglet[aria-selected="true"] { color: var(--d-on-sel); background: var(--d-sel); border-color: var(--d-sel); }
 .cel-cadre { margin: 0 16px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: #eef5fb; overflow: hidden; }
 .cel-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--d-paper); border-bottom: 1px solid var(--d-line-2); }
 .cel-z { min-width: 40px; font-size: 18px; }
@@ -27,7 +27,7 @@
 .cel-note { margin: 8px 16px 14px; font-size: 13px; color: var(--d-ink-2); }
 .cel-bloc { margin: 0 16px 20px; padding: 14px 18px 18px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: var(--d-paper); }
 .cel-bloc h2 { margin: 0 0 6px; font: 700 20px/1.2 var(--font-display); }
-.cel-bloc h3 { margin: 14px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--d-ink-2); }
+.cel-bloc h3 { margin: 14px 0 8px; font-size: 12px; color: var(--d-ink-2); }
 .cel-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 8px; }
 .cel-entree { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; text-align: left; font: 600 13px/1.25 var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: pointer; }
 .cel-entree:hover { border-color: var(--d-ink); }

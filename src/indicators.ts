@@ -24,6 +24,7 @@ import { rangementCouleurs } from "./couleursPerso";
 import { ecarts, fusion } from "./couleursPersoModel";
 import { peindreEchelle } from "./echelleIndicateur";
 import { confirmerSuppression } from "./confirmerSuppression";
+import { habillerTimbre } from "./design/timbreLateral";
 
 type OwidIndicatorMeta = { id: string; label: string; unit: string; decimals: number; source: string; url: string; controle: string };
 type OwidCategory = { id: string; label: string; indicators: OwidIndicatorMeta[] };
@@ -168,6 +169,7 @@ export function initIndicatorsSystem(deps: {
       <button id="appearance-reset" class="btn-small" style="margin-top:16px;">Revenir aux couleurs du site</button>
     </details>
   `;
+  habillerTimbre(root.querySelector<HTMLElement>("#indicators-panel")!);
   while (root.firstChild) document.body.appendChild(root.firstChild);
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
