@@ -117,7 +117,7 @@ export function initShell(): void {
     ["indicators-btn", { cle: "indicateurs", libelle: "Indicateurs", icone: ICONES.indicateurs, titre: "Indicateurs" }, groupeA],
     ["groups-btn", { cle: "groupes", libelle: "Groupes", icone: ICONES.groupes, titre: "Groupes de pays" }, groupeA],
     ["compare-btn", { cle: "comparer", libelle: "Comparer", icone: ICONES.comparer, titre: "Comparer des pays" }, groupeA],
-    ["niveau-vie-btn", { cle: "niveau", libelle: "Budgets", icone: ICONES.niveau, titre: "Budgets : salaires, ménages et États" }, groupeA],
+    ["niveau-vie-btn", { cle: "niveau", libelle: "Argent", icone: ICONES.niveau, titre: "Où va l'argent ? L'État, vos moyens, vos dépenses" }, groupeA],
     ["historical-toggle-btn", { cle: "historique", libelle: "Historique", icone: ICONES.historique, titre: "Vue historique" }, groupeA],
     ["notions-btn", { cle: "encyclopedie", libelle: "Encyclopédie", icone: ICONES.encyclopedie, titre: "Encyclopédie" }, groupeA],
     ["favorites-toggle-btn", { cle: "favoris", libelle: "Favoris", icone: ICONES.favoris, titre: "Mes favoris" }, groupeA],
