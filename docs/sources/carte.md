@@ -403,3 +403,35 @@ listes en activité (Cooke, Beverley, Benxi, Chongyi, Fuzhou, Lantian, Qinglong,
 | Moab Khotsong (approximative) | Wikipédia + Mining Data Online (10 km à l'est d'Orkney) : deux sources secondaires | https://en.wikipedia.org/wiki/Moab_Khotsong_mine ; https://miningdataonline.com/property/1190/Moab_Khotsong-.aspx |
 
 **Manques (2027-01-01) :** sans point, faute de position sourcée : Mohuldih (Inde ; ouverte en 2012 dans le bloc de Rajnagar, à 7 km de l'usine de Turamdih d'après The Telegraph repris par WISE, sans coordonnées). La complétude n'est pas garantie pour l'Iran (8 mines déclarées en 2023, seule Saghand nommée), la Chine, le Pakistan et l'Ouzbékistan (22 mines regroupées en unités), qui ne publient pas la liste détaillée.
+
+## Ressources : sources plus récentes (2027-01-02)
+
+Demande de Martin : remplacer toute source antérieure à 2024 quand une source récente et fiable existe. Consultées le 2027-01-02.
+Scripts : `scripts/ressources/actifs_2026.py` (table `actifs_2026.json`, mines « actives » USGS 2024 rapprochées d'une position) puis
+`scripts/ressources/phosphate_potasse_2026.py` (phosphate et potasse, choix point par point écrits dans le script).
+Positions nouvelles hors USGS/ICMM/exploitants : OpenStreetMap (ODbL), souvent la ville ou le village voisin (précision « approximative »).
+
+- [USGS, Compilation of GIS Data for the Mineral Industries and Infrastructure in the Indo-Pacific (2024, CC0) : positions](https://www.sciencebase.gov/catalog/item/65caa1aed34ef4b119cb3427) — licence : domaine public / CC0 ; fiabilité : référence officielle.
+- [USGS, Compilation of GIS Data for the Mineral Industries of Latin America and the Caribbean (2016, CC0) : positions](https://www.sciencebase.gov/catalog/item/5809354ee4b0f497e78f3f02) — licence : domaine public / CC0 ; fiabilité : référence officielle.
+- [IIASA, Global dataset on phosphate mining and beneficiation, version 1.0.0 (2024, CC BY 4.0) : complexes miniers en activité ou en développement ; article dans Earth System Science Data, 2026](https://zenodo.org/records/10676569) — licence : CC BY 4.0 ; fiabilité : jeu scientifique évalué par les pairs.
+- [K+S, sites en Europe (site officiel) : mines et positions](https://www.kpluss.com/en-us/about-ks/sites/europe/) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [K+S, sites dans le monde (site officiel) : Bethune](https://www.kpluss.com/en-us/about-ks/sites/worldwide/) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [K+S, présentation de l'entreprise (décembre 2026) : fin de production à Sigmundshall](https://www.kpluss.com/.downloads/ir/2026/kpluss-company-presentation-december-2026.pdf) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [K+S, Bergmannssegen-Hugo : fin de l'extraction en 1994](https://www.kpluss.com/en-us/about-ks/sites/europe/bergmannssegen-hugo/) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [CBC, fermeture définitive de la mine de Penobsquis-Piccadilly (2018)](https://www.cbc.ca/lite/story/1.4893625) — licence : tous droits réservés (fait repris seulement) ; fiabilité : presse sérieuse.
+- [CBC, Mosaic ferme les puits K1 et K2 d'Esterhazy (2021)](https://amp.cbc.ca/news/canada/saskatchewan/mosaic-esterhazy-potash-shafts-closed-flood-risk-1.6054603) — licence : tous droits réservés (fait repris seulement) ; fiabilité : presse sérieuse.
+- [Intrepid Potash, rapport annuel 2016 (SEC) : arrêt d'Intrepid West](https://www.sec.gov/Archives/edgar/data/0001421461/000142146117000007/ipi-12312016x10k.htm) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [Intrepid Potash, présentation des résultats (mars 2026) : sites en activité](https://s28.q4cdn.com/607153883/files/doc_presentations/2026/Mar/09/_March-2026-Earnings-Deck_FINAL.pdf) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [Mosaic, annonce de la vente de la mine de Carlsbad (décembre 2025)](https://investors.mosaicco.com/press-releases/news-details/2025/Mosaic-Announces-Agreement-to-Sell-Mosaic-Potash-Carlsbad-Inc-to-International-Minerals-Carlsbad-LLC/default.aspx) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [Mining Weekly, Kalium Lakes (Beyondie) placée sous administration (août 2023)](https://www.miningweekly.com/article/kalium-lakes-goes-into-administration-2023-08-04) — licence : tous droits réservés (fait repris seulement) ; fiabilité : presse sérieuse.
+- [Mosaic, rapport technique d'Esterhazy (SEC) : position du puits K3](https://www.sec.gov/Archives/edgar/data/0001285785/000161803422000004/finalesterhazysk1300tech.htm) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [Mosaic, résultats du 3e trimestre 2026 : Esterhazy, Colonsay et Belle Plaine en activité](https://www.sec.gov/Archives/edgar/data/1285785/000128578526000139/pressreleaseq32026-ex991.htm) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou dépôt officiel.
+- [UEL, combinat de Gremyachinskoye (district de Kotelnikovo, en russe)](https://uel.ru/about/objects/gok-po-dobyche-i-obogashcheniyu-kaliynykh-soley-gremyachinskogo-mestorozhdeniya/) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou entreprise du chantier.
+- [EuroChem-VolgaKaliy, adresse à Kotelnikovo (en russe)](https://xn--80aegj1b5e.xn--p1ai/factory/evrohim-volgakaliy) — licence : tous droits réservés (fait repris seulement) ; fiabilité : exploitant ou entreprise du chantier.
+- USGS, 2024 Minerals Yearbook, tableau des installations minières (https://doi.org/10.5066/P1KEQASH, CC0) : statut 2024.
+
+Limites connues :
+- Restent anciens, faute de source récente avec position : 2 184 points USGS 2017 (métaux critiques, surtout gallium, béryllium, cobalt,
+  platine, graphite, lithium, étain) ; 64 points de phosphate (USGS 2002) ; 21 de potasse (vers 2012, dont 7 marqués « non confirmé »).
+- Écartés : Ruseifa (Jordanie, doute sur l'activité), Farim-Saliquinhé (pas en production), Chilisai, Gadde Bissik, Conda, Thong Mang (pas de position sourcée), HB (Intrepid, pas de position).
+- Bou Craa est au Sahara occidental (territoire contesté) : noté sur la fiche.
