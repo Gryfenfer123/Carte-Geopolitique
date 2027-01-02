@@ -82,6 +82,12 @@
     radial-gradient(rgba(255, 255, 255, 0.3) 1.4px, transparent 1.9px) 0 0 / 16px 16px;
 }
 .dsc-banner.has-image .dsc-banner-pattern { display: none; }
+/* Dossiers d'organisation (demande de Martin, 2027-01-02) : pas de vignette décorative. Le bandeau ne reste
+   que s'il porte une vraie image ; sans image, il ne contient plus que les boutons de modification. */
+#dossier-view.dossier-groupe .dsc-banner:not(.has-image) { height: auto; background-image: none !important; filter: none; opacity: 1; }
+#dossier-view.dossier-groupe .dsc-banner:not(.has-image) .dsc-banner-pattern { display: none; }
+#dossier-view.dossier-groupe .dossier-summary-card:not(:has(.has-image)) { display: flex; flex-direction: column; justify-content: center; }
+#dossier-view.dossier-groupe .dsc-banner:not(.has-image) .dsc-banner-actions { position: static; justify-content: flex-end; }
 .dsc-body { padding: 14px 12px 16px; }
 .dsc-name { font: 700 19px/1.15 var(--font-display); color: var(--d-ink); margin: 0; }
 

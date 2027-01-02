@@ -310,6 +310,7 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 - Les membres se comptent à part des candidats, observateurs, associés et partenaires ; le statut reste visible.
 - Carte (revu le même jour par Martin, qui ne voulait pas d'un bouton « Superposer ») : les groupes choisis à l'œil s'ajoutent ; la légende annonce la superposition. Ouvrir une page sans rien choisir ne les empile pas. Un seul bouton « Apparence de la carte » dans le panneau.
 - Téléphone : pas traité pour l'instant.
+- Dossiers d'organisation (2027-01-02) : pas de vignette de couleur sans image. Bouton « Modifier » masqué sans droit de modification.
 
 
 ## 2027-01-01 — Préparer sans ouvrir (Martin)
