@@ -12,7 +12,8 @@
 /* Envol vers la carte : le timbre et les textes s'effacent, le monde est dessiné par-dessus (envol.ts). */
 #accueil.envol { pointer-events: none; }
 #accueil.envol .ac-barre, #accueil.envol .ac-accroche, #accueil.envol .ac-chercher, #accueil.envol .ac-rubriques { opacity: 0; }
-#accueil.envol .ac-rond { transform: scale(1.5); opacity: 0; }
+#accueil.envol .ac-rond { opacity: 0; }
+#accueil.envol .ac-globe { opacity: 0; transition: opacity 0.05s 0.05s; } /* le globe dessiné a pris sa place */
 .ac-barre, .ac-accroche, .ac-chercher, .ac-rubriques { transition: opacity 0.45s ease-out; }
 .ac-envol { position: fixed; inset: 0; z-index: 9001; width: 100%; height: 100%; }
 /* Derrière l'accueil, rien de la carte n'est visible ni atteignable au clavier ; la fenêtre du compte, elle, s'ouvre par-dessus. */
@@ -31,7 +32,7 @@ body.accueil-ouvert #stage > :not(#auth-panel) { visibility: hidden; }
   padding: 0 var(--ac-marge) 26px;
 }
 .ac-accroche { margin: 0; max-width: 5.3em; font: 700 clamp(36px, 3.7vw, 84px)/1.05 var(--font-display); }
-.ac-rond { position: relative; width: var(--ac-rond); aspect-ratio: 1; transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.4s ease-out 0.08s; }
+.ac-rond { position: relative; width: var(--ac-rond); aspect-ratio: 1; transition: opacity 0.25s ease-out; }
 .ac-rond > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1px rgba(var(--d-sh), 0.35)) drop-shadow(7px 12px 14px rgba(var(--d-sh), 0.28)); }
 .ac-papier { fill: var(--d-paper); }
 .ac-filet { fill: none; stroke: var(--d-ink); stroke-width: 2.5; }
@@ -39,12 +40,14 @@ body.accueil-ouvert #stage > :not(#auth-panel) { visibility: hidden; }
 .ac-survol { fill: var(--d-tampon); font-family: var(--font-ui); font-weight: 700; letter-spacing: 0.02em; }
 .ac-globe { position: absolute; inset: 14.3%; padding: 0; border: 0; border-radius: 50%; background: var(--d-sky); cursor: pointer; touch-action: pan-y; }
 .ac-globe canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
-.ac-globe { transition: scale 0.35s ease-out, box-shadow 0.35s ease-out; }
-.ac-globe:hover { scale: 1.025; box-shadow: 0 0 0 4px var(--d-tampon), 0 10px 30px rgba(var(--d-sh), 0.3); }
+.ac-globe { transition: scale 0.25s ease-out, box-shadow 0.25s ease-out; }
+.ac-globe:hover { scale: 1.02; box-shadow: 0 14px 34px rgba(var(--d-sh), 0.35); }
+/* L'invitation : une étiquette posée en bas du globe, qui s'allume quand la souris est dessus. */
+.ac-entrer { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; display: flex; align-items: center; gap: 10px; padding: 11px 22px; border-radius: 999px; white-space: nowrap; pointer-events: none; font-family: var(--font-ui); font-size: 16px; font-weight: 700; color: var(--d-trait); background: var(--d-sil-land); box-shadow: 0 6px 18px rgba(var(--d-sh), 0.4); transition: background-color 0.2s, color 0.2s; }
+.ac-entrer > span { transition: translate 0.2s ease-out; }
+.ac-globe:hover .ac-entrer, .ac-globe:focus-visible .ac-entrer { color: var(--d-sil-land); background: var(--d-trait); }
+.ac-globe:hover .ac-entrer > span { translate: 4px 0; }
 /* Invitation à cliquer : de temps en temps, une onde part du globe. */
-.ac-onde { position: absolute; inset: 14.3%; border: 3px solid var(--d-tampon); border-radius: 50%; pointer-events: none; opacity: 0; animation: ac-onde 3.6s ease-out 1.2s infinite; }
-.ac-globe:hover + .ac-onde { animation: none; }
-@keyframes ac-onde { 0% { transform: scale(1); opacity: 0.75; } 45%, 100% { transform: scale(1.13); opacity: 0; } }
 .ac-globe:focus-visible { outline: 4px solid var(--d-focus); outline-offset: 4px; }
 .ac-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -106,4 +109,4 @@ button.ac-timbre:hover { translate: 0 -7px; }
   .ac-planche { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 270px; }
   .ac-ency { grid-column: auto; }
 }
-@media (prefers-reduced-motion: reduce) { #accueil, .ac-rond, .ac-globe, .ac-timbre { transition: none; } .ac-onde { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #accueil, .ac-rond, .ac-globe, .ac-timbre { transition: none; } .ac-entrer, .ac-entrer > span { transition: none; } }

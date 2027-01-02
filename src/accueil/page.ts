@@ -31,10 +31,9 @@ function gabarit(): string {
           <circle class="ac-filet" cx="500" cy="500" r="462"/><circle class="ac-filet" cx="500" cy="500" r="365"/>
           <path id="ac-arc-haut" d="M113 500A387 387 0 0 1 887 500" fill="none"/><path id="ac-arc-bas" d="M72 500A428 428 0 0 0 928 500" fill="none"/>
           <text class="ac-nom" font-size="76"><textPath href="#ac-arc-haut" startOffset="50%" text-anchor="middle">${NOM_SITE}</textPath></text>
-          <text class="ac-survol" font-size="40"><textPath href="#ac-arc-bas" startOffset="50%" text-anchor="middle">${INVITATION}</textPath></text>
+          <text class="ac-survol" font-size="40"><textPath href="#ac-arc-bas" startOffset="50%" text-anchor="middle"></textPath></text>
         </svg>
-        <button type="button" class="ac-globe" data-ac="globe" aria-label="${INVITATION}"><canvas></canvas></button>
-        <span class="ac-onde" aria-hidden="true"></span>
+        <button type="button" class="ac-globe" data-ac="globe" aria-label="${INVITATION}"><canvas></canvas><span class="ac-entrer">${INVITATION}<span aria-hidden="true">→</span></span></button>
       </div>
       <form class="ac-chercher">
         <p>Géopolitique, histoire et culture générale pour comprendre la planète.</p>
@@ -70,7 +69,7 @@ export function construirePage(racine: HTMLElement, actions: ActionsAccueil) {
   const survol = racine.querySelector<SVGTextPathElement>(".ac-survol textPath")!;
   const envol = creerEnvol();
   const globe = creerGlobe(racine.querySelector("canvas")!, {
-    survol: (nom) => { survol.textContent = nom || INVITATION; },
+    survol: (nom) => { survol.textContent = nom; },
   });
 
   const lire = (f: string) => fetch(`${import.meta.env.BASE_URL}data/raw/${f}`).then((r) => { if (!r.ok) throw new Error(`${f} : HTTP ${r.status}`); return r.json(); });
@@ -81,7 +80,7 @@ export function construirePage(racine: HTMLElement, actions: ActionsAccueil) {
   lire("ANTARCTIQUE.json").then((a: GeoJSON.Feature) => terres([{ nom: "Antarctique", continent: "Antarctica", geometrie: a.geometry }])).catch(rate),
     lire("GLACE.json").then((g: { banquise: GeoJSON.Geometry; glaces: GeoJSON.Geometry }) => { globe.ajouterGlaces(g.banquise, g.glaces); envol.glaces(g.banquise, g.glaces); }).catch(rate),
     lire("LAKES.json").then((l: GeoJSON.Geometry[]) => { globe.ajouterLacs(l); envol.lacs(l); }).catch(rate)];
-  void Promise.all(charges).then(() => (window.requestIdleCallback ?? window.setTimeout)(() => envol.preparer()));
+  void Promise.all(charges).then(() => (window.requestIdleCallback ?? window.setTimeout)(() => envol.preparer(getComputedStyle(racine.querySelector(".ac-globe")!))));
 
   racine.addEventListener("click", (e) => {
     const cible = (e.target as Element).closest<HTMLElement>("[data-ac]")?.dataset.ac;
