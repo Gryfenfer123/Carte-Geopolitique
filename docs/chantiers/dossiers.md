@@ -1,6 +1,7 @@
 # Chantier « dossiers » — journal
 
 ## Dernières nouvelles (la plus récente en haut)
+- 2027-01-02 — Sauvegarde : `dossiers_vN_sauvegarde` (copie de travail faite par une migration, illisible depuis le site) rangée parmi les tables volontairement ignorées (`src/sauvegarde/tables.ts`) ; `test:sauvegarde` échouait depuis la PR 60.
 - 2027-01-02 — **Recherche refaite** (choix de Martin : même taille, nouvelle forme). Tirets, accents et majuscules ne comptent plus (« saint louis » trouve « Saint-Louis ») ; chaque résultat porte un petit timbre selon son type et son emplacement ; filtres par type ; « Essayez aussi » ; rubriques vides en dernier. Arbres et frises se trouvent par leur titre et s'ouvrent directement. Modules `src/recherche/` (`correspondance.ts` sans écran, `panneau.ts`, `recherche.css`), test `npm run test:recherche`.
   Vérifié : tests, `check:repo`, `build`, navigateur d'essai avec données simulées (accueil et carte). Non vérifié : vraies données en ligne.
   En attente : refonte des dossiers (propositions en images, rien de codé avant le choix de Martin) ; `dossiers_v6.sql` (retrait des quatre essais « test », avec copie) pas exécutée.

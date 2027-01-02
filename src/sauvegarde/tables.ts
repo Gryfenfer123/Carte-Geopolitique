@@ -10,4 +10,4 @@ export const TABLES = [
 ];
 
 // Anciennes copies de travail faites par des migrations : volontairement hors sauvegarde.
-export const IGNOREES = /^(arbres_v\d+_sauvegarde_|.*_pos_v\d+$|images_remplacees$|tentatives_connexion$)/;
+export const IGNOREES = /^(arbres_v\d+_sauvegarde_|dossiers_v\d+_sauvegarde$|.*_pos_v\d+$|images_remplacees$|tentatives_connexion$)/;
