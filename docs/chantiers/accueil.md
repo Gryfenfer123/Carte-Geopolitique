@@ -2,7 +2,14 @@
 
 Demande de Martin (2026-12-31) : une page avant la carte, la carte restant le point principal. Décisions : `docs/DECISIONS.md`.
 
-## 2027-01-02 : entrée dans la carte
+## 2027-01-02 : entrée dans la carte, deuxième essai
+Retour de Martin sur le premier : trop long, en deux temps, bizarre ; l'anneau rouge au survol rend mal.
+- Envol refait : dessiné par la carte graphique (WebGL, sans dépendance), un seul mouvement d'environ 0,85 s puis fondu court. Le monde est peint une fois à l'avance (`envolTexture.ts`). La page ne s'efface qu'une fois le globe dessiné (plus de trou au départ). Les hautes latitudes sont retenues pendant l'ouverture (plus de forme en tonneau). Sans WebGL : la carte paraît directement.
+- Survol : plus d'anneau rouge ; une étiquette « Entrer dans la carte » toujours visible sur le globe, qui s'inverse au survol. L'onde est retirée.
+- Vérifié : `test:accueil`, `test:langues`, `check:repo`, `build` ; navigateur d'essai avec WebGL logiciel : images du mouvement, thème Nuit, deux envols de suite, retour.
+- Non vérifié : fluidité sur un vrai ordinateur, fond satellite à l'arrivée, Safari et Firefox.
+
+## 2027-01-02 : entrée dans la carte (premier essai, remplacé)
 Demande de Martin : on comprend que le globe se clique, le bas de page se devine, entrées Quiz et Sources, et surtout une transition du globe à la carte « magnifique et fluide ».
 - Globe : inscription « Entrer dans la carte », grossissement et anneau au survol, onde discrète.
 - Timbres : Quiz (« Bientôt », forme à définir par Martin) et Sources (ouvre la page Sources), aussi « Sources » en haut.
