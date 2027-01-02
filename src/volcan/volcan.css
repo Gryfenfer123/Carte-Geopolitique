@@ -1,7 +1,7 @@
 /* Schéma du volcan (chantier volcan). Fenêtre, légende et tableau viennent de biologie.css et sciences.css. */
 .volc-onglets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
 .volc-onglet { padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: 999px; cursor: pointer; }
-.volc-onglet[aria-pressed="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+.volc-onglet[aria-pressed="true"] { color: var(--d-on-sel); background: var(--d-sel); border-color: var(--d-sel); }
 #bio-outil[data-vue]:not([data-vue="schema"]) :is(.bio-scene, .bio-aide, .bio-legende, .oz-barre, .po-actions) { display: none; }
 .volc-vue { padding: 0 16px 24px; }
 .volc-vue[hidden] { display: none; }

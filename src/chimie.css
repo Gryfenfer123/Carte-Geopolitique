@@ -28,7 +28,7 @@
 .chi-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .chi-mode { padding: 8px 14px; font: 600 13px var(--font-ui); color: var(--d-ink); background: transparent; border: 1.5px solid var(--d-ink); border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
 .chi-mode:hover { background: var(--d-paper-2); }
-.chi-mode[aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
+.chi-mode[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); }
 
 /* Légende */
 .chi-legende { margin-bottom: 8px; }
@@ -54,10 +54,10 @@
    au milieu de la fiche. Trop large pour l'écran : la marge automatique tombe à zéro et le tableau défile depuis la gauche. */
 .chi-grille { padding-right: 29px; }
 .chi-gnum, .chi-pnum { display: grid; place-items: center; font-size: 11.5px; font-weight: 600; color: var(--d-ink-2); }
-.chi-renvoi, .chi-serie { display: grid; place-items: center; font-size: 11px; font-weight: 600; border-radius: 6px; color: var(--chi-t); }
+.chi-renvoi, .chi-serie { display: grid; place-items: center; font-size: 11px; font-weight: 600; border-radius: var(--d-r-s); color: var(--chi-t); }
 .chi-renvoi { background: var(--chi-c); opacity: .75; border: 1.5px dashed var(--d-ink-2); }
 .chi-serie { justify-self: end; font-size: 12px; color: var(--d-ink-2); padding-right: 6px; place-items: center end; }
-.chi-case { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 2px; overflow: hidden; color: var(--chi-t); background: var(--chi-fond, var(--chi-c)); border: 1.5px solid rgba(0, 0, 0, .22); border-radius: 6px; font-family: var(--font-ui); cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .2s, outline-color .12s; }
+.chi-case { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 2px; overflow: hidden; color: var(--chi-t); background: var(--chi-fond, var(--chi-c)); border: 1.5px solid rgba(0, 0, 0, .22); border-radius: var(--d-r-s); font-family: var(--font-ui); cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .2s, outline-color .12s; }
 .chi-case:hover, .chi-case:focus-visible { transform: translateY(-2px) scale(1.06); box-shadow: var(--d-elev-2); z-index: 2; outline: 2px solid var(--d-ink); outline-offset: 1px; }
 .chi-case.chi-fond-fonce { color: #fff; }
 .chi-z { position: absolute; left: 4px; top: 2px; font-size: calc(var(--chi-cell) * .17); font-weight: 600; opacity: .85; }
@@ -78,12 +78,12 @@
 /* Fiche flottante */
 .chi-fenetre { position: fixed; z-index: 10020; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(800px, calc(100vw - 20px)); max-height: min(88vh, 780px); display: flex; flex-direction: column; color: var(--d-ink); background: var(--d-paper); border: 2px solid var(--d-ink); border-top: 8px solid var(--chi-c, var(--d-ink)); border-radius: var(--d-r-m); box-shadow: var(--d-elev-3); font-family: var(--font-ui); }
 .chi-entete { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1.5px solid var(--d-line); }
-.chi-pastille { flex: none; width: 66px; height: 66px; display: grid; place-items: center; align-content: center; background: var(--chi-c); color: var(--chi-t); border-radius: 8px; border: 1.5px solid rgba(0, 0, 0, .25); }
+.chi-pastille { flex: none; width: 66px; height: 66px; display: grid; place-items: center; align-content: center; background: var(--chi-c); color: var(--chi-t); border-radius: var(--d-r-m); border: 1.5px solid rgba(0, 0, 0, .25); }
 .chi-pz { font-size: 12px; font-weight: 700; } .chi-ps { font: 700 28px/1 var(--font-display); }
 .chi-titres { flex: 1; min-width: 0; } .chi-titres h2 { margin: 0; font: 700 26px/1.1 var(--font-display); } .chi-sous { margin: 2px 0 0; font-size: 13px; color: var(--d-ink-2); }
 .chi-outils { display: flex; gap: 6px; }
 .chi-nav, .chi-fermer { width: 40px; height: 40px; font: 600 22px/1 var(--font-ui); color: var(--d-ink); background: transparent; border: 1.5px solid var(--d-ink); border-radius: var(--d-r-m); cursor: pointer; }
-.chi-fermer { background: var(--d-ink); color: var(--d-paper); } .chi-nav:disabled { opacity: .3; cursor: default; } .chi-nav:hover:not(:disabled) { background: var(--d-paper-2); }
+.chi-fermer { background: var(--d-btn-bg); color: var(--d-btn-fg); } .chi-nav:disabled { opacity: .3; cursor: default; } .chi-nav:hover:not(:disabled) { background: var(--d-paper-2); }
 .chi-barre { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 6px 14px 0; } .chi-etat { font-size: 12px; color: var(--d-ink-2); }
 .chi-corps { overflow-y: auto; padding: 8px 14px 18px; overscroll-behavior: contain; }
 .chi-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 10px; }

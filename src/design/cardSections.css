@@ -65,7 +65,7 @@
 .card-sec .fiche-groups { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
 .card-sec .member-chip {
   display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 6px 12px 6px 10px;
-  background: var(--d-paper-2); color: var(--d-ink); border: 1.5px solid var(--d-line-2); border-radius: 14px;
+  background: var(--d-paper-2); color: var(--d-ink); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l);
   font: 600 12.5px/1.25 var(--font-ui); text-align: left;
 }
 .card-sec .member-chip-clickable:hover { border-color: var(--d-ink); background: var(--d-hover); }
@@ -116,7 +116,7 @@
 .card-sec[data-sec="liens"]:has(#fiche-extra-links:empty) { display: none; }
 
 /* ---------- Repli de la rubrique « Groupes » : petite flèche, rien n'est supprimé ---------- */
-.card-repli { order: 1; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; cursor: pointer; background: transparent; border: 0; border-radius: 6px; color: var(--d-ink-2); transition: transform .15s; }
+.card-repli { order: 1; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; cursor: pointer; background: transparent; border: 0; border-radius: var(--d-r-s); color: var(--d-ink-2); transition: transform .15s; }
 .card-repli:hover { color: var(--d-ink); background: var(--d-hover); }
 .card-repli:focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
 .card-sec.replie .card-repli { transform: rotate(-90deg); }

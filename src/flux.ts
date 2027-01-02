@@ -31,7 +31,7 @@ export function initFlux(deps: {
       <button type="button" class="btn-small" data-sens="depart">Où vont ceux qui en partent</button>
     </div>
     <ol id="flux-liste"></ol>`;
-  panneau.appendChild(bloc);
+  (panneau.querySelector(".timbre-feuille") ?? panneau).appendChild(bloc);
   const choix = bloc.querySelector("select")!;
   const liste = bloc.querySelector("ol")!;
 

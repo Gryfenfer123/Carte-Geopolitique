@@ -1,5 +1,9 @@
 # Journal — chantier comparateur
 
+## 2027-01-02 — « Budgets » devient « Où va l'argent ? »
+Demande de Martin : nom adéquat, interface moins grise, moins longue, l'État avant l'individu, tout ce qui touche à ses moyens et à ses impôts. Nom « Où va l'argent ? » (bouton « Argent »). Une page pays en trois chapitres (1. L'État, 2. Vos moyens, 3. Vos dépenses, `paysDepenses.ts`), un seul affiché à la fois, direction timbre. Ajouts : salaire minimum (OCDE) et TVA (Commission européenne, UE seulement), `moyens.json`, sans migration.
+Vérifié : build, check:repo, captures ordinateur (copies de données du dépôt). Non vérifié : vraie base, site en ligne. Reste : TVA hors Union européenne (www.oecd.org refuse les requêtes automatiques), épargne, évolution dans le temps.
+
 ## 2027-01-01 — mises en avant en bas
 Demande de Martin : « ce qui les distingue / rapproche » passe sous les données, à l'écran et sur l'image. Règles de choix inchangées.
 Vérifié : test:comparateur, build, captures à 2 et 3 pays (base simulée). Non vérifié : vraie base, OBS.

@@ -13,8 +13,8 @@
   background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.07) 0, transparent 70%), var(--d-canvas);
 }
 .gen-card {
-  border: 0; border-radius: 6px; background: var(--d-paper); color: var(--d-ink);
-  box-shadow: 0 1px 0 rgba(var(--d-sh), 0.3), 0 8px 16px -4px rgba(3, 8, 24, 0.55), inset 1px 1px 0 var(--d-rim);
+  border: 0; border-radius: var(--d-r-s); background: var(--d-paper); color: var(--d-ink);
+  box-shadow: 0 1px 0 rgba(var(--d-sh), 0.3), 0 8px 16px -4px rgba(var(--d-sh), 0.55), inset 1px 1px 0 var(--d-rim);
 }
 .gen-card-name { font-family: var(--font-display); font-weight: 700; color: var(--d-ink); }
 .gen-card-dates { font-family: var(--font-ui); color: var(--d-ink-2); }

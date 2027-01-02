@@ -316,3 +316,9 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 ## 2027-01-01 — Préparer sans ouvrir (Martin)
 
 - « je ne veux pas publier le site, juste préparer », puis « Le laisser discret » : le site reste en ligne à son adresse actuelle, sans publicité ni ouverture au public. Les moteurs de recherche sont priés de ne pas l'afficher (`noindex` dans `index.html`), à retirer le jour de l'ouverture.
+
+## 2027-01-02 — Quiz des favoris (Martin)
+
+- Les questions sont fabriquées par des règles à partir du contenu du site, sans intelligence artificielle ni service extérieur : rien ne peut être inventé, et rien ne coûte à l'usage.
+- La bonne réponse vient toujours des pages choisies. Les mauvaises réponses sont de vraies valeurs du même genre, prises dans ces pages et, au besoin, ailleurs sur le site.
+- Les quiz ne sont pas enregistrés : ils sont refaits à la demande, à partir des favoris du seul compte ouvert.

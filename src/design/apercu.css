@@ -2,7 +2,7 @@
 /* cadre, largeur, marges et ombre : timbre.css (composant commun) ; l'aperçu ne défile que dans la feuille */
 #infra-panel.panel.side-panel { bottom: auto; }
 #infra-panel.panel.side-panel h2 { font-size: 19px; margin: 0 34px 2px 0; }
-#infra-panel .ap-type { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); }
+#infra-panel .ap-type { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--d-ink-2); }
 #infra-panel .ap-lignes { margin: 0; }
 #infra-panel .ap-lignes dt { margin-top: 6px; }
 #infra-panel .ap-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--d-line); font-size: 12.5px; line-height: 1.45; }

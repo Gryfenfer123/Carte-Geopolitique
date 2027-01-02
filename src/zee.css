@@ -2,12 +2,12 @@
 #fiche-panel .bouton-classement.bouton-zee { border-color: #38c6d9; }
 /* z-index 21 : au-dessus de la carte, mais sous les panneaux latéraux et le panneau « Légende » (22-23). */
 .zee-legende { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 21; display: flex; flex-direction: column; gap: 6px; align-items: center;
-  padding: 10px 14px; border-radius: 16px; border: 2px solid #38c6d9; background: #0f1d33e6; color: #fff; font: 500 12.5px var(--font-ui); width: max-content; max-width: min(92vw, 420px); }
+  padding: 10px 14px; border-radius: var(--d-r-l); border: 2px solid #38c6d9; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-2); font: 500 12.5px var(--font-ui); width: max-content; max-width: min(92vw, 420px); }
 .zee-legende[hidden] { display: none; }
 .zee-legende ul { list-style: none; margin: 0; padding: 0; }
 .zee-legende li { display: flex; align-items: center; gap: 8px; }
 .zee-legende i { width: 26px; flex: none; }
-.zee-legende button { border: 0; border-radius: 999px; padding: 8px 16px; background: #fffaf0; color: #1d2547; font: 600 13.5px var(--font-ui); cursor: pointer; }
+.zee-legende button { border: 0; border-radius: 999px; padding: 8px 16px; background: var(--d-btn-bg); color: var(--d-btn-fg); font: 600 13.5px var(--font-ui); cursor: pointer; }
 /* Entre les deux, les crédits en bas à droite passent sous la légende : on descend moins. */
 @media (max-width: 1239px) { .zee-legende { bottom: 84px; } }
 @media (max-width: 800px) { .zee-legende { bottom: 108px; max-width: calc(100vw - 168px); } } /* laisse libres le menu et le zoom à gauche */

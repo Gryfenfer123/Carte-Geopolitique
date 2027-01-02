@@ -13,7 +13,7 @@
 #classement .clt-vues .clt-bouton[aria-pressed="false"]:hover { background: var(--d-hover); }
 #classement .clt-fermer { background: transparent; }
 .clt-fermer::before { content: "✕"; margin-right: 8px; font-size: 11px; }
-#classement .clt-vues [aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); box-shadow: var(--d-elev-1, 0 1px 3px rgba(0,0,0,.18)); }
+#classement .clt-vues [aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); box-shadow: var(--d-elev-1, 0 1px 3px rgba(var(--d-sh), 0.18)); }
 #classement h3 { font-size: 15px; margin: 0 0 8px; }
 #classement select, #classement input, #classement .clt-bouton, #classement .clt-pays {
   font: 13px var(--font-ui); color: var(--d-ink); background: var(--d-well); border: 1px solid var(--d-line); border-radius: var(--d-r-m); padding: 7px 10px;

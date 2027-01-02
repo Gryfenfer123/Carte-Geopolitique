@@ -1,4 +1,14 @@
 
+## Fiches pays : dirigeants et Knesset (2027-01-02, `supabase/dossiers/dossiers_v5.sql`)
+
+| Donnée | Source | Lien | Licence | Fiabilité |
+|---|---|---|---|---|
+| Suisse : Ignazio Cassis président de la Confédération en 2027 | DFAE, « Présidence 2027 » | https://www.eda.admin.ch/en/presidency-2027 | référence citée | officielle, fait autorité |
+| Bosnie-Herzégovine : Darijana Filipović succède à Željko Komšić le 16/11/2026 | European Western Balkans ; Anadolu | https://europeanwesternbalkans.com/2026/11/16/newly-elected-members-of-bih-presidency-assume-office/ et https://www.aa.com.tr/en/europe/bosnias-new-three-member-presidency-takes-office-cvijanovic-assumes-rotating-chairmanship/4127057 | références citées | deux sources concordantes |
+| Serbie : Aleksandar Čupić président par intérim ; Radomir Saičić prête serment après les fêtes | Assemblée nationale de Serbie ; Vreme | https://www.parlament.gov.rs/Vr%C5%A1ilac_du%C5%BEnosti_predsednika_Republike_Aleksandar_%C4%8Cupi%C4%87_na_sastanku_lidera_procesa_Brdo_-_Brioni_u_Ohridu.54116.941.html et https://vreme.com/vesti/cupic-saicic-stupa-na-duznost-posle-praznika-na-soskica-nije-bilo-pritiska/ | références citées | officielle + presse |
+| Israël : sièges de la 26e Knesset | Times of Israel, résultats définitifs de la commission électorale centrale ; Israel Hayom (même répartition, sa liste comporte une ligne en trop) | https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/ et https://www.israelhayom.com/2026/10/29/israels-2026-election-results-released/ | références citées | total 120 et blocs 53/48/19 concordants |
+| Israël : Matan Kahana président de la Knesset (17/11/2026) | Jerusalem Post | https://www.jpost.com/israel-news/politics-and-diplomacy/article-915171 | référence citée | presse |
+
 ## 2026-12-30 — Géographie territoriale (classement)
 Aucune donnée nouvelle : les vignettes lisent les fichiers déjà utilisés par la carte (sources inchangées).
 - Pays de Funafuti, Tarawa, Banjul et Kingstown : Natural Earth, *ne_10m_populated_places_simple*, champ `adm0name`,
