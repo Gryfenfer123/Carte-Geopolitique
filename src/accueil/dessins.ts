@@ -52,3 +52,14 @@ export const DESSIN_COMPTE = cadre(300, 220,
   `<circle cx="90" cy="86" r="21" fill="${T}"/><path d="M52 160c0-30 17-46 38-46s38 16 38 46z" fill="${T}"/>` +
   `<path d="M156 58h98M156 82h72M156 106h84" stroke="${T}" stroke-width="7" stroke-linecap="round"/><path d="M44 178h212" stroke="var(--d-lilac)" stroke-width="9" stroke-dasharray="14 7"/>` +
   `<g fill="none" stroke="${ROUGE}" stroke-width="4" transform="rotate(-14 226 146)"><circle cx="226" cy="146" r="30"/><circle cx="226" cy="146" r="21"/><path d="M198 146h56"/></g>`);
+
+export const DESSIN_QUIZ = cadre(300, 220,
+  `<g transform="rotate(-11 96 116)"><rect x="40" y="40" width="112" height="152" rx="10" fill="${BLEU}"/><path d="M58 166h76" stroke="${P}" stroke-width="7" stroke-linecap="round"/></g>` +
+  `<g transform="rotate(7 188 108)"><rect x="118" y="24" width="140" height="170" rx="12" fill="${P}"/>` +
+  `<path d="M160 82c0-40 58-40 58-4 0 24-30 24-30 50" fill="none" stroke="${ROUGE}" stroke-width="15" stroke-linecap="round"/><circle cx="188" cy="160" r="10" fill="${ROUGE}"/></g>`);
+
+export const DESSIN_SOURCES = cadre(300, 220,
+  `<rect x="46" y="22" width="150" height="178" rx="8" fill="var(--d-lilac)" transform="rotate(-7 121 111)"/>` +
+  `<rect x="70" y="20" width="152" height="182" rx="8" fill="${P}"/>` +
+  `<path d="M90 52h80M90 80h112M90 104h112M90 128h66" stroke="${T}" stroke-width="7" stroke-linecap="round"/>` +
+  `<g fill="none" stroke="${T}" stroke-width="10" stroke-linecap="round"><circle cx="196" cy="140" r="38" fill="var(--d-sky)"/><path d="M224 168l34 34"/></g>`);

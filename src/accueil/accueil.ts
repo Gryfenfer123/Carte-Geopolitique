@@ -3,17 +3,19 @@
 import { doitAfficher } from "./accueilModel";
 import type { construirePage } from "./page";
 import type { PaysDuGlobe } from "./globe";
+import type { VueCarte } from "./envol";
 
 const ICONE = '<svg class="icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg>';
 
 const cliquer = (selecteur: string): void => document.querySelector<HTMLElement>(selecteur)?.click();
 
-export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; echec: () => void }): void {
+export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; vue: () => VueCarte; echec: () => void }): void {
   const racine = document.createElement("div");
   racine.id = "accueil";
   racine.hidden = true;
   let page: Promise<ReturnType<typeof construirePage>> | null = null;
   let sortie = 0;
+  let annulerEnvol: (() => void) | null = null;
 
   const recherche = document.getElementById("search")!;
   const maison = recherche.parentElement!; // place de la recherche sur la carte
@@ -23,28 +25,46 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; echec: (
     champ.dispatchEvent(new Event("input"));
   };
 
-  function sortir(depuisLeGlobe = false): void {
-    if (racine.hidden || racine.classList.contains("sort")) return;
-    maison.appendChild(recherche);
-    document.body.classList.remove("accueil-ouvert"); // la carte réapparaît derrière, avant la fin de l'effet
-    void page?.then((p) => p.globe.arreter());
-    const fini = () => { racine.hidden = true; racine.classList.remove("sort", "plonge"); };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fini();
-    racine.classList.add("sort");
-    racine.classList.toggle("plonge", depuisLeGlobe);
-    sortie = window.setTimeout(fini, depuisLeGlobe ? 900 : 260);
+  const fini = () => { racine.hidden = true; racine.classList.remove("sort", "envol"); };
+  const decouvrirCarte = () => { maison.appendChild(recherche); document.body.classList.remove("accueil-ouvert"); };
+
+  /** `versLaCarte` : par le globe ou « Carte », le monde se déroule ; sinon un simple fondu vers ce qui a été choisi. */
+  function sortir(versLaCarte = false): void {
+    if (racine.hidden || racine.classList.contains("sort") || racine.classList.contains("envol")) return;
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    void (page ?? Promise.resolve(null)).then(async (p) => {
+      const anime = versLaCarte && !calme && p?.envol.pret();
+      if (!p || !anime) {
+        void p?.globe.arreter();
+        decouvrirCarte();
+        if (calme) return fini();
+        racine.classList.add("sort");
+        sortie = window.setTimeout(fini, 260);
+        return;
+      }
+      racine.classList.add("envol");
+      racine.scrollTo({ top: 0, behavior: "smooth" });
+      const disque = p.toile.getBoundingClientRect();
+      const style = getComputedStyle(p.toile);
+      const rotation = await p.globe.arreter();
+      if (!racine.classList.contains("envol")) return;
+      annulerEnvol = p.envol.jouer({ disque, rotation, style }, deps.vue(), () => { decouvrirCarte(); fini(); });
+    });
   }
 
   function ouvrir(): void {
     window.clearTimeout(sortie);
-    racine.classList.remove("sort", "plonge");
+    annulerEnvol?.();
+    annulerEnvol = null;
+    racine.classList.remove("sort", "envol");
     document.body.classList.add("accueil-ouvert");
     racine.hidden = false;
     racine.scrollTop = 0;
     page ??= import("./page").then((m) => m.construirePage(racine, {
       pays: deps.pays,
-      entrer: sortir,
+      entrer: () => sortir(true),
       encyclopedie: () => { sortir(); cliquer("#notions-btn"); },
+      sources: () => { sortir(); cliquer("#info-btn"); },
       compte: () => cliquer("#auth-trigger"),
     }));
     page.then((p) => {
