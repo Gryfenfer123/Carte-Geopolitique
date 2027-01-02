@@ -52,6 +52,7 @@
     "test:accueil": "node --experimental-strip-types scripts/tests/accueil.test.mjs",
     "test:langues": "node scripts/test-langues.mjs",
     "test:plans": "node --experimental-strip-types scripts/test-plans.mjs",
+    "test:recherche": "node --experimental-strip-types scripts/tests/recherche.test.mjs",
     "test:liens": "node --experimental-strip-types scripts/test-liens.ts"
   },
   "devDependencies": {

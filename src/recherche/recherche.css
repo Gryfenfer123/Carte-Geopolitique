@@ -1,0 +1,42 @@
+/* Résultats de la recherche (src/recherche/panneau.ts). La barre et la largeur du panneau restent dans design/shell.css et accueil/accueil.css. */
+#search-results button { appearance: none; border: 0; background: transparent; color: var(--d-ink); cursor: pointer; text-align: left; }
+
+#search-results .rech-filtres {
+  position: sticky; top: -6px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px;
+  margin: -6px -6px 2px; padding: 10px 10px 8px; background: var(--d-paper);
+}
+#search-results .rech-filtre { padding: 5px 9px; border-radius: var(--d-r-pill); background: var(--d-paper-2); font: 600 11.5px/1.1 var(--font-ui); }
+#search-results .rech-filtre:hover { background: var(--d-sel); color: var(--d-on-sel); }
+#search-results .rech-filtre[aria-pressed="true"] { background: var(--d-btn-bg); color: var(--d-btn-fg); }
+
+#search-results .rech-resultat { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 6px; border-radius: var(--d-r-s); }
+#search-results .rech-resultat + .rech-resultat { border-top: 1px dashed var(--d-line); }
+#search-results .rech-resultat:hover, #search-results .rech-resultat:focus-visible { background: var(--d-paper-2); }
+#search-results .rech-mots { min-width: 0; flex: 1; }
+#search-results .rech-mots b, #search-results .rech-mots small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#search-results .rech-mots b { font: 700 13px/1.25 var(--font-ui); }
+#search-results .rech-mots small { margin-top: 2px; font: 500 11.5px/1.3 var(--font-ui); color: var(--d-ink-2); }
+
+.rech-timbre { --c: var(--d-sky); flex: none; width: 32px; height: 32px; filter: drop-shadow(0 1px 1.5px rgba(var(--d-sh), 0.4)); }
+.rech-timbre[data-famille="pays"], .rech-timbre[data-famille="dossier"] { --c: var(--d-butter); }
+.rech-timbre[data-famille="texte"], .rech-timbre[data-famille="historique"] { --c: var(--d-lilac); }
+.rech-timbre[data-famille="arbre"] { --c: var(--d-sage); }
+.rech-timbre[data-famille="personnage"] { --c: var(--d-coral); }
+.rech-timbre[data-famille="groupe"], .rech-timbre[data-famille="autre"] { --c: var(--d-pink); }
+.rech-timbre i { --r: 1.1px; --s: 4.6px; box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; border: 3px solid #fffbf2; background: var(--c); }
+.rech-timbre svg { width: 17px; height: 17px; fill: none; stroke: var(--d-trait); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+#search-results .rech-vide { margin: 8px 8px 6px; font: 600 13px/1.4 var(--font-ui); color: var(--d-ink); overflow-wrap: anywhere; }
+#search-results .rech-idees { margin: 4px 0 0; padding: 9px 8px 6px; border-top: 1px dashed var(--d-line); font: 500 11.5px/1.6 var(--font-ui); color: var(--d-ink-2); }
+#search-results .rech-idee { padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+#search-results .rech-idee:hover { color: var(--d-tampon); }
+
+/* Sur l'accueil, la barre est plus grande : les résultats suivent. */
+.ac-chercher #search-results { padding: 8px; max-height: min(46vh, 420px); }
+.ac-chercher .rech-mots b { font-size: 15px; }
+.ac-chercher .rech-mots small, .ac-chercher #search-results .rech-filtre, .ac-chercher #search-results .rech-idees { font-size: 13px; }
+.ac-chercher .rech-timbre { width: 40px; height: 40px; }
+.ac-chercher .rech-timbre svg { width: 22px; height: 22px; }
+
+/* L'invitation à la visite s'efface tant que les résultats sont ouverts : elle les recouvrait. */
+body:has(.ac-chercher #search-results.open) [aria-label="Première visite"] { visibility: hidden; }

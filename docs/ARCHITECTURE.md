@@ -72,6 +72,7 @@ périmé : des copies à la racine étaient ignorées par le build).
 | `indicators.ts` | Indicateurs (carte colorée + valeurs dans la fiche), depuis les JSON statiques | 560 |
 | `links.ts` / `linkIndex.ts` | Liens entre pays/groupes (**masqués**, `fonctionsMasquees.ts` : ne pas supprimer sans Martin) ; index global de toutes les entités nommées | 916 / 194 |
 | `imagesTexte/` | Images insérées dans les textes : `regles.ts` (ce qui peut être enregistré, utilisé par `sanitize.ts`), `figure.ts`, `editeur.ts`, `dialogue.ts`, `bibliotheque.ts`, `images.css`. Stockées dans le bucket `dossier-photos`, jamais en base64 | ≈ 700 |
+| `recherche/` | Recherche du haut de page : `correspondance.ts` (sans DOM : tolérance de saisie, classement, familles, idées), `panneau.ts` (affichage des résultats), `recherche.css` | 250 |
 | `search.ts` | Barre de recherche (noms + contenu des dossiers) ; collecte des sources citées (dossiers, frises, règnes, hémicycles) pour la page « Sources » | 800 |
 | `sourcesIntegrees.ts` | Sources de données intégrées au code (USGS, Frankfurter, UNESCO, Cliopatria…), listées dans la page « Sources » | 22 |
 | `sources/` | Page « Sources » plein écran : `page.ts` (affichage, recherche), `categories.ts` (catégories, leurs explications, classement ; sans DOM). Les tableaux de `docs/sources/*.md` sont publiés sur le site via `scripts/registres-sources.ts` (module `virtual:registres-sources`, chargé à l'ouverture seulement). **Nouveau registre → l'ajouter à `REGISTRES` dans `categories.ts`.** | 450 |

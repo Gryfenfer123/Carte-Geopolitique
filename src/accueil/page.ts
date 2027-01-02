@@ -94,7 +94,7 @@ export function construirePage(racine: HTMLElement, actions: ActionsAccueil) {
   racine.querySelector("form")!.addEventListener("submit", (e) => {
     e.preventDefault();
     window.setTimeout(() => { // la recherche attend 180 ms après la dernière lettre : on laisse arriver les bons résultats
-      const premier = racine.querySelector<HTMLElement>("#search-results button");
+      const premier = racine.querySelector<HTMLElement>("#search-results .rech-resultat");
       if (premier) premier.click();
       else racine.querySelector<HTMLElement>("#search-input")?.focus();
     }, 220);

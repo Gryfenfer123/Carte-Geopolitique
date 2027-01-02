@@ -31,13 +31,10 @@ import { ensureLinkIndexLoaded, getLinkIndexCache, isLinkIndexFresh, isLinkIndex
 import { tamponMemoire } from "./memoireDonnees";
 import { afficherSources } from "./sources/page";
 import { chargerEtats, etatsCharges, trouverEtats } from "./rechercheHistorique";
+import { chercher, normalizeSearch } from "./recherche/correspondance";
+import { afficherResultats } from "./recherche/panneau";
 
-export function normalizeSearch(s: string): string {
-  return (s || "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
-}
+export { normalizeSearch };
 
 export type StaticSearchKind = "country" | "port" | "strait" | "pipeline" | "base" | "cable" | "capital";
 export type StaticSearchEntry = {
@@ -51,7 +48,7 @@ export type StaticSearchEntry = {
 type GroupLite = { id: string; name: string; color: string; members: Set<string>; countLabel?: string };
 type LinkEntityKindLite = "country" | "group";
 
-const ENTRY_TYPE_LABEL_FR: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle", frise: "Frise chronologique" };
+const ENTRY_TYPE_LABEL_FR: Record<string, string> = { text: "Texte", photo: "Photo", link: "Lien", hemicycle: "Hémicycle", frise: "Frise chronologique", genealogy: "Arbre généalogique" };
 
 // Texte affiché comme titre d'une entrée de dossier — porté à l'identique
 // de dossierEntryDisplayTitle() (~10186).
@@ -90,7 +87,7 @@ type DossierEntryRow = {
   id: string;
   owner_type: DossierOwnerKind;
   owner_id: string;
-  type: "text" | "photo" | "link" | "hemicycle" | "frise";
+  type: "text" | "photo" | "link" | "hemicycle" | "frise" | "genealogy";
   title: string | null;
   body_html: string | null;
   caption: string | null;
@@ -141,6 +138,7 @@ export type UnifiedSearchResult =
       ownerId: string;
       categoryId: string | null;
       sectionId: string;
+      vide: boolean;
     }
   | {
       kind: "link";
@@ -164,6 +162,8 @@ export type UnifiedSearchResult =
       sectionId: string | null;
       entryId: string;
       snippet: string;
+      entryType: string;
+      pistes: string[]; // « Essayez aussi »
       status: "draft" | "published";
     }
   | { kind: "etat-historique"; id: string; label: string; sub: string; matchText: string; meta: number; annee: number }
@@ -180,6 +180,7 @@ export type UnifiedSearchResult =
       ownerType: string;
       ownerId: string;
       memberId: string;
+      pistes: string[];
     };
 
 const auCalme = (action: () => unknown) =>
@@ -207,6 +208,8 @@ export function initSearchSystem(deps: {
   // fiche — même fonction que ficheDeps.openGenealogyMember (src/main.ts),
   // réutilisée ici pour le résultat de recherche "genealogy-member".
   openGenealogyMember: (ownerType: string, ownerId: string, memberId: string) => Promise<void> | void;
+  ouvrirArbre: (entryId: string) => unknown;
+  ouvrirFrise: (entryId: string) => unknown;
   /** Ouvre la carte historique sur un État. */
   ouvrirEtatHistorique: (meta: number, annee: number) => void;
 }) {
@@ -256,7 +259,7 @@ export function initSearchSystem(deps: {
             .select(
               "id, owner_type, owner_id, type, title, body_html, caption, link_label, link_url, hemicycle_data, category_id, section_id, tags, favorite, status, sources"
             )
-            .in("type", ["text", "photo", "link", "hemicycle"])
+            .in("type", ["text", "photo", "link", "hemicycle", "frise", "genealogy"])
             .order("id")
             .range(a, b)
         ),
@@ -304,6 +307,8 @@ export function initSearchSystem(deps: {
   // trouvable via buildDossierEntryEntries).
   function buildSectionEntries(): UnifiedSearchResult[] {
     if (!dossierIndexCache) return [];
+    // Rubriques où il n'y a encore rien (ni fiche, ni sous-rubrique) : elles passent en dernier dans les résultats.
+    const remplies = new Set<string | null>([...dossierIndexCache.entries.map((e) => e.section_id), ...dossierIndexCache.sections.map((s) => s.parent_section_id)]);
     return dossierIndexCache.sections.map((s) => {
       const catName = categoryName(s.category_id);
       const ownerLabel = ownerLabelFor(s.owner_type, s.owner_id);
@@ -319,6 +324,7 @@ export function initSearchSystem(deps: {
         ownerId: s.owner_id,
         categoryId: s.category_id,
         sectionId: s.id,
+        vide: !remplies.has(s.id),
       };
     });
   }
@@ -386,6 +392,8 @@ export function initSearchSystem(deps: {
       sectionId: row.section_id,
       entryId: row.id,
       snippet: excerpt,
+      entryType: row.type,
+      pistes: [secName ?? "", ownerLabel],
       status: row.status,
     };
   }
@@ -405,6 +413,7 @@ export function initSearchSystem(deps: {
     if (!dossierIndexCache) return [];
     const out: SourceCitation[] = [];
     dossierIndexCache.entries.forEach((row) => {
+      if (row.type === "frise") return; // lues à part, avec les règnes : loadFriseSourceCitations
       (row.sources || []).forEach((source) => {
         if (!source?.label) return;
         out.push({ entry: dossierEntryRowToResult(row), source, mots: (row.tags || []).join(" ") });
@@ -416,8 +425,7 @@ export function initSearchSystem(deps: {
     return out;
   }
   // Sources des frises chronologiques : la ligne « Sources » n'est plus affichée sous la frise (demande de Martin,
-  // 2026-12-29) ; elles sont regroupées ici avec les autres. Les frises ne sont pas dans l'index de recherche
-  // (type 'frise'), on les lit donc à part, uniquement pour cette page.
+  // 2026-12-29) ; elles sont regroupées ici avec les autres, avec celles de leurs règnes.
   async function loadFriseSourceCitations(): Promise<SourceCitation[]> {
     const res = await fetchAll<DossierEntryRow>((a, b) =>
       supabase
@@ -476,17 +484,20 @@ export function initSearchSystem(deps: {
   // src/linkIndex.ts (déjà chargé pour l'auto-lien de texte/le rattachement
   // bidirectionnel), pas de requête Supabase dédiée ici.
   function buildGenealogyMemberEntries(): UnifiedSearchResult[] {
+    const arbres = new Map((dossierIndexCache?.entries ?? []).filter((e) => e.type === "genealogy").map((e) => [e.id, e.title || ""]));
     return getLinkIndexCache().members.map((m) => {
-      const ownerLabel = deps.getOwnerLabel(m.owner_type as DossierOwnerKind, m.owner_id) || "Arbre généalogique";
+      const arbre = (m.owner_type === "entry" && arbres.get(m.owner_id)) || "";
+      const ownerLabel = arbre || deps.getOwnerLabel(m.owner_type as DossierOwnerKind, m.owner_id) || "";
       return {
         kind: "genealogy-member" as const,
         id: m.id,
         label: m.name || "Sans nom",
-        sub: "Personne · arbre de " + ownerLabel,
+        sub: "Personnage" + (arbre ? " · arbre « " + arbre + " »" : ownerLabel && " · arbre de " + ownerLabel),
         matchText: normalizeSearch([m.name || "", ownerLabel].filter(Boolean).join(" ")),
         ownerType: m.owner_type,
         ownerId: m.owner_id,
         memberId: m.id,
+        pistes: [ownerLabel],
       };
     });
   }
@@ -525,6 +536,8 @@ export function initSearchSystem(deps: {
       return;
     }
     if (entry.kind === "dossier-entry") {
+      if (entry.entryType === "genealogy") return deps.ouvrirArbre(entry.entryId);
+      if (entry.entryType === "frise") return deps.ouvrirFrise(entry.entryId);
       if (entry.ownerType === "country") await deps.openCountryDossierByIso(entry.ownerId);
       else if (entry.ownerType === "group") await deps.openGroupDossier(entry.ownerId, entry.ownerLabel);
       else if (entry.ownerType === "encyclopedie") await deps.openEncyclopedieDossier();
@@ -559,37 +572,33 @@ export function initSearchSystem(deps: {
   // ===========================================================================
   // Barre de recherche unifiée du haut de carte — #search-input/
   // #search-results, déjà présents dans le DOM (main.ts, panneau flottant
-  // "#search"). Menu déroulant à plat, 10 résultats max, toujours actif.
+  // "#search"). Correspondances et affichage : src/recherche/.
   // ===========================================================================
   const topInput = document.getElementById("search-input") as HTMLInputElement | null;
   const topResults = document.getElementById("search-results");
   const topWrap = document.getElementById("search");
 
+  // Proposées quand rien n'est trouvé, si elles mènent bien quelque part.
+  const IDEES = ["Capétiens", "Histoire de France", "Assemblée nationale", "Union européenne", "Canal de Suez"];
+
   function runTopSearch() {
     if (!topInput || !topResults) return;
-    const q = normalizeSearch(topInput.value.trim());
-    topResults.innerHTML = "";
+    const saisie = topInput.value;
+    const q = normalizeSearch(saisie).trim();
     if (!q) {
+      topResults.replaceChildren();
       topResults.classList.remove("open");
       return;
     }
-    if (!dossierIndexCache && !dossierIndexLoading) {
-      ensureDossierIndexLoaded().then(() => {
-        if (normalizeSearch(topInput.value.trim()) === q) runTopSearch();
-      });
-    }
-    if (!isLinkIndexLoaded()) {
-      void ensureLinkIndexLoaded(supabase).then(() => {
-        if (normalizeSearch(topInput.value.trim()) === q) runTopSearch();
-      });
-    }
-    if (!etatsCharges()) {
-      void chargerEtats().then(() => {
-        if (normalizeSearch(topInput.value.trim()) === q) runTopSearch();
-      }, () => {});
-    }
-    // Quatre places gardées aux États de la carte historique, pour qu'ils ne soient pas chassés par les dossiers.
-    const historiques = trouverEtats(q, 4).map((e): UnifiedSearchResult => ({
+    const relancer = () => {
+      if (topInput.value === saisie) runTopSearch();
+    };
+    const aCharger: Promise<unknown>[] = [];
+    if (!dossierIndexCache) aCharger.push(ensureDossierIndexLoaded());
+    if (!isLinkIndexLoaded()) aCharger.push(ensureLinkIndexLoaded(supabase));
+    if (!etatsCharges()) aCharger.push(chargerEtats());
+    aCharger.forEach((p) => void p.then(relancer, () => {}));
+    const historiques = trouverEtats(saisie, 4).map((e): UnifiedSearchResult => ({
       kind: "etat-historique",
       id: "etat-" + e.meta,
       label: e.nom,
@@ -598,30 +607,25 @@ export function initSearchSystem(deps: {
       meta: e.meta,
       annee: e.annee,
     }));
-    const matches = searchIndexAll()
-      .filter((e) => e.matchText.includes(q))
-      .slice(0, 10 - historiques.length)
-      .concat(historiques);
-    if (!matches.length) {
-      topResults.classList.remove("open");
-      return;
-    }
-    matches.forEach((entry) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.appendChild(document.createTextNode(entry.label));
-      const sub = document.createElement("span");
-      sub.className = "search-sub";
-      sub.textContent = entry.sub;
-      btn.appendChild(sub);
-      btn.addEventListener("click", () => {
-        selectResult(entry);
+    const pages = searchIndexAll();
+    const resultats = chercher(pages, saisie);
+    afficherResultats(topResults, {
+      saisie,
+      resultats,
+      historiques,
+      chargement: !dossierIndexCache || !isLinkIndexLoaded(),
+      secours: resultats.length || historiques.length ? [] : IDEES.filter((i) => chercher(pages, i).length).slice(0, 3),
+      choisir: (entry) => {
+        void selectResult(entry);
         topResults.classList.remove("open");
         topInput.value = entry.label;
-      });
-      topResults.appendChild(btn);
+      },
+      essayer: (texte) => {
+        topInput.value = texte;
+        topInput.focus();
+        runTopSearch();
+      },
     });
-    topResults.classList.add("open");
   }
 
   if (topInput && topResults) {
@@ -634,7 +638,7 @@ export function initSearchSystem(deps: {
       if (e.key === "Escape") topResults.classList.remove("open");
     });
     document.addEventListener("click", (e) => {
-      if (topWrap && !topWrap.contains(e.target as Node)) topResults.classList.remove("open");
+      if (topWrap && !e.composedPath().includes(topWrap)) topResults.classList.remove("open");
     });
     // Index chargé dès qu'on clique dans la barre de recherche (et non plus à
     // l'ouverture du site : plusieurs Mo pour un visiteur qui ne cherche rien).
