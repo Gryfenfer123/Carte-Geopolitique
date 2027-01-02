@@ -2,7 +2,7 @@
 // Un clic sur une ligne ouvre la fiche du pays.
 import { FONCTIONS, classement, totalDepenses, type DonneesSalaire } from "./comparaisonSalaireModel";
 import { INDICATEURS, classementMonde, type DonneesMonde } from "./niveauVieModel";
-import { champ, el, nombre } from "./budgetsOutils";
+import { el, nombre } from "./budgetsOutils";
 
 export const valeurMonde = (v: number, unite: string) => `${nombre(v, unite === "$" || Number.isInteger(v) ? 0 : 1)} ${unite}`;
 
@@ -19,7 +19,9 @@ export function creerNiveauMonde(nomPays: (iso: string) => string, connu: (iso: 
   groupe("Budget de l'État (sur 100 dépensés)", FONCTIONS.map((f, i) => [`poste:${i}`, f]));
   groupe("Budget de l'État (total)", [["total", "Dépenses publiques en % du PIB"]]);
   const liste = el("div");
-  element.append(champ("Classer tous les pays selon", choisir), liste);
+  const champ = el("label", "bdg-champ");
+  champ.append(el("span", "", "Classer tous les pays selon"), choisir);
+  element.append(champ, liste);
 
   let d: DonneesSalaire | null = null;
   let m: DonneesMonde | null = null;
