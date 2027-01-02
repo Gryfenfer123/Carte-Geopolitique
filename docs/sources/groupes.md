@@ -370,3 +370,14 @@ Source de référence : l'organisation elle-même (1 source suffit). Faits repri
 | OIM | Cook | 175 sur le site, 174 chez nous | https://www.iom.int/member-states |
 
 **Point non tranché (OIM).** La page officielle liste encore le Nicaragua. La FAO a enregistré son départ (effet au 4 février 2026, https://faolex.fao.org/treaty/docs/CSL000328.pdf) ; pour l'OIM, le retrait a été notifié le 28 février 2025 mais sa date d'effet n'a pas été lue sur un document officiel. Rien n'a été modifié.
+
+## Changements du 1er janvier 2027 (groupes_v16, exécutée le 02/01/2027 — consultées le 01/01/2027)
+
+Retraits de l'UNESCO au 31/12/2026 (192 membres = 194 moins deux ; la liste officielle mise à jour par l'UNESCO n'a pas été consultée) :
+- UNESCO — retrait du Nicaragua, effet au 31/12/2026 — https://www.unesco.org/en/articles/unesco-statement-following-nicaraguas-decision-withdraw-organization — fiable
+- UNESCO — retrait des États-Unis, effet fin décembre 2026 — https://www.unesco.org/en/articles/withdrawal-united-states-america-unesco-statement-audrey-azoulay-director-general — fiable
+- APA — retrait des États-Unis effectif le 31/12/2026 — https://en.apa.az/america/us-withdraws-from-unesco-for-third-time-in-its-history-545596 — presse (fiabilité moyenne)
+
+Conseil de sécurité 2027 :
+- ONU, communiqué GA/12762 (élus à compter du 1er janvier 2027, sortants au 31/12/2026) — https://press.un.org/en/2026/ga12762.doc.htm — fiable (référence)
+- Bibliothèque de l'ONU — membres du Conseil de sécurité (composition 2027) — https://research.un.org/en/unmembers/scmembers — fiable (référence)
