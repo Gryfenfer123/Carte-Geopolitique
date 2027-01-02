@@ -17,7 +17,7 @@
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--surface-border);
   background: var(--surface); color: var(--text); font-size: 20px; line-height: 1;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); transition: opacity 120ms ease, transform 120ms ease;
+  box-shadow: 0 4px 14px rgba(var(--d-sh), 0.35); transition: opacity 120ms ease, transform 120ms ease;
 }
 .dossier-theme-nav-btn:hover:not(:disabled) { transform: translateY(-1px); }
 .dossier-theme-nav-btn:disabled { opacity: 0.3; cursor: default; }
@@ -57,7 +57,7 @@
 
 #dossier-summary-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin-bottom: 8px; }
 .dossier-summary-card, .dsc-new-card {
-  appearance: none; border: 1px solid var(--surface-border); border-radius: 12px; overflow: hidden;
+  appearance: none; border: 1px solid var(--surface-border); border-radius: var(--d-r-l); overflow: hidden;
   background: var(--surface); cursor: pointer; text-align: left; padding: 0; color: var(--text);
   display: flex; flex-direction: column; font-family: inherit;
 }
@@ -85,11 +85,11 @@
    au lieu de laisser un trou (ancien bug : right:62px fixe même seul). */
 .dsc-banner-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 6px; z-index: 2; }
 .dsc-menu-btn, .dsc-del-btn, .dsc-image-btn {
-  appearance: none; border: none; border-radius: 6px;
-  background: rgba(5, 8, 16, 0.55); color: #fff; width: 24px; height: 24px; cursor: pointer; font-size: 11px;
+  appearance: none; border: none; border-radius: var(--d-r-s);
+  background: rgba(var(--d-sh), 0.6); color: #fff; width: 24px; height: 24px; cursor: pointer; font-size: 11px;
   display: flex; align-items: center; justify-content: center;
 }
-.dsc-menu-btn:hover, .dsc-del-btn:hover, .dsc-image-btn:hover { background: rgba(5, 8, 16, 0.8); }
+.dsc-menu-btn:hover, .dsc-del-btn:hover, .dsc-image-btn:hover { background: rgba(var(--d-sh), 0.85); }
 /* --- Image + cadrage des bannières de catégorie/section (schema_v10.sql,
    src/dossier.ts::attachBannerDragReframe) — glisser directement sur une
    bannière qui a une image (pas de bouton dédié) règle son
@@ -98,8 +98,8 @@
 .dsc-banner.reframing { cursor: grabbing; }
 .dsc-reframe-label {
   position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
-  background: rgba(5, 8, 16, 0.75); color: #fff; font-size: 10.5px; padding: 3px 9px;
-  border-radius: 10px; pointer-events: none; white-space: nowrap; z-index: 2;
+  background: rgba(var(--d-sh), 0.75); color: #fff; font-size: 10.5px; padding: 3px 9px;
+  border-radius: var(--d-r-m); pointer-events: none; white-space: nowrap; z-index: 2;
 }
 /* Padding/texte des cartes de dossier agrandis (demande "tout soit plus
    grand") — valeurs modestement augmentées, pas un redesign. */
@@ -123,16 +123,16 @@
 #dossier-photo-status { font-size: 12px; color: var(--text-dim); min-height: 16px; margin-bottom: 10px; }
 .dossier-cat-select {
   width: auto; max-width: 220px; font-size: 12.5px; padding: 7px 9px; font-family: inherit;
-  color: var(--text); background-color: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
+  color: var(--text); background-color: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--d-r-m);
 }
 .dossier-form {
   display: none; flex-direction: column; gap: 8px; border: 1px solid var(--surface-border);
-  border-radius: 10px; padding: 14px; margin: 12px 0; background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--d-r-m); padding: 14px; margin: 12px 0; background: var(--d-well);
 }
 .dossier-form.open { display: flex; }
 .dossier-form input[type="text"], .dossier-form select {
   width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13.5px; color: var(--text);
-  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 8px 10px;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--d-r-m); padding: 8px 10px;
 }
 .dossier-form select option { background-color: var(--surface); color: var(--text); }
 .dossier-form-actions { display: flex; gap: 8px; align-items: center; }

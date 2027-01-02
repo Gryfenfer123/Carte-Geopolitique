@@ -17,7 +17,7 @@
   position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
   width: min(420px, calc(100vw - 32px));
   background: var(--surface); border: 1px solid var(--surface-border);
-  border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
+  border-radius: var(--d-r-m); padding: 18px; z-index: 22; overflow-y: auto;
   backdrop-filter: blur(6px); display: none;
 }
 #fiche-panel.open { display: block; }
@@ -32,13 +32,13 @@
   position: absolute; top: calc(var(--header-h, 64px) + 16px); right: 16px; bottom: 110px;
   width: min(420px, calc(100vw - 32px));
   background: var(--surface); border: 1px solid var(--surface-border);
-  border-radius: 10px; padding: 18px; z-index: 22; overflow-y: auto;
+  border-radius: var(--d-r-m); padding: 18px; z-index: 22; overflow-y: auto;
   backdrop-filter: blur(6px); display: none;
 }
 .panel.side-panel.open { display: block; }
 .panel.side-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
 #fiche-panel h2 { font-family: var(--font-display); font-size: 17px; margin: 0 26px 4px 0; color: var(--accent); }
-.fiche-subtitle { margin: -2px 0 12px; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.04em; }
+.fiche-subtitle { margin: -2px 0 12px; font-size: 12px; }
 /* Étendu de "#fiche-panel input/textarea" à TOUT .panel.side-panel (demande
    de Martin, 2026-10-03 : "Dans les arbres généalogiques, sur la fiche des
    personnes, les zones d'écritures sont en blanc" — #gen-member-panel est
@@ -49,8 +49,8 @@
 .panel.side-panel input[type="text"], .panel.side-panel textarea, .panel.side-panel select,
 #fiche-panel input[type="text"], #fiche-panel textarea, #fiche-panel select {
   width: 100%; box-sizing: border-box; font: 13px var(--font-ui);
-  color: var(--text); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
-  border-radius: 7px; padding: 7px 9px; resize: vertical;
+  color: var(--text); background: var(--d-well); border: 1px solid var(--surface-border);
+  border-radius: var(--d-r-m); padding: 7px 9px; resize: vertical;
 }
 .panel.side-panel input:focus, .panel.side-panel textarea:focus, .panel.side-panel select:focus,
 #fiche-panel input:focus, #fiche-panel textarea:focus, #fiche-panel select:focus { outline: none; border-color: var(--accent); }
@@ -81,7 +81,7 @@
 .fiche-poi-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 .fiche-poi-row { display: flex; align-items: center; gap: 4px; }
 .fiche-poi-name {
-  flex: 1; text-align: left; appearance: none; border: 1px solid var(--surface-border); border-radius: 7px;
+  flex: 1; text-align: left; appearance: none; border: 1px solid var(--surface-border); border-radius: var(--d-r-m);
   background: var(--surface); color: var(--text); font: 12.5px var(--font-ui); padding: 6px 9px; cursor: pointer;
 }
 .fiche-poi-name:hover { border-color: var(--accent); color: var(--accent); }
@@ -105,19 +105,19 @@
    d'initialisation des modules. */
 #custom-dialog-overlay {
   display: none; position: fixed; inset: 0; z-index: 20100;
-  background: rgba(2, 4, 8, 0.6); align-items: center; justify-content: center;
+  background: rgba(var(--d-sh), 0.55); align-items: center; justify-content: center;
 }
 #custom-dialog-overlay.open { display: flex; }
 #custom-dialog-box {
-  background: var(--surface); color: var(--text); border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); padding: 20px 22px;
+  background: var(--surface); color: var(--text); border-radius: var(--d-r-l);
+  box-shadow: 0 20px 60px rgba(var(--d-sh), 0.5); padding: 20px 22px;
   width: 340px; max-width: 90vw; font-family: var(--font-ui);
   border: 1px solid var(--surface-border);
 }
 #custom-dialog-message { font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; white-space: pre-line; }
 #custom-dialog-input {
   width: 100%; box-sizing: border-box; font: 13.5px var(--font-ui); color: var(--text);
-  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--d-r-m);
   padding: 8px 10px; margin-bottom: 14px;
 }
 #custom-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }

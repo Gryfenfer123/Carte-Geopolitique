@@ -3,7 +3,7 @@
   position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 15000;
   display: flex; align-items: stretch; max-width: min(520px, calc(100vw - 24px));
   background: var(--surface, #fff); color: var(--text, #111); border: 1px solid var(--d-line, rgba(0,0,0,.2)); border-radius: 999px;
-  box-shadow: 0 6px 22px rgba(0,0,0,.22); overflow: hidden;
+  box-shadow: 0 6px 22px rgba(var(--d-sh), 0.22); overflow: hidden;
 }
 #retour-lecture[hidden] { display: none; }
 #retour-lecture button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }

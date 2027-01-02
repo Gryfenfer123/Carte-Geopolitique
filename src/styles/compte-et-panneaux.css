@@ -7,7 +7,7 @@
   max-width: calc(100vw - 32px);
   background: var(--surface);
   border: 1px solid var(--surface-border);
-  border-radius: 10px;
+  border-radius: var(--d-r-m);
   padding: 16px;
   /* Écran « Mon compte » plus long que la fenêtre : on fait défiler le panneau (sinon le bas est inaccessible). */
   max-height: calc(100vh - 76px);
@@ -20,7 +20,7 @@
      invisible pour l'utilisateur, qui a l'impression que rien ne se passe. */
   z-index: 10600;
   backdrop-filter: blur(6px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px rgba(var(--d-sh), 0.5);
 }
 
 .auth-panel h3 {
@@ -60,10 +60,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .auth-form input,
@@ -74,7 +72,7 @@
   letter-spacing: normal;
   background: var(--surface);
   border: 1px solid var(--surface-border);
-  border-radius: 6px;
+  border-radius: var(--d-r-s);
   padding: 7px 9px;
   color: var(--text);
 }
@@ -98,7 +96,7 @@
   background: var(--accent);
   color: var(--d-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--d-r-s);
   padding: 8px 12px;
   cursor: pointer;
   transition: opacity 0.15s;
@@ -140,9 +138,7 @@
 }
 
 .role-tag {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-size: 12px;
   color: var(--text-dim);
   border: 1px solid var(--surface-border);
   border-radius: 999px;
@@ -184,9 +180,9 @@
 }
 
 .entry-item {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--d-well);
   border: 1px solid var(--surface-border);
-  border-radius: 6px;
+  border-radius: var(--d-r-s);
   padding: 8px 10px;
 }
 

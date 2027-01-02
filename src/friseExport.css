@@ -1,8 +1,8 @@
 /* Fenêtre « Exporter en PDF » des frises. */
-#frise-export-voile { position: fixed; inset: 0; z-index: 20000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(14, 18, 40, 0.5); }
-.frise-export { display: flex; flex-direction: column; gap: 10px; width: min(420px, 100%); max-height: 100%; overflow: auto; padding: 22px; border-radius: 14px; background: var(--d-card, #fffaf1); color: var(--d-ink, #1b2346); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); font-family: var(--font-ui, sans-serif); }
-.frise-export h3 { margin: 0 0 4px; font-size: 19px; }
-.frise-export button { cursor: pointer; padding: 12px 14px; border: 1.5px solid var(--d-line-2, #d9cfba); border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; }
+#frise-export-voile { position: fixed; inset: 0; z-index: 20000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(var(--d-sh), 0.55); }
+.frise-export { display: flex; flex-direction: column; gap: 10px; width: min(420px, 100%); max-height: 100%; overflow: auto; padding: 22px; border-radius: var(--d-r-l); background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); font-family: var(--font-ui, sans-serif); }
+.frise-export h3 { margin: 0 0 4px; font: 700 20px/1.2 var(--font-display); }
+.frise-export button { cursor: pointer; padding: 12px 14px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); background: transparent; color: inherit; font: inherit; text-align: left; }
 .frise-export button:hover:not(:disabled) { border-color: currentColor; }
 .frise-export button:disabled { opacity: 0.5; cursor: progress; }
 .frise-export button strong { display: block; font-size: 15px; }

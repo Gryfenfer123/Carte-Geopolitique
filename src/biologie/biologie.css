@@ -19,7 +19,7 @@
 .bio-liste { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 24px; }
 .bio-voile { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 20, 40, 0.35); }
 .bio-voile[hidden] { display: none; }
-.bio-fenetre { display: flex; flex-direction: column; width: min(600px, 100%); max-height: 80vh; border-radius: var(--d-r-l); background: var(--d-paper); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3); }
+.bio-fenetre { display: flex; flex-direction: column; width: min(600px, 100%); max-height: 80vh; border-radius: var(--d-r-l); background: var(--d-paper); box-shadow: 0 18px 50px rgba(var(--d-sh), 0.3); }
 .bio-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--d-line-2); }
 .bio-titre { margin: 0; font: 700 22px/1.2 var(--font-display); }
 .bio-corps { overflow: auto; padding: 6px 22px 22px; line-height: 1.55; }
@@ -38,7 +38,7 @@
 .bio-choisi { filter: drop-shadow(0 0 5px #ff9d00) drop-shadow(0 0 3px #ff9d00); }
 .bio-legende { margin: 0 16px 24px; padding: 14px 18px 18px; border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-l); background: var(--d-paper); box-shadow: var(--d-elev-1); }
 .bio-legende h2 { margin: 0; font: 700 20px/1.2 var(--font-display); }
-.bio-legende h3 { margin: 14px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--d-ink-2); }
+.bio-legende h3 { margin: 14px 0 8px; font-size: 12px; color: var(--d-ink-2); }
 .bio-legende div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 8px; }
 .bio-legende button { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; text-align: left; font: 600 13px/1.25 var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-m); cursor: pointer; }
 .bio-legende button:hover { border-color: var(--d-ink); }

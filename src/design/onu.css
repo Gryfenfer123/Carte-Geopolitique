@@ -1,6 +1,6 @@
 /* Maintien de la paix de l'ONU : casques sur la carte, légende et boutons du dossier. Bleu ONU = #418fde. */
 .onu-casque { background: none; border: 0; display: inline-block; cursor: pointer; }
-.onu-casque svg { width: 20px; height: 20px; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.onu-casque svg { width: 20px; height: 20px; display: block; filter: drop-shadow(0 1px 1px rgba(var(--d-sh), 0.55)); }
 .onu-casque path { fill: #418fde; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
 .onu-casque.fini path { fill: #dbe9f8; stroke: #2f6397; }
 .onu-casque:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; border-radius: 4px; }

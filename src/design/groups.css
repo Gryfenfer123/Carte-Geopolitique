@@ -13,17 +13,17 @@
 }
 .gd-search:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 1px; }
 .gd-clear {
-  display: block; width: 100%; margin: 0 0 10px; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+  display: block; width: 100%; margin: 0 0 10px; padding: 7px 12px; border-radius: var(--d-r-m); cursor: pointer;
   border: 1px dashed var(--d-line-2); background: transparent; color: var(--d-ink-2); font: inherit; font-size: 12.5px;
 }
 .gd-clear:hover { background: var(--d-paper-2); color: var(--d-ink); }
 .gd-empty { color: var(--d-ink-2); font-size: 13px; padding: 8px 2px; }
 
 /* ---------- familles ---------- */
-.gd-family { margin: 0 0 8px; border-radius: 12px; background: var(--d-paper-2); }
+.gd-family { margin: 0 0 8px; border-radius: var(--d-r-l); background: var(--d-paper-2); }
 .gd-family-title {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
-  padding: 10px 12px; border-radius: 12px; user-select: none;
+  padding: 10px 12px; border-radius: var(--d-r-l); user-select: none;
 }
 .gd-family-title::-webkit-details-marker { display: none; }
 .gd-family-title::before {
@@ -31,7 +31,7 @@
   transform: rotate(-45deg); transition: transform .15s; flex: none; margin-right: 2px;
 }
 .gd-family[open] > .gd-family-title::before { transform: rotate(45deg); }
-.gd-family-name { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); flex: 1; }
+.gd-family-name { font-size: 12px; font-weight: 700; color: var(--d-ink-2); flex: 1; }
 .gd-family-count { font-size: 11px; color: var(--d-ink-2); background: var(--d-paper); border-radius: 999px; padding: 1px 8px; }
 .gd-family-title:focus-visible { outline: 2px solid var(--d-accent); }
 
@@ -39,7 +39,7 @@
 .gd-row { display: flex; align-items: center; gap: 2px; padding: 0 6px 4px 6px; }
 .gd-open {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
-  padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--d-ink); font: inherit;
+  padding: 9px 10px; border-radius: var(--d-r-m); border: 1px solid transparent; background: transparent; color: var(--d-ink); font: inherit;
 }
 .gd-open:hover { background: var(--d-paper); border-color: var(--d-line); }
 .gd-open:focus-visible, .gd-eye:focus-visible { outline: 2px solid var(--d-accent); }
@@ -61,7 +61,7 @@
 }
 .gd-back:hover { color: var(--d-ink); text-decoration: underline; }
 .gd-head { margin-bottom: 12px; }
-.gd-kicker { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); margin-bottom: 4px; }
+.gd-kicker { font-size: 12px; font-weight: 700; color: var(--d-ink-2); margin-bottom: 4px; }
 .gd-title { font-family: var(--font-display); font-size: 24px; line-height: 1.15; margin: 0; color: var(--d-ink); }
 .gd-total { margin-top: 4px; font-size: 13px; color: var(--d-ink-2); }
 .gd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -102,11 +102,11 @@ path.group-highlight-near { fill-opacity: 0.12; stroke-dasharray: 5 3; }
 
 /* ---------- en-tête de la page d'une organisation ---------- */
 #group-hero {
-  margin: 0 0 22px; padding: 20px 22px; border-radius: 16px; background: var(--d-paper-2);
+  margin: 0 0 22px; padding: 20px 22px; border-radius: var(--d-r-l); background: var(--d-paper-2);
   border: 1px solid var(--d-line); box-shadow: var(--d-elev-1);
 }
 #group-hero[hidden] { display: none; }
-.gh-kicker { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--d-ink-2); margin-bottom: 10px; }
+.gh-kicker { font-size: 12px; font-weight: 700; color: var(--d-ink-2); margin-bottom: 10px; }
 .gh-stats { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 24px; margin-bottom: 16px; }
 .gh-actuel { display: flex; flex-wrap: wrap; gap: 10px 28px; min-width: 0; flex: 1 1 auto; }
 /* Donnée historique : à droite, séparée par un filet en pointillé, alignée à droite sur la même ligne de base que les chiffres actuels. */
@@ -136,7 +136,7 @@ path.group-highlight-near { fill-opacity: 0.12; stroke-dasharray: 5 3; }
    La couleur de l'organisation arrive par --gc (donnée). body[data-group-style] choisit l'aspect.
    ===================================================================== */
 .gd-styles { margin: 0 0 12px; }
-.gd-styles-title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--d-ink-2); margin-bottom: 6px; }
+.gd-styles-title { font-size: 12px; font-weight: 700; color: var(--d-ink-2); margin-bottom: 6px; }
 .gd-style-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .gd-style-chip {
   font: inherit; font-size: 12.5px; cursor: pointer; padding: 5px 11px; border-radius: 999px;
@@ -190,13 +190,13 @@ body[data-group-style="drapeaux"] path.group-highlight-near2 { stroke-dasharray:
   /* Carte unique des organisations affichées : le nom de chacune sert de titre à sa légende.
      Alignée sur le haut du menu de gauche et des panneaux (y = 80px), juste à droite du menu. */
   position: fixed; left: 142px; top: 80px; z-index: 600; width: 218px; max-height: calc(100vh - 170px); overflow: auto;
-  background: var(--d-paper); color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: 12px;
-  padding: 8px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 12px;
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-l);
+  padding: 8px 12px; box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim); font-size: 12px;
 }
 .group-legend[hidden] { display: none; }
 .gl-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1.5px solid var(--d-line); }
 .gl-org + .gl-org { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line); }
-.gl-title { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--font-display, serif); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.gl-title { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--font-display, serif); margin-bottom: 4px; }
 .gl-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--d-paper), 0 0 0 3px var(--d-line); }
 .gl-row { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
 .gl-swatch { width: 16px; height: 11px; border-radius: 3px; background: var(--gc); border: 1.8px solid var(--gc); flex: none; }
@@ -208,7 +208,7 @@ body[data-group-style="drapeaux"] .gl-swatch:not(.near) { background: repeating-
 /* ---------- retour depuis la fiche d'un pays ---------- */
 .gd-backbar {
   display: block; width: 100%; text-align: left; margin: 0 0 10px; padding: 8px 12px;
-  border: 1.5px solid var(--d-line); border-radius: 10px;
+  border: 1.5px solid var(--d-line); border-radius: var(--d-r-m);
   background: var(--d-well); color: var(--d-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .gd-backbar:hover { text-decoration: underline; }
@@ -232,14 +232,14 @@ body.groups-focus #theme-toggle,
 body.groups-focus #readonly-toggle-btn { display: none !important; }
 
 /* Panneau : classement et « Apparence de la carte » (demande de Martin, 2026-12-31) */
-.gd-axis { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--d-line); border-radius: 8px; overflow: hidden; }
+.gd-axis { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--d-line-2); border-radius: var(--d-r-pill); overflow: hidden; }
 .gd-axis-btn { flex: 1; padding: 6px 8px; font: inherit; font-size: 12.5px; background: transparent; color: var(--d-ink-2); border: 0; cursor: pointer; }
-.gd-axis-btn[aria-pressed="true"] { background: var(--d-paper-2); color: var(--d-ink); font-weight: 600; }
+.gd-axis-btn[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); font-weight: 600; }
 .gd-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin: 0 0 10px; }
 .gd-appearance { flex: 1; min-width: 0; }
-.gd-appearance-btn { padding: 6px 10px; font: inherit; font-size: 12.5px; background: transparent; color: var(--d-ink); border: 1px solid var(--d-line); border-radius: 8px; cursor: pointer; }
-.gd-appearance-btn:hover, .gd-appearance-btn[aria-expanded="true"] { background: var(--d-paper-2); }
-.gd-appearance-btn[aria-pressed="true"] { border-color: var(--d-accent); background: var(--d-paper-2); font-weight: 600; }
+.gd-appearance-btn { padding: 6px 10px; font: inherit; font-size: 12.5px; background: var(--d-paper-2); color: var(--d-ink); border: 1px solid var(--d-line-2); border-radius: var(--d-r-pill); cursor: pointer; }
+.gd-appearance-btn:hover, .gd-appearance-btn[aria-expanded="true"] { background: var(--d-hover); }
+.gd-appearance-btn[aria-pressed="true"] { border-color: transparent; background: var(--d-sel); color: var(--d-on-sel); font-weight: 600; }
 .gd-appearance-btn:focus-visible, .gd-axis-btn:focus-visible { outline: 2px solid var(--d-accent); outline-offset: -2px; }
 .gd-appearance .gd-styles { margin: 10px 0 0; }
 .gd-count { text-align: right; white-space: nowrap; line-height: 1.25; }

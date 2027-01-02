@@ -2,7 +2,7 @@
 #bio-outil .sei-onglets { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; padding: 8px 16px 12px; overflow-x: auto; background: var(--d-paper-2); }
 #bio-outil .bio-voile { z-index: 5; } /* la fenêtre passe au-dessus des onglets */
 .sei-onglet { flex: none; padding: 9px 16px; font: 700 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper); border: 1.5px solid var(--d-line-2); border-radius: var(--d-r-pill); cursor: pointer; }
-.sei-onglet[aria-selected="true"] { color: var(--d-paper); background: var(--d-ink); border-color: var(--d-ink); }
+.sei-onglet[aria-selected="true"] { color: var(--d-on-sel); background: var(--d-sel); border-color: var(--d-sel); }
 .sei-ailleurs > .bio-scene, .sei-ailleurs > .bio-aide, .sei-ailleurs > .bio-legende, .sei-ailleurs > .oz-barre { display: none; }
 .sei-partie { max-width: 1400px; margin: 0 auto; padding: 0 16px 28px; }
 .sei-partie > h2 { margin: 6px 0 4px; font: 700 24px/1.2 var(--font-display); }
@@ -13,7 +13,7 @@
 .sei-cadre svg { display: block; width: 100%; height: auto; }
 .sei-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
 .sei-commandes button { height: 40px; margin: 0; padding: 0 16px; }
-.sei-commandes [aria-pressed="true"] { background: var(--d-ink); color: var(--d-paper); }
+.sei-commandes [aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); }
 .sei-duo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 980px) { .sei-duo { grid-template-columns: minmax(0, 1fr); } }
 /* Légende et cartes : une pastille de la couleur de l'élément sur le dessin. */

@@ -50,7 +50,7 @@
   margin: 1.8em 0; padding: 4px 0 4px 26px; border-left: 4px solid var(--d-sky);
   font-style: italic; font-size: 1.1em; color: var(--d-ink-2);
 }
-#dossier-entry-read-view.est-article #dossier-read-body a { color: inherit; text-decoration: underline; text-decoration-color: #5b9bd5; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+#dossier-entry-read-view.est-article #dossier-read-body a { color: inherit; text-decoration: underline; text-decoration-color: var(--d-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
 #dossier-entry-read-view.est-article #dossier-read-body a:hover { background: color-mix(in srgb, var(--d-sky) 40%, transparent); }
 #dossier-entry-read-view.est-article #dossier-read-body hr { width: 80px; margin: 2.4em auto; border-top: 2px solid var(--d-line); }
 :root[data-theme="nuit"] #dossier-read-body span[style*="color"]:not(:has(span[style*="color"])) { filter: brightness(1.45); }

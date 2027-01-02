@@ -5,7 +5,7 @@
 
 #dossier-view .dossier-entry.carte-fiche {
   position: relative; overflow: hidden; justify-content: flex-start; gap: 0; min-height: 0;
-  padding: 44px 18px 16px; border-radius: 12px; border: 1px solid var(--d-line-2); background: var(--d-paper);
+  padding: 44px 18px 16px; border-radius: var(--d-r-l); border: 1px solid var(--d-line-2); background: var(--d-paper);
   box-shadow: 0 1px 2px rgba(var(--d-sh), 0.1);
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
@@ -36,14 +36,14 @@
 .carte-fiche .cf-intro { margin: 7px 0 0; font: 400 13px/1.45 var(--font-ui); color: var(--d-ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* ── Image propre à la fiche : drapeau, logo, portrait (jamais déformés) ── */
-.carte-fiche .cf-medaillon { flex: none; display: block; overflow: hidden; border-radius: 6px; background: var(--d-paper-2); box-shadow: 0 0 0 1px var(--d-line-2); }
+.carte-fiche .cf-medaillon { flex: none; display: block; overflow: hidden; border-radius: var(--d-r-s); background: var(--d-paper-2); box-shadow: 0 0 0 1px var(--d-line-2); }
 .carte-fiche .cf-medaillon > * { display: block; width: 100%; height: 100%; }
 .carte-fiche .cf-medaillon svg { width: 100%; height: 100%; display: block; }
 .carte-fiche .cf-med-drapeau, .carte-fiche .cf-med-drapeau-org { width: 64px; aspect-ratio: 4 / 3; }
 .carte-fiche .cf-med-drapeau-org img { object-fit: contain; }
 .carte-fiche .cf-med-logo { width: 64px; height: 64px; padding: 6px; background: #fff; }
 .carte-fiche .cf-med-logo img { object-fit: contain; }
-.carte-fiche .cf-med-portrait { width: 56px; height: 70px; border-radius: 8px; }
+.carte-fiche .cf-med-portrait { width: 56px; height: 70px; border-radius: var(--d-r-m); }
 .carte-fiche .cf-med-portrait img { object-fit: cover; }
 
 /* ── Couverture (texte) ou photographie : bandeau pleine largeur en haut ── */
@@ -80,16 +80,16 @@
 
 /* ── Outils d'édition : toujours en haut à droite, un seul groupe compact ── */
 #dossier-view .carte-fiche .cf-outils {
-  position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9px;
+  position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--d-r-m);
   background: color-mix(in srgb, var(--d-paper) 94%, transparent); box-shadow: 0 0 0 1px var(--d-line-2), 0 1px 4px rgba(var(--d-sh), 0.12);
   opacity: 0; transition: opacity 140ms ease;
 }
 #dossier-view .carte-fiche:is(:hover, :focus-within) .cf-outils { opacity: 1; }
 @media (hover: none) { #dossier-view .carte-fiche .cf-outils { opacity: 1; } }
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history) {
-  position: static; opacity: 1; width: 26px; height: 26px; border-radius: 7px; color: var(--d-ink-2);
+  position: static; opacity: 1; width: 26px; height: 26px; border-radius: var(--d-r-m); color: var(--d-ink-2);
 }
-#dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):hover { background: var(--d-ink); color: var(--d-paper); }
+#dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):hover { background: var(--d-btn-bg); color: var(--d-btn-fg); }
 #dossier-view .carte-fiche .cf-outils :is(.entry-del, .entry-edit, .entry-replace-photo, .entry-history):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
 #dossier-view .carte-fiche .cf-outils svg { width: 15px; height: 15px; stroke-width: 1.6; }
 
@@ -114,10 +114,10 @@
 #dossier-view .dossier-entry.cf-ouverture.frise .frise-open-icon { margin: 0 auto; } /* le pictogramme reste, centré au-dessus du titre */
 #dossier-view .dossier-entry.cf-ouverture.frise .frise-open-sub {
   display: inline-block; align-self: center; margin-top: 8px; padding: 3px 14px; text-align: center;
-  font: 700 11.5px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--d-ink);
+  font: 700 12px var(--font-ui); color: var(--d-ink);
   border-radius: var(--d-r-pill); box-shadow: inset 0 0 0 1.5px var(--d-line);
 }
-#dossier-view .dossier-entry.cf-ouverture.frise:hover .frise-open-sub { background: var(--d-ink); color: var(--d-paper); box-shadow: none; }
+#dossier-view .dossier-entry.cf-ouverture.frise:hover .frise-open-sub { background: var(--d-btn-bg); color: var(--d-btn-fg); box-shadow: none; }
 @media (max-width: 520px) {
   #dossier-view .dossier-entry.cf-ouverture.frise { padding-left: 56px; padding-right: 56px; }
 }

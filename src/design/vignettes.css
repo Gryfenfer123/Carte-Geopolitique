@@ -1,0 +1,25 @@
+/* ===========================================================================
+   Vignettes de thèmes (dossier d'un pays, encyclopédie) : de vrais timbres, avec les mêmes dents que les fiches latérales.
+   Le papier dentelé est posé derrière la carte (::before) : le masque n'entame ainsi ni les boutons, ni le contour
+   de sélection au clavier. L'ombre suit les dents (drop-shadow). La vignette « Ajouter » reste une carte en pointillé.
+   =========================================================================== */
+.dossier-summary-card:not(.dsc-new-card) {
+  position: relative; isolation: isolate; overflow: visible; padding: 12px 12px 3px; border-radius: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 1px 0 rgba(var(--d-sh), 0.22)) drop-shadow(0 3px 5px rgba(var(--d-sh), 0.2));
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.dossier-summary-card:not(.dsc-new-card):hover {
+  box-shadow: none; filter: drop-shadow(0 1px 0 rgba(var(--d-sh), 0.26)) drop-shadow(0 8px 12px rgba(var(--d-sh), 0.28));
+}
+:root[data-theme="nuit"] .dossier-summary-card:not(.dsc-new-card) { filter: drop-shadow(0 0 0.6px rgba(243, 235, 221, 0.7)) drop-shadow(0 4px 7px rgba(var(--d-sh), 0.45)); }
+.dossier-summary-card:not(.dsc-new-card)::before {
+  --r: 3px; --s: 11px; --dent: #0000 var(--r), #000 calc(var(--r) + 0.6px);
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--d-paper);
+  mask-image:
+    radial-gradient(circle at 50% 0, var(--dent)), radial-gradient(circle at 50% 100%, var(--dent)),
+    radial-gradient(circle at 0 50%, var(--dent)), radial-gradient(circle at 100% 50%, var(--dent));
+  mask-size: var(--s) 100%, var(--s) 100%, 100% var(--s), 100% var(--s);
+  mask-position: 0 0, 0 100%, 0 0, 100% 0;
+  mask-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+  mask-composite: intersect;
+}

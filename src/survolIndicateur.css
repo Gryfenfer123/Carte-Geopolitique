@@ -1,7 +1,7 @@
 /* Valeur de l'indicateur au survol (#tooltip) et à l'appui (écran tactile). */
 #tooltip.avec-indicateur, .survol-epingle {
   display: flex; flex-direction: column; gap: 2px; text-align: left; white-space: normal;
-  width: max-content; max-width: min(260px, calc(100vw - 32px)); border-radius: 12px; padding: 9px 13px;
+  width: max-content; max-width: min(260px, calc(100vw - 32px)); border-radius: var(--d-r-l); padding: 9px 13px;
 }
 .survol-epingle {
   position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 20000; cursor: pointer;
