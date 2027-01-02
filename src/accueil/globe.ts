@@ -2,7 +2,7 @@
 // se fait pivoter à la souris et annonce le pays survolé (demandes de Martin, 2026-12-31).
 // Fluidité : le dessin se fait dans un fil à part (globe.worker.ts) ; la page ne fait que lui transmettre la souris.
 import { onThemeChange } from "../design/theme";
-import { moteurGlobe, type Ordre, type PaysDuGlobe } from "./globeDessin";
+import { moteurGlobe, type Message, type Ordre, type PaysDuGlobe } from "./globeDessin";
 
 export type { PaysDuGlobe };
 export type Globe = {
@@ -12,11 +12,13 @@ export type Globe = {
   /** Vrai si le dernier appui a fait pivoter le globe (ce n'était donc pas un clic). */
   aPivote(): boolean;
   demarrer(): void;
-  arreter(): void;
+  /** Arrête le globe et renvoie son orientation, en degrés. */
+  arreter(): Promise<number[]>;
 };
 
 export function creerGlobe(toile: HTMLCanvasElement, options: { survol: (nom: string) => void }): Globe {
-  const envoyer = brancher(toile, options.survol);
+  let arrete: ((rotation: number[]) => void) | null = null;
+  const envoyer = brancher(toile, (m) => { if (typeof m === "string") options.survol(m); else { arrete?.(m); arrete = null; } });
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   let appui: { x: number; y: number } | null = null;
   let pivote = false;
@@ -62,15 +64,15 @@ export function creerGlobe(toile: HTMLCanvasElement, options: { survol: (nom: st
     ajouterGlaces: (banquise, glaces) => envoyer({ type: "glaces", banquise, glaces }),
     aPivote: () => pivote,
     demarrer() { lireApparence(); envoyer({ type: "demarrer" }); },
-    arreter: () => envoyer({ type: "arreter" }),
+    arreter: () => new Promise<number[]>((ok) => { arrete = ok; envoyer({ type: "arreter" }); }),
   };
 }
 
 /** Confie le dessin à un fil à part ; sur un navigateur trop ancien, il reste dans la page. */
-function brancher(toile: HTMLCanvasElement, survol: (nom: string) => void): (o: Ordre) => void {
-  if (!toile.transferControlToOffscreen) return moteurGlobe(toile, survol);
+function brancher(toile: HTMLCanvasElement, dire: (m: Message) => void): (o: Ordre) => void {
+  if (!toile.transferControlToOffscreen) return moteurGlobe(toile, dire);
   const fil = new Worker(new URL("./globe.worker.ts", import.meta.url), { type: "module" });
-  fil.onmessage = (e: MessageEvent<string>) => survol(e.data);
+  fil.onmessage = (e: MessageEvent<Message>) => dire(e.data);
   const hors = toile.transferControlToOffscreen();
   fil.postMessage({ type: "toile", toile: hors }, [hors]);
   return (o) => fil.postMessage(o);

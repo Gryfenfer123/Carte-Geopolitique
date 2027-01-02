@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { doitAfficher, contourTimbreRond } from "../../src/accueil/accueilModel.ts";
 import { alleger, morceaux } from "../../src/accueil/globeModel.ts";
+import { decouper, placer } from "../../src/accueil/envolModel.ts";
 
 assert.equal(doitAfficher(""), true, "chaque arrivée : accueil");
 assert.equal(doitAfficher("#"), true, "« # » seul : accueil");
@@ -24,4 +25,15 @@ for (const sens of [carre, [...carre].reverse()]) {
 }
 const [coupe] = morceaux({ type: "Polygon", coordinates: [[[170, 0], [170, 10], [180, 10], [180, 0], [170, 0]]] });
 assert.ok(coupe.trait, "la couture du 180e méridien n'est pas tracée comme une frontière");
+const anneaux = decouper({ type: "Polygon", coordinates: [[[-175, 0], [-175, 10], [-165, 10], [-165, 0], [-175, 0]]] });
+assert.equal(anneaux.length, 2, "un pays à cheval sur le bord de la carte est coupé en deux");
+assert.ok(anneaux.every((a) => a.every(Number.isFinite)));
+const etat = { u: 0, ecart: 0, bascule: 0, x: 500, y: 400, rayon: 100, echelle: 200 };
+const p = [0, 0];
+assert.equal(placer(0, 0, etat, p), false);
+assert.deepEqual(p, [500, 400], "face à nous : au centre");
+assert.equal(placer(Math.PI, 0.1, etat, p), true, "face cachée");
+assert.ok(Math.abs(Math.hypot(p[0] - 500, p[1] - 400) - 100) < 1e-9, "rabattue sur le bord");
+placer(1, 0.5, { ...etat, u: 1 }, p);
+assert.ok(Math.abs(p[0] - 700) < 1e-9 && Math.abs(p[1] - (400 - 200 * Math.asinh(Math.tan(0.5)))) < 1e-9, "à l'arrivée : la carte plane");
 console.log("✔ accueil");
