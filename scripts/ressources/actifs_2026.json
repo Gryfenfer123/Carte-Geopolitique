@@ -1,0 +1,5551 @@
+[
+{
+"r":"barytine",
+"cle":"DZA0001",
+"n":"Boucaid Mine",
+"ll":[
+35.8914,
+1.6153
+],
+"pays":"Algérie",
+"ex":"Entreprise Nationale des Produits Miniers Non Ferreux et des Substances Utiles S.p.A. (ENOF)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"DZA0002",
+"n":"Draissa Mine",
+"ll":[
+31.599,
+-2.1037
+],
+"pays":"Algérie",
+"ex":"Société Nationale de la Baryte (ALBARYTE) S.p.A.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"DZA0004",
+"n":"Boucaid Mine",
+"ll":[
+35.8914,
+1.6153
+],
+"pays":"Algérie",
+"ex":"Société des Mines de Baryte d'Algérie S.p.A. (SOMIBAR)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"DZA0005",
+"n":"Mellal Mine",
+"ll":[
+34.6588,
+-1.5632
+],
+"pays":"Algérie",
+"ex":"Société des Mines de Baryte d'Algérie S.p.A. (SOMIBAR)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ARG0049",
+"n":"Salar del Cauchari-Olaroz Mine (Salar del Cauchari-Olaroz Project)",
+"ll":[
+-23.4269,
+-66.6473
+],
+"pays":"Argentine",
+"ex":"Minera Exar S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ARG0051",
+"n":"Salar de Olaroz plant",
+"ll":[
+-23.469,
+-66.6845
+],
+"pays":"Argentine",
+"ex":"Sales de Jujuy S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ARG0095",
+"n":"Tres Quebradas Project",
+"ll":[
+-27.4771,
+-68.6438
+],
+"pays":"Argentine",
+"ex":"Liex S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"AUS0011",
+"n":"Costerfield underground antimony-gold mine",
+"ll":[
+-36.8917,
+144.7995
+],
+"pays":"Australie",
+"ex":"AGD Mining",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"AUS0107",
+"n":"Nova-Bollinger Mine",
+"ll":[
+-31.8167,
+123.1841
+],
+"pays":"Australie",
+"ex":"IGO Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"AUS0109",
+"n":"Murrin Murrin open pit nickel-cobalt mine",
+"ll":[
+-28.7665,
+121.8923
+],
+"pays":"Australie",
+"ex":"Murrin Murrin Operations (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"AUS0224",
+"n":"Pilgangoora lithium-tantalum mine",
+"ll":[
+-21.0681,
+118.9
+],
+"pays":"Australie",
+"ex":"Pilbara Minerals Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"AUS0225",
+"n":"Wodgina Mine",
+"ll":[
+-21.1781,
+118.6768
+],
+"pays":"Australie",
+"ex":"MARBL Lithium Joint Venture",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"AUS0227",
+"n":"Greenbushes open pit/underground tantalite-spodumene mine",
+"ll":[
+-33.858,
+116.0657
+],
+"pays":"Australie",
+"ex":"Talison Lithium Australia (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"AUS0242",
+"n":"Woodie Woodie open pit manganese mine",
+"ll":[
+-21.6436,
+121.2382
+],
+"pays":"Australie",
+"ex":"Consolidated Minerals (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"AUS0224",
+"n":"Pilgangoora lithium-tantalum mine",
+"ll":[
+-21.0681,
+118.9
+],
+"pays":"Australie",
+"ex":"Pilbara Minerals Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"AUS0259",
+"n":"Phosphate Hill-Duchess open pit phosphate mine",
+"ll":[
+-21.8763,
+139.9671
+],
+"pays":"Australie",
+"ex":"Incitec Pivot Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"AUS0279",
+"n":"Jacinth-Ambrosia Mine",
+"ll":[
+-30.908,
+132.2226
+],
+"pays":"Australie",
+"ex":"Iluka Resources Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"AUS0285",
+"n":"Cooljarloo Mine",
+"ll":[
+-30.5933,
+115.3607
+],
+"pays":"Australie",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"AUS0286",
+"n":"Wonnerup open pit mine",
+"ll":[
+-33.6538,
+115.4506
+],
+"pays":"Australie",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"AUS0304",
+"n":"Thunderbird mineral sands mine",
+"ll":[
+-17.4284,
+122.9604
+],
+"pays":"Australie",
+"ex":"Kimberley Minerals Sands (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"AUS0291",
+"n":"Mount Carbine tungsten mine",
+"ll":[
+-16.5186,
+145.1277
+],
+"pays":"Australie",
+"ex":"EQ Resources Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"AUS0279",
+"n":"Jacinth-Ambrosia Mine",
+"ll":[
+-30.908,
+132.2226
+],
+"pays":"Australie",
+"ex":"Iluka Resources Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"AUS0285",
+"n":"Cooljarloo Mine",
+"ll":[
+-30.5933,
+115.3607
+],
+"pays":"Australie",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"AUS0286",
+"n":"Wonnerup open pit mine",
+"ll":[
+-33.6538,
+115.4506
+],
+"pays":"Australie",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"AUS0304",
+"n":"Thunderbird mineral sands mine",
+"ll":[
+-17.4284,
+122.9604
+],
+"pays":"Australie",
+"ex":"Kimberley Minerals Sands (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"AUT0106",
+"n":"Mine in Mittersill",
+"ll":[
+47.2259,
+12.4877
+],
+"pays":"Autriche",
+"ex":"Wolfram Bergbau und Hütten AG",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"BOL0001",
+"n":"San Antonio de Turiri Mine",
+"ll":[
+-19.1284,
+-65.87
+],
+"pays":"Bolivie",
+"ex":"AMG-Raptor Joint Venture",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"BOL0002",
+"n":"Caracota Mine",
+"ll":[
+-20.0967,
+-65.9164
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Unificada S.A. (EMUSA)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"BOL0003",
+"n":"Chilcobija Mine",
+"ll":[
+-20.0967,
+-65.9164
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Unificada S.A. (EMUSA)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0025",
+"n":"San Vicente Mine",
+"ll":[
+-21.2688,
+-66.3169
+],
+"pays":"Bolivie",
+"ex":"Compañía Minera Pan American Silver (Bolivia) S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0041",
+"n":"Bolivar Mine",
+"ll":[
+-18.4716,
+-66.8417
+],
+"pays":"Bolivie",
+"ex":"COMIBOL-SMI Joint Venture",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0042",
+"n":"Porco Mine",
+"ll":[
+-19.8142,
+-65.9847
+],
+"pays":"Bolivie",
+"ex":"COMIBOL-SMI Joint Venture",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0043",
+"n":"Colquiri Mine",
+"ll":[
+-17.3906,
+-67.1232
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Colquiri",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0044",
+"n":"Colquechaquita Mine",
+"ll":[
+-18.6976,
+-66.0161
+],
+"pays":"Bolivie",
+"ex":"Sinchi Wayra S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"indium",
+"cle":"BOL0046",
+"n":"Tres Amigos Mine",
+"ll":[
+-17.1498,
+-65.6698
+],
+"pays":"Bolivie",
+"ex":"Sinchi Wayra S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"BOL0109",
+"n":"Salar de Uyuni",
+"ll":[
+-20.5429,
+-67.378
+],
+"pays":"Bolivie",
+"ex":"Yacimientos de Litio Bolivianos (YLB) Corp.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"BOL0043",
+"n":"Colquiri Mine",
+"ll":[
+-17.3906,
+-67.1232
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Colquiri",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"BOL0095",
+"n":"Caracoles Mine",
+"ll":[
+-16.9863,
+-67.2767
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Barrosquira Ltda.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"BOL0096",
+"n":"Huanuni Mine",
+"ll":[
+-18.2754,
+-66.8245
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Huanuni",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0099",
+"n":"Himalaya Mine",
+"ll":[
+-16.626,
+-67.7561
+],
+"pays":"Bolivie",
+"ex":"Empresa Minera Himalaya",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0100",
+"n":"Bolsa Negra Mine",
+"ll":[
+-16.5559,
+-67.7938
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0102",
+"n":"Reconquistada Mine",
+"ll":[
+-16.3643,
+-67.8328
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0103",
+"n":"Chambilaya Mine",
+"ll":[
+-17.0632,
+-67.3058
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0104",
+"n":"Chicote Grande Mine",
+"ll":[
+-17.3179,
+-66.8614
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0105",
+"n":"Mercedes Mine",
+"ll":[
+-17.1982,
+-67.0611
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0106",
+"n":"San Antonio Mine",
+"ll":[
+-16.3246,
+-68.1511
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"BOL0107",
+"n":"Ucumarini Mine",
+"ll":[
+-15.8643,
+-68.6328
+],
+"pays":"Bolivie",
+"ex":"",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"BRA0092",
+"n":"Pedrinhas Mine",
+"ll":[
+-10.5436,
+-40.42
+],
+"pays":"Brésil",
+"ex":"Companhia de Ferro Ligas da Bahia S.A. (FERBASA)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"BRA0093",
+"n":"Ipueira Mine",
+"ll":[
+-10.3591,
+-39.7706
+],
+"pays":"Brésil",
+"ex":"Companhia de Ferro Ligas da Bahia S.A. (FERBASA)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"BRA0127",
+"n":"Cerro Azul Mines",
+"ll":[
+-24.9973,
+-49.4991
+],
+"pays":"Brésil",
+"ex":"Mineração Nossa Senhora do Carmo Ltda.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"BRA0147",
+"n":"Maiquinique Mine",
+"ll":[
+-15.7794,
+-40.3215
+],
+"pays":"Brésil",
+"ex":"Extrativa Metalquimica S/A",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"BRA0203",
+"n":"Urucum Mine",
+"ll":[
+-19.1993,
+-57.6324
+],
+"pays":"Brésil",
+"ex":"LHG Mining Corumbá S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"BRA0204",
+"n":"Morro da Mina MIne",
+"ll":[
+-20.6345,
+-43.769
+],
+"pays":"Brésil",
+"ex":"VDL Group",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"BRA0205",
+"n":"Mina do Azul Mine",
+"ll":[
+-6.1125,
+-50.301
+],
+"pays":"Brésil",
+"ex":"Vale S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"BRA0224",
+"n":"Araxa Barreiro Mine",
+"ll":[
+-19.8423,
+-46.8516
+],
+"pays":"Brésil",
+"ex":"Companhia Brasileira de Metalurgia e Mineração",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"BRA0225",
+"n":"Catalao Mine",
+"ll":[
+-18.138,
+-47.807
+],
+"pays":"Brésil",
+"ex":"Copebrás S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"BRA0124",
+"n":"Pitinga Mine",
+"ll":[
+-0.7584,
+-60.1046
+],
+"pays":"Brésil",
+"ex":"Mineração Taboca S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"BRA0259",
+"n":"Volta Grande (Mibra) Mine",
+"ll":[
+-21.0847,
+-44.5884
+],
+"pays":"Brésil",
+"ex":"AMG Mineração S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"BRA0243",
+"n":"Ouvidor Mine",
+"ll":[
+-18.1647,
+-47.8806
+],
+"pays":"Brésil",
+"ex":"Copebrás S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"BRA0238",
+"n":"Araxa open pit mine",
+"ll":[
+-19.8423,
+-46.8516
+],
+"pays":"Brésil",
+"ex":"Mosaic Co.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"BRA0240",
+"n":"Tapira open pit mine",
+"ll":[
+-19.8804,
+-46.8517
+],
+"pays":"Brésil",
+"ex":"Mosaic Co.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"BRA0241",
+"n":"Cajati open pit mine",
+"ll":[
+-24.7026,
+-48.1301
+],
+"pays":"Brésil",
+"ex":"Mosaic Co.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"BRA0242",
+"n":"Catalao Mine",
+"ll":[
+-18.138,
+-47.807
+],
+"pays":"Brésil",
+"ex":"Mosaic Co.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"BRA0124",
+"n":"Pitinga Mine",
+"ll":[
+-0.7584,
+-60.1046
+],
+"pays":"Brésil",
+"ex":"Mineração Taboca S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"vanadium",
+"cle":"BRA0277",
+"n":"Maracas Menchen Mine",
+"ll":[
+-13.7126,
+-40.6696
+],
+"pays":"Brésil",
+"ex":"Largo Resources Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"BRA0283",
+"n":"San Francisco de Itabapoana Mine",
+"ll":[
+-21.4127,
+-41.0067
+],
+"pays":"Brésil",
+"ex":"Indústrias Nucleares do Brasil S.A. (INB)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"BRA0284",
+"n":"Mataraca Mine",
+"ll":[
+-6.4945,
+-34.9775
+],
+"pays":"Brésil",
+"ex":"Millenium Inorganic Chemicals Mineração Ltda.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"MMR0002",
+"n":"Lyhamyar Mine",
+"ll":[
+20.7267,
+97.2274
+],
+"pays":"Birmanie",
+"ex":"Ruby Dragon Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"antimoine",
+"cle":"MMR0004",
+"n":"Tha Byu Mine",
+"ll":[
+15.6194,
+98.4067
+],
+"pays":"Birmanie",
+"ex":"Tha Byu Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"antimoine",
+"cle":"MMR0005",
+"n":"Dawfu Mine",
+"ll":[
+19.51,
+97.27
+],
+"pays":"Birmanie",
+"ex":"Thu Ya Kan Chun Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"MMR0097",
+"n":"Kanbauk Mine",
+"ll":[
+14.5821,
+98.0248
+],
+"pays":"Birmanie",
+"ex":"Kanbauk Tin Tungsten Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tungstene",
+"cle":"MMR0097",
+"n":"Kanbauk Mine",
+"ll":[
+14.5821,
+98.0248
+],
+"pays":"Birmanie",
+"ex":"Kanbauk Tin Tungsten Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tungstene",
+"cle":"MMR0098",
+"n":"Mawchi Mine",
+"ll":[
+18.82,
+97.15
+],
+"pays":"Birmanie",
+"ex":"Kayah State Mineral Production Co., Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CAN0053",
+"n":"Raglan Mine",
+"ll":[
+61.6872,
+-73.6811
+],
+"pays":"Canada",
+"ex":"Glencore plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CAN0054",
+"n":"Voisey's Bay Mine",
+"ll":[
+56.3341,
+-62.0998
+],
+"pays":"Canada",
+"ex":"Vale Newfoundland & Labrador Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CAN0056",
+"n":"Manitoba Operations Thompson Mine",
+"ll":[
+55.7095,
+-97.8845
+],
+"pays":"Canada",
+"ex":"Vale S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"CAN0169",
+"n":"North American Lithium Mine",
+"ll":[
+48.4075,
+-77.8186
+],
+"pays":"Canada",
+"ex":"North American Lithium Inc.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"CAN0070",
+"n":"Lac des Iles Mine",
+"ll":[
+49.1586,
+-89.6275
+],
+"pays":"Canada",
+"ex":"Impala Canada Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CHN0112",
+"n":"Kalatongke Mine",
+"ll":[
+46.7528,
+89.6788
+],
+"pays":"Chine",
+"ex":"Xinjiang Xinxin Mining Industry Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"CHN0492",
+"n":"Site in Qarhan Lake",
+"ll":[
+36.721,
+95.6337
+],
+"pays":"Chine",
+"ex":"Golmud Zangge Mining Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"CHN0494",
+"n":"Site in Xitai Ginel Salt Lake",
+"ll":[
+37.6883,
+93.5294
+],
+"pays":"Chine",
+"ex":"Qinghai CITIC Guoan Lithium Industry Development Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"CHN0496",
+"n":"Site in Xitai Ginel Salt Lake",
+"ll":[
+37.6883,
+93.5294
+],
+"pays":"Chine",
+"ex":"Qinghai Hengxinrong Lithium Technology Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"CHN0497",
+"n":"Site in Balun Mahai Lake",
+"ll":[
+38.03,
+94.22
+],
+"pays":"Chine",
+"ex":"Qinghai Jintai Lithium Industry Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"CHN0499",
+"n":"Site in Qarhan Lake",
+"ll":[
+36.721,
+95.6337
+],
+"pays":"Chine",
+"ex":"Qinghai Salt Lake Industry (Group) Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"CHN0500",
+"n":"Site in Lungmu Tso Salt Lake",
+"ll":[
+34.61,
+80.44
+],
+"pays":"Chine",
+"ex":"Tibet Guoneng Mining Development Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"CHN0501",
+"n":"Site in Zhabuye Salt Lake",
+"ll":[
+31.35,
+83.96
+],
+"pays":"Chine",
+"ex":"Tibet Mineral Development Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"CHN0502",
+"n":"Site in Maerkang",
+"ll":[
+31.91,
+102.21
+],
+"pays":"Chine",
+"ex":"Fujian Zhonghe Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"CHN0505",
+"n":"Site in Yelonggou",
+"ll":[
+31.7221,
+101.9542
+],
+"pays":"Chine",
+"ex":"Jinchuan Aoyinuo Mining Co. Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"CHN0900",
+"n":"Sandaozhuang Molybdenum-Tungsten Mine",
+"ll":[
+33.9206,
+111.4981
+],
+"pays":"Chine",
+"ex":"China Molybdenum Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tungstene",
+"cle":"CHN0906",
+"n":"Site in Dajishan",
+"ll":[
+24.6,
+114.37
+],
+"pays":"Chine",
+"ex":"Jiangxi Dajishan Tungsten Industry Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"CHN0907",
+"n":"Dangping Mine",
+"ll":[
+25.47,
+114.33
+],
+"pays":"Chine",
+"ex":"Jiangxi Dangping Tungsten Industry Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"CHN0909",
+"n":"Piaotang Mine",
+"ll":[
+25.41,
+114.38
+],
+"pays":"Chine",
+"ex":"Jiangxi Piaotang Tungsten Co. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"CHN0910",
+"n":"Site in Tieshanglong",
+"ll":[
+25.7382,
+115.5015
+],
+"pays":"Chine",
+"ex":"Jiangxi Tieshanlong Tungsten Co. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"COD0007",
+"n":"KOV Mine",
+"ll":[
+-10.7119,
+25.4211
+],
+"pays":"République démocratique du Congo",
+"ex":"Katanga Mining Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0008",
+"n":"KTO Mine",
+"ll":[
+-10.7222,
+25.4022
+],
+"pays":"République démocratique du Congo",
+"ex":"Katanga Mining Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0009",
+"n":"Mashamba East Mine",
+"ll":[
+-10.7433,
+25.3901
+],
+"pays":"République démocratique du Congo",
+"ex":"Katanga Mining Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0010",
+"n":"Mutanda Mine",
+"ll":[
+-10.7867,
+25.8097
+],
+"pays":"République démocratique du Congo",
+"ex":"Mutanda Mining SARL (MUMI)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0011",
+"n":"Tenke Fungurume Mine",
+"ll":[
+-10.5813,
+26.1865
+],
+"pays":"République démocratique du Congo",
+"ex":"Tenke Fungurume Mining SARL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0012",
+"n":"Mashamba West Mine",
+"ll":[
+-10.7418,
+25.3786
+],
+"pays":"République démocratique du Congo",
+"ex":"Sino-Congolaise des Mines SARL (Sicomines)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0015",
+"n":"Kolwezi Mine",
+"ll":[
+-10.7519,
+25.4179
+],
+"pays":"République démocratique du Congo",
+"ex":"La Compagnie Minière de Musonoie Global SAS",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0016",
+"n":"Kinsevere Mine",
+"ll":[
+-11.3604,
+27.5719
+],
+"pays":"République démocratique du Congo",
+"ex":"MMG Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0017",
+"n":"Ruashi Mine",
+"ll":[
+-11.6196,
+27.5501
+],
+"pays":"République démocratique du Congo",
+"ex":"Ruashi Mining SPRL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0019",
+"n":"Etoile Mine",
+"ll":[
+-11.6334,
+27.581
+],
+"pays":"République démocratique du Congo",
+"ex":"Chemaf SPRL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0140",
+"n":"Kisanfu Mine",
+"ll":[
+-10.7777,
+25.9734
+],
+"pays":"République démocratique du Congo",
+"ex":"CMOC Kisanfu Mining SARL",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0143",
+"n":"Kai Peng (Kipese) Mine",
+"ll":[
+-10.9643,
+26.6594
+],
+"pays":"République démocratique du Congo",
+"ex":"Kai Peng Mining Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0149",
+"n":"Kipoi Mine",
+"ll":[
+-11.1711,
+27.0086
+],
+"pays":"République démocratique du Congo",
+"ex":"Société d'Exploitation de Kipoi (SEK)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0152",
+"n":"Mine in Shituru",
+"ll":[
+-11.0072,
+26.7485
+],
+"pays":"République démocratique du Congo",
+"ex":"Divine Land Mining SARL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"COD0040",
+"n":"Kamfundwa Mine",
+"ll":[
+-10.8143,
+26.5893
+],
+"pays":"République démocratique du Congo",
+"ex":"Société Générale des Carrières et des Mines SA (Gécamines)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"CIV0012",
+"n":"Lauzoua-Mokta Mine",
+"ll":[
+5.3206,
+-5.3902
+],
+"pays":"Côte d'Ivoire",
+"ex":"Compagnie Minière du Littoral",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"CIV0014",
+"n":"Bondoukou Mine",
+"ll":[
+8.0642,
+-2.969
+],
+"pays":"Côte d'Ivoire",
+"ex":"Bondoukou Manganèse S.A.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CUB0007",
+"n":"Punta Gorda Mine",
+"ll":[
+20.6334,
+-74.8816
+],
+"pays":"Cuba",
+"ex":"Empresa de Níquel Comandante Ernesto Che Guevara",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"CUB0008",
+"n":"Moa Bay Mine",
+"ll":[
+20.6098,
+-74.9418
+],
+"pays":"Cuba",
+"ex":"Moa Nickel S.A.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"EGY0141",
+"n":"El Quseir Mines",
+"ll":[
+26.2224,
+34.1856
+],
+"pays":"Égypte",
+"ex":"El Nasr Mining Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"EGY0142",
+"n":"Abu Tartur Mine",
+"ll":[
+25.3738,
+30.1126
+],
+"pays":"Égypte",
+"ex":"Phosphate Misr Co. S.A.E. (PMC)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"FIN0003",
+"n":"Mine in Kemi",
+"ll":[
+65.7833,
+24.7144
+],
+"pays":"Finlande",
+"ex":"Outokumpu Chrome Oyj",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"FIN0004",
+"n":"Kevitsa Mine",
+"ll":[
+67.692,
+26.9456
+],
+"pays":"Finlande",
+"ex":"Boliden Kevitsa Mining Oy",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"FIN0005",
+"n":"Talvivaara Mine",
+"ll":[
+63.9715,
+27.9938
+],
+"pays":"Finlande",
+"ex":"Terrafame Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"FIN0004",
+"n":"Kevitsa Mine",
+"ll":[
+67.692,
+26.9456
+],
+"pays":"Finlande",
+"ex":"Boliden Kevitsa Mining Oy",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"GAB0007",
+"n":"M'Bembele Mine",
+"ll":[
+0.0151,
+10.7754
+],
+"pays":"Gabon",
+"ex":"Guangxi Jinmeng",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"GHA0030",
+"n":"Nsuta Mine",
+"ll":[
+5.2963,
+-2.0204
+],
+"pays":"Ghana",
+"ex":"Ghana Manganese Co., Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IND0353",
+"n":"Kalarangiatta Mine",
+"ll":[
+21.01,
+85.74
+],
+"pays":"Inde",
+"ex":"Ferro Alloys Corp. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IND0354",
+"n":"Ostapal Mine",
+"ll":[
+21.0624,
+85.7886
+],
+"pays":"Inde",
+"ex":"Ferro Alloys Corp. Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"IND0362",
+"n":"Saruabil Mine",
+"ll":[
+21.06,
+85.82
+],
+"pays":"Inde",
+"ex":"Tata Steel Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"IND0672",
+"n":"Dongargaon Mine",
+"ll":[
+20.06,
+79.28
+],
+"pays":"Inde",
+"ex":"Maharashtra State Mining Corp. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0766",
+"n":"Narayana Mine",
+"ll":[
+14.9919,
+76.6666
+],
+"pays":"Inde",
+"ex":"JSW Steel Co., Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0799",
+"n":"Khandbond Mine",
+"ll":[
+21.64,
+85.61
+],
+"pays":"Inde",
+"ex":"Tata Steel Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0849",
+"n":"Karekurchi Mine",
+"ll":[
+13.3401,
+76.715
+],
+"pays":"Inde",
+"ex":"Jayram Minerals",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0860",
+"n":"Balaghat Mine",
+"ll":[
+21.8456,
+80.2284
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IND0865",
+"n":"Tirodi Mine",
+"ll":[
+21.89,
+80.37
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0866",
+"n":"Ukwa Mine",
+"ll":[
+21.9726,
+80.4593
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IND0867",
+"n":"Chikla Mine",
+"ll":[
+21.16,
+79.75
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0868",
+"n":"Beldongri Mine",
+"ll":[
+21.14,
+79.08
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0869",
+"n":"Dongri Buzurg Mine",
+"ll":[
+21.16,
+79.75
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0870",
+"n":"Gumgaon Mine",
+"ll":[
+21.4071,
+78.985
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IND0871",
+"n":"Kandri Mine",
+"ll":[
+21.4121,
+79.2687
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IND0872",
+"n":"Munsar Mine",
+"ll":[
+21.4006,
+79.2805
+],
+"pays":"Inde",
+"ex":"MOIL",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IND0883",
+"n":"Mahulsukha Mine",
+"ll":[
+21.7926,
+85.1494
+],
+"pays":"Inde",
+"ex":"Patnaik Minerals (Pvt.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0898",
+"n":"Siljora Kalimati Mine",
+"ll":[
+21.885,
+85.3772
+],
+"pays":"Inde",
+"ex":"Rungta Sons (Pvt.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0909",
+"n":"SMIORE Deogiri Mine",
+"ll":[
+15.0001,
+76.5959
+],
+"pays":"Inde",
+"ex":"Sandur Manganese and Iron Ores Ltd. (SMIORE)",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0921",
+"n":"Bolani Mine",
+"ll":[
+22.1046,
+85.294
+],
+"pays":"Inde",
+"ex":"Steel Authority of India Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND0926",
+"n":"Joda West Mine",
+"ll":[
+22.0304,
+85.3978
+],
+"pays":"Inde",
+"ex":"Tata Steel Group",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"IND1188",
+"n":"Narayanposhi Mine",
+"ll":[
+21.93,
+85.24
+],
+"pays":"Inde",
+"ex":"JSW Steel Co., Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"IND0952",
+"n":"Jhabua Mine",
+"ll":[
+23.45,
+78.39
+],
+"pays":"Inde",
+"ex":"Madhya Pradesh State Mining Corp. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"IND0955",
+"n":"Jamarkotra Mine",
+"ll":[
+24.478,
+73.836
+],
+"pays":"Inde",
+"ex":"Rajasthan State Mines and Minerals Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"IDN0046",
+"n":"Sorowako Mine",
+"ll":[
+-2.5685,
+121.3795
+],
+"pays":"Indonésie",
+"ex":"PT Vale Indonesia Tbk",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"manganese",
+"cle":"IDN0096",
+"n":"Putra Indonesia Jaya Mine",
+"ll":[
+-10.2,
+123.55
+],
+"pays":"Indonésie",
+"ex":"Gulf Manganese Corp. Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"IRN0009",
+"n":"Haftehr Mine",
+"ll":[
+31.89,
+54.58
+],
+"pays":"Iran",
+"ex":"Iran Barite Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"IRN0010",
+"n":"Chenaroreh Mine",
+"ll":[
+34.67,
+50.11
+],
+"pays":"Iran",
+"ex":"Iran Barite Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"IRN0011",
+"n":"Tang Dozan Mines",
+"ll":[
+33.28,
+52.48
+],
+"pays":"Iran",
+"ex":"Iran Barite Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"IRN0012",
+"n":"Verben Mine",
+"ll":[
+36.07,
+49.91
+],
+"pays":"Iran",
+"ex":"Iran Barite Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0097",
+"n":"Faryab Mine",
+"ll":[
+27.82,
+57.28
+],
+"pays":"Iran",
+"ex":"Faryab Mining Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0099",
+"n":"Sabzan Mine",
+"ll":[
+28.1,
+57.23
+],
+"pays":"Iran",
+"ex":"Shahab Sang Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0100",
+"n":"Furumad Mine",
+"ll":[
+36.39,
+54.97
+],
+"pays":"Iran",
+"ex":"",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0102",
+"n":"Mir Mahmud Mine",
+"ll":[
+36.48,
+56.53
+],
+"pays":"Iran",
+"ex":"",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0103",
+"n":"Dumak Mine",
+"ll":[
+29.44,
+60.87
+],
+"pays":"Iran",
+"ex":"",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0094",
+"n":"Abdasht Mine",
+"ll":[
+28.7,
+57.17
+],
+"pays":"Iran",
+"ex":"Esfandaghe Mines Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"IRN0095",
+"n":"Suqan (Saboughan) Mine",
+"ll":[
+28.7,
+57.17
+],
+"pays":"Iran",
+"ex":"Esfandaghe Mines Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"IRN0015",
+"n":"Mine in Bandar Abbas",
+"ll":[
+27.18,
+56.23
+],
+"pays":"Iran",
+"ex":"Kani Goharan Kimia Co. (KGK)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"potasse",
+"cle":"IRN0289",
+"n":"Zanjan Mine",
+"ll":[
+36.57,
+48.48
+],
+"pays":"Iran",
+"ex":"Iran Potash Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"potasse",
+"cle":"IRN0290",
+"n":"Biabanak Mine",
+"ll":[
+33.7446,
+55.3413
+],
+"pays":"Iran",
+"ex":"Iran Potash Co.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"barytine",
+"cle":"KAZ0011",
+"n":"Kentobe Mine",
+"ll":[
+49.4063,
+76.1048
+],
+"pays":"Kazakhstan",
+"ex":"Mining Technology KZ LLP",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"KAZ0012",
+"n":"Kentobe Mine",
+"ll":[
+49.4063,
+76.1048
+],
+"pays":"Kazakhstan",
+"ex":"Orken LLP",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"MDG0006",
+"n":"Mine in Ambatovy",
+"ll":[
+-18.8563,
+48.297
+],
+"pays":"Madagascar",
+"ex":"Ambatovy Minerals S.A.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MDG0027",
+"n":"Gallois Mine",
+"ll":[
+-19.2302,
+48.9451
+],
+"pays":"Madagascar",
+"ex":"Etablissements Gallois S.A.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MDG0028",
+"n":"Sahamamy Mine",
+"ll":[
+-18.5683,
+48.9757
+],
+"pays":"Madagascar",
+"ex":"Tirupati Graphite plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"MLI0016",
+"n":"Goulamina Mine",
+"ll":[
+11.3455,
+-7.96
+],
+"pays":"Mali",
+"ex":"Lithium du Mali SA",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MEX0003",
+"n":"Galeana Mine",
+"ll":[
+24.7466,
+-100.0289
+],
+"pays":"Mexique",
+"ex":"Minerales y Arcillas, S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MEX0006",
+"n":"Mazatan Mine",
+"ll":[
+29.0171,
+-110.1461
+],
+"pays":"Mexique",
+"ex":"Barita de Sonora S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MEX0007",
+"n":"San Francisco del Huerto Mine",
+"ll":[
+25.6914,
+-103.1877
+],
+"pays":"Mexique",
+"ex":"Minerales y Arcillas, S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MEX0008",
+"n":"La Escondida Mine",
+"ll":[
+24.6412,
+-100.0233
+],
+"pays":"Mexique",
+"ex":"Minerales y Arcillas, S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MEX0009",
+"n":"Angelita Mine",
+"ll":[
+24.7466,
+-100.0289
+],
+"pays":"Mexique",
+"ex":"Minerales y Arcillas, S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"MEX0087",
+"n":"Las Cuevas Mine",
+"ll":[
+23.6751,
+-100.6983
+],
+"pays":"Mexique",
+"ex":"Mexichem Fluor, S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"MEX0088",
+"n":"La Sabina Mine",
+"ll":[
+27.8821,
+-101.512
+],
+"pays":"Mexique",
+"ex":"Fluorita de México S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MEX0109",
+"n":"Lourdes Mine",
+"ll":[
+28.4835,
+-110.6839
+],
+"pays":"Mexique",
+"ex":"Grafitos Mexicanos S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MEX0110",
+"n":"Topiyeca Mine",
+"ll":[
+27.458,
+-108.9363
+],
+"pays":"Mexique",
+"ex":"Grafitos Mexicanos S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MEX0111",
+"n":"San Juan Mine",
+"ll":[
+27.458,
+-108.9363
+],
+"pays":"Mexique",
+"ex":"Grafitos Mexicanos S.A. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"MEX0132",
+"n":"Molango Mine",
+"ll":[
+20.7862,
+-98.7247
+],
+"pays":"Mexique",
+"ex":"Compañía Minera Autlán S.A.B. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"MEX0133",
+"n":"Naopa Mine",
+"ll":[
+20.7862,
+-98.7247
+],
+"pays":"Mexique",
+"ex":"Compañía Minera Autlán S.A.B. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"MEX0134",
+"n":"Nonoalco Mine",
+"ll":[
+20.7862,
+-98.7247
+],
+"pays":"Mexique",
+"ex":"Compañía Minera Autlán S.A.B. de C.V.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"MEX0146",
+"n":"San Juan de la Costa Mine",
+"ll":[
+24.391,
+-110.6923
+],
+"pays":"Mexique",
+"ex":"Pemex Fertilizantes",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"MNG0023",
+"n":"Bor-Undur Mine",
+"ll":[
+46.2671,
+109.4397
+],
+"pays":"Mongolie",
+"ex":"Mongolrostsvetmet LLC",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tungstene",
+"cle":"MNG0018",
+"n":"Erdenetiin-Ovoo Mine",
+"ll":[
+49.022,
+104.1308
+],
+"pays":"Mongolie",
+"ex":"Erdenet Mining Corp.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tungstene",
+"cle":"MNG0043",
+"n":"Khovd River Mine",
+"ll":[
+48.7242,
+88.8369
+],
+"pays":"Mongolie",
+"ex":"SS Mongolia LLC",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"barytine",
+"cle":"MAR0006",
+"n":"Trebia Mine",
+"ll":[
+35.1333,
+-3.1044
+],
+"pays":"Maroc",
+"ex":"North African Industrial Minerals Exploration S.A.R.L.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MAR0007",
+"n":"Nkob Mine",
+"ll":[
+30.87,
+-6.8856
+],
+"pays":"Maroc",
+"ex":"Broychim S.A.R.L.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"MAR0008",
+"n":"Touroug Mine",
+"ll":[
+31.8555,
+-4.5766
+],
+"pays":"Maroc",
+"ex":"Broychim S.A.R.L.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"MAR0055",
+"n":"Bou-Azzer Mine",
+"ll":[
+30.5166,
+-6.915
+],
+"pays":"Maroc",
+"ex":"Compagnie de Tifnout Tighanimine (CTT)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"MAR0095",
+"n":"Khouribga mining center",
+"ll":[
+32.6605,
+-6.7656
+],
+"pays":"Maroc",
+"ex":"OCP Group S.A. (OCP)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"MAR0096",
+"n":"Ben Guerir mining center",
+"ll":[
+32.2508,
+-7.8161
+],
+"pays":"Maroc",
+"ex":"OCP Group S.A. (OCP)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"MOZ0034",
+"n":"Balama Graphite operation",
+"ll":[
+-13.3093,
+38.6612
+],
+"pays":"Mozambique",
+"ex":"Syrah Resources Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"MOZ0041",
+"n":"Moma Mine",
+"ll":[
+-16.5531,
+39.6359
+],
+"pays":"Mozambique",
+"ex":"Kenmare Resources plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"MOZ0041",
+"n":"Moma Mine",
+"ll":[
+-16.5531,
+39.6359
+],
+"pays":"Mozambique",
+"ex":"Kenmare Resources plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"NAM0029",
+"n":"Otjozondu Mine",
+"ll":[
+-21.2415,
+17.8811
+],
+"pays":"Namibie",
+"ex":"MN Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"niobium",
+"cle":"NAM0036",
+"n":"Uis Mine",
+"ll":[
+-21.2155,
+14.8742
+],
+"pays":"Namibie",
+"ex":"Uis Tin Mining Co. (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"NAM0036",
+"n":"Uis Mine",
+"ll":[
+-21.2155,
+14.8742
+],
+"pays":"Namibie",
+"ex":"Uis Tin Mining Co. (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"NCL0003",
+"n":"Boualoudjelima Mine",
+"ll":[
+-20.6299,
+164.362
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0004",
+"n":"Etoile du Nord Mine",
+"ll":[
+-20.5999,
+164.3588
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0005",
+"n":"Poro Bonini Mine",
+"ll":[
+-21.3045,
+165.7361
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0006",
+"n":"Poro Francaise Mine",
+"ll":[
+-21.3049,
+165.6968
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0007",
+"n":"Poum Mine",
+"ll":[
+-20.2413,
+164.0274
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0008",
+"n":"Dothio Mine",
+"ll":[
+-21.5692,
+166.1607
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0011",
+"n":"Nepoui-Kopeto Mine",
+"ll":[
+-21.1694,
+165.0127
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0012",
+"n":"Tiebaghi Mine",
+"ll":[
+-20.4644,
+164.213
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0013",
+"n":"Thio Mine",
+"ll":[
+-21.6141,
+166.1835
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société Le Nickel (SLN)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0014",
+"n":"Bogota Mine",
+"ll":[
+-21.5126,
+166.0469
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société des Mines de la Tontouta (SMT)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0015",
+"n":"Cap Bocage Mine",
+"ll":[
+-21.1884,
+165.5997
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société des Mines de la Tontouta (SMT)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0016",
+"n":"Kaala Mine",
+"ll":[
+-20.62,
+164.39
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société des Mines de la Tontouta (SMT)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"NCL0017",
+"n":"Nakety Mine",
+"ll":[
+-21.5215,
+166.0994
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Société des Mines de la Tontouta (SMT)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0019",
+"n":"Graziella Mine",
+"ll":[
+-22.2665,
+166.6795
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Maï Kouaoua Mines (MKM)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0020",
+"n":"N'Go-Ada Mine",
+"ll":[
+-22.2878,
+166.7279
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Maï Kouaoua Mines (MKM)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"NCL0027",
+"n":"Goro open pit mine (Goro complex)",
+"ll":[
+-22.2925,
+166.9719
+],
+"pays":"Nouvelle-Calédonie",
+"ex":"Prony Resources New Caledonia SAS (PRNC)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"titane",
+"cle":"NZL0024",
+"n":"Taharoa Mine",
+"ll":[
+-38.1557,
+174.7191
+],
+"pays":"Nouvelle-Zélande",
+"ex":"Taharoa Ironsands Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"titane",
+"cle":"NZL0025",
+"n":"Waikato North Head Mine",
+"ll":[
+-37.355,
+174.7109
+],
+"pays":"Nouvelle-Zélande",
+"ex":"Waikato North Head Mining Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"PNG0002",
+"n":"Kurumbukari Mine (Ramu Mine Complex)",
+"ll":[
+-5.5686,
+145.221
+],
+"pays":"Papouasie-Nouvelle-Guinée",
+"ex":"Ramu NiCo Management (MCC) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"PNG0002",
+"n":"Kurumbukari Mine (Ramu Mine Complex)",
+"ll":[
+-5.5686,
+145.221
+],
+"pays":"Papouasie-Nouvelle-Guinée",
+"ex":"Ramu NiCo Management (MCC) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"phosphate",
+"cle":"PER0070",
+"n":"Bayovar Mine",
+"ll":[
+-6.0122,
+-80.8322
+],
+"pays":"Pérou",
+"ex":"Compañia Minera Miski Mayo S.R.L.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"PER0075",
+"n":"San Rafael Mine",
+"ll":[
+-14.2301,
+-70.3211
+],
+"pays":"Pérou",
+"ex":"Minsur S.A.",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"PHL0025",
+"n":"Homonhon Mine",
+"ll":[
+10.7133,
+125.7902
+],
+"pays":"Philippines",
+"ex":"Techiron Resources Inc.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"PHL0028",
+"n":"Taganito Mine",
+"ll":[
+9.53,
+125.817
+],
+"pays":"Philippines",
+"ex":"Taganito HPAL Nickel Corp.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"PHL0032",
+"n":"Rio Tuba nickel mine",
+"ll":[
+8.5702,
+117.4182
+],
+"pays":"Philippines",
+"ex":"Rio Tuba Nickel Mining Corp.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"PHL0033",
+"n":"Taganito Mine",
+"ll":[
+9.53,
+125.817
+],
+"pays":"Philippines",
+"ex":"Taganito Mining Corp.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"lithium",
+"cle":"PRT0025",
+"n":"Barroso Mine",
+"ll":[
+41.627,
+-7.804
+],
+"pays":"Portugal",
+"ex":"Savannah Resources plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"RWA0036",
+"n":"Nyakabingo Mine",
+"ll":[
+-1.8625,
+29.9716
+],
+"pays":"Rwanda",
+"ex":"Trinity Metals Group",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"SAU0112",
+"n":"Al Khabra Mine",
+"ll":[
+31.4941,
+39.9185
+],
+"pays":"Arabie saoudite",
+"ex":"Ma’aden Wa'ad Al-Shamal Phosphate Co. (MWSPC)",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"SEN0014",
+"n":"Taiba Mine",
+"ll":[
+15.04,
+-16.815
+],
+"pays":"Sénégal",
+"ex":"Industries Chimiques du Sénégal Group",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"titane",
+"cle":"SEN0020",
+"n":"Grande Côte Mine",
+"ll":[
+15.2647,
+-16.7655
+],
+"pays":"Sénégal",
+"ex":"TiZir Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"SEN0020",
+"n":"Grande Côte Mine",
+"ll":[
+15.2647,
+-16.7655
+],
+"pays":"Sénégal",
+"ex":"TiZir Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"SLE0008",
+"n":"Gangama Mine",
+"ll":[
+7.7319,
+-12.3551
+],
+"pays":"Sierra Leone",
+"ex":"Sierra Rutile Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"SLE0009",
+"n":"Lanti Dry Mine",
+"ll":[
+7.6789,
+-12.3048
+],
+"pays":"Sierra Leone",
+"ex":"Sierra Rutile Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"SLE0008",
+"n":"Gangama Mine",
+"ll":[
+7.7319,
+-12.3551
+],
+"pays":"Sierra Leone",
+"ex":"Sierra Rutile Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"SLE0009",
+"n":"Lanti Dry Mine",
+"ll":[
+7.6789,
+-12.3048
+],
+"pays":"Sierra Leone",
+"ex":"Sierra Rutile Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0017",
+"n":"Tharisa Mine",
+"ll":[
+-25.7348,
+27.4935
+],
+"pays":"Afrique du Sud",
+"ex":"Tharisa Minerals (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZAF0018",
+"n":"Amandelbult Mine",
+"ll":[
+-24.8319,
+27.2871
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZAF0019",
+"n":"Crocodile River Mine",
+"ll":[
+-25.7031,
+27.7995
+],
+"pays":"Afrique du Sud",
+"ex":"Eastern Platinum Ltd. (Eastplats)",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0020",
+"n":"Booysendal Mine",
+"ll":[
+-25.0957,
+30.1104
+],
+"pays":"Afrique du Sud",
+"ex":"Northam Platinum Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0022",
+"n":"Zondereinde Mine",
+"ll":[
+-24.8329,
+27.3428
+],
+"pays":"Afrique du Sud",
+"ex":"Northam Platinum Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZAF0029",
+"n":"Two Rivers Platinum Mine",
+"ll":[
+-24.93,
+30.1177
+],
+"pays":"Afrique du Sud",
+"ex":"Two Rivers Platinum Mine (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZAF0126",
+"n":"Modikwa Mine",
+"ll":[
+-24.6292,
+30.1218
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0030",
+"n":"Eastern Chrome Mines",
+"ll":[
+-24.7419,
+30.1965
+],
+"pays":"Afrique du Sud",
+"ex":"Samancor Chrome (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0031",
+"n":"Western Chrome Mines",
+"ll":[
+-25.727,
+27.614
+],
+"pays":"Afrique du Sud",
+"ex":"Samancor Chrome (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0032",
+"n":"Magareng Mine",
+"ll":[
+-24.9876,
+30.1299
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0033",
+"n":"Thorncliffe Mine",
+"ll":[
+-24.9694,
+30.1281
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0034",
+"n":"Kroondal Mine",
+"ll":[
+-25.713,
+27.3169
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0035",
+"n":"Helena Mine",
+"ll":[
+-24.7475,
+30.2046
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0036",
+"n":"Waterval Mine",
+"ll":[
+-25.6861,
+27.2659
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZAF0037",
+"n":"Boshoek Mine",
+"ll":[
+-25.4886,
+27.1011
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0038",
+"n":"Dwarsrivier Mine",
+"ll":[
+-24.9303,
+30.1192
+],
+"pays":"Afrique du Sud",
+"ex":"Assore Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"chrome",
+"cle":"ZAF0039",
+"n":"Marikana Mine",
+"ll":[
+-25.6831,
+27.5261
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZAF0018",
+"n":"Amandelbult Mine",
+"ll":[
+-24.8319,
+27.2871
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZAF0125",
+"n":"Kroondal Mine",
+"ll":[
+-25.713,
+27.3169
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZAF0126",
+"n":"Modikwa Mine",
+"ll":[
+-24.6292,
+30.1218
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZAF0127",
+"n":"Mogalakwena Mine",
+"ll":[
+-24.017,
+28.9183
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZAF0128",
+"n":"Mototolo Mine",
+"ll":[
+-24.8262,
+30.1075
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"fluorine",
+"cle":"ZAF0172",
+"n":"Vergenoeg Mine",
+"ll":[
+-25.2557,
+28.5811
+],
+"pays":"Afrique du Sud",
+"ex":"Vergenoeg Mining Corp. (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0246",
+"n":"Mine in Hotazel",
+"ll":[
+-27.2056,
+22.9713
+],
+"pays":"Afrique du Sud",
+"ex":"Kalagadi Manganese (Pty.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0240",
+"n":"Tshipi Borwa Mine",
+"ll":[
+-27.3754,
+22.9768
+],
+"pays":"Afrique du Sud",
+"ex":"Tshipi e Ntle Manganese Mining (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0241",
+"n":"Mamatwan Mine",
+"ll":[
+-27.2425,
+22.9335
+],
+"pays":"Afrique du Sud",
+"ex":"Hotazel Manganese Mines (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0242",
+"n":"Wessels Mine",
+"ll":[
+-27.1351,
+22.8655
+],
+"pays":"Afrique du Sud",
+"ex":"Hotazel Manganese Mines (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0243",
+"n":"Gloria Mine",
+"ll":[
+-27.1737,
+22.9097
+],
+"pays":"Afrique du Sud",
+"ex":"Assmang (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0244",
+"n":"Nchwaning Mine",
+"ll":[
+-27.2092,
+22.9727
+],
+"pays":"Afrique du Sud",
+"ex":"Assmang (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0247",
+"n":"Kudumane Mine",
+"ll":[
+-27.3077,
+22.9618
+],
+"pays":"Afrique du Sud",
+"ex":"Asia Minerals Ltd. (AML)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"ZAF0249",
+"n":"Lomoteng Mine",
+"ll":[
+-28.03,
+23.0279
+],
+"pays":"Afrique du Sud",
+"ex":"Guangxi N&H Metallurgy Development Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"ZAF0226",
+"n":"Foskor Mine",
+"ll":[
+-23.976,
+31.1377
+],
+"pays":"Afrique du Sud",
+"ex":"Foskor (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0256",
+"n":"Sylvania Dump Operations",
+"ll":[
+-25.7254,
+27.6154
+],
+"pays":"Afrique du Sud",
+"ex":"Sylvania Platinum Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0017",
+"n":"Tharisa Mine",
+"ll":[
+-25.7348,
+27.4935
+],
+"pays":"Afrique du Sud",
+"ex":"Tharisa Minerals (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0018",
+"n":"Amandelbult Mine",
+"ll":[
+-24.8319,
+27.2871
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0020",
+"n":"Booysendal Mine",
+"ll":[
+-25.0957,
+30.1104
+],
+"pays":"Afrique du Sud",
+"ex":"Northam Platinum Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0022",
+"n":"Zondereinde Mine",
+"ll":[
+-24.8329,
+27.3428
+],
+"pays":"Afrique du Sud",
+"ex":"Northam Platinum Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0029",
+"n":"Two Rivers Platinum Mine",
+"ll":[
+-24.93,
+30.1177
+],
+"pays":"Afrique du Sud",
+"ex":"Two Rivers Platinum Mine (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0039",
+"n":"Marikana Mine",
+"ll":[
+-25.6831,
+27.5261
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore-Merafe Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0127",
+"n":"Mogalakwena Mine",
+"ll":[
+-24.017,
+28.9183
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0128",
+"n":"Mototolo Mine",
+"ll":[
+-24.8262,
+30.1075
+],
+"pays":"Afrique du Sud",
+"ex":"Anglo American Platinum Ltd. (Amplats)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0130",
+"n":"Impala Rustenburg Mine",
+"ll":[
+-25.6699,
+27.3252
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0177",
+"n":"Styldrift Mine",
+"ll":[
+-25.3981,
+27.1101
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0213",
+"n":"Kroondal Platinum Mine",
+"ll":[
+-25.713,
+27.3169
+],
+"pays":"Afrique du Sud",
+"ex":"Sibanye-Stillwater Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0214",
+"n":"Modikwa Platinum Mine",
+"ll":[
+-24.6292,
+30.1218
+],
+"pays":"Afrique du Sud",
+"ex":"African Rainbow-Anglo American Joint Venture",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0215",
+"n":"Rustenburg Mine",
+"ll":[
+-25.6699,
+27.3252
+],
+"pays":"Afrique du Sud",
+"ex":"Sibanye-Stillwater Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0216",
+"n":"Marula Mine",
+"ll":[
+-24.6445,
+30.3426
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0217",
+"n":"Union Mine",
+"ll":[
+-24.9786,
+27.1445
+],
+"pays":"Afrique du Sud",
+"ex":"Siyanda Bakgatla Platinum Mine (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZAF0218",
+"n":"Bafokeng Rasimone Platinum Mine",
+"ll":[
+-25.5058,
+27.2194
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZAF0255",
+"n":"Pilanesberg Mine",
+"ll":[
+-25.1015,
+27.0094
+],
+"pays":"Afrique du Sud",
+"ex":"Sedibelo Resources Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tellure",
+"cle":"ZAF0132",
+"n":"Palabora Mine",
+"ll":[
+-23.9911,
+31.1297
+],
+"pays":"Afrique du Sud",
+"ex":"Palabora Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tellure",
+"cle":"ZAF0216",
+"n":"Marula Mine",
+"ll":[
+-24.6445,
+30.3426
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tellure",
+"cle":"ZAF0298",
+"n":"Impala Mine",
+"ll":[
+-25.5068,
+27.2188
+],
+"pays":"Afrique du Sud",
+"ex":"Impala Platinum Holdings Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"titane",
+"cle":"ZAF0318",
+"n":"KZN Sands Mine",
+"ll":[
+-28.724,
+31.8727
+],
+"pays":"Afrique du Sud",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"vanadium",
+"cle":"ZAF0324",
+"n":"Vametco Mine",
+"ll":[
+-25.5789,
+27.8788
+],
+"pays":"Afrique du Sud",
+"ex":"Vametco Minerals Corp.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"vanadium",
+"cle":"ZAF0326",
+"n":"Rhovan Mine",
+"ll":[
+-25.5771,
+27.5828
+],
+"pays":"Afrique du Sud",
+"ex":"Glencore plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"zirconium",
+"cle":"ZAF0318",
+"n":"KZN Sands Mine",
+"ll":[
+-28.724,
+31.8727
+],
+"pays":"Afrique du Sud",
+"ex":"Tronox Holdings plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"ESP0107",
+"n":"Barruecopardo open pit mine",
+"ll":[
+41.0475,
+-6.6666
+],
+"pays":"Espagne",
+"ex":"Saloro S.L.U.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"LKA0018",
+"n":"Bogala Mine",
+"ll":[
+7.1163,
+80.3095
+],
+"pays":"Sri Lanka",
+"ex":"Bogala Graphite Lanka plc",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"graphite",
+"cle":"LKA0019",
+"n":"Kahatagaha Mine",
+"ll":[
+7.5743,
+80.5477
+],
+"pays":"Sri Lanka",
+"ex":"Kahatagaha Graphite Lanka Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"graphite",
+"cle":"LKA0020",
+"n":"Ragedara Mine",
+"ll":[
+7.6344,
+80.5388
+],
+"pays":"Sri Lanka",
+"ex":"Sakura Graphite (Pvt.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"phosphate",
+"cle":"LKA0026",
+"n":"Quarry in Eppawala",
+"ll":[
+8.1755,
+80.4071
+],
+"pays":"Sri Lanka",
+"ex":"Lanka Phosphate Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"tellure",
+"cle":"SWE0020",
+"n":"Kankberg Mine",
+"ll":[
+64.9207,
+20.2658
+],
+"pays":"Suède",
+"ex":"Boliden Mineral AB",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"barytine",
+"cle":"THA0016",
+"n":"Mine in Loei",
+"ll":[
+17.4,
+101.7
+],
+"pays":"Thaïlande",
+"ex":"P&S Barite Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"TUN0066",
+"n":"Kef Eddour Mine",
+"ll":[
+34.388,
+8.3684
+],
+"pays":"Tunisie",
+"ex":"Compagnie des Phosphates de Gafsa (CPG) SA",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"TUN0067",
+"n":"Kef Eschfaier Mine",
+"ll":[
+34.3825,
+8.457
+],
+"pays":"Tunisie",
+"ex":"Compagnie des Phosphates de Gafsa (CPG) SA",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"phosphate",
+"cle":"TUN0068",
+"n":"Jallabia mining center",
+"ll":[
+34.2902,
+8.7436
+],
+"pays":"Tunisie",
+"ex":"Compagnie des Phosphates de Gafsa (CPG) SA",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"phosphate",
+"cle":"VEN0074",
+"n":"Riecito Mine",
+"ll":[
+10.8984,
+-68.7884
+],
+"pays":"Venezuela",
+"ex":"Petroquímica de Venezuela S.A. (Pequiven)",
+"src":"a26-lac",
+"prec":"approximative"
+},
+{
+"r":"antimoine",
+"cle":"VNM0003",
+"n":"Mau Due Mine",
+"ll":[
+23.0785,
+105.248
+],
+"pays":"Viêt Nam",
+"ex":"Ha Giang Mineral and Mechanics JSC",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"VNM0071",
+"n":"Co Dinh Mine",
+"ll":[
+19.74,
+105.61
+],
+"pays":"Viêt Nam",
+"ex":"Co Dinh-Thanh Hoa Chromite JSC",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"VNM0008",
+"n":"Nui Phao Mine",
+"ll":[
+21.6473,
+105.6668
+],
+"pays":"Viêt Nam",
+"ex":"Nui Phao Mining Co., Ltd. (NPMC)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"fluorine",
+"cle":"VNM0008",
+"n":"Nui Phao Mine",
+"ll":[
+21.6473,
+105.6668
+],
+"pays":"Viêt Nam",
+"ex":"Nui Phao Mining Co., Ltd. (NPMC)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"graphite",
+"cle":"VNM0103",
+"n":"Nam Thi Mine",
+"ll":[
+22.22,
+104.38
+],
+"pays":"Viêt Nam",
+"ex":"Song Da Lao Cai Mining JSC",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"manganese",
+"cle":"VNM0118",
+"n":"Toc Tat Mine",
+"ll":[
+22.84,
+106.41
+],
+"pays":"Viêt Nam",
+"ex":"Cao Bang Manganese Industry JSC (CAMICO)",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"terresrares",
+"cle":"VNM0150",
+"n":"Dong Pao rare earth mine",
+"ll":[
+22.31,
+103.55
+],
+"pays":"Viêt Nam",
+"ex":"Dong Pao Rare Earth Development Co.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"etain",
+"cle":"VNM0207",
+"n":"Tinh Tuc tin mine",
+"ll":[
+22.6627,
+105.8686
+],
+"pays":"Viêt Nam",
+"ex":"Cao Bang Minerals & Metallurgy JSC",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"etain",
+"cle":"VNM0208",
+"n":"Suoi Bac tin mine",
+"ll":[
+19.42,
+105.11
+],
+"pays":"Viêt Nam",
+"ex":"Nghe Tinh Nonferrous Metals JSC",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"tungstene",
+"cle":"VNM0008",
+"n":"Nui Phao Mine",
+"ll":[
+21.6473,
+105.6668
+],
+"pays":"Viêt Nam",
+"ex":"Nui Phao Mining Co., Ltd. (NPMC)",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0012",
+"n":"Chambishi Southeast Mine",
+"ll":[
+-12.6547,
+28.045
+],
+"pays":"Zambie",
+"ex":"NFC Africa Mining plc",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0013",
+"n":"Mwambashi Mine",
+"ll":[
+-12.7219,
+27.968
+],
+"pays":"Zambie",
+"ex":"Sino-Metals Leach Zambia Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0014",
+"n":"Chibuluma South Mine",
+"ll":[
+-12.914,
+28.0792
+],
+"pays":"Zambie",
+"ex":"Chibuluma Mines plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0019",
+"n":"Sentinel Mine",
+"ll":[
+-12.2565,
+25.3002
+],
+"pays":"Zambie",
+"ex":"Kalumbila Minerals Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0025",
+"n":"Lubambe Copper Mine",
+"ll":[
+-12.2941,
+27.7656
+],
+"pays":"Zambie",
+"ex":"Lubambe Copper Mine Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0026",
+"n":"Lumwana Mine (Chimiwungo and Malundwe Pits)",
+"ll":[
+-12.2309,
+25.8171
+],
+"pays":"Zambie",
+"ex":"Lumwana Mining Co., Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0028",
+"n":"Chambishi Main Mine",
+"ll":[
+-12.6589,
+28.0479
+],
+"pays":"Zambie",
+"ex":"NFC Africa Mining plc",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0029",
+"n":"Chambishi West Mine",
+"ll":[
+-12.658,
+28.103
+],
+"pays":"Zambie",
+"ex":"NFC Africa Mining plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0030",
+"n":"Nkana Mine",
+"ll":[
+-12.851,
+28.2074
+],
+"pays":"Zambie",
+"ex":"Mopani Copper Mines plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0031",
+"n":"Mufulira Mine",
+"ll":[
+-12.5424,
+28.2198
+],
+"pays":"Zambie",
+"ex":"Mopani Copper Mines plc",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0032",
+"n":"Luanshya Slag Recovery Plant",
+"ll":[
+-13.0689,
+28.3229
+],
+"pays":"Zambie",
+"ex":"CNMC Luanshya Copper Mines plc",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZMB0033",
+"n":"Kansanshi Mine",
+"ll":[
+-12.0938,
+26.4298
+],
+"pays":"Zambie",
+"ex":"Kansanshi Mining plc",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"chrome",
+"cle":"ZWE0010",
+"n":"Inyala Mine",
+"ll":[
+-20.8976,
+30.1624
+],
+"pays":"Zimbabwe",
+"ex":"Zimbabwe Alloys Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZWE0030",
+"n":"Mimosa Mine",
+"ll":[
+-20.3271,
+29.823
+],
+"pays":"Zimbabwe",
+"ex":"Mimosa Holdings (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"cobalt",
+"cle":"ZWE0031",
+"n":"Unki Mine",
+"ll":[
+-19.6216,
+30.095
+],
+"pays":"Zimbabwe",
+"ex":"Unki Mines (Pvt.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"graphite",
+"cle":"ZWE0094",
+"n":"Lynx Graphite Mine",
+"ll":[
+-16.5973,
+29.4536
+],
+"pays":"Zimbabwe",
+"ex":"Zimbabwe German Graphite Mines (Pvt.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ZWE0105",
+"n":"Bikita Mine",
+"ll":[
+-19.9631,
+31.4281
+],
+"pays":"Zimbabwe",
+"ex":"Bikita Minerals (Pvt.) Ltd.",
+"src":"a26-usgs",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ZWE0106",
+"n":"Kamativi Mine",
+"ll":[
+-18.3288,
+27.0631
+],
+"pays":"Zimbabwe",
+"ex":"Kamativi Mining Co.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"lithium",
+"cle":"ZWE0109",
+"n":"Arcadia Mine",
+"ll":[
+-17.7757,
+31.409
+],
+"pays":"Zimbabwe",
+"ex":"Prospect Lithium Zimbabwe (Pvt.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZWE0030",
+"n":"Mimosa Mine",
+"ll":[
+-20.3271,
+29.823
+],
+"pays":"Zimbabwe",
+"ex":"Mimosa Holdings (Pty.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"platine",
+"cle":"ZWE0031",
+"n":"Unki Mine",
+"ll":[
+-19.6216,
+30.095
+],
+"pays":"Zimbabwe",
+"ex":"Unki Mines (Pvt.) Ltd.",
+"src":"s26-icmm",
+"prec":"approximative"
+},
+{
+"r":"platine",
+"cle":"ZWE0032",
+"n":"Ngezi Mine",
+"ll":[
+-18.5938,
+30.3499
+],
+"pays":"Zimbabwe",
+"ex":"Zimbabwe Platinum Mines (Pvt.) Ltd.",
+"src":"a26-usgs",
+"prec":"exacte"
+},
+{
+"r":"etain",
+"cle":"ICMM01139",
+"n":"San Jose De Oruro Mine",
+"ll":[
+-17.95866,
+-67.12645
+],
+"pays":"Bolivie",
+"ex":"San Jose De Oruro Mine;Itos Mill Tailings;Itos Tailings",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"etain",
+"cle":"ICMM01189",
+"n":"Cristo Gran Poder Mine",
+"ll":[
+-18.51268,
+-66.86178
+],
+"pays":"Bolivie",
+"ex":"Cristo Gran Poder Mine;Elena Mine;Avicaya;Asientos;Totoral",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"lithium",
+"cle":"ICMM02754",
+"n":"Carolina",
+"ll":[
+35.39025,
+-81.17654
+],
+"pays":"États-Unis",
+"ex":"Murphy Houser Spodumene Deposit;Carolina",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"terresrares",
+"cle":"ICMM02788",
+"n":"Mountain Pass",
+"ll":[
+35.48866,
+-115.51611
+],
+"pays":"États-Unis",
+"ex":"Blue Moon;Wilshire;G. A. Fayle;Unknown;Desert Antimony;Mountain Pass",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"lithium",
+"cle":"ICMM03191",
+"n":"Silver Peak",
+"ll":[
+37.75054,
+-117.63751
+],
+"pays":"États-Unis",
+"ex":"Silver Peak; Foote Lithium Brine Operation.; Silver Peak Lithium Operations",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM04315",
+"n":"Vernal Mine",
+"ll":[
+40.6068,
+-109.49658
+],
+"pays":"États-Unis",
+"ex":"Vernal Mine;Vernal",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"cobalt",
+"cle":"ICMM05061",
+"n":"Idaho Cobalt",
+"ll":[
+45.13722,
+-114.35937
+],
+"pays":"États-Unis",
+"ex":"Idaho Cobalt;Idaho Cobalt;Blackbird;Idaho Cobalt Operations",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM05062",
+"n":"East Kemptville Mine",
+"ll":[
+44.20231,
+-65.69218
+],
+"pays":"Canada",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM05093",
+"n":"Stillwater Mine",
+"ll":[
+45.38884,
+-109.87725
+],
+"pays":"États-Unis",
+"ex":"Stillwater Mine; Stillwater; Stillwater Complex",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM05107",
+"n":"East Boulder",
+"ll":[
+45.50398,
+-110.0896
+],
+"pays":"États-Unis",
+"ex":"Boulder Creek Mine;East Boulder;East Boulder;East Boulder",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"antimoine",
+"cle":"ICMM06355",
+"n":"Hillgrove",
+"ll":[
+-30.57431,
+151.90342
+],
+"pays":"Australie",
+"ex":"Hillgrove",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM06374",
+"n":"Mt Marion",
+"ll":[
+-31.07635,
+121.45443
+],
+"pays":"Australie",
+"ex":"Blair; MMN 1; Mt Marion Pit C01; MMN 1Stage 6; MMN04; MMN 2; Mount Marion; Mt Marion",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM06462",
+"n":"Mt. Bischoff",
+"ll":[
+-41.42345,
+145.51973
+],
+"pays":"Australie",
+"ex":"Mt. Bischoff;Mount Bischoff;Mt Bischoff",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"etain",
+"cle":"ICMM06555",
+"n":"DALCOUTH",
+"ll":[
+-17.5744,
+145.15813
+],
+"pays":"Australie",
+"ex":"DALCOUTH;MOUNT VETERAN;Mt Veteran",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"lithium",
+"cle":"ICMM06668",
+"n":"Mt Cattlin",
+"ll":[
+-33.56248,
+120.03257
+],
+"pays":"Australie",
+"ex":"Dowling Pit; Dowling SW; Mt Cattlin; Mount Cattlin",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM07247",
+"n":"Yunnan Tin Mine and Complex Gejiu",
+"ll":[
+23.16634,
+103.1007
+],
+"pays":"Chine",
+"ex":"Yunnan Tin Mine and Complex Gejiu;Yunnan",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"etain",
+"cle":"ICMM07365",
+"n":"Rahman Hydraulic Tin Bhd",
+"ll":[
+5.63174,
+101.03455
+],
+"pays":"Malaisie",
+"ex":"Rahman Hydraulic Tin Bhd;Rahman Hydraulic",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"cobalt",
+"cle":"ICMM07457",
+"n":"Bou Azzer",
+"ll":[
+30.52362,
+-6.91043
+],
+"pays":"Maroc",
+"ex":"Bou Azzer Deposit; Bou Azzer; Bou-Azzer",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM07461",
+"n":"Abu Dabbab",
+"ll":[
+25.33682,
+34.5465
+],
+"pays":"Égypte",
+"ex":"Abu Dabbab;Abu Dabbab",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"lithium",
+"cle":"ICMM07534",
+"n":"Manono",
+"ll":[
+-7.27701,
+27.4513
+],
+"pays":"République démocratique du Congo",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"cobalt",
+"cle":"ICMM07554",
+"n":"Kambove West",
+"ll":[
+-10.88006,
+26.59142
+],
+"pays":"République démocratique du Congo",
+"ex":"Kambove West;Kambove (MIKAS);Kamoya (COMIKA);Metal Mines;Kambove;Kamoya;Gambov",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM07728",
+"n":"Zaaiplaats Tin",
+"ll":[
+-24.04102,
+28.75231
+],
+"pays":"Afrique du Sud",
+"ex":"Zaaiplaats Tin;Zaaiplaats;Zaaiplaats",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"etain",
+"cle":"ICMM07753",
+"n":"Rooiberg Tin",
+"ll":[
+-24.77666,
+27.73304
+],
+"pays":"Afrique du Sud",
+"ex":"Rooiberg Tin; Rooiberg",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"platine",
+"cle":"ICMM07782",
+"n":"Wonderkop Chrome Smelter",
+"ll":[
+-25.71937,
+27.40905
+],
+"pays":"Afrique du Sud",
+"ex":"Rustenburg Chrome Chemicals;Marikana;Wonderkop;Marikana West;Wonderkop Smelter;Gemini Plant",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM07868",
+"n":"Western Holdings",
+"ll":[
+-27.96504,
+26.68054
+],
+"pays":"Afrique du Sud",
+"ex":"Western Holdingsfreegold North;Western Holdings;Eland;Western Holdings",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM07875",
+"n":"Phoenix (SA)",
+"ll":[
+-28.0383,
+26.84693
+],
+"pays":"Afrique du Sud",
+"ex":"Harmony;Harmony Dumps;Phoenix (SA);Free State Saaiplaas",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM08111",
+"n":"Collingwood",
+"ll":[
+-15.7635,
+145.23009
+],
+"pays":"Australie",
+"ex":"Collingwood",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM08239",
+"n":"GEMCO",
+"ll":[
+-13.98673,
+136.44629
+],
+"pays":"Australie",
+"ex":"GEMCO; Groote Eylandt",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"vanadium",
+"cle":"ICMM08365",
+"n":"Kachkanar GOK",
+"ll":[
+58.75877,
+59.50457
+],
+"pays":"Russie",
+"ex":"Kachkanar GOK;EVRAZ Gusevogorskoye Mine;Kachkanarsky GOK",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM08641",
+"n":"Patos de Minas",
+"ll":[
+-18.37447,
+-46.91427
+],
+"pays":"Brésil",
+"ex":"Patos de Minas;Rocinha",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"potasse",
+"cle":"ICMM08863",
+"n":"Taquari Vassouras",
+"ll":[
+-10.64984,
+-37.03345
+],
+"pays":"Brésil",
+"ex":"Taquari Vassouras; TAQUARI VASSOURAS",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13356",
+"n":"Cachoeira",
+"ll":[
+-16.77659,
+-41.9084
+],
+"pays":"Brésil",
+"ex":"Cachoeira; MINA DA CACHOEIRA; Mina da Cachoeria",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13419",
+"n":"Dongtai Jinaier",
+"ll":[
+37.44234,
+94.07969
+],
+"pays":"Chine",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13452",
+"n":"Finniss",
+"ll":[
+-12.6616,
+130.7722
+],
+"pays":"Australie",
+"ex":"Finniss; Bynoe",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM13476",
+"n":"Gokirmak",
+"ll":[
+41.61845,
+34.40089
+],
+"pays":"Turquie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13488",
+"n":"Grota do Cirilo",
+"ll":[
+-16.73808,
+-41.90357
+],
+"pays":"Brésil",
+"ex":"Grota do Cirilo; GROTA DO CIRILO - XUXA",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13552",
+"n":"James Bay",
+"ll":[
+52.29,
+-77.1
+],
+"pays":"Canada",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13587",
+"n":"Keliber",
+"ll":[
+63.56312,
+23.78883
+],
+"pays":"Finlande",
+"ex":"Keliber",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM13668",
+"n":"Mogalakwena",
+"ll":[
+-24.18211,
+29.02118
+],
+"pays":"Afrique du Sud",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13679",
+"n":"Mt Holland (Earl Grey)",
+"ll":[
+-32.09024,
+119.74501
+],
+"pays":"Australie",
+"ex":"Mt Holland (Earl Grey); Mt Holland Lithium; Mount Holland",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13680",
+"n":"Muerto North",
+"ll":[
+-25.44202,
+-67.10199
+],
+"pays":"Argentine",
+"ex":"Muerto North; Salar del Hombre Muerto; Hombre Muerto West; Hombre Muerto North",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM13700",
+"n":"Ngezi",
+"ll":[
+-18.03208,
+30.43254
+],
+"pays":"Zimbabwe",
+"ex":"Ngezi; Hartley; Selous Plant; Selous Metallurgical Complex",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13730",
+"n":"Pastos Grandes",
+"ll":[
+-24.57255,
+-66.70078
+],
+"pays":"Argentine",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13792",
+"n":"Salar del Carmen/Salar de Atacama",
+"ll":[
+-23.63174,
+-70.26172
+],
+"pays":"Chili",
+"ex":"Salar del Carmen/Salar de Atacama; Salar del Carmen Plant; Planta Química Litio Carmen",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13855",
+"n":"Thacker Pass",
+"ll":[
+41.70258,
+-118.06984
+],
+"pays":"États-Unis",
+"ex":"Thacker Pass;Lithium Nevada",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM13897",
+"n":"Whabouchi",
+"ll":[
+51.6884,
+-75.84286
+],
+"pays":"Canada",
+"ex":"Rio Tinto Nemaska Lithium; Whabouchi",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"terresrares",
+"cle":"ICMM14208",
+"n":"Mt Weld",
+"ll":[
+-28.85994,
+122.54738
+],
+"pays":"Australie",
+"ex":"Mt Weld; Mount Weld",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM14251",
+"n":"Crocodile River",
+"ll":[
+-25.70311,
+27.79953
+],
+"pays":"Afrique du Sud",
+"ex":"Crocodile River; Barplats Refinery; Zandfontein UG2 TSF",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM14257",
+"n":"Bom Futuro",
+"ll":[
+-9.78445,
+-63.54906
+],
+"pays":"Brésil",
+"ex":"Bom Futuro; MINA NBF",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM14576",
+"n":"Zimplats",
+"ll":[
+-18.6615,
+30.35558
+],
+"pays":"Zimbabwe",
+"ex":"Zimplats; Ngezi and Hartley",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"platine",
+"cle":"ICMM14735",
+"n":"Marula",
+"ll":[
+-24.51093,
+30.10813
+],
+"pays":"Afrique du Sud",
+"ex":"Marula; Twickenham; Marula Platinum Mine",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM15154",
+"n":"Estanho de Rondonia SA",
+"ll":[
+-9.2063,
+-63.081
+],
+"pays":"Brésil",
+"ex":"Estanho de Rondonia SA; ESTANHO DE RONDONIA - MINA SANTA BÁRBARA",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"terresrares",
+"cle":"ICMM15239",
+"n":"Yangibana",
+"ll":[
+-23.90262,
+116.29269
+],
+"pays":"Australie",
+"ex":"Yangibana",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM15518",
+"n":"Wa'ad Al Shamal",
+"ll":[
+31.88885,
+39.01373
+],
+"pays":"Arabie saoudite",
+"ex":"Wa'ad Al Shamal; Wa'ad Al Shamal Phosphate Plant",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM15667",
+"n":"Salar de Atacama",
+"ll":[
+-23.51248,
+-68.36029
+],
+"pays":"Chili",
+"ex":"Salar de Atacama; Nx Uno; Salar De Atacama K2o; Atacama Brine; Planta Faena Salar de Atacama",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM15947",
+"n":"Butcherbird",
+"ll":[
+-24.40871,
+119.70282
+],
+"pays":"Australie",
+"ex":"Butcherbird-Yanneri",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"titane",
+"cle":"ICMM17211",
+"n":"Tellnes",
+"ll":[
+58.3336,
+6.42483
+],
+"pays":"Norvège",
+"ex":"Tellnes",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"vanadium",
+"cle":"ICMM17239",
+"n":"Mapochs",
+"ll":[
+-25.16487,
+29.90341
+],
+"pays":"Afrique du Sud",
+"ex":"Mapochs Mine",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM17480",
+"n":"Nicholas Downs",
+"ll":[
+-22.77845,
+120.89714
+],
+"pays":"Australie",
+"ex":"Nicholas Downs",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM17794",
+"n":"Buritirama",
+"ll":[
+-5.51207,
+-50.24613
+],
+"pays":"Brésil",
+"ex":"Buritirama; BURITIRAMA",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM17932",
+"n":"Ranong",
+"ll":[
+9.94246,
+98.69197
+],
+"pays":"Thaïlande",
+"ex":"Bangrim Tin Mine; Haad Som Pan; Siamese Tin Sydicate Ltd.; Ranong",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"phosphate",
+"cle":"ICMM18641",
+"n":"Lagamar",
+"ll":[
+-18.27065,
+-46.8515
+],
+"pays":"Brésil",
+"ex":"Lagamar; LAGAMAR",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM18642",
+"n":"Angico dos Dias",
+"ll":[
+-9.32449,
+-43.41499
+],
+"pays":"Brésil",
+"ex":"Angico dos Dias; ANGICO - UMA",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM19022",
+"n":"Mocambo",
+"ll":[
+-6.85093,
+-51.99503
+],
+"pays":"Brésil",
+"ex":"Mocambo",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"Moderate"
+},
+{
+"r":"graphite",
+"cle":"ICMM19869",
+"n":"Pedra Azul",
+"ll":[
+-15.87887,
+-41.0674
+],
+"pays":"Brésil",
+"ex":"Pedra Azul; GM PEDRA AZUL",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"potasse",
+"cle":"ICMM19914",
+"n":"Beyondie",
+"ll":[
+-24.76141,
+120.32774
+],
+"pays":"Australie",
+"ex":"Beyondie",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM19918",
+"n":"Ardmore",
+"ll":[
+-21.73481,
+139.29418
+],
+"pays":"Australie",
+"ex":"Ardmore",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM21471",
+"n":"ARRAIAS",
+"ll":[
+-12.9401,
+-46.7517
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM21499",
+"n":"Ardlethan",
+"ll":[
+-34.31692,
+146.84999
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM21579",
+"n":"Bootu Creek",
+"ll":[
+-18.69976,
+134.12584
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"terresrares",
+"cle":"ICMM21590",
+"n":"Browns Range",
+"ll":[
+-18.85948,
+128.93981
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM21627",
+"n":"CMP",
+"ll":[
+-19.0054,
+-46.7794
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"etain",
+"cle":"ICMM21638",
+"n":"COMPLEXO MINA CACHOEIRINHA",
+"ll":[
+-9.4551,
+-63.0768
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM21693",
+"n":"Christmas Island",
+"ll":[
+-10.492,
+105.65
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"graphite",
+"cle":"ICMM21942",
+"n":"JATOBÁ III",
+"ll":[
+-16.20459,
+-39.94025
+],
+"pays":"Brésil",
+"ex":"JATOBÁ III; ZÉ CRIOULO; Salto Da Divisa",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM21991",
+"n":"Kathleen Valley",
+"ll":[
+-27.4674,
+120.56162
+],
+"pays":"Australie",
+"ex":"Kathleen Valley; Yakabindie",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM22020",
+"n":"LAGOA DO RIACHO",
+"ll":[
+-4.505,
+-38.5219
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"niobium",
+"cle":"ICMM22079",
+"n":"MINA BOA VISTA",
+"ll":[
+-18.0483,
+-47.8757
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM22138",
+"n":"MINA PERTO DO CÉU",
+"ll":[
+-16.4782,
+-53.8958
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM22153",
+"n":"MINERAÇÃO CAMPOS DO RIBEIRÃO",
+"ll":[
+-21.1366,
+-44.6736
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM22162",
+"n":"MORRO VERDE",
+"ll":[
+-20.8038,
+-46.8462
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM22171",
+"n":"Manna",
+"ll":[
+-30.871,
+122.5373
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM22175",
+"n":"Mardie",
+"ll":[
+-21.2507,
+115.8847
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM22390",
+"n":"RESSACA",
+"ll":[
+-20.833,
+-56.5934
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"phosphate",
+"cle":"ICMM22433",
+"n":"SALITRE",
+"ll":[
+-19.0326,
+-46.764
+],
+"pays":"Brésil",
+"ex":"SALITRE; Salitre",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"manganese",
+"cle":"ICMM22456",
+"n":"SENADOR MODESTINO",
+"ll":[
+-17.971,
+-43.1682
+],
+"pays":"Brésil",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"graphite",
+"cle":"ICMM22597",
+"n":"Uley 2",
+"ll":[
+-34.79927,
+135.70346
+],
+"pays":"Australie",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM22705",
+"n":"Bougouni",
+"ll":[
+11.35104,
+-7.49109
+],
+"pays":"Mali",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+},
+{
+"r":"lithium",
+"cle":"ICMM22727",
+"n":"Lionheart",
+"ll":[
+49.19371,
+8.13796
+],
+"pays":"Allemagne",
+"ex":"",
+"src":"icmm2026",
+"prec":"approximative",
+"conf":"High"
+}
+]
