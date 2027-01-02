@@ -88,6 +88,7 @@ import { creerChoixDesChiffres } from "./design/cardIndicators";
 import { installerMenuIndicateurs } from "./design/panneauIndicateurs";
 import { initNavHistory } from "./design/navHistory";
 import { initAccueil } from "./accueil/accueil";
+import { initTutoriels } from "./tutoriels";
 import { ANCRE } from "./portSymbole";
 import { suivreTailleSymboles } from "./tailleSymboles";
 import { echelleSymboles } from "./tailleSymbolesModel";
@@ -132,6 +133,7 @@ initAccueil({ // page d'accueil, devant la carte à la première visite (src/acc
   },
   echec: () => showTransientBanner("L'accueil n'a pas pu être chargé : vérifiez la connexion et réessayez."),
 });
+initTutoriels(); // invitation à la première visite et entrée « Tutoriels » du menu (src/tutoriels/)
 
 // #fiche-panel et les autres panneaux latéraux (.panel.side-panel) sont
 // injectés directement dans document.body par dossier.ts/groups.ts/
