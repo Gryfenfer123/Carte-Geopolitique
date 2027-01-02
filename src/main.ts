@@ -125,6 +125,11 @@ initLangues(supabase); // interface multilingue (docs/specs/langues.md)
 initNavHistory({ avertir: (m) => showTransientBanner(m) }); // bouton Retour du navigateur = ferme la couche du dessus (src/design/navHistory.ts)
 initAccueil({ // page d'accueil, devant la carte à la première visite (src/accueil/)
   pays: () => frontieresPretes.then(() => sovFeatures.map((f) => ({ nom: frenchCountryName(f.properties.name), continent: String(f.properties.CONTINENT ?? ""), geometrie: f.geometry }))),
+  vue: () => { // arrivée de l'envol : la carte sur le monde entier, et où s'y trouve le point 0° N, 10° E
+    map.setView([20, 10], 3, { animate: false });
+    const p = map.latLngToContainerPoint([0, 10]), cadre = map.getContainer().getBoundingClientRect();
+    return { x: cadre.left + p.x, y: cadre.top + p.y, zoom: map.getZoom() };
+  },
   echec: () => showTransientBanner("L'accueil n'a pas pu être chargé : vérifiez la connexion et réessayez."),
 });
 

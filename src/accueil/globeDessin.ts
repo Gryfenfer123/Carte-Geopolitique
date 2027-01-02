@@ -18,7 +18,7 @@ export type Ordre =
   | { type: "arreter" };
 
 const RAD = Math.PI / 180;
-const TEINTES: Record<string, string> = {
+export const TEINTES: Record<string, string> = {
   Europe: "--d-lilac", Asia: "--d-butter", Africa: "--d-coral", "North America": "--d-sage",
   "South America": "--d-pink", Oceania: "--d-sage", Antarctica: "--d-glace",
 };
@@ -28,7 +28,10 @@ const cercle = (lat: number): GeoJSON.LineString => ({ type: "LineString", coord
 const CERCLES_POLAIRES: GeoJSON.GeometryCollection = { type: "GeometryCollection", geometries: [cercle(66.56), cercle(-66.56)] };
 const GRILLE = geoGraticule10();
 
-export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvol: (nom: string) => void): (ordre: Ordre) => void {
+/** Ce que le globe dit à la page : le pays survolé, ou son orientation quand on l'arrête (départ de l'envol). */
+export type Message = string | number[];
+
+export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, dire: (m: Message) => void): (ordre: Ordre) => void {
   const ctx = toile.getContext("2d") as CanvasRenderingContext2D;
   const projection = geoOrthographic().clipAngle(90).precision(0.4);
   let terres: Terre[] = [];
@@ -142,7 +145,7 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
     if (trouve === survole) return;
     survole = trouve;
     aRedessiner = true;
-    surSurvol(trouve?.nom ?? "");
+    dire(trouve?.nom ?? "");
   }
 
   function image(t: number): void {
@@ -197,7 +200,7 @@ export function moteurGlobe(toile: HTMLCanvasElement | OffscreenCanvas, surSurvo
         souris = null;
         if (!boucle) boucle = requestAnimationFrame(image);
         break;
-      case "arreter": cancelAnimationFrame(boucle); boucle = 0; return;
+      case "arreter": cancelAnimationFrame(boucle); boucle = 0; dire([...rotation]); return;
     }
     aRedessiner = true;
   };
