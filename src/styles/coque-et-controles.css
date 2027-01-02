@@ -103,12 +103,6 @@
 #search-input::placeholder { color: var(--text-dim); }
 #search-results { display: none; flex-direction: column; border-top: 1px solid var(--surface-border); max-height: 260px; overflow-y: auto; }
 #search-results.open { display: flex; }
-#search-results button {
-  appearance: none; border: none; background: transparent; text-align: left;
-  padding: 8px 12px; font-family: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; display: block;
-}
-#search-results button:hover { background: var(--surface-border); }
-#search-results .search-sub { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 1px; }
 
 /* --- Boutons de zoom (haut-droite) ------------------------------------------ */
 #controls {

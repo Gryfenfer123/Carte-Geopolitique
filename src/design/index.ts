@@ -28,6 +28,7 @@ import "./actionsEdition.css";
 import "./devises.css";
 import "./vignettes.css";
 import "../accueil/accueil.css";
+import "../recherche/recherche.css";
 import "./modeEdition.css";
 import "./signalement.css";
 import "./quiz.css";

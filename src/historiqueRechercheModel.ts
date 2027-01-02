@@ -2,7 +2,8 @@
 import { formatPeriode, nomAffiche, type HistoriqueIndex, type NomsFr } from "./historiqueModel.ts";
 import { indexerLignes, periodeDeLignes } from "./historiqueFicheModel.ts";
 
-const sansAccents = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Les tirets comptent comme des espaces : « saint empire » trouve « Saint-Empire ».
+const sansAccents = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ").toLowerCase();
 
 export type EtatTrouvable = {
   meta: number;
