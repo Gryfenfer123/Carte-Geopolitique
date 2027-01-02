@@ -17,6 +17,8 @@ export type DepsPages = {
   ouvrirPays: (slug: string) => boolean;
   /** Code à deux lettres du pays (pour son drapeau). */
   isoPays: (slug: string) => string | null;
+  /** Code à trois lettres du pays (pour le quiz). */
+  isoA3Pays: (slug: string) => string | null;
   ouvrirEncyclopedie: () => unknown;
   ouvrirArbre: (entryId: string) => unknown;
   ouvrirFrise: (entryId: string) => unknown;

@@ -30,6 +30,7 @@ import "./vignettes.css";
 import "../accueil/accueil.css";
 import "./modeEdition.css";
 import "./signalement.css";
+import "./quiz.css";
 import "./nuit.css";
 
 export { initTheme, currentTheme, setTheme, toggleTheme, onThemeChange } from "./theme";

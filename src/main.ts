@@ -2182,6 +2182,7 @@ const ouvrirTableau = tableauDiffere(
       return !!c;
     },
     isoPays: (slug) => getAllCountryRefs().find((x) => x.slug === slug)?.iso2 ?? null,
+    isoA3Pays: (slug) => getAllCountryRefs().find((x) => x.slug === slug)?.isoA3 ?? null,
     ouvrirEncyclopedie: () => ficheDossier.openEncyclopedieDossier(),
     ouvrirArbre: (id) => openOwnerTree("entry", id),
     ouvrirFrise: (id) => friseSystem.openForEntry(id),
