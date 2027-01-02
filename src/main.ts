@@ -2215,7 +2215,7 @@ document.getElementById("compare-btn")!.addEventListener("click", () => {
 let niveauVie: Promise<{ ouvrir(): void }> | null = null;
 document.getElementById("niveau-vie-btn")!.addEventListener("click", () => {
   closeOtherSidePanels("niveau-panel");
-  niveauVie ??= import("./niveauVie").then((m) => m.creerNiveauVie(getAllCountryRefs));
+  niveauVie ??= import("./niveauVie").then((m) => m.creerNiveauVie(getAllCountryRefs, (iso) => isoA3ToFeature.get(iso) as unknown as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>> | undefined));
   niveauVie.then((o) => o.ouvrir()).catch(() => {
     niveauVie = null;
     signalerEchecChargement();
