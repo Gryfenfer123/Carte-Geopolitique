@@ -41,5 +41,8 @@ jobs:
       - name: Tester le quiz des favoris (questions tirées des seules données du site)
         run: npm run test:quiz
 
+      - name: Tester le quiz général (bonnes réponses vraies, rien d'inventé)
+        run: npm run test:quiz-general
+
       - name: Construire le site (typage strict puis construction)
         run: npm run build

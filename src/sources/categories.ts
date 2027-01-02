@@ -54,7 +54,7 @@ const REGISTRES: Record<string, [CategorieId, string]> = {
   astronomie: ["sciences", "Astronomie"], biologie: ["sciences", "Biologie"], carte: ["carte", "Calques et données"],
   cellule: ["sciences", "La cellule"], chimie: ["sciences", "Chimie"], comparateur: ["indicateurs", "Comparateur"],
   design: ["pays", "Informations clés et dirigeants"], devises: ["indicateurs", "Monnaies et taux de change"],
-  dossiers: ["pays", "Dossiers"], favoris: ["site", "Favoris"], frises: ["frises", "Frises"], groupes: ["groupes", "Organisations"],
+  dossiers: ["pays", "Dossiers"], favoris: ["site", "Favoris"], quiz: ["site", "Quiz"], frises: ["frises", "Frises"], groupes: ["groupes", "Organisations"],
   hemicycles: ["pays", "Hémicycles"], historique: ["historique", "Frontières et noms"],
   historique_drapeaux: ["historique", "Drapeaux"], historique_familles: ["historique", "Familles de couleurs"],
   historique_liens_retires: ["historique", "Corrections"], images: ["images", "Licences vérifiées"],
