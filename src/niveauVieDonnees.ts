@@ -1,6 +1,6 @@
 // Chargement des fichiers de l'outil « Budgets » (un seul téléchargement, à la première utilisation).
 import type { DonneesSalaire } from "./comparaisonSalaireModel";
-import type { DonneesDetail, DonneesMonde } from "./niveauVieModel";
+import type { DonneesDetail, DonneesMonde, DonneesMoyens } from "./niveauVieModel";
 
 const memoire = new Map<string, Promise<unknown>>();
 function lire<T>(nom: string): Promise<T | null> {
@@ -19,3 +19,4 @@ function lire<T>(nom: string): Promise<T | null> {
 export const chargerSalaire = () => lire<DonneesSalaire>("salaire.json");
 export const chargerDetail = () => lire<DonneesDetail>("detail.json");
 export const chargerMonde = () => lire<DonneesMonde>("monde.json");
+export const chargerMoyens = () => lire<DonneesMoyens>("moyens.json");

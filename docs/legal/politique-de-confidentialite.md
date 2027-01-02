@@ -22,7 +22,7 @@ Aujourd'hui, le site ne contient **ni publicité, ni statistiques de fréquentat
 **Si une publicité ou un outil de mesure d'audience est ajouté plus tard**, nous mettrons d'abord en place un bandeau vous permettant de **refuser**, nous mettrons cette page à jour et nous vous préviendrons.
 
 ## 3. Cookies et stockage dans votre navigateur
-Le site n'utilise **que des éléments strictement nécessaires** au service demandé (ils n'exigent pas de consentement et il n'y a donc pas de bandeau) : votre **session de connexion**, vos **réglages d'affichage** (thème, fonds de carte, calques, échelle des frises, styles de groupes, export de carte) et une **copie locale des données de l'atlas** pour le rendre plus rapide (stockage local du navigateur et base « atlas-contenu »). Vous pouvez les effacer à tout moment dans les réglages de votre navigateur.
+Le site n'utilise **que des éléments strictement nécessaires** au service demandé (ils n'exigent pas de consentement et il n'y a donc pas de bandeau) : votre **session de connexion**, vos **réglages d'affichage** (thème, fonds de carte, calques, échelle des frises, styles de groupes, export de carte, le fait que la visite guidée vous a déjà été proposée) et une **copie locale des données de l'atlas** pour le rendre plus rapide (stockage local du navigateur et base « atlas-contenu »). Vous pouvez les effacer à tout moment dans les réglages de votre navigateur.
 *[À vérifier avant la mise en ligne du CAPTCHA : Turnstile peut déposer un élément de stockage ; l'ajouter ici si besoin.]*
 
 ## 4. Qui reçoit vos données ?

@@ -66,3 +66,11 @@ export function classementMonde(d: DonneesMonde, cle: CleMonde): { iso: string; 
     })
     .sort((a, b) => b.v - a.v);
 }
+
+/** Ce que gagne un individu : le salaire minimum légal annuel, monnaie du pays (moyens.json). */
+export type DonneesMoyens = { releve: string; annees: { smic: number }; smic: Record<string, number>; tva: Record<string, number> };
+
+/** Salaire brut mensuel proposé : le salaire moyen du pays, à la hauteur choisie (67, 100 ou 167 %). 1 000 à défaut. */
+export function salaireParDefaut(annuel: number | null | undefined, niveau: "67" | "100" | "167"): number {
+  return annuel ? Math.round((annuel / 12) * (Number(niveau) / 100)) : 1000;
+}
