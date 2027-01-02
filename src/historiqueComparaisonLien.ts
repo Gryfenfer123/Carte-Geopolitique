@@ -33,7 +33,7 @@ export function brancherComparaison(parent: HTMLElement, lireDepart: () => Depar
   bouton.type = "button";
   bouton.id = "historical-compare";
   bouton.textContent = "⇄ Comparer";
-  bouton.title = "Comparer deux cartes côte à côte : deux dates, deux pays ou deux régions";
+  bouton.title = "Comparer deux cartes côte à côte : deux dates ou deux pays";
   parent.append(bouton);
   bouton.addEventListener("click", () => {
     void ouvrirComparaisonDifferee(lireDepart(), () => {

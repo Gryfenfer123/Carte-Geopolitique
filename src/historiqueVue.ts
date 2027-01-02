@@ -15,6 +15,7 @@ import type { CouleursFamilles } from "./historiqueCouleurs";
 import { assurerTraces, chargerCouleurs, chargerIndex, chargerNomsFr, traceChargee } from "./historiqueData";
 import { bornerAnnee, decoderTrace, groupeDeLigne, lignesALAnnee, nomAffiche, nomDeLigne } from "./historiqueModel";
 import type { HistoriqueIndex, Ligne, NomsFr, TraceDecodee } from "./historiqueModel";
+import { planMiseAJour } from "./historiqueDifference";
 import { choisirEtiquettes, largeurEstimeeNom } from "./historiqueComparaisonModel";
 import type { Boite } from "./historiqueComparaisonModel";
 import { decrireLigne, titreSurvol } from "./historiqueInfos";
@@ -137,29 +138,50 @@ export function creerVue(conteneur: HTMLElement, options: OptionsVue): VueHistor
     }
   }
 
+  const titre = (d: DonneesHistoriques, ligne: Ligne, nom: string) =>
+    titreSurvol({ nom, groupeAffiche: nomAffiche(d.nomsFr, ligne[4] >= 0 ? d.index.noms[ligne[4]] : nomDeLigne(d.index, ligne), annee) });
+
+  function creerVisible(d: DonneesHistoriques, ligne: Ligne, decode: TraceDecodee): Visible {
+    const nomSource = nomDeLigne(d.index, ligne);
+    const nom = nomAffiche(d.nomsFr, nomSource, annee);
+    const groupe0 = groupeDeLigne(d.index, ligne);
+    const ensemble = ensembleDeLigne(d.index, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
+    const unite = cleUnite(d.couleurs, nomSource, groupe0, ensemble);
+    const couleur = couleurEntite(d.couleurs, nomSource, groupe0, ensemble);
+    // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond
+    const calque = L.polygon(decode.latlngs, { ...style(couleur, unite, false), bubblingMouseEvents: false });
+    calque.bindTooltip(titre(d, ligne, nom), { sticky: true, className: "historical-tooltip" });
+    calque.on("mouseover", () => surligner(unite, true));
+    calque.on("mouseout", () => surligner(unite, false));
+    // La description complète (période d'existence : parcours de toutes les lignes) n'est calculée qu'au clic.
+    calque.on("click", () => options.surClic?.(ligne, decrireLigne(d.index, d.nomsFr, d.couleurs, ligne, annee)));
+    return { ligne, nom, groupe: unite, decode, calque, couleur };
+  }
+
+  // D'une année à l'autre, la plupart des territoires ne changent pas : on ne touche qu'aux autres (la carte reste fluide).
   function dessiner(d: DonneesHistoriques, lignes: Ligne[]) {
-    couchePolygones.clearLayers();
-    visibles = [];
-    for (const ligne of lignes) {
-      const decode = decoderLigne(d.index, ligne);
-      if (!decode) continue;
-      const nomSource = nomDeLigne(d.index, ligne);
-      const nom = nomAffiche(d.nomsFr, nomSource, annee);
-      const groupe0 = groupeDeLigne(d.index, ligne);
-      const ensemble = ensembleDeLigne(d.index, ligne); // la couleur dépend de l'ensemble DU MOMENT (ex. la Suisse n'est « du Saint-Empire » qu'un temps)
-      const unite = cleUnite(d.couleurs, nomSource, groupe0, ensemble);
-      const couleur = couleurEntite(d.couleurs, nomSource, groupe0, ensemble);
-      // bubblingMouseEvents:false → un clic sur un territoire n'est pas pris pour un clic sur le fond
-      const calque = L.polygon(decode.latlngs, { ...style(couleur, unite, false), bubblingMouseEvents: false });
-      const groupeAffiche = nomAffiche(d.nomsFr, ligne[4] >= 0 ? d.index.noms[ligne[4]] : nomSource, annee);
-      calque.bindTooltip(titreSurvol({ nom, groupeAffiche }), { sticky: true, className: "historical-tooltip" });
-      calque.on("mouseover", () => surligner(unite, true));
-      calque.on("mouseout", () => surligner(unite, false));
-      // La description complète (période d'existence : parcours de toutes les lignes) n'est calculée qu'au clic.
-      calque.on("click", () => options.surClic?.(ligne, decrireLigne(d.index, d.nomsFr, d.couleurs, ligne, annee)));
-      couchePolygones.addLayer(calque);
-      visibles.push({ ligne, nom, groupe: unite, decode, calque, couleur });
+    const pretes = lignes.filter((l) => decoderLigne(d.index, l));
+    const dejaLa = new Map(visibles.map((v) => [v.ligne, v]));
+    const plan = planMiseAJour(visibles.map((v) => v.ligne), pretes);
+    for (const l of plan.retirer) couchePolygones.removeLayer(dejaLa.get(l)!.calque);
+    const nouvelles = new Map<Ligne, Visible>();
+    for (const l of plan.ajouter) {
+      const v = creerVisible(d, l, decoderLigne(d.index, l)!);
+      couchePolygones.addLayer(v.calque);
+      nouvelles.set(l, v);
     }
+    visibles = pretes.map((l) => {
+      const v = dejaLa.get(l);
+      if (!v) return nouvelles.get(l)!;
+      const nom = nomAffiche(d.nomsFr, nomDeLigne(d.index, l), annee); // certains noms changent avec la date
+      if (nom !== v.nom) {
+        v.nom = nom;
+        v.calque.setTooltipContent(titre(d, l, nom));
+      }
+      return v;
+    });
+    // Grands dessous, petits dessus. Rien à remonter si la carte était vide.
+    if (dejaLa.size > plan.retirer.length) for (let i = plan.premierAReordonner; i < visibles.length; i++) visibles[i].calque.bringToFront();
     placerEtiquettes();
   }
 
