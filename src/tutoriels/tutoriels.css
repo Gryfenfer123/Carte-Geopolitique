@@ -1,0 +1,18 @@
+/* Tutoriels : un timbre posé dans un coin, et un cadre qui entoure l'élément expliqué. La page reste cliquable autour. */
+.tuto-couche { position: fixed; inset: 0; z-index: 21000; pointer-events: none; }
+.tuto-halo { position: fixed; box-sizing: border-box; border: 3px solid var(--d-tampon); border-radius: var(--d-r-m); box-shadow: 0 0 0 200vmax rgba(8, 12, 22, 0.34); transition: left 0.25s, top 0.25s, width 0.25s, height 0.25s; }
+.tuto-halo[hidden] { display: none; }
+.tuto-carte { position: fixed; width: min(360px, calc(100vw - 32px)); pointer-events: auto; filter: drop-shadow(0 10px 22px rgba(8, 12, 22, 0.32)); }
+.tuto-timbre { box-sizing: border-box; max-height: calc(100vh - 32px); overflow: auto; padding: 20px 22px 18px; background: var(--d-paper); color: var(--d-ink); font-family: var(--font-ui); }
+.tuto-sur { margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--d-ink-2); }
+.tuto-titre { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; }
+.tuto-texte { margin: 0; line-height: 1.55; font-size: 0.95rem; }
+.tuto-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.tuto-btn { min-height: 34px; padding: 6px 14px; border: 1px solid var(--d-ink); border-radius: var(--d-r-pill); background: transparent; color: inherit; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.tuto-btn.tuto-plein { background: var(--d-tampon); border-color: var(--d-tampon); color: var(--d-sur-tampon); font-weight: 600; }
+.tuto-btn.tuto-discret { margin-right: auto; border-color: transparent; color: var(--d-ink-2); padding-left: 0; padding-right: 8px; }
+.tuto-liste { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.tuto-btn.tuto-choix { display: flex; flex-direction: column; gap: 2px; text-align: left; border-radius: var(--d-r-m); border-color: var(--d-line); padding: 10px 14px; }
+.tuto-btn.tuto-choix:hover { border-color: var(--d-ink); }
+.tuto-choix span { color: var(--d-ink-2); font-size: 0.82rem; }
+@media (prefers-reduced-motion: reduce) { .tuto-halo { transition: none; } }
