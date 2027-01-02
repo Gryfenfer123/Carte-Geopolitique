@@ -3,22 +3,22 @@
 .mv-nouvelle { --mv: #e2403f; }
 .mv-finaliste { --mv: #8a5cd6; }
 .mv-naturelle { --mv: #22a366; }
-.mv-point { display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); cursor: pointer; }
+.mv-point { display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(var(--d-sh), 0.5)); cursor: pointer; }
 .mv-point span, .mv-puce span { display: block; width: 13px; height: 13px; background: var(--mv); }
 .mv-antique span:only-child { transform: rotate(45deg); width: 11px; height: 11px; }
 .mv-nouvelle.mv-point span, .mv-nouvelle .mv-puce span { width: 18px; height: 18px; clip-path: polygon(50% 0, 63% 36%, 100% 37%, 70% 60%, 81% 97%, 50% 75%, 19% 97%, 30% 60%, 0 37%, 37% 36%); }
 .mv-finaliste.mv-point span, .mv-finaliste .mv-puce span { border-radius: 50%; }
 .mv-naturelle.mv-point span, .mv-naturelle .mv-puce span { width: 17px; height: 15px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
-.mv-legende, .mv-bulle { background: var(--panel, #fff); color: var(--ink, #1d2430); border: 1px solid rgba(128, 128, 128, .35); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.mv-legende, .mv-bulle { background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-m); box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim); }
 .mv-legende { padding: 8px 10px; width: 250px; max-width: calc(100vw - 24px); font-size: 13px; pointer-events: auto; }
-.mv-legende h3 { margin: 0 0 4px; font-size: 13px; }
+.mv-legende h3 { margin: 0 0 4px; font: 700 15px/1.2 var(--font-display); }
 .mv-ligne { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
 .mv-puce { width: 18px; display: flex; justify-content: center; flex: none; }
 .mv-libelle { flex: 1; }
 .mv-nb { opacity: .6; font-variant-numeric: tabular-nums; }
 .mv-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.mv-actions button { font: inherit; font-size: 12px; color: inherit; background: transparent; border: 1px solid rgba(128, 128, 128, .5); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.mv-actions button { font: inherit; font-size: 12px; color: inherit; background: transparent; border: 1px solid var(--d-line-2); border-radius: var(--d-r-pill); padding: 3px 10px; cursor: pointer; }
 
 .mv-bulle { position: absolute; z-index: 800; width: 264px; padding: 7px 7px 9px; pointer-events: none; border-top: 4px solid var(--mv); }
 .mv-bulle[hidden] { display: none; }
@@ -27,7 +27,7 @@
 .mv-bulle .mv-cat { color: var(--mv); font-weight: 600; }
 
 .mv-photo { margin: 0; }
-.mv-photo img { display: block; width: 100%; height: 170px; object-fit: contain; background: #11151c; border-radius: 6px; }
+.mv-photo img { display: block; width: 100%; height: 170px; object-fit: contain; background: var(--d-well); border-radius: var(--d-r-s); }
 .mv-photo figcaption { font-size: 10px; line-height: 1.3; opacity: .65; margin-top: 2px; overflow-wrap: anywhere; }
 .mv-sans-photo img { display: none; }
 .fe-corps > .mv-photo img { height: auto; max-height: min(52vh, 460px); }
@@ -37,8 +37,9 @@
 #mv-galerie { margin: 10px 0 18px; }
 #mv-galerie h3 { margin: 18px 0 8px; }
 .mv-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-.mv-carte { display: flex; flex-direction: column; gap: 3px; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid rgba(128, 128, 128, .35); border-radius: 8px; padding: 6px; cursor: pointer; }
-.mv-carte:hover, .mv-carte:focus-visible { border-color: var(--accent, #b8860b); }
+.mv-carte { display: flex; flex-direction: column; gap: 3px; text-align: left; font: inherit; color: inherit; background: var(--d-paper); border: 0; border-radius: var(--d-r-s); box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim); padding: 6px; cursor: pointer; }
+.mv-carte:hover, .mv-carte:focus-visible { box-shadow: var(--d-elev-2), inset 1px 1px 0 var(--d-rim); }
+.mv-carte:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
 .mv-carte .mv-photo img { height: 130px; object-fit: cover; }
 .mv-carte .mv-nom { font-weight: 700; }
 .mv-carte .mv-pays { font-size: 12px; opacity: .7; }

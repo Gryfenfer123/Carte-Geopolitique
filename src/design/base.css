@@ -33,7 +33,7 @@ button:focus-visible, [role="button"]:focus-visible, select:focus-visible, summa
 /* ---------- Barres de défilement fines ---------- */
 * { scrollbar-width: thin; scrollbar-color: var(--d-line) transparent; }
 *::-webkit-scrollbar { width: 10px; height: 10px; }
-*::-webkit-scrollbar-thumb { background: var(--d-line); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb { background: var(--d-line); border-radius: var(--d-r-m); border: 3px solid transparent; background-clip: content-box; }
 *::-webkit-scrollbar-thumb:hover { background: var(--d-ink-2); background-clip: content-box; border: 3px solid transparent; }
 *::-webkit-scrollbar-track { background: transparent; }
 
@@ -166,7 +166,7 @@ input[type="range"] { accent-color: var(--d-ink); }
 
 /* ---------- Informations posées sur la carte (survol, crédits, bandeau) ---------- */
 #tooltip {
-  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: 14px;
+  background: var(--d-paper); color: var(--d-ink); border: 0; border-radius: var(--d-r-l);
   padding: 8px 14px; font: 600 12.5px var(--font-ui); box-shadow: var(--d-elev-2);
 }
 #scale-hint { background: var(--map-glass); color: var(--map-glass-ink); border-radius: var(--d-r-pill); }
@@ -209,7 +209,7 @@ input[type="range"] { accent-color: var(--d-ink); }
 .auth-panel h3 { font-family: var(--font-display); font-size: 19px; color: var(--d-ink); margin-bottom: 12px; }
 .auth-close { color: var(--d-ink); top: 10px; right: 12px; font-size: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
 .auth-close:hover { color: var(--d-ink); background: var(--d-paper-2); border-radius: 50%; }
-.auth-switch { color: var(--d-ink-2); }
+.auth-switch { color: var(--d-ink-2); font-family: var(--font-ui); }
 .auth-switch:hover { color: var(--d-ink); }
 .auth-error { color: var(--d-danger); font-weight: 600; }
 .auth-user { font-weight: 600; }

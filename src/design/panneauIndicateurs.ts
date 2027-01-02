@@ -116,9 +116,10 @@ export async function installerMenuIndicateurs(api: IndicateursApi): Promise<voi
     const s = api.getSelected();
     if (s.ind && s.ind !== precedent) ouverte = s.cat; // choix fait ailleurs (carte du pays) : on suit
     precedent = s.ind;
-    const haut = panneau!.scrollTop;
+    const feuille = panneau!.querySelector(".timbre-feuille") ?? panneau!; // c'est la feuille du timbre qui défile
+    const haut = feuille.scrollTop;
     dessiner();
-    panneau!.scrollTop = haut;
+    feuille.scrollTop = haut;
   });
   dessiner();
 }

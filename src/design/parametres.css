@@ -15,7 +15,7 @@
 .set-user-msg:empty { display: none; }
 .set-user-actions[hidden] { display: none; }
 .set-user-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
-.set-btn { font: 700 12.5px var(--font-ui); color: var(--d-paper); background: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); padding: 6px 14px; cursor: pointer; }
+.set-btn { font: 700 12.5px var(--font-ui); color: var(--d-btn-fg); background: var(--d-btn-bg); border: 1.5px solid var(--d-btn-bg); border-radius: var(--d-r-pill); padding: 6px 14px; cursor: pointer; }
 .set-btn:disabled { opacity: 0.5; cursor: default; }
 .set-btn-quiet { color: var(--d-ink); background: transparent; }
 .set-matrix { width: 100%; border-collapse: collapse; font: 400 12px/1.35 var(--font-ui); color: var(--d-ink); }
@@ -38,7 +38,7 @@ body #settings-panel.fenetre.open, body #auth-panel.fenetre.a-rubriques:not([hid
 .set-onglet { text-align: left; border: 0; border-radius: var(--d-r-s); padding: 11px 14px; background: transparent; color: var(--d-ink); font: 600 14.5px/1.25 var(--font-ui); cursor: pointer; }
 .set-onglet[hidden] { display: none; }
 .set-onglet:hover { background: var(--d-paper-2); }
-.set-onglet.actif { background: var(--d-ink); color: var(--d-paper); }
+.set-onglet.actif { background: var(--d-sel); color: var(--d-on-sel); }
 .set-onglet:focus-visible { outline: 2px solid var(--d-ink); outline-offset: 2px; }
 .set-contenu { min-width: 0; overflow-y: auto; padding: 20px 28px 28px; }
 .set-page[hidden] { display: none; }

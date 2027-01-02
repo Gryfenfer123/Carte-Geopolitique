@@ -1,13 +1,13 @@
 /* --- Entrées (mosaïque) ------------------------------------------------------ */
 #dossier-entries { margin-top: 6px; }
-.dossier-cat-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: 22px 0 10px; }
+.dossier-cat-section-title { font-size: 12px; font-weight: 700; color: var(--text-dim); margin: 22px 0 10px; }
 .dossier-cat-section-title:first-child { margin-top: 0; }
 .dossier-entry {
   position: relative; cursor: pointer; display: flex; flex-direction: column;
-  border: 1px solid var(--surface-border); border-radius: 12px; padding: 14px 16px;
+  border: 1px solid var(--surface-border); border-radius: var(--d-r-l); padding: 14px 16px;
   background: var(--surface); transition: box-shadow 120ms ease, transform 120ms ease;
 }
-.dossier-entry:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px); }
+.dossier-entry:hover { box-shadow: 0 8px 20px rgba(var(--d-sh), 0.3); transform: translateY(-1px); }
 .dossier-entry.link { cursor: default; }
 /* Entrée "genealogy" (point 2, 2026-10-03) : petite carte cliquable vers
    l'overlay plein écran de src/genealogy.ts, pas de rendu inline. */
@@ -21,13 +21,13 @@
 .dossier-entry.genealogy:hover { box-shadow: none; transform: none; }
 .gen-tree-open-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;
-  padding: 16px 18px; border-radius: 12px;
+  padding: 16px 18px; border-radius: var(--d-r-l);
   border: 1px solid var(--surface-border);
   background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
   transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
 .dossier-entry.genealogy:hover .gen-tree-open-btn {
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(var(--d-sh), 0.3); transform: translateY(-1px);
   border-color: var(--accent);
 }
 /* Icône refaite en vrai tracé SVG (demande de Martin, 2026-10-16 : "revoir
@@ -55,13 +55,13 @@
 .dossier-entry.frise:hover { box-shadow: none; transform: none; }
 .frise-open-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;
-  padding: 16px 18px; border-radius: 12px;
+  padding: 16px 18px; border-radius: var(--d-r-l);
   border: 1px solid var(--surface-border);
   background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
   transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
 .dossier-entry.frise:hover .frise-open-btn {
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(var(--d-sh), 0.3); transform: translateY(-1px);
   border-color: var(--accent);
 }
 .frise-open-label {
@@ -80,13 +80,13 @@
 .dossier-entry.hemicycle:hover { box-shadow: none; transform: none; }
 .hemicycle-open-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;
-  padding: 16px 18px; border-radius: 12px;
+  padding: 16px 18px; border-radius: var(--d-r-l);
   border: 1px solid var(--surface-border);
   background: linear-gradient(135deg, rgba(var(--accent-rgb, 198, 158, 76), 0.14), var(--surface));
   transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
 .dossier-entry.hemicycle:hover .hemicycle-open-btn {
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(var(--d-sh), 0.3); transform: translateY(-1px);
   border-color: var(--accent);
 }
 .hemicycle-open-label {
@@ -138,7 +138,7 @@
 .entry-del, .entry-edit, .entry-replace-photo, .entry-history {
   display: inline-flex; align-items: center; justify-content: center;
   appearance: none; border: none; background: transparent; cursor: pointer;
-  font-size: 15px; color: var(--text-dim); width: 24px; height: 24px; border-radius: 6px;
+  font-size: 15px; color: var(--text-dim); width: 24px; height: 24px; border-radius: var(--d-r-s);
   transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
 }
 .entry-del:hover, .entry-edit:hover, .entry-replace-photo:hover, .entry-history:hover {
@@ -154,43 +154,43 @@
 .dossier-entry .entry-edit { right: 34px; }
 .dossier-entry .entry-replace-photo { right: 60px; }
 .dossier-entry .entry-history { right: 112px; }
-.dossier-entry .entry-meta { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 12px; }
+.dossier-entry .entry-meta { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 12px; }
 .dossier-entry .entry-date-hover { opacity: 0; transition: opacity 120ms ease; }
 .dossier-entry:hover .entry-date-hover { opacity: 1; }
-.entry-draft-badge { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); border: 1px solid var(--accent); border-radius: 10px; padding: 1px 7px; }
+.entry-draft-badge { font-size: 12px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--d-r-m); padding: 1px 7px; }
 .dossier-entry.text .entry-title { font-weight: 600; font-size: 14.5px; margin-bottom: 5px; color: var(--text); }
 /* Couverture d'un texte (demande de Martin, 2026-10-12) : sous le titre sur
    l'aperçu de la carte uniquement — jamais dans #dossier-read-card (ce
    template n'a pas d'élément .entry-cover, donc rien à masquer là). */
-.dossier-entry.text .entry-cover { max-width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; display: block; margin: 2px 0 8px; }
+.dossier-entry.text .entry-cover { max-width: 100%; max-height: 160px; object-fit: cover; border-radius: var(--d-r-m); display: block; margin: 2px 0 8px; }
 .dossier-entry .entry-preview { font-size: 12.5px; line-height: 1.5; color: var(--text-dim); }
 .dossier-entry .entry-body { display: none; }
 .entry-body a[data-entity-kind], #dossier-read-body a[data-entity-kind] { color: var(--accent); text-decoration: underline; cursor: pointer; }
-.dossier-entry.photo img { max-width: 100%; border-radius: 8px; display: block; max-height: 160px; object-fit: cover; margin-bottom: 6px; }
+.dossier-entry.photo img { max-width: 100%; border-radius: var(--d-r-m); display: block; max-height: 160px; object-fit: cover; margin-bottom: 6px; }
 .dossier-entry.photo .entry-title { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
 .dossier-entry.photo .entry-caption { font-size: 12px; color: var(--text-dim); }
 .dossier-entry.link a { color: var(--accent); font-weight: 600; font-size: 13.5px; word-break: break-all; }
 .dossier-entry .entry-wordcount { font-size: 10.5px; color: var(--text-dim); margin-top: 6px; }
 .entry-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .entry-tag-chip {
-  appearance: none; border: 1px solid var(--surface-border); border-radius: 10px;
-  background: rgba(255,255,255,0.03); color: var(--text-dim); font-size: 11px; padding: 2px 8px;
+  appearance: none; border: 1px solid var(--surface-border); border-radius: var(--d-r-m);
+  background: var(--d-well); color: var(--text-dim); font-size: 11px; padding: 2px 8px;
 }
 .entry-sources { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
 .entry-sources a { color: var(--accent); }
 .entry-sources-label { font-weight: 600; }
 .yt-card { display: block; color: var(--text); text-decoration: none; }
-.yt-thumb-wrap { position: relative; border-radius: 8px; overflow: hidden; }
+.yt-thumb-wrap { position: relative; border-radius: var(--d-r-m); overflow: hidden; }
 .yt-thumb-wrap img { width: 100%; display: block; }
 .yt-play {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,0.3); color: #fff;
+  background: rgba(var(--d-sh), 0.3); color: #fff;
 }
 .yt-label { font-size: 12.5px; margin-top: 6px; color: var(--text); }
 
 /* --- Lightbox photo --------------------------------------------------------- */
 #dossier-lightbox {
-  display: none; position: fixed; inset: 0; z-index: 20500; background: rgba(5,8,16,0.9);
+  display: none; position: fixed; inset: 0; z-index: 20500; background: rgba(var(--d-sh), 0.9);
   align-items: center; justify-content: center; flex-direction: column; padding: 30px;
 }
 #dossier-lightbox.open { display: flex; }
@@ -205,7 +205,7 @@
    niserait l'image du curseur. */
 #dossier-lightbox-img-wrap { overflow: hidden; max-width: 100%; max-height: 78vh; display: flex; align-items: center; justify-content: center; }
 #dossier-lightbox img {
-  max-width: 100%; max-height: 78vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  max-width: 100%; max-height: 78vh; border-radius: var(--d-r-s); box-shadow: 0 20px 60px rgba(var(--d-sh), 0.5);
   transform-origin: center center; user-select: none; -webkit-user-drag: none;
 }
 #dossier-lightbox-zoom-hint { color: var(--text-dim); font-size: 10.5px; margin-top: 8px; }
@@ -218,34 +218,34 @@
 #dossier-read-card { border: none !important; box-shadow: none !important; padding: 0 !important; cursor: default; }
 #dossier-read-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 6px 0 14px; color: var(--text); }
 /* Date de création : petit encadré discret en bas de la fiche, sous le contenu. */
-#dossier-read-meta { width: fit-content; margin: 36px 0 0 auto; padding: 5px 10px; border: 1px solid var(--d-line); border-radius: 8px; font-size: 11.5px; line-height: 1.3; color: var(--d-ink-2); }
+#dossier-read-meta { width: fit-content; margin: 36px 0 0 auto; padding: 5px 10px; border: 1px solid var(--d-line); border-radius: var(--d-r-m); font-size: 11.5px; line-height: 1.3; color: var(--d-ink-2); }
 #dossier-read-meta:empty { display: none; }
 #dossier-read-wordcount { font-size: 11.5px; color: var(--text-dim); margin-top: 18px; }
 
 /* --- Sélecteur d'entité / historique (modales) ------------------------------ */
 #dossier-entity-picker, #dossier-history-modal {
-  display: none; position: fixed; inset: 0; z-index: 20200; background: rgba(2,4,8,0.6);
+  display: none; position: fixed; inset: 0; z-index: 20200; background: rgba(var(--d-sh), 0.55);
   align-items: center; justify-content: center;
 }
 #dossier-entity-picker.open, #dossier-history-modal.open { display: flex; }
 #dossier-entity-picker-box, #dossier-history-box {
   position: relative; background: var(--surface); border: 1px solid var(--surface-border); color: var(--text);
-  border-radius: 12px; padding: 20px 22px; width: 380px; max-width: 90vw; max-height: 80vh; overflow-y: auto;
+  border-radius: var(--d-r-l); padding: 20px 22px; width: 380px; max-width: 90vw; max-height: 80vh; overflow-y: auto;
 }
 #dossier-entity-picker-label { font-size: 12.5px; color: var(--text-dim); margin: 0 26px 10px 0; }
 #dossier-entity-picker-input {
   width: 100%; box-sizing: border-box; font: 13px var(--font-ui); color: var(--text);
-  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 7px; padding: 8px 10px;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--d-r-m); padding: 8px 10px;
 }
 #dossier-entity-picker-results { max-height: 220px; overflow-y: auto; margin-top: 8px; display: flex; flex-direction: column; }
 #dossier-entity-picker-results button {
   appearance: none; border: none; background: transparent; color: var(--text); text-align: left;
-  padding: 7px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;
+  padding: 7px 6px; border-radius: var(--d-r-s); cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;
 }
 #dossier-entity-picker-results button:hover { background: var(--surface-border); }
 #dossier-history-box h2 { font-family: var(--font-display); font-size: 16px; margin: 0 26px 12px 0; }
-.dossier-history-row { border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-.dhr-when { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
+.dossier-history-row { border: 1px solid var(--surface-border); border-radius: var(--d-r-m); padding: 10px 12px; margin-bottom: 8px; }
+.dhr-when { font-size: 12px; color: var(--text-dim); }
 .dhr-title { font-weight: 600; font-size: 13px; margin-top: 3px; }
 .dhr-preview { font-size: 12px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
 .dossier-history-row button { margin-top: 8px; }

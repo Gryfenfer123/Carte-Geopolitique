@@ -30,7 +30,7 @@ body .auth-panel { position: fixed; z-index: 10800; }
    rien n'est ajouté, et dès qu'on s'en va l'étoile reprend l'aspect de son vrai état (vide ou pleine).
    Couvre toutes les étoiles de page (.fav-btn, un seul composant) et le bouton « Favoris » du menu. */
 @media (hover: hover) {
-  .fav-btn:hover svg, #favorites-toggle-btn:hover svg { fill: #f5bd1f; stroke: #c78f00; }
+  .fav-btn:hover svg, #favorites-toggle-btn:hover svg { fill: var(--d-butter); stroke: color-mix(in srgb, var(--d-butter) 45%, var(--d-ink)); }
 }
 /* Au clavier, et au doigt (sans survol) : jaune le temps de la désignation ou de l'appui. */
-.fav-btn:is(:focus-visible, :active, .appui) svg, #favorites-toggle-btn:is(:focus-visible, :active, .appui) svg { fill: #f5bd1f; stroke: #c78f00; }
+.fav-btn:is(:focus-visible, :active, .appui) svg, #favorites-toggle-btn:is(:focus-visible, :active, .appui) svg { fill: var(--d-butter); stroke: color-mix(in srgb, var(--d-butter) 45%, var(--d-ink)); }
