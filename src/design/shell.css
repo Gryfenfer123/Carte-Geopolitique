@@ -11,7 +11,7 @@ header.app-header,
 #legend-expand-btn,
 #legend-collapse-btn,
 #export-toggle, #compare-toggle, #info-toggle, #groups-toggle, #indicators-toggle,
-#notions-toggle, #historical-toggle,
+#notions-toggle, #historical-toggle, #quiz-toggle,
 .shell-hidden { display: none !important; }
 
 /* ---------- Bandeaux flottants du haut ---------- */

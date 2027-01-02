@@ -744,6 +744,13 @@ document.getElementById("notions-btn")!.addEventListener("click", async () => {
   await ensureEncyclopedieSeed(supabase, () => currentSession);
   await ficheDossier.openEncyclopedieDossier();
 });
+document.getElementById("quiz-general-btn")!.addEventListener("click", async () => {
+  const { ouvrirQuizGeneral } = await import("./quizGeneral");
+  ouvrirQuizGeneral({
+    supabase,
+    pays: () => frontieresPretes.then(() => getAllCountryRefs().map((c, i) => ({ iso: c.isoA3, slug: c.slug, iso2: c.iso2, geometrie: sovFeatures[i].geometry }))),
+  });
+});
 
 // `redrawInfraLayers` (fonction déclarée plus bas, une fois les calques
 // d'infrastructure — territoires contestés, ports, détroits, pipelines,

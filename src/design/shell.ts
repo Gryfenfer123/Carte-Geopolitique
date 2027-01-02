@@ -27,6 +27,7 @@ const ICONES = {
   comparer: SVG('<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4"/><path d="m11.5 9.5 2.5 2.5-2.5 2.5"/>'),
   historique: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
   encyclopedie: SVG('<path d="M2 4.5h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2Z"/><path d="M22 4.5h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22Z"/>'),
+  quiz: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4.1"/><path d="M12 17.6h.01"/>'),
   favoris: SVG('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/>'),
   exporter: SVG('<path d="M12 3v13"/><path d="m6 11 6 6 6-6"/><path d="M4 20h16"/>'),
   sources: SVG('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/>'),
@@ -120,6 +121,7 @@ export function initShell(): void {
     ["niveau-vie-btn", { cle: "niveau", libelle: "Argent", icone: ICONES.niveau, titre: "Où va l'argent ? L'État, vos moyens, vos dépenses" }, groupeA],
     ["historical-toggle-btn", { cle: "historique", libelle: "Historique", icone: ICONES.historique, titre: "Vue historique" }, groupeA],
     ["notions-btn", { cle: "encyclopedie", libelle: "Encyclopédie", icone: ICONES.encyclopedie, titre: "Encyclopédie" }, groupeA],
+    ["quiz-general-btn", { cle: "quiz", libelle: "Quiz", icone: ICONES.quiz, titre: "Quiz : réviser en jouant" }, groupeA],
     ["favorites-toggle-btn", { cle: "favoris", libelle: "Favoris", icone: ICONES.favoris, titre: "Mes favoris" }, groupeA],
     ["export-png-btn", { cle: "exporter", libelle: "Exporter", icone: ICONES.exporter, titre: "Exporter la carte en image" }, groupeB],
     ["info-btn", { cle: "sources", libelle: "Sources", icone: ICONES.sources, titre: "Sources" }, groupeB],
@@ -187,7 +189,7 @@ export function initShell(): void {
 
   // --- retrait de l'ancienne coquille (les éléments utiles ont été déplacés ci-dessus) ----------------
   document.querySelector("header.app-header")?.remove();
-  for (const id of ["export-toggle", "compare-toggle", "info-toggle", "groups-toggle", "indicators-toggle", "notions-toggle", "historical-toggle"]) {
+  for (const id of ["export-toggle", "compare-toggle", "info-toggle", "groups-toggle", "indicators-toggle", "notions-toggle", "historical-toggle", "quiz-toggle"]) {
     const w = document.getElementById(id);
     if (w && !w.querySelector("button")) w.remove();
     else if (w && id !== "historical-toggle") w.classList.add("shell-hidden");

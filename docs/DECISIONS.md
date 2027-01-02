@@ -322,3 +322,9 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 - Les questions sont fabriquées par des règles à partir du contenu du site, sans intelligence artificielle ni service extérieur : rien ne peut être inventé, et rien ne coûte à l'usage.
 - La bonne réponse vient toujours des pages choisies. Les mauvaises réponses sont de vraies valeurs du même genre, prises dans ces pages et, au besoin, ailleurs sur le site.
 - Les quiz ne sont pas enregistrés : ils sont refaits à la demande, à partir des favoris du seul compte ouvert.
+
+## 2027-01-02 — Quiz général (choix de la première version, à revoir avec Martin)
+
+- Rubrique « Quiz » dans le menu de gauche, à part du quiz des favoris.
+- Questions fabriquées par des règles à partir des données vérifiées du site, sans intelligence artificielle ; ce qui n'est pas sûr (capitale discordante, fête sans date, monnaie non vérifiée) n'est pas posé.
+- Pas de score enregistré, pas de sources affichées dans le quiz (elles restent sur la page « Sources »).
