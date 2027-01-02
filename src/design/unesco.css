@@ -2,7 +2,7 @@
 .unesco-amas-wrap { background: none; border: 0; }
 .unesco-amas {
   display: grid; place-items: center; box-sizing: border-box; border-radius: 50%; cursor: pointer;
-  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(var(--d-sh), 0.45);
 }
 .unesco-amas b {
   display: grid; place-items: center; min-width: 58%; min-height: 58%; border-radius: 50%; padding: 0 3px; box-sizing: border-box;

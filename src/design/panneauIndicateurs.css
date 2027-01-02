@@ -3,7 +3,7 @@
 .pi-menu { margin: 6px 0 4px; }
 .pi-row {
   appearance: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: center;
-  width: 100%; margin: 0; padding: 10px 9px; border: 0; border-bottom: 1px dashed var(--d-line-2); border-radius: 6px;
+  width: 100%; margin: 0; padding: 10px 9px; border: 0; border-bottom: 1px dashed var(--d-line-2); border-radius: var(--d-r-s);
   background: transparent; color: var(--d-ink); text-align: left; cursor: pointer; font: inherit;
 }
 .pi-row:hover { background: var(--d-paper-2); }
@@ -15,7 +15,7 @@
   font: 700 13px/1 var(--font-ui); opacity: 0; border: 1.5px solid currentColor; }
 .pi-row[aria-pressed="true"] .pi-coche { opacity: 1; }
 .pi-recherche {
-  box-sizing: border-box; width: 100%; margin: 0 0 8px; padding: 9px 11px; border: 1.5px solid var(--d-line); border-radius: 9px;
+  box-sizing: border-box; width: 100%; margin: 0 0 8px; padding: 9px 11px; border: 1.5px solid var(--d-line); border-radius: var(--d-r-m);
   background: var(--d-paper); color: var(--d-ink); font: 500 13.5px var(--font-ui);
 }
 .ci-tab:disabled { opacity: 0.45; cursor: default; }

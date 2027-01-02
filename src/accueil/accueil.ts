@@ -25,6 +25,7 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; vue: () 
     champ.dispatchEvent(new Event("input"));
   };
 
+  let envols = 0; // un second clic ou un retour à l'accueil rend caduc le départ en attente
   const fini = () => { racine.hidden = true; racine.classList.remove("sort", "envol"); };
   const decouvrirCarte = () => { maison.appendChild(recherche); document.body.classList.remove("accueil-ouvert"); };
 
@@ -42,17 +43,22 @@ export function initAccueil(deps: { pays: () => Promise<PaysDuGlobe[]>; vue: () 
         sortie = window.setTimeout(fini, 260);
         return;
       }
+      const style = getComputedStyle(p.toile);
+      const numero = ++envols;
+      // Le globe s'arrête d'abord : la page ne s'efface qu'au moment où son double est dessiné, sans trou entre les deux.
+      const rotation = await p.globe.arreter();
+      if (numero !== envols) return;
+      const disque = p.toile.getBoundingClientRect();
       racine.classList.add("envol");
       racine.scrollTo({ top: 0, behavior: "smooth" });
-      const disque = p.toile.getBoundingClientRect();
-      const style = getComputedStyle(p.toile);
-      const rotation = await p.globe.arreter();
-      if (!racine.classList.contains("envol")) return;
-      annulerEnvol = p.envol.jouer({ disque, rotation, style }, deps.vue(), () => { decouvrirCarte(); fini(); });
+      const arriver = () => { decouvrirCarte(); fini(); };
+      annulerEnvol = p.envol.jouer({ disque, rotation, style }, deps.vue(), arriver);
+      if (!annulerEnvol) arriver(); // pas de WebGL : la carte paraît directement
     });
   }
 
   function ouvrir(): void {
+    envols++;
     window.clearTimeout(sortie);
     annulerEnvol?.();
     annulerEnvol = null;

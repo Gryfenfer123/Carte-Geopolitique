@@ -6,33 +6,34 @@
   margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; z-index: 10800;
   background: var(--d-paper); color: var(--d-ink);
 }
-.src-tete { display: flex; align-items: center; gap: 24px; padding: 16px 28px; border-bottom: 1px solid var(--d-line); }
-.src-tete h2 { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+.src-tete { display: flex; align-items: center; gap: 24px; padding: 16px 28px; border-bottom: 1.5px dashed var(--d-line); }
+.src-tete h2 { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 700; }
 #sources-recherche { flex: 1; max-width: 560px; }
 #sources-recherche input { width: 100%; box-sizing: border-box; }
 .src-tete .close-x { position: static; margin-left: auto; }
 .src-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: 270px 1fr; }
-#sources-nav { overflow-y: auto; padding: 16px 12px; border-right: 1px solid var(--d-line); display: flex; flex-direction: column; gap: 2px; }
+#sources-nav { overflow-y: auto; padding: 16px 12px; border-right: 1.5px dashed var(--d-line); display: flex; flex-direction: column; gap: 2px; }
 #sources-nav button {
   appearance: none; border: 0; background: transparent; color: var(--d-ink); font: inherit; font-size: 14px; text-align: left;
-  display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer;
+  display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: var(--d-r-s); cursor: pointer;
 }
-#sources-nav button:hover { background: var(--d-line); }
-#sources-nav button[aria-current="true"] { background: var(--d-ink); color: var(--d-paper); }
+#sources-nav button:hover { background: var(--d-hover); }
+#sources-nav button[aria-current="true"] { background: var(--d-sel); color: var(--d-on-sel); }
 #sources-nav small { opacity: .7; font-variant-numeric: tabular-nums; }
 #sources-contenu { overflow-y: auto; padding: 28px clamp(16px, 4vw, 56px) 80px; outline: none; }
 #sources-contenu > * { max-width: 880px; }
-#sources-contenu h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 26px; font-weight: 600; }
-#sources-contenu h4 { margin: 28px 0 8px; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+#sources-contenu h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+#sources-contenu h4 { margin: 28px 0 8px; font-family: var(--font-display); font-size: 18px; font-weight: 700; }
 .src-intro { margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
 .src-intro b { font-weight: 600; }
 .src-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
 .src-carte {
-  appearance: none; text-align: left; font: inherit; color: var(--d-ink); cursor: pointer; background: transparent;
-  border: 1px solid var(--d-line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  appearance: none; text-align: left; font: inherit; color: var(--d-ink); cursor: pointer; background: var(--d-paper);
+  border: 0; border-radius: var(--d-r-s); box-shadow: var(--d-elev-1), inset 1px 1px 0 var(--d-rim); transition: transform 0.14s ease, box-shadow 0.14s ease; padding: 16px; display: flex; flex-direction: column; gap: 8px;
 }
-.src-carte:hover { border-color: var(--d-ink); }
-.src-carte strong { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.src-carte:hover { transform: translateY(-2px); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); }
+.src-carte:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 3px; }
+.src-carte strong { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
 .src-carte span { font-size: 13px; line-height: 1.5; color: var(--d-ink-2); }
 .src-carte small { margin-top: auto; font-size: 12px; }
 .src-groupe { border-bottom: 1px solid var(--d-line); }
@@ -48,7 +49,7 @@
 .source-row-item > button { flex: none; }
 .src-ajout { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .src-ajout input { flex: 1; min-width: 160px; }
-::highlight(sources) { background: #ffe08a; color: #1b1b1b; }
+::highlight(sources) { background: var(--map-poi); color: var(--map-poi-edge); }
 @media (max-width: 720px) {
   .src-tete { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
   #sources-recherche { order: 3; flex-basis: 100%; }

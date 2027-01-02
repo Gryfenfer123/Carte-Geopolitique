@@ -37,7 +37,7 @@
 #timeline-main::after { display: none; }
 
 /* Bandes de périodes : strates empilées */
-.tl-band { border: 0; border-radius: 8px; overflow: hidden; box-shadow: var(--d-elev-1); }
+.tl-band { border: 0; border-radius: var(--d-r-m); overflow: hidden; box-shadow: var(--d-elev-1); }
 .tl-period { border-left: 2px solid var(--d-paper); }
 .tl-period:first-child { border-left: 0; }
 .tl-period.colored { background: color-mix(in srgb, var(--tl-color) 38%, var(--d-paper)); }
@@ -73,7 +73,7 @@
 .tl-side-name { font: 700 17px var(--font-display); }
 .tl-side-dates { font-family: var(--font-ui); color: var(--d-ink-2); }
 #timeline-main #tl-point-card, #tl-point-card, #tl-hover-card {
-  border: 0; border-radius: 8px; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
+  border: 0; border-radius: var(--d-r-m); background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim);
   font-family: var(--font-ui);
 }
 #timeline-main #tl-point-card { border-left: 0; border-radius: 0; box-shadow: -10px 0 18px -14px rgba(var(--d-sh), 0.5); }
@@ -82,5 +82,5 @@
 .tl-panel-body h3 { font: 700 30px/1.1 var(--font-display); }
 
 /* Boîtes de dialogue des frises */
-#tl-multi-box, #tl-fiches-box { border: 0; border-radius: 10px; background: var(--d-paper); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); font-family: var(--font-ui); }
+#tl-multi-box, #tl-fiches-box { border: 0; border-radius: var(--d-r-m); background: var(--d-paper); box-shadow: var(--d-elev-3), inset 1px 1px 0 var(--d-rim); font-family: var(--font-ui); }
 #tl-multi-box h3 { font: 700 24px var(--font-display); }

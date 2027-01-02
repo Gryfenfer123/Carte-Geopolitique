@@ -1,25 +1,26 @@
-// Outil « Budgets » (demandes de Martin, 2026-12-31) : on choisit d'abord un pays, puis on voit dans ce pays
-// le salaire, les dépenses des ménages et le budget de l'État ; une seconde vue classe tous les pays.
+// Outil « Où va l'argent ? » (demandes de Martin, 2026-12-31 puis 2027-01-02) : on choisit un pays, puis trois
+// chapitres dans cet ordre : l'État, les moyens de l'individu, ses dépenses. Une seconde vue classe tous les pays.
 // Chargé seulement à la première ouverture (voir main.ts).
 import { frenchCountryName } from "./countryNames";
 import type { CompareCountry } from "./comparateur";
-import type { DonneesSalaire, Niveau } from "./comparaisonSalaireModel";
-import { INDICATEURS, classementMonde, type DonneesDetail, type DonneesMonde } from "./niveauVieModel";
-import { chargerDetail, chargerMonde, chargerSalaire } from "./niveauVieDonnees";
-import { champ, el, rang, section, type PaysAffiche } from "./budgetsOutils";
-import { sectionMenages, sectionSalaire, type Reglages } from "./paysSalaire";
+import { totalDepenses, type DonneesSalaire, type Niveau } from "./comparaisonSalaireModel";
+import { CONSOMMATION, salaireParDefaut, type DonneesDetail, type DonneesMonde, type DonneesMoyens } from "./niveauVieModel";
+import { chargerDetail, chargerMonde, chargerMoyens, chargerSalaire } from "./niveauVieDonnees";
+import { el, nombre, timbre, type PaysAffiche } from "./budgetsOutils";
+import { chapitreMoyens, paie } from "./paysSalaire";
+import { chapitreDepenses } from "./paysDepenses";
 import { creerBudgetEtat } from "./budgetEtats";
-import { creerNiveauMonde, valeurMonde } from "./niveauMonde";
+import { creerNiveauMonde } from "./niveauMonde";
+import { silhouetteSvg } from "./design/stamp";
 import "./budgets.css";
 
-const NIVEAUX: [Niveau, string][] = [
-  ["67", "Modeste (deux tiers du salaire moyen)"],
-  ["100", "Moyen"],
-  ["167", "Élevé (1,67 fois le salaire moyen)"],
-];
+type Forme = Parameters<typeof silhouetteSvg>[0] | undefined;
+type Chapitre = "etat" | "moyens" | "depenses";
+const CHAPITRES: [Chapitre, string][] = [["etat", "L'État"], ["moyens", "Vos moyens"], ["depenses", "Vos dépenses"]];
+const TITRE = "Où va l'argent ?";
 const sansAccent = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-export function creerNiveauVie(pays: () => CompareCountry[]) {
+export function creerNiveauVie(pays: () => CompareCountry[], forme: (iso: string) => Forme) {
   const nom = (iso: string) => {
     const c = pays().find((x) => x.isoA3 === iso);
     return c ? frenchCountryName(c.name) : iso;
@@ -27,18 +28,23 @@ export function creerNiveauVie(pays: () => CompareCountry[]) {
   let donnees: DonneesSalaire | null = null;
   let detail: DonneesDetail | null = null;
   let monde: DonneesMonde | null = null;
+  let moyens: DonneesMoyens | null = null;
   let couverts: string[] = [];
   let courant = "FRA";
   let compare = "";
   let classer = false;
+  let chapitre: Chapitre = "etat";
+  let niveau: Niveau = "100";
+  /** Salaire tapé à la main, pour le pays étudié seulement (les monnaies diffèrent d'un pays à l'autre). */
+  let saisi: number | null = null;
 
   const ecran = el("div");
   ecran.id = "niveau-panel";
   ecran.setAttribute("role", "dialog");
-  ecran.setAttribute("aria-label", "Budgets : salaires, ménages et États");
+  ecran.setAttribute("aria-label", TITRE);
 
   const tete = el("header", "bdg-tete");
-  const onglets = el("div", "bdg-onglets");
+  const onglets = el("div", "bdg-pastilles");
   const boutons = ["Un pays", "Tous les pays"].map((titre, i) => {
     const b = el("button", "", titre);
     b.type = "button";
@@ -52,7 +58,7 @@ export function creerNiveauVie(pays: () => CompareCountry[]) {
   const fermer = el("button", "close-x", "×");
   fermer.type = "button";
   fermer.setAttribute("aria-label", "Fermer");
-  tete.append(el("h2", "", "Budgets"), onglets, fermer);
+  tete.append(el("h2", "", TITRE), onglets, fermer);
 
   // Colonne de gauche : choisir le pays. Toujours visible sur la vue « Un pays ».
   const cote = el("nav", "bdg-cote");
@@ -102,54 +108,93 @@ export function creerNiveauVie(pays: () => CompareCountry[]) {
 
   function choisir(iso: string) {
     courant = iso;
+    saisi = null;
     if (compare === iso) compare = "";
     for (const b of liste.querySelectorAll("button")) b.classList.toggle("actif", b.dataset.iso === iso);
     dessiner();
     contenu.scrollTop = 0;
   }
 
-  // Réglages de la fiche, gardés d'un pays à l'autre.
-  const montant = el("input");
-  montant.type = "number";
-  montant.min = "1";
-  montant.step = "100";
-  montant.value = "1000";
-  const niveau = el("select");
-  for (const [v, t] of NIVEAUX) niveau.add(new Option(t, v, v === "100", v === "100"));
-  const avec = el("select");
-  const reglages = (): Reglages => ({ montant: Math.min(1e12, Math.max(0, Number(montant.value) || 0)), niveau: niveau.value as Niveau });
-
+  /* En-tête de la fiche : le timbre du pays, son nom, la comparaison, puis les trois chapitres. */
+  const dessin = el("span", "bdg-silhouette");
   const titre = el("h3", "bdg-nom");
-  const reperes = el("dl", "bdg-reperes");
-  const barre = el("div", "bdg-reglages bdg-collant");
-  const sauts = el("div", "bdg-sauts");
-  const sections = el("div");
-  for (const [id, texte] of [["salaire", "Salaire"], ["menages", "Ménages"], ["etat", "Budget de l'État"]]) {
-    const b = el("button", "", texte);
-    b.type = "button";
-    b.addEventListener("click", () => document.getElementById(`bdg-${id}`)?.scrollIntoView({ behavior: "smooth" }));
-    sauts.appendChild(b);
-  }
-  barre.append(champ("Salaire brut par mois", montant), champ("Niveau de salaire", niveau), champ("Comparer avec", avec), sauts);
-  fiche.append(titre, reperes, barre, sections);
-  const budget = creerBudgetEtat();
-  montant.addEventListener("input", () => dessinerSections());
-  niveau.addEventListener("change", () => dessinerSections());
+  const avec = el("select");
   avec.addEventListener("change", () => {
     compare = avec.value;
-    dessinerSections();
+    dessinerChapitre();
   });
+  const comparer = el("label", "bdg-champ");
+  comparer.append(el("span", "", "Comparer avec"), avec);
+  const entete = el("div", "bdg-entete");
+  entete.append(timbre("pays", dessin), titre, comparer);
+  const chapitres = el("div", "bdg-chapitres");
+  const zone = el("div");
+  fiche.append(entete, chapitres, zone);
+  const budget = creerBudgetEtat();
 
-  const affiches = (): PaysAffiche[] => [courant, compare].filter(Boolean).map((iso) => ({ iso, nom: nom(iso) }));
+  const affiches = (): PaysAffiche[] =>
+    [courant, compare].filter(Boolean).map((iso, j) => ({
+      iso,
+      nom: nom(iso),
+      brut: (j === 0 && saisi !== null) ? saisi : salaireParDefaut(donnees?.pays[iso]?.salaireMoyen, niveau),
+    }));
 
-  function dessinerSections() {
+  /** Le chiffre qui résume chaque chapitre, affiché sur son timbre. */
+  function resume(c: Chapitre, p: PaysAffiche): [string, string] {
+    if (c === "etat") {
+      const x = donnees?.pays[p.iso]?.depenses;
+      return x ? [`${nombre(totalDepenses(x), 1)} %`, "du PIB en dépenses publiques"] : ["—", "budget non couvert"];
+    }
+    if (c === "moyens") {
+      const f = paie(donnees, p, { niveau });
+      return f ? [nombre(f.net), `net pour ${nombre(f.brut)} brut par mois`] : ["—", "salaire et prix"];
+    }
+    const parts = detail?.menages[p.iso]?.parts;
+    if (!parts) return ["—", "dépenses non publiées"];
+    const i = parts.indexOf(Math.max(...parts));
+    return [`${nombre(parts[i])} sur 100`, `pour le premier poste : ${CONSOMMATION[i].toLowerCase()}`];
+  }
+
+  function dessinerChapitre() {
     const p = affiches();
-    const r = reglages();
+    chapitres.replaceChildren(
+      ...CHAPITRES.map(([c, texte], n) => {
+        const b = el("button", c === chapitre ? "bdg-chapitre actif" : "bdg-chapitre");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(c === chapitre));
+        const papier = el("span", `bdg-papier cat${[1, 3, 4][n]}`);
+        const [v, sous] = resume(c, p[0]);
+        papier.append(el("span", "bdg-poste-nom", `${n + 1}. ${texte}`), el("strong", "", v), el("span", "bdg-rang", sous));
+        b.appendChild(timbre("", papier));
+        b.addEventListener("click", () => {
+          chapitre = c;
+          dessinerChapitre();
+        });
+        return b;
+      })
+    );
     if (!donnees) {
-      sections.replaceChildren(section("salaire", "Chiffres indisponibles", "Ils n'ont pas pu être chargés. Fermez puis rouvrez l'outil pour réessayer."));
+      zone.replaceChildren(el("p", "bdg-note", "Les chiffres n'ont pas pu être chargés. Fermez puis rouvrez l'outil pour réessayer."));
       return;
     }
-    sections.replaceChildren(sectionSalaire(donnees, p, r), sectionMenages(donnees, detail, p, r), budget(donnees, detail, p, r));
+    const r = { niveau };
+    if (chapitre === "etat") zone.replaceChildren(budget(donnees, detail, p, r));
+    else if (chapitre === "depenses") zone.replaceChildren(chapitreDepenses(donnees, detail, p, r));
+    else
+      zone.replaceChildren(
+        chapitreMoyens({ d: donnees, moyens, monde }, p, r, {
+          niveau: (n) => {
+            niveau = n;
+            saisi = null;
+            dessinerChapitre();
+          },
+          brut: (v) => {
+            saisi = v;
+            dessinerChapitre();
+          },
+          nomConnu: (iso) => nom(iso) !== iso,
+        })
+      );
   }
 
   function dessiner() {
@@ -162,22 +207,13 @@ export function creerNiveauVie(pays: () => CompareCountry[]) {
       return;
     }
     titre.textContent = nom(courant);
-    reperes.replaceChildren(
-      ...INDICATEURS.flatMap((i) => {
-        const x = monde?.pays[courant]?.[i.cle];
-        if (!x || !monde) return [];
-        const tous = classementMonde(monde, i.cle).filter((c) => nom(c.iso) !== c.iso);
-        const bloc = el("div");
-        const n = tous.findIndex((c) => c.iso === courant) + 1;
-        bloc.append(el("dt", "", i.titre), el("dd", "", valeurMonde(x[0], i.unite)), el("dd", "bdg-rang", n ? `${x[1]} · ${rang(n)} sur ${tous.length}` : String(x[1])));
-        bloc.title = i.explication;
-        return [bloc];
-      })
-    );
+    const f = forme(courant);
+    // Seul du HTML construit par stamp.ts à partir des tracés du site est inséré ici.
+    dessin.innerHTML = f ? silhouetteSvg(f, { largeur: 96, hauteur: 84 }) : "";
     avec.replaceChildren(new Option("Aucun pays", ""));
     for (const iso of couverts.filter((i) => i !== courant && complet(i))) avec.add(new Option(nom(iso), iso));
     avec.value = compare;
-    dessinerSections();
+    dessinerChapitre();
   }
 
   const fermerEcran = () => ecran.classList.remove("open");
@@ -189,10 +225,11 @@ export function creerNiveauVie(pays: () => CompareCountry[]) {
   return {
     ouvrir() {
       ecran.classList.add("open");
-      void Promise.all([chargerSalaire(), chargerDetail(), chargerMonde()]).then(([d, plus, m]) => {
+      void Promise.all([chargerSalaire(), chargerDetail(), chargerMonde(), chargerMoyens()]).then(([d, plus, m, mo]) => {
         donnees = d;
         detail = plus;
         monde = m;
+        moyens = mo;
         const tous = new Set([...Object.keys(d?.pays ?? {}), ...Object.keys(m?.pays ?? {})].filter((i) => nom(i) !== i));
         couverts = [...tous].sort((a, b) => nom(a).localeCompare(nom(b), "fr"));
         lister();

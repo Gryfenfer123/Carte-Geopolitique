@@ -7,18 +7,18 @@
 #timeline-view #timeline-legend {
   position: relative; flex: 0 0 auto; margin: 6px 18px 16px; padding: 10px 16px 14px;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 14px; align-items: center;
-  background: var(--d-paper, var(--surface)); border: 1px solid var(--d-line, var(--surface-border)); border-radius: 8px;
-  box-shadow: var(--d-elev-1, 0 2px 8px rgba(0,0,0,.12));
+  background: var(--d-paper, var(--surface)); border: 1px solid var(--d-line, var(--surface-border)); border-radius: var(--d-r-m);
+  box-shadow: var(--d-elev-1, 0 2px 8px rgba(var(--d-sh), 0.12));
   max-height: 168px; overflow-y: auto; overscroll-behavior: contain;
 }
 #timeline-view #timeline-legend .tl-legend-title {
   grid-column: 1 / -1; padding: 0 110px 7px 0; margin-bottom: 2px; border-bottom: 1px solid var(--d-line, var(--surface-border));
-  font: 700 11.5px var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--d-ink-2, var(--text-dim));
+  font: 700 12px var(--font-ui); color: var(--d-ink-2, var(--text-dim));
 }
 #timeline-view #timeline-legend .tl-legend-chip {
   display: flex; align-items: center; gap: 9px; min-width: 0; padding: 6px 8px 6px 14px; text-align: left;
   font: 600 13px/1.25 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--d-ink, var(--text));
-  background: var(--d-paper-2, transparent); border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--d-paper-2, transparent); border: 0; border-radius: var(--d-r-s); cursor: pointer;
   box-shadow: inset 4px 0 0 var(--cat, transparent); transition: box-shadow 0.12s, background 0.12s;
 }
 #timeline-view #timeline-legend .tl-legend-chip:hover { background: var(--d-paper-2, rgba(128,128,128,.12)); box-shadow: inset 4px 0 0 var(--cat, transparent), inset 0 0 0 1px var(--d-line, var(--surface-border)); }

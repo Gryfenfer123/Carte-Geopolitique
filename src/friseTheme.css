@@ -27,7 +27,7 @@
 /* Barre du haut : titre en livre, commandes en petites capitales étroites */
 #timeline-title { font-family: var(--tl-serif); font-weight: 500; font-size: 28px; letter-spacing: 0.01em; }
 #timeline-view .btn-small, #timeline-view select, #timeline-view input[type="search"] {
-  font-family: var(--tl-label); font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--tl-label); font-size: 12.5px; font-weight: 600;
   border-radius: 0; background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;
 }
 #timeline-view input[type="search"] { text-transform: none; letter-spacing: 0.02em; font-weight: 500; }
@@ -35,7 +35,7 @@
 #timeline-view .btn-small.active, #timeline-toggle-reigns.active { background: var(--accent); border-color: var(--accent); color: var(--d-on-accent); }
 .tl-tgroup { border-left: 1px solid var(--ink); }
 .tl-tgroup-label { font-family: var(--tl-label); font-weight: 600; color: var(--accent); }
-.tl-crumb { font-family: var(--tl-label); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.tl-crumb { font-family: var(--tl-label); font-size: 13px; font-weight: 600; color: var(--accent); }
 #timeline-subtitle { font-style: italic; font-size: 16px; }
 #timeline-chrome { border-bottom: 2px solid var(--ink); }
 #timeline-subbar { padding-bottom: 6px; }
@@ -117,7 +117,7 @@
   -webkit-line-clamp: 4; overflow-wrap: anywhere; hyphens: auto;
 }
 .tl-cell-name { font-size: clamp(12.5px, 17cqw, calc(21px * var(--tl-s, 1))); font-weight: 700; -webkit-line-clamp: 3; hyphens: auto; overflow-wrap: anywhere; }
-.tl-legend-chip { font-family: var(--tl-label); font-size: 14px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 0; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; padding: 4px 11px; }
+.tl-legend-chip { font-family: var(--tl-label); font-size: 14px; font-weight: 700; border-radius: 0; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; padding: 4px 11px; }
 .tl-legend-chip.off { opacity: 0.4; text-decoration: line-through; }
 
 /* Points plus petits : on peut en mettre plusieurs à des dates proches */

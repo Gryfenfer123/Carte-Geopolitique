@@ -41,7 +41,7 @@
 
 .dv-periodes { display: flex; flex-wrap: wrap; gap: 6px; }
 .dv-periodes button { cursor: pointer; padding: 5px 12px; background: transparent; color: var(--d-ink); border: 1.5px solid var(--d-line); border-radius: var(--d-r-pill); font: 600 12px var(--font-ui); }
-.dv-periodes button[aria-pressed="true"] { background: var(--d-btn-bg); color: var(--d-btn-fg); border-color: var(--d-btn-bg); }
+.dv-periodes button[aria-pressed="true"] { background: var(--d-sel); color: var(--d-on-sel); border-color: var(--d-sel); }
 .dv-lecture { margin: 12px 0 6px; font-size: 12.5px; line-height: 1.45; color: var(--d-ink-2); }
 
 .dv-graphe { position: relative; }

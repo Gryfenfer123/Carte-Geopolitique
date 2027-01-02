@@ -1,5 +1,11 @@
 # Chantier « historique » (carte historique) — journal
 
+## 2027-01-02 — Se déplacer dans le temps, comparaison fluide (demande de Martin)
+- Une seule réglette sous la carte (`historiqueTemps.ts`) : on la fait glisser et la carte suit ; onglets « Tout » ou une période pour viser plus fin ; ‹ › (maintenir pour défiler), molette, flèches du clavier, année à taper ; Lecture au même endroit. Les trois zooms et le champ « aller à l’année » séparé disparaissent.
+- Choix d’un endroit du monde retiré (vue principale et comparaison). La recherche d’un État ou d’un pays est gardée : lecture faite de la demande.
+- Comparaison : même réglette de chaque côté, « Même vue / Même échelle / Libres » en trois boutons, la carte ne se redessine que là où elle change (`historiqueVue.ts`, `historiqueFlux.ts`).
+- Vérifié à l’écran (ordinateur, sans la base) : glisser, onglets, lecture, saisie, recherche, comparaison. Non vérifié : fluidité sur le site en ligne, téléphone (mis de côté).
+
 ## 2026-12-31 — Noms périmés de l'ancien audit (§1.2)
 - Un nom peut maintenant changer avec l'année : « Royaume-Uni » à partir de 1801, « Portugal (Estado Novo)» 1933-1974, « Îles néerlandaises des Caraïbes » à partir de 2010, « Cabinda » pour le tracé de 2024 rangé sous « Estado Novo ».
 - Les 367 noms traduits proposés ont été relus : aucune erreur trouvée (restent marqués « proposés »).

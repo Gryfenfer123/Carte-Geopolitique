@@ -5,16 +5,16 @@
 .cpt-aide { font-size: 12px; color: var(--d-ink-2); margin: 2px 0 0; line-height: 1.35; }
 .cpt-aide.is-ok { color: var(--d-ok); }
 .cpt-aide.is-ko { color: var(--d-danger); }
-.cpt-force { height: 4px; border-radius: 2px; background: rgba(128,128,128,.25); overflow: hidden; margin-top: 4px; }
-.cpt-force > i { display: block; height: 100%; width: 0; background: #e0735f; transition: width .15s; }
-.cpt-force[data-n="2"] > i { background: #d9a441; }
-.cpt-force[data-n="3"] > i, .cpt-force[data-n="4"] > i { background: #4caf7a; }
-.cpt-lien { background: none; border: 0; color: var(--d-accent, #c9a24b); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 0 0; text-align: left; text-decoration: underline; }
+.cpt-force { height: 4px; border-radius: 2px; background: var(--d-well); overflow: hidden; margin-top: 4px; }
+.cpt-force > i { display: block; height: 100%; width: 0; background: var(--d-danger); transition: width .15s; }
+.cpt-force[data-n="2"] > i { background: var(--d-butter); }
+.cpt-force[data-n="3"] > i, .cpt-force[data-n="4"] > i { background: var(--d-ok); }
+.cpt-lien { background: none; border: 0; color: var(--d-accent); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 0 0; text-align: left; text-decoration: underline; }
 .cpt-lien[disabled] { opacity: .55; cursor: default; text-decoration: none; }
-.cpt-info { font-size: 13px; line-height: 1.45; margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: rgba(128,128,128,.14); }
-.cpt-info.is-ok { background: rgba(76,175,122,.16); }
-.cpt-info.is-attention { background: rgba(217,164,65,.18); }
-.cpt-bloc { border-top: 1px solid rgba(128,128,128,.3); margin-top: 12px; padding-top: 10px; }
+.cpt-info { font-size: 13px; line-height: 1.45; margin: 8px 0; padding: 8px 10px; border-radius: var(--d-r-s); background: var(--d-paper-2); }
+.cpt-info.is-ok { background: color-mix(in srgb, var(--d-ok) 16%, transparent); }
+.cpt-info.is-attention { background: color-mix(in srgb, var(--d-butter) 40%, transparent); }
+.cpt-bloc { border-top: 1.5px dashed var(--d-line); margin-top: 12px; padding-top: 10px; }
 .cpt-bloc h4 { margin: 0 0 6px; font-size: 13px; }
 .cpt-ligne { font-size: 13px; margin: 2px 0; word-break: break-word; }
 .cpt-code { letter-spacing: .25em; text-align: center; font-size: 18px; }
@@ -25,17 +25,17 @@
 .auth-form .cpt-case { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; cursor: pointer; }
 .auth-form .cpt-case input { width: auto; margin: 3px 0 0; flex: none; }
 .auth-form .cpt-case span { flex: 1; min-width: 0; }
-.cpt-sous { border-top: 1px solid rgba(128,128,128,.25); margin-top: 10px; padding-top: 8px; }
-.cpt-danger { background: #b3402f; color: #fff; }
+.cpt-sous { border-top: 1.5px dashed var(--d-line); margin-top: 10px; padding-top: 8px; }
+.cpt-danger { background: var(--d-danger); color: var(--d-paper); }
 
 /* --- Fenêtre « Mon compte » : champs et boutons dans le langage de « Paramètres » --- */
 body #auth-panel.fenetre .auth-form label { font: 600 13px var(--font-ui); color: var(--d-ink); text-transform: none; letter-spacing: 0; gap: 6px; }
 body #auth-panel.fenetre .auth-form :is(input:not([type="checkbox"]), select, textarea) {
   font: 400 14px var(--font-ui); color: var(--d-ink); background: var(--d-paper-2); border: 1.5px solid var(--d-line); border-radius: var(--d-r-s); padding: 9px 11px; }
 body #auth-panel.fenetre .auth-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--d-ink); outline-offset: 1px; }
-body #auth-panel.fenetre .auth-submit { align-self: flex-start; font: 700 13px var(--font-ui); color: var(--d-paper); background: var(--d-ink); border: 1.5px solid var(--d-ink); border-radius: var(--d-r-pill); padding: 9px 18px; }
+body #auth-panel.fenetre .auth-submit { align-self: flex-start; font: 700 13px var(--font-ui); color: var(--d-btn-fg); background: var(--d-btn-bg); border: 1.5px solid var(--d-btn-bg); border-radius: var(--d-r-pill); padding: 9px 18px; }
 body #auth-panel.fenetre .auth-submit.cpt-secondaire { color: var(--d-ink); background: transparent; }
-body #auth-panel.fenetre .auth-submit.cpt-danger { color: #fff; background: #b3402f; border-color: #b3402f; }
+body #auth-panel.fenetre .auth-submit.cpt-danger { color: var(--d-paper); background: var(--d-danger); border-color: var(--d-danger); }
 body #auth-panel.fenetre .cpt-lien { color: var(--d-ink-2); }
 #auth-panel .cpt-identite { background: var(--d-paper-2); border-radius: var(--d-r-s); padding: 12px 14px; display: grid; gap: 4px; }
 #auth-panel .cpt-identite strong { font: 700 16px var(--font-ui); overflow-wrap: anywhere; }

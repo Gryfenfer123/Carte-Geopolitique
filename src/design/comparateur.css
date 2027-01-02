@@ -17,7 +17,7 @@
 #compare-panel .close-x { position: absolute; top: 14px; right: 16px; }
 #compare-panel .cmpt-pilule { border: 1px solid var(--d-line); border-radius: var(--d-r-pill); padding: 6px 14px; font-size: 13px; font-weight: 600; }
 #compare-panel .cmpt-pilule:hover:not(:disabled) { background: var(--d-hover); }
-#compare-panel .cmpt-pilule.plein { background: var(--d-ink); border-color: var(--d-ink); color: var(--d-paper); }
+#compare-panel .cmpt-pilule.plein { background: var(--d-btn-bg); border-color: var(--d-btn-bg); color: var(--d-btn-fg); }
 
 .cmpt-defile { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 28px 48px; }
 .cmpt-defile > * { max-width: 1240px; margin-inline: auto; }
@@ -63,7 +63,7 @@
 .cmpt-onglets { display: flex; flex-wrap: wrap; gap: 4px; padding: 20px 0 14px; }
 #compare-panel .cmpt-onglets button { border-radius: var(--d-r-pill); padding: 5px 13px; font-size: 13.5px; }
 #compare-panel .cmpt-onglets button:hover { background: var(--d-hover); }
-#compare-panel .cmpt-onglets button.actif { background: var(--d-ink); color: var(--d-paper); font-weight: 600; }
+#compare-panel .cmpt-onglets button.actif { background: var(--d-sel); color: var(--d-on-sel); font-weight: 600; }
 .cmpt-vide { text-align: center; color: var(--d-ink-2); font-size: 16px; margin: 80px 20px; }
 .cmpt-feuille { background: var(--d-paper); border-radius: var(--d-r-l); box-shadow: var(--d-elev-1); padding: 8px 30px 22px; }
 .cmpt-petit { display: block; font-size: 12.5px; color: var(--d-ink-2); }

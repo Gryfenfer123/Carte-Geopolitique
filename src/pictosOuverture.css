@@ -4,4 +4,4 @@
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 0; background: transparent;
   display: inline-flex; align-items: center; justify-content: center;
 }
-#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) svg { width: 46px; height: 46px; filter: drop-shadow(0 1px 1.5px rgba(24, 32, 66, 0.35)); }
+#dossier-view :is(.frise-open-icon, .gen-tree-open-icon, .hemicycle-open-icon) svg { width: 46px; height: 46px; filter: drop-shadow(0 1px 1.5px rgba(var(--d-sh), 0.35)); }
