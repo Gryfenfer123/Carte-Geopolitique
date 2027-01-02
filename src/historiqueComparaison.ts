@@ -1,11 +1,11 @@
 // ---------------------------------------------------------------------------
 // Comparaison de deux cartes historiques, côte à côte — demande de Martin (2026-11-12 : « comparer deux dates côte à côte »,
-// puis 2026-12-26, 01 h 19 : « avec la possibilité de comparer des pays (un même pays aussi), des régions géographiques etc. »).
+// puis 2026-12-26, 01 h 19 : « avec la possibilité de comparer des pays (un même pays aussi), des régions géographiques etc. » ;
+// 2027-01-02 : plus fluide, et plus de choix d'une région du monde).
 //
-// Chaque côté (A et B) a SA date et SA zone :
+// Chaque côté (A et B) a SA date (réglette du temps, historiqueTemps.ts) et SON lieu :
 //  - un même pays à deux dates : même zone, deux dates (cartes « liées ») ;
-//  - deux pays : chacun cadré sur son territoire, au même moment ou à des moments différents (« indépendantes » ou « même échelle ») ;
-//  - deux régions : deux cadres préréglés.
+//  - deux pays : chacun cadré sur son territoire, au même moment ou à des moments différents (« libres » ou « même échelle »).
 // Les calculs (zones, échelle réelle, recherche, étiquettes) sont dans historiqueComparaisonModel.ts ; la carte elle-même
 // dans historiqueVue.ts. Ce fichier ne fait que l'écran et le lien entre les deux cartes.
 // Ouvert depuis le bouton « Comparer » de la carte historique (historiqueComparaisonLien.ts).
@@ -35,7 +35,6 @@ import {
   lignesDeCadrage,
   lignesPrincipales,
   listerUnites,
-  zoneParId,
   zoomEquateur,
   zoomEquateurCommun,
   zoomLocal,
@@ -43,6 +42,8 @@ import {
 import type { Boite, Cote, InfoUnite, ModeLiaison, Unite } from "./historiqueComparaisonModel";
 import { lignesDeTexte } from "./historiqueInfos";
 import type { DescriptionLigne } from "./historiqueInfos";
+import { creerTemps } from "./historiqueTemps";
+import { unALaFois } from "./historiqueFlux";
 import { boutonFiche } from "./historiqueFicheLien";
 import type { ActionsFiche } from "./historiqueFiche";
 
@@ -58,7 +59,7 @@ export type DepartComparaison = {
 };
 
 /**
- * Ce que montre une carte : une région préréglée ou un « pays » (unité de couleur). `herite` : la personne l'a choisi sur l'AUTRE carte
+ * Ce que montre une carte : un « pays » (unité de couleur). `herite` : la personne l'a choisi sur l'AUTRE carte
  * et celle-ci le montre seulement parce que les deux cartes sont liées (elle n'a pas choisi ce lieu pour cette carte-ci).
  */
 type Lieu = { cle: string; nom: string; herite?: boolean };
@@ -70,22 +71,24 @@ type EtatCote = {
   annee: number;
   /** Dernière zone demandée pour ce côté (sert à régler l'échelle commune). */
   cadre: Boite;
-  /** Région ou pays choisi pour ce côté (null au départ, et dès que la carte est déplacée à la main : seul un lieu choisi impose son échelle à l'autre carte). */
+  /** Pays choisi pour ce côté (null au départ, et dès que la carte est déplacée à la main : seul un lieu choisi impose son échelle à l'autre carte). */
   lieu: Lieu | null;
   /** Numéro de la dernière demande de cadrage sur un pays : une réponse réseau en retard ne doit pas écraser une demande plus récente. */
   demande: number;
-  curseur: HTMLInputElement;
-  champAnnee: HTMLInputElement;
+  temps: ReturnType<typeof creerTemps>;
+  demanderImage: (annee: number) => void;
   etiquetteAnnee: HTMLElement;
   etiquetteLieu: HTMLElement;
   info: HTMLElement;
   message: HTMLElement;
-  minuterie?: number;
   minuterieMessage?: number;
 };
 
-const PAS = [-100, -10, -1, 1, 10, 100];
-const DELAI_CURSEUR_MS = 120;
+const MODES: { id: ModeLiaison; nom: string; aide: string }[] = [
+  { id: "vue", nom: "Même vue", aide: "Les deux cartes se déplacent et zooment ensemble" },
+  { id: "echelle", nom: "Même échelle", aide: "Chaque carte sur son lieu, à la même échelle réelle (km)" },
+  { id: "libre", nom: "Libres", aide: "Les deux cartes sont indépendantes" },
+];
 const MARGE_CADRAGE = 16; // pixels laissés autour d'une zone cadrée
 
 function htmlCote(cote: Cote): string {
@@ -94,17 +97,6 @@ function htmlCote(cote: Cote): string {
     <section class="cmp-cote" data-cote="${cote}" aria-label="Carte ${L}">
       <div class="cmp-commandes">
         <span class="cmp-pastille" aria-hidden="true">${L}</span>
-        <input type="range" class="cmp-curseur" min="${ANNEE_MIN}" max="${ANNEE_MAX}" step="1" aria-label="Année de la carte ${L}">
-        <label class="cmp-annee">Année <input type="number" class="cmp-annee-champ" min="${ANNEE_MIN}" max="${ANNEE_MAX}" step="1" title="Négatif = avant J.-C. (ex. −500)"></label>
-        <span class="cmp-pas">${PAS.map((p) => `<button type="button" class="btn-small" data-pas="${p}" title="${p < 0 ? "Reculer" : "Avancer"} de ${Math.abs(p)} an${Math.abs(p) > 1 ? "s" : ""}">${p < 0 ? "−" : "+"}${Math.abs(p)}</button>`).join("")}</span>
-      </div>
-      <div class="cmp-commandes">
-        <label class="cmp-zone">Région
-          <select class="cmp-zone-select" aria-label="Aller à une région (carte ${L})">
-            <option value="">Aller à…</option>
-            ${ZONES.map((z) => `<option value="${z.id}">${z.nom}</option>`).join("")}
-          </select>
-        </label>
         <div class="cmp-recherche">
           <input type="search" class="cmp-recherche-champ" placeholder="Un pays, une lignée, un État…" autocomplete="off" spellcheck="false"
             role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmp-liste-${cote}" aria-label="Chercher un pays, une lignée ou un État (carte ${L})">
@@ -117,6 +109,7 @@ function htmlCote(cote: Cote): string {
         <div class="cmp-info" hidden></div>
         <p class="cmp-message" role="status" hidden></p>
       </div>
+      <div class="cmp-temps"></div>
     </section>`;
 }
 
@@ -146,13 +139,9 @@ class EcranComparaison {
       <header class="cmp-haut">
         <h2 class="cmp-titre">Comparer deux cartes</h2>
         <div class="cmp-reglages">
-          <label>Cartes
-            <select id="cmp-liaison" title="Comment les deux cartes se suivent quand on les déplace ou qu'on zoome">
-              <option value="vue">liées : même zone, même zoom</option>
-              <option value="echelle">à la même échelle réelle (km)</option>
-              <option value="libre">indépendantes</option>
-            </select>
-          </label>
+          <div class="cmp-liaison" role="group" aria-label="Comment les deux cartes se suivent">
+            ${MODES.map((m) => `<button type="button" data-mode="${m.id}" title="${m.aide}" aria-pressed="${m.id === "vue"}">${m.nom}</button>`).join("")}
+          </div>
           <label class="cmp-case"><input type="checkbox" id="cmp-dates-liees"> Mêmes dates</label>
           <button type="button" class="btn-small" id="cmp-inverser" title="Échanger la carte A et la carte B">⇄ Inverser A et B</button>
         </div>
@@ -187,7 +176,7 @@ class EcranComparaison {
     const bornes = bornerBoite(depart.bornes ?? ZONES[0].bornes);
     if (!this.cotes) this.creerCotes(anneeA, bornes);
     else this.recommencer(anneeA, bornes);
-    if (depart.anneeB !== undefined) this.appliquerAnnee("b", depart.anneeB, true);
+    if (depart.anneeB !== undefined) this.appliquerAnnee("b", depart.anneeB);
     try {
       this.donnees ??= await chargerDonnees();
       if (this.unites.length === 0) {
@@ -214,6 +203,8 @@ class EcranComparaison {
       const etiquetteAnnee = q(".cmp-etiquette-annee");
       const info = q(".cmp-info");
       const message = q(".cmp-message");
+      const temps = creerTemps(ANNEE_MIN, ANNEE_MAX, (an) => this.definirAnnee(cote, an));
+      q(".cmp-temps").append(temps.element);
       const etat: EtatCote = {
         cote,
         racine,
@@ -221,8 +212,8 @@ class EcranComparaison {
         cadre: bornes,
         lieu: null,
         demande: 0,
-        curseur: q<HTMLInputElement>(".cmp-curseur"),
-        champAnnee: q<HTMLInputElement>(".cmp-annee-champ"),
+        temps,
+        demanderImage: unALaFois((an: number) => etat.vue.definirAnnee(an)),
         etiquetteAnnee,
         etiquetteLieu: q(".cmp-etiquette-lieu"),
         info,
@@ -232,7 +223,10 @@ class EcranComparaison {
           bornes,
           surClic: (ligne, description) => this.afficherInfo(cote, ligne, description),
           surFond: () => this.fermerInfo(cote),
-          surChargement: (enCours) => etiquetteAnnee.classList.toggle("loading", enCours),
+          surChargement: (enCours) => {
+            etiquetteAnnee.classList.toggle("loading", enCours);
+            temps.chargement(enCours);
+          },
           surErreur: (erreur) => this.signaler(cote, erreur ? "Impossible de charger les données de cette année (connexion réseau ?)." : null, true),
         }),
       };
@@ -240,10 +234,10 @@ class EcranComparaison {
     };
     this.cotes = { a: faire("a"), b: faire("b") };
     for (const cote of ["a", "b"] as const) {
-      this.brancherCote(cote);
+      this.brancherRecherche(cote);
       this.afficherAnnee(cote);
       this.cotes[cote].etiquetteLieu.textContent = "";
-      void this.cotes[cote].vue.definirAnnee(this.cotes[cote].annee);
+      this.cotes[cote].demanderImage(this.cotes[cote].annee);
     }
     this.brancherLiaison();
     this.brancherReglages();
@@ -256,7 +250,7 @@ class EcranComparaison {
   private recommencer(anneeA: number, bornes: Boite): void {
     const cotes = this.cotes!;
     this.mode = "vue";
-    (this.racine.querySelector("#cmp-liaison") as HTMLSelectElement).value = "vue";
+    this.montrerMode();
     this.datesLiees = false;
     (this.racine.querySelector("#cmp-dates-liees") as HTMLInputElement).checked = false;
     const annees: Record<Cote, number> = { a: anneeA, b: anneeParDefautDeB(anneeA) };
@@ -272,7 +266,7 @@ class EcranComparaison {
       this.fermerInfo(cote);
       this.signaler(cote, null);
       this.afficherAnnee(cote);
-      void c.vue.definirAnnee(c.annee);
+      c.demanderImage(c.annee);
     }
     this.verrouiller(() => {
       for (const cote of ["a", "b"] as const) cotes[cote].vue.carte.fitBounds(bornes, { animate: false, padding: [MARGE_CADRAGE, MARGE_CADRAGE] });
@@ -300,45 +294,23 @@ class EcranComparaison {
 
   private afficherAnnee(cote: Cote): void {
     const c = this.cotes![cote];
-    c.curseur.value = String(c.annee);
-    c.champAnnee.value = String(c.annee);
+    c.temps.afficher(c.annee);
     c.etiquetteAnnee.textContent = formatAnnee(c.annee);
   }
 
-  private appliquerAnnee(cote: Cote, annee: number, immediat: boolean): void {
+  private appliquerAnnee(cote: Cote, annee: number): void {
     const c = this.cotes![cote];
     c.annee = bornerAnnee(annee);
     this.afficherAnnee(cote);
-    window.clearTimeout(c.minuterie);
-    if (immediat) void c.vue.definirAnnee(c.annee);
-    else c.minuterie = window.setTimeout(() => void c.vue.definirAnnee(c.annee), DELAI_CURSEUR_MS);
+    c.demanderImage(c.annee);
   }
 
-  private definirAnnee(cote: Cote, annee: number, immediat: boolean): void {
-    this.appliquerAnnee(cote, annee, immediat);
-    if (this.datesLiees) this.appliquerAnnee(autre(cote), annee, immediat);
+  private definirAnnee(cote: Cote, annee: number): void {
+    this.appliquerAnnee(cote, annee);
+    if (this.datesLiees) this.appliquerAnnee(autre(cote), annee);
   }
 
-  // ---------- commandes d'un côté ----------
-
-  private brancherCote(cote: Cote): void {
-    const c = this.cotes![cote];
-    c.curseur.addEventListener("input", () => this.definirAnnee(cote, parseInt(c.curseur.value, 10), false));
-    c.champAnnee.addEventListener("change", () => {
-      const n = parseInt(c.champAnnee.value, 10);
-      this.definirAnnee(cote, Number.isNaN(n) ? c.annee : n, true);
-    });
-    c.racine.querySelectorAll<HTMLButtonElement>("button[data-pas]").forEach((b) => b.addEventListener("click", () => this.definirAnnee(cote, c.annee + parseInt(b.dataset.pas!, 10), true)));
-    const choixZone = c.racine.querySelector<HTMLSelectElement>(".cmp-zone-select")!;
-    choixZone.addEventListener("change", () => {
-      const zone = zoneParId(choixZone.value);
-      choixZone.value = "";
-      if (!zone) return;
-      c.demande++; // annule un cadrage sur un pays encore en cours de chargement
-      this.signaler(cote, this.cadrer(cote, zone.bornes, { cle: `zone:${zone.id}`, nom: zone.nom }));
-    });
-    this.brancherRecherche(cote);
-  }
+  // ---------- un lieu à chercher ----------
 
   private brancherRecherche(cote: Cote): void {
     const c = this.cotes![cote];
@@ -431,7 +403,7 @@ class EcranComparaison {
     let message: string | null = null;
     if (this.mode === "vue" && o.lieu && !o.lieu.herite && o.lieu.cle !== lieu.cle) {
       this.mode = "echelle";
-      this.racine.querySelector<HTMLSelectElement>("#cmp-liaison")!.value = "echelle";
+      this.montrerMode();
       message = "Deux lieux différents : les cartes passent à « même échelle réelle » (chacune reste sur son lieu).";
     }
     this.poserLieu(c, bornes, lieu);
@@ -507,8 +479,13 @@ class EcranComparaison {
     }
   }
 
+  private montrerMode(): void {
+    this.racine.querySelectorAll<HTMLButtonElement>("button[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === this.mode)));
+  }
+
   private changerMode(mode: ModeLiaison): void {
     this.mode = mode;
+    this.montrerMode();
     if (!this.cotes) return;
     const ma = this.cotes.a.vue.carte;
     const mb = this.cotes.b.vue.carte;
@@ -521,12 +498,11 @@ class EcranComparaison {
   }
 
   private brancherReglages(): void {
-    const choix = this.racine.querySelector<HTMLSelectElement>("#cmp-liaison")!;
-    choix.addEventListener("change", () => this.changerMode(choix.value as ModeLiaison));
+    this.racine.querySelectorAll<HTMLButtonElement>("button[data-mode]").forEach((b) => b.addEventListener("click", () => this.changerMode(b.dataset.mode as ModeLiaison)));
     const dates = this.racine.querySelector<HTMLInputElement>("#cmp-dates-liees")!;
     dates.addEventListener("change", () => {
       this.datesLiees = dates.checked;
-      if (this.datesLiees) this.definirAnnee("a", this.cotes!.a.annee, true); // B prend la date de A
+      if (this.datesLiees) this.definirAnnee("a", this.cotes!.a.annee); // B prend la date de A
     });
     this.racine.querySelector("#cmp-inverser")!.addEventListener("click", () => this.inverser());
   }
@@ -546,8 +522,8 @@ class EcranComparaison {
       c.a.vue.carte.setView(vueB.centre, vueB.zoom, { animate: false });
       c.b.vue.carte.setView(vueA.centre, vueA.zoom, { animate: false });
     });
-    this.appliquerAnnee("a", anneeB, true);
-    this.appliquerAnnee("b", anneeA, true);
+    this.appliquerAnnee("a", anneeB);
+    this.appliquerAnnee("b", anneeA);
     this.fermerInfo("a");
     this.fermerInfo("b");
   }
@@ -618,7 +594,7 @@ class EcranComparaison {
   private actionsDeLaFiche(cote: Cote): ActionsFiche {
     return {
       voirSurLaCarte: ({ annee, boite, nom, unite }) => {
-        this.definirAnnee(cote, annee, true);
+        this.definirAnnee(cote, annee);
         if (boite) this.signaler(cote, this.cadrer(cote, boite, { cle: unite ?? "etat:" + nom, nom }));
       },
       comparer: ({ unite, anneeA, anneeB }) => void this.ouvrir({ annee: anneeA, anneeB, bornes: null, unite: unite ?? undefined }),
