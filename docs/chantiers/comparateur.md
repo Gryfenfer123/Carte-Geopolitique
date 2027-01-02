@@ -1,5 +1,9 @@
 # Journal — chantier comparateur
 
+## 2027-01-01 — mises en avant en bas
+Demande de Martin : « ce qui les distingue / rapproche » passe sous les données, à l'écran et sur l'image. Règles de choix inchangées.
+Vérifié : test:comparateur, build, captures à 2 et 3 pays (base simulée). Non vérifié : vraie base, OBS.
+
 - 2026-12-31 — Comparaison de pays refaite (demande de Martin) : face à face à 2, tableau à 3 ou 4, huit encres au choix, « Ce qui les distingue / rapproche », « L'essentiel » et « Choisir les données », image PNG à télécharger. Aucune donnée nouvelle, aucune migration. Contrôlé sur les copies de données du dépôt (pas la base en direct), ordinateur seulement. Prochaine étape : retour de Martin.
 - 2026-12-31 — Outil réorganisé par pays à la demande de Martin (« d'abord le pays, puis au sein du pays comment le salaire est réparti ») et renommé « Budgets » (nom provisoire) : onglet « Un pays » (6 repères mondiaux, salaire, dépenses des ménages, budget de l'État, comparaison facultative avec un second pays) et onglet « Tous les pays » (repères et postes de budget, clic vers la page du pays). « Mon salaire » n'est plus un onglet. Présentation du budget refaite (tableau dépliable). Code : `niveauVie.ts` (coquille), `paysSalaire.ts`, `budgetEtats.ts`, `niveauMonde.ts`, `budgetsOutils.ts`, `budgets.css`. Aucune donnée nouvelle, sans migration. Reste : évolution dans le temps, épargne des ménages, budgets hors tableau OCDE (dont États-Unis), lien depuis le dossier du pays.
 - 2026-12-31 — « Niveau de vie » complété (suite de la demande de Martin) : « Voir le détail » sous chaque poste de l'État (33 pays), postes de dépense des ménages avec le net (33 pays), onglet « Tous les pays » (richesse par habitant, inflation, prix, santé, école, armée ; classement d'environ 200 pays). Sans migration. Reste : évolution dans le temps, épargne, détail pour les pays absents du tableau OCDE (dont États-Unis).

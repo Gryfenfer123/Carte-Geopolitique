@@ -5,6 +5,7 @@ Chacune vient d'un autre organisme, avec son propre travail : une simple rediffu
 import csv
 import io
 import os
+import time
 import zipfile
 from functools import lru_cache
 
@@ -185,6 +186,36 @@ def ocde_aide_recue():
             if r["RECIPIENT"] in s.pays() and r["OBS_VALUE"]:
                 s.add(out, r["RECIPIENT"], r["TIME_PERIOD"], float(r["OBS_VALUE"]) * 10 ** int(r["UNIT_MULT"]))
     return [out]
+
+
+@lru_cache(None)
+def comtrade_exports():
+    """ONU Comtrade (CTCI rév. 4) : part des combustibles (3) et des minerais et métaux (27, 28, 68) dans les
+    exportations de marchandises, définitions de la Banque mondiale. Accès public, un an et 500 lignes par appel."""
+    liste = s.fetch_json("comtrade_pays.json", "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json")["results"]
+    iso = {r["reporterCode"]: r["reporterCodeIsoAlpha3"] for r in liste
+           if r.get("reporterCodeIsoAlpha3") in s.pays() and not r.get("entryExpiredDate")}
+    codes, comb, min_ = sorted(iso), {}, {}
+    for an in range(2016, 2026):  # les valeurs les plus anciennes à prolonger datent de 2016
+        for i in range(0, len(codes), 40):
+            nom = f"comtrade_{an}_{i}.json"
+            if not os.path.exists(os.path.join(s.CACHE, nom)):
+                time.sleep(2)
+            d = s.fetch_json(nom, "https://comtradeapi.un.org/public/v1/preview/C/A/S4?flowCode=X&partnerCode=0&partner2Code=0"
+                                  f"&customsCode=C00&motCode=0&cmdCode=TOTAL,3,27,28,68&period={an}"
+                                  "&reporterCode=" + ",".join(map(str, codes[i:i + 40])))
+            assert len(d["data"]) < 500, "Comtrade : réponse coupée"
+            v = {}
+            for r in d["data"]:
+                v.setdefault(r["reporterCode"], {})[r["cmdCode"]] = r["primaryValue"]
+            for c, x in v.items():
+                if not x.get("TOTAL"):
+                    continue
+                if "3" in x:
+                    s.add(comb, iso[c], an, 100 * x["3"] / x["TOTAL"])
+                if all(k in x for k in ("27", "28", "68")):
+                    s.add(min_, iso[c], an, 100 * (x["27"] + x["28"] + x["68"]) / x["TOTAL"])
+    return comb, min_
 
 
 def cnuced_ide():

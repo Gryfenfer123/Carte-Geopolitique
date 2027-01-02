@@ -132,6 +132,10 @@ function tableau(vue: Vue, actions: Actions): HTMLElement[] {
 
 export function dessinerVue(vue: Vue, actions: Actions): HTMLElement[] {
   const feuille = el("div", "cmpt-feuille");
-  feuille.append(...misEnAvant(vue, actions), ...(vue.pays.length === 2 ? faceAFace(vue, actions) : tableau(vue, actions)));
+  // « Ce qui les distingue / rapproche » vient après les données (demande de Martin, 2027-01-01).
+  // Le tableau a sa propre boîte pour que ses noms de colonnes ne restent pas collés au-dessus des cartes.
+  const donnees = el("div");
+  donnees.append(...(vue.pays.length === 2 ? faceAFace(vue, actions) : tableau(vue, actions)));
+  feuille.append(donnees, ...misEnAvant(vue, actions));
   return [feuille];
 }

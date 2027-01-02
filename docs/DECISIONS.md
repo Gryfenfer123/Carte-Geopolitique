@@ -173,6 +173,8 @@ des documents de session. Quand une date n'est pas connue, c'est indiqué.
 - Ordinateur et bonne connexion, image gardée sur l'appareil seulement (`portraitsEnFond.ts`), environ 3 400 portraits, ≈ 200 à 300 Mo la première fois (estimation), 2 à la fois avec pause pour ne pas être refusé par Wikimedia ; reprise à la visite suivante ; rien si le disque a moins de 800 Mo libres pour le site.
 
 ## 2026-12-31 — Refonte du comparateur : face à face, tableau, image
+
+_2027-01-01 : à la demande de Martin, les mises en avant (distingue / rapproche) sont placées sous les données, pas au-dessus (écran et image)._
 - **Demande de Martin** (voix) : face à face, tableau à 3 ou 4 pays, choisir les données affichées, image réutilisable (stream), des valeurs mises en avant qui aient « un vrai intérêt », des couleurs dans la direction artistique. Remplace la présentation du 2026-12-27 (cartes par indicateur, couleurs A à D fixes).
 - Huit encres (`--d-encre-1..8`) au choix, jamais deux pays avec la même ; les courbes reprennent ces encres.
 - **Mises en avant**, lectures retenues (à revoir s'il le souhaite) : « distingue » = rangs mondiaux éloignés d'au moins 35 % du classement ; « rapproche » = à 8 % près et tous vers le haut ou le bas du monde. Seulement si tous les pays ont un chiffre, 60 pays classés au moins, années à 3 ans au plus ; 3 de chaque au maximum.
@@ -309,3 +311,7 @@ chaque document est lu quand la tâche le demande, par passages. Aucune règle d
 - Carte (revu le même jour par Martin, qui ne voulait pas d'un bouton « Superposer ») : les groupes choisis à l'œil s'ajoutent ; la légende annonce la superposition. Ouvrir une page sans rien choisir ne les empile pas. Un seul bouton « Apparence de la carte » dans le panneau.
 - Téléphone : pas traité pour l'instant.
 
+
+## 2027-01-01 — Préparer sans ouvrir (Martin)
+
+- « je ne veux pas publier le site, juste préparer », puis « Le laisser discret » : le site reste en ligne à son adresse actuelle, sans publicité ni ouverture au public. Les moteurs de recherche sont priés de ne pas l'afficher (`noindex` dans `index.html`), à retirer le jour de l'ouverture.

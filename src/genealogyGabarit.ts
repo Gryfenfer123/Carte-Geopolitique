@@ -15,6 +15,7 @@ export const GABARIT_ARBRE = `
           <button id="genealogy-auto-layout" class="btn-small edit-control" title="Range tout l'arbre selon les dates : couples sur une même ligne, enfants centrés sous leurs parents">&#128197; Organiser par dates</button>
           <button id="genealogy-auto-layout-undo" class="btn-small edit-control" style="display:none;">&#8630; Annuler l'organisation</button>
           <button id="genealogy-manage-legend" class="btn-small edit-control">&#127912; L&eacute;gende</button>
+          <button type="button" class="btn-small" data-signaler>Signaler</button>
           <span id="genealogy-link-hint" class="muted"></span>
         </div>
         <div id="genealogy-legend">

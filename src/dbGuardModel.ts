@@ -28,8 +28,8 @@ export function describeFailure(o: DbOutcome): string | null {
 
   if (o.status === 0) return "Connexion à la base impossible : vérifie ta connexion internet. Rien n'a été enregistré.";
 
-  // Validation des contributions : l'écran affiche lui-même l'erreur, à côté de la proposition concernée.
-  if (/\/rpc\/(auteurs_contributions|valider_contribution|refuser_contribution)\b/.test(o.url)) return null;
+  // Validation des contributions et signalements : l'écran affiche lui-même l'erreur, à côté de la proposition concernée.
+  if (/\/rpc\/(auteurs_contributions|valider_contribution|refuser_contribution|signaler|traiter_signalement)\b/.test(o.url)) return null;
 
   if (o.status >= 200 && o.status < 300) {
     if ((o.method === "DELETE" || o.method === "PATCH") && o.affectedRows === 0 && targetsSingleRow(o.url)) {

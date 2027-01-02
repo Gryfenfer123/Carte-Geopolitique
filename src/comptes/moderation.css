@@ -14,5 +14,5 @@
 .mod-etat { font: 700 11.5px var(--font-ui); color: var(--d-ink-2); }
 .mod-appliquee { color: var(--d-ok); }
 .mod-refusee { color: var(--d-danger); }
-#rail .rail-item.a-valider { position: relative; }
-#rail .rail-item.a-valider::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--d-danger); }
+#rail .rail-item:is(.a-valider, .a-signaler) { position: relative; }
+#rail .rail-item:is(.a-valider, .a-signaler)::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--d-danger); }

@@ -24,3 +24,7 @@ aucune année ne peuvent pas être identifiées automatiquement.
 
 ## Remplacement des images d'origine inconnue (images_v2, 2026-12-28)
 `portraits-images-v2.txt` : `id|chemin|licence|auteur|Wikidata` des 530 portraits posés par `supabase/images/images_v2.sql`.
+
+## Suite du remplacement (images_v4, 2027-01-01)
+`portraits-images-v4.txt` : `id|chemin|licence|auteur|Wikidata|vu ou non vu` des 282 portraits posés par `supabase/images/images_v4.sql`.
+Wikimedia bloque les téléchargements rapides : rester lent, ne pas contourner.

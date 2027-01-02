@@ -2375,6 +2375,7 @@ export function initFicheDossierSystem(deps: {
   function openLightbox(entry: Entry) {
     const box = $("dossier-lightbox");
     ($("dossier-lightbox-img") as HTMLImageElement).src = entry.photo_url || "";
+    ($("dossier-lightbox-img") as HTMLImageElement).alt = entry.caption || entry.title || "Image agrandie";
     $("dossier-lightbox-caption").textContent = entry.caption || entry.title || "";
     resetLightboxZoom();
     box.classList.add("open");

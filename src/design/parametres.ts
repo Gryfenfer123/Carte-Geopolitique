@@ -9,6 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { MATRICE, ROLES, ROLE_DESCRIPTION, ROLE_LIBELLE, normaliserRole, peutAdministrer, peutEditer, verifierChangement, type Compte, type Role } from "./access";
 import { sectionDemandes } from "../comptes/demandesAdmin";
 import { sectionRetraits } from "../comptes/retraitsAdmin";
+import { compterSignalements, sectionSignalements } from "../signalement/admin";
 import { compterAValider, dessinerJournal, dessinerValidation } from "../comptes/moderation";
 import { noterRole } from "../dbGuard";
 import { rubriqueLangue } from "../langues/reglage";
@@ -249,6 +250,7 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
         message.className = "set-user-msg set-error";
         message.textContent = error?.message?.includes("dernier administrateur")
           ? "Il faut garder au moins un administrateur."
+          : error?.message?.includes("accepter les conditions") ? error.message
           : "Le changement a été refusé par la base. Rien n'a été modifié.";
         ok.disabled = false;
         return;
@@ -302,7 +304,8 @@ async function dessiner(supabase: SupabaseClient, moi: NonNullable<Profil>): Pro
 
   const sDemandes = await sectionDemandes(supabase, nom, () => void dessiner(supabase, moi));
   const sRetraits = await sectionRetraits(supabase, () => void dessiner(supabase, moi));
-  pDemandes.replaceChildren(sDemandes, sRetraits);
+  const sSignalements = await sectionSignalements(supabase, () => { void dessiner(supabase, moi); void compterSignalements(supabase).then(afficherSignalements); });
+  pDemandes.replaceChildren(sSignalements, sDemandes, sRetraits);
   pComptes.replaceChildren(sComptes, sMatrice, sJournal);
 }
 
@@ -314,6 +317,13 @@ function afficherCompteur(n: number): void {
   bouton.classList.toggle("a-valider", n > 0);
   bouton.title = n ? `Paramètres — ${n} contribution${n > 1 ? "s" : ""} à valider` : "Paramètres";
   bouton.setAttribute("aria-label", bouton.title);
+}
+
+/** Signalements en attente : le nombre s'affiche sur l'onglet « Demandes », et la pastille rouge du menu s'allume aussi. */
+function afficherSignalements(n: number): void {
+  const o = document.getElementById("set-onglet-demandes");
+  if (o) o.textContent = n ? `Demandes (${n})` : "Demandes";
+  bouton?.classList.toggle("a-signaler", n > 0);
 }
 
 function dessinerModeration(supabase: SupabaseClient): void {
@@ -340,7 +350,9 @@ export function majParametres(supabase: SupabaseClient, profil: Profil): void {
     page("validation")?.replaceChildren();
     page("journal")?.replaceChildren();
   }
+  if (admin) void compterSignalements(supabase).then(afficherSignalements);
   if (!admin) {
+    afficherSignalements(0);
     page("demandes")?.replaceChildren(); // plus de liste de comptes en mémoire après déconnexion
     page("comptes")?.replaceChildren();
   }

@@ -11,6 +11,7 @@ import {
   MDP_MIN, NOM_MAX, codeValide, erreurEmail, erreurMotDePasse, erreurNom, estAdresseMail,
   forceMotDePasse, messageConnexion, secondesAvantRenvoi,
 } from "./validation";
+import { VERSION_CONDITIONS } from "../legal/version";
 import { blocConsentement, blocDonnees, casesConsentement, enregistrerConsentement } from "./compteDonnees";
 import { liensLegaux } from "../legal/pages";
 import "./comptes.css";
@@ -167,7 +168,7 @@ export function initComptes(o: Options) {
       const dispo = await supabase.rpc("nom_disponible", { p_nom: n });
       if (!dispo.error && dispo.data === false) return "Ce nom d'utilisateur est déjà pris.";
       const rep = await avecDelai(
-        supabase.auth.signUp({ email, password: mdp.i.value, options: { data: { username: n }, emailRedirectTo: adresseRetourMail(window.location) } }),
+        supabase.auth.signUp({ email, password: mdp.i.value, options: { data: { username: n, conditions: VERSION_CONDITIONS }, emailRedirectTo: adresseRetourMail(window.location) } }),
         20000,
       );
       const res = interpreterInscription(rep, email);
@@ -178,7 +179,7 @@ export function initComptes(o: Options) {
         ecran = "connexion"; afficher();
         return null;
       }
-      void enregistrerConsentement(supabase); // date + version des textes acceptés (si la session existe déjà ; sinon demandé à la 1re connexion)
+      void enregistrerConsentement(supabase); // version des textes acceptés : aussi envoyée avec l'inscription (securite_v8), pour le cas où la session n'existe pas encore
       const eCode = await envoyerCode(email); // compte créé ET connecté : on envoie tout de suite le code de confirmation
       messageSuivant = eCode
         ? { classe: "is-attention", texte: "Compte créé. Le code de confirmation n'a pas pu être envoyé : utilisez « Renvoyer le code » ci-dessous." }

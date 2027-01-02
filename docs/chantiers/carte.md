@@ -4,6 +4,7 @@
 
 ## Dernières nouvelles (la plus récente en haut)
 
+- **2027-01-01, autres ressources** : diamant = 34 mines en activité (13 retirées car arrêtées, ajout de la Russie, Luele, Gahcho Kué) ; argent 488 → 559, chrome 40 → 46, tungstène 20 → 23, phosphate +1. Reste incomplet : phosphate (2002), potasse (vers 2012), Chine et Iran. Détail : docs/sources/carte.md.
 - **2027-01-01, uranium, 65 mines** : ajout de Zhalpak, Ordos, Erenhot, Novokonstantinovska et Bhatin (précision affichée pour chacune). Reste sans point : Mohuldih. Sources dans docs/sources/carte.md.
 - **2027-01-01, uranium, positions** : Jaduguda et Narwapahar replacées sur les vues aériennes de WISE Uranium (Narwapahar était placée à environ 2 km). Les autres positions liées par WISE (Kazakhstan, Priargounsk, Tummalapalle) ont été comparées à la carte. Restent sans point : Zhalpak, Novokonstantinovska, Erenhot, Ordos, Bhatin, Mohuldih (les sites qui les situent sont à autoriser dans l'environnement).
 

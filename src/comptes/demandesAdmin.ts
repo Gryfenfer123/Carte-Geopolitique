@@ -33,7 +33,7 @@ export async function sectionDemandes(supabase: SupabaseClient, nomDe: (id: stri
     const traiter = async (accepter: boolean) => {
       oui.disabled = non.disabled = true;
       const r = await supabase.rpc("traiter_demande_contributeur", { p_id: d.id, p_accepter: accepter, p_motif: accepter ? null : motif.value.trim() || null });
-      if (r.error) { msg.className = "set-user-msg set-error"; msg.textContent = "La base a refusé l'opération. Rien n'a été modifié."; oui.disabled = non.disabled = false; return; }
+      if (r.error) { msg.className = "set-user-msg set-error"; msg.textContent = r.error.message.includes("accepter les conditions") ? r.error.message : "La base a refusé l'opération. Rien n'a été modifié."; oui.disabled = non.disabled = false; return; }
       recharger();
     };
     oui.addEventListener("click", () => void traiter(true));

@@ -27,7 +27,7 @@ export async function telechargerImage(vue: Vue, contour: (iso: string) => Featu
   const groupesTitres = vue.groupes.filter((g) => g.titre).length;
   const hautAvant = vue.distinguent.length || vue.rapprochent.length ? 132 + 30 * vue.pays.length : 0;
   const blocs = [vue.distinguent, vue.rapprochent].filter((b) => b.length).length;
-  const H = Math.max(1080, 270 + blocs * hautAvant + lignes * 74 + groupesTitres * 56 + 110);
+  const H = Math.max(1080, 294 + blocs * hautAvant + lignes * 74 + groupesTitres * 56 + 110);
 
   const toile = document.createElement("canvas");
   toile.width = L;
@@ -88,26 +88,6 @@ export async function telechargerImage(vue: Vue, contour: (iso: string) => Featu
     if (v.v !== null) ecrire([v.rang ? `${rangEnFrancais(v.rang)} sur ${d.total}` : "", v.annee ?? ""].filter(Boolean).join(" · "), x, base + 24, `400 17px ${texte}`, jeton("--d-ink-2"), cote);
   };
 
-  for (const [titre, donnees] of [["Ce qui les distingue", vue.distinguent], ["Ce qui les rapproche", vue.rapprochent]] as const) {
-    if (!donnees.length) continue;
-    ecrire(titre, MARGE, y + 24, `600 30px ${titres}`, jeton("--d-ink"));
-    const large = (L - 2 * MARGE - 40) / 3;
-    donnees.forEach((d, k) => {
-      const x = MARGE + k * (large + 20);
-      c.fillStyle = jeton("--d-paper-2");
-      c.fillRect(x, y + 42, large, 70 + 30 * vue.pays.length);
-      ecrire(d.libelle, x + 20, y + 74, `700 21px ${texte}`, jeton("--d-ink"), "left", large - 40);
-      ecrire(uniteDe(d), x + 20, y + 98, `400 17px ${texte}`, jeton("--d-ink-2"), "left", large - 40);
-      vue.pays.forEach((p, i) => {
-        const base = y + 130 + i * 30;
-        const v = d.valeurs[i];
-        ecrire(p.nom, x + 20, base, `400 19px ${texte}`, encre(p), "left", large / 2);
-        ecrire(v.rang ? `${v.texte}  (${rangEnFrancais(v.rang)})` : v.texte, x + large - 20, base, `700 19px ${texte}`, encre(p), "right", large / 2 - 20);
-      });
-    });
-    y += hautAvant;
-  }
-
   for (const g of vue.groupes) {
     if (g.titre) {
       ecrire(g.titre, MARGE, y + 36, `600 30px ${titres}`, jeton("--d-ink"));
@@ -135,6 +115,28 @@ export async function telechargerImage(vue: Vue, contour: (iso: string) => Featu
       }
       y += 74;
     }
+  }
+
+  // Les valeurs mises en avant ferment l'image (demande de Martin, 2027-01-01).
+  if (hautAvant) y += 24;
+  for (const [titre, donnees] of [["Ce qui les distingue", vue.distinguent], ["Ce qui les rapproche", vue.rapprochent]] as const) {
+    if (!donnees.length) continue;
+    ecrire(titre, MARGE, y + 24, `600 30px ${titres}`, jeton("--d-ink"));
+    const large = (L - 2 * MARGE - 40) / 3;
+    donnees.forEach((d, k) => {
+      const x = MARGE + k * (large + 20);
+      c.fillStyle = jeton("--d-paper-2");
+      c.fillRect(x, y + 42, large, 70 + 30 * vue.pays.length);
+      ecrire(d.libelle, x + 20, y + 74, `700 21px ${texte}`, jeton("--d-ink"), "left", large - 40);
+      ecrire(uniteDe(d), x + 20, y + 98, `400 17px ${texte}`, jeton("--d-ink-2"), "left", large - 40);
+      vue.pays.forEach((p, i) => {
+        const base = y + 130 + i * 30;
+        const v = d.valeurs[i];
+        ecrire(p.nom, x + 20, base, `400 19px ${texte}`, encre(p), "left", large / 2);
+        ecrire(v.rang ? `${v.texte}  (${rangEnFrancais(v.rang)})` : v.texte, x + large - 20, base, `700 19px ${texte}`, encre(p), "right", large / 2 - 20);
+      });
+    });
+    y += hautAvant;
   }
 
   ecrireMentionPng(c, { droite: L - MARGE, bas: H - 36, taille: 20, couleur: jeton("--d-ink-2"), police: texte });
