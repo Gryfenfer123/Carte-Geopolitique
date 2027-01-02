@@ -21,6 +21,7 @@ import refugies as r  # noqa: E402
 import crises as k  # noqa: E402
 import minerais_2026 as mi
 import ressources as n  # noqa: E402
+import recents as rc  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CONSULTE = "2026-12-31"
@@ -308,6 +309,23 @@ for _ind in ("part_agriculture_pib", "part_industrie_pib", "part_services_pib", 
     PROLONGE[_ind] = (UNSD, None, .5, .02)  # None : les séries de la source de contrôle
 PROLONGE["exports_combustibles_pct"] = ("ONU Comtrade", lambda: [t.comtrade_exports()[0]], .5, .02)
 PROLONGE["exports_minerais_pct"] = ("ONU Comtrade", lambda: [t.comtrade_exports()[1]], .5, .02)
+# Démographie : l'ONU (WPP) s'arrête à 2023 et ses années suivantes sont des projections.
+_es = lambda jeu, filtres: rc.eurostat(jeu, filtres)
+PROLONGE.update({
+    "esperance_vie": ("Eurostat et OCDE", lambda: [_es("demo_mlexpec", "sex=T&age=Y_LT1"), rc.ocde_esperance_vie()], 1.5, 0),
+    "fecondite": ("Eurostat", lambda: [_es("demo_find", "indic_de=TOTFERRT")], .15, 0),
+    "age_median": ("Eurostat", lambda: [_es("demo_pjanind", "indic_de=MEDAGEPOP")], 1.5, 0),
+    "taux_natalite": ("Eurostat", lambda: [_es("demo_gind", "indic_de=GBIRTHRT")], 1, .1),
+    "taux_mortalite": ("Eurostat", lambda: [_es("demo_gind", "indic_de=GDEATHRT")], 1, .1),
+    "solde_migratoire": ("Eurostat", lambda: [{i: {y: v for y, v in d.items() if v} for i, d in _es("demo_gind", "indic_de=CNMIGRAT").items()}],  # 0 = non mesuré (Serbie)
+                         5000, .15),
+    "densite_population": ("Banque mondiale", lambda: [s.wb("EN.POP.DNST")], 2, .02),
+    "energie_par_habitant": ("US Energy Information Administration", lambda: [eia_par_habitant()], 0, .1),
+    "depenses_education_pct_pib": ("Eurostat et FMI", lambda: [
+        _es("gov_10a_exp", "cofog99=GF09&sector=S13&na_item=TE&unit=PC_GDP"), rc.fmi_education()], .5, .1),
+    "aide_recue_pct_rnb": ("calcul sur l'aide (OCDE) et le revenu national (Banque mondiale)",
+                           lambda: [rc.aide_sur_rnb()], .2, .05),
+})
 PROLONGES = Counter()
 
 
@@ -338,6 +356,11 @@ def calculer(ind):
     if opt.get("facteur"):
         serie = s.scale(serie, opt["facteur"])
     plafond = opt.get("max", 2025)
+    avant = {}  # dernière année de la source affichée : les contrôles se font jusque-là
+    if ind in PROLONGE:  # la source principale reste coupée à sa limite (ses années suivantes sont des projections)
+        serie = {i: {y: v for y, v in d.items() if y <= plafond} for i, d in serie.items()}
+        avant = {i: max(d) for i, d in serie.items() if d}
+        plafond = 2025
 
     a_comparer, autre, ctrl_nom, ctrl_url = serie, None, "", ""
     if "ctrl" in opt:
@@ -380,8 +403,9 @@ def calculer(ind):
             stats["écartés"] += 1
             continue
         statut = "sans contrôle"
+        ctrl_an = min(an, avant.get(iso, an))
         if autre is not None:
-            communes = [y for y in a_comparer.get(iso, {}) if y in autre.get(iso, {}) and an - 3 <= y <= an]
+            communes = [y for y in a_comparer.get(iso, {}) if y in autre.get(iso, {}) and ctrl_an - 3 <= y <= ctrl_an]
             if communes:
                 y = max(communes)
                 a, b = a_comparer[iso][y], autre[iso][y]
@@ -395,7 +419,7 @@ def calculer(ind):
         n = 1 + (statut == "contrôlé" and nature == IND and (ind, iso) not in VERIFIES)
         contredit = None
         for nom_t, _, autre_t, abs_t, rel_t, base in plus:
-            communes = [y for y in base.get(iso, {}) if y in autre_t.get(iso, {}) and an - 3 <= y <= an]
+            communes = [y for y in base.get(iso, {}) if y in autre_t.get(iso, {}) and ctrl_an - 3 <= y <= ctrl_an]
             if not communes:
                 continue
             y = max(communes)
@@ -422,6 +446,8 @@ def calculer(ind):
         def admise(x):
             if ind in ZERO_SUSPECT and abs(d[x]) < .005:
                 return False
+            if (iso, x) in ajoutes:
+                return True
             if autre is not None and (ind, iso) not in VERIFIES and x in a_comparer.get(iso, {}) and x in autre.get(iso, {}):
                 a, b = a_comparer[iso][x], autre[iso][x]
                 if abs(a - b) > marge_abs and abs(a - b) > marge_rel * max(abs(a), abs(b)) and not arbitre(iso, x):
