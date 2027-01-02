@@ -85,7 +85,6 @@ ARGENT = [
 ]
 CHROME = [
     ("ZAF0034", "or-ICMM07780", ""),
-    ("PNG0002", "nickel-ICMM13608", ""),
 ]
 TUNGSTENE = [
     ("VNM0008", "fluorine-u593", "Nui Phao Mining Co."),
